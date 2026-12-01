@@ -1,6 +1,10 @@
 // MissionSim: one guided-escort attempt in the T4-P2 didactic section. Pure TypeScript, deterministic, fixed time step.
-// Success rule (D-016): the PASSENGER must enter the wait zone of the task's counter, after having requested guidance,
-// and stay there `dwellSeconds`. The robot arriving on its own never closes the attempt.
+// Success rule (D-016, revised in D-019): the attempt closes with success only when
+//   (1) the LAST destination requested to the robot is the task's counter, and
+//   (2) the PASSENGER stays `dwellSeconds` inside that counter's wait zone, counted from the moment both hold.
+// The robot arriving on its own never closes the attempt. Reaching the task's counter while the last guidance request
+// pointed elsewhere (or without any request) is recorded but is NOT a guided success; the passenger can rectify by
+// asking the robot for the right counter.
 import type { FloorPlan } from '../world/floorplan.ts';
 import { pointInShape } from '../world/geometry.ts';
 import type { Vec2 } from '../world/geometry.ts';
@@ -11,7 +15,7 @@ import { EventLog, type SimEvent } from '../events/eventLog.ts';
 import { RobotController, DEFAULT_ROBOT_MOTION, type RobotMotionParams } from '../robot/robotController.ts';
 import { PassengerController, DEFAULT_PASSENGER, type PassengerInput, type PassengerParams } from '../passenger/passengerController.ts';
 
-export const APP_VERSION = '0.2.0-b2';
+export const APP_VERSION = '0.2.1-b2';
 export type SessionType = 'demo' | 'pilot' | 'study';
 export type AttemptStatus = 'not_started' | 'open' | 'closed';
 export type Outcome = 'success_independent' | 'success_assisted' | 'abandoned';
@@ -28,14 +32,22 @@ export const DEFAULT_MISSION_PARAMS: MissionParams = {
   robotMotion: DEFAULT_ROBOT_MOTION, passenger: DEFAULT_PASSENGER, kioskRange: 4, poseIntervalMs: 200,
 };
 export interface SessionMeta {
+  /** unique id of this passenger session (one browser tab lifetime) */ sessionId: string;
   appVersion: string; scenarioId: string; floorplanId: string; floorplanHash: string; sessionType: SessionType;
   participantCode: string; condition: string; seed: number; simSpeed: number; createdAt: string;
+  timeModel: string;
 }
+export const TIME_MODEL = 't_elapsed = simulation clock (ms; fixed 50 ms steps at simSpeed x real time; catches up after background throttling); t_real = real monotonic ms since session start; t_wall = ISO wall clock (informative)';
 export interface Pose { t: number; robot: { x: number; y: number; h: number }; passenger: { x: number; y: number; h: number } }
 export interface AttemptState {
   attempt: number; status: AttemptStatus; taskId: string | null; targetCounterId: string | null;
-  acceptedAt: number | null; closedAt: number | null; outcome: Outcome | null;
-  selectedCounterId: string | null; guideRequestedFor: string | null; helps: number; errors: number;
+  /** simulation ms */ acceptedAt: number | null; /** simulation ms */ closedAt: number | null;
+  /** real ms since session start */ acceptedAtReal: number | null; /** real ms since session start */ closedAtReal: number | null;
+  outcome: Outcome | null;
+  selectedCounterId: string | null;
+  /** last destination requested to the robot (the one that counts for success) */ guideRequestedFor: string | null;
+  /** simulation ms of the last guidance request */ guideRequestedAt: number | null;
+  helps: number; errors: number;
 }
 export interface Snapshot {
   t: number; attempt: AttemptState; kiosk: KioskScreen; canUseKiosk: boolean;
@@ -58,13 +70,13 @@ export class MissionSim {
   readonly destinations: Destination[]; readonly meta: SessionMeta;
   private tMs = 0; private nextPoseAt = 0; private poses: Pose[] = [];
   private robotState: RobotState = 'idle'; private kiosk: KioskScreen = 'welcome';
-  private robotPath: Vec2[] = []; private zone: string | null = null; private zoneEnteredAt = 0; private zoneErrorLogged = false;
+  private robotPath: Vec2[] = []; private zone: string | null = null; private zoneEnteredAt = 0; private zoneErrorLogged = false; private unguidedLogged = false;
   private attemptState: AttemptState; private closedAttempts: AttemptState[] = [];
 
   readonly plan: FloorPlan; readonly scenario: Scenario; readonly params: MissionParams;
-  constructor(plan: FloorPlan, scenario: Scenario, meta: Partial<SessionMeta> = {}, params: MissionParams = DEFAULT_MISSION_PARAMS, wallClock?: () => string) {
+  constructor(plan: FloorPlan, scenario: Scenario, meta: Partial<SessionMeta> = {}, params: MissionParams = DEFAULT_MISSION_PARAMS, clocks: { wall?: () => string; real?: () => number } = {}) {
     this.plan = plan; this.scenario = scenario; this.params = params;
-    this.log = new EventLog(wallClock);
+    this.log = new EventLog({ ...clocks, attempt: () => this.attemptState?.attempt ?? 1 });
     this.destinations = resolveDestinations(plan, scenario);
     this.robotGrid = buildGrid(plan, params.robotNav);
     this.passengerGrid = buildGrid(plan, params.passengerNav);
@@ -72,8 +84,9 @@ export class MissionSim {
     this.robot = new RobotController(home.position, home.heading, params.robotMotion);
     this.passenger = new PassengerController(plan.start.position, -Math.PI / 2, this.passengerGrid, params.passenger);
     this.meta = {
-      appVersion: APP_VERSION, scenarioId: scenario.id, floorplanId: plan.id, floorplanHash: plan.floorplanHash,
-      sessionType: 'demo', participantCode: 'P-DEMO', condition: 'screen-only', seed: 0, simSpeed: 1, createdAt: wallClock ? wallClock() : new Date().toISOString(), ...meta,
+      sessionId: 'S-LOCAL', appVersion: APP_VERSION, scenarioId: scenario.id, floorplanId: plan.id, floorplanHash: plan.floorplanHash,
+      sessionType: 'demo', participantCode: 'P-DEMO', condition: 'screen-only', seed: 0, simSpeed: 1, createdAt: clocks.wall ? clocks.wall() : new Date().toISOString(),
+      timeModel: TIME_MODEL, ...meta,
     };
     this.attemptState = this.freshAttempt(1);
     this.log.push(0, 'system', 'system.session_created', { ...this.meta });
@@ -91,7 +104,7 @@ export class MissionSim {
     if (this.attemptState.status !== 'not_started') return false;
     const task = this.scenario.tasks.find((t) => t.id === taskId);
     if (!task) throw new Error(`unknown task ${taskId}`);
-    this.attemptState = { ...this.attemptState, status: 'open', taskId, targetCounterId: task.targetCounterId, acceptedAt: this.tMs };
+    this.attemptState = { ...this.attemptState, status: 'open', taskId, targetCounterId: task.targetCounterId, acceptedAt: this.tMs, acceptedAtReal: this.log.realNow() };
     this.log.push(this.tMs, 'participant', 'participant.task_accepted', { attempt: this.attemptState.attempt, taskId, targetCounterId: task.targetCounterId });
     return true;
   }
@@ -124,7 +137,8 @@ export class MissionSim {
       this.log.push(this.tMs, 'participant', 'participant.error', { kind: 'wrong_destination_requested', counterId, targetCounterId: this.attemptState.targetCounterId });
     }
     if (!path) { this.log.push(this.tMs, 'robot', 'robot.no_route', { counterId }); return false; }
-    this.attemptState = { ...this.attemptState, guideRequestedFor: counterId };
+    this.attemptState = { ...this.attemptState, guideRequestedFor: counterId, guideRequestedAt: this.tMs };
+    this.unguidedLogged = false;
     this.robotPath = path.points;
     this.robot.setPath(path.points);
     this.setRobotState('guide');
@@ -166,7 +180,7 @@ export class MissionSim {
     const home = this.robotHome();
     this.robot.position = { ...home.position }; this.robot.heading = home.heading; this.robot.setPath([]); this.robot.state = 'idle';
     this.passenger.position = { ...this.plan.start.position }; this.passenger.heading = -Math.PI / 2; this.passenger.input = { forward: 0, strafe: 0, turn: 0 };
-    this.robotPath = []; this.zone = null; this.zoneErrorLogged = false;
+    this.robotPath = []; this.zone = null; this.zoneErrorLogged = false; this.unguidedLogged = false;
     this.robotState = 'idle'; this.kiosk = 'welcome';
     this.attemptState = this.freshAttempt(this.attemptState.attempt + 1);
     this.log.push(this.tMs, 'moderator', 'moderator.attempt_reset', { attempt: this.attemptState.attempt });
@@ -193,26 +207,41 @@ export class MissionSim {
     if (z !== this.zone) {
       if (this.zone) this.log.push(this.tMs, 'participant', 'participant.left_wait_zone', { counterId: this.zone });
       if (z) this.log.push(this.tMs, 'participant', 'participant.entered_wait_zone', { counterId: z });
-      this.zone = z; this.zoneEnteredAt = this.tMs; this.zoneErrorLogged = false;
+      this.zone = z; this.zoneEnteredAt = this.tMs; this.zoneErrorLogged = false; this.unguidedLogged = false;
     }
     const a = this.attemptState;
-    if (a.status !== 'open' || !z || a.guideRequestedFor === null) return;
-    const dwell = this.destinations.find((d) => d.counterId === z)?.waitZone.dwellSeconds ?? 3;
-    if (this.tMs - this.zoneEnteredAt < dwell * 1000) return;
-    if (z === a.targetCounterId) this.close(a.helps > 0 ? 'success_assisted' : 'success_independent');
-    else if (!this.zoneErrorLogged) {
+    if (a.status !== 'open' || !z) return;
+    const dwellMs = (this.destinations.find((d) => d.counterId === z)?.waitZone.dwellSeconds ?? 3) * 1000;
+    if (z === a.targetCounterId) {
+      if (a.guideRequestedFor === a.targetCounterId) {
+        // dwell counts from the moment BOTH conditions hold (inside the zone AND last request = task counter)
+        const since = Math.max(this.zoneEnteredAt, a.guideRequestedAt ?? 0);
+        if (this.tMs - since >= dwellMs) this.close(a.helps > 0 ? 'success_assisted' : 'success_independent');
+      } else if (!this.unguidedLogged && this.tMs - this.zoneEnteredAt >= dwellMs) {
+        this.unguidedLogged = true;
+        this.log.push(this.tMs, 'participant', 'participant.reached_target_unguided', { counterId: z, lastGuideRequestedFor: a.guideRequestedFor });
+      }
+      return;
+    }
+    if (a.guideRequestedFor !== null && !this.zoneErrorLogged && this.tMs - this.zoneEnteredAt >= dwellMs) {
       this.zoneErrorLogged = true;
       this.attemptState = { ...a, errors: a.errors + 1 };
       this.log.push(this.tMs, 'participant', 'participant.error', { kind: 'wrong_counter_reached', counterId: z, targetCounterId: a.targetCounterId });
     }
   }
   private close(outcome: Outcome): void {
-    const a = this.attemptState;
-    this.attemptState = { ...a, status: 'closed', outcome, closedAt: this.tMs };
+    const a = this.attemptState, real = this.log.realNow();
+    this.attemptState = { ...a, status: 'closed', outcome, closedAt: this.tMs, closedAtReal: real };
     this.log.push(this.tMs, 'system', 'system.attempt_closed', {
-      attempt: a.attempt, outcome, taskId: a.taskId, timeOnTaskMs: Math.round(this.tMs - (a.acceptedAt ?? this.tMs)), errors: a.errors, helps: a.helps,
+      attempt: a.attempt, outcome, taskId: a.taskId, lastGuideRequestedFor: a.guideRequestedFor,
+      timeOnTaskMs: Math.round(this.tMs - (a.acceptedAt ?? this.tMs)), timeOnTaskRealMs: Math.round(real - (a.acceptedAtReal ?? real)),
+      errors: a.errors, helps: a.helps,
     });
   }
+  /** Passenger tab visibility (browsers throttle hidden tabs). Recorded so that durations can be interpreted. */
+  noteVisibility(hidden: boolean): void { this.log.push(this.tMs, 'system', 'system.visibility_changed', { hidden }); }
+  /** A single update had to catch up a real-time gap (hidden tab, slow frame). `capped` = part of the gap was not simulated. */
+  noteTimeGap(realGapMs: number, simulatedMs: number, capped: boolean): void { this.log.push(this.tMs, 'system', 'system.time_gap', { realGapMs: Math.round(realGapMs), simulatedMs: Math.round(simulatedMs), capped }); }
 
   // ---------------------------------------------------------------- views
   attempt(): AttemptState { return { ...this.attemptState }; }
@@ -242,7 +271,7 @@ export class MissionSim {
   // ---------------------------------------------------------------- helpers
   private interactive(): boolean { return this.attemptState.status === 'open' && this.canUseKiosk(); }
   private freshAttempt(n: number): AttemptState {
-    return { attempt: n, status: 'not_started', taskId: null, targetCounterId: null, acceptedAt: null, closedAt: null, outcome: null, selectedCounterId: null, guideRequestedFor: null, helps: 0, errors: 0 };
+    return { attempt: n, status: 'not_started', taskId: null, targetCounterId: null, acceptedAt: null, closedAt: null, acceptedAtReal: null, closedAtReal: null, outcome: null, selectedCounterId: null, guideRequestedFor: null, guideRequestedAt: null, helps: 0, errors: 0 };
   }
   private setKiosk(k: KioskScreen): void { if (k !== this.kiosk) { this.kiosk = k; this.log.push(this.tMs, 'robot', 'robot.screen_changed', { screen: k }); } }
   private setRobotState(s: RobotState): void { if (s !== this.robotState) { const from = this.robotState; this.robotState = s; this.log.push(this.tMs, 'robot', 'robot.state_changed', { from, to: s }); } }

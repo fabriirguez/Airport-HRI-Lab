@@ -6,8 +6,9 @@ import { OrthographicCamera, MapControls, Line } from '@react-three/drei';
 import { PLAN } from '../../data/mission.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
-import { openChannel, downloadJson, type ChannelMsg } from '../shared/channel.ts';
-import type { Snapshot } from '../../sim/mission/mission.ts';
+import { openChannel, downloadJson, type ChannelMsg, type ModeratorCmd } from '../shared/channel.ts';
+import { bindingReducer, initialBinding, activeIgnored, type Binding } from '../shared/session.ts';
+import type { Snapshot, ExportedSession } from '../../sim/mission/mission.ts';
 import type { SimEvent } from '../../sim/events/eventLog.ts';
 import { counterLabel } from '../shared/kioskCopy.ts';
 
@@ -32,29 +33,67 @@ function MiniMap({ snap }: { snap: Snapshot | null }) {
   );
 }
 
+interface SessionRecord { sessionId: string; events: SimEvent[]; lastSnap: Snapshot | null; final: ExportedSession | null }
+
 export function ResearcherApp() {
-  const [snap, setSnap] = useState<Snapshot | null>(null);
-  const [events, setEvents] = useState<SimEvent[]>([]);
-  const [lastSeen, setLastSeen] = useState(0);
+  const [binding, setBinding] = useState<Binding>(initialBinding);
+  const [sessions, setSessions] = useState<Record<string, SessionRecord>>({});
+  const [showAll, setShowAll] = useState(false);
+  const [lastResult, setLastResult] = useState<string>('');
   const [, tick] = useState(0);
+  const bindingRef = useRef<Binding>(initialBinding);
   const snapRef = useRef<Snapshot | null>(null);
+  const pending = useRef<Map<string, ModeratorCmd>>(new Map());
   const chan = useRef<ReturnType<typeof openChannel> | null>(null);
+
   useEffect(() => {
+    const upsert = (id: string, f: (r: SessionRecord) => SessionRecord) =>
+      setSessions((all) => ({ ...all, [id]: f(all[id] ?? { sessionId: id, events: [], lastSnap: null, final: null }) }));
+    const bind = (input: Parameters<typeof bindingReducer>[1]) => { bindingRef.current = bindingReducer(bindingRef.current, input); setBinding(bindingRef.current); };
     chan.current = openChannel((m: ChannelMsg) => {
-      if (m.kind === 'snapshot') { snapRef.current = m.snap; setSnap(m.snap); setLastSeen(Date.now()); }
-      if (m.kind === 'events') setEvents((prev) => { const seen = new Set(prev.map((e) => e.seq)); return [...prev, ...m.events.filter((e) => !seen.has(e.seq))].sort((a, b) => a.seq - b.seq); });
-      if (m.kind === 'export') downloadJson(`airport-hri-lab_${m.session.meta.participantCode}_${m.session.meta.createdAt.replace(/[:.]/g, '-')}.json`, m.session);
+      const now = Date.now();
+      if (m.kind === 'snapshot') {
+        bind({ kind: 'snapshot', sessionId: m.sessionId, now });
+        upsert(m.sessionId, (r) => ({ ...r, lastSnap: m.snap }));
+        if (bindingRef.current.boundId === m.sessionId) snapRef.current = m.snap;
+      }
+      if (m.kind === 'events') upsert(m.sessionId, (r) => { const seen = new Set(r.events.map((e) => e.seq)); return { ...r, events: [...r.events, ...m.events.filter((e) => !seen.has(e.seq))].sort((a, b) => a.seq - b.seq) }; });
+      if (m.kind === 'bye') { bind({ kind: 'bye', sessionId: m.sessionId, now }); upsert(m.sessionId, (r) => ({ ...r, final: m.session, events: m.session.events })); }
+      if (m.kind === 'command_result' && pending.current.has(m.commandId)) {
+        const cmd = pending.current.get(m.commandId)!; pending.current.delete(m.commandId);
+        setLastResult(m.status === 'applied' ? `Orden «${cmd}» aplicada a ${m.sessionId}.` : `Orden «${cmd}» rechazada por ${m.sessionId}: ${m.reason}.`);
+      }
+      if (m.kind === 'export' && m.sessionId === bindingRef.current.boundId) {
+        downloadJson(`airport-hri-lab_${m.session.meta.participantCode}_${m.sessionId}.json`, m.session);
+      }
     });
     chan.current.post({ kind: 'hello' });
     const iv = window.setInterval(() => tick((n) => n + 1), 1000);
     return () => { chan.current?.close(); window.clearInterval(iv); };
   }, []);
-  const cmd = (c: 'help' | 'abandon' | 'reset' | 'export', note?: string) => chan.current?.post({ kind: 'command', cmd: c, note });
-  const connected = Date.now() - lastSeen < 2000;
+
+  const boundId = binding.boundId;
+  const bound = boundId ? sessions[boundId] : undefined;
+  const snap = bound?.lastSnap ?? null;
   const a = snap?.attempt;
+  const now = Date.now();
+  const connected = !!boundId && !binding.ended && now - binding.lastSeen < 2000;
+  const ignored = activeIgnored(binding, now);
+  const archived = Object.values(sessions).filter((r) => r.sessionId !== boundId);
+  const cmd = (c: ModeratorCmd, note?: string) => {
+    if (!boundId || !a) return;
+    const commandId = crypto.randomUUID();
+    pending.current.set(commandId, c);
+    chan.current?.post({ kind: 'command', commandId, sessionId: boundId, attempt: a.attempt, cmd: c, note });
+  };
+  const visibleEvents = (bound?.events ?? []).filter((e) => showAll || !a || e.attempt === a.attempt);
   const robotArrived = snap?.robot.state === 'arrived';
   const timeOnTask = a && a.acceptedAt !== null ? (a.closedAt ?? snap!.t) - a.acceptedAt : null;
   const center = useMemo(() => [PLAN.width / 2, 0, PLAN.height / 2] as [number, number, number], []);
+  const downloadArchived = (r: SessionRecord) => downloadJson(
+    `airport-hri-lab_${r.final?.meta.participantCode ?? 'unknown'}_${r.sessionId}${r.final ? '' : '_PARCIAL-solo-eventos'}.json`,
+    r.final ?? { schema: 'airport-hri-lab/partial-events@0.1', sessionId: r.sessionId, note: 'La ventana del pasajero se cerró sin entregar la sesión completa; solo contiene los eventos recibidos por la vista del investigador.', events: r.events },
+  );
 
   return (
     <div className="app researcher">
@@ -72,12 +111,17 @@ export function ResearcherApp() {
         <div className="researcher-badge">Vista del investigador · no mostrar al participante · isométrica</div>
       </div>
       <aside className="researcher-panel">
-        <p className={connected ? 'conn ok' : 'conn'} data-testid="conn">{connected ? 'Conectado a la vista del pasajero' : 'Esperando a la vista del pasajero (abre la app sin ?view=researcher en otra pestaña)'}</p>
+        <p className={connected ? 'conn ok' : 'conn'} data-testid="conn" data-session={boundId ?? ''}>
+          {connected ? <>Conectado a la sesión <span className="session-tag" data-testid="bound-session">{boundId}</span></> : boundId ? <>Sesión <span className="session-tag">{boundId}</span> sin señal (ventana del pasajero cerrada u oculta)</> : 'Esperando a la vista del pasajero (abre la app sin ?view=researcher en otra ventana)'}
+        </p>
+        {binding.switches.length > 0 && <p className="notice" data-testid="session-switch">Nueva sesión vinculada: {binding.switches.at(-1)!.to}. La anterior ({binding.switches.at(-1)!.from}) {binding.switches.at(-1)!.reason === 'closed' ? 'se cerró o recargó' : 'dejó de emitir'}; está en «Sesiones anteriores».</p>}
+        {ignored.length > 0 && <p className="warn" data-testid="ignored-sessions">Otra ventana de pasajero ({ignored.join(', ')}) está emitiendo y se ignora.</p>}
         {snap && a && <>
           <h2>Intento {a.attempt} · {a.taskId ?? 'sin tarea'} · objetivo {counterLabel(a.targetCounterId) || '—'}</h2>
-          <dl className="stats" data-testid="attempt-state" data-status={a.status} data-outcome={a.outcome ?? ''}>
+          <dl className="stats" data-testid="attempt-state" data-status={a.status} data-outcome={a.outcome ?? ''} data-attempt={a.attempt}>
             <dt>Estado del intento</dt><dd>{a.status === 'not_started' ? 'sin empezar' : a.status === 'open' ? 'ABIERTO' : `cerrado · ${a.outcome}`}</dd>
-            <dt>Tiempo en tarea</dt><dd>{fmt(timeOnTask)}</dd>
+            <dt>Tiempo en tarea (sim.)</dt><dd>{fmt(timeOnTask)}</dd>
+            <dt>Último destino pedido</dt><dd>{counterLabel(a.guideRequestedFor) || '—'}</dd>
             <dt>Errores · ayudas</dt><dd>{a.errors} · {a.helps}</dd>
             <dt>Robot</dt><dd data-testid="robot-state">{snap.robot.state} · {snap.robot.speed.toFixed(2)} m/s · quedan {snap.robot.remaining.toFixed(1)} m · pantalla {snap.kiosk}</dd>
             <dt>Pasajero</dt><dd data-testid="passenger-pos">({snap.passenger.position.x.toFixed(1)}, {snap.passenger.position.y.toFixed(1)}) · zona {snap.passenger.inZoneOf ?? '—'}</dd>
@@ -86,18 +130,26 @@ export function ResearcherApp() {
           </dl>
           {robotArrived && a.status === 'open' && <p className="warn" data-testid="robot-arrived-open">El robot ha llegado; el pasajero no está en la zona. El intento sigue abierto.</p>}
           <div className="mod-buttons">
-            <button onClick={() => cmd('help', 'moderator help')} disabled={a.status !== 'open'}>Marcar ayuda</button>
-            <button onClick={() => cmd('abandon')} disabled={a.status !== 'open'}>Marcar abandono</button>
-            <button onClick={() => cmd('reset')}>Reiniciar intento</button>
-            <button onClick={() => cmd('export')} className="primary">Exportar JSON</button>
+            <button onClick={() => cmd('help', 'moderator help')} disabled={!connected || a.status !== 'open'}>Marcar ayuda</button>
+            <button onClick={() => cmd('abandon')} disabled={!connected || a.status !== 'open'}>Marcar abandono</button>
+            <button onClick={() => cmd('reset')} disabled={!connected}>Reiniciar intento</button>
+            <button onClick={() => cmd('export')} disabled={!connected} className="primary">Exportar JSON</button>
           </div>
-          <p className="meta">Sesión {snap.meta.participantCode} · {snap.meta.sessionType} · ×{snap.meta.simSpeed} · floorplan {snap.meta.floorplanHash.slice(0, 10)}… · app {snap.meta.appVersion}</p>
+          {lastResult && <p className="meta" data-testid="command-result">{lastResult}</p>}
+          <p className="meta">Sesión {snap.meta.sessionId} · {snap.meta.participantCode} · {snap.meta.sessionType} · ×{snap.meta.simSpeed} · floorplan {snap.meta.floorplanHash.slice(0, 10)}… · app {snap.meta.appVersion}</p>
         </>}
         <MiniMap snap={snap} />
-        <h3>Eventos</h3>
+        <h3>Eventos {a && !showAll ? `del intento ${a.attempt}` : 'de la sesión'}</h3>
+        <label className="filter"><input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /> Mostrar todos los intentos de la sesión</label>
         <ol className="events" data-testid="events">
-          {events.slice(-60).reverse().map((e) => <li key={e.seq}><code>{fmt(e.t_elapsed)}</code> <b className={`actor-${e.actor}`}>{e.type}</b> <span>{Object.keys(e.data).length ? JSON.stringify(e.data) : ''}</span></li>)}
+          {visibleEvents.slice(-60).reverse().map((e) => <li key={e.seq}><code>{fmt(e.t_elapsed)}</code> <b className={`actor-${e.actor}`}>{e.type}</b> <span>{Object.keys(e.data).length ? JSON.stringify(e.data) : ''}</span></li>)}
         </ol>
+        {archived.length > 0 && <>
+          <h3>Sesiones anteriores</h3>
+          <ul className="archive" data-testid="archived-sessions">
+            {archived.map((r) => <li key={r.sessionId}><span className="session-tag">{r.sessionId}</span> · {r.events.length} eventos · {r.final ? 'sesión completa' : 'parcial (solo eventos recibidos)'} <button onClick={() => downloadArchived(r)}>Descargar</button></li>)}
+          </ul>
+        </>}
       </aside>
     </div>
   );

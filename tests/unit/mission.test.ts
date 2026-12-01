@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { floorPlanSchema } from '../../src/sim/world/floorplan.ts';
 import { scenarioSchema } from '../../src/sim/world/scenario.ts';
-import { MissionSim } from '../../src/sim/mission/mission.ts';
+import { MissionSim, DEFAULT_MISSION_PARAMS } from '../../src/sim/mission/mission.ts';
 import { summarize } from '../../src/sim/mission/summary.ts';
 import { findPath } from '../../src/sim/nav/astar.ts';
 import { isFree, toCell } from '../../src/sim/nav/grid.ts';
@@ -13,8 +13,15 @@ const plan = floorPlanSchema.parse(JSON.parse(readFileSync('src/data/floorplans/
 const scenario = scenarioSchema.parse(JSON.parse(readFileSync('src/data/scenarios/t4-p2-checkin.scenario.json', 'utf8')));
 const DT = 0.05;
 const fixedClock = () => '2026-12-01T00:00:00.000Z';
-const newSim = () => new MissionSim(plan, scenario, {}, undefined, fixedClock);
-const run = (sim: MissionSim, seconds: number, each?: () => void) => { for (let i = 0; i < seconds / DT; i++) { each?.(); sim.step(DT); } };
+// Each sim gets its own real-time clock driven by the test (1:1 with simulation time unless a test advances it).
+const realClocks = new WeakMap<MissionSim, { t: number }>();
+const newSim = (params = DEFAULT_MISSION_PARAMS) => {
+  const clock = { t: 0 };
+  const sim = new MissionSim(plan, scenario, { sessionId: 'S-TEST' }, params, { wall: fixedClock, real: () => clock.t });
+  realClocks.set(sim, clock); return sim;
+};
+const advanceReal = (sim: MissionSim, ms: number) => { realClocks.get(sim)!.t += ms; };
+const run = (sim: MissionSim, seconds: number, each?: () => void) => { for (let i = 0; i < seconds / DT; i++) { each?.(); advanceReal(sim, DT * 1000); sim.step(DT); } };
 const types = (sim: MissionSim) => sim.events().map((e) => e.type);
 const zoneCentre = (id: string): Vec2 => { const w = plan.waitZones.find((z) => z.counterId === id)!; if (w.shape.kind !== 'circle') throw new Error(); return { x: w.shape.cx, y: w.shape.cy }; };
 
@@ -94,6 +101,47 @@ describe('success only when the passenger reaches the wait zone after asking for
   });
 });
 
+describe('guided success requires the LAST requested destination to be the task counter (Work audit on 0bf6268)', () => {
+  it('task A, guidance to B, passenger walks to A alone → recorded as unguided, NOT a success', () => {
+    const sim = newSim(); startGuide(sim, 'T-A', 'CK-B');
+    walkTo(sim, zoneCentre('CK-A')); run(sim, 6);
+    expect(sim.attempt().status).toBe('open');
+    const unguided = sim.events().filter((e) => e.type === 'participant.reached_target_unguided');
+    expect(unguided).toHaveLength(1);
+    expect(unguided[0]!.data).toMatchObject({ counterId: 'CK-A', lastGuideRequestedFor: 'CK-B' });
+    expect(sim.attempt().errors).toBe(1); // wrong_destination_requested is kept
+    expect(summarize(sim.exportSession())[0]).toMatchObject({ outcome: 'open', reachedTargetUnguided: 1, lastGuideRequestedFor: 'CK-B' });
+  });
+  it('…then the passenger goes back to the robot, asks for A, follows it and succeeds; the earlier error is preserved', () => {
+    const sim = newSim(); startGuide(sim, 'T-A', 'CK-B');
+    walkTo(sim, zoneCentre('CK-A')); run(sim, 6);           // unguided arrival at A (recorded, no success)
+    run(sim, 40);                                            // the robot finishes its trip to B
+    expect(sim.snapshot().robot.state).toBe('arrived');
+    walkTo(sim, { x: 59, y: 39 });                           // next to the robot, outside B's wait zone
+    expect(sim.canUseKiosk()).toBe(true);
+    expect(sim.openDestinations()).toBe(true);
+    expect(sim.selectDestination('CK-A')).toBe(true);
+    expect(sim.requestGuide()).toBe(true);
+    walkTo(sim, zoneCentre('CK-A')); run(sim, 5);
+    expect(sim.attempt()).toMatchObject({ status: 'closed', outcome: 'success_independent', errors: 1, guideRequestedFor: 'CK-A' });
+    const types = sim.events().map((e) => e.type);
+    expect(types.indexOf('participant.reached_target_unguided')).toBeLessThan(types.indexOf('system.attempt_closed'));
+    expect(summarize(sim.exportSession())[0]).toMatchObject({ outcome: 'success_independent', errors: 1, reachedTargetUnguided: 1, lastGuideRequestedFor: 'CK-A' });
+  });
+  it('the 3 s dwell counts from the moment the last request is the task counter, not from entering the zone', () => {
+    const sim = newSim({ ...DEFAULT_MISSION_PARAMS, kioskRange: 1000 }); // test-only: screen usable from anywhere
+    expect(sim.acceptTask('T-A')).toBe(true);
+    walkTo(sim, zoneCentre('CK-A')); run(sim, 10);           // already inside A, no request yet
+    expect(sim.attempt().status).toBe('open');
+    sim.openDestinations(); sim.selectDestination('CK-A'); sim.requestGuide();
+    const requestedAt = sim.now;
+    run(sim, 2.9); expect(sim.attempt().status).toBe('open');
+    run(sim, 0.3); expect(sim.attempt().outcome).toBe('success_independent');
+    const closed = sim.events().find((e) => e.type === 'system.attempt_closed')!;
+    expect(closed.t_elapsed - requestedAt).toBeGreaterThanOrEqual(3000);
+  });
+});
+
 describe('wrong destination is recorded and can be corrected without erasing the error', () => {
   it('asking for CK-B on task T-A logs an error; switching to CK-A and arriving still succeeds with errors = 1', () => {
     const sim = newSim(); startGuide(sim, 'T-A', 'CK-B');
@@ -141,6 +189,25 @@ describe('kiosk, robot and passenger rules', () => {
     for (const s of [a, b]) { startGuide(s, 'T-A', 'CK-A'); walkTo(s, zoneCentre('CK-A')); run(s, 5); }
     expect(a.exportSession().events).toEqual(b.exportSession().events);
     expect(a.exportSession().poses).toEqual(b.exportSession().poses);
+  });
+  it('every event carries its attempt, simulation time and real time; closing reports both durations (D-019)', () => {
+    const sim = newSim(); startGuide(sim, 'T-A', 'CK-A');
+    walkTo(sim, zoneCentre('CK-A')); run(sim, 5);
+    const s = sim.exportSession();
+    expect(s.meta.sessionId).toBe('S-TEST');
+    expect(s.meta.timeModel).toMatch(/t_real/);
+    expect(s.events.every((e) => e.attempt === 1 && Number.isFinite(e.t_real))).toBe(true);
+    const closed = s.events.find((e) => e.type === 'system.attempt_closed')!;
+    expect(closed.data['timeOnTaskRealMs']).toBe(closed.data['timeOnTaskMs']); // test clock is 1:1
+    sim.resetAttempt();
+    expect(sim.events().at(-1)).toMatchObject({ type: 'moderator.attempt_reset', attempt: 2 });
+  });
+  it('real time and simulation time diverge only when the gap could not be simulated, and that is recorded', () => {
+    const sim = newSim(); startGuide(sim, 'T-A', 'CK-A');
+    advanceReal(sim, 900_000); sim.noteTimeGap(900_000, 600_000, true); // e.g. a 15-min sleep capped at 10 min
+    run(sim, 1);
+    const gap = sim.events().find((e) => e.type === 'system.time_gap')!;
+    expect(gap.data).toMatchObject({ realGapMs: 900000, simulatedMs: 600000, capped: true });
   });
   it('exports session metadata, params and poses at the declared interval (R5, R7, R14)', () => {
     const sim = newSim(); startGuide(sim, 'T-A', 'CK-A'); run(sim, 10);

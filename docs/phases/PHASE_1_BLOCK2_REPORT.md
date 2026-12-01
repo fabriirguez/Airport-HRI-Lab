@@ -48,5 +48,33 @@ Las capturas E2E se hacen a velocidad ×8 (se ve el aviso «solo pruebas»).
 ## 7. Eventos registrados (resumen; diccionario completo en F1-11)
 `system.session_created`, `participant.task_accepted`, `participant.kiosk_destinations_opened`, `participant.destination_selected` {counterId, correct}, `participant.guide_requested`, `participant.error` {kind}, `participant.robot_stop_requested`, `participant.robot_resume_requested`, `participant.camera_changed`, `participant.entered_wait_zone`, `participant.left_wait_zone`, `robot.state_changed`, `robot.screen_changed`, `robot.guide_started` {pathLength}, `robot.arrived` {passengerInTargetZone}, `robot.no_route`, `moderator.help_given`, `moderator.abandon_marked`, `moderator.attempt_reset`, `system.attempt_closed` {outcome, timeOnTaskMs, errors, helps}. Cada evento lleva `seq`, `t_elapsed` (ms, reloj de simulación), `t_wall` y `actor`. Poses aparte, cada 200 ms.
 
-## 8. Siguiente paso tras la prueba
+## 8. Revisión 2 · respuesta a la auditoría de Work sobre 0bf6268 (D-019)
+**1. Éxito guiado.** Antes bastaba con haber pedido guía hacia cualquier mostrador. Ahora el último destino pedido debe ser el de la tarea, y los 3 s de permanencia cuentan desde que se cumplen ambas condiciones. Pruebas unitarias nuevas:
+- Tarea A, guía hacia B, el pasajero llega solo a A: se registra `participant.reached_target_unguided`, el intento sigue abierto y se conserva el error.
+- A continuación vuelve junto al robot, pide A, lo sigue y llega: éxito con `errors: 1`.
+- Con el pasajero ya dentro de A, el éxito llega 3 s después de pedir A, no antes.
+
+**2. Una sola sesión.** Bloqueo de ventana de pasajero, `sessionId` por ventana, vinculación del investigador, órdenes con sesión e intento, rechazo registrado y entrega de la sesión completa al cerrar o recargar. Comprobado:
+- Un segundo pasajero queda bloqueado y no emite.
+- La orden «Marcar ayuda» se aplica a la sesión vinculada.
+- Al recargar, la sesión es nueva, el investigador se revincula y archiva la anterior completa, y los eventos mostrados son los de la nueva.
+- Una orden dirigida a un intento anterior se rechaza (prueba unitaria).
+
+**3. Tiempo.** Cada evento lleva `t_elapsed` (simulación) y `t_real` (real). La simulación recupera el tiempo de una ventana oculta o congelada y lo registra. En la E2E, con la ventana marcada como oculta y el hilo bloqueado 12 s, la diferencia fue de 20 ms:
+
+| Medida | Valor |
+|---|---|
+| Tiempo real oculto | 12 330 ms |
+| Tiempo de simulación en ese intervalo | 12 350 ms |
+
+Se registraron `system.time_gap` (sin recorte) y más de 50 poses durante el salto. Nota: Chrome headless no marca como oculta una pestaña de fondo, solo la ralentiza; la prueba fuerza el peor caso.
+
+**4. Recorrido completo con controles normales.** E2E a ×1: «Empezar» → «Elegir mostrador» → «Mostrador A» → «Guíame», y el pasajero sigue al robot pulsando W/A/D hasta la zona de A.
+- Resultado: `success_independent`.
+- El JSON descargado con el botón «Exportar JSON» del investigador tiene el mismo `sessionId` y el mismo intento, contiene los eventos esperados, y su resumen recalculado coincide con `system.attempt_closed`.
+- Captura: `docs/screenshots/b2-passenger-full-route-at-counter-A.png`.
+
+**Resultados:** typecheck sin errores; `npm test` 58/58; `npm run e2e` 7/7, dos ejecuciones completas seguidas.
+
+## 9. Siguiente paso tras la prueba
 Según lo que observéis: acabado del robot por S-01, medición en el M2 (F1-14), diccionario de datos y CSV (F1-11), `follow_lost` y estados de inspección (Fase 2).

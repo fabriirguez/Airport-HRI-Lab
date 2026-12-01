@@ -1,5 +1,5 @@
 // Passenger view: first-person 3D, robot screen (kiosk) and task card. No telemetry or moderator hints are shown here.
-import { useEffect, useMemo, useRef, useCallback } from 'react';
+import { useEffect, useMemo, useRef, useCallback, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { PLAN, SCENARIO } from '../../data/mission.ts';
@@ -8,7 +8,8 @@ import { NO_INPUT } from '../../sim/passenger/passengerController.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
 import { useMissionUi } from '../../state/missionStore.ts';
-import { openChannel, type ChannelMsg } from '../shared/channel.ts';
+import { openChannel, PASSENGER_LOCK, type ChannelMsg } from '../shared/channel.ts';
+import { applyCommand } from '../shared/session.ts';
 import { KIOSK_TITLE, counterLabel } from '../shared/kioskCopy.ts';
 import type { SimEvent } from '../../sim/events/eventLog.ts';
 
@@ -21,15 +22,20 @@ function readUrl() {
   return { speed, taskId: q.get('task') ?? SCENARIO.tasks[0]!.id, participantCode: q.get('participant') ?? 'P-DEMO', sessionType: speed === 1 ? type : ('demo' as SessionType) };
 }
 
+const MAX_CATCHUP_S = 600; // longest real-time gap simulated in one update (e.g. laptop sleep); beyond it is logged as capped
+const GAP_LOG_MS = 1500;   // gaps longer than this are recorded as system.time_gap
+
 /**
- * Advances the simulation by elapsed wall time with one shared accumulator. Called from every rendered frame and, as a
+ * Advances the simulation by elapsed REAL time with one shared accumulator. Called from every rendered frame and, as a
  * fallback, from a timer: browsers pause requestAnimationFrame in hidden tabs (e.g. when the moderator opens the
- * researcher view in another tab), and the mission must keep running. Real time per call is capped at 2 s.
+ * researcher view in another tab) and throttle timers, so each update catches up the whole real gap (up to
+ * MAX_CATCHUP_S). Simulation time therefore tracks real time × simSpeed; long gaps are recorded (D-019).
  */
 function makeStepper(sim: MissionSim, keys: React.RefObject<Set<string>>, speed: number, publish: (force: boolean) => void) {
   let acc = 0, last = performance.now();
   return { lastCall: () => last, advance(now: number) {
-    const real = Math.min(Math.max(0, now - last) / 1000, 2); last = now;
+    const gapMs = Math.max(0, now - last); last = now;
+    const real = Math.min(gapMs / 1000, MAX_CATCHUP_S);
     const k = keys.current!;
     const on = (...codes: string[]) => (codes.some((c) => k.has(c)) ? 1 : 0);
     const observing = useMissionUi.getState().camera !== 'firstPerson';
@@ -38,9 +44,9 @@ function makeStepper(sim: MissionSim, keys: React.RefObject<Set<string>>, speed:
       turn: on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft'),
       strafe: on('KeyE') - on('KeyQ'),
     });
+    if (gapMs > GAP_LOG_MS) sim.noteTimeGap(gapMs, real * 1000 * speed, gapMs / 1000 > MAX_CATCHUP_S);
     acc += real * speed;
-    let n = 0;
-    while (acc >= DT && n < 1000) { sim.step(DT); acc -= DT; n++; }
+    while (acc >= DT) { sim.step(DT); acc -= DT; }
     publish(false);
   } };
 }
@@ -109,9 +115,45 @@ function TaskCard({ sim, taskId, act }: { sim: MissionSim; taskId: string; act: 
   return <div className="task-strip" data-testid="task-strip">Tarea: {task.instruction['es']}</div>;
 }
 
+/**
+ * Only ONE passenger tab may run a session (Web Locks API). A second tab shows a notice and neither simulates nor emits.
+ * The lock is released when the tab closes or reloads; the reloaded tab starts a NEW session (new sessionId).
+ */
+export function PassengerGate() {
+  const [state, setState] = useState<'checking' | 'owner' | 'busy'>('checking');
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    if (!('locks' in navigator)) { setState('owner'); return; }
+    let release = () => {}; let cancelled = false;
+    const tryAcquire = (left: number): void => {
+      void navigator.locks.request(PASSENGER_LOCK, { ifAvailable: true }, (lock) => {
+        if (cancelled) return;
+        if (!lock) { if (left > 0) window.setTimeout(() => tryAcquire(left - 1), 250); else setState('busy'); return; }
+        setState('owner');
+        return new Promise<void>((resolve) => { release = resolve; });
+      });
+    };
+    setState('checking'); tryAcquire(8);
+    return () => { cancelled = true; release(); };
+  }, [retry]);
+  if (state === 'owner') return <PassengerApp />;
+  return (
+    <div className="app blocked" data-testid="passenger-blocked" data-state={state}>
+      <div className="card">
+        {state === 'checking' ? <p>Comprobando la sesión…</p> : <>
+          <h1>Ya hay una ventana de pasajero abierta</h1>
+          <p>Solo una ventana puede ejecutar la sesión del pasajero. Usa la ventana existente o ciérrala y pulsa «Reintentar».</p>
+          <button className="primary" onClick={() => setRetry((n) => n + 1)}>Reintentar</button>
+        </>}
+      </div>
+    </div>
+  );
+}
+
 export function PassengerApp() {
   const cfg = useMemo(readUrl, []);
-  const sim = useMemo(() => new MissionSim(PLAN, SCENARIO, { participantCode: cfg.participantCode, sessionType: cfg.sessionType, simSpeed: cfg.speed, condition: 'screen-only' }), [cfg]);
+  const sim = useMemo(() => new MissionSim(PLAN, SCENARIO, { sessionId: `S-${crypto.randomUUID().slice(0, 8)}`, participantCode: cfg.participantCode, sessionType: cfg.sessionType, simSpeed: cfg.speed, condition: 'screen-only' }), [cfg]);
+  const sessionId = sim.meta.sessionId;
   const keys = useRef(new Set<string>());
   const chan = useRef<ReturnType<typeof openChannel> | null>(null);
   const lastPub = useRef(0);
@@ -124,8 +166,8 @@ export function PassengerApp() {
     lastPub.current = now;
     const s = sim.snapshot();
     useMissionUi.getState().setSnap(s);
-    chan.current?.post({ kind: 'snapshot', snap: s });
-  }, [sim]);
+    chan.current?.post({ kind: 'snapshot', sessionId, snap: s });
+  }, [sim, sessionId]);
   const act = useCallback((fn: () => unknown) => { fn(); publish(true); }, [publish]);
   const stepper = useMemo(() => makeStepper(sim, keys, cfg.speed, publish), [sim, cfg.speed, publish]);
   useEffect(() => {
@@ -136,19 +178,27 @@ export function PassengerApp() {
   useEffect(() => {
     const pending: SimEvent[] = [];
     let flush = 0;
-    const unsub = sim.log.subscribe((e) => { pending.push(e); if (!flush) flush = window.setTimeout(() => { chan.current?.post({ kind: 'events', events: pending.splice(0) }); flush = 0; }, 100); });
+    const flushNow = () => { if (pending.length) chan.current?.post({ kind: 'events', sessionId, events: pending.splice(0) }); if (flush) { window.clearTimeout(flush); flush = 0; } };
+    const unsub = sim.log.subscribe((e) => { pending.push(e); if (!flush) flush = window.setTimeout(flushNow, 100); });
     chan.current = openChannel((m: ChannelMsg) => {
-      if (m.kind === 'hello') { chan.current?.post({ kind: 'events', events: [...sim.events()] }); publish(true); }
+      if (m.kind === 'hello') { flushNow(); chan.current?.post({ kind: 'events', sessionId, events: [...sim.events()] }); publish(true); }
       if (m.kind === 'command') {
-        if (m.cmd === 'help') sim.markHelp(m.note ?? '');
-        if (m.cmd === 'abandon') sim.abandon(m.note ?? 'marked by moderator');
-        if (m.cmd === 'reset') { sim.resetAttempt(); useMissionUi.getState().setCamera('firstPerson'); }
-        if (m.cmd === 'export') chan.current?.post({ kind: 'export', session: sim.exportSession() });
+        const r = applyCommand(sim, m);
+        if (r.status === 'ignored') return; // addressed to another passenger session
+        if (m.cmd === 'reset' && r.status === 'applied') useMissionUi.getState().setCamera('firstPerson');
+        flushNow();
+        chan.current?.post({ kind: 'command_result', commandId: m.commandId, sessionId, status: r.status, reason: r.status === 'rejected' ? r.reason : undefined });
+        if (m.cmd === 'export') chan.current?.post({ kind: 'export', commandId: m.commandId, sessionId, session: sim.exportSession() });
         publish(true);
       }
     });
-    chan.current.post({ kind: 'events', events: [...sim.events()] });
+    chan.current.post({ kind: 'events', sessionId, events: [...sim.events()] });
     publish(true);
+    // Leaving (close/reload): hand the complete session to the researcher view before the tab disappears.
+    const bye = () => { flushNow(); chan.current?.post({ kind: 'bye', sessionId, session: sim.exportSession() }); };
+    const vis = () => { sim.noteVisibility(document.hidden); publish(true); };
+    window.addEventListener('pagehide', bye);
+    document.addEventListener('visibilitychange', vis);
     (window as unknown as { __hri: unknown }).__hri = { snapshot: () => sim.snapshot(), exportSession: () => sim.exportSession() };
     const down = (e: KeyboardEvent) => {
       if (e.code === 'KeyV' && !e.repeat) { const next = useMissionUi.getState().camera === 'firstPerson' ? 'observeRobot' : 'firstPerson'; useMissionUi.getState().setCamera(next); sim.logCamera(next); publish(true); return; }
@@ -158,8 +208,8 @@ export function PassengerApp() {
     const up = (e: KeyboardEvent) => keys.current.delete(e.code);
     const blur = () => keys.current.clear();
     window.addEventListener('keydown', down); window.addEventListener('keyup', up); window.addEventListener('blur', blur);
-    return () => { unsub(); chan.current?.close(); window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); window.removeEventListener('blur', blur); };
-  }, [sim, publish]);
+    return () => { unsub(); window.removeEventListener('pagehide', bye); document.removeEventListener('visibilitychange', vis); chan.current?.close(); window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); window.removeEventListener('blur', blur); };
+  }, [sim, publish, sessionId]);
 
   const toggleCamera = () => { const next = camera === 'firstPerson' ? 'observeRobot' : 'firstPerson'; useMissionUi.getState().setCamera(next); sim.logCamera(next); publish(true); };
 
