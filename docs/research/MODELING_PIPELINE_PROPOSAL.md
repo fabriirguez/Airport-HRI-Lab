@@ -1,130 +1,125 @@
-# Propuesta técnica: pipeline de modelado 3D de la T4 y del robot
+# Propuesta técnica: pipeline de modelado 3D de la T4-P2 y del robot
 
-Fecha: 2026-12-01 · Estado: **propuesta, pendiente de revisión** (no se construye geometría definitiva hasta que se cierre la planta con ChatGPT Work). Complementa, no sustituye, `docs/ARCHITECTURE.md` y las decisiones D-004, D-005, D-010 y D-011. Fuentes: IDs de `SOURCE_REGISTER.md`.
+Versión 0.2 · 2026-12-01 · Estado: **propuesta revisada para auditoría de Work; implementación no autorizada**. Referencia vigente: `docs/academic/Airport_HRI_Lab_Maestro_v1.md` (planta aprobada: T4, P2 facturación; robot guía/patrulla Incheon 2026; dos mostradores didácticos A/B como mínimo; catálogo de destinos extensible). Complementa D-004, D-005, D-010, D-011; cierra en D-013 cuando Fabricio lo autorice.
 
-## 0. Resumen ejecutivo
-1. **Una sola fuente geométrica**: un archivo SVG por planta, dibujado sobre el plano público del CRTM y anotado con capas semánticas, que se compila a `floorplan.json` (metros). De ese JSON salen **a la vez** la escena 3D, el grid de navegación y el minimapa de la sala de control. Nada se modela dos veces.
-2. **Blender como generador opcional de GLB "hero"** (cubierta ondulada, pilares en Y, robot con bevels), ejecutado en segundo plano desde TRAE con `blender --background --python`. La arquitectura "estructural" (suelo, islas, mostradores, señalización, vidrio) sigue siendo **procedural en Three.js** porque es más barata, parametrizable y testeable; Blender solo entra donde el modelado por primitivas se vuelve costoso.
-3. **Reconocibilidad sin cotas inventadas**: la T4 se reconoce por su gramática (pilares en Y inclinados con gradiente de color, cubierta de ala de gaviota con cañones de luz, techo de bambú, fachada acristalada con parasoles, islas de facturación numeradas). Todos los tamaños son parámetros etiquetados como supuestos hasta que una fuente los confirme.
-4. **Robot**: ya existe una fotografía oficial del robot de guía y patrulla de 2026 (S-08). Permite ajustar la *morfología* del arquetipo (cuerpo abombado, pantalla grande vertical, cabeza domo con panel facial), **no sus dimensiones**.
-5. **Hardware real**: MacBook Air M2, 8 GB RAM. Esto fija presupuestos (≤ 150 k triángulos visibles, ≤ 40 draw calls de instancias, texturas ≤ 2 k) y una batería de medición automática con Playwright.
+## 0. Cambios respecto a la v0.1
+| Ajuste pedido por Work | Dónde se resuelve |
+|---|---|
+| 1. Fuentes para P2: plano de facturación localizado por Work y comunicado original de Incheon con foto; separar posición relativa documentada de dimensiones/ubicaciones didácticas; IDs propios para A/B; qué se distribuye y qué es elaboración propia | §1, §2.1, §2.7 |
+| 2. Primera misión funcional adelantada; prueba decisiva (robot llega, pasajero sigue en inicio ⇒ sin éxito); cámara de seguimiento sin mover al pasajero | §2.5, §5 (M-11…M-13) y `docs/ROADMAP.md` Fase 1 |
+| 3. Tercer destino por configuración; zona de espera ante el mostrador; anchura del robot en giros y pasos estrechos; punto inaccesible dentro del perímetro | §2.2, §5 (M-14…M-17) |
+| 4. Mantener pilares, cubierta, señalética y vistas; medir primero la misión de defensa en el M2 con resolución y DPR declarados; armonizar 10 s / 2 min; FPS medio y p95; 50 figurantes como prueba separada | §4, M-9 |
+| 5. M-5 condicionado al uso efectivo de Blender; versión sin fijar; fotos de prensa ya en commits: declararlo y revisar el segundo canal (historial git) | §2.3, §2.7, M-5, M-10 y `assets/MANIFEST.md` |
 
-## 1. Fuentes disponibles y qué permite cada una
+## 1. Fuentes para la P2 y qué permite cada una
+| ID | Fuente | Qué documenta | Qué NO documenta | ¿Distribuible? |
+|---|---|---|---|---|
+| T-12 | Aena / Exterior Plus, catálogo "Soportes Aeropuerto Madrid Barajas" (PDF 103 pp., alojado en aena.es), **p. 14 "Facturación – Planta 2 – Terminal 4"** (plano raster 2122×1244 embebido). Localizado por Work. | **Posición relativa** de la P2: vestíbulo de facturación con una fila de ~10 islas de mostradores; control de seguridad en el centro del fondo; Puente Aéreo y Sala VIP más allá; Centro de Negocios al fondo derecha; accesos desde el vial en el frente (flechas Salida/Llegada); pasillos entre islas. | Escala, cotas, numeración de mostradores, alturas. Es un catálogo publicitario, no un plano de Aena para orientación. | **No** (aviso legal de Aena, T-11; marca Exterior Plus). Referencia privada. |
+| T-02 | CRTM, plano zonal T4 (PDF vectorial, abril 2020) | Esquema de las tres plantas, posición de zonas comerciales, puntos i, Metro/Cercanías en P0. | Cotas interiores; escala solo en el plano de accesos. | Documento público del portal de transparencia; se cita por URL; no se redistribuye el archivo. |
+| T-03, T-04 | Aena, conexión de vuelos; rangos de mostradores (810–829, 850–859, 870–884, 900–904) | Organización vertical; numeración real por rangos. | Posición geométrica de cada rango. | Texto citable. |
+| T-05, T-06 | Dezeen, ArchDaily | Gramática visual: pilares en Y con gradiente, cubierta ondulada, cañones de luz, bambú, vidrio. | Cotas de módulo. | Citables; sin copiar imágenes. |
+| S-01 | **Comunicado original IIAC, 2026-05-18**, tablón de prensa airport.kr (artículo 139381). Adjuntos: `별첨1_안내순찰 로봇 이용사진.jpg` (robot guía/patrulla, 6000×4002) y `별첨2_셀프체크인 로봇 이용사진.jpg`. | Funciones, idiomas, modos guía/patrulla, 5G, gemelo digital, cita de Kim Beom-ho; morfología del robot (foto oficial). | Fabricante, modelo, dimensiones, sensores. | Texto citable por apartado; **fotos © IIAC, no distribuibles**. |
+| S-10 | Seo, Eun Jeong (IIAC), "Where Robots Meet Passengers", SOE Global Conference 2026 (PDF 34 pp.; diapositivas rotuladas 11–12 = páginas 20–21 del PDF) | Guide Mode (guiado interactivo multilingüe por voz; servicios personalizados "from airport arrival to escort") y Patrol Mode (vídeo en tiempo real en incidentes; alertas de emergencia). | Especificaciones físicas. | Citable por diapositiva; no redistribuir el PDF. |
 
-| Fuente | Qué aporta al modelado | Límite legal / de fidelidad |
-|---|---|---|
-| CRTM, plano zonal T4 (T-02) | **Es un PDF vectorial** (Adobe Illustrator; 1.147 objetos de dibujo, 0 imágenes raster, 225 palabras). Se ha extraído a SVG con PyMuPDF (1,48 MB, 1.782 `<path>`). Da la silueta de las tres plantas, la posición relativa de zonas comerciales, puntos de información, núcleos y accesos, y las zonas de embarque H/J/K. El plano de accesos tiene escala 1/8.000; **el esquema de plantas no tiene escala**. | Documento público del CRTM; se usa como calco de referencia. No da cotas interiores: cualquier metro asignado es un supuesto. |
-| Aena, mapa interactivo (T-01) | Orientación y topología (Mapbox). No descargable. | Aviso legal de Aena (T-11): reproducción prohibida sin autorización escrita. Solo consulta. |
-| Aena, galería de prensa (T-10) | Fotografías oficiales de Madrid-Barajas (exteriores, interiores, plataforma), JPG 1–2 MB. Sirven para validar la gramática visual (pilares, cubierta, bambú, vidrio). | Mismo aviso legal: **no se incorporan al repositorio ni a la app**; solo se consultan y se cita la URL. Si se quisiera incluir alguna, pedir autorización escrita a Aena. |
-| Prensa arquitectónica (T-05, T-06, T-09) | Descripción de la gramática: tres módulos lineales, cañones de luz, pilares en Y, gradiente azul→amarillo→rojo, bambú, cubierta Kalzip, 3 plantas sobre rasante. | Sin cotas de módulo verificadas; la anchura "72 m" (T-07) sigue sin verificar. |
-| Fotos oficiales del robot (S-08, S-09) | Morfología cualitativa del robot de guía y patrulla y del de self check-in. | Sin dimensiones. Fotos © IIAC/medios: referencia privada, no redistribuir. |
+**Regla de separación.** En el SVG cada elemento lleva `data-source` (posición relativa tomada de T-12/T-02) **o** `data-assumption` (dimensión o ubicación didáctica decidida por el equipo, con ID de decisión). Las dos categorías se exportan a columnas distintas del JSON (`provenance: 'documented-relative' | 'didactic'`) y el informe de fase lista ambas.
 
-## 2. Pipeline propuesto
+## 2. Pipeline
 
 ```
- referencias públicas            autoría                     compilación                     consumo
- ─────────────────────   ──────────────────────────   ───────────────────────────   ────────────────────────────
- CRTM PDF ─► SVG calco   floorplans/t4-p2.svg          tools/floorplan/compile.mjs   src/data/floorplans/*.json
- fotos Aena (consulta)   (capas: walls, columns,       svgson + svgpath → JSON       ├─ scene/terminal (R3F procedural)
- prensa arquitectura     counters, glass, signage,     unidades: m; validación zod   ├─ sim/nav (grid + A*)
-                         pois, nav-zones, spawn)       tests: cierre de polígonos,   └─ control-room/MiniMap (SVG 2D)
-                                                       solapes, POIs dentro
- fotos robot (S-08)  ─► tools/robot-proto/robot-params.json ─► buildRobot (three) ─► GLB verificado (test envolvente)
-                                                            └─► tools/blender/robot_procedural.py ─► GLB "hero" (opcional)
- params cubierta/pilares ─► tools/blender/t4_roof_columns.py ─► GLB hero ─► gltf-transform (draco/meshopt, instancias)
-                                                                        └─► src/scene/terminal/HeroAssets (useGLTF + instancing)
+ referencias (privadas)        autoría propia (distribuible)        compilación                      consumo
+ T-12 p.14 raster  ─┐          floorplans/t4-p2.svg                  tools/floorplan/compile.mjs      src/data/floorplans/t4-p2.json
+ T-02 CRTM vector  ─┴─ calco ► capa ref (ignorada al compilar)       svgson + svgpath → JSON (m)      ├─ scene/terminal (procedural R3F)
+                               capas: footprint, walls, glass,       zod; provenance; tests          ├─ sim/nav (grid inflado + A*)
+                               columns, counters(CK-A, CK-B, …),                                      ├─ sim/world (POIs, waitZones, start)
+                               signage, pois, waitZones, nav-blocked,                                 └─ researcher/MiniMap (2D desde JSON)
+                               start, scale(data-assumption)
+ S-01 foto ─► robot-params.json (morfología) ─► buildRobot (three) ─► GLB (test envolvente) ─► scene/robot
+                                              └► tools/blender/robot_procedural.py (opcional, condicionado)
+ pilares / cubierta ─► Blender (opcional) ─► gltf-transform ─► instancias R3F   | si no se usa Blender: versión procedural simplificada
 ```
 
-### 2.1 Digitalización SVG → JSON
-- **Autoría**: el SVG se dibuja en una herramienta vectorial sobre el calco del CRTM. Opciones en este Mac: Figma (conector disponible; exporta SVG limpio por capa), Inkscape (instalable: `brew install --cask inkscape`), o edición directa del SVG extraído. Recomendación: **Figma o Inkscape**, con el calco del CRTM en una capa bloqueada y las capas semánticas encima.
-- **Convención de capas** (`id` del `<g>`): `ref` (calco, se ignora), `footprint`, `walls`, `glass`, `columns` (puntos), `counters` (rectángulos con `data-number="850"`), `signage` (puntos con `data-text`), `shops`, `pois` (puntos con `data-kind`, `data-label-es`, `data-label-en`), `nav-blocked` (polígonos no transitables), `nav-slow` (zonas de velocidad reducida), `spawn`.
-- **Escala**: un `<g id="scale">` con un segmento y `data-metres`; el compilador deriva el factor px→m. Mientras no haya cota verificada, el segmento se etiqueta `data-assumption="D-004"`.
-- **Compilador** (`tools/floorplan/compile.mjs`, Node): `svgson` parsea el SVG, `svgpath` normaliza transformaciones y aplana curvas a polilíneas (tolerancia 0,1 m), se valida con `zod` y se escribe `t4-p2-schematic.json` (`FloorPlan` de `docs/ARCHITECTURE.md`). Tests: polígonos cerrados, sin autointersección, numeración de mostradores única, POIs dentro del footprint, grid de ocupación reproducible (hash).
-- **Qué sale del mismo JSON**: geometría 3D extruida (paredes, vidrio, islas), posiciones de instancias (pilares, asientos), grid A*, minimapa SVG de la sala de control (se vuelve a renderizar el JSON, no el SVG original).
+### 2.1 Digitalización SVG → JSON (fuente geométrica común)
+- **Calco**: capa `ref` con el raster de T-12 p.14 y el vector del CRTM, **fuera del repositorio** (`assets/reference-private/`, ignorado por git). El SVG del repo enlaza la capa `ref` por ruta relativa opcional; si falta, compila igual.
+- **Capas semánticas (elaboración propia, distribuible):** `footprint`, `walls`, `glass`, `columns` (puntos), `counters` (rectángulos con `data-id="CK-A"`, `data-label-es="Mostrador A"`, `data-range="850-859"` solo si se quiere evocar el rango real T-04, marcado como didáctico), `signage`, `pois`, `waitZones` (polígono o círculo delante de cada mostrador, `data-counter="CK-A"`, radio `data-assumption`), `nav-blocked`, `nav-slow`, `start` (zona de inicio del pasajero), `landmark` (punto de referencia visible), `scale`.
+- **Identificadores del simulador**: mostradores `CK-A`, `CK-B`, `CK-C`…; POIs `POI-<kind>-<n>`; zona de inicio `START-1`. Nunca números reales de Aena como ID (se pueden mostrar como texto didáctico).
+- **Escala**: `scale` con `data-metres` y `data-assumption="D-004"` hasta tener cota verificada. Los recorridos A y B se diseñan con longitudes equivalentes (Maestro §2) y se registran en metros de simulación.
+- **Compilador** (`tools/floorplan/compile.mjs`): parsea (svgson), aplana transformaciones y curvas (svgpath, tolerancia 0,1 m), valida (zod), exige `data-source`/`data-assumption` en cada elemento, calcula `provenance`, emite JSON determinista (hash estable) y un informe `floorplan-report.md` con la lista de supuestos.
+- **Del JSON salen**: extrusiones 3D, posiciones de instancias, grid de ocupación **inflado por el radio del robot + margen** (D-010), zonas de espera y de inicio, minimapa 2D.
 
-### 2.2 Geometría de la terminal: procedural vs Blender
-| Elemento | Método recomendado | Motivo |
+### 2.2 Navegación con anchura del robot
+- Grid de 0,25 m (más fino que la v0.1 para giros y pasos estrechos); obstáculos dilatados con `robot.footprintRadius + clearance` (ambos parámetros de `RobotParams`, supuestos).
+- A* 8-conexo con prohibición de cortar esquinas (corner-cutting) y suavizado por línea de visión que **reverifica la anchura** en cada segmento.
+- Casos de prueba fijos (fixtures SVG mínimos): pasillo recto más estrecho que el robot ⇒ sin ruta; pasillo igual a anchura+margen ⇒ ruta; giro en L estrecho ⇒ ruta solo si cabe el giro; **punto dentro del perímetro pero rodeado de `nav-blocked` ⇒ `null`**, la UI informa "destino no accesible" y el evento `sim.nav.unreachable` queda en la exportación.
+- **Zona de espera**: `waitZone` delante de cada mostrador. El robot se detiene en `waitZone.robotStop` (punto) y el éxito del pasajero se evalúa por entrada en `waitZone` con permanencia ≥ `dwellSeconds` (supuesto, Maestro §6 contrato mínimo).
+
+### 2.3 Terminal: procedural vs Blender (condicionado)
+Igual que la v0.1 en reparto, con dos matices: (a) pilares en Y, cubierta ondulada y señalética **se mantienen** como requisito de reconocibilidad (Maestro §6: "pilares en Y, ritmo de cubierta, señalética"), con una **versión procedural de reserva** (pilar = cilindro inclinado + dos brazos; cubierta = superficie senoidal) que no depende de Blender; (b) **Blender solo se instala y se fija su versión si la fase que lo usa se aprueba** (M-5 condicional). La decisión de instalarlo se toma en esa fase comparando la versión procedural de reserva con capturas.
+
+### 2.4 Optimización y carga en R3F
+Sin cambios: gltf-transform (dedup, weld, quantize, meshopt), instancing para pilares/asientos/vanos, texturas ≤ 2 k, GLB total ≤ 8 MB, carga local sin red (Maestro §6 "ejecución local sin internet").
+
+### 2.5 Cámaras y primera misión
+| Vista | Implementación | Requisito del maestro |
 |---|---|---|
-| Suelo, paredes, vidrio de fachada, islas y mostradores, señalización (texto en canvas → textura), zona comercial | **Three.js procedural** desde JSON | Depende del floorplan; cambia con la planta elegida; test unitario trivial; sin pipeline de exportación |
-| Pilares en Y (tronco inclinado + horquilla) | **Blender script → GLB (1 malla) + instancing en R3F** | Perfil con bevels y uniones limpias es caro con primitivas; una sola malla de ~2 k triángulos instanciada N veces; el color del gradiente se pasa por atributo de instancia |
-| Cubierta ondulada (ala de gaviota) con lamas de bambú y cañones de luz | **Blender script → GLB** (módulo repetible de un vano) | Superficie por curvas/loft; el bambú como textura procedural horneada (1 mapa 2 k); se instancia por vano |
-| Asientos, plantas, papeleras | GLB CC0 (Kenney/Poly Haven) vía gltf-transform | Ya evaluado en `ASSETS_3D.md` |
-| Robot | `buildRobot` (three) como fuente paramétrica; Blender opcional para la versión "hero" | D-011; la huella de navegación debe seguir saliendo de los parámetros |
+| Pasajero (primera persona) | Teclado/ratón sin bloqueo de puntero; altura de ojo supuesto 1,60 m; colisión con `nav-blocked`; el pasajero **solo se mueve por entrada del participante** | "Movimiento independiente del pasajero" |
+| **Seguimiento del robot (observación)** | Cámara en pértiga/órbita centrada en el robot; **no desplaza al avatar del pasajero**; activable por el moderador o el participante; genera evento `researcher.camera_changed` / `participant.camera_changed`; se marca como "vista ilustrativa" cuando se usa en demo | "La cámara de seguimiento debe poder observar al robot sin mover al pasajero" |
+| Investigador (órbita) | OrbitControls con límites | Vista separada del investigador |
+| Isométrica | OrthographicCamera + MapControls | Resumen y reproducción (C10) |
+**Prueba decisiva (Fase 1):** el robot llega a `CK-A` mientras el pasajero permanece en `START-1`; el intento sigue abierto, el resumen no declara éxito, y el registro muestra `sim.robot.arrived` sin `participant.arrived`. El éxito solo se declara cuando el pasajero entra en la `waitZone` correcta tras haber solicitado guía.
 
-Regla: **Blender nunca es fuente de verdad geométrica de la planta**; recibe los mismos parámetros (JSON) que la escena procedural y produce solo piezas "hero" que se colocan según el JSON.
+### 2.6 Robot: ajuste por fotografía oficial (S-01 adjunto 1)
+Observación en `ROBOT_SPECIFICATION.md` §2b (ampliada con la foto de 6000×4002). Cambios de `robot-params.json`: perfil abombado, pantalla vertical grande en zona media-baja, banda gris perforada en el cuello, domo con panel facial oscuro (dos "ojos" en chevrón y ópticas visibles), rejilla de puntos en el lateral, ranura oscura en la base. **Sin cotas**: altura sigue en 1,40 m como supuesto D-005. La interfaz real (búsqueda de instalaciones con distancias y botón de mapa) se registra como observación; **no se copia** (R12, Maestro §2 "interfaz propia").
 
-### 2.3 Ejecución de Blender desde TRAE
-- Instalación: `brew install --cask blender@lts` (Homebrew ofrece hoy blender@lts 5.2.5 y blender 5.3.0; la 4.5 LTS, mantenida hasta julio de 2027, se descarga de blender.org si se prefiere la rama 4.x). Elegir **una** versión y fijarla en `tools/blender/README.md`.
-- Invocación reproducible (sin UI): `blender --background --python tools/blender/<script>.py -- --params <json> --out <glb>`; el exportador glTF viene activado por defecto. Script npm: `npm run blender:robot`, `npm run blender:t4-hero`.
-- Memoria: con 8 GB, no ejecutar Blender a la vez que `vite dev` + Chrome con la escena; los scripts se lanzan en lote y terminan en segundos.
-- Verificación: cada GLB generado pasa por `tools/gltf/check.mjs` (`@gltf-transform/core`): triángulos, materiales, extensiones, bounding box vs. parámetros.
-
-### 2.4 Optimización y carga en React Three Fiber
-- `@gltf-transform/cli` (4.5.1): `dedup`, `flatten`, `join`, `weld`, `quantize`, `meshopt` (o `draco`), `resize` de texturas a 1–2 k, `webp`. Salida en `public/models/*.glb` con hash en el nombre.
-- R3F: `useGLTF` (drei 10) + `<Instances>`/`InstancedMesh` para pilares, asientos y módulos de cubierta; `meshoptDecoder`/`DRACOLoader` configurados una vez; `three-mesh-bvh` solo si hace falta raycast masivo (clic en suelo).
-- Presupuestos (M2 Air, 8 GB): ≤ 150 k triángulos en vista, ≤ 60 draw calls, ≤ 64 MB de texturas en GPU, GLB total ≤ 8 MB.
-
-### 2.5 Cámaras
-| Vista | Implementación | Uso académico |
-|---|---|---|
-| Investigador (órbita) | `OrbitControls` + `PerspectiveCamera`, límites de zoom y de pitch | Researcher Mode, recorrido cognitivo |
-| Isométrica | `OrthographicCamera` fija a 35,264°/45° con `MapControls` (pan/zoom, sin rotación) | Control Room Mode, lectura de trayectorias |
-| Primera persona | `PointerLockControls` o controles por teclado/ratón sin bloqueo (accesibilidad), altura de ojo parametrizada (supuesto 1,60 m), colisión contra `nav-blocked` del mismo JSON | Passenger Mode |
-| Seguimiento del robot | cámara en pértiga detrás del robot, suavizada | Passenger Mode "auto-seguir", reproducción de sesiones |
-Las cuatro comparten el estado de `simStore`; cambiar de vista es un evento `researcher.camera_changed`.
-
-### 2.6 Robot: mejora a partir de fotografías verificadas
-Observación fotográfica registrada en `ROBOT_SPECIFICATION.md` §2b (S-08, foto cedida por IIAC). Cambios propuestos en `robot-params.json` (solo morfología, sin cotas):
-- Cuerpo: perfil abombado y troncocónico (más ancho abajo), no cilíndrico → `bodyProfile: [[0,1.0],[0.35,1.05],[0.7,0.9],[1.0,0.7]]` (radio relativo por altura).
-- Pantalla: táctil vertical grande en la parte baja-media del cuerpo (proporción alto/ancho ≈ 1,6; ocupa buena parte del frontal).
-- "Cuello": banda gris perimetral entre cuerpo y cabeza.
-- Cabeza: domo con **panel facial oscuro** inclinado hacia delante que muestra dos "ojos" en forma de chevrón; sustituye al anillo de estado del prototipo (el anillo pasa a ser la banda del cuello).
-- Color: blanco mate con banda gris; sin logotipos ni texto del aeropuerto.
-- Altura: **no se fija por foto** (perspectiva). Se mantiene el parámetro 1,40 m como supuesto D-005 hasta que el equipo decida otro valor.
-Verificación: mismo test de envolvente; test nuevo "la pantalla ocupa ≥ 50 % del alto del cuerpo visible". Blender genera la versión con bevels si se quiere para capturas.
-
-## 3. Herramientas necesarias
-| Herramienta | Versión disponible | Estado en este Mac | Para qué |
+### 2.7 Qué viaja con el repositorio
+| Material | Dónde | Estado en git | Distribuible al compartir el repo |
 |---|---|---|---|
-| Node / npm | 23.7 / 11.4 | instalado | compilador SVG→JSON, gltf-transform, prototipo robot |
-| Python 3.13 + PyMuPDF | 1.26 (venv de pruebas) | probado en scratch | extraer SVG del PDF del CRTM (una vez) |
-| Blender | blender@lts 5.2.5 o blender 5.3.0 (Homebrew); 4.5 LTS en blender.org | **no instalado** | pilares, cubierta, robot hero |
-| Figma (conector) o Inkscape (`brew install --cask inkscape`) | — | Figma disponible; Inkscape no instalado | autoría del SVG semántico |
-| @gltf-transform/cli, gltfpack | 4.5.1 / 1.3.0 | npm | optimización GLB |
-| svgson, svgpath, zod | 5.3.1 / 2.6.0 / 4.6.7 | npm | compilador |
-| @react-three/drei, three-mesh-bvh, r3f-perf, stats-gl | 10.7.9 / 0.10.0 / 7.2.3 / 4.2.3 | npm | carga, instancias, medición |
-| Playwright + Chrome | 1.65.1 / instalado | npm | benchmark automático |
+| CRTM plano renderizado | `assets/reference/crtm_t4_plano_zonal_2020-04.png` | **Tracked desde d47255f** | Documento público del CRTM; citar; preferible sustituir por enlace si el repo se hace público |
+| Fotos de prensa (Hankyung, Asiae, Kyeonggi) | `assets/reference/press/*.jpg` | **Tracked desde ebc55b5** | **No** (© IIAC/medios). Están en el historial: hacer el repo público exigiría purgar historial (`git filter-repo`) o aceptar el riesgo. Decisión de Fabricio (D-015). |
+| Foto oficial S-01 adjunto 1 y 2, T-12 p.14, diapositiva 12 de S-10 | `assets/reference-private/` | **Ignorado** (`.gitignore`) | No viaja. Se re-descarga por URL registrada. |
+| SVG semántico y JSON compilado | `floorplans/`, `src/data/` | tracked (futuro) | Sí: elaboración propia (sin la capa `ref`) |
+| Modelos GLB propios | `public/models/` | tracked (futuro) | Sí |
 
-## 4. Evaluación de rendimiento en este Mac
-Hardware: MacBook Air, Apple M2 (4P+4E), 8 GB, Metal 4, pantalla 2880×1864 (Retina ⇒ `dpr` 2 cuesta 4× píxeles). Plan:
-1. `src/bench/` con tres escenas: *baseline* (suelo + 200 pilares instanciados), *terminal* (planta completa procedural + hero GLB), *terminal+robot+50 figurantes*.
-2. Playwright lanza Chrome, carga `?bench=<escena>&dpr=1|2`, mide 10 s con `requestAnimationFrame` (fps medio, p5, frame time p95), `renderer.info` (draw calls, triángulos) y `performance.memory` si está disponible; escribe `bench/results/<fecha>.json`.
-3. Umbral de aceptación: ≥ 50 fps medio y p5 ≥ 30 fps con `dpr` 2 en *terminal+robot*; si no, bajar `dpr` a 1,5 y reducir instancias de cubierta.
-4. Se repite en cada fase que añada geometría; los resultados van al informe de fase. Medición solo en este portátil (no se extrapola).
+## 3. Herramientas
+Sin cambios respecto a v0.1 (§3), salvo: Blender **no se instala en esta iteración**; PyMuPDF solo para extraer referencias una vez (fuera del repo).
 
-## 5. Criterios de aceptación de la propuesta (cuando se ejecute)
+## 4. Rendimiento: protocolo armonizado
+Equipo declarado: MacBook Air M2 (4P+4E), 8 GB, macOS 26.5, Chrome; pantalla nativa 2880×1864 (DPR 2). Resoluciones de medida: **ventana 1920×1080 a DPR 1** (referencia "1080p" del maestro) y **nativa a DPR 2**; proyector del aula cuando se conozca.
+| Prueba | Duración | Escena | Métricas | Umbral |
+|---|---|---|---|---|
+| **Ensayo de defensa** (principal) | 2 min, guion fijo: inicio → selección CK-A → guiado → llegada → resumen | P2 completa + robot + 0 figurantes | FPS medio, **p95 del tiempo por fotograma**, draw calls, triángulos, memoria JS | 60 fps objetivo; **p95 ≤ 33 ms** (Maestro §6) |
+| Micro-benchmark de regresión | 10 s por escena | baseline / terminal / terminal+robot | FPS medio, p95 | Sin regresión > 10 % entre commits |
+| Carga (separada) | 60 s | terminal + robot + 50 figurantes estáticos | idem | Informativa; no condiciona la aceptación |
+Se registra equipo, resolución, DPR, versión de app y hash del floorplan en `bench/results/<fecha>.json`; el informe de fase los reproduce. Si no se alcanza el umbral: reducir sombras y mobiliario antes que legibilidad o telemetría (Maestro §6).
+
+## 5. Criterios de aceptación (revisados)
 | ID | Criterio | Verificación |
 |---|---|---|
-| M-1 | `floorplans/t4-<planta>.svg` con capas semánticas y calco del CRTM, sin cotas inventadas: cada medida lleva `data-source` (ID de fuente) o `data-assumption` (ID de decisión) | test del compilador rechaza elementos sin ninguno de los dos |
-| M-2 | `compile.mjs` produce JSON validado; mismo SVG ⇒ mismo hash | Vitest |
-| M-3 | Escena 3D, grid A* y minimapa se generan solo desde el JSON (lint prohíbe leer el SVG en `src/`) | ESLint + test |
-| M-4 | Elementos característicos presentes: pilares en Y con gradiente, cubierta ondulada con cañones, vidrio de fachada, islas numeradas, señalización | captura Playwright por elemento + test de presencia en el grafo de escena |
-| M-5 | Blender ejecutable en segundo plano desde TRAE y genera GLB reproducibles (mismo input ⇒ mismo hash tras gltf-transform) | script npm + test de hash |
-| M-6 | Robot actualizado a la morfología observada (S-08); envolvente y huella siguen saliendo de `robot-params.json` | tests de `tools/robot-proto` |
-| M-7 | GLB optimizados cargan en R3F con instancing; presupuesto ≤ 150 k tri y ≤ 60 draw calls | `renderer.info` en bench |
-| M-8 | Vistas órbita, isométrica, primera persona y seguimiento operativas y registradas como eventos | E2E |
-| M-9 | Benchmark automático ejecutado en este Mac con resultados en el informe | `bench/results/*.json` |
-| M-10 | Ninguna imagen de Aena ni de prensa en `public/` ni en la app; `assets/MANIFEST.md` lista cada referencia privada | revisión + test de que `public/` no contiene JPG de `assets/reference` |
+| M-1 | SVG con capas semánticas; cada elemento con `data-source` o `data-assumption`; capa `ref` fuera del repo | compilador rechaza elementos sin procedencia; test |
+| M-2 | `compile.mjs` determinista; JSON con `provenance` por elemento y `floorplan-report.md` de supuestos | Vitest + hash |
+| M-3 | Escena, grid y minimapa solo desde JSON | ESLint + test |
+| M-4 | Pilares en Y, cubierta ondulada, vidrio, islas con `CK-*`, señalética; versión procedural de reserva sin Blender | capturas + test de presencia |
+| M-5 | **Condicional**: solo si se aprueba usar Blender. Entonces: ejecución en segundo plano reproducible, versión fijada en esa fase | script + hash |
+| M-6 | Robot ajustado a S-01 (morfología), envolvente desde parámetros | tests robot-proto + nuevo test de proporción de pantalla |
+| M-7 | Presupuestos: ≤ 150 k tri, ≤ 60 draw calls, GLB ≤ 8 MB, carga sin red | `renderer.info`; arranque offline en E2E |
+| M-8 | Vistas pasajero, seguimiento (sin mover al pasajero), investigador e isométrica; cambios registrados | E2E |
+| M-9 | Protocolo de rendimiento §4 ejecutado en el M2 con resolución y DPR declarados; FPS medio y p95 en el informe | `bench/results` |
+| M-10 | Material de terceros: ninguno en `public/`, **ni en archivos tracked nuevos**, y revisión del historial documentada en `MANIFEST.md` | test (`git ls-files` ∩ patrones) + revisión |
+| M-11 | Misión completa: elegir mostrador → pedir guía → seguir → desenlace → exportar (JSON con diccionario) | E2E |
+| M-12 | **Prueba decisiva**: robot llega y pasajero en `START-1` ⇒ intento abierto, sin éxito | E2E + Vitest |
+| M-13 | Cuatro desenlaces reproducibles: llegada independiente, llegada asistida, destino erróneo, abandono; corrección de destino sin borrar el error previo | Vitest + E2E |
+| M-14 | Tercer destino (`CK-C`) añadido solo por configuración: aparece en el selector, genera ruta válida, admite llegada y se identifica en la exportación | E2E parametrizado |
+| M-15 | `waitZone` definida por mostrador; éxito por entrada + permanencia `dwellSeconds` (supuesto declarado) | Vitest |
+| M-16 | Ruta respeta anchura del robot en rectas, giros en L y pasos estrechos (fixtures) | Vitest |
+| M-17 | Punto dentro del perímetro e inaccesible ⇒ sin ruta, aviso en UI y evento exportado | Vitest + E2E |
 
-## 6. Riesgos
-- **Legal**: imágenes de Aena y fotos de prensa solo como referencia privada; si el repositorio se publica, mover `assets/reference/press/` fuera o vaciarlo.
-- **Cotas**: sin planos acotados, la "reconocibilidad" es cualitativa; el equipo debe aceptar que las distancias de las tareas son supuestos (afecta a tiempos de tarea en los protocolos).
-- **8 GB de RAM**: Blender + Chrome + TRAE simultáneos pueden paginar; usar lotes.
-- **Deriva de alcance**: la cubierta y los pilares son coste visual sin valor experimental directo; se justifican por la validez ecológica cualitativa (reconocer "un aeropuerto como la T4"), y se limitan a un módulo instanciado.
+## 6. Riesgos (actualizados)
+- Historial git ya contiene fotos de prensa (D-015 pendiente).
+- Sin cotas: las longitudes de ruta A/B son supuestos; afecta a tiempos de tarea (se declara en el diccionario de datos).
+- 8 GB RAM: Blender (si se aprueba) en lotes, nunca junto a la demo.
+- La reconocibilidad depende de 3 elementos (pilares, cubierta, señalética); si el rendimiento no cumple, se degradan sombras y mobiliario, no estos.
 
-## 7. Orden de ejecución propuesto (tras cerrar la planta)
-1. Calco SVG de la planta elegida + compilador + tests (M-1…M-3).
-2. Escena procedural desde JSON + cámaras + bench baseline (M-4 parcial, M-8, M-9).
-3. Instalar Blender; scripts de pilares y cubierta; gltf-transform; integrar (M-4, M-5, M-7).
-4. Robot v2 por observación fotográfica (M-6).
-5. Informe con resultados del benchmark y actualización de `DECISIONS.md`.
+## 7. Orden de ejecución propuesto (tras autorización)
+1. SVG P2 con A/B, inicio, hito visible y zonas de espera + compilador + tests (M-1…M-3, M-15…M-17).
+2. Escena procedural de reserva + robot ajustado + cámaras + misión completa con los cuatro desenlaces y exportación (M-4, M-6, M-8, M-11…M-13).
+3. Ensayo de defensa de 2 min medido (M-9) y tercer destino (M-14).
+4. Solo entonces, decidir Blender (M-5) y optimización fina (M-7).

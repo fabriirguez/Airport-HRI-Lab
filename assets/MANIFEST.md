@@ -12,4 +12,19 @@ Regla: ningún archivo de terceros entra en el repositorio sin fila en esta tabl
 
 Imágenes de Aena (galería de prensa, T-10): **no se copian** al repositorio por el aviso legal de Aena (T-11); se consultan en línea y se citan por URL.
 
+## Carpeta privada `assets/reference-private/` (ignorada por git desde 2026-12-01)
+| Archivo | Origen | Nota |
+|---|---|---|
+| `press/2026-05-18_IIAC_press-release_attachment1_guide-patrol-robot.jpg` (6000×4002) | Adjunto 1 del comunicado S-01 (`/bbs/co_ko/84/84705/download.do`) | © IIAC. Referencia morfológica del robot. |
+| `press/2026-05-18_IIAC_press-release_attachment2_self-checkin-robot.jpg` | Adjunto 2 de S-01 | © IIAC. |
+| `aena_exteriorplus_soportes_MAD_p14_T4_facturacion_P2.png` | Render de la p. 14 de T-12 | © Aena / Exterior Plus. Calco de posición relativa. |
+| `iiac_seo_2026_slide12_guide-patrol-robots.png` | Render de la p. 21 de S-10 | © IIAC. |
+Se vuelven a descargar por URL (SOURCE_REGISTER) si se pierden.
+
+## Declaración sobre el historial de git (revisión pedida por Work, 2026-12-01)
+- **Hecho:** los tres JPG de `assets/reference/press/` (Hankyung, Asiae, Kyeonggi; © IIAC y medios) están **tracked y en el historial desde el commit `ebc55b5`**. El render del plano del CRTM está tracked desde `d47255f`.
+- **Consecuencia:** al compartir el repositorio (clon, push, zip con `.git`) esas imágenes viajan aunque se borren del árbol en un commit posterior. Comprobar solo `public/` cubre la aplicación, no este canal.
+- **Opciones (decisión D-015, pendiente de Fabricio):** (a) mantener el repositorio privado y dejar los archivos como referencia interna; (b) moverlos a `assets/reference-private/` y purgar el historial con `git filter-repo` antes de cualquier publicación; (c) sustituirlos por enlaces. Mientras no se decida, no se añaden más imágenes de terceros al árbol tracked: todo nuevo material va a la carpeta ignorada.
+- **Criterio M-10 ampliado:** test que falla si `git ls-files` contiene archivos de imagen bajo `assets/reference*/` o `public/` no declarados como propios en este manifiesto, más revisión manual del historial antes de compartir.
+
 Pendientes de evaluación (no descargados): Kenney Furniture Kit (CC0, A-01), Quaternius Ultimate Furniture / Background Posed Humans (CC0 declarada, A-02), Poly Haven props (CC0, A-03). Ver `docs/research/ASSETS_3D.md`.
