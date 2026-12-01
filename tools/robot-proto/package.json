@@ -1,0 +1,14 @@
+{
+  "name": "airport-hri-robot-proto",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 0 prototype: builds the procedural guide-robot archetype from parameters and exports a GLB headless in Node.",
+  "scripts": {
+    "build": "node build-robot.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+# Build
+dist/
+dist-ssr/
+coverage/
+playwright-report/
+test-results/
+# Env / local
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+# Large or licensed assets are tracked only via assets/MANIFEST.md
+assets/downloads/
