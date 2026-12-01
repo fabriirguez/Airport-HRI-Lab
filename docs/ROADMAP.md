@@ -1,76 +1,61 @@
 # ROADMAP — Fases, criterios de aceptación y pruebas
 
-Regla: ninguna fase se inicia sin revisión del informe de la anterior. Cada criterio debe ser comprobable (comando, test o artefacto).
+Versión 0.2 · 2026-12-01. Reordenado según `docs/academic/Airport_HRI_Lab_Maestro_v1.md` §6 y §8: primero la misión de defensa (C02, C06, C04), después los apoyos a los demás casos. Ninguna fase se inicia sin revisión en Work y autorización de Fabricio. Cada criterio es comprobable. Trazabilidad con técnicas y requisitos en `docs/TRACEABILITY.md`.
 
-## Fase 0 — Fundación (ejecutada 2026-12-01)
-Objetivo: validar arquitectura, recursos y fidelidad representativa antes de escribir la simulación.
-| ID | Criterio de aceptación | Verificación |
-|---|---|---|
-| F0-1 | Repositorio git independiente con `CLAUDE.md`, `PROJECT_SCOPE.md`, `SOURCE_REGISTER.md`, `ROBOT_SPECIFICATION.md`, `DECISIONS.md` | `git status`, archivos presentes |
-| F0-2 | Arquitectura modular y roadmap documentados | `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` |
-| F0-3 | Estudio de modelos 3D reutilizables con licencias | `docs/research/ASSETS_3D.md` |
-| F0-4 | Referencias visuales y planos públicos de la T4 recopilados y evaluados | `docs/research/T4_REFERENCES.md`, `assets/reference/` |
-| F0-5 | Estudio procedural vs Blender para el robot, con prototipo ejecutable | `docs/research/ROBOT_MODELING_STUDY.md`, `tools/robot-proto` genera GLB |
-| F0-6 | Propuesta de interfaz profesional | `docs/design/UI_DESIGN_PROPOSAL.md` |
-| F0-7 | Criterios de aceptación y pruebas definidos para todas las fases | este documento |
-| F0-8 | Informe de fase con decisiones, recursos, estructura, limitaciones y propuesta de Fase 1 | `docs/phases/PHASE_0_REPORT.md` |
+## Fase 0 — Fundación (ejecutada; informe `docs/phases/PHASE_0_REPORT.md` + adenda)
+F0-1…F0-8 cumplidos (ver informe). Añadido en la adenda: propuesta de pipeline v0.2, integración documental, trazabilidad.
 
-## Fase 1 — Esqueleto de aplicación y escenario esquemático
-Objetivo: proyecto Vite/React/TS con infraestructura de pruebas, núcleo `sim/` mínimo y escena estática de la Planta 2 esquemática.
+## Fase 1 — Misión funcional A/B en P2 (demo de defensa)
+Objetivo: una tarea completa reproducible en el portátil de defensa, sin red: elegir mostrador → pedir guía → seguir al robot → registrar el desenlace → exportar. Escena mínima reconocible (versión procedural de reserva), un robot, un pasajero, dos mostradores `CK-A`/`CK-B`, zona de inicio `START-1` y un hito visible.
 | ID | Criterio | Verificación |
 |---|---|---|
-| F1-1 | `npm run dev`, `npm run build`, `npm run typecheck`, `npm run lint`, `npm run test`, `npm run e2e` existen y pasan | salida de comandos en el informe |
-| F1-2 | Reglas de dependencia entre capas aplicadas por ESLint (`sim/` sin React/Three) | lint falla con import prohibido (test de regresión) |
-| F1-3 | `data/floorplans/t4-p2-schematic.json` validado con esquema zod; dimensiones parametrizadas (`width`, `length`, `cellSize`) | test unitario de esquema |
-| F1-4 | Escena 3D renderiza suelo, islas de facturación (mostradores numerados 800–900), pilares en Y con gradiente de color, zona comercial, puntos de información, acceso a seguridad y núcleos verticales, a escala métrica | captura Playwright + test de presencia de objetos |
-| F1-5 | Grid de ocupación generado desde el floorplan y A* con tests (ruta óptima, obstáculos, sin ruta) | Vitest |
-| F1-6 | Cámara de investigación (órbita) y cámara cenital; HUD con etiqueta "representación esquemática" | E2E |
-| F1-7 | Rendimiento ≥ 50 fps en portátil de desarrollo con la escena base | medición con stats, registrada en el informe |
-| F1-8 | `SimClock` de paso fijo con pausa y velocidad; eventos `sim.clock.*` en el log | Vitest |
+| F1-1 | Proyecto Vite/React/TS con `dev/build/typecheck/lint/test/e2e`; reglas de capas (`sim/` sin React/Three) | comandos + test de regresión de lint |
+| F1-2 | Floorplan P2 desde SVG semántico compilado a JSON (M-1…M-3): sector delimitado, todas las islas y obstáculos como geometría física, `START-1`, hito; `waitZone` en los mostradores que sean destino | Vitest + hash |
+| F1-3 | Tareas y catálogo de destinos en JSON (ID, estado inicial, consigna, criterio de éxito); los destinos son un subconjunto de los mostradores físicos: `CK-A`/`CK-B` mínimo inicial; añadir destino no toca lógica (R1) | test: `CK-C` añadido por configuración aparece en selector, ruta válida, llegada y exportación (M-14); un mostrador físico fuera del catálogo no aparece en el selector |
+| F1-4 | Kiosco en español: idioma, selección, confirmación, "Guíame", detener, reanudar; teclado y ratón (C02) | E2E |
+| F1-5 | Robot procedural ajustado a S-01 (M-6); FSM `idle/approach/interact/guide/wait/return/error`; locomoción sobre A* con anchura (M-16, M-17); pasajero con movimiento propio | Vitest + E2E |
+| F1-6 | Aviso permanente «Prototipo académico · escenario hipotético T4-P2 · no es la interfaz real del robot de Incheon»; sin logotipos | E2E |
+| F1-7 | Vistas pasajero, seguimiento sin mover al pasajero, investigador, isométrica (M-8) | E2E |
+| F1-8 | Sesión: `appVersion`, `scenarioId`, `floorplanHash`, `sessionType` (demo/piloto/estudio), `participantCode`, `condition`, `taskId`, `destinationId`, `attempt`, `seed`, `robotParams` (R2, R7, R11, R13) | Vitest de esquema |
+| F1-9 | Registro: `seq`, `t_elapsed` (reloj monotónico), `t_wall`, `actor` (participant/robot/moderator/system), `type`, `data`; poses de pasajero y robot a intervalo declarado; eventos de ayuda, intervención, abandono, cierre (R3, R9, R14) | Vitest |
+| F1-10 | **Desenlaces**: llegada independiente, llegada asistida, destino erróneo, abandono; corrección de destino sin borrar el error; **prueba decisiva M-12**; resumen (éxito, tiempo, errores, ayudas) recalculado desde el JSON exportado y coincidente (R4) | Vitest + E2E |
+| F1-11 | Exportación JSON (y CSV plano) + `docs/DATA_DICTIONARY.md` (R5) | test de que cada campo exportado está en el diccionario |
+| F1-12 | Reproducibilidad: misma configuración y semilla ⇒ misma trayectoria del robot | Vitest |
+| F1-13 | Arranque en frío sin red (tipografías, modelos y guiones locales); dos ejecuciones consecutivas con reinicio a estado inicial (R15) | E2E con red bloqueada |
+| F1-14 | Ensayo de defensa de 2 min medido en el M2 a 1920×1080/DPR 1 y nativa/DPR 2: FPS medio y p95 ≤ 33 ms (M-9); micro-benchmarks de 10 s | `bench/results` |
+| F1-15 | **Cobertura del sector P2** (M-18): sector delimitado → inventario de islas y obstáculos generado por el compilador → correspondencia 1:1 con la escena 3D y con el grid de navegación | test de inventario (cada elemento presente en escena y grid) + `floorplan-inventory.md` en el informe |
+Puntos de control: (a) núcleo `sim/` + floorplan + tests; (b) escena + misión + desenlaces; (c) benchmark + tercer destino.
 
-## Fase 2 — Robot arquetipo, locomoción y máquina de estados
+## Fase 2 — Apoyos a inspección, observación y pareja (C01, C03, C07, C08)
 | ID | Criterio | Verificación |
 |---|---|---|
-| F2-1 | Robot procedural en escena, construido desde `RobotParams`; cambiar parámetros cambia la geometría | test de componente + E2E |
-| F2-2 | FSM `idle/approach/interact/guide/patrol/return/error` con transiciones válidas documentadas y testeadas | Vitest |
-| F2-3 | Locomoción sobre ruta A*: velocidad ≤ `cruiseSpeed`, aceleración acotada, llegada con tolerancia 0,2 m | Vitest determinista |
-| F2-4 | Evento `sim.robot.state_changed` y `sim.robot.pose` (muestreo configurable, p. ej. 5 Hz) en el log | Vitest |
-| F2-5 | Zona social (radio `socialDistance`) visible como overlay y respetada al aproximarse a un pasajero | E2E + test |
-| F2-6 | Transición guía → patrulla por evento de emergencia y retorno | Vitest + E2E |
+| F2-1 | Estados `pause`, `follow_lost`, `recovered` y evento `sim.follow.lost` por distancia (supuesto) | Vitest |
+| F2-2 | Modo de inspección: acceso directo a cualquier pantalla/estado, incluidos errores (R10) | E2E |
+| F2-3 | `docs/STATE_CATALOGUE.md` generado desde la FSM y las pantallas | test de consistencia |
+| F2-4 | Controles del moderador: iniciar/detener tarea, marcar intervención, nota con marca temporal; saltar a una marca en la vista de investigador (C04) | E2E |
+| F2-5 | Condición de modalidad: táctil/clic con voz de mando desactivada (C07) | E2E |
+| F2-6 | Sesión de pareja: campo `controller` y hoja de pareja; pausa/reanudación del guiado (C08) | E2E |
+| F2-7 | Nivel de afluencia como condición: figurantes estáticos (CC0) por nivel; prueba de carga separada con 50 figurantes | bench |
+| F2-8 | Accesibilidad: ruta de teclado completa, foco visible, iconos con texto, estados sin depender del color (C03) | E2E + auditoría |
 
-## Fase 3 — Passenger Mode
+## Fase 3 — Mago de Oz y reproducción (C09, C10)
 | ID | Criterio | Verificación |
 |---|---|---|
-| F3-1 | Interfaz de kiosco en la pantalla del robot (y en panel 2D espejo): selección de idioma (ES/EN), destinos (POIs), consultas por guion | E2E |
-| F3-2 | i18n por JSON; sin cadenas hardcodeadas en componentes (lint rule o test) | test |
-| F3-3 | Flujo completo: elegir destino → robot guía → llegada → confirmación; eventos `participant.*` registrados con `t_sim` y `t_wall` | E2E |
-| F3-4 | Cámara en primera persona / seguimiento para el participante, con controles mínimos y accesibles por teclado | E2E |
-| F3-5 | Tareas definidas por el investigador aparecen al participante como instrucciones neutrales (sin puntuación ni gamificación) | revisión + E2E |
+| F3-1 | Vista de operador separada (segunda ventana/pestaña local) sin pistas en la vista del participante (R6) | E2E |
+| F3-2 | Respuestas cerradas por guion; texto libre solo si se decide (D-007); marca de inicio/fin de turno; latencia y equivocaciones del operador registradas | Vitest + E2E |
+| F3-3 | Registro distingue entrada del pasajero, decisión del operador y respuesta presentada; etiqueta "voz simulada" (R12) | Vitest |
+| F3-4 | Reproducción local desde el JSON: pausa, salto a instante, mismo mensaje y estado del kiosco (R8) | E2E |
+| F3-5 | Comparación momento original / reconstruido documentada | informe |
 
-## Fase 4 — Researcher Mode
+## Fase 4 — Opcional: patrulla y supervisión (pospuesto por el maestro)
 | ID | Criterio | Verificación |
 |---|---|---|
-| F4-1 | Configuración de sesión: ID de participante (anónimo), condición, idioma, parámetros del robot, lista de tareas; serializable a JSON | Vitest + E2E |
-| F4-2 | Panel Wizard of Oz: enviar respuestas predefinidas o libres, forzar estados del robot, disparar emergencia; cada acción registrada como `researcher.*` | E2E |
-| F4-3 | Registro de tiempos de tarea (inicio/fin/éxito/error) marcados por el investigador o por el sistema, distinguidos en el log | Vitest |
-| F4-4 | Exportación CSV y JSON con columna `source`; CSV validado (escapes, cabecera estable) | Vitest + E2E de descarga |
-| F4-5 | Reproducibilidad: misma semilla + misma configuración ⇒ mismas trayectorias del robot | Vitest |
-| F4-6 | Diccionario de datos `docs/DATA_DICTIONARY.md` generado/actualizado | revisión |
+| F4-1 | Estado `patrol` disparado por evento de emergencia; retorno a guía | Vitest |
+| F4-2 | Vista de supervisión (minimapa + estado) | E2E |
 
-## Fase 5 — Control Room Mode
+## Fase 5 — Validación y entrega
 | ID | Criterio | Verificación |
 |---|---|---|
-| F5-1 | Vista de supervisión: mapa 2D con posición/estado del robot, lista de eventos, indicador guía/patrulla | E2E |
-| F5-2 | Botón de emergencia simulada → robot a patrulla → "retransmisión" representada como vista de cámara del robot (render secundario) | E2E |
-| F5-3 | Todo registrado como `sim.*` / `researcher.*` | Vitest |
-
-## Fase 6 — Validación, piloto técnico y empaquetado
-| ID | Criterio | Verificación |
-|---|---|---|
-| F6-1 | Suite E2E cubre los tres modos; `npm run build` produce despliegue estático | CI local |
-| F6-2 | Guía del investigador (`docs/RESEARCHER_GUIDE.md`) y protocolo de sesión de ejemplo | revisión |
-| F6-3 | Piloto técnico interno (no participantes reales) documentado con incidencias | informe |
-| F6-4 | Revisión Codex del código completo y hallazgos cerrados o registrados | informe |
-
-## Extensiones (fuera de roadmap hasta decisión)
-Voz (Web Speech API), pasajeros de fondo con comportamiento, exportación a formatos de análisis estadístico (long format), más idiomas, navmesh.
+| F5-1 | Suite E2E de la secuencia de defensa; build estático; ensayo completo en el portátil | CI local |
+| F5-2 | Materiales para la memoria (Contexto §10): arquitectura en lenguaje llano, diccionario de datos, catálogo de estados, lista de supuestos con valores, instrucciones de moderador y operador, limitaciones, capturas por modo | revisión |
+| F5-3 | Revisión Codex y cierre de hallazgos | informe |

@@ -6,7 +6,7 @@ Fecha: 2026-12-01. Fuentes T-01…T-09 en `SOURCE_REGISTER.md`.
 | Recurso | Resultado |
 |---|---|
 | Aena mapa interactivo (T-01) | Mapa Mapbox orientado a la app Aena Maps. **No hay PDF ni plantas descargables.** La geometría interior solo sería extraíble por inspección manual de la app. |
-| CRTM plano zonal (T-02) | Único documento oficial localizado con **esquema de las tres plantas** de la T4: Planta Baja (Llegadas), Planta Primera (embarque H/J/K) y Planta Segunda (Salidas). Sin cotas interiores. Copia renderizada en `assets/reference/crtm_t4_plano_zonal_2020-04.png`. |
+| CRTM plano zonal (T-02) | Único documento oficial localizado con **esquema de las tres plantas** de la T4: Planta Baja (Llegadas), Planta Primera (embarque H/J/K) y Planta Segunda (Salidas). Sin cotas interiores. Copia renderizada solo en local (`assets/reference-private/crtm_t4_plano_zonal_2020-04.png`, no publicada). |
 | Aena "Conexión de vuelos" (T-03) | Confirma la organización vertical: P2 facturación/salidas, P1 puertas, P0 llegadas, –1 pasaportes (T4S), –2 APM. |
 | Aena / Iberia (T-04) | Rangos de mostradores en P2: 810–829, 850–859, 870–884, 900–904; equipaje especial 766 y 936. |
 | Prensa arquitectónica (T-05, T-06) | Descripción cualitativa fiable: tres módulos lineales paralelos separados por "cañones" de luz; cubierta ondulada en ala de gaviota; vigas curvas; pilares en Y (acero) sobre bases de hormigón; gradiente de color azul → amarillo → rojo (norte → sur) como orientación; techo de bambú; 3 plantas sobre rasante. |
@@ -39,7 +39,7 @@ Lo que **no** se pretende reproducir: curvatura real de la cubierta (se aproxima
 - Dezeen 2025-01-12: fotografías de interior con pilares coloreados y techo de bambú.
 - ArchDaily: plantas Nivel 0, secciones, croquis de cubierta.
 - Metalocus "10 años T4" y Constructalia (cubierta de acero): detalles de módulos de cubierta.
-- Fotografías propias del usuario, si las hay, se añadirían a `assets/reference/` con nota de autoría.
+- Fotografías propias del usuario, si las hay, se añadirían a `assets/reference-private/` (solo local) con nota de autoría.
 
 ## 4. Preguntas para el equipo de investigación
 1. ¿Confirmáis Planta 2 (facturación) como escenario? Alternativa: Planta 1 (zona de embarque H/J/K) si el protocolo prioriza guiado a puertas.

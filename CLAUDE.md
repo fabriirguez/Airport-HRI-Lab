@@ -8,10 +8,16 @@ Simulador web 3D (React + TypeScript + Three.js) para evaluar la interacción pa
 - Ante duda con efecto en producto, datos, metodología o contratos: preguntar al usuario. Detalles de implementación sin ese efecto: decidir y anotar en el informe de fase.
 - No usar "AirStar" como nombre comercial del robot de 2026. No inventar fabricante, sensores, dimensiones ni modelo.
 
-## Roles
-- Claude Code: ingeniería, desarrollo del simulador, pruebas, documentación técnica, registro de decisiones y fuentes.
-- ChatGPT + usuario: investigación académica, validación bibliográfica, fichas de usabilidad, diseño experimental, revisión de decisiones técnicas.
+## Roles (Maestro v1, 2026-12-01)
+- Fabricio (usuario): aprueba escenario, casos, materiales y la autorización de cada fase de implementación.
+- ChatGPT Work: dirección técnica, planificación, consolidación de decisiones, auditoría de evidencias y registro de aprobaciones. Mantiene la versión vigente: `docs/academic/Airport_HRI_Lab_Maestro_v1.md`.
+- Claude Desktop: investigación académica, páginas y fichas de usabilidad, registro de fuentes (`docs/academic/Registro_de_fuentes_Airport_HRI_Lab.xlsx`, IDs F01–F29 y R01–R04, que se conservan).
+- Claude Code (este agente): desarrollo completo del simulador, pruebas, documentación técnica, registro técnico de fuentes y decisiones. Presenta propuestas a Work; no implementa fases sin autorización de Fabricio.
 - Codex: revisión de código al cerrar tareas pesadas (`codex review`), cuando el usuario lo pida.
+
+## Documentos de referencia vigentes
+- `docs/academic/Airport_HRI_Lab_Maestro_v1.md` (requisitos académicos y funcionales aprobados) y `docs/academic/AIRPORT_HRI_LAB_CONTEXTO.md` (R1–R15). Si chocan con un documento técnico de este repo, prevalece el maestro y se registra el ajuste en `DECISIONS.md`.
+- Regla de alcance: cada función del simulador debe servir a una técnica o caso de `docs/TRACEABILITY.md`; lo que no sirva a ninguno, no se construye.
 
 ## Trabajo por fases
 - El roadmap y los criterios de aceptación están en `docs/ROADMAP.md`. Cada fase produce `docs/phases/PHASE_N_REPORT.md` usando `docs/templates/PHASE_REPORT_TEMPLATE.md`.

@@ -1,6 +1,6 @@
 # PROJECT_SCOPE — Airport HRI Lab
 
-Versión: 0.1 (Fase 0, 2026-12-01). Estado: propuesta pendiente de revisión por el equipo de investigación.
+Versión: 0.2 (2026-12-01). Alineado con `docs/academic/Airport_HRI_Lab_Maestro_v1.md` (escenario y casos aprobados por Fabricio). Propósito académico: prototipo que acompaña al trabajo final de Robótica de Servicio (15 fichas de técnicas de usabilidad y 10 casos aplicados al robot guía); la demo de defensa se centra en C02, C06 y C04.
 
 ## 1. Propósito
 Construir un entorno web tridimensional que permita **simular y medir** la interacción entre pasajeros y un robot de servicio aeroportuario, como instrumento de evaluación académica (usabilidad, HRI, carga de trabajo, confianza). El simulador es un **instrumento**, no un producto de entretenimiento: cada función debe justificarse por su utilidad para un protocolo experimental.
@@ -11,14 +11,14 @@ Robot autónomo de guía y patrulla de nueva generación del Aeropuerto Internac
 - No inventar fabricante, sensores, dimensiones ni especificaciones no publicadas. El robot simulado es un **arquetipo representativo** con parámetros ajustables, etiquetado como tal en la interfaz y en los datos exportados.
 
 ## 3. Entorno simulado
-Una sección de una sola planta de la Terminal 4 de Adolfo Suárez Madrid-Barajas. Reconstrucción **representativa y esquemática**, no gemelo digital. Propuesta de Fase 0 (D-004): Planta 2 (Salidas / facturación), porque concentra los casos de uso del robot (acercarse a pasajeros en zonas de facturación, guiar a destinos, patrullar). La planta y la sección exacta se confirman en la revisión de Fase 0.
+**Aprobado (D-014):** T4 de Madrid-Barajas, **P2 zona de facturación**, una sola planta y una sola misión principal. Reconstrucción **representativa y esquemática**, no gemelo digital; **escenario hipotético** (el robot real opera en Incheon, no en Barajas) con aviso permanente «Prototipo académico · escenario hipotético T4-P2». Dos mostradores didácticos `CK-A`/`CK-B` como mínimo, catálogo de destinos extensible, zona de inicio y hito visible. Posición relativa documentada (T-12, T-02) separada de dimensiones y ubicaciones didácticas (supuestos).
 
 ## 4. Modos de funcionamiento
 | Modo | Usuario | Función | Datos que genera |
 |---|---|---|---|
 | Passenger Mode | Participante | Interacción multilingüe con el robot: selección de destinos, consultas, seguimiento del guiado en 3D | `participant.*` (acciones, tiempos de tarea, errores de tarea) + `sim.*` (trayectorias, eventos) |
 | Researcher Mode | Investigador | Configuración de experimentos (condiciones, tareas, idioma), Wizard of Oz (control manual de respuestas/estado del robot), registro de tiempos, errores y tareas, exportación CSV/JSON | Configuración de sesión, log de eventos, exportaciones |
-| Control Room Mode | Investigador / demostración | Supervisión conceptual: posición y estado del robot, cambio guía ↔ patrulla, alertas simuladas | `sim.*` (estado del robot, transiciones de modo) |
+| Control Room Mode | Investigador / demostración | **Pospuesto** (Maestro §6: la patrulla y la sala de control no son necesarias para la defensa). Se conserva el minimapa como apoyo a la reproducción (C10). | — |
 
 ## 5. Objetivos técnicos (resumen)
 1. Escena 3D esquemática de la T4 con escala métrica real (1 unidad = 1 m), navegable por grid y A*.

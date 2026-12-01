@@ -18,14 +18,14 @@ Versión 0.1 (Fase 0). Fuentes: IDs de `SOURCE_REGISTER.md`. Decisiones: IDs de 
 | Modo patrulla | Se activa ante emergencia; se desplaza al lugar y retransmite vídeo en tiempo real al centro de control | S-02, S-03 |
 | Infraestructura | Red privada 5G de baja latencia; plataforma de control integrada basada en gemelo digital (posición, estado y congestión de terminal) | S-02 |
 | Coste unitario (prensa) | ≈ 95 M KRW | S-03 |
-| Antecesor | AirStar (2018–2025, 14 unidades) | S-05 |
+| Antecesor | AirStar (2018–2025, 14 unidades); el comunicado S-01 lo cita como robot guía comercializado en 2018 | S-05, S-01, S-10 |
 
 ## 2. Datos NO publicados (no inventar)
 Fabricante, nombre comercial/modelo, dimensiones, masa, velocidad máxima, conjunto de sensores, autonomía, tipo de tracción, tamaño/orientación de pantalla, capacidad de carga, nivel de autonomía de navegación, normas de seguridad aplicadas.
 
 **Acción abierta (equipo de investigación):** extraer de las fotografías oficiales adjuntas al comunicado S-01 una descripción cualitativa verificable (silueta, pantalla, altura aproximada respecto a personas, color) y añadirla aquí como "observación fotográfica" con la referencia de la imagen.
 
-## 2b. Observación fotográfica (S-08, foto cedida por IIAC, publicada 2026-05-19)
+## 2b. Observación fotográfica (S-01 adjunto 1, foto oficial IIAC 6000×4002; misma imagen publicada por Hankyung, S-08)
 Descripción cualitativa hecha por Claude Code sobre la fotografía; **no aporta dimensiones** (perspectiva y encuadre lo impiden) y debe ser confirmada por una persona del equipo.
 - Cuerpo blanco mate, de una pieza, perfil abombado y troncocónico (más ancho en la base), sin aristas.
 - Pantalla táctil vertical grande en el frontal, en la zona media-baja del cuerpo; muestra una interfaz de listas con micrófono y texto en coreano.
@@ -33,7 +33,9 @@ Descripción cualitativa hecha por Claude Code sobre la fotografía; **no aporta
 - Cabeza en forma de domo blanco con un panel facial oscuro y brillante, inclinado hacia delante, que muestra dos "ojos" en forma de chevrón.
 - Sin logotipos visibles en la foto; sin texto del aeropuerto sobre el robot.
 - Altura: aparentemente por debajo de la estatura de los adultos que lo rodean; **no se cuantifica**.
-- Foto del robot de self check-in (S-09): otra familia de diseño (kiosco blanco con panel superior inclinado, botón rojo y rótulo "SELF CHECK-IN"); no es el robot objeto de estudio.
+- Detalles visibles en la foto de alta resolución: rejilla de puntos (altavoz/ventilación) en el lateral del cuerpo y en la banda del cuello; dentro del panel facial se distinguen elementos ópticos (cámaras/sensores) además de los dos chevrones; ranura oscura horizontal en la base frontal; la pantalla muestra una búsqueda de instalaciones con distancias en metros, iconos de micrófono e inicio y un botón «지도 보기» (ver mapa). Esta interfaz real **no se copia** (Maestro §2: interfaz propia).
+- Funciones adicionales documentadas en S-10 diapositiva 12: Guide Mode (guiado interactivo multilingüe por voz; "from airport arrival to escort") y Patrol Mode (vídeo en tiempo real en incidentes, alertas de emergencia).
+- Foto del robot de self check-in (S-09, S-01 adjunto 2): otra familia de diseño (kiosco blanco con panel superior inclinado, botón rojo y rótulo "SELF CHECK-IN"); no es el robot objeto de estudio.
 
 ## 3. Arquetipo simulado (SUPUESTOS DE SIMULACIÓN)
 Parámetros iniciales del robot simulado. Todos son ajustables desde Researcher Mode y se registran en cada sesión exportada (`sim.robot.params`). No representan al robot real.
