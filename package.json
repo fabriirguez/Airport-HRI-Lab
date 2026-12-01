@@ -3,24 +3,41 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Airport HRI Lab — academic 3D simulator for passenger–service-robot interaction research (prototype).",
+  "description": "Airport HRI Lab \u2014 academic 3D simulator for passenger\u2013service-robot interaction research (prototype).",
   "engines": {
     "node": ">=23.6"
   },
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "floorplan:compile": "node --no-warnings tools/floorplan/compile.ts",
     "floorplan:render": "node --no-warnings tools/floorplan/render.ts",
     "floorplan:build": "npm run floorplan:compile && npm run floorplan:render",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/node": "^24.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.0",
     "svgson": "^5.3.1",
     "typescript": "^5.9.0",
     "vite": "^8.4.0",
     "vitest": "^5.1.2",
     "zod": "^4.0.0"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
   }
 }

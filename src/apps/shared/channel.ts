@@ -1,0 +1,25 @@
+// Local-only link between ONE passenger tab (owns the simulation) and the researcher tab(s). No network (R11, R15).
+// Every message from a passenger carries its sessionId; every command names the session and the attempt it targets.
+import type { Snapshot, ExportedSession } from '../../sim/mission/mission.ts';
+import type { SimEvent } from '../../sim/events/eventLog.ts';
+export type ModeratorCmd = 'help' | 'abandon' | 'reset' | 'export';
+export type ChannelMsg =
+  | { kind: 'snapshot'; sessionId: string; snap: Snapshot }
+  | { kind: 'events'; sessionId: string; events: SimEvent[] }
+  | { kind: 'hello' }
+  | { kind: 'bye'; sessionId: string; session: ExportedSession }
+  | { kind: 'command'; commandId: string; sessionId: string; attempt: number; cmd: ModeratorCmd; note?: string }
+  | { kind: 'command_result'; commandId: string; sessionId: string; status: 'applied' | 'rejected'; reason?: string }
+  | { kind: 'export'; commandId: string; sessionId: string; session: ExportedSession };
+export const CHANNEL_NAME = 'airport-hri-lab/v2';
+export const PASSENGER_LOCK = 'airport-hri-lab/passenger-session';
+export function openChannel(onMsg: (m: ChannelMsg) => void): { post: (m: ChannelMsg) => void; close: () => void } {
+  const ch = new BroadcastChannel(CHANNEL_NAME);
+  ch.onmessage = (e: MessageEvent<ChannelMsg>) => onMsg(e.data);
+  return { post: (m) => ch.postMessage(m), close: () => ch.close() };
+}
+export function downloadJson(name: string, data: unknown): void {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}

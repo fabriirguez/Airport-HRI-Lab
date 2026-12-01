@@ -1,0 +1,164 @@
+// Researcher view (separate tab, ?view=researcher): isometric 3D + 2D map + attempt state + moderator controls + export.
+// Receives snapshots from the passenger tab over a local BroadcastChannel; never shown to the participant.
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { OrthographicCamera, MapControls, Line } from '@react-three/drei';
+import { PLAN } from '../../data/mission.ts';
+import { Terminal } from '../../scene/Terminal.tsx';
+import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
+import { openChannel, downloadJson, type ChannelMsg, type ModeratorCmd } from '../shared/channel.ts';
+import { bindingReducer, initialBinding, activeIgnored, STALE_MS, type Binding } from '../shared/session.ts';
+import { arrivalNotice } from '../shared/arrivalNotice.ts';
+import type { Snapshot, ExportedSession } from '../../sim/mission/mission.ts';
+import type { SimEvent } from '../../sim/events/eventLog.ts';
+import { counterLabel } from '../shared/kioskCopy.ts';
+
+const fmt = (ms: number | null) => (ms === null ? '—' : `${Math.floor(ms / 60000)}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, '0')}.${String(Math.floor(ms % 1000)).padStart(3, '0')}`);
+
+function MiniMap({ snap }: { snap: Snapshot | null }) {
+  const S = 4;
+  return (
+    <svg viewBox={`0 0 ${PLAN.width * S} ${PLAN.height * S}`} className="minimap" role="img" aria-label="Mapa 2D del sector">
+      <rect width={PLAN.width * S} height={PLAN.height * S} fill="#f6f7f8" />
+      {PLAN.elements.filter((e) => ['wall', 'glass', 'column', 'island', 'blocked', 'counter', 'poi'].includes(e.type)).map((e) => {
+        const s = e.shape, fill = e.type === 'island' ? '#c9d2dc' : e.type === 'counter' ? '#2f6fdb' : e.type === 'column' ? '#f2c14e' : e.type === 'glass' ? '#9ec9e2' : e.type === 'poi' ? '#4caf50' : '#9aa1aa';
+        return s.kind === 'rect' ? <rect key={e.id} x={s.x * S} y={s.y * S} width={s.w * S} height={s.h * S} fill={fill} /> : s.kind === 'circle' ? <circle key={e.id} cx={s.cx * S} cy={s.cy * S} r={s.r * S} fill={fill} /> : null;
+      })}
+      {PLAN.waitZones.map((w) => w.shape.kind === 'circle' && <circle key={w.id} cx={w.shape.cx * S} cy={w.shape.cy * S} r={w.shape.r * S} fill={snap?.attempt.targetCounterId === w.counterId ? 'rgba(46,157,87,.35)' : 'rgba(47,111,219,.15)'} stroke="#2f6fdb" />)}
+      <circle cx={PLAN.start.position.x * S} cy={PLAN.start.position.y * S} r={PLAN.start.radius * S} fill="rgba(224,102,58,.25)" stroke="#e0663a" />
+      <text x={PLAN.start.position.x * S + 6} y={PLAN.start.position.y * S + 16} fontSize="12">START-1</text>
+      {snap && snap.robot.path.length > 1 && <polyline points={snap.robot.path.map((p) => `${p.x * S},${p.y * S}`).join(' ')} fill="none" stroke="#2e9d57" strokeWidth="2" strokeDasharray="6 4" />}
+      {snap && <g data-testid="map-robot"><circle cx={snap.robot.position.x * S} cy={snap.robot.position.y * S} r={7} fill="#2f6fdb" stroke="#fff" strokeWidth="2" /><line x1={snap.robot.position.x * S} y1={snap.robot.position.y * S} x2={(snap.robot.position.x + Math.cos(snap.robot.heading) * 2) * S} y2={(snap.robot.position.y + Math.sin(snap.robot.heading) * 2) * S} stroke="#2f6fdb" strokeWidth="3" /></g>}
+      {snap && <g data-testid="map-passenger"><circle cx={snap.passenger.position.x * S} cy={snap.passenger.position.y * S} r={6} fill="#e0663a" stroke="#fff" strokeWidth="2" /><line x1={snap.passenger.position.x * S} y1={snap.passenger.position.y * S} x2={(snap.passenger.position.x + Math.cos(snap.passenger.heading) * 2) * S} y2={(snap.passenger.position.y + Math.sin(snap.passenger.heading) * 2) * S} stroke="#e0663a" strokeWidth="3" /></g>}
+    </svg>
+  );
+}
+
+interface SessionRecord { sessionId: string; events: SimEvent[]; lastSnap: Snapshot | null; final: ExportedSession | null }
+
+export function ResearcherApp() {
+  const [binding, setBinding] = useState<Binding>(initialBinding);
+  const [sessions, setSessions] = useState<Record<string, SessionRecord>>({});
+  const [showAll, setShowAll] = useState(false);
+  const [lastResult, setLastResult] = useState<string>('');
+  const [, tick] = useState(0);
+  const bindingRef = useRef<Binding>(initialBinding);
+  const snapRef = useRef<Snapshot | null>(null);
+  const pending = useRef<Map<string, ModeratorCmd>>(new Map());
+  const chan = useRef<ReturnType<typeof openChannel> | null>(null);
+
+  useEffect(() => {
+    const upsert = (id: string, f: (r: SessionRecord) => SessionRecord) =>
+      setSessions((all) => ({ ...all, [id]: f(all[id] ?? { sessionId: id, events: [], lastSnap: null, final: null }) }));
+    const bind = (input: Parameters<typeof bindingReducer>[1]) => { bindingRef.current = bindingReducer(bindingRef.current, input); setBinding(bindingRef.current); };
+    chan.current = openChannel((m: ChannelMsg) => {
+      const now = Date.now();
+      if (m.kind === 'snapshot') {
+        bind({ kind: 'snapshot', sessionId: m.sessionId, now });
+        upsert(m.sessionId, (r) => ({ ...r, lastSnap: m.snap }));
+        if (bindingRef.current.boundId === m.sessionId) snapRef.current = m.snap;
+      }
+      if (m.kind === 'events') upsert(m.sessionId, (r) => { const seen = new Set(r.events.map((e) => e.seq)); return { ...r, events: [...r.events, ...m.events.filter((e) => !seen.has(e.seq))].sort((a, b) => a.seq - b.seq) }; });
+      if (m.kind === 'bye') { bind({ kind: 'bye', sessionId: m.sessionId, now }); upsert(m.sessionId, (r) => ({ ...r, final: m.session, events: m.session.events })); }
+      if (m.kind === 'command_result' && pending.current.has(m.commandId)) {
+        const cmd = pending.current.get(m.commandId)!; pending.current.delete(m.commandId);
+        setLastResult(m.status === 'applied' ? `Orden «${cmd}» aplicada a ${m.sessionId}.` : `Orden «${cmd}» rechazada por ${m.sessionId}: ${m.reason}.`);
+      }
+      if (m.kind === 'export' && m.sessionId === bindingRef.current.boundId) {
+        downloadJson(`airport-hri-lab_${m.session.meta.participantCode}_${m.sessionId}.json`, m.session);
+      }
+    });
+    chan.current.post({ kind: 'hello' });
+    const iv = window.setInterval(() => tick((n) => n + 1), 1000);
+    return () => { chan.current?.close(); window.clearInterval(iv); };
+  }, []);
+
+  const boundId = binding.boundId;
+  const bound = boundId ? sessions[boundId] : undefined;
+  const snap = bound?.lastSnap ?? null;
+  const a = snap?.attempt;
+  const now = Date.now();
+  const connected = !!boundId && !binding.ended && now - binding.lastSeen <= STALE_MS;
+  const boundGone = !!boundId && !connected; // closed/reloaded (bye) or silent: its data must stay downloadable here
+  const ignored = activeIgnored(binding, now);
+  const archived = Object.values(sessions).filter((r) => r.sessionId !== boundId);
+  const cmd = (c: ModeratorCmd, note?: string) => {
+    if (!boundId || !a) return;
+    const commandId = crypto.randomUUID();
+    pending.current.set(commandId, c);
+    chan.current?.post({ kind: 'command', commandId, sessionId: boundId, attempt: a.attempt, cmd: c, note });
+  };
+  const visibleEvents = (bound?.events ?? []).filter((e) => showAll || !a || e.attempt === a.attempt);
+  const notice = snap && a ? arrivalNotice(a.status, snap.arrival) : null;
+  const timeOnTask = a && a.acceptedAt !== null ? (a.closedAt ?? snap!.t) - a.acceptedAt : null;
+  const center = useMemo(() => [PLAN.width / 2, 0, PLAN.height / 2] as [number, number, number], []);
+  const downloadArchived = (r: SessionRecord) => downloadJson(
+    `airport-hri-lab_${r.final?.meta.participantCode ?? 'unknown'}_${r.sessionId}${r.final ? '' : '_PARCIAL-solo-eventos'}.json`,
+    r.final ?? { schema: 'airport-hri-lab/partial-events@0.1', sessionId: r.sessionId, note: 'La ventana del pasajero se cerró sin entregar la sesión completa; solo contiene los eventos recibidos por la vista del investigador.', events: r.events },
+  );
+
+  return (
+    <div className="app researcher">
+      <div className="researcher-3d">
+        <Canvas dpr={[1, 2]} gl={{ antialias: true, preserveDrawingBuffer: true }}>
+          <color attach="background" args={['#eef1f4']} />
+          <OrthographicCamera makeDefault position={[center[0] + 60, 70, center[2] + 60]} zoom={9} near={-500} far={1000} />
+          <MapControls target={center} enableRotate={false} />
+          <Terminal plan={PLAN} showRoof={false} />
+          {snap && <RobotActor pose={() => ({ x: snapRef.current!.robot.position.x, y: snapRef.current!.robot.position.y, heading: snapRef.current!.robot.heading })} state={snap.robot.state} screen={snap.kiosk} counter={snap.attempt.guideRequestedFor ?? snap.attempt.selectedCounterId} />}
+          {snap && <PassengerAvatar pose={() => ({ x: snapRef.current!.passenger.position.x, y: snapRef.current!.passenger.position.y, heading: snapRef.current!.passenger.heading })} />}
+          {snap && snap.robot.path.length > 1 && <Line points={snap.robot.path.map((p) => [p.x, 0.05, p.y] as [number, number, number])} color="#2e9d57" lineWidth={3} dashed dashSize={0.8} gapSize={0.5} />}
+          <mesh position={[PLAN.start.position.x, 0.02, PLAN.start.position.y]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[PLAN.start.radius, 32]} /><meshBasicMaterial color="#e0663a" transparent opacity={0.5} /></mesh>
+        </Canvas>
+        <div className="researcher-badge">Vista del investigador · no mostrar al participante · isométrica</div>
+      </div>
+      <aside className="researcher-panel">
+        <p className={connected ? 'conn ok' : 'conn'} data-testid="conn" data-session={boundId ?? ''}>
+          {connected ? <>Conectado a la sesión <span className="session-tag" data-testid="bound-session">{boundId}</span></> : boundId ? (binding.ended ? <>Sesión <span className="session-tag">{boundId}</span> cerrada (ventana del pasajero cerrada o recargada)</> : <>Sesión <span className="session-tag">{boundId}</span> sin señal (ventana del pasajero oculta o detenida)</>) : 'Esperando a la vista del pasajero (abre la app sin ?view=researcher en otra ventana)'}
+        </p>
+        {boundGone && bound && <div className="notice" data-testid="session-closed" data-complete={bound.final ? 'yes' : 'no'}>
+          <p>{binding.ended
+            ? <>La ventana del pasajero se cerró. {bound.final ? 'Se recibió la sesión completa al cerrarse.' : 'No llegó la sesión completa; solo están los eventos recibidos.'}</>
+            : <>La ventana del pasajero no emite desde hace más de {STALE_MS / 1000} s. Puedes descargar lo recibido hasta ahora.</>}</p>
+          <button className="primary" data-testid="download-last-session" onClick={() => downloadArchived(bound)}>{bound.final ? 'Descargar la última sesión' : 'Descargar eventos recibidos (parcial)'}</button>
+        </div>}
+        {binding.switches.length > 0 && <p className="notice" data-testid="session-switch">Nueva sesión vinculada: {binding.switches.at(-1)!.to}. La anterior ({binding.switches.at(-1)!.from}) {binding.switches.at(-1)!.reason === 'closed' ? 'se cerró o recargó' : 'dejó de emitir'}; está en «Sesiones anteriores».</p>}
+        {ignored.length > 0 && <p className="warn" data-testid="ignored-sessions">Otra ventana de pasajero ({ignored.join(', ')}) está emitiendo y se ignora.</p>}
+        {snap && a && <>
+          <h2>Intento {a.attempt} · {a.taskId ?? 'sin tarea'} · objetivo {counterLabel(a.targetCounterId) || '—'}</h2>
+          <dl className="stats" data-testid="attempt-state" data-status={a.status} data-outcome={a.outcome ?? ''} data-attempt={a.attempt}>
+            <dt>Estado del intento</dt><dd>{a.status === 'not_started' ? 'sin empezar' : a.status === 'open' ? 'ABIERTO' : `cerrado · ${a.outcome}`}</dd>
+            <dt>Tiempo en tarea (sim.)</dt><dd>{fmt(timeOnTask)}</dd>
+            <dt>Último destino pedido</dt><dd>{counterLabel(a.guideRequestedFor) || '—'}</dd>
+            <dt>Errores · ayudas</dt><dd>{a.errors} · {a.helps}</dd>
+            <dt>Robot</dt><dd data-testid="robot-state">{snap.robot.state} · {snap.robot.speed.toFixed(2)} m/s · quedan {snap.robot.remaining.toFixed(1)} m · pantalla {snap.kiosk}</dd>
+            <dt>Pasajero</dt><dd data-testid="passenger-pos">({snap.passenger.position.x.toFixed(1)}, {snap.passenger.position.y.toFixed(1)}) · zona {snap.passenger.inZoneOf ?? '—'}</dd>
+            <dt>Robot ↔ pasajero</dt><dd data-testid="robot-passenger-distance">{snap.distances.robotToPassenger.toFixed(1)} m</dd>
+            <dt>Pasajero → zona objetivo</dt><dd>{snap.distances.passengerToTargetZone === null ? '—' : `${snap.distances.passengerToTargetZone.toFixed(1)} m`}</dd>
+          </dl>
+          {notice && <p className={notice.kind === 'dwelling' ? 'notice' : 'warn'} data-testid="arrival-notice" data-kind={notice.kind}>{notice.text}</p>}
+          <div className="mod-buttons">
+            <button onClick={() => cmd('help', 'moderator help')} disabled={!connected || a.status !== 'open'}>Marcar ayuda</button>
+            <button onClick={() => cmd('abandon')} disabled={!connected || a.status !== 'open'}>Marcar abandono</button>
+            <button onClick={() => cmd('reset')} disabled={!connected}>Reiniciar intento</button>
+            <button onClick={() => cmd('export')} disabled={!connected} className="primary">Exportar JSON</button>
+          </div>
+          {lastResult && <p className="meta" data-testid="command-result">{lastResult}</p>}
+          <p className="meta">Sesión {snap.meta.sessionId} · {snap.meta.participantCode} · {snap.meta.sessionType} · ×{snap.meta.simSpeed} · floorplan {snap.meta.floorplanHash.slice(0, 10)}… · app {snap.meta.appVersion}</p>
+        </>}
+        <MiniMap snap={snap} />
+        <h3>Eventos {a && !showAll ? `del intento ${a.attempt}` : 'de la sesión'}</h3>
+        <label className="filter"><input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /> Mostrar todos los intentos de la sesión</label>
+        <ol className="events" data-testid="events">
+          {visibleEvents.slice(-60).reverse().map((e) => <li key={e.seq}><code>{fmt(e.t_elapsed)}</code> <b className={`actor-${e.actor}`}>{e.type}</b> <span>{Object.keys(e.data).length ? JSON.stringify(e.data) : ''}</span></li>)}
+        </ol>
+        {archived.length > 0 && <>
+          <h3>Sesiones anteriores</h3>
+          <ul className="archive" data-testid="archived-sessions">
+            {archived.map((r) => <li key={r.sessionId}><span className="session-tag">{r.sessionId}</span> · {r.events.length} eventos · {r.final ? 'sesión completa' : 'parcial (solo eventos recibidos)'} <button onClick={() => downloadArchived(r)}>Descargar</button></li>)}
+          </ul>
+        </>}
+      </aside>
+    </div>
+  );
+}

@@ -18,13 +18,27 @@ Human-Robot Interaction & Usability Research Environment. Simulador web 3D para 
 | [docs/research/MODELING_PIPELINE_PROPOSAL.md](docs/research/MODELING_PIPELINE_PROPOSAL.md) | Propuesta de pipeline de modelado 3D (SVG→JSON, Blender, GLB, cámaras, benchmark) |
 | [docs/academic/](docs/academic/) | Contexto académico, registro de fuentes del equipo de investigación y plantilla de fichas |
 
-## Uso (bloque 1 de la Fase 1)
+## Arranque
+Requisitos: Node ≥ 23.6 y Google Chrome (las pruebas E2E usan el Chrome del sistema; no descargan navegadores).
 ```
 npm install --legacy-peer-deps   # npm 11.4 falla al resolver peers de vitest 5 sin esta opción
-npm run floorplan:build          # SVG -> JSON + inventario + plano SVG
-npm run typecheck && npm test    # tsc strict + vitest (20 pruebas)
+npm run dev                      # http://localhost:5173  → vista del pasajero
+                                 # http://localhost:5173/?view=researcher → vista del investigador (otra ventana)
 ```
-Fuente geométrica única: `floorplans/t4-p2-checkin.svg` (elaboración propia) → `src/data/floorplans/t4-p2-checkin.json` → escena, grid de navegación (`src/sim/nav`) y plano 2D (`docs/floorplans/`). Ejes: x este, y sur (hacia el vial); 1 unidad = 1 m.
+Para la sesión, abre las dos vistas en **ventanas distintas** del mismo navegador: la del pasajero ejecuta la simulación y la del investigador la observa mediante un canal local (`BroadcastChannel`, sin red). Solo puede haber **una** ventana de pasajero activa; una segunda muestra un aviso. Recargar la del pasajero empieza una sesión nueva: el investigador se vincula a ella y guarda la anterior en «Sesiones anteriores» (descargable). Si la ventana del pasajero se cierra, el investigador ofrece «Descargar la última sesión». Los tiempos exportados distinguen simulación (`t_elapsed`) y tiempo real (`t_real`); ver D-019.
+
+**Pasajero:** pulsa «Empezar», acércate al robot (ya está a 2,5 m), usa su pantalla: «Elegir mostrador» → «Mostrador A» → «Guíame», y síguelo. Controles: W/S o ↑/↓ avanzar, A/D o ←/→ girar, Q/E paso lateral, V para observar al robot sin moverte (vuelve con V). La pantalla del robot solo responde a menos de 4 m.
+**Investigador:** estado del intento, posiciones separadas de robot y pasajero (isométrica y mapa 2D), eventos, y botones «Marcar ayuda», «Marcar abandono», «Reiniciar intento» y «Exportar JSON».
+
+Parámetros de URL de la vista del pasajero: `task=T-A|T-B`, `participant=P-01`, `type=demo|pilot|study`, `speed=1..16` (solo pruebas: queda registrado y fuerza `sessionType=demo`).
+
+```
+npm run build && npm run preview # versión estática, sin red, como en el aula
+npm run typecheck && npm test    # tsc strict + vitest (66 pruebas)
+npm run e2e                      # Playwright sobre la build de producción (8 pruebas, capturas en docs/screenshots/)
+npm run floorplan:build          # SVG → JSON + inventario + plano 2D
+```
+Fuente geométrica única: `floorplans/t4-p2-checkin.svg` → `src/data/floorplans/t4-p2-checkin.json` → escena 3D, navegación y mapa 2D. Ejes del plano: x este, y sur; en 3D, y del plano → z.
 
 ## Estado
-Fase 0 cerrada (PR #1). Fase 1 · bloque 1 (sector P2 y navegación) entregado para revisión visual: [docs/phases/PHASE_1_BLOCK1_REPORT.md](docs/phases/PHASE_1_BLOCK1_REPORT.md).
+Fase 0 cerrada (PR #1). Fase 1 · bloque 1 cerrado (PR #2). Fase 1 · bloque 2 (primera misión jugable en 3D) entregado para prueba: [docs/phases/PHASE_1_BLOCK2_REPORT.md](docs/phases/PHASE_1_BLOCK2_REPORT.md).
