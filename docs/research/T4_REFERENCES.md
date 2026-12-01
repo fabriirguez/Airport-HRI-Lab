@@ -39,7 +39,7 @@ Lo que **no** se pretende reproducir: curvatura real de la cubierta (se aproxima
 - Dezeen 2025-01-12: fotografías de interior con pilares coloreados y techo de bambú.
 - ArchDaily: plantas Nivel 0, secciones, croquis de cubierta.
 - Metalocus "10 años T4" y Constructalia (cubierta de acero): detalles de módulos de cubierta.
-- Fotografías propias del usuario, si las hay, se añadirían a `assets/reference/` con nota de autoría.
+- Fotografías propias del usuario, si las hay, se añadirían a `assets/reference-private/` (solo local) con nota de autoría.
 
 ## 4. Preguntas para el equipo de investigación
 1. ¿Confirmáis Planta 2 (facturación) como escenario? Alternativa: Planta 1 (zona de embarque H/J/K) si el protocolo prioriza guiado a puertas.
