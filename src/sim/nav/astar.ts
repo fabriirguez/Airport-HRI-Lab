@@ -45,19 +45,31 @@ export function findPathCells(g: Grid, start: { c: number; r: number }, goal: { 
   return null;
 }
 
-/** Line of sight over free cells (supercover traversal); guarantees the inflated clearance along the segment. */
+/**
+ * Line of sight between two cell centres. Walks every cell whose interior the segment crosses (exact grid traversal in
+ * integer arithmetic). When the segment passes exactly through a cell corner it requires BOTH side cells to be free,
+ * which is the same no-corner-cutting rule that A* applies to diagonal steps. The test is symmetric:
+ * lineOfSight(a, b) === lineOfSight(b, a).
+ * Because every point of a free cell keeps `grid.guaranteedClearance` from obstacles (see buildGrid), a segment that
+ * passes this test keeps that clearance along its whole length, not only at its end points.
+ */
 export function lineOfSight(g: Grid, a: { c: number; r: number }, b: { c: number; r: number }): boolean {
-  let x0 = a.c, y0 = a.r;
-  const x1 = b.c, y1 = b.r;
-  const dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
-  let err = dx - dy;
-  while (true) {
-    if (!isFree(g, x0, y0)) return false;
-    if (x0 === x1 && y0 === y1) return true;
-    const e2 = 2 * err;
-    if (e2 > -dy) { if (!isFree(g, x0 + sx, y0)) return false; err -= dy; x0 += sx; }
-    if (e2 < dx) { if (!isFree(g, x0, y0 + sy)) return false; err += dx; y0 += sy; }
+  const dx = b.c - a.c, dy = b.r - a.r;
+  const sx = Math.sign(dx), sy = Math.sign(dy), adx = Math.abs(dx), ady = Math.abs(dy);
+  let c = a.c, r = a.r, ix = 0, iy = 0;
+  if (!isFree(g, c, r)) return false;
+  while (ix < adx || iy < ady) {
+    // next vertical boundary at t = (ix + 0.5) / adx, next horizontal one at t = (iy + 0.5) / ady; compare without division
+    const tx = (2 * ix + 1) * ady, ty = (2 * iy + 1) * adx;
+    if (tx < ty) { c += sx; ix++; }
+    else if (tx > ty) { r += sy; iy++; }
+    else {
+      if (!isFree(g, c + sx, r) || !isFree(g, c, r + sy)) return false; // exact corner: no corner cutting
+      c += sx; r += sy; ix++; iy++;
+    }
+    if (!isFree(g, c, r)) return false;
   }
+  return true;
 }
 
 /** String-pulling smoothing that only keeps segments with full line of sight (clearance preserved). */

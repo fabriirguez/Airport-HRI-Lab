@@ -9,7 +9,18 @@ import { shapeCentroid, distPointShape } from '../../src/sim/world/geometry.ts';
 const plan: FloorPlan = floorPlanSchema.parse(JSON.parse(readFileSync('src/data/floorplans/t4-p2-checkin.json', 'utf8')));
 const scenario = scenarioSchema.parse(JSON.parse(readFileSync('src/data/scenarios/t4-p2-checkin.scenario.json', 'utf8')));
 const grid = buildGrid(plan, DEFAULT_NAV_PARAMS);
-const INFL = DEFAULT_NAV_PARAMS.footprintRadius + DEFAULT_NAV_PARAMS.clearance;
+const INFL = grid.inflation; // clearance of free cell centres
+const BODY = DEFAULT_NAV_PARAMS.footprintRadius + DEFAULT_NAV_PARAMS.clearance; // guaranteed along whole segments
+
+/** Samples every segment of a polyline every `step` metres (end points included). */
+function samples(points: Array<{ x: number; y: number }>, step = 0.02): Array<{ x: number; y: number }> {
+  const out: Array<{ x: number; y: number }> = [];
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1]!, b = points[i]!, n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / step));
+    for (let k = 0; k <= n; k++) out.push({ x: a.x + ((b.x - a.x) * k) / n, y: a.y + ((b.y - a.y) * k) / n });
+  }
+  return out;
+}
 
 describe('sector coverage: inventory <-> navigation grid (M-18, F1-15)', () => {
   it('every physical obstacle of the inventory blocks the grid at its centroid', () => {
@@ -56,6 +67,22 @@ describe('routes from START-1 (M-16 clearance, example route)', () => {
       const d0 = Math.hypot(d.waitZone.robotStop.x - plan.start.position.x, d.waitZone.robotStop.y - plan.start.position.y);
       expect(path!.length).toBeGreaterThanOrEqual(d0 - 1e-6);
     }
+  });
+  it('keeps robot radius + clearance along every smoothed segment, not only at the vertices (sampled every 2 cm)', () => {
+    const fp = plan.elements.find((e) => e.type === 'footprint')!.shape;
+    for (const d of resolveDestinations(plan, { ...scenario, destinations: [...scenario.destinations, { counterId: 'CK-C', label: {} }] })) {
+      const path = findPath(grid, plan.start.position, d.waitZone.robotStop)!;
+      let minObs = Infinity;
+      for (const p of samples(path.points)) {
+        for (const o of obstacles(plan)) minObs = Math.min(minObs, distPointShape(p, o.shape));
+        if (fp.kind === 'rect') expect(Math.min(p.x - fp.x, fp.x + fp.w - p.x, p.y - fp.y, fp.y + fp.h - p.y)).toBeGreaterThanOrEqual(BODY - 1e-9);
+      }
+      expect(minObs, `min clearance on route to ${d.counterId}`).toBeGreaterThanOrEqual(BODY - 1e-9);
+    }
+  });
+  it('the unsmoothed A* path also keeps the clearance along its diagonal steps', () => {
+    const path = findPath(grid, plan.start.position, plan.waitZones[0]!.robotStop, false)!;
+    for (const p of samples(path.points)) for (const o of obstacles(plan)) expect(distPointShape(p, o.shape)).toBeGreaterThanOrEqual(BODY - 1e-9);
   });
   it('is deterministic', () => {
     const a = findPath(grid, plan.start.position, plan.waitZones[0]!.robotStop)!;

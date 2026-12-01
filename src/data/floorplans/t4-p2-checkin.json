@@ -727,7 +727,7 @@
         "h": 60
       },
       "label": {
-        "es": "Sector de facturación P2 (recorte)"
+        "es": "Sección didáctica inspirada en la disposición relativa de T4-P2"
       },
       "attrs": {},
       "sources": [
@@ -911,7 +911,8 @@
         "T-12"
       ],
       "assumptions": [
-        "D-014"
+        "D-014",
+        "D-017"
       ],
       "provenance": "mixed"
     },
@@ -933,7 +934,8 @@
         "T-12"
       ],
       "assumptions": [
-        "D-014"
+        "D-014",
+        "D-017"
       ],
       "provenance": "mixed"
     },
@@ -955,7 +957,8 @@
         "T-12"
       ],
       "assumptions": [
-        "D-014"
+        "D-014",
+        "D-017"
       ],
       "provenance": "mixed"
     },
@@ -977,7 +980,8 @@
         "T-12"
       ],
       "assumptions": [
-        "D-014"
+        "D-014",
+        "D-017"
       ],
       "provenance": "mixed"
     },
@@ -1285,5 +1289,5 @@
     },
     "radius": 1
   },
-  "floorplanHash": "aea5d59ce1f80aa68847cbaee926e333d7d83d826630314f80024d2148f820cc"
+  "floorplanHash": "5712fcae0f63215eca66ceebb52748dd6e9d398ccc2e2df53b229134f021fab8"
 }

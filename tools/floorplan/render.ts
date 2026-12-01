@@ -25,8 +25,8 @@ export function renderPlan(plan: FloorPlan, scenarioJson: unknown, destinationId
   const out: string[] = [];
   out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W + 2 * PAD + LEG}" height="${H + 2 * PAD + 70}" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11">`);
   out.push(`<rect width="100%" height="100%" fill="#ffffff"/>`);
-  out.push(`<text x="${PAD}" y="16" font-size="15" font-weight="700">Airport HRI Lab · Sector de facturación T4-P2 (elaboración propia, esquemático) · floorplan ${plan.id} v${plan.version}</text>`);
-  out.push(`<text x="${PAD}" y="32" fill="#555">Prototipo académico · escenario hipotético T4-P2 · todas las cotas son supuestos (D-014) · hash ${plan.floorplanHash.slice(0, 12)}…</text>`);
+  out.push(`<text x="${PAD}" y="16" font-size="15" font-weight="700">Airport HRI Lab · Sección didáctica inspirada en la disposición relativa de T4-P2 · elaboración propia · ${plan.id} v${plan.version}</text>`);
+  out.push(`<text x="${PAD}" y="32" fill="#555">Prototipo académico · escenario hipotético · no es un recorte de plano: I1–I4 son una selección representativa (D-017) · todas las cotas son supuestos (D-014) · hash ${plan.floorplanHash.slice(0, 12)}…</text>`);
   out.push(`<g transform="translate(${PAD},${PAD + 24})">`);
   // blocked cells (inflated by robot radius + clearance)
   out.push(`<g fill="#f4b6b6" opacity="0.55">`);
@@ -80,7 +80,7 @@ export function renderPlan(plan: FloorPlan, scenarioJson: unknown, destinationId
     [FILL.glass, 'Fachada acristalada', '#333'],
     [FILL.wall, 'Límite / franja de seguridad', '#333'],
     [FILL.blocked, 'Obstáculo didáctico (carros, asientos, barrera)', '#333'],
-    ['#f4b6b6', `Celdas no transitables (inflado ${grid.inflation.toFixed(3)} m = radio ${DEFAULT_NAV_PARAMS.footprintRadius} + holgura ${DEFAULT_NAV_PARAMS.clearance})`, 'none'],
+    ['#f4b6b6', `No transitable: inflado ${grid.inflation.toFixed(2)} m (radio, holgura y margen de celda)`, 'none'],
     ['rgba(76,175,80,0.5)', 'Zona de espera del pasajero (r 1,5 m, supuesto)', '#4caf50'],
     ['#e53935', 'Parada del robot y ruta A* suavizada', 'none'],
   ];

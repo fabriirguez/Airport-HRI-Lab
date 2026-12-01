@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Airport HRI Lab · Sector de facturación, T4 Madrid-Barajas, Planta 2 · ELABORACIÓN PROPIA (esquemática).
+  Airport HRI Lab · SECCIÓN DIDÁCTICA INSPIRADA EN LA DISPOSICIÓN RELATIVA DE T4-P2 · ELABORACIÓN PROPIA (esquemática).
+  No es un recorte de ningún plano: las islas I1–I4 son una selección representativa de la fila de islas de facturación
+  que muestra T-12 (p. 14), sin correspondencia isla a isla ni calibración de escala (D-017).
   Unidades: 1 unidad SVG = 1 metro. Origen arriba-izquierda. x crece hacia el este; y crece hacia el vial/fachada (sur).
   Procedencia obligatoria por elemento: data-source (ID de SOURCE_REGISTER: posición relativa documentada)
   y/o data-assumption (ID de DECISIONS: dimensión o ubicación didáctica). El compilador rechaza elementos sin ninguna.
@@ -16,7 +18,7 @@
 
   <!-- Sector delimitado: rectángulo de 84 × 60 m del vestíbulo de facturación (dimensión supuesta; forma rectangular y posición relativa según T-12) -->
   <g id="footprint">
-    <rect id="SECTOR" x="0" y="0" width="84" height="60" data-source="T-12 T-02" data-assumption="D-014" data-label-es="Sector de facturación P2 (recorte)"/>
+    <rect id="SECTOR" x="0" y="0" width="84" height="60" data-source="T-12 T-02" data-assumption="D-014" data-label-es="Sección didáctica inspirada en la disposición relativa de T4-P2"/>
   </g>
 
   <!-- Franja del control de seguridad al fondo (norte) del vestíbulo: no transitable para el robot -->
@@ -54,7 +56,7 @@
 
   <!-- Islas de facturación: cuatro islas de 5 × 28 m perpendiculares a la fachada, paso 18 m (posición relativa T-12; cotas supuestas).
        Todas son geometría física y bloquean la navegación, sean o no destino. -->
-  <g id="islands" data-source="T-12" data-assumption="D-014">
+  <g id="islands" data-source="T-12" data-assumption="D-014 D-017">
     <rect id="I1" x="12.5" y="14" width="5" height="28" data-label-es="Isla 1"/>
     <rect id="I2" x="30.5" y="14" width="5" height="28" data-label-es="Isla 2"/>
     <rect id="I3" x="48.5" y="14" width="5" height="28" data-label-es="Isla 3"/>

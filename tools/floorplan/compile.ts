@@ -93,6 +93,7 @@ function renderInventory(plan: FloorPlan): string {
   return [
     `# Inventario del floorplan \`${plan.id}\` (v${plan.version})`, '',
     `Generado por \`tools/floorplan/compile.ts\` a partir de \`floorplans/${plan.id}.svg\`. Hash: \`${plan.floorplanHash}\`. Sector: ${plan.width} × ${plan.height} m (cota supuesta). Celda del grid: ${plan.cellSize} m.`, '',
+    '**Sección didáctica inspirada en la disposición relativa de T4-P2.** No es un recorte de un plano: las islas I1–I4 son una selección representativa de la fila de islas de T-12 (p. 14), sin correspondencia isla a isla ni calibración de escala (D-017).', '',
     'Procedencia: **documented-relative** = posición relativa tomada de una fuente (ID en SOURCE_REGISTER); **didactic** = dimensión o ubicación decidida por el equipo (ID en DECISIONS); **mixed** = posición relativa documentada con cotas supuestas.', '',
     `## Elementos (${plan.elements.length})`, '',
     '| ID | Tipo | Geometría | Etiqueta | Procedencia | Fuentes | Supuestos | Bloquea navegación |', '|---|---|---|---|---|---|---|---|', ...rows, '',

@@ -7,7 +7,13 @@ export interface NavParams { footprintRadius: number; clearance: number }
 export const DEFAULT_NAV_PARAMS: NavParams = { footprintRadius: 0.275, clearance: 0.15 }; // SIMULATION ASSUMPTIONS (D-005)
 
 export interface Grid {
-  cols: number; rows: number; cellSize: number; inflation: number;
+  cols: number; rows: number; cellSize: number;
+  /** Distance from a free cell centre to any obstacle: footprintRadius + clearance + discretisationMargin. */
+  inflation: number;
+  /** Guaranteed distance from ANY point of a free cell (not only its centre) to any obstacle: footprintRadius + clearance. */
+  guaranteedClearance: number;
+  /** Half the cell diagonal: the farthest a point of a cell can be from its centre. */
+  discretisationMargin: number;
   blocked: Uint8Array; // 1 = not traversable
   /** id of the element that blocks the cell (first writer wins); '' when free; 'footprint' when outside */
   blockedBy: string[];
@@ -19,8 +25,13 @@ export const isFree = (g: Grid, c: number, r: number): boolean => inBounds(g, c,
 
 export function buildGrid(plan: FloorPlan, params: NavParams = DEFAULT_NAV_PARAMS, cellSize = plan.cellSize): Grid {
   const cols = Math.ceil(plan.width / cellSize), rows = Math.ceil(plan.height / cellSize);
-  const inflation = params.footprintRadius + params.clearance;
-  const g: Grid = { cols, rows, cellSize, inflation, blocked: new Uint8Array(cols * rows), blockedBy: new Array(cols * rows).fill('') };
+  // A free cell centre keeps `inflation` from every obstacle. Any point of that cell is at most half a diagonal away from
+  // its centre, so every point of a free cell keeps footprintRadius + clearance. Paths whose segments only cross free
+  // cells therefore keep the robot body at least `clearance` away from obstacles along the whole segment.
+  const discretisationMargin = (cellSize * Math.SQRT2) / 2;
+  const guaranteedClearance = params.footprintRadius + params.clearance;
+  const inflation = guaranteedClearance + discretisationMargin;
+  const g: Grid = { cols, rows, cellSize, inflation, guaranteedClearance, discretisationMargin, blocked: new Uint8Array(cols * rows), blockedBy: new Array(cols * rows).fill('') };
   const fp = footprint(plan);
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const p = cellCenter(g, c, r);

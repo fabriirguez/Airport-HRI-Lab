@@ -1,6 +1,8 @@
 # Inventario del floorplan `t4-p2-checkin` (v1)
 
-Generado por `tools/floorplan/compile.ts` a partir de `floorplans/t4-p2-checkin.svg`. Hash: `aea5d59ce1f80aa68847cbaee926e333d7d83d826630314f80024d2148f820cc`. Sector: 84 × 60 m (cota supuesta). Celda del grid: 0.25 m.
+Generado por `tools/floorplan/compile.ts` a partir de `floorplans/t4-p2-checkin.svg`. Hash: `5712fcae0f63215eca66ceebb52748dd6e9d398ccc2e2df53b229134f021fab8`. Sector: 84 × 60 m (cota supuesta). Celda del grid: 0.25 m.
+
+**Sección didáctica inspirada en la disposición relativa de T4-P2.** No es un recorte de un plano: las islas I1–I4 son una selección representativa de la fila de islas de T-12 (p. 14), sin correspondencia isla a isla ni calibración de escala (D-017).
 
 Procedencia: **documented-relative** = posición relativa tomada de una fuente (ID en SOURCE_REGISTER); **didactic** = dimensión o ubicación decidida por el equipo (ID en DECISIONS); **mixed** = posición relativa documentada con cotas supuestas.
 
@@ -44,7 +46,7 @@ Procedencia: **documented-relative** = posición relativa tomada de una fuente (
 | CK-A | counter | rect 0.50 × 4.00 m @ (30.50, 20.00) | Mostrador A | didactic | — | D-014 | sí |
 | CK-B | counter | rect 0.50 × 4.00 m @ (53.00, 34.00) | Mostrador B | didactic | — | D-014 | sí |
 | CK-C | counter | rect 0.50 × 4.00 m @ (66.50, 16.00) | Mostrador C | didactic | — | D-014 | sí |
-| SECTOR | footprint | rect 84.00 × 60.00 m @ (0.00, 0.00) | Sector de facturación P2 (recorte) | mixed | T-12 T-02 | D-014 | no |
+| SECTOR | footprint | rect 84.00 × 60.00 m @ (0.00, 0.00) | Sección didáctica inspirada en la disposición relativa de T4-P2 | mixed | T-12 T-02 | D-014 | no |
 | G-1 | glass | rect 10.00 × 3.00 m @ (0.00, 57.00) | Fachada acristalada | mixed | T-12 | D-014 | sí |
 | G-2 | glass | rect 26.00 × 3.00 m @ (14.00, 57.00) | Fachada acristalada | mixed | T-12 | D-014 | sí |
 | G-3 | glass | rect 26.00 × 3.00 m @ (44.00, 57.00) | Fachada acristalada | mixed | T-12 | D-014 | sí |
@@ -52,10 +54,10 @@ Procedencia: **documented-relative** = posición relativa tomada de una fuente (
 | G-DOOR-1 | glass | rect 4.00 × 0.50 m @ (10.00, 59.50) | Acceso A-1 (umbral) | mixed | T-12 | D-014 | sí |
 | G-DOOR-2 | glass | rect 4.00 × 0.50 m @ (40.00, 59.50) | Acceso A-2 (umbral) | mixed | T-12 | D-014 | sí |
 | G-DOOR-3 | glass | rect 4.00 × 0.50 m @ (70.00, 59.50) | Acceso A-3 (umbral) | mixed | T-12 | D-014 | sí |
-| I1 | island | rect 5.00 × 28.00 m @ (12.50, 14.00) | Isla 1 | mixed | T-12 | D-014 | sí |
-| I2 | island | rect 5.00 × 28.00 m @ (30.50, 14.00) | Isla 2 | mixed | T-12 | D-014 | sí |
-| I3 | island | rect 5.00 × 28.00 m @ (48.50, 14.00) | Isla 3 | mixed | T-12 | D-014 | sí |
-| I4 | island | rect 5.00 × 28.00 m @ (66.50, 14.00) | Isla 4 | mixed | T-12 | D-014 | sí |
+| I1 | island | rect 5.00 × 28.00 m @ (12.50, 14.00) | Isla 1 | mixed | T-12 | D-014 D-017 | sí |
+| I2 | island | rect 5.00 × 28.00 m @ (30.50, 14.00) | Isla 2 | mixed | T-12 | D-014 D-017 | sí |
+| I3 | island | rect 5.00 × 28.00 m @ (48.50, 14.00) | Isla 3 | mixed | T-12 | D-014 D-017 | sí |
+| I4 | island | rect 5.00 × 28.00 m @ (66.50, 14.00) | Isla 4 | mixed | T-12 | D-014 D-017 | sí |
 | POI-INFO-1 | poi | circle r 1.00 m @ (42.00, 50.00) | Punto de información (hito visible) | mixed | T-02 | D-014 | sí |
 | POI-SECURITY-1 | poi | circle r 0.50 m @ (42.00, 4.00) | Acceso al control de seguridad | mixed | T-12 | D-014 | no |
 | START-1 | start | circle r 1.00 m @ (21.00, 55.00) | Inicio | didactic | — | D-014 | no |

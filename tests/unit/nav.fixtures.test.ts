@@ -4,8 +4,8 @@ import { compileFloorplan } from '../../tools/floorplan/compile.ts';
 import { buildGrid, DEFAULT_NAV_PARAMS, toCell, isFree } from '../../src/sim/nav/grid.ts';
 import { findPath } from '../../src/sim/nav/astar.ts';
 
-const robotWidth = DEFAULT_NAV_PARAMS.footprintRadius * 2; // 0.55 m
-const needed = robotWidth + 2 * DEFAULT_NAV_PARAMS.clearance; // 0.85 m incl. clearance both sides
+const robotWidth = DEFAULT_NAV_PARAMS.footprintRadius * 2; // 0.55 m (supuesto D-005)
+const needed = robotWidth + 2 * DEFAULT_NAV_PARAMS.clearance; // 0.85 m: body + clearance on both sides (the grid adds a discretisation margin on top)
 
 /** 20 × 10 m room; a wall across the middle leaves a vertical gap of `gap` metres at x=10. */
 function corridorSvg(gap: number): string {
