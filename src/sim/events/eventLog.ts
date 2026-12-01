@@ -25,9 +25,10 @@ export class EventLog {
   constructor(clocks: Partial<Clocks> = {}) {
     this.clocks = { wall: clocks.wall ?? (() => new Date().toISOString()), real: clocks.real ?? defaultReal, attempt: clocks.attempt ?? (() => 1) };
   }
-  push(t_elapsed: number, actor: Actor, type: string, data: Record<string, unknown> = {}): SimEvent {
+  /** `t_real` may be passed when the caller already read the real clock (so data and stamp use the same reading). */
+  push(t_elapsed: number, actor: Actor, type: string, data: Record<string, unknown> = {}, t_real?: number): SimEvent {
     if (!type.startsWith(`${actor}.`)) throw new Error(`event type ${type} does not match actor ${actor}`);
-    const e: SimEvent = { seq: this.items.length + 1, attempt: this.clocks.attempt(), t_elapsed: Math.round(t_elapsed), t_real: Math.round(this.clocks.real()), t_wall: this.clocks.wall(), actor, type, data };
+    const e: SimEvent = { seq: this.items.length + 1, attempt: this.clocks.attempt(), t_elapsed: Math.round(t_elapsed), t_real: Math.round(t_real ?? this.clocks.real()), t_wall: this.clocks.wall(), actor, type, data };
     this.items.push(e);
     for (const l of this.listeners) l(e);
     return e;

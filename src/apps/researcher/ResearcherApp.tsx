@@ -7,7 +7,8 @@ import { PLAN } from '../../data/mission.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
 import { openChannel, downloadJson, type ChannelMsg, type ModeratorCmd } from '../shared/channel.ts';
-import { bindingReducer, initialBinding, activeIgnored, type Binding } from '../shared/session.ts';
+import { bindingReducer, initialBinding, activeIgnored, STALE_MS, type Binding } from '../shared/session.ts';
+import { arrivalNotice } from '../shared/arrivalNotice.ts';
 import type { Snapshot, ExportedSession } from '../../sim/mission/mission.ts';
 import type { SimEvent } from '../../sim/events/eventLog.ts';
 import { counterLabel } from '../shared/kioskCopy.ts';
@@ -77,7 +78,8 @@ export function ResearcherApp() {
   const snap = bound?.lastSnap ?? null;
   const a = snap?.attempt;
   const now = Date.now();
-  const connected = !!boundId && !binding.ended && now - binding.lastSeen < 2000;
+  const connected = !!boundId && !binding.ended && now - binding.lastSeen <= STALE_MS;
+  const boundGone = !!boundId && !connected; // closed/reloaded (bye) or silent: its data must stay downloadable here
   const ignored = activeIgnored(binding, now);
   const archived = Object.values(sessions).filter((r) => r.sessionId !== boundId);
   const cmd = (c: ModeratorCmd, note?: string) => {
@@ -87,7 +89,7 @@ export function ResearcherApp() {
     chan.current?.post({ kind: 'command', commandId, sessionId: boundId, attempt: a.attempt, cmd: c, note });
   };
   const visibleEvents = (bound?.events ?? []).filter((e) => showAll || !a || e.attempt === a.attempt);
-  const robotArrived = snap?.robot.state === 'arrived';
+  const notice = snap && a ? arrivalNotice(a.status, snap.arrival) : null;
   const timeOnTask = a && a.acceptedAt !== null ? (a.closedAt ?? snap!.t) - a.acceptedAt : null;
   const center = useMemo(() => [PLAN.width / 2, 0, PLAN.height / 2] as [number, number, number], []);
   const downloadArchived = (r: SessionRecord) => downloadJson(
@@ -112,8 +114,14 @@ export function ResearcherApp() {
       </div>
       <aside className="researcher-panel">
         <p className={connected ? 'conn ok' : 'conn'} data-testid="conn" data-session={boundId ?? ''}>
-          {connected ? <>Conectado a la sesión <span className="session-tag" data-testid="bound-session">{boundId}</span></> : boundId ? <>Sesión <span className="session-tag">{boundId}</span> sin señal (ventana del pasajero cerrada u oculta)</> : 'Esperando a la vista del pasajero (abre la app sin ?view=researcher en otra ventana)'}
+          {connected ? <>Conectado a la sesión <span className="session-tag" data-testid="bound-session">{boundId}</span></> : boundId ? (binding.ended ? <>Sesión <span className="session-tag">{boundId}</span> cerrada (ventana del pasajero cerrada o recargada)</> : <>Sesión <span className="session-tag">{boundId}</span> sin señal (ventana del pasajero oculta o detenida)</>) : 'Esperando a la vista del pasajero (abre la app sin ?view=researcher en otra ventana)'}
         </p>
+        {boundGone && bound && <div className="notice" data-testid="session-closed" data-complete={bound.final ? 'yes' : 'no'}>
+          <p>{binding.ended
+            ? <>La ventana del pasajero se cerró. {bound.final ? 'Se recibió la sesión completa al cerrarse.' : 'No llegó la sesión completa; solo están los eventos recibidos.'}</>
+            : <>La ventana del pasajero no emite desde hace más de {STALE_MS / 1000} s. Puedes descargar lo recibido hasta ahora.</>}</p>
+          <button className="primary" data-testid="download-last-session" onClick={() => downloadArchived(bound)}>{bound.final ? 'Descargar la última sesión' : 'Descargar eventos recibidos (parcial)'}</button>
+        </div>}
         {binding.switches.length > 0 && <p className="notice" data-testid="session-switch">Nueva sesión vinculada: {binding.switches.at(-1)!.to}. La anterior ({binding.switches.at(-1)!.from}) {binding.switches.at(-1)!.reason === 'closed' ? 'se cerró o recargó' : 'dejó de emitir'}; está en «Sesiones anteriores».</p>}
         {ignored.length > 0 && <p className="warn" data-testid="ignored-sessions">Otra ventana de pasajero ({ignored.join(', ')}) está emitiendo y se ignora.</p>}
         {snap && a && <>
@@ -128,7 +136,7 @@ export function ResearcherApp() {
             <dt>Robot ↔ pasajero</dt><dd data-testid="robot-passenger-distance">{snap.distances.robotToPassenger.toFixed(1)} m</dd>
             <dt>Pasajero → zona objetivo</dt><dd>{snap.distances.passengerToTargetZone === null ? '—' : `${snap.distances.passengerToTargetZone.toFixed(1)} m`}</dd>
           </dl>
-          {robotArrived && a.status === 'open' && <p className="warn" data-testid="robot-arrived-open">El robot ha llegado; el pasajero no está en la zona. El intento sigue abierto.</p>}
+          {notice && <p className={notice.kind === 'dwelling' ? 'notice' : 'warn'} data-testid="arrival-notice" data-kind={notice.kind}>{notice.text}</p>}
           <div className="mod-buttons">
             <button onClick={() => cmd('help', 'moderator help')} disabled={!connected || a.status !== 'open'}>Marcar ayuda</button>
             <button onClick={() => cmd('abandon')} disabled={!connected || a.status !== 'open'}>Marcar abandono</button>

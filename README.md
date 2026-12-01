@@ -25,7 +25,7 @@ npm install --legacy-peer-deps   # npm 11.4 falla al resolver peers de vitest 5 
 npm run dev                      # http://localhost:5173  → vista del pasajero
                                  # http://localhost:5173/?view=researcher → vista del investigador (otra ventana)
 ```
-Para la sesión, abre las dos vistas en **ventanas distintas** del mismo navegador: la del pasajero ejecuta la simulación y la del investigador la observa mediante un canal local (`BroadcastChannel`, sin red). Solo puede haber **una** ventana de pasajero activa; una segunda muestra un aviso. Recargar la del pasajero empieza una sesión nueva: el investigador se vincula a ella y guarda la anterior en «Sesiones anteriores» (descargable). Los tiempos exportados distinguen simulación (`t_elapsed`) y tiempo real (`t_real`); ver D-019.
+Para la sesión, abre las dos vistas en **ventanas distintas** del mismo navegador: la del pasajero ejecuta la simulación y la del investigador la observa mediante un canal local (`BroadcastChannel`, sin red). Solo puede haber **una** ventana de pasajero activa; una segunda muestra un aviso. Recargar la del pasajero empieza una sesión nueva: el investigador se vincula a ella y guarda la anterior en «Sesiones anteriores» (descargable). Si la ventana del pasajero se cierra, el investigador ofrece «Descargar la última sesión». Los tiempos exportados distinguen simulación (`t_elapsed`) y tiempo real (`t_real`); ver D-019.
 
 **Pasajero:** pulsa «Empezar», acércate al robot (ya está a 2,5 m), usa su pantalla: «Elegir mostrador» → «Mostrador A» → «Guíame», y síguelo. Controles: W/S o ↑/↓ avanzar, A/D o ←/→ girar, Q/E paso lateral, V para observar al robot sin moverte (vuelve con V). La pantalla del robot solo responde a menos de 4 m.
 **Investigador:** estado del intento, posiciones separadas de robot y pasajero (isométrica y mapa 2D), eventos, y botones «Marcar ayuda», «Marcar abandono», «Reiniciar intento» y «Exportar JSON».
@@ -34,8 +34,8 @@ Parámetros de URL de la vista del pasajero: `task=T-A|T-B`, `participant=P-01`,
 
 ```
 npm run build && npm run preview # versión estática, sin red, como en el aula
-npm run typecheck && npm test    # tsc strict + vitest (58 pruebas)
-npm run e2e                      # Playwright sobre la build de producción (7 pruebas, capturas en docs/screenshots/)
+npm run typecheck && npm test    # tsc strict + vitest (66 pruebas)
+npm run e2e                      # Playwright sobre la build de producción (8 pruebas, capturas en docs/screenshots/)
 npm run floorplan:build          # SVG → JSON + inventario + plano 2D
 ```
 Fuente geométrica única: `floorplans/t4-p2-checkin.svg` → `src/data/floorplans/t4-p2-checkin.json` → escena 3D, navegación y mapa 2D. Ejes del plano: x este, y sur; en 3D, y del plano → z.

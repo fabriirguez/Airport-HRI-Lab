@@ -24,11 +24,12 @@ async function startGuideTo(page: Page, label: 'Mostrador A' | 'Mostrador B', sh
 }
 
 /** Follows the robot with the NORMAL keyboard controls (W + A/D), reading positions only to decide which key to press. */
-async function followRobotWithKeyboard(page: Page, finalTarget: Vec, timeoutMs = 120_000) {
+async function followRobotWithKeyboard(page: Page, finalTarget: Vec, onTick?: (s: Snap) => Promise<void>, timeoutMs = 120_000) {
   const t0 = Date.now(); let k = 1; let pathSeen: Vec[] = [];
   while (Date.now() - t0 < timeoutMs) {
     const s = await snapshot(page);
     if (s.attempt.status === 'closed') return s;
+    await onTick?.(s);
     if (s.robot.path.length > 1) pathSeen = s.robot.path;
     const P = s.passenger.position, R = s.robot.position, arrived = s.robot.state === 'arrived';
     while (k < pathSeen.length && Math.hypot(pathSeen[k]!.x - P.x, pathSeen[k]!.y - P.y) < 0.8) k++;
@@ -75,8 +76,18 @@ test('full route with normal controls at ×1: Empezar → guide to A → follow 
   const sessionId = (await snapshot(page)).meta.sessionId;
   await expect(researcher.getByTestId('bound-session')).toHaveText(sessionId);
   await startGuideTo(page, 'Mostrador A');
-  const end = await followRobotWithKeyboard(page, ZONE_A);
+  // record what the researcher notice says while the passenger walks and while it waits inside the zone
+  const seen: Array<{ kind: string; text: string; inZone: string | null }> = [];
+  const end = await followRobotWithKeyboard(page, ZONE_A, async (s) => {
+    if (s.passenger.inZoneOf !== 'CK-A') return; // sample the researcher notice only during the dwell (one cheap query)
+    const n = await researcher.evaluate(() => { const el = document.querySelector<HTMLElement>('[data-testid="arrival-notice"]'); return el ? { kind: el.dataset['kind'] ?? '', text: el.textContent ?? '' } : null; });
+    if (n) seen.push({ ...n, inZone: s.passenger.inZoneOf });
+  });
   expect(end.attempt).toMatchObject({ status: 'closed', outcome: 'success_independent', errors: 0, helps: 0 });
+  const dwell = seen.filter((x) => x.kind === 'dwelling');
+  expect(dwell.length, `notices seen: ${JSON.stringify(seen.map((x) => x.kind))}`).toBeGreaterThan(0);
+  expect(dwell[0]!.text).toMatch(/zona del Mostrador A .*Lleva \d+,\d s de los 3,0 s de espera; faltan \d+,\d s/);
+  await expect(researcher.getByTestId('arrival-notice')).toHaveCount(0); // closed attempt: no open-attempt notice
   await page.screenshot({ path: 'docs/screenshots/b2-passenger-full-route-at-counter-A.png' });
   await expect(researcher.getByTestId('attempt-state')).toHaveAttribute('data-outcome', 'success_independent');
   const [download] = await Promise.all([researcher.waitForEvent('download'), researcher.getByRole('button', { name: 'Exportar JSON' }).click()]);
@@ -133,6 +144,31 @@ test('one passenger session per researcher: a second passenger window is blocked
   await researcher.screenshot({ path: 'docs/screenshots/b2-researcher-session-switch.png' });
 });
 
+test('closing the passenger window: the researcher can download that last session without opening another window', async ({ context }) => {
+  const researcher = await context.newPage(); await researcher.goto('/?view=researcher');
+  const page = await context.newPage(); await page.goto('/?speed=8'); await ready(page);
+  const sessionId = (await snapshot(page)).meta.sessionId;
+  await expect(researcher.getByTestId('bound-session')).toHaveText(sessionId, { timeout: 15_000 });
+  await startGuideTo(page, 'Mostrador A');
+  await expect.poll(async () => (await snapshot(page)).robot.state, { timeout: 60_000 }).toBe('arrived');
+  await page.close({ runBeforeUnload: true }); // fires pagehide → the full session is handed to the researcher
+  const closed = researcher.getByTestId('session-closed');
+  await expect(closed).toBeVisible({ timeout: 10_000 });
+  await expect(closed).toHaveAttribute('data-complete', 'yes');
+  await expect(closed).toContainText('La ventana del pasajero se cerró');
+  await expect(researcher.getByTestId('archived-sessions')).toHaveCount(0); // no other window was opened
+  const [download] = await Promise.all([researcher.waitForEvent('download'), researcher.getByTestId('download-last-session').click()]);
+  expect(download.suggestedFilename()).toContain(sessionId);
+  expect(download.suggestedFilename()).not.toContain('PARCIAL');
+  const session = JSON.parse(readFileSync((await download.path())!, 'utf8')) as ExportedSession;
+  expect(session.schema).toBe('airport-hri-lab/session@0.1');
+  expect(session.meta.sessionId).toBe(sessionId);
+  expect(session.attempts.at(-1)).toMatchObject({ attempt: 1, status: 'open', guideRequestedFor: 'CK-A' });
+  expect(session.events.map((e) => e.type)).toEqual(expect.arrayContaining(['participant.task_accepted', 'robot.guide_started', 'robot.arrived']));
+  expect(session.poses.length).toBeGreaterThan(20);
+  await researcher.screenshot({ path: 'docs/screenshots/b2-researcher-session-closed.png' });
+});
+
 test('hidden passenger window: after a 12 s stall the simulation catches up, and both clocks are exported (D-019)', async ({ page }) => {
   // Headless Chrome does not mark background tabs as hidden; it only throttles them (~2.5 frames/s, handled by the timer
   // fallback). This test reproduces the WORST case: the window is reported hidden and its main thread gets no frame and
@@ -187,7 +223,10 @@ test('researcher view shows robot and passenger separately and the open attempt 
   await expect(researcher.getByTestId('conn')).toHaveText(/Conectado/, { timeout: 15_000 });
   await startGuideTo(page, 'Mostrador A');
   await expect.poll(async () => (await snapshot(page)).robot.state, { timeout: 60_000 }).toBe('arrived');
-  await expect(researcher.getByTestId('robot-arrived-open')).toBeVisible();
+  const notice = researcher.getByTestId('arrival-notice');
+  await expect(notice).toHaveAttribute('data-kind', 'robot_arrived_passenger_away');
+  await expect(notice).toContainText('El robot ha llegado al Mostrador A');
+  await expect(notice).toHaveText(/El pasajero está a 3\d,\d m de su zona de espera \(necesita 3,0 s dentro\)\. El intento sigue abierto\./);
   await expect(researcher.getByTestId('attempt-state')).toHaveAttribute('data-status', 'open');
   await expect(researcher.getByTestId('passenger-pos')).toContainText('(21.0, 55.0)');
   await expect(researcher.getByTestId('events')).toContainText('robot.arrived');

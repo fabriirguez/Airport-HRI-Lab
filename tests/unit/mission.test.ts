@@ -202,6 +202,17 @@ describe('kiosk, robot and passenger rules', () => {
     sim.resetAttempt();
     expect(sim.events().at(-1)).toMatchObject({ type: 'moderator.attempt_reset', attempt: 2 });
   });
+  it('closing durations equal the difference of the exported stamps exactly, even with a sub-millisecond real clock (R4)', () => {
+    let t = 0.4; // fractional real clock, as performance.now() returns
+    const sim = new MissionSim(plan, scenario, { sessionId: 'S-R4' }, DEFAULT_MISSION_PARAMS, { wall: fixedClock, real: () => (t += 0.37) });
+    realClocks.set(sim, { t: 0 }); // run() helper bookkeeping; this sim reads its own fractional clock above
+    startGuide(sim, 'T-A', 'CK-A'); walkTo(sim, zoneCentre('CK-A')); run(sim, 5);
+    const s = sim.exportSession();
+    const acc = s.events.find((e) => e.type === 'participant.task_accepted')!, closed = s.events.find((e) => e.type === 'system.attempt_closed')!;
+    expect(closed.data['timeOnTaskRealMs']).toBe(closed.t_real - acc.t_real);
+    expect(closed.data['timeOnTaskMs']).toBe(closed.t_elapsed - acc.t_elapsed);
+    expect(summarize(s)[0]).toMatchObject({ timeOnTaskRealMs: closed.data['timeOnTaskRealMs'], timeOnTaskMs: closed.data['timeOnTaskMs'] });
+  });
   it('real time and simulation time diverge only when the gap could not be simulated, and that is recorded', () => {
     const sim = newSim(); startGuide(sim, 'T-A', 'CK-A');
     advanceReal(sim, 900_000); sim.noteTimeGap(900_000, 600_000, true); // e.g. a 15-min sleep capped at 10 min

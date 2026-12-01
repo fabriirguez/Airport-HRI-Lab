@@ -76,5 +76,16 @@ Se registraron `system.time_gap` (sin recorte) y más de 50 poses durante el sal
 
 **Resultados:** typecheck sin errores; `npm test` 58/58; `npm run e2e` 7/7, dos ejecuciones completas seguidas.
 
-## 9. Siguiente paso tras la prueba
+## 9. Revisión 3 · prueba de Work sobre 433d6d0 (D-020)
+Work confirmó que la llegada del robot sin el pasajero deja el intento abierto. Pidió dos ajustes del panel del investigador:
+1. **Descargar la última sesión al cerrar la ventana del pasajero.** Antes, la sesión cerrada seguía vinculada, «Exportar JSON» quedaba desactivado y «Sesiones anteriores» solo mostraba las no vinculadas. Por eso no se podía descargar sin abrir otra ventana. Ahora aparece «La ventana del pasajero se cerró…» con «Descargar la última sesión»: la completa entregada al cerrarse o, si no llegó, los eventos recibidos marcados como parciales. E2E: se cierra la ventana tras la llegada del robot. El JSON descargado es la sesión completa, con el mismo `sessionId`, el intento abierto, los eventos y las poses, y no hubo que abrir otra ventana. Captura: `docs/screenshots/b2-researcher-session-closed.png`.
+2. **Aviso de intento abierto.** Se calcula a partir de la posición del pasajero, el último destino pedido y los 3 s de espera, con los cuatro casos de D-020. Las pruebas unitarias cubren los cuatro casos más la llegada del robot a un mostrador equivocado y la ausencia de aviso. En E2E:
+   - Con el pasajero en el inicio, el aviso dice «El robot ha llegado al Mostrador A. El pasajero está a 32,3 m de su zona de espera (necesita 3,0 s dentro). El intento sigue abierto.»
+   - En el recorrido completo con teclado, dentro de la zona aparece «Lleva x s de los 3,0 s de espera; faltan y s», y el aviso desaparece al cerrarse con éxito.
+
+**Corrección encontrada al repetir las pruebas.** En una de cada pocas ejecuciones, `timeOnTaskRealMs` del cierre difería en 1 ms del valor recalculado desde la exportación. El cierre usaba lecturas del reloj real sin redondear y distintas de las que sellaban los eventos. Ahora las duraciones se calculan con los mismos sellos redondeados que llevan los eventos, de modo que el recálculo coincide exactamente (R4). Una prueba unitaria con un reloj real fraccionario reproduce el desfase con la lógica anterior.
+
+**Resultados:** typecheck sin errores; `npm test` 66/66; `npm run e2e` 8/8, en tres ejecuciones completas seguidas.
+
+## 10. Siguiente paso tras la prueba
 Según lo que observéis: acabado del robot por S-01, medición en el M2 (F1-14), diccionario de datos y CSV (F1-11), `follow_lost` y estados de inspección (Fase 2).

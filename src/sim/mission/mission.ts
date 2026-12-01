@@ -15,7 +15,7 @@ import { EventLog, type SimEvent } from '../events/eventLog.ts';
 import { RobotController, DEFAULT_ROBOT_MOTION, type RobotMotionParams } from '../robot/robotController.ts';
 import { PassengerController, DEFAULT_PASSENGER, type PassengerInput, type PassengerParams } from '../passenger/passengerController.ts';
 
-export const APP_VERSION = '0.2.1-b2';
+export const APP_VERSION = '0.2.2-b2';
 export type SessionType = 'demo' | 'pilot' | 'study';
 export type AttemptStatus = 'not_started' | 'open' | 'closed';
 export type Outcome = 'success_independent' | 'success_assisted' | 'abandoned';
@@ -54,9 +54,23 @@ export interface Snapshot {
   robot: { position: Vec2; heading: number; speed: number; state: RobotState; remaining: number; path: Vec2[] };
   passenger: { position: Vec2; heading: number; inZoneOf: string | null };
   distances: { robotToPassenger: number; passengerToTargetZone: number | null };
+  /** Everything the researcher needs to explain why an open attempt is (not yet) a guided success (D-019). */
+  arrival: ArrivalState;
   destinations: Array<{ counterId: string; label: Record<string, string> }>;
   task: { id: string; instruction: Record<string, string>; targetCounterId: string } | null;
   meta: SessionMeta;
+}
+export interface ArrivalState {
+  robotArrived: boolean;
+  /** last destination requested to the robot */ requestedCounterId: string | null;
+  targetCounterId: string | null;
+  /** wait zone the passenger is standing in, if any */ zoneCounterId: string | null;
+  /** distance from the passenger to the edge of the requested counter's wait zone (0 inside); null if nothing requested */
+  distanceToRequestedZone: number | null;
+  /** true when standing in the task counter's zone AND the last request is that counter */ countsForSuccess: boolean;
+  /** ms accumulated towards the dwell: since both conditions hold when countsForSuccess, else since entering the zone */
+  dwellElapsedMs: number;
+  dwellRequiredMs: number;
 }
 export interface ExportedSession {
   schema: 'airport-hri-lab/session@0.1';
@@ -104,8 +118,9 @@ export class MissionSim {
     if (this.attemptState.status !== 'not_started') return false;
     const task = this.scenario.tasks.find((t) => t.id === taskId);
     if (!task) throw new Error(`unknown task ${taskId}`);
-    this.attemptState = { ...this.attemptState, status: 'open', taskId, targetCounterId: task.targetCounterId, acceptedAt: this.tMs, acceptedAtReal: this.log.realNow() };
-    this.log.push(this.tMs, 'participant', 'participant.task_accepted', { attempt: this.attemptState.attempt, taskId, targetCounterId: task.targetCounterId });
+    // durations are computed from the SAME rounded stamps that the events carry, so they can be recomputed exactly (R4)
+    const accepted = this.log.push(this.tMs, 'participant', 'participant.task_accepted', { attempt: this.attemptState.attempt, taskId, targetCounterId: task.targetCounterId });
+    this.attemptState = { ...this.attemptState, status: 'open', taskId, targetCounterId: task.targetCounterId, acceptedAt: accepted.t_elapsed, acceptedAtReal: accepted.t_real };
     return true;
   }
   canUseKiosk(): boolean { return this.dist(this.robot.position, this.passenger.position) <= this.params.kioskRange; }
@@ -230,13 +245,13 @@ export class MissionSim {
     }
   }
   private close(outcome: Outcome): void {
-    const a = this.attemptState, real = this.log.realNow();
-    this.attemptState = { ...a, status: 'closed', outcome, closedAt: this.tMs, closedAtReal: real };
-    this.log.push(this.tMs, 'system', 'system.attempt_closed', {
+    const a = this.attemptState, sim = Math.round(this.tMs), real = Math.round(this.log.realNow());
+    this.attemptState = { ...a, status: 'closed', outcome, closedAt: sim, closedAtReal: real };
+    this.log.push(sim, 'system', 'system.attempt_closed', {
       attempt: a.attempt, outcome, taskId: a.taskId, lastGuideRequestedFor: a.guideRequestedFor,
-      timeOnTaskMs: Math.round(this.tMs - (a.acceptedAt ?? this.tMs)), timeOnTaskRealMs: Math.round(real - (a.acceptedAtReal ?? real)),
+      timeOnTaskMs: sim - (a.acceptedAt ?? sim), timeOnTaskRealMs: real - (a.acceptedAtReal ?? real),
       errors: a.errors, helps: a.helps,
-    });
+    }, real);
   }
   /** Passenger tab visibility (browsers throttle hidden tabs). Recorded so that durations can be interpreted. */
   noteVisibility(hidden: boolean): void { this.log.push(this.tMs, 'system', 'system.visibility_changed', { hidden }); }
@@ -256,6 +271,7 @@ export class MissionSim {
         robotToPassenger: this.dist(this.robot.position, this.passenger.position),
         passengerToTargetZone: target && target.waitZone.shape.kind === 'circle' ? Math.max(0, this.dist(this.passenger.position, { x: target.waitZone.shape.cx, y: target.waitZone.shape.cy }) - target.waitZone.shape.r) : null,
       },
+      arrival: this.arrivalState(),
       destinations: this.destinations.map((d) => ({ counterId: d.counterId, label: d.label })),
       task: task ? { id: task.id, instruction: task.instruction, targetCounterId: task.targetCounterId } : null,
       meta: this.meta,
@@ -265,6 +281,25 @@ export class MissionSim {
     return {
       schema: 'airport-hri-lab/session@0.1', meta: this.meta, params: this.params, robotHome: this.robotHome(),
       attempts: [...this.closedAttempts, this.attemptState], events: [...this.log.all()], poses: [...this.poses],
+    };
+  }
+
+  private arrivalState(): ArrivalState {
+    const a = this.attemptState, z = this.zone;
+    const requested = this.destinations.find((d) => d.counterId === a.guideRequestedFor);
+    const zoneDest = this.destinations.find((d) => d.counterId === (z ?? a.targetCounterId));
+    const dwellRequiredMs = (zoneDest?.waitZone.dwellSeconds ?? 3) * 1000;
+    const countsForSuccess = z !== null && z === a.targetCounterId && a.guideRequestedFor === a.targetCounterId;
+    const since = countsForSuccess ? Math.max(this.zoneEnteredAt, a.guideRequestedAt ?? 0) : this.zoneEnteredAt;
+    let distanceToRequestedZone: number | null = null;
+    if (requested && requested.waitZone.shape.kind === 'circle') {
+      const c = requested.waitZone.shape;
+      distanceToRequestedZone = Math.max(0, this.dist(this.passenger.position, { x: c.cx, y: c.cy }) - c.r);
+    }
+    return {
+      robotArrived: this.robotState === 'arrived', requestedCounterId: a.guideRequestedFor, targetCounterId: a.targetCounterId,
+      zoneCounterId: z, distanceToRequestedZone, countsForSuccess,
+      dwellElapsedMs: z ? Math.max(0, Math.min(this.tMs - since, dwellRequiredMs)) : 0, dwellRequiredMs,
     };
   }
 
