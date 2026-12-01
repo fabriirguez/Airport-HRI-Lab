@@ -1,0 +1,10 @@
+{
+  "$comment": "Selectable destinations are a subset of the physical counters of the floorplan. CK-A/CK-B = initial minimum (D-014). CK-C exists physically and is added only via configuration (M-14).",
+  "id": "t4-p2-checkin-mission-ab",
+  "floorplanId": "t4-p2-checkin",
+  "startId": "START-1",
+  "destinations": [
+    { "counterId": "CK-A", "label": { "es": "Mostrador A", "en": "Counter A" } },
+    { "counterId": "CK-B", "label": { "es": "Mostrador B", "en": "Counter B" } }
+  ]
+}
