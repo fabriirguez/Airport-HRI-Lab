@@ -88,6 +88,9 @@ interface SimEvent {
 ```
 Convención de tipos: prefijo = `source`. Exportación CSV: una fila por evento, `payload` aplanado con prefijo `p_`. Exportación JSON: sesión completa (config, params del robot, floorplan id, eventos).
 
+## 3b. Convención de ejes del floorplan
+El SVG y el JSON usan x hacia el este e y hacia el sur (vial/fachada), origen en la esquina noroeste del sector, 1 unidad = 1 m. En la escena Three.js (Y arriba) se mapea `x → x`, `y_plan → z`. El grid de navegación y el minimapa usan las coordenadas del plano sin transformar.
+
 ## 4. Bucle de simulación
 - `SimClock` con paso fijo (p. ej. 50 ms) desacoplado del render; `useFrame` de R3F solo interpola.
 - Determinismo: RNG con semilla (`seedrandom` o implementación propia) para cualquier aleatoriedad (p. ej. pasajeros de fondo).

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Airport HRI Lab · Sector de facturación, T4 Madrid-Barajas, Planta 2 · ELABORACIÓN PROPIA (esquemática).
+  Unidades: 1 unidad SVG = 1 metro. Origen arriba-izquierda. x crece hacia el este; y crece hacia el vial/fachada (sur).
+  Procedencia obligatoria por elemento: data-source (ID de SOURCE_REGISTER: posición relativa documentada)
+  y/o data-assumption (ID de DECISIONS: dimensión o ubicación didáctica). El compilador rechaza elementos sin ninguna.
+  Posición relativa tomada de T-12 (catálogo Aena/Exterior Plus, p. 14) y T-02 (CRTM): fila de islas de facturación
+  perpendiculares a la fachada en el vestíbulo, control de seguridad al fondo, accesos desde el vial en el frente.
+  Todas las cotas son SUPUESTOS (D-014). La capa "ref" (calco) no existe en el repositorio.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 60" width="840" height="600"
+     data-floorplan-id="t4-p2-checkin" data-version="1" data-cell-size="0.25">
+  <g id="meta">
+    <line id="scale" x1="2" y1="58.5" x2="12" y2="58.5" data-metres="10" data-assumption="D-014"/>
+  </g>
+
+  <!-- Sector delimitado: rectángulo de 84 × 60 m del vestíbulo de facturación (dimensión supuesta; forma rectangular y posición relativa según T-12) -->
+  <g id="footprint">
+    <rect id="SECTOR" x="0" y="0" width="84" height="60" data-source="T-12 T-02" data-assumption="D-014" data-label-es="Sector de facturación P2 (recorte)"/>
+  </g>
+
+  <!-- Franja del control de seguridad al fondo (norte) del vestíbulo: no transitable para el robot -->
+  <g id="walls">
+    <rect id="W-SECURITY" x="0" y="0" width="84" height="3" data-source="T-12" data-assumption="D-014" data-label-es="Franja de control de seguridad (límite norte)"/>
+    <rect id="W-WEST" x="0" y="3" width="0.4" height="54" data-assumption="D-014" data-label-es="Límite oeste del recorte"/>
+    <rect id="W-EAST" x="83.6" y="3" width="0.4" height="54" data-assumption="D-014" data-label-es="Límite este del recorte"/>
+  </g>
+
+  <!-- Fachada acristalada (sur) con tres accesos desde el vial (posición relativa de accesos según T-12; anchuras supuestas) -->
+  <g id="glass">
+    <rect id="G-1" x="0" y="57" width="10" height="3" data-source="T-12" data-assumption="D-014" data-label-es="Fachada acristalada"/>
+    <rect id="G-2" x="14" y="57" width="26" height="3" data-source="T-12" data-assumption="D-014" data-label-es="Fachada acristalada"/>
+    <rect id="G-3" x="44" y="57" width="26" height="3" data-source="T-12" data-assumption="D-014" data-label-es="Fachada acristalada"/>
+    <rect id="G-4" x="74" y="57" width="10" height="3" data-source="T-12" data-assumption="D-014" data-label-es="Fachada acristalada"/>
+    <!-- Puertas (huecos entre paneles): A-1 x 10–14, A-2 x 40–44, A-3 x 70–74. Fuera del sector no hay navegación. -->
+    <rect id="G-DOOR-1" x="10" y="59.5" width="4" height="0.5" data-source="T-12" data-assumption="D-014" data-label-es="Acceso A-1 (umbral)"/>
+    <rect id="G-DOOR-2" x="40" y="59.5" width="4" height="0.5" data-source="T-12" data-assumption="D-014" data-label-es="Acceso A-2 (umbral)"/>
+    <rect id="G-DOOR-3" x="70" y="59.5" width="4" height="0.5" data-source="T-12" data-assumption="D-014" data-label-es="Acceso A-3 (umbral)"/>
+  </g>
+
+  <!-- Pilares en Y: retícula 18 × 9 m (SUPUESTO sin fuente de cota; la existencia de pilares en Y y su gradiente de color según T-05) -->
+  <g id="columns" data-source="T-05" data-assumption="D-004">
+    <circle id="COL-1-1" cx="6" cy="9" r="0.6"/>  <circle id="COL-1-2" cx="6" cy="18" r="0.6"/>  <circle id="COL-1-3" cx="6" cy="27" r="0.6"/>
+    <circle id="COL-1-4" cx="6" cy="36" r="0.6"/>  <circle id="COL-1-5" cx="6" cy="45" r="0.6"/>  <circle id="COL-1-6" cx="6" cy="54" r="0.6"/>
+    <circle id="COL-2-1" cx="24" cy="9" r="0.6"/> <circle id="COL-2-2" cx="24" cy="18" r="0.6"/> <circle id="COL-2-3" cx="24" cy="27" r="0.6"/>
+    <circle id="COL-2-4" cx="24" cy="36" r="0.6"/> <circle id="COL-2-5" cx="24" cy="45" r="0.6"/> <circle id="COL-2-6" cx="24" cy="54" r="0.6"/>
+    <circle id="COL-3-1" cx="42" cy="9" r="0.6"/> <circle id="COL-3-2" cx="42" cy="18" r="0.6"/> <circle id="COL-3-3" cx="42" cy="27" r="0.6"/>
+    <circle id="COL-3-4" cx="42" cy="36" r="0.6"/> <circle id="COL-3-5" cx="42" cy="45" r="0.6"/> <circle id="COL-3-6" cx="42" cy="54" r="0.6"/>
+    <circle id="COL-4-1" cx="60" cy="9" r="0.6"/> <circle id="COL-4-2" cx="60" cy="18" r="0.6"/> <circle id="COL-4-3" cx="60" cy="27" r="0.6"/>
+    <circle id="COL-4-4" cx="60" cy="36" r="0.6"/> <circle id="COL-4-5" cx="60" cy="45" r="0.6"/> <circle id="COL-4-6" cx="60" cy="54" r="0.6"/>
+    <circle id="COL-5-1" cx="78" cy="9" r="0.6"/> <circle id="COL-5-2" cx="78" cy="18" r="0.6"/> <circle id="COL-5-3" cx="78" cy="27" r="0.6"/>
+    <circle id="COL-5-4" cx="78" cy="36" r="0.6"/> <circle id="COL-5-5" cx="78" cy="45" r="0.6"/> <circle id="COL-5-6" cx="78" cy="54" r="0.6"/>
+  </g>
+
+  <!-- Islas de facturación: cuatro islas de 5 × 28 m perpendiculares a la fachada, paso 18 m (posición relativa T-12; cotas supuestas).
+       Todas son geometría física y bloquean la navegación, sean o no destino. -->
+  <g id="islands" data-source="T-12" data-assumption="D-014">
+    <rect id="I1" x="12.5" y="14" width="5" height="28" data-label-es="Isla 1"/>
+    <rect id="I2" x="30.5" y="14" width="5" height="28" data-label-es="Isla 2"/>
+    <rect id="I3" x="48.5" y="14" width="5" height="28" data-label-es="Isla 3"/>
+    <rect id="I4" x="66.5" y="14" width="5" height="28" data-label-es="Isla 4"/>
+  </g>
+
+  <!-- Mostradores con identificador propio del simulador (ubicación didáctica). CK-A y CK-B: destinos iniciales; CK-C: existe físicamente,
+       se añade como destino solo por configuración (prueba de extensibilidad M-14). -->
+  <g id="counters" data-assumption="D-014">
+    <rect id="CK-A" x="30.5" y="20" width="0.5" height="4" data-island="I2" data-face="west" data-label-es="Mostrador A" data-label-en="Counter A"/>
+    <rect id="CK-B" x="53"   y="34" width="0.5" height="4" data-island="I3" data-face="east" data-label-es="Mostrador B" data-label-en="Counter B"/>
+    <rect id="CK-C" x="66.5" y="16" width="0.5" height="4" data-island="I4" data-face="west" data-label-es="Mostrador C" data-label-en="Counter C"/>
+  </g>
+
+  <!-- Zonas de espera delante de cada mostrador (radio y permanencia: supuestos D-016). robot-stop: punto de parada del robot, fuera de la zona. -->
+  <g id="waitZones" data-assumption="D-016">
+    <circle id="WZ-CK-A" cx="28.5" cy="22" r="1.5" data-counter="CK-A" data-robot-stop="26.5,22" data-dwell-seconds="3"/>
+    <circle id="WZ-CK-B" cx="55.5" cy="36" r="1.5" data-counter="CK-B" data-robot-stop="57.5,36" data-dwell-seconds="3"/>
+    <circle id="WZ-CK-C" cx="64.5" cy="18" r="1.5" data-counter="CK-C" data-robot-stop="62.5,18" data-dwell-seconds="3"/>
+  </g>
+
+  <!-- Obstáculos adicionales del vestíbulo (ubicación didáctica): aparcamiento de carros y bloque de asientos -->
+  <g id="nav-blocked" data-assumption="D-014">
+    <rect id="NB-TROLLEYS" x="2" y="50" width="6" height="5" data-label-es="Aparcamiento de carros"/>
+    <rect id="NB-SEATS" x="74" y="20" width="8" height="10" data-label-es="Bloque de asientos"/>
+    <rect id="NB-QUEUE-I2" x="26" y="42.5" width="14" height="1" data-label-es="Barrera de cola isla 2 (frente sur)"/>
+  </g>
+
+  <!-- Puntos de interés: hito visible (punto de información) y referencia del control de seguridad -->
+  <g id="pois">
+    <circle id="POI-INFO-1" cx="42" cy="50" r="1" data-kind="info" data-obstacle="true" data-source="T-02" data-assumption="D-014" data-label-es="Punto de información (hito visible)" data-label-en="Information point (landmark)"/>
+    <circle id="POI-SECURITY-1" cx="42" cy="4" r="0.5" data-kind="security" data-obstacle="false" data-source="T-12" data-assumption="D-014" data-label-es="Acceso al control de seguridad" data-label-en="Security control access"/>
+  </g>
+
+  <!-- Zona de inicio del pasajero, junto al acceso A-1 -->
+  <g id="start">
+    <circle id="START-1" cx="21" cy="55" r="1" data-assumption="D-014" data-label-es="Inicio" data-label-en="Start"/>
+  </g>
+</svg>
