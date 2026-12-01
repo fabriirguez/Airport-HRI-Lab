@@ -7,12 +7,12 @@ Regla (Contexto §1): **cada función del simulador debe servir a una técnica c
 ## 1. Casos de la Parte 2 → qué necesita el simulador → dónde se entrega
 | Caso · ficha | Técnica | Apoyo del simulador (Maestro §6) | Requisitos (Contexto §6) | Criterios técnicos | Fase |
 |---|---|---|---|---|---|
-| C01 · 01 | Evaluación heurística | Catálogo de estados con acceso directo (normal, pausa, pérdida, recuperación, error); hoja de inspección fuera de la app; estados distinguibles sin color | R10, R9 | M-13, F2-2, F3-6 | 2 |
+| C01 · 01 | Evaluación heurística | Catálogo de estados con acceso directo (normal, pausa, pérdida, recuperación, error); hoja de inspección fuera de la app; estados distinguibles sin color | R10, R9 | M-13, F2-2, F2-3, F2-8 | 2 |
 | C02 · 02 | Recorrido cognitivo | Kiosco en español: seleccionar → confirmar → iniciar guía; primer uso con teclado o ratón; cada paso identificable | R1, R10 | M-11, F1-4, F1-6 | **1** |
-| C03 · 04 | Inspección de estándares | Ruta de teclado y foco visible en selección, confirmación y recuperación; iconos con texto | R10 | F1-7, F3-6 | 2 |
+| C03 · 04 | Inspección de estándares | Ruta de teclado y foco visible en selección, confirmación y recuperación; iconos con texto; estados sin depender del color | R10 | F2-8 (operación por teclado del kiosco ya en F1-4) | 2 |
 | C04 · 07 | Entrevista | Vista de investigador separada; abrir la marca temporal que motiva la pregunta; exportación JSON | R3, R5, R9 | M-11, F1-9, F2-4 | **1** (export) / 2 (saltar a marca) |
 | C05 · 09 | Cuestionarios (SUS) | ID de sesión/participante y condición para asociar cuestionario externo | R2, R11, R13 | F1-8 | **1** |
-| C06 · 11 | Test con medidas de rendimiento | Misión A/B completa; tiempos, errores, ayudas y latencia del operador por separado; cuatro desenlaces; resumen recalculable desde la exportación | R1–R5, R7, R14 | M-11, M-12, M-13, F1-9, F1-10 | **1** |
+| C06 · 11 | Test con medidas de rendimiento | **Fase 1:** misión A/B completa; tiempo en tarea, errores y ayudas; cuatro desenlaces; resumen recalculable desde la exportación. **Fase 3:** latencia y equivocaciones del operador, solo cuando exista el modo Mago de Oz | R1–R5, R7, R14 | Fase 1: M-11, M-12, M-13, F1-9, F1-10 · Fase 3: F3-2 | **1** (medidas) / 3 (latencia del operador) |
 | C07 · 12 | Pensamiento en voz alta | Misión táctil/clic con voz de mando desactivada por configuración; notas del observador con marca temporal | R2, R9 | F2-5 | 2 |
 | C08 · 13 | Co-descubrimiento | Un dispositivo; campo "controlador identificado" en la sesión; pausa y reanudación del guiado | R2, R9 | F2-6 | 2 |
 | C09 · 14 | Mago de Oz | Vista de operador separada; respuestas cerradas; marca de inicio/fin de turno; registro de entrada, decisión y respuesta presentada; etiqueta "voz simulada" | R6, R12 | F3-1…F3-3 | 3 |
@@ -21,7 +21,7 @@ Regla (Contexto §1): **cada función del simulador debe servir a una técnica c
 ## 2. Requisitos experimentales R1–R15 → roadmap
 | Req. | Resumen | Criterio(s) del roadmap | Fase | Estado |
 |---|---|---|---|---|
-| R1 | Tareas por configuración con criterio de éxito evaluable | F1-3 (tareas y destinos en JSON), M-14 (tercer destino), M-15 (zona de espera) | 1 | propuesto |
+| R1 | Tareas por configuración con criterio de éxito evaluable | F1-3 (tareas y destinos en JSON), F1-15 (cobertura del sector), M-14 (tercer destino), M-15 (zona de espera) | 1 | propuesto |
 | R2 | Condiciones explícitas: modalidad, idioma, control, afluencia; orden leído de configuración | F1-8 (sesión), F2-5 (modalidad), F2-7 (afluencia estática) | 1–2 | propuesto |
 | R3 | Registro de eventos con marca de tiempo (sesión, tarea, acción, respuesta, error, ayuda, intervención, abandono) | F1-9, D-008 | 1 | propuesto |
 | R4 | Métricas derivables sin trabajo manual | F1-10 (resumen recalculado desde la exportación) | 1 | propuesto |

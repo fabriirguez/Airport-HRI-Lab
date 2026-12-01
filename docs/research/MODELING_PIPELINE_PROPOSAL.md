@@ -42,6 +42,8 @@ Versión 0.2 · 2026-12-01 · Estado: **propuesta revisada para auditoría de Wo
 - **Calco**: capa `ref` con el raster de T-12 p.14 y el vector del CRTM, **fuera del repositorio** (`assets/reference-private/`, ignorado por git). El SVG del repo enlaza la capa `ref` por ruta relativa opcional; si falta, compila igual.
 - **Capas semánticas (elaboración propia, distribuible):** `footprint`, `walls`, `glass`, `columns` (puntos), `counters` (rectángulos con `data-id="CK-A"`, `data-label-es="Mostrador A"`, `data-range="850-859"` solo si se quiere evocar el rango real T-04, marcado como didáctico), `signage`, `pois`, `waitZones` (polígono o círculo delante de cada mostrador, `data-counter="CK-A"`, radio `data-assumption`), `nav-blocked`, `nav-slow`, `start` (zona de inicio del pasajero), `landmark` (punto de referencia visible), `scale`.
 - **Identificadores del simulador**: mostradores `CK-A`, `CK-B`, `CK-C`…; POIs `POI-<kind>-<n>`; zona de inicio `START-1`. Nunca números reales de Aena como ID (se pueden mostrar como texto didáctico).
+- **Geometría física ≠ destinos seleccionables.** La capa `counters` describe *todas* las islas y mostradores del sector como obstáculos físicos (igual que `columns`, `walls`, `glass`, `nav-blocked`). El catálogo de destinos (`destinations`, en el JSON de tareas) es un **subconjunto** de esos elementos físicos: `CK-A` y `CK-B` como mínimo inicial; `CK-C` solo como prueba de extensibilidad (M-14). Un mostrador físico no incluido en `destinations` existe en la escena y bloquea el grid, pero no aparece en el selector del kiosco.
+- **Cobertura del sector (M-18)**: el compilador emite un inventario (`floorplan-inventory.md`) con cada isla, mostrador, pilar, pared, vidrio y zona bloqueada del sector delimitado, su ID, su procedencia y su presencia esperada en escena 3D y en el grid.
 - **Escala**: `scale` con `data-metres` y `data-assumption="D-004"` hasta tener cota verificada. Los recorridos A y B se diseñan con longitudes equivalentes (Maestro §2) y se registran en metros de simulación.
 - **Compilador** (`tools/floorplan/compile.mjs`): parsea (svgson), aplana transformaciones y curvas (svgpath, tolerancia 0,1 m), valida (zod), exige `data-source`/`data-assumption` en cada elemento, calcula `provenance`, emite JSON determinista (hash estable) y un informe `floorplan-report.md` con la lista de supuestos.
 - **Del JSON salen**: extrusiones 3D, posiciones de instancias, grid de ocupación **inflado por el radio del robot + margen** (D-010), zonas de espera y de inicio, minimapa 2D.
@@ -111,6 +113,7 @@ Se registra equipo, resolución, DPR, versión de app y hash del floorplan en `b
 | M-15 | `waitZone` definida por mostrador; éxito por entrada + permanencia `dwellSeconds` (supuesto declarado) | Vitest |
 | M-16 | Ruta respeta anchura del robot en rectas, giros en L y pasos estrechos (fixtures) | Vitest |
 | M-17 | Punto dentro del perímetro e inaccesible ⇒ sin ruta, aviso en UI y evento exportado | Vitest + E2E |
+| M-18 | **Cobertura del sector P2**: (a) sector delimitado por un polígono `footprint` con procedencia; (b) inventario completo de islas y obstáculos generado por el compilador (ID, tipo, procedencia); (c) correspondencia 1:1 del inventario con la escena 3D (nodo con el mismo ID) y con el grid de navegación (celdas bloqueadas derivadas del mismo elemento). Geometría física (todas las islas) separada de destinos seleccionables (`CK-A`/`CK-B` mínimo; `CK-C` extensibilidad) | test que recorre el inventario y comprueba presencia en el grafo de escena y en el grid; test de que un mostrador físico fuera de `destinations` no aparece en el selector |
 
 ## 6. Riesgos (actualizados)
 - Historial git ya contiene fotos de prensa (D-015 pendiente).
@@ -119,7 +122,7 @@ Se registra equipo, resolución, DPR, versión de app y hash del floorplan en `b
 - La reconocibilidad depende de 3 elementos (pilares, cubierta, señalética); si el rendimiento no cumple, se degradan sombras y mobiliario, no estos.
 
 ## 7. Orden de ejecución propuesto (tras autorización)
-1. SVG P2 con A/B, inicio, hito visible y zonas de espera + compilador + tests (M-1…M-3, M-15…M-17).
+1. SVG P2 con el sector delimitado, todas las islas y obstáculos, A/B como destinos, inicio, hito visible y zonas de espera + compilador + inventario + tests (M-1…M-3, M-15…M-18).
 2. Escena procedural de reserva + robot ajustado + cámaras + misión completa con los cuatro desenlaces y exportación (M-4, M-6, M-8, M-11…M-13).
 3. Ensayo de defensa de 2 min medido (M-9) y tercer destino (M-14).
 4. Solo entonces, decidir Blender (M-5) y optimización fina (M-7).
