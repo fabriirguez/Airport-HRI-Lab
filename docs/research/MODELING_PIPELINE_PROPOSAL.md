@@ -73,8 +73,8 @@ Observación en `ROBOT_SPECIFICATION.md` §2b (ampliada con la foto de 6000×400
 ### 2.7 Qué viaja con el repositorio
 | Material | Dónde | Estado en git | Distribuible al compartir el repo |
 |---|---|---|---|
-| CRTM plano renderizado | `assets/reference/crtm_t4_plano_zonal_2020-04.png` | **Tracked desde d47255f** | Documento público del CRTM; citar; preferible sustituir por enlace si el repo se hace público |
-| Fotos de prensa (Hankyung, Asiae, Kyeonggi) | `assets/reference/press/*.jpg` | **Tracked desde ebc55b5** | **No** (© IIAC/medios). Están en el historial: hacer el repo público exigiría purgar historial (`git filter-repo`) o aceptar el riesgo. Decisión de Fabricio (D-015). |
+| CRTM plano renderizado | `assets/reference-private/crtm_t4_plano_zonal_2020-04.png` | **Solo local** (excluido del historial publicado con `git filter-repo`) | Se cita por URL (T-02) |
+| Fotos de prensa (Hankyung, Asiae, Kyeonggi) | `assets/reference-private/press/*.jpg` | **Solo local** (excluidas del historial publicado; el repo local original las conserva) | **No** (© IIAC/medios) |
 | Foto oficial S-01 adjunto 1 y 2, T-12 p.14, diapositiva 12 de S-10 | `assets/reference-private/` | **Ignorado** (`.gitignore`) | No viaja. Se re-descarga por URL registrada. |
 | SVG semántico y JSON compilado | `floorplans/`, `src/data/` | tracked (futuro) | Sí: elaboración propia (sin la capa `ref`) |
 | Modelos GLB propios | `public/models/` | tracked (futuro) | Sí |
