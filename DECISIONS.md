@@ -99,3 +99,8 @@ Todos son parámetros de simulación configurables, no datos del robot real ni d
 ## D-020 · 2026-12-02 · propuesta (prueba de Work sobre 433d6d0) · Panel del investigador: última sesión y aviso de intento abierto
 1. Si la ventana del pasajero se cierra o deja de emitir, su sesión sigue en el panel con un botón para descargarla: la sesión completa entregada al cerrar o, si no llegó, los eventos recibidos marcados como parciales. No hace falta abrir otra ventana de pasajero.
 2. El aviso de intento abierto se calcula a partir de la posición del pasajero, el último destino pedido y la espera de 3 s, con cuatro casos: el robot ha llegado y el pasajero está a X m de la zona del destino pedido; el pasajero espera en la zona correcta, con los segundos acumulados y los que faltan; está en la zona del objetivo, pero el último destino pedido es otro o no pidió guía; está en la zona de otro mostrador. Sin aviso cuando el intento no está abierto.
+
+## D-021 · 2026-12-02 · abierta (Work / Fabricio) · Ajuste del sector T4-P2 a las proporciones verificadas de T-12
+Contexto: comparación visual en `docs/research/T4_P2_VISUAL_COMPARISON.md`. Las proporciones medidas en T-12 p. 14 (sin escala) difieren del modelo en el ancho de isla, el paso, las filas de pilares, la banda de núcleos de la fachada y la alineación del acceso de START-1.
+Opciones: A) mantener la sección didáctica (D-017); B) adoptar las proporciones verificadas con un supuesto de escala (largo de isla); C) como B, con una escala externa verificable. Correspondencia propuesta: I2 ↔ R3 (CK-A), I3 ↔ R4 (CK-B), A-1/START-1 ↔ AC-2.
+Pendiente de decisión: no se modifica el floorplan ni la escena hasta entonces.

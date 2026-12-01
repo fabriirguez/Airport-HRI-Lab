@@ -1,0 +1,48 @@
+{
+  "unitsNote": "ratios are dimensionless (island length = 1)",
+  "reference": {
+    "islandAspectLW": 2.6587301587301586,
+    "pitchOverLength": 0.9854892205638474,
+    "aisleOverWidth": 1.620149911816578,
+    "hallDepthOverLength": 1.5223880597014925,
+    "northClearOverLength": 0.291044776119403,
+    "southClearOverLength": 0.23134328358208955,
+    "coreBandOverLength": 0.5671641791044776,
+    "accessWidthOverPitch": 0.13725283971392513,
+    "pillarPitchOverIslandPitch": 1.000336558687421,
+    "pillarRowAtIslandMidDepth": 0.029850746268656716,
+    "pitchSpreadPx": 3.5
+  },
+  "model": {
+    "islandAspectLW": 5.6,
+    "pitchOverLength": 0.6428571428571429,
+    "aisleOverWidth": 2.6,
+    "hallDepthOverLength": 1.9285714285714286,
+    "northClearOverLength": 0.39285714285714285,
+    "southClearOverLength": 0.5357142857142857,
+    "coreBandOverLength": 0,
+    "accessWidthOverPitch": 0.2222222222222222,
+    "pillarPitchOverIslandPitch": 1,
+    "pillarRows": 6
+  },
+  "carSymbolScale": {
+    "carMetres": [
+      4.2,
+      4.8
+    ],
+    "mPerPx": [
+      0.17872340425531916,
+      0.20425531914893616
+    ]
+  },
+  "approxMetresFromCarSymbol": {
+    "islandWidth": "9.0–10.3 m",
+    "islandLength": "23.9–27.4 m",
+    "islandPitch": "23.6–27.0 m",
+    "aisle": "14.6–16.7 m",
+    "hallDepth": "36.5–41.7 m",
+    "coreBand": "13.6–15.5 m",
+    "accessWidth": "3.2–3.7 m",
+    "hallEastWest": "230.4–263.3 m"
+  }
+}
