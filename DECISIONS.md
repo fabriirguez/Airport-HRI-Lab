@@ -57,3 +57,9 @@ Consecuencias: cero dependencia de assets externos para el robot; coherencia par
 
 ## D-012 · 2026-12-01 · propuesta · Idioma de la documentación
 Decisión: documentación del proyecto en español; código, identificadores, tests y commits en inglés (misma convención que WorldLore).
+
+## D-013 · 2026-12-01 · propuesta · Pipeline de modelado: SVG semántico → JSON como única fuente geométrica; Blender solo para piezas "hero"
+Contexto: petición de reconstruir un sector reconocible de la T4 con referencias públicas y de estudiar Blender por script desde TRAE. Propuesta completa en `docs/research/MODELING_PIPELINE_PROPOSAL.md`.
+Decisión (pendiente de revisión): (1) un SVG por planta, calcado sobre el plano vectorial del CRTM, con capas semánticas y atributos `data-source`/`data-assumption` obligatorios; (2) compilador Node SVG→JSON validado con zod; escena 3D, grid A* y minimapa se generan solo desde el JSON; (3) Blender (una versión fijada; Homebrew ofrece blender@lts 5.2.5) ejecutado en segundo plano para pilares en Y, módulo de cubierta y robot "hero", optimizados con gltf-transform e instanciados en R3F; (4) el resto de la terminal sigue procedural en Three.js; (5) imágenes de Aena y fotos de prensa solo como referencia privada; (6) benchmark automático en el MacBook Air M2 (8 GB) con umbral ≥ 50 fps medio.
+Alternativas: modelar toda la terminal en Blender (descartado: duplica la fuente geométrica y dificulta parametrizar la planta); navmesh desde Blender (pospuesto, D-010).
+Consecuencias: coherencia entre lo que se ve y lo que navega el robot; coste de autoría del SVG; dependencia opcional de Blender.

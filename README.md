@@ -15,6 +15,8 @@ Human-Robot Interaction & Usability Research Environment. Simulador web 3D para 
 | [docs/phases/](docs/phases/) | Informes de fase |
 | [docs/research/](docs/research/) | Estudios de recursos 3D, T4 y modelado del robot |
 | [docs/design/UI_DESIGN_PROPOSAL.md](docs/design/UI_DESIGN_PROPOSAL.md) | Propuesta de interfaz |
+| [docs/research/MODELING_PIPELINE_PROPOSAL.md](docs/research/MODELING_PIPELINE_PROPOSAL.md) | Propuesta de pipeline de modelado 3D (SVG→JSON, Blender, GLB, cámaras, benchmark) |
+| [docs/academic/](docs/academic/) | Contexto académico, registro de fuentes del equipo de investigación y plantilla de fichas |
 
 ## Estado
 Fase 0 (fundación) ejecutada. Pendiente de revisión antes de iniciar la Fase 1. Ver [docs/phases/PHASE_0_REPORT.md](docs/phases/PHASE_0_REPORT.md).

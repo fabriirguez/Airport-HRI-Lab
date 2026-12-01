@@ -25,6 +25,16 @@ Fabricante, nombre comercial/modelo, dimensiones, masa, velocidad máxima, conju
 
 **Acción abierta (equipo de investigación):** extraer de las fotografías oficiales adjuntas al comunicado S-01 una descripción cualitativa verificable (silueta, pantalla, altura aproximada respecto a personas, color) y añadirla aquí como "observación fotográfica" con la referencia de la imagen.
 
+## 2b. Observación fotográfica (S-08, foto cedida por IIAC, publicada 2026-05-19)
+Descripción cualitativa hecha por Claude Code sobre la fotografía; **no aporta dimensiones** (perspectiva y encuadre lo impiden) y debe ser confirmada por una persona del equipo.
+- Cuerpo blanco mate, de una pieza, perfil abombado y troncocónico (más ancho en la base), sin aristas.
+- Pantalla táctil vertical grande en el frontal, en la zona media-baja del cuerpo; muestra una interfaz de listas con micrófono y texto en coreano.
+- Banda gris perimetral a modo de "cuello" entre cuerpo y cabeza.
+- Cabeza en forma de domo blanco con un panel facial oscuro y brillante, inclinado hacia delante, que muestra dos "ojos" en forma de chevrón.
+- Sin logotipos visibles en la foto; sin texto del aeropuerto sobre el robot.
+- Altura: aparentemente por debajo de la estatura de los adultos que lo rodean; **no se cuantifica**.
+- Foto del robot de self check-in (S-09): otra familia de diseño (kiosco blanco con panel superior inclinado, botón rojo y rótulo "SELF CHECK-IN"); no es el robot objeto de estudio.
+
 ## 3. Arquetipo simulado (SUPUESTOS DE SIMULACIÓN)
 Parámetros iniciales del robot simulado. Todos son ajustables desde Researcher Mode y se registran en cada sesión exportada (`sim.robot.params`). No representan al robot real.
 
@@ -36,7 +46,7 @@ Parámetros iniciales del robot simulado. Todos son ajustables desde Researcher 
 | Aceleración / deceleración | 0,5 m/s² | Suavidad de trayectoria para evaluación visual; parámetro | D-005 |
 | Radio de giro / huella de navegación | 0,35 m | Derivado de la envolvente | D-005 |
 | Distancia de aproximación social | 1,2 m (configurable) | Variable experimental clásica en HRI (proxemia); el valor por condición lo fija el protocolo | D-005 |
-| Pantalla | Frontal, orientación vertical, a 1,0–1,3 m de altura | Supuesto de diseño para la interfaz Passenger Mode; a revisar con fotos (S-01) | D-005 |
+| Pantalla | Frontal, vertical, grande, en la zona media-baja del cuerpo (morfología según §2b); altura concreta sigue siendo supuesto | Observación fotográfica S-08 para la forma; D-005 para la cota | D-005 |
 | Estados | idle, approach, interact, guide, patrol, return, error | Derivados de las funciones documentadas (guiado, patrulla, conversación) + estados necesarios para experimentación | D-006 |
 | Transición guía → patrulla | Disparada por evento "emergencia" desde Control Room o guion | Documentado funcionalmente (S-02); el mecanismo real no se conoce | D-006 |
 | Idiomas simulados | ES, EN (base); KO, ZH, JA, FR como extensión | Fase 3; ver D-009 | D-009 |
