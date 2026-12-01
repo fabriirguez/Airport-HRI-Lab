@@ -1,0 +1,154 @@
+// Mission logic (F1-10, M-12, M-13 partial). The passenger is moved ONLY through its input (forward/turn), never teleported.
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { floorPlanSchema } from '../../src/sim/world/floorplan.ts';
+import { scenarioSchema } from '../../src/sim/world/scenario.ts';
+import { MissionSim } from '../../src/sim/mission/mission.ts';
+import { summarize } from '../../src/sim/mission/summary.ts';
+import { findPath } from '../../src/sim/nav/astar.ts';
+import { isFree, toCell } from '../../src/sim/nav/grid.ts';
+import type { Vec2 } from '../../src/sim/world/geometry.ts';
+
+const plan = floorPlanSchema.parse(JSON.parse(readFileSync('src/data/floorplans/t4-p2-checkin.json', 'utf8')));
+const scenario = scenarioSchema.parse(JSON.parse(readFileSync('src/data/scenarios/t4-p2-checkin.scenario.json', 'utf8')));
+const DT = 0.05;
+const fixedClock = () => '2026-12-01T00:00:00.000Z';
+const newSim = () => new MissionSim(plan, scenario, {}, undefined, fixedClock);
+const run = (sim: MissionSim, seconds: number, each?: () => void) => { for (let i = 0; i < seconds / DT; i++) { each?.(); sim.step(DT); } };
+const types = (sim: MissionSim) => sim.events().map((e) => e.type);
+const zoneCentre = (id: string): Vec2 => { const w = plan.waitZones.find((z) => z.counterId === id)!; if (w.shape.kind !== 'circle') throw new Error(); return { x: w.shape.cx, y: w.shape.cy }; };
+
+/** Steers the passenger with keyboard-like input along an A* path on the passenger grid. */
+function walkTo(sim: MissionSim, goal: Vec2, maxSeconds = 120): void {
+  const path = findPath(sim.passengerGrid, sim.passenger.position, goal)!;
+  expect(path, 'passenger path').not.toBeNull();
+  let k = 1;
+  run(sim, maxSeconds, () => {
+    if (k >= path.points.length) { sim.setPassengerInput({ forward: 0, strafe: 0, turn: 0 }); return; }
+    const t = path.points[k]!, p = sim.passenger.position;
+    if (Math.hypot(t.x - p.x, t.y - p.y) < 0.3) { k++; return; }
+    const err = Math.atan2(Math.sin(Math.atan2(t.y - p.y, t.x - p.x) - sim.passenger.heading), Math.cos(Math.atan2(t.y - p.y, t.x - p.x) - sim.passenger.heading));
+    sim.setPassengerInput({ forward: Math.abs(err) < 0.5 ? 1 : 0, strafe: 0, turn: Math.max(-1, Math.min(1, err * 3)) });
+  });
+  sim.setPassengerInput({ forward: 0, strafe: 0, turn: 0 });
+}
+function startGuide(sim: MissionSim, taskId: string, counterId: string): void {
+  expect(sim.acceptTask(taskId)).toBe(true);
+  expect(sim.openDestinations()).toBe(true);
+  expect(sim.selectDestination(counterId)).toBe(true);
+  expect(sim.requestGuide()).toBe(true);
+}
+
+describe('decisive test (M-12): the robot arriving alone keeps the attempt open', () => {
+  it('robot reaches CK-A while the passenger stays at START-1 → no success, attempt still open', () => {
+    const sim = newSim();
+    startGuide(sim, 'T-A', 'CK-A');
+    run(sim, 90); // the robot needs ~40 s; the passenger never moves
+    const arrived = sim.events().find((e) => e.type === 'robot.arrived');
+    expect(arrived, 'robot.arrived').toBeDefined();
+    expect(arrived!.data['passengerInTargetZone']).toBe(false);
+    expect(sim.attempt().status).toBe('open');
+    expect(types(sim)).not.toContain('system.attempt_closed');
+    const p = sim.passenger.position;
+    expect(Math.hypot(p.x - plan.start.position.x, p.y - plan.start.position.y)).toBeLessThan(1e-9);
+    expect(sim.snapshot().kiosk).toBe('arrived');
+    // the exported summary agrees
+    expect(summarize(sim.exportSession())[0]).toMatchObject({ outcome: 'open', robotArrivedBeforeClose: true, timeOnTaskMs: null });
+  });
+  it('the robot stops at the robot stop, outside the passenger wait zone', () => {
+    const sim = newSim(); startGuide(sim, 'T-A', 'CK-A'); run(sim, 90);
+    const stop = plan.waitZones.find((w) => w.counterId === 'CK-A')!.robotStop;
+    expect(Math.hypot(sim.robot.position.x - stop.x, sim.robot.position.y - stop.y)).toBeLessThanOrEqual(0.25);
+    expect(sim.snapshot().passenger.inZoneOf).toBeNull();
+  });
+});
+
+describe('success only when the passenger reaches the wait zone after asking for guidance', () => {
+  it('passenger follows to CK-A and dwells → success_independent with time on task', () => {
+    const sim = newSim(); startGuide(sim, 'T-A', 'CK-A');
+    walkTo(sim, zoneCentre('CK-A'));
+    run(sim, 5);
+    expect(sim.attempt()).toMatchObject({ status: 'closed', outcome: 'success_independent', errors: 0, helps: 0 });
+    const closed = sim.events().find((e) => e.type === 'system.attempt_closed')!;
+    expect(closed.data['timeOnTaskMs']).toBeGreaterThan(10_000);
+  });
+  it('walking into the zone without having asked for guidance does not close the attempt', () => {
+    const sim = newSim(); expect(sim.acceptTask('T-A')).toBe(true);
+    walkTo(sim, zoneCentre('CK-A')); run(sim, 5);
+    expect(sim.attempt().status).toBe('open');
+    expect(types(sim)).toContain('participant.entered_wait_zone');
+  });
+  it('a moderator help before arrival yields success_assisted', () => {
+    const sim = newSim(); startGuide(sim, 'T-A', 'CK-A');
+    run(sim, 3); expect(sim.markHelp('pointed at the robot')).toBe(true);
+    walkTo(sim, zoneCentre('CK-A')); run(sim, 5);
+    expect(sim.attempt().outcome).toBe('success_assisted');
+  });
+  it('abandonment closes the attempt and later actions are ignored', () => {
+    const sim = newSim(); startGuide(sim, 'T-A', 'CK-A'); run(sim, 5);
+    expect(sim.abandon('test')).toBe(true);
+    expect(sim.attempt().outcome).toBe('abandoned');
+    walkTo(sim, zoneCentre('CK-A')); run(sim, 5);
+    expect(sim.attempt().outcome).toBe('abandoned');
+    expect(sim.events().filter((e) => e.type === 'system.attempt_closed')).toHaveLength(1);
+  });
+});
+
+describe('wrong destination is recorded and can be corrected without erasing the error', () => {
+  it('asking for CK-B on task T-A logs an error; switching to CK-A and arriving still succeeds with errors = 1', () => {
+    const sim = newSim(); startGuide(sim, 'T-A', 'CK-B');
+    expect(sim.events().some((e) => e.type === 'participant.error' && e.data['kind'] === 'wrong_destination_requested')).toBe(true);
+    run(sim, 2);
+    expect(sim.stopRobot()).toBe(true);
+    expect(sim.openDestinations()).toBe(true);
+    expect(sim.selectDestination('CK-A')).toBe(true);
+    expect(sim.requestGuide()).toBe(true);
+    walkTo(sim, zoneCentre('CK-A')); run(sim, 5);
+    expect(sim.attempt()).toMatchObject({ outcome: 'success_independent', errors: 1 });
+    expect(summarize(sim.exportSession())[0]).toMatchObject({ outcome: 'success_independent', errors: 1 });
+  });
+});
+
+describe('kiosk, robot and passenger rules', () => {
+  it('the kiosk cannot be used from farther than the kiosk range', () => {
+    const sim = newSim(); sim.acceptTask('T-A');
+    walkTo(sim, { x: 10, y: 50 }); // > 4 m from the robot home
+    expect(sim.canUseKiosk()).toBe(false);
+    expect(sim.openDestinations()).toBe(false);
+  });
+  it('stop and resume pause the robot and log the participant request', () => {
+    const sim = newSim(); startGuide(sim, 'T-A', 'CK-A'); run(sim, 1);
+    expect(sim.stopRobot()).toBe(true); const p = { ...sim.robot.position }; run(sim, 5);
+    expect(Math.hypot(sim.robot.position.x - p.x, sim.robot.position.y - p.y)).toBeLessThan(0.5); // only braking distance
+    expect(sim.resumeRobot()).toBe(true); run(sim, 3);
+    expect(types(sim)).toEqual(expect.arrayContaining(['participant.robot_stop_requested', 'participant.robot_resume_requested']));
+  });
+  it('robot speed never exceeds the cruise speed', () => {
+    const sim = newSim(); startGuide(sim, 'T-A', 'CK-B');
+    let vmax = 0; run(sim, 80, () => { vmax = Math.max(vmax, sim.robot.speed); });
+    expect(vmax).toBeLessThanOrEqual(sim.params.robotMotion.cruiseSpeed + 1e-9);
+    expect(types(sim)).toContain('robot.arrived');
+  });
+  it('the passenger cannot walk into an island', () => {
+    const sim = newSim(); sim.acceptTask('T-A');
+    sim.passenger.heading = -Math.PI / 2; // facing north, island I2 ahead after turning east
+    run(sim, 40, () => sim.setPassengerInput({ forward: 1, strafe: 0.4, turn: 0 }));
+    const c = toCell(sim.passengerGrid, sim.passenger.position);
+    expect(isFree(sim.passengerGrid, c.c, c.r)).toBe(true);
+  });
+  it('is deterministic: same inputs → same events and poses', () => {
+    const a = newSim(), b = newSim();
+    for (const s of [a, b]) { startGuide(s, 'T-A', 'CK-A'); walkTo(s, zoneCentre('CK-A')); run(s, 5); }
+    expect(a.exportSession().events).toEqual(b.exportSession().events);
+    expect(a.exportSession().poses).toEqual(b.exportSession().poses);
+  });
+  it('exports session metadata, params and poses at the declared interval (R5, R7, R14)', () => {
+    const sim = newSim(); startGuide(sim, 'T-A', 'CK-A'); run(sim, 10);
+    const s = sim.exportSession();
+    expect(s.meta).toMatchObject({ scenarioId: scenario.id, floorplanHash: plan.floorplanHash, sessionType: 'demo', simSpeed: 1 });
+    expect(s.poses.length).toBeGreaterThanOrEqual(50);
+    expect(s.poses[1]!.t - s.poses[0]!.t).toBeGreaterThanOrEqual(200);
+    expect(s.events.map((e) => e.seq)).toEqual(s.events.map((_, i) => i + 1));
+    expect(s.events.every((e, i) => i === 0 || e.t_elapsed >= s.events[i - 1]!.t_elapsed)).toBe(true);
+  });
+});

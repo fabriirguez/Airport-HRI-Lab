@@ -79,3 +79,14 @@ Decisión: sesión con `appVersion`, `scenarioId`, `floorplanHash`, `sessionType
 ## D-017 · 2026-12-01 · propuesta (revisión de Work sobre 9606521) · El sector es una sección didáctica, no un recorte
 Contexto: Work pidió aclarar si las islas I1–I4 corresponden a un recorte identificable de T-12 p. 14. No es así: la página muestra una fila de unas diez islas sin escala, con el control de seguridad como bloque central; el SVG toma cuatro islas con paso supuesto de 18 m y una franja de seguridad a lo largo de todo el límite norte, sin calibrar posiciones isla a isla.
 Decisión: el plano, el inventario, el informe y la PR se etiquetan como «sección didáctica inspirada en la disposición relativa de T4-P2». Lo documentado es la disposición relativa (fila de islas perpendiculares a la fachada, seguridad al fondo, accesos desde el vial); la selección de islas, su número, sus cotas y la forma de la franja de seguridad son supuestos. No se produce comparación con la p. 14 porque no hay correspondencia que mostrar.
+
+## D-018 · 2026-12-01 · propuesta (bloque 2) · Supuestos de la primera misión jugable
+Todos son parámetros de simulación configurables, no datos del robot real ni de la T4:
+- Robot: posición inicial (21, 52,5) mirando al sur, a 2,5 m de `START-1`; velocidad de crucero 1,0 m/s, aceleración 0,5 m/s², giro 90°/s, tolerancia de llegada 0,2 m (D-005).
+- Pasajero: velocidad 1,4 m/s, giro 1,6 rad/s, radio de colisión 0,25 m, altura de ojos 1,60 m; se mueve solo por entrada del participante y no colisiona con el robot (limitación).
+- Pantalla del robot utilizable a ≤ 4 m. Textos propios en español, neutrales, sin indicar éxito o fracaso.
+- Éxito (D-016): el pasajero entra en la zona de espera del mostrador de la tarea después de haber pedido guía y permanece 3 s. La llegada del robot nunca cierra el intento. Desenlaces registrados: éxito independiente, éxito asistido (hubo «Marcar ayuda»), abandono; el destino erróneo se registra como error y el intento continúa.
+- Poses de robot y pasajero cada 200 ms. Reloj de simulación de paso fijo 50 ms.
+- Escena: cubierta a 13 m con onda de 1,4 m y periodo 18 m, techo de bambú y franjas de luz, pilares en Y con gradiente amarillo→naranja, señalética propia (blanco sobre azul oscuro, sin identidad de Aena ni de Incheon).
+- `speed>1` solo para pruebas; se registra como `simSpeed` y fuerza `sessionType=demo`.
+- La vista del investigador va en otra ventana y se sincroniza por `BroadcastChannel` local. La simulación avanza también con la pestaña del pasajero oculta.

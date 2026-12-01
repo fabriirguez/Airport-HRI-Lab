@@ -3,11 +3,21 @@ import { z } from 'zod';
 import type { FloorPlan, Counter, WaitZone } from './floorplan.ts';
 import { waitZoneFor } from './floorplan.ts';
 
+const vec2 = z.object({ x: z.number(), y: z.number() });
+export const taskSchema = z.object({
+  id: z.string(),
+  /** Destination the participant is asked to reach (must be one of `destinations`). */
+  targetCounterId: z.string(),
+  instruction: z.record(z.string(), z.string()),
+});
 export const scenarioSchema = z.object({
   id: z.string(),
   floorplanId: z.string(),
   startId: z.string(),
   destinations: z.array(z.object({ counterId: z.string(), label: z.record(z.string(), z.string()) })).min(1),
+  /** Where the robot waits before the mission and its heading in radians (0 = +x/east, π/2 = +y/south). SIMULATION ASSUMPTION. */
+  robotHome: z.object({ position: vec2, heading: z.number() }).optional(),
+  tasks: z.array(taskSchema).default([]),
 });
 export type Scenario = z.infer<typeof scenarioSchema>;
 export interface Destination { counterId: string; label: Record<string, string>; counter: Counter; waitZone: WaitZone }

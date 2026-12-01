@@ -1,0 +1,15 @@
+{
+  "$comment": "SIMULATION ASSUMPTIONS (D-005). Not the real Incheon 2026 robot. Units: metres.",
+  "width": 0.55,
+  "height": 1.40,
+  "depth": 0.55,
+  "baseHeight": 0.22,
+  "bodyTaper": 0.85,
+  "screenWidth": 0.30,
+  "screenHeight": 0.42,
+  "screenCenterHeight": 1.10,
+  "headRadius": 0.16,
+  "accentColor": "#2f6fdb",
+  "bodyColor": "#f2f3f5",
+  "screenColor": "#101418"
+}
