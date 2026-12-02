@@ -4,7 +4,7 @@ import { floorPlanSchema, obstacles, type FloorPlan } from '../../src/sim/world/
 import { scenarioSchema, resolveDestinations, unselectableCounters } from '../../src/sim/world/scenario.ts';
 import { buildGrid, toCell, isFree, cellCenter, DEFAULT_NAV_PARAMS } from '../../src/sim/nav/grid.ts';
 import { findPath } from '../../src/sim/nav/astar.ts';
-import { shapeCentroid, distPointShape } from '../../src/sim/world/geometry.ts';
+import { shapeCentroid, distPointShape, distPointSegment, pointInShape } from '../../src/sim/world/geometry.ts';
 
 const plan: FloorPlan = floorPlanSchema.parse(JSON.parse(readFileSync('src/data/floorplans/t4-p2-checkin.json', 'utf8')));
 const scenario = scenarioSchema.parse(JSON.parse(readFileSync('src/data/scenarios/t4-p2-checkin.scenario.json', 'utf8')));
@@ -76,6 +76,11 @@ describe('routes from START-1 (M-16 clearance, example route)', () => {
       for (const p of samples(path.points)) {
         for (const o of obstacles(plan)) minObs = Math.min(minObs, distPointShape(p, o.shape));
         if (fp.kind === 'rect') expect(Math.min(p.x - fp.x, fp.x + fp.w - p.x, p.y - fp.y, fp.y + fp.h - p.y)).toBeGreaterThanOrEqual(BODY - 1e-9);
+        if (fp.kind === 'polygon') {
+          expect(pointInShape(p, fp)).toBe(true);
+          const edge = Math.min(...fp.points.map((a, i) => distPointSegment(p, a, fp.points[(i + 1) % fp.points.length]!)));
+          expect(edge).toBeGreaterThanOrEqual(BODY - 1e-9);
+        }
       }
       expect(minObs, `min clearance on route to ${d.counterId}`).toBeGreaterThanOrEqual(BODY - 1e-9);
     }

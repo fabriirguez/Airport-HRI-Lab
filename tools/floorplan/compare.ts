@@ -9,7 +9,7 @@ const M = JSON.parse(readFileSync('docs/floorplans/comparison/t12-p14-measuremen
   hall: { west: number; east: number; north: number; south: number }; islands: Box[]; pillars: { y: number; x: number[] };
   coreBand: { north: number; south: number }; accesses: Array<{ id: string; x0: number; x1: number }>; raster: { readingErrorPx: number }; carSymbolLengthPx: number;
 };
-const plan = floorPlanSchema.parse(JSON.parse(readFileSync('src/data/floorplans/t4-p2-checkin.json', 'utf8')));
+const plan = floorPlanSchema.parse(JSON.parse(readFileSync('docs/floorplans/comparison/t4-p2-checkin-v1.json', 'utf8')));
 
 // ---------- reference ratios
 const isl = M.islands;

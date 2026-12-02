@@ -13,7 +13,7 @@ const FILL: Record<PlanElement['type'], string> = {
   blocked: '#e0b0b0', slow: '#fff2b2', poi: '#4caf50', waitZone: 'rgba(76,175,80,0.25)', start: 'rgba(31,111,184,0.25)',
 };
 
-export function renderPlan(plan: FloorPlan, scenarioJson: unknown, destinationId: string): { svg: string; route: { length: number; waypoints: number } | null } {
+export function renderPlan(plan: FloorPlan, scenarioJson: unknown, destinationId: string, meta: { title?: string; description?: string } = {}): { svg: string; route: { length: number; waypoints: number } | null } {
   const scenario = scenarioSchema.parse(scenarioJson);
   const destinations = resolveDestinations(plan, scenario);
   const unselectable = unselectableCounters(plan, scenario);
@@ -25,8 +25,8 @@ export function renderPlan(plan: FloorPlan, scenarioJson: unknown, destinationId
   const out: string[] = [];
   out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W + 2 * PAD + LEG}" height="${H + 2 * PAD + 70}" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11">`);
   out.push(`<rect width="100%" height="100%" fill="#ffffff"/>`);
-  out.push(`<text x="${PAD}" y="16" font-size="15" font-weight="700">Airport HRI Lab · Sección didáctica inspirada en la disposición relativa de T4-P2 · elaboración propia · ${plan.id} v${plan.version}</text>`);
-  out.push(`<text x="${PAD}" y="32" fill="#555">Prototipo académico · escenario hipotético · no es un recorte de plano: I1–I4 son una selección representativa (D-017) · todas las cotas son supuestos (D-014) · hash ${plan.floorplanHash.slice(0, 12)}…</text>`);
+  out.push(`<text x="${PAD}" y="16" font-size="15" font-weight="700">Airport HRI Lab · ${meta.title ?? plan.id} · elaboración propia · ${plan.id} v${plan.version}</text>`);
+  out.push(`<text x="${PAD}" y="32" fill="#555">Prototipo académico · escenario hipotético · ${meta.description ?? ''} · hash ${plan.floorplanHash.slice(0, 12)}…</text>`);
   out.push(`<g transform="translate(${PAD},${PAD + 24})">`);
   // blocked cells (inflated by robot radius + clearance)
   out.push(`<g fill="#f4b6b6" opacity="0.55">`);
@@ -62,9 +62,9 @@ export function renderPlan(plan: FloorPlan, scenarioJson: unknown, destinationId
     out.push(`<text x="${(plan.start.position.x + 2) * S}" y="${(plan.start.position.y - 1.8) * S}" text-anchor="start" font-size="10" font-weight="700" fill="#e53935">ruta ${plan.start.id} → ${dest.counterId}: ${path.length.toFixed(1)} m, ${path.points.length} vértices</text>`);
   }
   // scale bar
-  out.push(`<line x1="${2 * S}" y1="${(plan.height - 1.2) * S}" x2="${12 * S}" y2="${(plan.height - 1.2) * S}" stroke="#000" stroke-width="2"/><text x="${7 * S}" y="${(plan.height - 1.8) * S}" text-anchor="middle" font-size="10">10 m (supuesto)</text>`);
-  out.push(`<text x="${W / 2}" y="${H + 14}" text-anchor="middle" fill="#555">▼ vial / fachada acristalada (sur) · accesos A-1, A-2, A-3</text>`);
-  out.push(`<text x="${W / 2}" y="${1.5 * S}" text-anchor="middle" dominant-baseline="middle" fill="#fff">▲ control de seguridad (norte, fuera del sector navegable) · W-SECURITY</text>`);
+  out.push(`<line x1="${2 * S}" y1="${(plan.height - 1.2) * S}" x2="${12 * S}" y2="${(plan.height - 1.2) * S}" stroke="#000" stroke-width="2"/><text x="${7 * S}" y="${(plan.height - 1.8) * S}" text-anchor="middle" font-size="10">10 m</text>`);
+  out.push(`<text x="${W / 2}" y="${H + 14}" text-anchor="middle" fill="#555">▼ banda de huecos y vial (sur) · entrada por AC-2</text>`);
+  out.push(`<text x="${W / 2}" y="-6" text-anchor="middle" fill="#555">▲ control de seguridad: referencia central al fondo (norte)</text>`);
   out.push(`</g>`);
   // legend
   const lx = W + 2 * PAD, ly = PAD + 24;
@@ -76,10 +76,10 @@ export function renderPlan(plan: FloorPlan, scenarioJson: unknown, destinationId
     [FILL.counter, 'Mostrador con ID del simulador', '#333'],
     ['#2f6fdb', 'Marco azul: destino seleccionable (CK-A, CK-B)', 'none'],
     ['#888', 'Marco gris discontinuo: mostrador físico no seleccionable (CK-C)', 'none'],
-    [FILL.column, 'Pilar en Y (retícula supuesta 18 × 9 m)', '#333'],
-    [FILL.glass, 'Fachada acristalada', '#333'],
-    [FILL.wall, 'Límite / franja de seguridad', '#333'],
-    [FILL.blocked, 'Obstáculo didáctico (carros, asientos, barrera)', '#333'],
+    [FILL.column, 'Pilar en Y (dibujado en T-12, cada 36 m)', '#333'],
+    [FILL.glass, 'Muro sur acristalado del vestíbulo', '#333'],
+    [FILL.wall, 'Muro norte / cortes de la sección', '#333'],
+    [FILL.blocked, 'Banda de huecos (no transitable)', '#333'],
     ['#f4b6b6', `No transitable: inflado ${grid.inflation.toFixed(2)} m (radio, holgura y margen de celda)`, 'none'],
     ['rgba(76,175,80,0.5)', 'Zona de espera del pasajero (r 1,5 m, supuesto)', '#4caf50'],
     ['#e53935', 'Parada del robot y ruta A* suavizada', 'none'],
@@ -100,7 +100,9 @@ export function renderPlan(plan: FloorPlan, scenarioJson: unknown, destinationId
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()!)) {
   const [planPath = 'src/data/floorplans/t4-p2-checkin.json', scPath = 'src/data/scenarios/t4-p2-checkin.scenario.json', out = 'docs/floorplans/t4-p2-checkin-plan.svg', destId = 'CK-A'] = process.argv.slice(2);
   const plan = floorPlanSchema.parse(JSON.parse(readFileSync(planPath, 'utf8')));
-  const { svg, route } = renderPlan(plan, JSON.parse(readFileSync(scPath, 'utf8')), destId);
+  const { compileFloorplan } = await import('./compile.ts');
+  const { title, description } = compileFloorplan(readFileSync(`floorplans/${plan.id}.svg`, 'utf8'));
+  const { svg, route } = renderPlan(plan, JSON.parse(readFileSync(scPath, 'utf8')), destId, { title, description });
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, svg);
   console.log(`rendered ${out}; route ${plan.start.id} -> ${destId}: ${route ? `${route.length.toFixed(2)} m, ${route.waypoints} waypoints` : 'NONE'}`);

@@ -26,14 +26,16 @@ describe('floorplan compiler (M-1, M-2)', () => {
     expect(committed.floorplanHash).toBe(compileFloorplan(svg).plan.floorplanHash);
   });
   it('rejects an element without data-source or data-assumption (provenance rule)', () => {
-    const bad = svg.replace('<circle id="START-1" cx="21" cy="55" r="1" data-assumption="D-014"', '<circle id="START-1" cx="21" cy="55" r="1"');
+    const bad = svg.replace('<circle id="START-1" cx="44" cy="54" r="1" data-source="T-12" data-assumption="D-021"', '<circle id="START-1" cx="44" cy="54" r="1"');
+    expect(bad).not.toBe(svg);
     expect(() => compileFloorplan(bad)).toThrow(/neither data-source nor data-assumption/);
   });
   it('records provenance per element: documented-relative, didactic or mixed', () => {
     const { plan } = compileFloorplan(svg);
     const by = (id: string) => plan.elements.find((e) => e.id === id)!;
-    expect(by('SECTOR').provenance).toBe('mixed');
-    expect(by('SECTOR').sources).toEqual(['T-12', 'T-02']);
+    expect(by('SECTOR').provenance).toBe('documented-relative');
+    expect(by('SECTOR').sources).toEqual(['T-12', 'T-14']);
+    expect(by('START-1').provenance).toBe('mixed');
     expect(by('CK-A').provenance).toBe('didactic');
     expect(by('W-WEST').provenance).toBe('didactic');
     expect(plan.elements.every((e) => e.sources.length + e.assumptions.length > 0)).toBe(true);

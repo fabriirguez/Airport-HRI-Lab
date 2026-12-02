@@ -13,11 +13,12 @@
     "preview": "vite preview",
     "floorplan:compile": "node --no-warnings tools/floorplan/compile.ts",
     "floorplan:render": "node --no-warnings tools/floorplan/render.ts",
-    "floorplan:build": "npm run floorplan:compile && npm run floorplan:render",
+    "floorplan:build": "npm run floorplan:compile && npm run floorplan:render && npm run floorplan:figure",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "floorplan:figure": "node --no-warnings tools/floorplan/figure.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
