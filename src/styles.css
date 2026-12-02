@@ -41,3 +41,20 @@ button:disabled { opacity: .45; cursor: default; }
 .notice { background: #e8eef6; border-left: 4px solid var(--blue); padding: 8px 10px; border-radius: 6px; margin: 6px 0; }
 .archive li { margin: 4px 0; }
 .filter { display: flex; gap: 6px; align-items: center; font-size: 12px; margin: 4px 0; }
+
+.board, .explorer { height: 100%; overflow: auto; background: #fff; padding: 18px 24px; }
+.board header h1, .explorer header h1 { margin: 0 0 4px; font-size: 24px; }
+.board header p, .explorer header p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+.board-grid { display: grid; grid-template-columns: repeat(6, 1fr) 340px; grid-template-rows: 520px 290px; gap: 14px; }
+.board-grid .big { grid-column: span 3; } .board-grid .small { grid-column: span 2; }
+.board figure, .explorer figure { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #f3f4f6; }
+.board figure > div, .explorer figure > div { flex: 1; min-height: 0; }
+.board figcaption, .explorer figcaption { padding: 8px 12px; background: #fff; font-size: 13px; border-top: 1px solid var(--line); }
+.board aside { grid-row: 1 / span 2; grid-column: 7; font-size: 13px; line-height: 1.45; }
+.board aside .idea { font-size: 14px; font-weight: 600; margin-top: 0; }
+.moment { display: flex; gap: 10px; margin: 10px 0; } .moment span { flex: 0 0 26px; height: 26px; border-radius: 50%; color: #fff; font-weight: 800; display: grid; place-items: center; }
+.moment p { margin: 2px 0 0; } .board aside h3 { font-size: 13px; margin: 14px 0 4px; } .board aside ul { margin: 0; padding-left: 18px; }
+.cost { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+.board footer { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.states { display: flex; gap: 8px; margin: 6px 0; }
+.explorer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; height: calc(100% - 140px); min-height: 520px; }

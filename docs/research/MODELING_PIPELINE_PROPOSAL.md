@@ -101,7 +101,7 @@ Se registra equipo, resolución, DPR, versión de app y hash del floorplan en `b
 | M-3 | Escena, grid y minimapa solo desde JSON | ESLint + test |
 | M-4 | Pilares en Y, cubierta ondulada, vidrio, islas con `CK-*`, señalética; versión procedural de reserva sin Blender | capturas + test de presencia |
 | M-5 | **Condicional**: solo si se aprueba usar Blender. Entonces: ejecución en segundo plano reproducible, versión fijada en esa fase | script + hash |
-| M-6 | Robot ajustado a S-01 (morfología), envolvente desde parámetros | tests robot-proto + nuevo test de proporción de pantalla |
+| M-6 | ~~Robot ajustado a S-01 (morfología)~~ **Sustituido por D-024:** robot de diseño propio elegido entre las propuestas A/B, carrocería dentro de la huella de navegación | pruebas de `tests/unit/robotConcepts.test.ts` + ensayo de rendimiento con el modelo integrado |
 | M-7 | Presupuestos: ≤ 150 k tri, ≤ 60 draw calls, GLB ≤ 8 MB, carga sin red | `renderer.info`; arranque offline en E2E |
 | M-8 | Vistas pasajero, seguimiento (sin mover al pasajero), investigador e isométrica; cambios registrados | E2E |
 | M-9 | Protocolo de rendimiento §4 ejecutado en el M2 con resolución y DPR declarados; FPS medio y p95 en el informe | `bench/results` |
