@@ -145,7 +145,7 @@ Las dos pruebas unitarias **fallan con la prioridad anterior** y pasan con la co
 
 En la primera ejecución completa fallaron dos pruebas:
 - **La que comprueba B en las dos vistas.** Comparaba con igualdad exacta y la sonda ahora informa también de las pantallas. Se pasó a comparación parcial.
-- **El recorrido completo a ×1.** Falló una vez, con una duración mayor de lo habitual (1,2 min frente a unos 52 s). El error no quedó registrado y no se reprodujo en cuatro ejecuciones posteriores: tres aisladas y una de la suite completa (17/17). Queda anotado como fallo intermitente de causa desconocida.
+- **El recorrido completo a ×1.** Falló una vez, con una duración mayor de lo habitual (1,2 min frente a unos 52 s). El error no quedó registrado y no se reprodujo en cinco ejecuciones posteriores: cuatro aisladas y una de la suite completa (17/17). Queda anotado como fallo intermitente de causa desconocida.
 
 Las capturas regeneradas por las E2E se restauraron; solo se añaden las dos de rectificación.
 
@@ -167,4 +167,4 @@ Las capturas regeneradas por las E2E se restauraron; solo se añaden las dos de 
 | `npm test` | **88/88** |
 | `npm run e2e`, dos ejecuciones completas seguidas | **17/17** y **17/17**. El recorrido completo duró 58,1 y 56,7 s |
 
-El fallo intermitente del recorrido completo no reapareció, así que no hay traza que conservar. Desde aquel fallo, el recorrido completo ha pasado en seis ejecuciones: tres aisladas y tres dentro de la suite completa.
+El fallo intermitente del recorrido completo no reapareció, así que no hay traza que conservar. Desde aquel fallo, el recorrido completo ha pasado en siete ejecuciones: cuatro aisladas y tres dentro de la suite completa.
