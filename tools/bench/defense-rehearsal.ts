@@ -86,8 +86,9 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
     page.evaluate(() => { window.open('/?view=researcher', 'researcher', 'popup,width=1000,height=760,left=440,top=80'); }),
   ]);
   await researcher.setViewportSize({ width: 1000, height: 760 });
-  await researcher.getByTestId('conn').filter({ hasText: 'Conectado' }).waitFor({ timeout: 20_000 });
+  // the popup opens on top; at native size it can fully cover the passenger window, which then stops publishing
   await page.bringToFront();
+  await researcher.getByTestId('conn').filter({ hasText: 'Conectado' }).waitFor({ timeout: 30_000 });
   await page.waitForTimeout(3000); // warm-up: shaders, textures
   const env = { passengerRenderer: await glRenderer(page), researcherRenderer: await glRenderer(researcher), passengerVisible: await page.evaluate(() => document.visibilityState), researcherVisible: await researcher.evaluate(() => document.visibilityState) };
   await startRecorder(page); await startRecorder(researcher);
@@ -133,14 +134,15 @@ const machine = {
   commit: execSync('git rev-parse --short HEAD').toString().trim(),
   date: new Date().toISOString(),
 };
-const results = [];
+const results: unknown[] = [];
+mkdirSync('bench/results', { recursive: true });
+const file = OUT ?? `bench/results/${machine.date.slice(0, 10)}-defense-rehearsal-m2.json`;
+const save = () => writeFileSync(file, JSON.stringify({ protocol: 'M-9 / F1-14: 2-minute defense rehearsal at x1, passenger + researcher windows, rAF frame intervals', machine, results }, null, 2) + '\n');
 for (const cfg of CONFIGS.filter((c) => !ONLY || c.name.includes(ONLY))) for (let run = 1; run <= RUNS; run++) {
   console.log(`▶ ${cfg.name} · run ${run}`);
   const r = await runOnce(cfg, run);
   console.log(`  passenger ${r.passenger.avgFps} fps, p95 ${r.passenger.p95Ms} ms · researcher ${r.researcher.avgFps} fps, p95 ${r.researcher.p95Ms} ms · ${r.passengerRenderer}`);
   results.push(r);
+  save(); // after every run, so a failed run does not lose the finished ones
 }
-mkdirSync('bench/results', { recursive: true });
-const file = OUT ?? `bench/results/${machine.date.slice(0, 10)}-defense-rehearsal-m2.json`;
-writeFileSync(file, JSON.stringify({ protocol: 'M-9 / F1-14: 2-minute defense rehearsal at x1, passenger + researcher windows, rAF frame intervals', machine, results }, null, 2) + '\n');
 console.log('written', file);
