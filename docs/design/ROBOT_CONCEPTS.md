@@ -1,6 +1,6 @@
 # Propuestas de robot · Airport HRI Lab (D-024)
 
-Fecha: 2026-12-02 · Estado: **para elegir** (Fabricio, Work). La misión conserva el robot provisional hasta la decisión.
+Fecha: 2026-12-02 · Estado: **elegida B · «Compañero»** (Fabricio vía Work, D-024). Las dos láminas se conservan como registro; la integración de B en la misión va en una PR separada.
 
 **Punto de partida.** El robot del simulador tiene diseño industrial e interfaz propios. El robot de guía y patrulla de Incheon es solo el referente funcional (`ROBOT_SPECIFICATION.md` §3). Las dos propuestas son originales, sin cabeza ni cara ni rasgos del referente (cuerpo cónico con pantalla vertical, cúpula y ojos), y responden a los requisitos RD-1 a RD-6 (`ROBOT_SPECIFICATION.md` §4). Todas las medidas son supuestos de diseño.
 

@@ -131,3 +131,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
 - **Reemplaza** la intención morfológica de D-005 y el criterio M-6 («robot ajustado a S-01»). Los parámetros de navegación de D-005 se mantienen como supuestos: huella circular de 0,275 m de radio y velocidades.
 - **Propuestas:** se presentan dos conceptos originales, A «Faro» y B «Compañero» (`docs/design/ROBOT_CONCEPTS.md`), con vistas frontal y trasera que muestran cómo se pide ayuda, cómo se identifica al robot durante el recorrido y cómo se reconoce la llegada.
 - **Hasta la elección:** la misión conserva el robot provisional. El siguiente ensayo de rendimiento se hará con el modelo elegido integrado en la terminal (D-023).
+- **Elección (2026-12-02, Fabricio vía Work):** **B · «Compañero»** es el diseño propio de Airport HRI Lab. Se conservan las dos láminas (A y B) como registro del proceso. La integración en la misión va en una PR separada, con estos cambios:
+  - Botón frontal «Pedir ayuda» y señalización trasera del destino.
+  - La llegada del robot («Mostrador A/B · Te espero aquí») se distingue del éxito del pasajero («Has llegado ✓»), con la regla de los tres segundos (D-019).
+  - Se mantienen el mapa y las rutas aprobados (D-021, D-022).

@@ -4,7 +4,7 @@ Versión 0.2 (2026-12-02, D-024). Fuentes: IDs de `SOURCE_REGISTER.md`. Decision
 
 ## 0. Alcance tras D-024
 - **Referente funcional:** el robot de guía y patrulla de Incheon (§1–§2). De él se toman las **funciones** que el estudio simula, no su forma ni su interfaz.
-- **Robot del simulador:** diseño industrial e interfaz **propios** (§3–§4). Hay dos propuestas en elección (`docs/design/ROBOT_CONCEPTS.md`); la misión usa un robot provisional hasta la decisión.
+- **Robot del simulador:** diseño industrial e interfaz **propios** (§3–§4). Elegida la propuesta **B · «Compañero»** (D-024); la A se conserva como registro (`docs/design/ROBOT_CONCEPTS.md`).
 - No se usan nombre comercial, logotipos ni identidad visual de Incheon ni de ningún fabricante.
 
 ## 1. Hechos documentados (sistema real)
