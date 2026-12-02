@@ -9,7 +9,7 @@ type Vec = { x: number; y: number };
 type Snap = { t: number; attempt: { attempt: number; status: string; outcome: string | null; helps: number; errors: number }; robot: { state: string; position: Vec; heading: number; path: Vec[] }; passenger: { position: Vec; heading: number; inZoneOf: string | null }; kiosk: string; meta: { sessionId: string; simSpeed: number; sessionType: string } };
 const snapshot = (page: Page) => page.evaluate(() => (window as unknown as { __hri: { snapshot: () => unknown } }).__hri.snapshot() as Snap);
 const exportSession = (page: Page) => page.evaluate(() => (window as unknown as { __hri: { exportSession: () => unknown } }).__hri.exportSession() as ExportedSession);
-const ZONE_A = { x: 28.5, y: 22 }; // WZ-CK-A centre (floorplan JSON)
+const ZONE_A = { x: 45, y: 16 }; // WZ-CK-A centre (floorplan v2 JSON)
 /** The passenger window owns a session only after acquiring the single-session lock. */
 const ready = (page: Page) => page.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown }).__hri), undefined, { timeout: 15_000 });
 
@@ -50,10 +50,10 @@ async function followRobotWithKeyboard(page: Page, finalTarget: Vec, onTick?: (s
 test('decisive test: the robot arrives alone at CK-A and the attempt stays open (M-12)', async ({ page }) => {
   await page.goto('/?speed=8');
   await expect(page.getByRole('dialog', { name: 'Tarea' })).toContainText('Llega al Mostrador A');
-  await startGuideTo(page, 'Mostrador A', 'docs/screenshots/b2-passenger-kiosk-choose.png');
+  await startGuideTo(page, 'Mostrador A', 'docs/screenshots/b3-passenger-kiosk-choose.png');
   const start = (await snapshot(page)).passenger.position;
   await page.waitForTimeout(600);
-  await page.screenshot({ path: 'docs/screenshots/b2-passenger-guiding.png' });
+  await page.screenshot({ path: 'docs/screenshots/b3-passenger-guiding.png' });
   await expect.poll(async () => (await snapshot(page)).robot.state, { timeout: 60_000 }).toBe('arrived');
   const s = await snapshot(page);
   expect(s.attempt).toMatchObject({ status: 'open', outcome: null });
@@ -88,7 +88,7 @@ test('full route with normal controls at ×1: Empezar → guide to A → follow 
   expect(dwell.length, `notices seen: ${JSON.stringify(seen.map((x) => x.kind))}`).toBeGreaterThan(0);
   expect(dwell[0]!.text).toMatch(/zona del Mostrador A .*Lleva \d+,\d s de los 3,0 s de espera; faltan \d+,\d s/);
   await expect(researcher.getByTestId('arrival-notice')).toHaveCount(0); // closed attempt: no open-attempt notice
-  await page.screenshot({ path: 'docs/screenshots/b2-passenger-full-route-at-counter-A.png' });
+  await page.screenshot({ path: 'docs/screenshots/b3-passenger-full-route-at-counter-A.png' });
   await expect(researcher.getByTestId('attempt-state')).toHaveAttribute('data-outcome', 'success_independent');
   const [download] = await Promise.all([researcher.waitForEvent('download'), researcher.getByRole('button', { name: 'Exportar JSON' }).click()]);
   expect(download.suggestedFilename()).toContain(sessionId);
@@ -141,7 +141,7 @@ test('one passenger session per researcher: a second passenger window is blocked
   await researcher.getByRole('button', { name: 'Marcar abandono' }).click();
   await expect(researcher.getByTestId('command-result')).toContainText(`aplicada a ${s2}`);
   expect((await snapshot(p1)).attempt).toMatchObject({ attempt: 1, outcome: 'abandoned', helps: 0 });
-  await researcher.screenshot({ path: 'docs/screenshots/b2-researcher-session-switch.png' });
+  await researcher.screenshot({ path: 'docs/screenshots/b3-researcher-session-switch.png' });
 });
 
 test('closing the passenger window: the researcher can download that last session without opening another window', async ({ context }) => {
@@ -166,7 +166,7 @@ test('closing the passenger window: the researcher can download that last sessio
   expect(session.attempts.at(-1)).toMatchObject({ attempt: 1, status: 'open', guideRequestedFor: 'CK-A' });
   expect(session.events.map((e) => e.type)).toEqual(expect.arrayContaining(['participant.task_accepted', 'robot.guide_started', 'robot.arrived']));
   expect(session.poses.length).toBeGreaterThan(20);
-  await researcher.screenshot({ path: 'docs/screenshots/b2-researcher-session-closed.png' });
+  await researcher.screenshot({ path: 'docs/screenshots/b3-researcher-session-closed.png' });
 });
 
 test('hidden passenger window: after a 12 s stall the simulation catches up, and both clocks are exported (D-019)', async ({ page }) => {
@@ -208,7 +208,7 @@ test('observing the robot does not move the passenger, and keyboard movement doe
   await expect(page.getByText('Observando al robot')).toBeVisible();
   await page.keyboard.down('KeyW'); await page.waitForTimeout(800); await page.keyboard.up('KeyW');
   await page.waitForTimeout(1500);
-  await page.screenshot({ path: 'docs/screenshots/b2-observe-robot.png' });
+  await page.screenshot({ path: 'docs/screenshots/b3-observe-robot.png' });
   expect((await snapshot(page)).passenger.position).toEqual(before);
   await page.keyboard.press('KeyV');
   await page.keyboard.down('KeyW'); await page.waitForTimeout(500); await page.keyboard.up('KeyW');
@@ -228,13 +228,24 @@ test('researcher view shows robot and passenger separately and the open attempt 
   await expect(notice).toContainText('El robot ha llegado al Mostrador A');
   await expect(notice).toHaveText(/El pasajero está a 3\d,\d m de su zona de espera \(necesita 3,0 s dentro\)\. El intento sigue abierto\./);
   await expect(researcher.getByTestId('attempt-state')).toHaveAttribute('data-status', 'open');
-  await expect(researcher.getByTestId('passenger-pos')).toContainText('(21.0, 55.0)');
+  await expect(researcher.getByTestId('passenger-pos')).toContainText('(44.0, 54.0)');
   await expect(researcher.getByTestId('events')).toContainText('robot.arrived');
   await researcher.waitForTimeout(800);
-  await researcher.screenshot({ path: 'docs/screenshots/b2-researcher-robot-arrived.png' });
+  await researcher.screenshot({ path: 'docs/screenshots/b3-researcher-robot-arrived.png' });
   await researcher.getByRole('button', { name: 'Marcar abandono' }).click();
   await expect(researcher.getByTestId('attempt-state')).toHaveAttribute('data-outcome', 'abandoned');
   await expect(page.getByText('Tarea finalizada')).toBeVisible();
+});
+
+test('view from the AC-2 entrance bridge into the check-in hall (plan v2)', async ({ page }) => {
+  await page.goto('/'); await ready(page);
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await page.keyboard.down('KeyS'); await page.waitForTimeout(4500); await page.keyboard.up('KeyS'); // walk back onto the bridge
+  const s = await snapshot(page);
+  expect(s.passenger.position.x).toBeGreaterThan(41.5); expect(s.passenger.position.x).toBeLessThan(46.5);
+  expect(s.passenger.position.y).toBeGreaterThan(57); // on the AC-2 bridge, beyond the hall's south wall
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: 'docs/screenshots/b3-view-from-AC-2.png' });
 });
 
 test('the kiosk is unusable from far away', async ({ page }) => {

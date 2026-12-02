@@ -1,0 +1,24 @@
+{
+  "floorplanHash": "1c6707e1dba851d7ce690c01951356f78517b5d5d8f4dc7c6a8543eeefe525fa",
+  "robotHome": {
+    "position": {
+      "x": 44,
+      "y": 51.5
+    },
+    "heading": 1.5707963267948966
+  },
+  "start": {
+    "x": 44,
+    "y": 54
+  },
+  "routes": {
+    "CK-A": {
+      "robotM": 35.87,
+      "passengerM": 38.37
+    },
+    "CK-B": {
+      "robotM": 35.95,
+      "passengerM": 38.43
+    }
+  }
+}

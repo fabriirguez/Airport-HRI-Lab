@@ -1,656 +1,228 @@
 {
   "id": "t4-p2-checkin",
-  "version": 1,
+  "version": 2,
   "units": "m",
   "axes": "x east, y south (towards the kerb); origin top-left of the sector; 1 unit = 1 m",
-  "width": 84,
-  "height": 60,
+  "width": 144,
+  "height": 80,
   "cellSize": 0.25,
   "scale": {
     "svgUnitsPerMetre": 1,
-    "sources": [],
-    "assumptions": [
-      "D-014"
-    ]
+    "sources": [
+      "T-12",
+      "T-13",
+      "T-14"
+    ],
+    "assumptions": []
   },
   "elements": [
     {
-      "id": "NB-QUEUE-I2",
+      "id": "BAND-1",
       "type": "blocked",
       "shape": {
         "kind": "rect",
-        "x": 26,
-        "y": 42.5,
-        "w": 14,
-        "h": 1
+        "x": 0,
+        "y": 57.4,
+        "w": 24,
+        "h": 20.1
       },
       "label": {
-        "es": "Barrera de cola isla 2 (frente sur)"
+        "es": "Banda de huecos (sur)"
       },
       "attrs": {},
-      "sources": [],
-      "assumptions": [
-        "D-014"
+      "sources": [
+        "T-12"
       ],
-      "provenance": "didactic"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
-      "id": "NB-SEATS",
+      "id": "BAND-2",
       "type": "blocked",
       "shape": {
         "kind": "rect",
-        "x": 74,
-        "y": 20,
-        "w": 8,
-        "h": 10
+        "x": 29,
+        "y": 57.4,
+        "w": 12.5,
+        "h": 20.1
       },
       "label": {
-        "es": "Bloque de asientos"
+        "es": "Banda de huecos (sur)"
       },
       "attrs": {},
-      "sources": [],
-      "assumptions": [
-        "D-014"
+      "sources": [
+        "T-12"
       ],
-      "provenance": "didactic"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
-      "id": "NB-TROLLEYS",
+      "id": "BAND-3",
       "type": "blocked",
       "shape": {
         "kind": "rect",
-        "x": 2,
-        "y": 50,
-        "w": 6,
-        "h": 5
+        "x": 46.5,
+        "y": 57.4,
+        "w": 31.5,
+        "h": 20.1
       },
       "label": {
-        "es": "Aparcamiento de carros"
+        "es": "Banda de huecos (sur)"
       },
       "attrs": {},
-      "sources": [],
-      "assumptions": [
-        "D-014"
+      "sources": [
+        "T-12"
       ],
-      "provenance": "didactic"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
-      "id": "COL-1-1",
+      "id": "BAND-4",
+      "type": "blocked",
+      "shape": {
+        "kind": "rect",
+        "x": 83,
+        "y": 57.4,
+        "w": 48.5,
+        "h": 20.1
+      },
+      "label": {
+        "es": "Banda de huecos (sur)"
+      },
+      "attrs": {},
+      "sources": [
+        "T-12"
+      ],
+      "assumptions": [],
+      "provenance": "documented-relative"
+    },
+    {
+      "id": "BAND-5",
+      "type": "blocked",
+      "shape": {
+        "kind": "rect",
+        "x": 136.5,
+        "y": 57.4,
+        "w": 7.5,
+        "h": 20.1
+      },
+      "label": {
+        "es": "Banda de huecos (sur)"
+      },
+      "attrs": {},
+      "sources": [
+        "T-12"
+      ],
+      "assumptions": [],
+      "provenance": "documented-relative"
+    },
+    {
+      "id": "PY-1",
       "type": "column",
       "shape": {
         "kind": "circle",
-        "cx": 6,
-        "cy": 9,
+        "cx": 0.6,
+        "cy": 29,
         "r": 0.6
       },
-      "label": {},
+      "label": {
+        "es": "Pilar en Y (dibujado)"
+      },
       "attrs": {},
       "sources": [
-        "T-05"
+        "T-12",
+        "T-13"
       ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
-      "id": "COL-1-2",
+      "id": "PY-2",
       "type": "column",
       "shape": {
         "kind": "circle",
-        "cx": 6,
-        "cy": 18,
+        "cx": 36,
+        "cy": 29,
         "r": 0.6
       },
-      "label": {},
+      "label": {
+        "es": "Pilar en Y (dibujado)"
+      },
       "attrs": {},
       "sources": [
-        "T-05"
+        "T-12",
+        "T-13"
       ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
-      "id": "COL-1-3",
+      "id": "PY-3",
       "type": "column",
       "shape": {
         "kind": "circle",
-        "cx": 6,
-        "cy": 27,
+        "cx": 72,
+        "cy": 29,
         "r": 0.6
       },
-      "label": {},
+      "label": {
+        "es": "Pilar en Y (dibujado)"
+      },
       "attrs": {},
       "sources": [
-        "T-05"
+        "T-12",
+        "T-13"
       ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
-      "id": "COL-1-4",
+      "id": "PY-4",
       "type": "column",
       "shape": {
         "kind": "circle",
-        "cx": 6,
-        "cy": 36,
+        "cx": 108,
+        "cy": 29,
         "r": 0.6
       },
-      "label": {},
+      "label": {
+        "es": "Pilar en Y (dibujado)"
+      },
       "attrs": {},
       "sources": [
-        "T-05"
+        "T-12",
+        "T-13"
       ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
-      "id": "COL-1-5",
+      "id": "PY-5",
       "type": "column",
       "shape": {
         "kind": "circle",
-        "cx": 6,
-        "cy": 45,
+        "cx": 143.4,
+        "cy": 29,
         "r": 0.6
       },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-1-6",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 6,
-        "cy": 54,
-        "r": 0.6
+      "label": {
+        "es": "Pilar en Y (dibujado)"
       },
-      "label": {},
       "attrs": {},
       "sources": [
-        "T-05"
+        "T-12",
+        "T-13"
       ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-2-1",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 24,
-        "cy": 9,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-2-2",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 24,
-        "cy": 18,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-2-3",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 24,
-        "cy": 27,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-2-4",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 24,
-        "cy": 36,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-2-5",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 24,
-        "cy": 45,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-2-6",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 24,
-        "cy": 54,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-3-1",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 42,
-        "cy": 9,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-3-2",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 42,
-        "cy": 18,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-3-3",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 42,
-        "cy": 27,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-3-4",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 42,
-        "cy": 36,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-3-5",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 42,
-        "cy": 45,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-3-6",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 42,
-        "cy": 54,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-4-1",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 60,
-        "cy": 9,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-4-2",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 60,
-        "cy": 18,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-4-3",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 60,
-        "cy": 27,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-4-4",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 60,
-        "cy": 36,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-4-5",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 60,
-        "cy": 45,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-4-6",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 60,
-        "cy": 54,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-5-1",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 78,
-        "cy": 9,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-5-2",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 78,
-        "cy": 18,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-5-3",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 78,
-        "cy": 27,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-5-4",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 78,
-        "cy": 36,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-5-5",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 78,
-        "cy": 45,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "COL-5-6",
-      "type": "column",
-      "shape": {
-        "kind": "circle",
-        "cx": 78,
-        "cy": 54,
-        "r": 0.6
-      },
-      "label": {},
-      "attrs": {},
-      "sources": [
-        "T-05"
-      ],
-      "assumptions": [
-        "D-004"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
       "id": "CK-A",
       "type": "counter",
       "shape": {
         "kind": "rect",
-        "x": 30.5,
-        "y": 20,
+        "x": 47,
+        "y": 14,
         "w": 0.5,
         "h": 4
       },
@@ -664,7 +236,8 @@
       },
       "sources": [],
       "assumptions": [
-        "D-014"
+        "D-014",
+        "D-021"
       ],
       "provenance": "didactic"
     },
@@ -673,8 +246,8 @@
       "type": "counter",
       "shape": {
         "kind": "rect",
-        "x": 53,
-        "y": 34,
+        "x": 83,
+        "y": 43,
         "w": 0.5,
         "h": 4
       },
@@ -684,11 +257,12 @@
       },
       "attrs": {
         "island": "I3",
-        "face": "east"
+        "face": "west"
       },
       "sources": [],
       "assumptions": [
-        "D-014"
+        "D-014",
+        "D-021"
       ],
       "provenance": "didactic"
     },
@@ -697,8 +271,8 @@
       "type": "counter",
       "shape": {
         "kind": "rect",
-        "x": 66.5,
-        "y": 16,
+        "x": 119,
+        "y": 25,
         "w": 0.5,
         "h": 4
       },
@@ -712,7 +286,8 @@
       },
       "sources": [],
       "assumptions": [
-        "D-014"
+        "D-014",
+        "D-021"
       ],
       "provenance": "didactic"
     },
@@ -720,283 +295,265 @@
       "id": "SECTOR",
       "type": "footprint",
       "shape": {
-        "kind": "rect",
-        "x": 0,
-        "y": 0,
-        "w": 84,
-        "h": 60
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 144,
+            "y": 0
+          },
+          {
+            "x": 144,
+            "y": 57
+          },
+          {
+            "x": 46.5,
+            "y": 57
+          },
+          {
+            "x": 46.5,
+            "y": 77.5
+          },
+          {
+            "x": 41.5,
+            "y": 77.5
+          },
+          {
+            "x": 41.5,
+            "y": 57
+          },
+          {
+            "x": 0,
+            "y": 57
+          }
+        ]
       },
       "label": {
-        "es": "Sección didáctica inspirada en la disposición relativa de T4-P2"
+        "es": "Vestíbulo de facturación (R2–R5) y paso de acceso AC-2"
       },
       "attrs": {},
       "sources": [
         "T-12",
-        "T-02"
+        "T-14"
       ],
-      "assumptions": [
-        "D-014"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
-      "id": "G-1",
+      "id": "S-1",
       "type": "glass",
       "shape": {
         "kind": "rect",
-        "x": 0,
-        "y": 57,
-        "w": 10,
-        "h": 3
+        "x": 0.3,
+        "y": 56.6,
+        "w": 23.7,
+        "h": 0.4
       },
       "label": {
-        "es": "Fachada acristalada"
+        "es": "Muro sur del vestíbulo"
       },
       "attrs": {},
       "sources": [
-        "T-12"
+        "T-12",
+        "T-14"
       ],
-      "assumptions": [
-        "D-014"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
-      "id": "G-2",
+      "id": "S-2",
       "type": "glass",
       "shape": {
         "kind": "rect",
-        "x": 14,
-        "y": 57,
-        "w": 26,
-        "h": 3
+        "x": 29,
+        "y": 56.6,
+        "w": 12.5,
+        "h": 0.4
       },
       "label": {
-        "es": "Fachada acristalada"
+        "es": "Muro sur del vestíbulo"
       },
       "attrs": {},
       "sources": [
-        "T-12"
+        "T-12",
+        "T-14"
       ],
-      "assumptions": [
-        "D-014"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
-      "id": "G-3",
+      "id": "S-3",
       "type": "glass",
       "shape": {
         "kind": "rect",
-        "x": 44,
-        "y": 57,
-        "w": 26,
-        "h": 3
+        "x": 46.5,
+        "y": 56.6,
+        "w": 31.5,
+        "h": 0.4
       },
       "label": {
-        "es": "Fachada acristalada"
+        "es": "Muro sur del vestíbulo"
       },
       "attrs": {},
       "sources": [
-        "T-12"
+        "T-12",
+        "T-14"
       ],
-      "assumptions": [
-        "D-014"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
-      "id": "G-4",
+      "id": "S-4",
       "type": "glass",
       "shape": {
         "kind": "rect",
-        "x": 74,
-        "y": 57,
-        "w": 10,
-        "h": 3
+        "x": 83,
+        "y": 56.6,
+        "w": 48.5,
+        "h": 0.4
       },
       "label": {
-        "es": "Fachada acristalada"
+        "es": "Muro sur del vestíbulo"
       },
       "attrs": {},
       "sources": [
-        "T-12"
+        "T-12",
+        "T-14"
       ],
-      "assumptions": [
-        "D-014"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
-      "id": "G-DOOR-1",
+      "id": "S-5",
       "type": "glass",
       "shape": {
         "kind": "rect",
-        "x": 10,
-        "y": 59.5,
-        "w": 4,
-        "h": 0.5
+        "x": 136.5,
+        "y": 56.6,
+        "w": 7.2,
+        "h": 0.4
       },
       "label": {
-        "es": "Acceso A-1 (umbral)"
+        "es": "Muro sur del vestíbulo"
       },
       "attrs": {},
       "sources": [
-        "T-12"
+        "T-12",
+        "T-14"
       ],
-      "assumptions": [
-        "D-014"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "G-DOOR-2",
-      "type": "glass",
-      "shape": {
-        "kind": "rect",
-        "x": 40,
-        "y": 59.5,
-        "w": 4,
-        "h": 0.5
-      },
-      "label": {
-        "es": "Acceso A-2 (umbral)"
-      },
-      "attrs": {},
-      "sources": [
-        "T-12"
-      ],
-      "assumptions": [
-        "D-014"
-      ],
-      "provenance": "mixed"
-    },
-    {
-      "id": "G-DOOR-3",
-      "type": "glass",
-      "shape": {
-        "kind": "rect",
-        "x": 70,
-        "y": 59.5,
-        "w": 4,
-        "h": 0.5
-      },
-      "label": {
-        "es": "Acceso A-3 (umbral)"
-      },
-      "attrs": {},
-      "sources": [
-        "T-12"
-      ],
-      "assumptions": [
-        "D-014"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
       "id": "I1",
       "type": "island",
       "shape": {
         "kind": "rect",
-        "x": 12.5,
-        "y": 14,
-        "w": 5,
-        "h": 28
+        "x": 11,
+        "y": 11,
+        "w": 14,
+        "h": 36.5
       },
       "label": {
         "es": "Isla 1"
       },
-      "attrs": {},
+      "attrs": {
+        "ref": "R2"
+      },
       "sources": [
-        "T-12"
+        "T-12",
+        "T-13",
+        "T-14"
       ],
-      "assumptions": [
-        "D-014",
-        "D-017"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
       "id": "I2",
       "type": "island",
       "shape": {
         "kind": "rect",
-        "x": 30.5,
-        "y": 14,
-        "w": 5,
-        "h": 28
+        "x": 47,
+        "y": 11,
+        "w": 14,
+        "h": 36.5
       },
       "label": {
         "es": "Isla 2"
       },
-      "attrs": {},
+      "attrs": {
+        "ref": "R3"
+      },
       "sources": [
-        "T-12"
+        "T-12",
+        "T-13",
+        "T-14"
       ],
-      "assumptions": [
-        "D-014",
-        "D-017"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
       "id": "I3",
       "type": "island",
       "shape": {
         "kind": "rect",
-        "x": 48.5,
-        "y": 14,
-        "w": 5,
-        "h": 28
+        "x": 83,
+        "y": 11,
+        "w": 14,
+        "h": 36.5
       },
       "label": {
         "es": "Isla 3"
       },
-      "attrs": {},
+      "attrs": {
+        "ref": "R4"
+      },
       "sources": [
-        "T-12"
+        "T-12",
+        "T-13",
+        "T-14"
       ],
-      "assumptions": [
-        "D-014",
-        "D-017"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
       "id": "I4",
       "type": "island",
       "shape": {
         "kind": "rect",
-        "x": 66.5,
-        "y": 14,
-        "w": 5,
-        "h": 28
+        "x": 119,
+        "y": 11,
+        "w": 14,
+        "h": 36.5
       },
       "label": {
         "es": "Isla 4"
       },
-      "attrs": {},
+      "attrs": {
+        "ref": "R5"
+      },
       "sources": [
-        "T-12"
+        "T-12",
+        "T-13",
+        "T-14"
       ],
-      "assumptions": [
-        "D-014",
-        "D-017"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
       "id": "POI-INFO-1",
       "type": "poi",
       "shape": {
         "kind": "circle",
-        "cx": 42,
-        "cy": 50,
+        "cx": 65,
+        "cy": 40,
         "r": 1
       },
       "label": {
-        "es": "Punto de información (hito visible)",
-        "en": "Information point (landmark)"
+        "es": "Punto de información (hito aproximado, según T-02)"
       },
       "attrs": {
         "kind": "info",
@@ -1006,7 +563,7 @@
         "T-02"
       ],
       "assumptions": [
-        "D-014"
+        "D-021"
       ],
       "provenance": "mixed"
     },
@@ -1015,13 +572,12 @@
       "type": "poi",
       "shape": {
         "kind": "circle",
-        "cx": 42,
-        "cy": 4,
+        "cx": 140,
+        "cy": 1.5,
         "r": 0.5
       },
       "label": {
-        "es": "Acceso al control de seguridad",
-        "en": "Security control access"
+        "es": "Control de seguridad (referencia central al fondo)"
       },
       "attrs": {
         "kind": "security",
@@ -1030,44 +586,43 @@
       "sources": [
         "T-12"
       ],
-      "assumptions": [
-        "D-014"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
       "id": "START-1",
       "type": "start",
       "shape": {
         "kind": "circle",
-        "cx": 21,
-        "cy": 55,
+        "cx": 44,
+        "cy": 54,
         "r": 1
       },
       "label": {
-        "es": "Inicio",
-        "en": "Start"
+        "es": "Inicio (boca del acceso AC-2)"
       },
       "attrs": {},
-      "sources": [],
-      "assumptions": [
-        "D-014"
+      "sources": [
+        "T-12"
       ],
-      "provenance": "didactic"
+      "assumptions": [
+        "D-021"
+      ],
+      "provenance": "mixed"
     },
     {
       "id": "WZ-CK-A",
       "type": "waitZone",
       "shape": {
         "kind": "circle",
-        "cx": 28.5,
-        "cy": 22,
+        "cx": 45,
+        "cy": 16,
         "r": 1.5
       },
       "label": {},
       "attrs": {
         "counter": "CK-A",
-        "robot-stop": "26.5,22",
+        "robot-stop": "43,16",
         "dwell-seconds": "3"
       },
       "sources": [],
@@ -1081,14 +636,14 @@
       "type": "waitZone",
       "shape": {
         "kind": "circle",
-        "cx": 55.5,
-        "cy": 36,
+        "cx": 81,
+        "cy": 45,
         "r": 1.5
       },
       "label": {},
       "attrs": {
         "counter": "CK-B",
-        "robot-stop": "57.5,36",
+        "robot-stop": "79,45",
         "dwell-seconds": "3"
       },
       "sources": [],
@@ -1102,14 +657,14 @@
       "type": "waitZone",
       "shape": {
         "kind": "circle",
-        "cx": 64.5,
-        "cy": 18,
+        "cx": 117,
+        "cy": 27,
         "r": 1.5
       },
       "label": {},
       "attrs": {
         "counter": "CK-C",
-        "robot-stop": "62.5,18",
+        "robot-stop": "115,27",
         "dwell-seconds": "3"
       },
       "sources": [],
@@ -1123,42 +678,40 @@
       "type": "wall",
       "shape": {
         "kind": "rect",
-        "x": 83.6,
-        "y": 3,
-        "w": 0.4,
-        "h": 54
+        "x": 143.7,
+        "y": 0.4,
+        "w": 0.3,
+        "h": 56.6
       },
       "label": {
-        "es": "Límite este del recorte"
+        "es": "Corte de la sección (eje del pasillo R5/R6, centro del vestíbulo)"
       },
       "attrs": {},
       "sources": [],
       "assumptions": [
-        "D-014"
+        "D-021"
       ],
       "provenance": "didactic"
     },
     {
-      "id": "W-SECURITY",
+      "id": "W-NORTH",
       "type": "wall",
       "shape": {
         "kind": "rect",
         "x": 0,
         "y": 0,
-        "w": 84,
-        "h": 3
+        "w": 144,
+        "h": 0.4
       },
       "label": {
-        "es": "Franja de control de seguridad (límite norte)"
+        "es": "Muro norte (huecos hacia el control de seguridad)"
       },
       "attrs": {},
       "sources": [
         "T-12"
       ],
-      "assumptions": [
-        "D-014"
-      ],
-      "provenance": "mixed"
+      "assumptions": [],
+      "provenance": "documented-relative"
     },
     {
       "id": "W-WEST",
@@ -1166,17 +719,17 @@
       "shape": {
         "kind": "rect",
         "x": 0,
-        "y": 3,
-        "w": 0.4,
-        "h": 54
+        "y": 0.4,
+        "w": 0.3,
+        "h": 56.6
       },
       "label": {
-        "es": "Límite oeste del recorte"
+        "es": "Corte de la sección (eje del pasillo R1/R2)"
       },
       "attrs": {},
       "sources": [],
       "assumptions": [
-        "D-014"
+        "D-021"
       ],
       "provenance": "didactic"
     }
@@ -1188,8 +741,8 @@
       "face": "west",
       "shape": {
         "kind": "rect",
-        "x": 30.5,
-        "y": 20,
+        "x": 47,
+        "y": 14,
         "w": 0.5,
         "h": 4
       },
@@ -1202,11 +755,11 @@
     {
       "id": "CK-B",
       "islandId": "I3",
-      "face": "east",
+      "face": "west",
       "shape": {
         "kind": "rect",
-        "x": 53,
-        "y": 34,
+        "x": 83,
+        "y": 43,
         "w": 0.5,
         "h": 4
       },
@@ -1222,8 +775,8 @@
       "face": "west",
       "shape": {
         "kind": "rect",
-        "x": 66.5,
-        "y": 16,
+        "x": 119,
+        "y": 25,
         "w": 0.5,
         "h": 4
       },
@@ -1240,13 +793,13 @@
       "counterId": "CK-A",
       "shape": {
         "kind": "circle",
-        "cx": 28.5,
-        "cy": 22,
+        "cx": 45,
+        "cy": 16,
         "r": 1.5
       },
       "robotStop": {
-        "x": 26.5,
-        "y": 22
+        "x": 43,
+        "y": 16
       },
       "dwellSeconds": 3
     },
@@ -1255,13 +808,13 @@
       "counterId": "CK-B",
       "shape": {
         "kind": "circle",
-        "cx": 55.5,
-        "cy": 36,
+        "cx": 81,
+        "cy": 45,
         "r": 1.5
       },
       "robotStop": {
-        "x": 57.5,
-        "y": 36
+        "x": 79,
+        "y": 45
       },
       "dwellSeconds": 3
     },
@@ -1270,13 +823,13 @@
       "counterId": "CK-C",
       "shape": {
         "kind": "circle",
-        "cx": 64.5,
-        "cy": 18,
+        "cx": 117,
+        "cy": 27,
         "r": 1.5
       },
       "robotStop": {
-        "x": 62.5,
-        "y": 18
+        "x": 115,
+        "y": 27
       },
       "dwellSeconds": 3
     }
@@ -1284,10 +837,10 @@
   "start": {
     "id": "START-1",
     "position": {
-      "x": 21,
-      "y": 55
+      "x": 44,
+      "y": 54
     },
     "radius": 1
   },
-  "floorplanHash": "5712fcae0f63215eca66ceebb52748dd6e9d398ccc2e2df53b229134f021fab8"
+  "floorplanHash": "1c6707e1dba851d7ce690c01951356f78517b5d5d8f4dc7c6a8543eeefe525fa"
 }

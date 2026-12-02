@@ -115,3 +115,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
 - T-15 sigue como fuente pendiente.
 - Antes del cierre se corrigió la afirmación sobre el ±0,7 % y se separaron lectura e identificación; el ancho de acceso usa la lectura específica de AC-2 (19 px).
 - La activación del nuevo plano se hace en una PR separada.
+
+## D-022 · 2026-12-02 · propuesta (bloque 3) · Activación del plano v2 y extremos exactos de las rutas
+1. El plano activo pasa a ser la v2 (propuesta C de D-021), con hash `1c6707e1dba8…`. La v1 queda congelada para el comparador histórico. El escenario sitúa al robot en (44, 51,5). El diseño del robot no cambia en este bloque.
+2. `findPath` empieza en la posición exacta de origen y termina en el punto exacto de destino, no en el centro de la celda. Los tramos añadidos quedan dentro de las celdas libres de inicio y fin, así que la holgura garantizada se mantiene. Rutas finales: robot 35,87 m a A y 35,95 m a B; pasajero 38,37 y 38,43 m.

@@ -102,7 +102,7 @@ export function ResearcherApp() {
       <div className="researcher-3d">
         <Canvas dpr={[1, 2]} gl={{ antialias: true, preserveDrawingBuffer: true }}>
           <color attach="background" args={['#eef1f4']} />
-          <OrthographicCamera makeDefault position={[center[0] + 60, 70, center[2] + 60]} zoom={9} near={-500} far={1000} />
+          <OrthographicCamera makeDefault position={[center[0] + 60, 70, center[2] + 60]} zoom={Math.min(9, 800 / PLAN.width)} near={-500} far={1000} />
           <MapControls target={center} enableRotate={false} />
           <Terminal plan={PLAN} showRoof={false} />
           {snap && <RobotActor pose={() => ({ x: snapRef.current!.robot.position.x, y: snapRef.current!.robot.position.y, heading: snapRef.current!.robot.heading })} state={snap.robot.state} screen={snap.kiosk} counter={snap.attempt.guideRequestedFor ?? snap.attempt.selectedCounterId} />}

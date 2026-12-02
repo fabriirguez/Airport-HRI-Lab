@@ -12,7 +12,7 @@ const LAYER_TYPES: Record<string, ElementType> = {
   'nav-blocked': 'blocked', 'nav-slow': 'slow', pois: 'poi', waitZones: 'waitZone', start: 'start',
 };
 
-export function compileFloorplan(svgText: string): { plan: FloorPlan; inventory: string } {
+export function compileFloorplan(svgText: string): { plan: FloorPlan; inventory: string; title: string; description: string } {
   const root = parseSync(svgText);
   const vb = (root.attributes['viewBox'] ?? '').split(/\s+/).map(Number);
   if (vb.length !== 4) throw new Error('svg needs viewBox');
@@ -78,10 +78,11 @@ export function compileFloorplan(svgText: string): { plan: FloorPlan; inventory:
   };
   const floorplanHash = createHash('sha256').update(JSON.stringify(body)).digest('hex');
   const plan = floorPlanSchema.parse({ ...body, floorplanHash });
-  return { plan, inventory: renderInventory(plan) };
+  const title = root.attributes['data-title'] ?? plan.id, description = root.attributes['data-description'] ?? '';
+  return { plan, inventory: renderInventory(plan, description), title, description };
 }
 
-function renderInventory(plan: FloorPlan): string {
+function renderInventory(plan: FloorPlan, description: string): string {
   const rows = plan.elements.map((e) => {
     const s = e.shape;
     const geom = s.kind === 'rect' ? `rect ${s.w.toFixed(2)} × ${s.h.toFixed(2)} m @ (${s.x.toFixed(2)}, ${s.y.toFixed(2)})`
@@ -92,8 +93,8 @@ function renderInventory(plan: FloorPlan): string {
   const counters = plan.counters.map((c) => `| ${c.id} | ${c.islandId} | ${c.face} | ${c.waitZoneId ?? '—'} | ${c.label['es'] ?? ''} |`);
   return [
     `# Inventario del floorplan \`${plan.id}\` (v${plan.version})`, '',
-    `Generado por \`tools/floorplan/compile.ts\` a partir de \`floorplans/${plan.id}.svg\`. Hash: \`${plan.floorplanHash}\`. Sector: ${plan.width} × ${plan.height} m (cota supuesta). Celda del grid: ${plan.cellSize} m.`, '',
-    '**Sección didáctica inspirada en la disposición relativa de T4-P2.** No es un recorte de un plano: las islas I1–I4 son una selección representativa de la fila de islas de T-12 (p. 14), sin correspondencia isla a isla ni calibración de escala (D-017).', '',
+    `Generado por \`tools/floorplan/compile.ts\` a partir de \`floorplans/${plan.id}.svg\`. Hash: \`${plan.floorplanHash}\`. Extensión del dibujo: ${plan.width} × ${plan.height} m. Celda del grid: ${plan.cellSize} m.`, '',
+    description ? `**${description}.**` : '', '',
     'Procedencia: **documented-relative** = posición relativa tomada de una fuente (ID en SOURCE_REGISTER); **didactic** = dimensión o ubicación decidida por el equipo (ID en DECISIONS); **mixed** = posición relativa documentada con cotas supuestas.', '',
     `## Elementos (${plan.elements.length})`, '',
     '| ID | Tipo | Geometría | Etiqueta | Procedencia | Fuentes | Supuestos | Bloquea navegación |', '|---|---|---|---|---|---|---|---|', ...rows, '',

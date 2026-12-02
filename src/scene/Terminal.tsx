@@ -33,6 +33,13 @@ function Floor({ plan }: { plan: FloorPlan }) {
   );
 }
 
+/** Roof light strips: over the void bands (T4 'canyons', T-13) when the plan has them; otherwise two default strips. */
+function lightStrips(plan: FloorPlan): number[] {
+  const bands = plan.elements.filter((e) => e.id.startsWith('BAND') && e.shape.kind === 'rect').map((e) => e.shape as { y: number; h: number });
+  if (bands.length === 0) return [8, 47];
+  return [1.5, bands[0]!.y + bands[0]!.h / 2];
+}
+
 function Roof({ plan, visible }: { plan: FloorPlan; visible: boolean }) {
   const geom = useMemo(() => {
     const g = new THREE.PlaneGeometry(plan.width, plan.height, Math.round(plan.width), 2);
@@ -46,7 +53,7 @@ function Roof({ plan, visible }: { plan: FloorPlan; visible: boolean }) {
   return (
     <group name="roof">
       <mesh geometry={geom}><meshStandardMaterial map={tex} side={THREE.DoubleSide} roughness={0.8} /></mesh>
-      {[8, 47].map((z) => (
+      {lightStrips(plan).map((z) => (
         <mesh key={z} position={[plan.width / 2, ROOF_BASE - ROOF_AMPLITUDE - 0.05, z]} rotation={[Math.PI / 2, 0, 0]}>
           <planeGeometry args={[plan.width, 2.2]} /><meshBasicMaterial color="#fbf6e6" side={THREE.DoubleSide} />
         </mesh>
@@ -120,6 +127,16 @@ function WaitZoneMark({ cx, cy, r, label }: { cx: number; cy: number; r: number;
 function Blocked({ el }: { el: PlanElement }) {
   const s = rect(el.shape);
   const cx = s.x + s.w / 2, cz = s.y + s.h / 2;
+  if (el.id.startsWith('BAND')) {
+    // void band (crossed boxes in T-12): dark recess edged by a low glass balustrade; the gaps are the access bridges
+    const rail = (x: number, z: number, w: number, d: number, k: string) => <mesh key={k} position={[x, 0.55, z]}><boxGeometry args={[w, 1.1, d]} /><meshStandardMaterial color="#cfe3ef" transparent opacity={0.35} /></mesh>;
+    return (
+      <group name={el.id}>
+        <mesh position={[cx, 0.015, cz]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[s.w, s.h]} /><meshStandardMaterial color="#3b434c" roughness={0.9} /></mesh>
+        {rail(s.x, cz, 0.05, s.h, 'w')}{rail(s.x + s.w, cz, 0.05, s.h, 'e')}{rail(cx, s.y + s.h, s.w, 0.05, 's')}
+      </group>
+    );
+  }
   if (el.id.includes('QUEUE')) {
     const posts = Math.max(2, Math.round(s.w / 1.5) + 1);
     return (
@@ -156,7 +173,7 @@ function Glass({ el, height }: { el: PlanElement; height: number }) {
   if (el.id.startsWith('G-DOOR')) {
     return <mesh name={el.id} position={[s.x + s.w / 2, 1.3, s.y + s.h / 2]}><boxGeometry args={[s.w, 2.6, 0.1]} /><meshStandardMaterial color="#9ec9e2" transparent opacity={0.25} /></mesh>;
   }
-  const z = s.y + 0.5;
+  const z = s.y + s.h / 2;
   const mullions = Math.max(1, Math.round(s.w / 3));
   return (
     <group name={el.id}>
@@ -183,6 +200,10 @@ function Wall({ el, plan }: { el: PlanElement; plan: FloorPlan }) {
 
 function Poi({ el }: { el: PlanElement }) {
   const c = circ(el.shape);
+  if (el.attrs['kind'] === 'security') {
+    // central reference at the back (D-021): a large hanging sign; the control itself lies beyond the section
+    return <Sign lines={['Control de seguridad', 'Security control']} position={[Math.min(c.cx, 138), 6.2, c.cy + 1]} width={8} height={1.5} />;
+  }
   if (el.attrs['kind'] !== 'info') return null;
   return (
     <group name={el.id} position={[c.cx, 0, c.cy]}>
@@ -215,7 +236,7 @@ export function Terminal({ plan, showRoof = true, showZones = true }: { plan: Fl
         }
       })}
       {showZones && plan.waitZones.map((w) => { const c = circ(w.shape); return <WaitZoneMark key={w.id} cx={c.cx} cy={c.cy} r={c.r} label={`Mostrador ${w.counterId.replace('CK-', '')}`} />; })}
-      <Sign lines={['Facturación · Check-in', 'Mostradores A · B · C']} position={[21, 5.6, 44]} width={5} height={1.1} />
+      <Sign lines={['Facturación · Check-in', 'Mostradores A · B · C']} position={[plan.start.position.x, 5.6, plan.start.position.y - 10]} width={5} height={1.1} />
     </group>
   );
 }

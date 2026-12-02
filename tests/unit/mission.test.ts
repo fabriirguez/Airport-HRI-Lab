@@ -117,7 +117,7 @@ describe('guided success requires the LAST requested destination to be the task 
     walkTo(sim, zoneCentre('CK-A')); run(sim, 6);           // unguided arrival at A (recorded, no success)
     run(sim, 40);                                            // the robot finishes its trip to B
     expect(sim.snapshot().robot.state).toBe('arrived');
-    walkTo(sim, { x: 59, y: 39 });                           // next to the robot, outside B's wait zone
+    walkTo(sim, { x: 76.5, y: 47 });                         // next to the robot (stop at 79,45), outside B's wait zone
     expect(sim.canUseKiosk()).toBe(true);
     expect(sim.openDestinations()).toBe(true);
     expect(sim.selectDestination('CK-A')).toBe(true);

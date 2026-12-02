@@ -35,10 +35,10 @@ Parámetros de URL de la vista del pasajero: `task=T-A|T-B`, `participant=P-01`,
 ```
 npm run build && npm run preview # versión estática, sin red, como en el aula
 npm run typecheck && npm test    # tsc strict + vitest (66 pruebas)
-npm run e2e                      # Playwright sobre la build de producción (8 pruebas, capturas en docs/screenshots/)
-npm run floorplan:build          # SVG → JSON + inventario + plano 2D
+npm run e2e                      # Playwright sobre la build de producción (9 pruebas, capturas en docs/screenshots/)
+npm run floorplan:build          # SVG → JSON + inventario + plano 2D + figura de rutas
 ```
 Fuente geométrica única: `floorplans/t4-p2-checkin.svg` → `src/data/floorplans/t4-p2-checkin.json` → escena 3D, navegación y mapa 2D. Ejes del plano: x este, y sur; en 3D, y del plano → z.
 
 ## Estado
-Fase 0 cerrada (PR #1). Fase 1 · bloque 1 cerrado (PR #2). Fase 1 · bloque 2 (primera misión jugable en 3D) entregado para prueba: [docs/phases/PHASE_1_BLOCK2_REPORT.md](docs/phases/PHASE_1_BLOCK2_REPORT.md).
+Fase 0 y bloques 1–2 de la Fase 1 cerrados (PR #1–#3). Comparación visual y escala documental cerradas (PR #4, D-021). Bloque 3 (activación del plano v2) en revisión: [docs/phases/PHASE_1_BLOCK3_REPORT.md](docs/phases/PHASE_1_BLOCK3_REPORT.md).

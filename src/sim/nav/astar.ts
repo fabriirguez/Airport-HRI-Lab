@@ -89,7 +89,10 @@ export function findPath(g: Grid, from: Vec2, to: Vec2, smooth = true): PathResu
   const raw = findPathCells(g, toCell(g, from), toCell(g, to));
   if (!raw) return null;
   const cells = smooth ? smoothPath(g, raw.cells) : raw.cells;
-  const points = cells.map((k) => cellCenter(g, k.c, k.r));
+  // Start at the exact origin and end at the exact goal (not at their cell centres). Both extra segments lie inside the
+  // start / goal cell, which are free, so every point keeps grid.guaranteedClearance.
+  const centres = cells.map((k) => cellCenter(g, k.c, k.r));
+  const points = [{ ...from }, ...centres, { ...to }].filter((p, i, a) => i === 0 || Math.hypot(p.x - a[i - 1]!.x, p.y - a[i - 1]!.y) > 1e-9);
   let length = 0;
   for (let i = 1; i < points.length; i++) length += Math.hypot(points[i]!.x - points[i - 1]!.x, points[i]!.y - points[i - 1]!.y);
   return { cells, points, length, expanded: raw.expanded };

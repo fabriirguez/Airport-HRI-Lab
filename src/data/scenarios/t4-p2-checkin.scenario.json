@@ -1,15 +1,47 @@
 {
-  "$comment": "Selectable destinations are a subset of the physical counters of the floorplan. CK-A/CK-B = initial minimum (D-014). CK-C exists physically and is added only via configuration (M-14). robotHome and tasks are simulation assumptions (D-018).",
+  "$comment": "Selectable destinations are a subset of the physical counters of the floorplan (v2, D-021). CK-A/CK-B = initial minimum; CK-C exists physically and is added only via configuration (M-14). robotHome: 2.5 m north of START-1 at the AC-2 mouth, facing the passenger (simulation assumption, D-018).",
   "id": "t4-p2-checkin-mission-ab",
   "floorplanId": "t4-p2-checkin",
   "startId": "START-1",
   "destinations": [
-    { "counterId": "CK-A", "label": { "es": "Mostrador A", "en": "Counter A" } },
-    { "counterId": "CK-B", "label": { "es": "Mostrador B", "en": "Counter B" } }
+    {
+      "counterId": "CK-A",
+      "label": {
+        "es": "Mostrador A",
+        "en": "Counter A"
+      }
+    },
+    {
+      "counterId": "CK-B",
+      "label": {
+        "es": "Mostrador B",
+        "en": "Counter B"
+      }
+    }
   ],
-  "robotHome": { "position": { "x": 21, "y": 52.5 }, "heading": 1.5707963267948966 },
+  "robotHome": {
+    "position": {
+      "x": 44,
+      "y": 51.5
+    },
+    "heading": 1.5707963267948966
+  },
   "tasks": [
-    { "id": "T-A", "targetCounterId": "CK-A", "instruction": { "es": "Llega al Mostrador A con ayuda del robot.", "en": "Reach Counter A with the robot's help." } },
-    { "id": "T-B", "targetCounterId": "CK-B", "instruction": { "es": "Llega al Mostrador B con ayuda del robot.", "en": "Reach Counter B with the robot's help." } }
+    {
+      "id": "T-A",
+      "targetCounterId": "CK-A",
+      "instruction": {
+        "es": "Llega al Mostrador A con ayuda del robot.",
+        "en": "Reach Counter A with the robot's help."
+      }
+    },
+    {
+      "id": "T-B",
+      "targetCounterId": "CK-B",
+      "instruction": {
+        "es": "Llega al Mostrador B con ayuda del robot.",
+        "en": "Reach Counter B with the robot's help."
+      }
+    }
   ]
 }
