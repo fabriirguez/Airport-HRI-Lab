@@ -144,8 +144,8 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
 |---|---|---|---|---|
 | Intento abierto, sin destino pedido | En espera | «Hola. ¿Te acompaño?» con botón «Pedir ayuda» | «Asistente de guía» | Banda cálida tenue; asa iluminada; sin estandarte |
 | Quiosco en elección o confirmación | Ayuda | «¿A qué mostrador vas?» con los destinos | «Atendiendo» | Banda coral media; asa iluminada |
-| Robot guiando | Guiando | «Vamos al Mostrador X» | «Sígueme» con la letra grande | Banda coral; estandarte con la letra |
-| Robot detenido por el pasajero | Parado | «Me he detenido» (ámbar) | «Parado» con la letra | Banda y estandarte ámbar |
+| Robot guiando | Guiando | «Vamos al Mostrador X» · «Pulsa «Detener» en la pantalla» | «Sígueme» con la letra grande | Banda coral; estandarte con la letra |
+| Robot detenido por el pasajero | Parado | «Me he detenido» · «Pulsa «Reanudar» para seguir» (ámbar) | «Parado» con la letra | Banda y estandarte ámbar |
 | **Robot llegado, intento abierto** | Te espera | **«Mostrador X · Te espero aquí»** | **«Mostrador X · Te espero aquí»** | Arco coral en el suelo; estandarte con la letra |
 | **Intento cerrado con éxito (D-019)** | Llegada | **«Has llegado ✓»** | **«Has llegado ✓»** | Banda, arco y estandarte en verde con ✓ |
 | Intento cerrado sin éxito (abandono, tiempo) | En espera | Como en espera | Como en espera | Como en espera |
@@ -162,3 +162,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - **La ruta solo se sustituye al pulsar «Guíame».** Elegir o confirmar otro destino no mueve al robot ni cambia su ruta.
   - **Los errores anteriores se conservan.** Pedir después el mostrador de la tarea no añade error.
   - «Te espero aquí» y «Has llegado ✓» se mantienen como antes.
+  - **Aprobado por Work sobre `af1019b`.** El estandarte sigue mostrando el destino activo hasta que el pasajero pulsa «Guíame».
+- **Instrucciones de la pantalla frontal (revisión de Work sobre `af1019b`).** Nombran el botón que ofrece el panel en ese momento:
+  - Guiando: «Pulsa «Detener» en la pantalla». Sustituye a «Toca el asa para parar».
+  - En pausa: «Pulsa «Reanudar» para seguir». Sustituye a «Toca la pantalla para seguir».

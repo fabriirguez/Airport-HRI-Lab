@@ -1,6 +1,6 @@
 # Fase 1 · Bloque 4 — Integración del robot B «Compañero» (D-024, D-025)
 
-Fecha: 2026-12-02 · Estado: **revisado por Work sobre `ec23c4e`; corrección del cambio de destino entregada** (§8) · Rama `fase1/b4-integrar-robot-b`, con base en `main` tras fusionar la PR #7.
+Fecha: 2026-12-02 · Estado: **revisado por Work sobre `af1019b`: rectificación aprobada; ajuste de instrucciones entregado** (§8, §9) · Rama `fase1/b4-integrar-robot-b`, con base en `main` tras fusionar la PR #7.
 
 ## 1. Objetivos y criterios de aceptación
 | Criterio (encargo de Fabricio vía Work) | Resultado | Evidencia |
@@ -150,3 +150,21 @@ En la primera ejecución completa fallaron dos pruebas:
 Las capturas regeneradas por las E2E se restauraron; solo se añaden las dos de rectificación.
 
 **Fuera de alcance:** la optimización de llamadas de dibujo de la vista del investigador (M-7) irá en una PR separada.
+
+## 9. Ajuste tras la revisión de Work sobre `af1019b`
+- **Rectificación aprobada.** El estandarte sigue mostrando el destino activo hasta que el pasajero pulsa «Guíame», como ya hacía. Las pruebas de regresión lo comprueban.
+- **Instrucciones de la pantalla frontal**, que ahora nombran el botón del panel:
+  - Guiando: «Pulsa «Detener» en la pantalla».
+  - En pausa: «Pulsa «Reanudar» para seguir».
+- **Prueba de guiado y pausa** (E2E de rectificación durante la pausa). En cada estado lee la instrucción del frontal con la sonda, extrae el botón entre comillas y comprueba que el panel ofrece en ese momento un botón con ese nombre exacto: «Detener» al guiar y «Reanudar» en pausa. Las pruebas unitarias comprueban los mismos textos.
+- **Traza del fallo intermitente.** Playwright guarda ahora la traza de cualquier fallo (`trace: 'retain-on-failure'`) y un informe JSON en `test-results/`, que está fuera del control de versiones.
+
+**Pruebas:**
+
+| Comando | Resultado |
+|---|---|
+| `npm run typecheck` | Sin errores |
+| `npm test` | **88/88** |
+| `npm run e2e`, dos ejecuciones completas seguidas | **17/17** y **17/17**. El recorrido completo duró 58,1 y 56,7 s |
+
+El fallo intermitente del recorrido completo no reapareció, así que no hay traza que conservar. Desde aquel fallo, el recorrido completo ha pasado en seis ejecuciones: tres aisladas y tres dentro de la suite completa.

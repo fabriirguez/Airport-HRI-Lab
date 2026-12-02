@@ -115,13 +115,20 @@ test('robot arrives alone: "Mostrador A · Te espero aquí", attempt open, no su
 
 // ---- Regression (Work review of ec23c4e): changing destination. The FRONT screen confirms what the panel confirms; the
 // rest of the robot keeps the active route until «Guíame»; the route changes only then and earlier errors are kept.
-type Screen = { title: string; big: string | null };
+type Screen = { title: string; big: string | null; sub: string | null };
 type RobotInfo = { look: string; front: Screen; rear: Screen; flag: string | null };
 const robotSays = (p: Page) => p.evaluate(() => {
   const w = window as unknown as { __hriRenderInfo?: Record<string, () => { robot: unknown }> };
   return w.__hriRenderInfo?.['passenger']?.().robot ?? null;
 }) as Promise<RobotInfo | null>;
 const CONFIRM = '¿Te acompaño a este mostrador?';
+/** The robot's front instruction must name a button that the panel actually offers right now. */
+async function expectInstructionMatchesPanel(page: Page, expected: string, button: string) {
+  await expect.poll(async () => (await robotSays(page))?.front.sub).toBe(expected);
+  const named = /«([^»]+)»/.exec(expected)?.[1];
+  expect(named).toBe(button);
+  await expect(page.getByTestId('kiosk').getByRole('button', { name: button, exact: true })).toBeVisible();
+}
 const STOP_A = { x: 43, y: 16 }; // WZ-CK-A robotStop (floorplan v2 JSON)
 
 test('rectification at B: task A, asks for B, reaches B, then confirms A (capture of the moment)', async ({ page }) => {
@@ -162,11 +169,13 @@ test('rectification during a pause: task A, asks for B, stops the robot, changes
   await page.goto('/'); await ready(page);
   await page.getByRole('button', { name: 'Empezar' }).click();
   await askFor(page, 'Mostrador B');
+  await expectInstructionMatchesPanel(page, 'Pulsa «Detener» en la pantalla', 'Detener'); // guiding
   const home = (await snapshot(page)).robot.position;
   await expect.poll(async () => { const r = (await snapshot(page)).robot.position; return Math.hypot(r.x - home.x, r.y - home.y); }, { timeout: 15_000 }).toBeGreaterThan(1);
   await page.getByRole('button', { name: 'Detener' }).click();
   const kiosk = page.getByTestId('kiosk');
   await expect(kiosk).toHaveAttribute('data-screen', 'paused');
+  await expectInstructionMatchesPanel(page, 'Pulsa «Reanudar» para seguir', 'Reanudar'); // paused
   await page.waitForTimeout(1500); // let it come to rest
   const before = await snapshot(page);
   expect(before.attempt.errors).toBe(1);

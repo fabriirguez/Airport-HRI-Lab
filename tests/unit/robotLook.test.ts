@@ -99,7 +99,7 @@ describe('rectifying the destination: panel and front screen coherent, route rep
   const robotSays = (sim: MissionSim) => {
     const l = look(sim), r = buildConceptB();
     r.setState(l.state, l.destination, l.choices, { confirming: l.confirming, route: l.route });
-    const screen = (n: string) => named(r.group, n).userData['screen'] as { title: string; big: string | null; buttons: string[] };
+    const screen = (n: string) => named(r.group, n).userData['screen'] as { title: string; big: string | null; sub: string | null; buttons: string[] };
     return { front: screen('frontScreen'), rear: screen('rearDisplay'), flag: r.group.userData['flag'] as string | null };
   };
 
@@ -145,7 +145,7 @@ describe('rectifying the destination: panel and front screen coherent, route rep
     run(sim, 1);
     const pos = sim.snapshot().robot.position, oldPath = sim.snapshot().robot.path, errors = sim.attempt().errors;
     expect(errors).toBe(1);
-    expect(robotSays(sim).front.title).toBe('Me he detenido');
+    expect(robotSays(sim).front).toMatchObject({ title: 'Me he detenido', sub: 'Pulsa «Reanudar» para seguir' });
 
     expect(sim.openDestinations()).toBe(true);
     expect(sim.selectDestination('CK-A')).toBe(true);
@@ -162,6 +162,6 @@ describe('rectifying the destination: panel and front screen coherent, route rep
     expect(pathEnd(sim)).toEqual(stopOf('CK-A'));
     expect(sim.snapshot().robot.state).toBe('guide');
     expect(sim.attempt().errors).toBe(errors);
-    expect(robotSays(sim)).toMatchObject({ front: { title: 'Vamos al Mostrador A' }, rear: { title: 'Sígueme', big: 'A' }, flag: 'A' });
+    expect(robotSays(sim)).toMatchObject({ front: { title: 'Vamos al Mostrador A', sub: 'Pulsa «Detener» en la pantalla' }, rear: { title: 'Sígueme', big: 'A' }, flag: 'A' });
   });
 });

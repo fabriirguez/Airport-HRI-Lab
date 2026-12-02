@@ -114,8 +114,8 @@ export function buildConceptB(): ConceptRobot {
       if (c) setScreen(front, { ...base, title: '¿Te acompaño a este mostrador?', big: c, sub: `Mostrador ${c} · pulsa «Guíame»` });
       else setScreen(front, { ...base, title: '¿A qué mostrador vas?', buttons: (choices ?? [dest]).map((x) => `Mostrador ${x}`) });
     }
-    if (state === 'guiding') setScreen(front, { ...base, title: `Vamos al ${counter}`, sub: 'Toca el asa para parar' });
-    if (state === 'paused') setScreen(front, { ...base, accent: P.paused, title: 'Me he detenido', sub: 'Toca la pantalla para seguir' });
+    if (state === 'guiding') setScreen(front, { ...base, title: `Vamos al ${counter}`, sub: 'Pulsa «Detener» en la pantalla' }); // names the panel button
+    if (state === 'paused') setScreen(front, { ...base, accent: P.paused, title: 'Me he detenido', sub: 'Pulsa «Reanudar» para seguir' }); // names the panel button
     if (state === 'waiting') setScreen(front, { ...base, title: `${counter} · Te espero aquí`, big: dest });
     if (state === 'arrived') setScreen(front, { ...ok, title: 'Has llegado ✓', check: true, sub: counter });
   } };
