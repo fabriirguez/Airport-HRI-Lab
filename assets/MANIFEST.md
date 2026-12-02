@@ -19,6 +19,8 @@ Imágenes de Aena (galería de prensa, T-10): **no se copian** al repositorio po
 | `press/2026-05-18_IIAC_press-release_attachment2_self-checkin-robot.jpg` | Adjunto 2 de S-01 | © IIAC. |
 | `aena_exteriorplus_soportes_MAD_p14_T4_facturacion_P2.png` | Render de la p. 14 de T-12 | © Aena / Exterior Plus. Calco de posición relativa. |
 | `iiac_seo_2026_slide12_guide-patrol-robots.png` | Render de la p. 21 de S-10 | © IIAC. |
+| `t12_p14_plan_raster_2122x1244.jpeg` | Raster embebido en la p. 14 de T-12, extraído con PyMuPDF | © Aena / Exterior Plus. Base de las medidas de la comparación visual. |
+| `comparison/t12_p14_annotated_LOCAL-ONLY.png` | Raster anterior con anotaciones propias (R3, R4, AC-2, pilares, cotas en px) | © Aena / Exterior Plus + anotaciones. Solo uso local. |
 Se vuelven a descargar por URL (SOURCE_REGISTER) si se pierden.
 
 ## Declaración sobre el historial de git (revisión pedida por Work, 2026-12-01; actualizada en la publicación en GitHub)

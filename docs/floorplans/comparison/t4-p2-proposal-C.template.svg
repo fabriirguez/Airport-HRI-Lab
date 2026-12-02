@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PROPUESTA C (D-021, pendiente de decisión) · NO es el floorplan activo de la aplicación.
+  Sección del vestíbulo de facturación T4-P2 con las islas R2–R5 de T-12 p. 14 (etiquetas propias I1–I4), escalada con la
+  comprobación documental de docs/floorplans/comparison/t4-p2-scale.json (rango por ejes 0,27149–0,27536 m/px, valor de referencia 0,2716: 350 × 57 m de T-14 sobre los
+  muros del vestíbulo; contraste con el módulo de 18 m de T-13). Unidades: metros. x este, y sur. Origen: eje del pasillo
+  R1/R2 en el muro norte del vestíbulo. Medidas redondeadas a 0,5 m.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 80" data-floorplan-id="t4-p2-checkin-proposal-c" data-version="0" data-cell-size="0.25">
+  <g id="meta"><line id="scale" x1="2" y1="79" x2="12" y2="79" data-metres="10" data-source="T-12 T-13 T-14"/></g>
+  <g id="footprint">
+    <polygon id="SECTOR" points="0,0 144,0 144,57 46.5,57 46.5,77.5 41.5,77.5 41.5,57 0,57" data-source="T-12 T-14" data-label-es="Vestíbulo de facturación (R2–R5) y paso de acceso AC-2"/>
+  </g>
+  <g id="walls">
+    <rect id="W-NORTH" x="0" y="0" width="144" height="0.4" data-source="T-12" data-label-es="Muro norte (huecos hacia el control de seguridad)"/>
+    <rect id="W-WEST" x="0" y="0.4" width="0.3" height="56.6" data-assumption="D-021" data-label-es="Corte de la sección (eje del pasillo R1/R2)"/>
+    <rect id="W-EAST" x="143.7" y="0.4" width="0.3" height="56.6" data-assumption="D-021" data-label-es="Corte de la sección (eje del pasillo R5/R6, centro del vestíbulo)"/>
+  </g>
+  <g id="glass" data-source="T-12 T-14">
+    <rect id="S-1" x="0.3" y="56.6" width="23.7" height="0.4" data-label-es="Muro sur del vestíbulo"/>
+    <rect id="S-2" x="29" y="56.6" width="12.5" height="0.4" data-label-es="Muro sur del vestíbulo"/>
+    <rect id="S-3" x="46.5" y="56.6" width="31.5" height="0.4" data-label-es="Muro sur del vestíbulo"/>
+    <rect id="S-4" x="83" y="56.6" width="48.5" height="0.4" data-label-es="Muro sur del vestíbulo"/>
+    <rect id="S-5" x="136.5" y="56.6" width="7.2" height="0.4" data-label-es="Muro sur del vestíbulo"/>
+  </g>
+  <g id="columns" data-source="T-12 T-13">
+    <circle id="PY-1" cx="0.6" cy="29" r="0.6" data-label-es="Pilar en Y (dibujado)"/>
+    <circle id="PY-2" cx="36" cy="29" r="0.6" data-label-es="Pilar en Y (dibujado)"/>
+    <circle id="PY-3" cx="72" cy="29" r="0.6" data-label-es="Pilar en Y (dibujado)"/>
+    <circle id="PY-4" cx="108" cy="29" r="0.6" data-label-es="Pilar en Y (dibujado)"/>
+    <circle id="PY-5" cx="143.4" cy="29" r="0.6" data-label-es="Pilar en Y (dibujado)"/>
+  </g>
+  <g id="islands" data-source="T-12 T-13 T-14">
+    <rect id="I1" x="11" y="11" width="14" height="36.5" data-ref="R2" data-label-es="Isla 1"/>
+    <rect id="I2" x="47" y="11" width="14" height="36.5" data-ref="R3" data-label-es="Isla 2"/>
+    <rect id="I3" x="83" y="11" width="14" height="36.5" data-ref="R4" data-label-es="Isla 3"/>
+    <rect id="I4" x="119" y="11" width="14" height="36.5" data-ref="R5" data-label-es="Isla 4"/>
+  </g>
+  <g id="counters" data-assumption="D-014 D-021">
+    <rect id="CK-A" x="47" y="14" width="0.5" height="4" data-island="I2" data-face="west" data-label-es="Mostrador A" data-label-en="Counter A"/>
+    <rect id="CK-B" x="83" y="__CKB_Y__" width="0.5" height="4" data-island="I3" data-face="west" data-label-es="Mostrador B" data-label-en="Counter B"/>
+    <rect id="CK-C" x="119" y="25" width="0.5" height="4" data-island="I4" data-face="west" data-label-es="Mostrador C" data-label-en="Counter C"/>
+  </g>
+  <g id="waitZones" data-assumption="D-016">
+    <circle id="WZ-CK-A" cx="45" cy="16" r="1.5" data-counter="CK-A" data-robot-stop="43,16" data-dwell-seconds="3"/>
+    <circle id="WZ-CK-B" cx="81" cy="__CKB_C__" r="1.5" data-counter="CK-B" data-robot-stop="79,__CKB_C__" data-dwell-seconds="3"/>
+    <circle id="WZ-CK-C" cx="117" cy="27" r="1.5" data-counter="CK-C" data-robot-stop="115,27" data-dwell-seconds="3"/>
+  </g>
+  <g id="nav-blocked" data-source="T-12">
+    <rect id="BAND-1" x="0" y="57.4" width="24" height="20.1" data-label-es="Banda de huecos (sur)"/>
+    <rect id="BAND-2" x="29" y="57.4" width="12.5" height="20.1" data-label-es="Banda de huecos (sur)"/>
+    <rect id="BAND-3" x="46.5" y="57.4" width="31.5" height="20.1" data-label-es="Banda de huecos (sur)"/>
+    <rect id="BAND-4" x="83" y="57.4" width="48.5" height="20.1" data-label-es="Banda de huecos (sur)"/>
+    <rect id="BAND-5" x="136.5" y="57.4" width="7.5" height="20.1" data-label-es="Banda de huecos (sur)"/>
+  </g>
+  <g id="pois">
+    <circle id="POI-INFO-1" cx="65" cy="40" r="1" data-kind="info" data-obstacle="true" data-source="T-02" data-assumption="D-021" data-label-es="Punto de información (hito aproximado, según T-02)"/>
+    <circle id="POI-SECURITY-1" cx="140" cy="1.5" r="0.5" data-kind="security" data-obstacle="false" data-source="T-12" data-label-es="Control de seguridad (referencia central al fondo)"/>
+  </g>
+  <g id="start">
+    <circle id="START-1" cx="44" cy="54" r="1" data-source="T-12" data-assumption="D-021" data-label-es="Inicio (boca del acceso AC-2)"/>
+  </g>
+</svg>

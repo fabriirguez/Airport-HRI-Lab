@@ -99,3 +99,19 @@ Todos son parámetros de simulación configurables, no datos del robot real ni d
 ## D-020 · 2026-12-02 · propuesta (prueba de Work sobre 433d6d0) · Panel del investigador: última sesión y aviso de intento abierto
 1. Si la ventana del pasajero se cierra o deja de emitir, su sesión sigue en el panel con un botón para descargarla: la sesión completa entregada al cerrar o, si no llegó, los eventos recibidos marcados como parciales. No hace falta abrir otra ventana de pasajero.
 2. El aviso de intento abierto se calcula a partir de la posición del pasajero, el último destino pedido y la espera de 3 s, con cuatro casos: el robot ha llegado y el pasajero está a X m de la zona del destino pedido; el pasajero espera en la zona correcta, con los segundos acumulados y los que faltan; está en la zona del objetivo, pero el último destino pedido es otro o no pidió guía; está en la zona de otro mostrador. Sin aviso cuando el intento no está abierto.
+
+## D-021 · 2026-12-02 · **aceptada** (Work, 2026-12-02) · Ajuste del sector T4-P2 a las proporciones verificadas de T-12
+Contexto: comparación visual en `docs/research/T4_P2_VISUAL_COMPARISON.md`. Las proporciones medidas en T-12 p. 14 (sin escala) difieren del modelo en el ancho de isla, el paso, las filas de pilares, la banda de núcleos de la fachada y la alineación del acceso de START-1.
+Opciones: A) mantener la sección didáctica (D-017); B) adoptar las proporciones verificadas con un supuesto de escala (largo de isla); C) como B, con una escala externa verificable. Correspondencia propuesta: I2 ↔ R3 (CK-A), I3 ↔ R4 (CK-B), A-1/START-1 ↔ AC-2.
+Pendiente de decisión: no se modifica el floorplan ni la escena hasta entonces.
+Actualización 2026-12-02 (revisión de Work sobre 671eed7):
+- **Adoptado:** AC-2 como entrada, R3/R4 como islas de A/B con etiquetas propias, control de seguridad como referencia central al fondo, punto de información junto a R3 como hito aproximado, y pilares descritos como dibujados.
+- **Comprobación de escala:** T-15 no accesible. La escala se obtiene con T-14 (350 × 57 m) sobre los muros del vestíbulo en dos ejes: 0,27149 y 0,27536 m/px. La lectura aporta ±0,26 % y ±1,62 % por eje; la diferencia del 1,4 % entre ejes se atribuye al supuesto de identificación de los muros. El valor de referencia es 0,2716 m/px. El contraste con T-13 da un paso de los pilares dibujados de 35,9–36,4 m (≈ 2 × 18 m).
+- **Recomendación de Code: C**, con islas de 14 × 36,5 m, paso de 36 m, pasillo de 22 m, vestíbulo de 57 m, banda sur de 20,5 m y acceso de 5 m. B con la cara oeste de R4 para igualar las rutas a A y B (35,5 y 35,6 m).
+- Detalle en el §8–§10 de `docs/research/T4_P2_VISUAL_COMPARISON.md`.
+**Cierre (2026-12-02, Work):**
+- Se adopta **C como escala documental estimada** (rango por ejes 0,27149–0,27536 m/px).
+- CK-B pasa a la **cara oeste de R4** para igualar las rutas; A queda en la cara oeste de R3 y AC-2 es la entrada.
+- T-15 sigue como fuente pendiente.
+- Antes del cierre se corrigió la afirmación sobre el ±0,7 % y se separaron lectura e identificación; el ancho de acceso usa la lectura específica de AC-2 (19 px).
+- La activación del nuevo plano se hace en una PR separada.

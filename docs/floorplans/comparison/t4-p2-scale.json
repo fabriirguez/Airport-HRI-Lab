@@ -1,0 +1,190 @@
+{
+  "inputs": {
+    "lengthPx": 1289.2,
+    "depthPx": 207,
+    "readingErrorPxPerLine": 2,
+    "publishedLengthM": 350,
+    "publishedWidthM": 57
+  },
+  "readingUncertainty": {
+    "lengthAxis": {
+      "mPerPx": 0.27149,
+      "u": 0.00071,
+      "relPct": 0.26
+    },
+    "depthAxis": {
+      "mPerPx": 0.27536,
+      "u": 0.00447,
+      "relPct": 1.62
+    }
+  },
+  "identificationAssumption": {
+    "statement": "the walls of the \"Vestibulo de Facturacion\" in T-12 p.14 are the 350 x 57 m check-in building of T-14",
+    "observedRangeMPerPx": [
+      0.27149,
+      0.27536
+    ],
+    "differencePct": 1.42,
+    "note": "the difference between axes exceeds the length-axis reading uncertainty; it is attributed to the identification of the walls (and to possible simplification of the plan), not to reading"
+  },
+  "referenceValue": {
+    "mPerPx": 0.2716,
+    "note": "reading-weighted mean of both axes; use the observed range, not a ± around this value, to bound distances"
+  },
+  "independentCheck": {
+    "pillarGlyphPitchM": [
+      35.86,
+      36.38
+    ],
+    "ratioTo18mModule": [
+      1.992,
+      2.021
+    ],
+    "reading": "drawn glyph pitch ≈ 2 × 18 m (T-13)"
+  },
+  "metres": {
+    "islandWidth": {
+      "px": 50.4,
+      "mAtRef": 13.69,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        13.68,
+        13.88
+      ],
+      "rangeWithReading": [
+        12.91,
+        14.65
+      ]
+    },
+    "islandLength": {
+      "px": 134,
+      "mAtRef": 36.39,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        36.38,
+        36.9
+      ],
+      "rangeWithReading": [
+        35.61,
+        37.67
+      ]
+    },
+    "islandPitch": {
+      "px": 132.1,
+      "mAtRef": 35.86,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        35.85,
+        36.36
+      ],
+      "rangeWithReading": [
+        35.08,
+        37.13
+      ]
+    },
+    "pillarPitch": {
+      "px": 132.1,
+      "mAtRef": 35.88,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        35.86,
+        36.38
+      ],
+      "rangeWithReading": [
+        35.1,
+        37.14
+      ]
+    },
+    "northClear": {
+      "px": 40.5,
+      "mAtRef": 11,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        11,
+        11.15
+      ],
+      "rangeWithReading": [
+        10.23,
+        11.92
+      ]
+    },
+    "southClear": {
+      "px": 32.5,
+      "mAtRef": 8.83,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        8.82,
+        8.95
+      ],
+      "rangeWithReading": [
+        8.06,
+        9.72
+      ]
+    },
+    "southBand": {
+      "px": 75.5,
+      "mAtRef": 20.5,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        20.5,
+        20.79
+      ],
+      "rangeWithReading": [
+        19.73,
+        21.56
+      ]
+    },
+    "accessWidthMean": {
+      "px": 18.1,
+      "mAtRef": 4.92,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        4.92,
+        4.99
+      ],
+      "rangeWithReading": [
+        4.15,
+        5.76
+      ]
+    },
+    "accessWidthAC2": {
+      "px": 19,
+      "mAtRef": 5.16,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        5.16,
+        5.23
+      ],
+      "rangeWithReading": [
+        4.39,
+        6
+      ]
+    },
+    "hallLength": {
+      "px": 1289.2,
+      "mAtRef": 350.12,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        350,
+        355
+      ],
+      "rangeWithReading": [
+        349.23,
+        355.77
+      ]
+    },
+    "hallDepth": {
+      "px": 207,
+      "mAtRef": 56.22,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        56.2,
+        57
+      ],
+      "rangeWithReading": [
+        55.43,
+        57.77
+      ]
+    }
+  }
+}
