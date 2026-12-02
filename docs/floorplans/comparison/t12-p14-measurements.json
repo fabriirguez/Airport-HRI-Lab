@@ -1,32 +1,199 @@
 {
   "$comment": "Manual readings on the raster plan embedded in T-12 p.14 (Aena / Exterior Plus catalogue, 'Facturación – Planta 2 – Terminal 4', embedded JPEG 2122 x 1244 px). Coordinates are pixels of that raster (x to the east, y towards the kerb/south), read on 2x gridded crops; estimated reading error ±2 px. The plan has NO scale bar: only proportions are verifiable. The raster itself is not distributed (T-11); these numbers are our own measurements.",
   "source": "T-12",
-  "raster": { "width": 2122, "height": 1244, "readingErrorPx": 2 },
-  "hall": { "west": 416, "east": 1705, "north": 575, "south": 779 },
+  "raster": {
+    "width": 2122,
+    "height": 1244,
+    "readingErrorPx": 2
+  },
+  "hall": {
+    "west": 416.3,
+    "east": 1705.5,
+    "north": 573.5,
+    "south": 780.5,
+    "note": "wall centre lines, refined on 4x gridded crops (2026-12-02)"
+  },
   "islands": [
-    { "id": "R1", "x0": 442, "x1": 494, "y0": 614, "y1": 748 },
-    { "id": "R2", "x0": 574, "x1": 626, "y0": 614, "y1": 748 },
-    { "id": "R3", "x0": 706, "x1": 757, "y0": 614, "y1": 748 },
-    { "id": "R4", "x0": 838, "x1": 890, "y0": 614, "y1": 748 },
-    { "id": "R5", "x0": 971, "x1": 1021, "y0": 614, "y1": 748 },
-    { "id": "R6", "x0": 1102, "x1": 1150, "y0": 614, "y1": 748, "note": "drawn with a dotted outline in the source" },
-    { "id": "R7", "x0": 1235, "x1": 1282, "y0": 614, "y1": 748 },
-    { "id": "R8", "x0": 1367, "x1": 1417, "y0": 614, "y1": 748 },
-    { "id": "R9", "x0": 1499, "x1": 1550, "y0": 614, "y1": 748 },
-    { "id": "R10", "x0": 1631, "x1": 1682, "y0": 614, "y1": 748 }
+    {
+      "id": "R1",
+      "x0": 442,
+      "x1": 494,
+      "y0": 614,
+      "y1": 748
+    },
+    {
+      "id": "R2",
+      "x0": 574,
+      "x1": 626,
+      "y0": 614,
+      "y1": 748
+    },
+    {
+      "id": "R3",
+      "x0": 706,
+      "x1": 757,
+      "y0": 614,
+      "y1": 748
+    },
+    {
+      "id": "R4",
+      "x0": 838,
+      "x1": 890,
+      "y0": 614,
+      "y1": 748
+    },
+    {
+      "id": "R5",
+      "x0": 971,
+      "x1": 1021,
+      "y0": 614,
+      "y1": 748
+    },
+    {
+      "id": "R6",
+      "x0": 1102,
+      "x1": 1150,
+      "y0": 614,
+      "y1": 748,
+      "note": "drawn with a dotted outline in the source"
+    },
+    {
+      "id": "R7",
+      "x0": 1235,
+      "x1": 1282,
+      "y0": 614,
+      "y1": 748
+    },
+    {
+      "id": "R8",
+      "x0": 1367,
+      "x1": 1417,
+      "y0": 614,
+      "y1": 748
+    },
+    {
+      "id": "R9",
+      "x0": 1499,
+      "x1": 1550,
+      "y0": 614,
+      "y1": 748
+    },
+    {
+      "id": "R10",
+      "x0": 1631,
+      "x1": 1682,
+      "y0": 614,
+      "y1": 748
+    }
   ],
-  "pillars": { "y": 677, "x": [400, 532, 665, 796, 928, 1060, 1192, 1325, 1456, 1588, 1721], "note": "Y-shaped pillar glyphs; one row at island mid-depth; outermost two at/just outside the hall walls" },
-  "coreBand": { "north": 780, "south": 856, "note": "band of cores (crossed boxes) between the hall and the kerb; accesses are passages through it" },
+  "pillars": {
+    "y": 677,
+    "x": [
+      400,
+      532,
+      665,
+      796,
+      928,
+      1060,
+      1192,
+      1325,
+      1456,
+      1588,
+      1721
+    ],
+    "note": "Y-shaped glyph pairs as DRAWN in this plan: one row at island mid-depth, centred between islands; the outermost two lie ~16 px outside the hall walls"
+  },
+  "coreBand": {
+    "north": 780,
+    "south": 856,
+    "note": "band of crossed boxes between the hall and the kerb (crossed boxes usually denote voids); the accesses are passages through it. Interpretation, not verified: a light canyon crossed by access bridges (cf. T-13: modules separated by 'canyons')"
+  },
   "accesses": [
-    { "id": "AC-1", "x0": 622, "x1": 640 }, { "id": "AC-2", "x0": 687, "x1": 706 }, { "id": "AC-3", "x0": 820, "x1": 838 },
-    { "id": "AC-4", "x0": 1017, "x1": 1036 }, { "id": "AC-5", "x0": 1084, "x1": 1101 }, { "id": "AC-6", "x0": 1282, "x1": 1300 },
-    { "id": "AC-7", "x0": 1415, "x1": 1432 }, { "id": "AC-8", "x0": 1481, "x1": 1500 }
+    {
+      "id": "AC-1",
+      "x0": 622,
+      "x1": 640
+    },
+    {
+      "id": "AC-2",
+      "x0": 687,
+      "x1": 706
+    },
+    {
+      "id": "AC-3",
+      "x0": 820,
+      "x1": 838
+    },
+    {
+      "id": "AC-4",
+      "x0": 1017,
+      "x1": 1036
+    },
+    {
+      "id": "AC-5",
+      "x0": 1084,
+      "x1": 1101
+    },
+    {
+      "id": "AC-6",
+      "x0": 1282,
+      "x1": 1300
+    },
+    {
+      "id": "AC-7",
+      "x0": 1415,
+      "x1": 1432
+    },
+    {
+      "id": "AC-8",
+      "x0": 1481,
+      "x1": 1500
+    }
   ],
-  "security": { "note": "'Control de Seguridad' label and arrows centred on the north side of the hall, between F-D05 and F-D06" },
+  "security": {
+    "labelX": 1063,
+    "labelY": 490,
+    "passagesX": [
+      979,
+      1148
+    ],
+    "note": "'Control de Seguridad' label centred on the hall (hall centre x = 1060.9); passages with arrows on both sides of a large crossed void north of the hall"
+  },
   "carSymbolLengthPx": 23.5,
   "proposedCorrespondence": {
     "status": "proposal for review (Work/Fabricio)",
-    "model_I1": "R2", "model_I2_CK-A": "R3 (west face, towards the R2/R3 aisle)", "model_I3_CK-B": "R4 (east face, towards the R4/R5 aisle)", "model_I4": "R5",
+    "model_I1": "R2",
+    "model_I2_CK-A": "R3 (west face, towards the R2/R3 aisle)",
+    "model_I3_CK-B": "R4 (east face, towards the R4/R5 aisle)",
+    "model_I4": "R5",
     "model_access_for_START-1": "AC-2 (opens into the R2/R3 aisle, next to the west face of R3)"
+  },
+  "scaleCheck": {
+    "status": "documental check, 2026-12-02",
+    "unavailable": {
+      "source": "T-15 RSHP drawing 'Terminal level +2' (2642_0441_3, p.3)",
+      "reason": "URL returns 404 (redirect to teletype.in) on 2026-12-02; no alternative copy found"
+    },
+    "pointsA": {
+      "what": "west and east walls of the check-in hall (wall centre lines)",
+      "px": [
+        416.3,
+        1705.5
+      ],
+      "published": "check-in building length 350 m (1,148 ft) — T-14 Dragados"
+    },
+    "pointsB": {
+      "what": "north and south walls of the check-in hall (wall centre lines)",
+      "px": [
+        573.5,
+        780.5
+      ],
+      "published": "check-in building width 57 m (187 ft) — T-14 Dragados"
+    },
+    "independentCheck": {
+      "what": "spacing of the drawn Y-pillar glyphs",
+      "px": 132,
+      "published": "inclined supports 18 m apart longitudinally; structural module 9 m x 18 m — T-13 CSIC/Lamela 2002"
+    }
   }
 }

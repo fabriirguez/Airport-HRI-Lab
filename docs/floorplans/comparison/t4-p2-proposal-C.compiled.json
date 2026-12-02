@@ -1,0 +1,14 @@
+{
+  "ckbTop": 43,
+  "routes": {
+    "CK-A": {
+      "robotM": 35.51,
+      "passengerM": 38.01
+    },
+    "CK-B": {
+      "robotM": 35.6,
+      "passengerM": 38.08
+    }
+  },
+  "floorplanHash": "ea196438ea585c7f897579dd27ad6d1af9d43e1f4708cf101b708d6118b4505c"
+}

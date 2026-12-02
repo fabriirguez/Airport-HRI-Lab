@@ -104,3 +104,8 @@ Todos son parámetros de simulación configurables, no datos del robot real ni d
 Contexto: comparación visual en `docs/research/T4_P2_VISUAL_COMPARISON.md`. Las proporciones medidas en T-12 p. 14 (sin escala) difieren del modelo en el ancho de isla, el paso, las filas de pilares, la banda de núcleos de la fachada y la alineación del acceso de START-1.
 Opciones: A) mantener la sección didáctica (D-017); B) adoptar las proporciones verificadas con un supuesto de escala (largo de isla); C) como B, con una escala externa verificable. Correspondencia propuesta: I2 ↔ R3 (CK-A), I3 ↔ R4 (CK-B), A-1/START-1 ↔ AC-2.
 Pendiente de decisión: no se modifica el floorplan ni la escena hasta entonces.
+Actualización 2026-12-02 (revisión de Work sobre 671eed7):
+- **Adoptado:** AC-2 como entrada, R3/R4 como islas de A/B con etiquetas propias, control de seguridad como referencia central al fondo, punto de información junto a R3 como hito aproximado, y pilares descritos como dibujados.
+- **Comprobación de escala:** T-15 no accesible. La escala se obtiene con T-14 (350 × 57 m) sobre los muros del vestíbulo en dos ejes: 0,2715 y 0,2754 m/px, concordancia del 1,4 %, escala adoptada de 0,2716 m/px ± 0,7 %. El contraste con T-13 da un paso de los pilares dibujados de 35,9 m (2 × 18 m).
+- **Recomendación de Code: C**, con islas de 14 × 36,5 m, paso de 36 m, pasillo de 22 m, vestíbulo de 57 m, banda sur de 20,5 m y acceso de 5 m. B con la cara oeste de R4 para igualar las rutas a A y B (35,5 y 35,6 m).
+- Detalle en el §8–§10 de `docs/research/T4_P2_VISUAL_COMPARISON.md`.
