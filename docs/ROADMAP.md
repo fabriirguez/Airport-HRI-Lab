@@ -13,7 +13,7 @@ Objetivo: una tarea completa reproducible en el portátil de defensa, sin red: e
 | F1-2 | Floorplan P2 desde SVG semántico compilado a JSON (M-1…M-3): sector delimitado, todas las islas y obstáculos como geometría física, `START-1`, hito; `waitZone` en los mostradores que sean destino | Vitest + hash |
 | F1-3 | Tareas y catálogo de destinos en JSON (ID, estado inicial, consigna, criterio de éxito); los destinos son un subconjunto de los mostradores físicos: `CK-A`/`CK-B` mínimo inicial; añadir destino no toca lógica (R1) | test: `CK-C` añadido por configuración aparece en selector, ruta válida, llegada y exportación (M-14); un mostrador físico fuera del catálogo no aparece en el selector |
 | F1-4 | Kiosco en español: idioma, selección, confirmación, "Guíame", detener, reanudar; teclado y ratón (C02) | E2E |
-| F1-5 | Robot procedural ajustado a S-01 (M-6); FSM `idle/approach/interact/guide/wait/return/error`; locomoción sobre A* con anchura (M-16, M-17); pasajero con movimiento propio | Vitest + E2E |
+| F1-5 | Robot de diseño propio (D-024, elegido entre A/B) integrado en la misión; FSM `idle/approach/interact/guide/wait/return/error`; locomoción sobre A* con anchura (M-16, M-17); pasajero con movimiento propio | Vitest + E2E + ensayo de rendimiento (D-023) |
 | F1-6 | Aviso permanente «Prototipo académico · escenario hipotético T4-P2 · no es la interfaz real del robot de Incheon»; sin logotipos | E2E |
 | F1-7 | Vistas pasajero, seguimiento sin mover al pasajero, investigador, isométrica (M-8) | E2E |
 | F1-8 | Sesión: `appVersion`, `scenarioId`, `floorplanHash`, `sessionType` (demo/piloto/estudio), `participantCode`, `condition`, `taskId`, `destinationId`, `attempt`, `seed`, `robotParams` (R2, R7, R11, R13) | Vitest de esquema |

@@ -1,6 +1,11 @@
-# ROBOT_SPECIFICATION — Robot de guía y patrulla (Incheon, 2026) y arquetipo simulado
+# ROBOT_SPECIFICATION — Referente funcional (Incheon, 2026) y robot propio de Airport HRI Lab
 
-Versión 0.1 (Fase 0). Fuentes: IDs de `SOURCE_REGISTER.md`. Decisiones: IDs de `DECISIONS.md`.
+Versión 0.2 (2026-12-02, D-024). Fuentes: IDs de `SOURCE_REGISTER.md`. Decisiones: IDs de `DECISIONS.md`.
+
+## 0. Alcance tras D-024
+- **Referente funcional:** el robot de guía y patrulla de Incheon (§1–§2). De él se toman las **funciones** que el estudio simula, no su forma ni su interfaz.
+- **Robot del simulador:** diseño industrial e interfaz **propios** (§3–§4). Hay dos propuestas en elección (`docs/design/ROBOT_CONCEPTS.md`); la misión usa un robot provisional hasta la decisión.
+- No se usan nombre comercial, logotipos ni identidad visual de Incheon ni de ningún fabricante.
 
 ## 1. Hechos documentados (sistema real)
 
@@ -25,7 +30,7 @@ Fabricante, nombre comercial/modelo, dimensiones, masa, velocidad máxima, conju
 
 **Acción abierta (equipo de investigación):** extraer de las fotografías oficiales adjuntas al comunicado S-01 una descripción cualitativa verificable (silueta, pantalla, altura aproximada respecto a personas, color) y añadirla aquí como "observación fotográfica" con la referencia de la imagen.
 
-## 2b. Observación fotográfica (S-01 adjunto 1, foto oficial IIAC 6000×4002; misma imagen publicada por Hankyung, S-08)
+## 2b. Observación fotográfica (registro; **no se reproduce la forma**, D-024) · S-01 adjunto 1, foto oficial IIAC 6000×4002; misma imagen publicada por Hankyung, S-08
 Descripción cualitativa hecha por Claude Code sobre la fotografía; **no aporta dimensiones** (perspectiva y encuadre lo impiden) y debe ser confirmada por una persona del equipo.
 - Cuerpo blanco mate, de una pieza, perfil abombado y troncocónico (más ancho en la base), sin aristas.
 - Pantalla táctil vertical grande en el frontal, en la zona media-baja del cuerpo; muestra una interfaz de listas con micrófono y texto en coreano.
@@ -37,7 +42,26 @@ Descripción cualitativa hecha por Claude Code sobre la fotografía; **no aporta
 - Funciones adicionales documentadas en S-10 diapositiva 12: Guide Mode (guiado interactivo multilingüe por voz; "from airport arrival to escort") y Patrol Mode (vídeo en tiempo real en incidentes, alertas de emergencia).
 - Foto del robot de self check-in (S-09, S-01 adjunto 2): otra familia de diseño (kiosco blanco con panel superior inclinado, botón rojo y rótulo "SELF CHECK-IN"); no es el robot objeto de estudio.
 
-## 3. Arquetipo simulado (SUPUESTOS DE SIMULACIÓN)
+## 3. Funciones del referente y su tratamiento en el simulador
+| Función documentada del referente | Fuente | En Airport HRI Lab |
+|---|---|---|
+| Acompañamiento a destino | S-02, S-10 | **Implementada**: misión A/B con guiado, parada y reanudación |
+| Servicio multilingüe | S-02, S-08 | Interfaz en español; inglés previsto (D-009) |
+| Conversación por voz con IA generativa | S-02 | **No se implementa**; voz simulada por Mago de Oz (D-007, C09) |
+| Modo patrulla y retransmisión al centro de control | S-02, S-10 | Pospuesto (Fase 4 opcional) |
+| Foto con realidad aumentada | S-01, S-08 | Fuera de alcance: no sirve a ninguna técnica del estudio |
+
+## 4. Requisitos de diseño del robot propio (D-024)
+Son requisitos del equipo, no datos del referente:
+- **RD-1 · Pedir ayuda:** el modo de pedir ayuda (pantalla y un control físico) se ve de frente desde la zona de inicio y queda a la altura de la mano.
+- **RD-2 · Identificarlo durante el recorrido:** quien sigue al robot lo identifica desde detrás y por encima de otras personas, mediante un elemento alto y la indicación del destino en la parte trasera.
+- **RD-3 · Reconocer la llegada:** la llegada se señala por más de un canal (luz, pantalla y marca en el suelo) y no depende solo del color: incluye texto o un símbolo (✓).
+- **RD-4 · Contorno:** toda la carrocería cabe en la huella circular de navegación de 0,275 m de radio (D-005). Lo comprueba una prueba unitaria vértice a vértice.
+- **RD-5 · Coste de render:** el modelo usa como mucho unas 15 llamadas de dibujo y 20 000 triángulos, para no agravar el exceso de M-7 en la vista del investigador (D-023).
+- **RD-6 · Identidad:** sin logotipos, marcas ni cara. Los estados se comunican con luz y pantalla. Es una decisión de diseño de las propuestas, revisable al elegir.
+
+## 5. Arquetipo provisional de la misión (SUPUESTOS DE SIMULACIÓN)
+
 Parámetros iniciales del robot simulado. Todos son ajustables desde Researcher Mode y se registran en cada sesión exportada (`sim.robot.params`). No representan al robot real.
 
 | Parámetro | Valor inicial | Justificación | Decisión |
@@ -54,5 +78,7 @@ Parámetros iniciales del robot simulado. Todos son ajustables desde Researcher 
 | Idiomas simulados | ES, EN (base); KO, ZH, JA, FR como extensión | Fase 3; ver D-009 | D-009 |
 | Respuestas | Guion (árbol de diálogo) o Wizard of Oz | Sin LLM real (no-objetivo) | D-007 |
 
-## 4. Representación visual
-Modelo procedural propio (geometrías primitivas parametrizadas) generado en código, ver `docs/research/ROBOT_MODELING_STUDY.md` y `tools/robot-proto/`. Etiqueta obligatoria en interfaz: «Representación esquemática. No corresponde al diseño del robot real.»
+## 6. Representación visual
+- **Provisional:** el arquetipo procedural de la Fase 0 (`src/scene/robot/buildRobot.ts`), usado en la misión hasta la elección.
+- **Propuestas:** A «Faro» y B «Compañero» (`src/scene/robot/concepts/`, página `?view=robot-concepts`, láminas en `docs/design/robot-concepts/`).
+- Aviso permanente en la interfaz: «Prototipo académico · no es la interfaz real del robot de Incheon».

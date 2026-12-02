@@ -28,6 +28,7 @@ npm run dev                      # http://localhost:5173  → vista del pasajero
 Para la sesión, abre las dos vistas en **ventanas distintas** del mismo navegador: la del pasajero ejecuta la simulación y la del investigador la observa mediante un canal local (`BroadcastChannel`, sin red). Solo puede haber **una** ventana de pasajero activa; una segunda muestra un aviso. Recargar la del pasajero empieza una sesión nueva: el investigador se vincula a ella y guarda la anterior en «Sesiones anteriores» (descargable). Si la ventana del pasajero se cierra, el investigador ofrece «Descargar la última sesión». Los tiempos exportados distinguen simulación (`t_elapsed`) y tiempo real (`t_real`); ver D-019.
 
 **Pasajero:** pulsa «Empezar», acércate al robot (ya está a 2,5 m), usa su pantalla: «Elegir mostrador» → «Mostrador A» → «Guíame», y síguelo. Controles: W/S o ↑/↓ avanzar, A/D o ←/→ girar, Q/E paso lateral, V para observar al robot sin moverte (vuelve con V). La pantalla del robot solo responde a menos de 4 m.
+**Propuestas de robot (D-024):** `http://localhost:5173/?view=robot-concepts` (explorador) y `&board=A|B` (láminas). No forman parte de la misión.
 **Investigador:** estado del intento, posiciones separadas de robot y pasajero (isométrica y mapa 2D), eventos, y botones «Marcar ayuda», «Marcar abandono», «Reiniciar intento» y «Exportar JSON».
 
 Parámetros de URL de la vista del pasajero: `task=T-A|T-B`, `participant=P-01`, `type=demo|pilot|study`, `speed=1..16` (solo pruebas: queda registrado y fuerza `sessionType=demo`).

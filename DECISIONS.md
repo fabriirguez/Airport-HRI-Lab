@@ -125,3 +125,9 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
 - **M-7:** la vista del investigador alcanza 149 llamadas de dibujo frente al presupuesto de 60. La vista del pasajero (25–35) cumple. Queda pendiente reducir llamadas en la vista del investigador.
 - **Picos aislados** de 250 a 733 ms en tres de las cuatro ejecuciones principales: **causa sin aislar**. Una ejecución de contraste limpia no permite descartar ninguna causa.
 - El siguiente ensayo de rendimiento se hará con el modelo de robot elegido integrado en la terminal (D-024).
+
+## D-024 · 2026-12-02 · aceptada (Fabricio, vía Work) · Robot con diseño industrial e interfaz propios; Incheon como referente funcional
+- **Decisión:** el robot de Airport HRI Lab tiene diseño industrial e interfaz propios. El robot de guía y patrulla de Incheon (2026) es el **referente funcional** del estudio: acompañamiento a destino, servicio multilingüe, conversación por voz (simulada por Mago de Oz) y modo patrulla (pospuesto). **No se reproduce su forma** ni su interfaz.
+- **Reemplaza** la intención morfológica de D-005 y el criterio M-6 («robot ajustado a S-01»). Los parámetros de navegación de D-005 se mantienen como supuestos: huella circular de 0,275 m de radio y velocidades.
+- **Propuestas:** se presentan dos conceptos originales, A «Faro» y B «Compañero» (`docs/design/ROBOT_CONCEPTS.md`), con vistas frontal y trasera que muestran cómo se pide ayuda, cómo se identifica al robot durante el recorrido y cómo se reconoce la llegada.
+- **Hasta la elección:** la misión conserva el robot provisional. El siguiente ensayo de rendimiento se hará con el modelo elegido integrado en la terminal (D-023).
