@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1666" height="860" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13"><rect width="100%" height="100%" fill="#fff"/>
 <defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,5 L10,0 L10,10 z" fill="#222"/></marker></defs>
 <text x="40" y="26" font-size="18" font-weight="700">Propuesta C (D-021, pendiente) · entrada, inicio y destinos en el sector T4-P2</text>
-<text x="40" y="48" fill="#555">Elaboración propia a partir de T-12 p. 14 (islas R2–R5) escalado con 350 × 57 m (T-14) y contrastado con el módulo de 18 m (T-13) · 0,2716 m/px ± 0,7 % · no es el mapa activo</text>
+<text x="40" y="48" fill="#555">Elaboración propia a partir de T-12 p. 14 (islas R2–R5) escalado con 350 × 57 m (T-14) y contrastado con el módulo de 18 m (T-13) · escala 0,27149–0,27536 m/px según el eje · no es el mapa activo</text>
 <rect x="40" y="70" width="1296" height="513" fill="#f6f7f8" stroke="#333" stroke-width="2"/>
 <rect x="40" y="586.6" width="216" height="180.9" fill="#e6e8eb" stroke="#bbb"/>
 <rect x="301" y="586.6" width="112.5" height="180.9" fill="#e6e8eb" stroke="#bbb"/>

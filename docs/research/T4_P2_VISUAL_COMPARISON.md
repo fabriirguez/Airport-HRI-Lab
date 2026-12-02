@@ -99,17 +99,17 @@ Como orden de magnitud, el símbolo de coche del vial mide unos 23,5 px. Si repr
 
 | Paso | Puntos en T-12 p. 14 (px del raster, eje de muro) | Distancia publicada | Escala |
 |---|---|---|---|
-| A · longitud | Muros oeste (416,3) y este (1705,5) del vestíbulo de facturación: 1289,2 px | 350 m (1.148 ft), edificio de facturación (T-14, Dragados) | **0,27149 m/px** ± 0,26 % |
-| B · profundidad, eje independiente | Muros norte (573,5) y sur (780,5): 207 px | 57 m (187 ft), mismo edificio (T-14) | **0,27536 m/px** ± 1,6 % |
-| Concordancia A/B | — | — | Difieren un **1,4 %**, dentro de la incertidumbre de B |
-| Escala adoptada | Media ponderada; la incertidumbre cubre la diferencia A/B | — | **0,2716 m/px ± 0,7 %** |
+| A · longitud | Muros oeste (416,3) y este (1705,5) del vestíbulo de facturación: 1289,2 px | 350 m (1.148 ft), edificio de facturación (T-14, Dragados) | **0,27149 m/px** (lectura ± 0,26 %) |
+| B · profundidad, eje independiente | Muros norte (573,5) y sur (780,5): 207 px | 57 m (187 ft), mismo edificio (T-14) | **0,27536 m/px** (lectura ± 1,62 %) |
+| Rango observado por ejes | Diferencia entre A y B: 1,42 %. Supera la incertidumbre de lectura del eje A, así que se atribuye al supuesto de identificación de los muros, no a la lectura | — | **0,27149–0,27536 m/px** |
+| Valor de referencia | Media de A y B ponderada por su incertidumbre de lectura. No es un intervalo: las distancias se acotan con el rango por ejes | — | 0,2716 m/px |
 | C · contraste independiente | Paso de los pilares en Y dibujados: 132,1 px = **35,9 m** | Puntales separados 18 m en sentido longitudinal; módulo estructural de 9 × 18 m (T-13, Lamela, *Informes de la Construcción* 54(479), 2002) | 35,9 m = **1,99 × 18 m** |
 
-**Cálculo de la incertidumbre.**
-- **Lectura:** ±2 px por línea, combinados en cuadratura para las dos líneas de cada medida.
-- **Redondeo:** ±0,5 m en la cifra publicada.
-- **Escala adoptada:** se ensancha hasta cubrir la diferencia entre A y B.
-- **Por elemento:** se suma además la lectura de sus dos bordes (`docs/floorplans/comparison/t4-p2-scale.json`). El raster está colocado en el PDF sin deformación: 2,7777 y 2,7763 px/pt.
+**Dos incertidumbres distintas, que se publican por separado** (`docs/floorplans/comparison/t4-p2-scale.json`):
+- **Lectura** (aleatoria, por eje): ±2 px por línea, combinados en cuadratura para las dos líneas de cada medida, más ±0,5 m de redondeo en la cifra publicada. Resulta ±0,26 % en el eje A y ±1,62 % en el eje B.
+- **Identificación de los muros** (sistemática): el supuesto de que los muros del vestíbulo de T-12 son los del edificio de 350 × 57 m. Su efecto es el **rango observado por ejes, de 0,27149 a 0,27536 m/px**. La lectura no lo cubre: la versión anterior de este documento afirmaba que un ±0,7 % abarcaba ambas escalas, y no es cierto, porque 0,2716 + 0,0019 = 0,2735 < 0,27536.
+- **Por elemento:** se dan dos rangos. Uno con las dos escalas observadas, y otro que añade la lectura de los dos bordes del elemento (±0,77 m).
+- El raster está colocado en el PDF sin deformación: 2,7777 y 2,7763 px/pt.
 
 **Supuestos de la identificación**, que hay que tener presentes:
 1. El rectángulo del «Vestíbulo de Facturación» de T-12 corresponde al edificio de facturación de 350 × 57 m.
@@ -119,20 +119,23 @@ Como orden de magnitud, el símbolo de coche del vial mide unos 23,5 px. Si repr
 3. El contraste C no fija la escala, solo la confirma. Los símbolos de pilar aparecen cada 36 m, el doble del módulo de 18 m. Se describen como **dibujados**, sin afirmar cuántos soportes hay en la realidad.
 
 ## 9. Conclusión: **C**
-Las referencias tienen detalle suficiente. Dos dimensiones publicadas en ejes independientes concuerdan al 1,4 % sobre los mismos puntos del plano, y la modulación estructural publicada confirma el resultado. Se recomienda **C**. Si se prefiere no depender de la identificación del supuesto 1, la alternativa es **B** con largo de isla de 36,5 m: produce las mismas medidas, pero declaradas como supuesto.
+Las referencias tienen detalle suficiente. Dos dimensiones publicadas en ejes independientes dan escalas entre 0,27149 y 0,27536 m/px (diferencia del 1,4 %) sobre los mismos puntos del plano, y la modulación estructural publicada confirma el orden de magnitud: los pilares dibujados quedan entre 1,99 y 2,02 × 18 m. Se recomienda **C**. Si se prefiere no depender de la identificación del supuesto 1, la alternativa es **B** con largo de isla de 36,5 m: produce las mismas medidas, pero declaradas como supuesto.
 
-### Medidas propuestas (metros; ± incluye escala y lectura)
-| Elemento | Medido (px) | Escalado | Propuesto | Base |
+### Medidas propuestas (metros)
+Columna «Rango»: el primer intervalo usa las dos escalas observadas; el segundo añade la lectura de los dos bordes del elemento.
+
+| Elemento | Medido (px) | Rango | Propuesto | Base |
 |---|---|---|---|---|
-| Paso entre islas | 132,1 | 35,9 ± 0,8 | **36** | = 2 × 18 m (T-13) |
-| Largo de isla (N–S) | 134,0 | 36,4 ± 0,8 | **36,5** | T-12 × escala |
-| Ancho de isla | 50,4 | 13,7 ± 0,8 | **14** | T-12 × escala |
+| Paso entre islas | 132,1 | 35,85–36,36 · 35,1–37,1 | **36** | = 2 × 18 m (T-13) |
+| Largo de isla (N–S) | 134,0 | 36,38–36,90 · 35,6–37,7 | **36,5** | T-12 × escala |
+| Ancho de isla | 50,4 | 13,68–13,88 · 12,9–14,7 | **14** | T-12 × escala |
 | Pasillo entre islas | — | 22,2 | **22** | paso − ancho |
-| Fondo del vestíbulo | 207 | 56,2 ± 0,9 | **57** | publicado (T-14) |
-| Holgura norte / sur de las islas | 40,5 / 32,5 | 11,0 / 8,8 ± 0,8 | **11 / 9,5** | ajustadas para sumar 57 |
-| Banda de huecos al sur | 75,5 | 20,5 ± 0,8 | **20,5** | T-12 × escala |
-| Ancho de acceso (AC-2) | 18,1 | 4,9 ± 0,8 | **5** | T-12 × escala |
-| Pilares en Y dibujados | 1 fila | cada 35,9 | **fila única cada 36 m, en el eje de los pasillos, a media profundidad** | como aparecen dibujados |
+| Fondo del vestíbulo | 207 | 56,2–57,0 · 55,4–57,8 | **57** | publicado (T-14) |
+| Holgura norte / sur de las islas | 40,5 / 32,5 | 11,0–11,2 / 8,8–9,0 · 10,2–11,9 / 8,1–9,7 | **11 / 9,5** | ajustadas para sumar 57 |
+| Banda de huecos al sur | 75,5 | 20,5–20,8 · 19,7–21,6 | **20,5** | T-12 × escala |
+| Ancho de **AC-2** (lectura específica) | 19,0 | 5,16–5,23 · 4,4–6,0 | **5** | T-12 × escala |
+| Ancho medio de los 8 accesos (referencia) | 18,1 | 4,92–4,99 · 4,2–5,8 | — | T-12 × escala |
+| Pilares en Y dibujados | 1 fila | cada 35,86–36,38 | **fila única cada 36 m, en el eje de los pasillos, a media profundidad** | como aparecen dibujados |
 | Sección modelada | R2–R5 | 527 px ≈ 143 | **144 × 57 m + banda de 20,5 m** | 4 pasos |
 
 **Situación de los elementos de la misión** (propuesta; origen en el eje del pasillo R1/R2 y el muro norte):
@@ -150,3 +153,8 @@ Figura: `docs/floorplans/comparison/t4-p2-proposal-C-figure.png`. El plano semá
 1. ¿C con las medidas propuestas, o B con largo de isla de 36,5 m?
 2. ¿Destino B en la cara oeste de R4, con rutas iguales, o en la cara este, como en el modelo actual (unos 70 m de ruta)?
 3. Tras la decisión: sustituir el floorplan activo por la propuesta, regenerar inventario, plano y escena, repetir las pruebas y actualizar capturas (bloque siguiente).
+
+## 11. Cierre de D-021 (2026-12-02)
+Work aprobó C como **escala documental estimada**, con CK-B en la cara oeste de R4 para igualar las rutas. Se conservan AC-2 como entrada, A en la cara oeste de R3, y T-15 como fuente pendiente. Antes del cierre se corrigieron dos puntos de §8–§9:
+- El rango de escala se publica por ejes (0,27149–0,27536 m/px), separando la incertidumbre de lectura del supuesto de identificación de los muros.
+- El ancho del acceso se da con la lectura específica de AC-2 (19 px) y, aparte, con el ancho medio de los accesos (18,1 px).

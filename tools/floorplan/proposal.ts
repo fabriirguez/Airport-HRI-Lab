@@ -53,7 +53,7 @@ function simpleFigure(r: ReturnType<typeof build>): string {
   const o: string[] = [];
   o.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W + 2 * PX + 290}" height="${H + PY + 70}" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13"><rect width="100%" height="100%" fill="#fff"/>`);
   o.push(`<text x="${PX}" y="26" font-size="18" font-weight="700">Propuesta C (D-021, pendiente) · entrada, inicio y destinos en el sector T4-P2</text>`);
-  o.push(`<text x="${PX}" y="48" fill="#555">Elaboración propia a partir de T-12 p. 14 (islas R2–R5) escalado con 350 × 57 m (T-14) y contrastado con el módulo de 18 m (T-13) · 0,2716 m/px ± 0,7 % · no es el mapa activo</text>`);
+  o.push(`<text x="${PX}" y="48" fill="#555">Elaboración propia a partir de T-12 p. 14 (islas R2–R5) escalado con 350 × 57 m (T-14) y contrastado con el módulo de 18 m (T-13) · escala 0,27149–0,27536 m/px según el eje · no es el mapa activo</text>`);
   // hall and south band
   o.push(`<rect x="${X(0)}" y="${Y(0)}" width="${144 * S}" height="${57 * S}" fill="#f6f7f8" stroke="#333" stroke-width="2"/>`);
   for (const id of ['BAND-1', 'BAND-2', 'BAND-3', 'BAND-4', 'BAND-5']) { const b = rect(id); o.push(`<rect x="${X(b.x)}" y="${Y(b.y)}" width="${b.w * S}" height="${b.h * S}" fill="#e6e8eb" stroke="#bbb"/>`); }
