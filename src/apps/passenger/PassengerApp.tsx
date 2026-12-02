@@ -7,6 +7,7 @@ import { MissionSim, type SessionType } from '../../sim/mission/mission.ts';
 import { NO_INPUT } from '../../sim/passenger/passengerController.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
+import { RenderInfoProbe } from '../../scene/RenderInfoProbe.tsx';
 import { useMissionUi } from '../../state/missionStore.ts';
 import { openChannel, PASSENGER_LOCK, type ChannelMsg } from '../shared/channel.ts';
 import { applyCommand } from '../shared/session.ts';
@@ -222,6 +223,7 @@ export function PassengerApp() {
         {camera === 'observeRobot' && <PassengerAvatar pose={() => ({ x: sim.passenger.position.x, y: sim.passenger.position.y, heading: sim.passenger.heading })} />}
         <SimDriver stepper={stepper} />
         <CameraRig sim={sim} />
+        <RenderInfoProbe name="passenger" />
       </Canvas>
       <div className="disclaimer" role="note">Prototipo académico · escenario hipotético T4-P2 · no es la interfaz real del robot de Incheon</div>
       <TaskCard sim={sim} taskId={cfg.taskId} act={act} />

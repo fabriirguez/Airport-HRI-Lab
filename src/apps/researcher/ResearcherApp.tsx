@@ -6,6 +6,7 @@ import { OrthographicCamera, MapControls, Line } from '@react-three/drei';
 import { PLAN } from '../../data/mission.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
+import { RenderInfoProbe } from '../../scene/RenderInfoProbe.tsx';
 import { openChannel, downloadJson, type ChannelMsg, type ModeratorCmd } from '../shared/channel.ts';
 import { bindingReducer, initialBinding, activeIgnored, STALE_MS, type Binding } from '../shared/session.ts';
 import { arrivalNotice } from '../shared/arrivalNotice.ts';
@@ -104,6 +105,7 @@ export function ResearcherApp() {
           <color attach="background" args={['#eef1f4']} />
           <OrthographicCamera makeDefault position={[center[0] + 60, 70, center[2] + 60]} zoom={Math.min(9, 800 / PLAN.width)} near={-500} far={1000} />
           <MapControls target={center} enableRotate={false} />
+          <RenderInfoProbe name="researcher" />
           <Terminal plan={PLAN} showRoof={false} />
           {snap && <RobotActor pose={() => ({ x: snapRef.current!.robot.position.x, y: snapRef.current!.robot.position.y, heading: snapRef.current!.robot.heading })} state={snap.robot.state} screen={snap.kiosk} counter={snap.attempt.guideRequestedFor ?? snap.attempt.selectedCounterId} />}
           {snap && <PassengerAvatar pose={() => ({ x: snapRef.current!.passenger.position.x, y: snapRef.current!.passenger.position.y, heading: snapRef.current!.passenger.heading })} />}

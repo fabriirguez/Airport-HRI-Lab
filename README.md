@@ -37,6 +37,7 @@ npm run build && npm run preview # versión estática, sin red, como en el aula
 npm run typecheck && npm test    # tsc strict + vitest (66 pruebas)
 npm run e2e                      # Playwright sobre la build de producción (9 pruebas, capturas en docs/screenshots/)
 npm run floorplan:build          # SVG → JSON + inventario + plano 2D + figura de rutas
+node --no-warnings tools/bench/defense-rehearsal.ts http://127.0.0.1:4173 2   # ensayo de defensa con GPU real (Chrome visible; requiere preview)
 ```
 Fuente geométrica única: `floorplans/t4-p2-checkin.svg` → `src/data/floorplans/t4-p2-checkin.json` → escena 3D, navegación y mapa 2D. Ejes del plano: x este, y sur; en 3D, y del plano → z.
 
