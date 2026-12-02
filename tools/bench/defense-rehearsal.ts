@@ -1,0 +1,146 @@
+// Defense rehearsal benchmark (M-9 / F1-14) on the REAL GPU: headed Google Chrome, passenger + researcher windows open,
+// fixed 2-minute mission script at ×1, frame intervals recorded with requestAnimationFrame in BOTH windows.
+// Usage: node --no-warnings tools/bench/defense-rehearsal.ts [baseUrl] [runsPerConfig]
+// Requires the production build served (npm run build && npx vite preview --port 4173).
+import { chromium, type Page, type BrowserContext } from '@playwright/test';
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+
+const BASE = process.argv[2] ?? 'http://127.0.0.1:4173';
+const RUNS = Number(process.argv[3] ?? '2');
+const ONLY = process.env.BENCH_ONLY; // optional: run only configs whose name contains this text
+const OUT = process.env.BENCH_OUT;   // optional: output file name
+const DURATION_MS = Number(process.env.BENCH_MS ?? 120_000);
+const CONFIGS = [
+  { name: '1920x1080 @ DPR 1', viewport: { width: 1920, height: 1080 }, dpr: 1 },
+  { name: 'nativa 1440x932 @ DPR 2 (2880x1864 px)', viewport: { width: 1440, height: 932 }, dpr: 2 },
+];
+const ZONE_A = { x: 45, y: 16 };
+type Vec = { x: number; y: number };
+type Snap = { attempt: { status: string; outcome: string | null; attempt: number }; robot: { state: string; position: Vec; path: Vec[] }; passenger: { position: Vec; heading: number }; kiosk: string };
+const snap = (p: Page) => p.evaluate(() => (window as unknown as { __hri: { snapshot: () => unknown } }).__hri.snapshot() as Snap);
+
+async function startRecorder(p: Page) {
+  await p.evaluate(() => {
+    const w = window as unknown as { __frames: number[]; __rec: boolean };
+    w.__frames = []; w.__rec = true;
+    const f = (t: number) => { if (!w.__rec) return; w.__frames.push(t); requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  });
+}
+async function stopRecorder(p: Page) {
+  return p.evaluate(() => { const w = window as unknown as { __frames: number[]; __rec: boolean }; w.__rec = false; return w.__frames; });
+}
+/** Frame intervals longer than `ms`, with their time relative to t0 (to correlate with scripted actions). */
+function slowFrames(frames: number[], t0Perf: number, ms = 50) {
+  return frames.slice(1).map((t, i) => ({ atS: +((t - t0Perf) / 1000).toFixed(2), ms: +(t - frames[i]!).toFixed(1) })).filter((f) => f.ms > ms);
+}
+function stats(frames: number[]) {
+  const d = frames.slice(1).map((t, i) => t - frames[i]!).sort((a, b) => a - b);
+  const q = (p: number) => d[Math.min(d.length - 1, Math.floor(p * d.length))]!;
+  const span = frames[frames.length - 1]! - frames[0]!;
+  return { frames: frames.length, seconds: +(span / 1000).toFixed(1), avgFps: +(((frames.length - 1) / span) * 1000).toFixed(1), p50Ms: +q(0.5).toFixed(2), p95Ms: +q(0.95).toFixed(2), p99Ms: +q(0.99).toFixed(2), maxMs: +d[d.length - 1]!.toFixed(1), over33msPct: +((d.filter((x) => x > 33.4).length / d.length) * 100).toFixed(2), over50msPct: +((d.filter((x) => x > 50).length / d.length) * 100).toFixed(2) };
+}
+async function glRenderer(p: Page) {
+  return p.evaluate(() => { const c = document.createElement('canvas').getContext('webgl2'); const e = c?.getExtension('WEBGL_debug_renderer_info'); return e && c ? String(c.getParameter(e.UNMASKED_RENDERER_WEBGL)) : 'unknown'; });
+}
+const renderInfo = (p: Page, name: string) => p.evaluate((n) => (window as unknown as { __hriRenderInfo?: Record<string, () => unknown> }).__hriRenderInfo?.[n]?.() ?? null, name);
+
+/** One guided attempt with the NORMAL keyboard controls (same driver as the E2E full-route test). */
+async function guidedAttempt(page: Page, researcher: Page, deadline: number) {
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await page.getByRole('button', { name: 'Elegir mostrador' }).click();
+  await page.getByRole('button', { name: 'Mostrador A' }).click();
+  await page.getByRole('button', { name: 'Guíame' }).click();
+  let k = 1, path: Vec[] = [];
+  while (Date.now() < deadline) {
+    const s = await snap(page);
+    if (s.attempt.status === 'closed') return 'closed';
+    if (s.robot.path.length > 1) path = s.robot.path;
+    const P = s.passenger.position, R = s.robot.position, arrived = s.robot.state === 'arrived';
+    while (k < path.length && Math.hypot(path[k]!.x - P.x, path[k]!.y - P.y) < 0.8) k++;
+    const t = k < path.length ? path[k]! : ZONE_A;
+    const tooClose = !arrived && Math.hypot(R.x - P.x, R.y - P.y) < 1.8;
+    const d = Math.atan2(t.y - P.y, t.x - P.x) - s.passenger.heading, err = Math.atan2(Math.sin(d), Math.cos(d));
+    const near = Math.hypot(ZONE_A.x - P.x, ZONE_A.y - P.y) < 0.4 && k >= path.length;
+    const keys: string[] = [];
+    if (Math.abs(err) > 0.12) keys.push(err > 0 ? 'KeyD' : 'KeyA');
+    if (!tooClose && !near && Math.abs(err) < 0.5) keys.push('KeyW');
+    for (const key of keys) await page.keyboard.down(key);
+    await page.waitForTimeout(110);
+    for (const key of keys) await page.keyboard.up(key);
+  }
+  void researcher;
+  return 'timeout';
+}
+
+async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
+  const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-position=0,0', '--window-size=1440,900'] });
+  const context: BrowserContext = await browser.newContext({ viewport: cfg.viewport, deviceScaleFactor: cfg.dpr, acceptDownloads: true });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/?participant=BENCH`);
+  await page.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown }).__hri), undefined, { timeout: 20_000 });
+  // researcher in its OWN window (popup), as in a session: both views visible and rendering
+  const [researcher] = await Promise.all([
+    context.waitForEvent('page'),
+    page.evaluate(() => { window.open('/?view=researcher', 'researcher', 'popup,width=1000,height=760,left=440,top=80'); }),
+  ]);
+  await researcher.setViewportSize({ width: 1000, height: 760 });
+  await researcher.getByTestId('conn').filter({ hasText: 'Conectado' }).waitFor({ timeout: 20_000 });
+  await page.bringToFront();
+  await page.waitForTimeout(3000); // warm-up: shaders, textures
+  const env = { passengerRenderer: await glRenderer(page), researcherRenderer: await glRenderer(researcher), passengerVisible: await page.evaluate(() => document.visibilityState), researcherVisible: await researcher.evaluate(() => document.visibilityState) };
+  await startRecorder(page); await startRecorder(researcher);
+  const t0 = Date.now(), deadline = t0 + DURATION_MS;
+  const t0PerfP = await page.evaluate(() => performance.now()), t0PerfR = await researcher.evaluate(() => performance.now());
+  const log: string[] = [];
+  const at = () => `${((Date.now() - t0) / 1000).toFixed(1)} s`;
+  let attempts = 0;
+  while (Date.now() < deadline) {
+    attempts++;
+    const r = await guidedAttempt(page, researcher, deadline);
+    log.push(`attempt ${attempts}: ${r} at ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+    if (r !== 'closed' || Date.now() > deadline - 8000) break;
+    // moderator: export and reset from the researcher window, then the next attempt
+    const dl = researcher.waitForEvent('download', { timeout: 10_000 }).catch(() => null);
+    log.push(`export click at ${at()}`);
+    await researcher.getByRole('button', { name: 'Exportar JSON' }).click();
+    await dl;
+    log.push(`download done at ${at()}`);
+    await researcher.getByRole('button', { name: 'Reiniciar intento' }).click();
+    log.push(`reset click at ${at()}`);
+    await page.getByRole('button', { name: 'Empezar' }).waitFor({ timeout: 10_000 });
+  }
+  while (Date.now() < deadline) await page.waitForTimeout(250); // keep rendering until the 2 minutes are over
+  const pf = await stopRecorder(page), rf = await stopRecorder(researcher);
+  const result = {
+    config: cfg.name, run, viewport: cfg.viewport, dpr: cfg.dpr, ...env,
+    passengerRender: await renderInfo(page, 'passenger'), researcherRender: await renderInfo(researcher, 'researcher'),
+    jsHeapMB: await page.evaluate(() => { const m = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory; return m ? +(m.usedJSHeapSize / 1048576).toFixed(1) : null; }),
+    passenger: stats(pf), researcher: stats(rf), script: log,
+    slowFramesOver50ms: { passenger: slowFrames(pf, t0PerfP), researcher: slowFrames(rf, t0PerfR) },
+  };
+  await browser.close();
+  return result;
+}
+
+const machine = {
+  model: execSync("system_profiler SPHardwareDataType | awk -F': ' '/Model Name|Chip|Memory/{print $2}'").toString().trim().split('\n').join(' · '),
+  display: execSync("system_profiler SPDisplaysDataType | awk -F': ' '/Resolution/{print $2}' | head -1").toString().trim(),
+  macos: execSync('sw_vers -productVersion').toString().trim(),
+  chrome: execSync("'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --version").toString().trim(),
+  power: execSync('pmset -g batt | head -2').toString().trim().replace(/\s+/g, ' '),
+  commit: execSync('git rev-parse --short HEAD').toString().trim(),
+  date: new Date().toISOString(),
+};
+const results = [];
+for (const cfg of CONFIGS.filter((c) => !ONLY || c.name.includes(ONLY))) for (let run = 1; run <= RUNS; run++) {
+  console.log(`▶ ${cfg.name} · run ${run}`);
+  const r = await runOnce(cfg, run);
+  console.log(`  passenger ${r.passenger.avgFps} fps, p95 ${r.passenger.p95Ms} ms · researcher ${r.researcher.avgFps} fps, p95 ${r.researcher.p95Ms} ms · ${r.passengerRenderer}`);
+  results.push(r);
+}
+mkdirSync('bench/results', { recursive: true });
+const file = OUT ?? `bench/results/${machine.date.slice(0, 10)}-defense-rehearsal-m2.json`;
+writeFileSync(file, JSON.stringify({ protocol: 'M-9 / F1-14: 2-minute defense rehearsal at x1, passenger + researcher windows, rAF frame intervals', machine, results }, null, 2) + '\n');
+console.log('written', file);
