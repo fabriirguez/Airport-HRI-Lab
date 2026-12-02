@@ -3,7 +3,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 type Vec = { x: number; y: number };
-type Snap = { attempt: { status: string; outcome: string | null }; robot: { state: string; position: Vec; heading: number; path: Vec[] }; passenger: { position: Vec; heading: number; inZoneOf: string | null } };
+type Snap = { attempt: { status: string; outcome: string | null; errors: number }; robot: { state: string; position: Vec; heading: number; path: Vec[] }; passenger: { position: Vec; heading: number; inZoneOf: string | null } };
 const snapshot = (p: Page) => p.evaluate(() => (window as unknown as { __hri: { snapshot: () => unknown } }).__hri.snapshot() as Snap);
 const ready = (p: Page) => p.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown }).__hri), undefined, { timeout: 15_000 });
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -111,4 +111,85 @@ test('robot arrives alone: "Mostrador A · Te espero aquí", attempt open, no su
   await page.waitForTimeout(1200);
   await page.screenshot({ path: 'docs/screenshots/b4-robot-solo-observar.png' });
   await researcher.screenshot({ path: 'docs/screenshots/b4-robot-solo-investigador.png' });
+});
+
+// ---- Regression (Work review of ec23c4e): changing destination. The FRONT screen confirms what the panel confirms; the
+// rest of the robot keeps the active route until «Guíame»; the route changes only then and earlier errors are kept.
+type Screen = { title: string; big: string | null };
+type RobotInfo = { look: string; front: Screen; rear: Screen; flag: string | null };
+const robotSays = (p: Page) => p.evaluate(() => {
+  const w = window as unknown as { __hriRenderInfo?: Record<string, () => { robot: unknown }> };
+  return w.__hriRenderInfo?.['passenger']?.().robot ?? null;
+}) as Promise<RobotInfo | null>;
+const CONFIRM = '¿Te acompaño a este mostrador?';
+const STOP_A = { x: 43, y: 16 }; // WZ-CK-A robotStop (floorplan v2 JSON)
+
+test('rectification at B: task A, asks for B, reaches B, then confirms A (capture of the moment)', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.goto('/'); await ready(page);
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await askFor(page, 'Mostrador B');
+  // stand at the centre of B's wait zone, 2 m in front of the robot (it turns to face the zone on arrival)
+  await follow(page, { x: 81, y: 45 }, async (s) => s.robot.state === 'arrived' && Math.hypot(s.passenger.position.x - 81, s.passenger.position.y - 45) < 0.45);
+  await expect.poll(async () => (await snapshot(page)).attempt.errors, { timeout: 10_000 }).toBe(2); // wrong request + 3 s at B
+  await expect(page.getByTestId('kiosk')).toContainText('Mostrador B · Te espero aquí');
+  const before = await snapshot(page);
+
+  await page.getByRole('button', { name: 'Elegir otro mostrador' }).click();
+  await page.getByRole('button', { name: 'Mostrador A' }).click();
+  const kiosk = page.getByTestId('kiosk');
+  await expect(kiosk).toHaveAttribute('data-screen', 'confirm');
+  await expect(kiosk).toContainText(CONFIRM);
+  await expect(kiosk).toContainText('Mostrador A');
+  await expect.poll(() => robotSays(page)).toMatchObject({ look: 'help', front: { title: CONFIRM, big: 'A' }, rear: { title: 'Mostrador B · Te espero aquí' }, flag: 'B' });
+  const during = await snapshot(page);
+  expect(during.robot.state).toBe('arrived');
+  expect(during.robot.path).toEqual(before.robot.path); // the route is not replaced before «Guíame»
+  expect(during.attempt.errors).toBe(2);
+  await face(page, during.robot.position);
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: 'docs/screenshots/b4-rectificacion-en-B.png' });
+
+  await page.getByRole('button', { name: 'Guíame' }).click();
+  await expect(kiosk).toHaveAttribute('data-screen', 'guiding');
+  const after = await snapshot(page);
+  expect(after.robot.path.at(-1)).toEqual(STOP_A);
+  expect(after.attempt.errors).toBe(2); // earlier errors kept; asking for the task counter adds none
+  await expect.poll(() => robotSays(page)).toMatchObject({ look: 'guiding', front: { title: 'Vamos al Mostrador A' }, rear: { title: 'Sígueme', big: 'A' }, flag: 'A' });
+});
+
+test('rectification during a pause: task A, asks for B, stops the robot, changes to A', async ({ page }) => {
+  await page.goto('/'); await ready(page);
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await askFor(page, 'Mostrador B');
+  const home = (await snapshot(page)).robot.position;
+  await expect.poll(async () => { const r = (await snapshot(page)).robot.position; return Math.hypot(r.x - home.x, r.y - home.y); }, { timeout: 15_000 }).toBeGreaterThan(1);
+  await page.getByRole('button', { name: 'Detener' }).click();
+  const kiosk = page.getByTestId('kiosk');
+  await expect(kiosk).toHaveAttribute('data-screen', 'paused');
+  await page.waitForTimeout(1500); // let it come to rest
+  const before = await snapshot(page);
+  expect(before.attempt.errors).toBe(1);
+
+  await page.getByRole('button', { name: 'Cambiar destino' }).click();
+  await page.getByRole('button', { name: 'Mostrador A' }).click();
+  await expect(kiosk).toContainText(CONFIRM);
+  await expect(kiosk).toContainText('Mostrador A');
+  await expect.poll(() => robotSays(page)).toMatchObject({ look: 'help', front: { title: CONFIRM, big: 'A' }, rear: { title: 'Parado', big: 'B' }, flag: 'B' });
+  await page.waitForTimeout(1000);
+  const during = await snapshot(page);
+  await face(page, during.robot.position);
+  expect(during.robot.state).toBe('paused');
+  expect(during.robot.position).toEqual(before.robot.position); // still stopped on the old route
+  expect(during.robot.path).toEqual(before.robot.path);
+  expect(during.attempt.errors).toBe(1);
+  await page.screenshot({ path: 'docs/screenshots/b4-rectificacion-en-pausa.png' });
+
+  await page.getByRole('button', { name: 'Guíame' }).click();
+  await expect(kiosk).toHaveAttribute('data-screen', 'guiding');
+  const after = await snapshot(page);
+  expect(after.robot.path.at(-1)).toEqual(STOP_A);
+  expect(after.robot.state).toBe('guide');
+  expect(after.attempt.errors).toBe(1);
+  await expect.poll(() => robotSays(page)).toMatchObject({ look: 'guiding', rear: { title: 'Sígueme', big: 'A' }, flag: 'A' });
 });

@@ -14,8 +14,12 @@ export function RenderInfoProbe({ name }: { name: 'passenger' | 'researcher' }) 
       robot: robotInScene(),
     }) };
     function robotInScene() {
-      let found: { model: string; look: unknown } | null = null;
-      scene.traverse((o) => { if (!found && o.name.startsWith('Concept')) found = { model: o.name, look: o.userData['look'] ?? null }; });
+      let found: { model: string; look: unknown; front: unknown; rear: unknown; flag: unknown } | null = null;
+      scene.traverse((o) => {
+        if (found || !o.name.startsWith('Concept')) return;
+        const screen = (n: string) => o.getObjectByName(n)?.userData['screen'] ?? null;
+        found = { model: o.name, look: o.userData['look'] ?? null, front: screen('frontScreen'), rear: screen('rearDisplay'), flag: o.userData['flag'] ?? null };
+      });
       return found;
     }
   }, [gl, scene, name]);

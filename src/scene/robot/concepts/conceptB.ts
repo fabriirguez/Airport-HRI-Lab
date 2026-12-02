@@ -3,7 +3,7 @@
 // escort. Local frame: Y up, +Z forward, pivot on the floor. All dimensions are design assumptions.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { type ConceptRobot, type ConceptState, named, setLight, setScreen } from './common.ts';
+import { type ConceptRobot, type ConceptState, type LookDetail, named, setLight, setScreen } from './common.ts';
 
 export const B_PALETTE = { body: '#f6f3ec', base: '#30343b', accent: '#ff6a4d', arrive: '#3bb273', paused: '#f2b134', screenBg: '#1d1f24', ink: '#ffffff' };
 export const B_DIMENSIONS = { width: 0.48, depth: 0.42, bodyTop: 1.24, screenCentre: 1.03, helpGrip: 0.86, band: 0.68, pennantTop: 1.95, rearScreenCentre: 1.0 };
@@ -73,31 +73,51 @@ export function buildConceptB(): ConceptRobot {
     x.fillText(letter, 96, 112);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   };
-  const robot: ConceptRobot = { id: 'B', name: 'Compañero', group: g, state: 'idle', setState(state: ConceptState, dest = 'A', choices?: string[]) {
+  const robot: ConceptRobot = { id: 'B', name: 'Compañero', group: g, state: 'idle', setState(state: ConceptState, dest = 'A', choices?: string[], detail?: LookDetail) {
     robot.state = state; g.userData['look'] = state;
     const front = named(g, 'frontScreen'), rear = named(g, 'rearDisplay');
     const base = { bg: P.screenBg, fg: P.ink, accent: P.accent };
     const ok = { ...base, accent: P.arrive };
-    const counter = `Mostrador ${dest}`;
-    const bandColor = state === 'arrived' ? P.arrive : state === 'idle' ? '#ffe0d6' : state === 'paused' ? P.paused : P.accent;
-    setLight(named(g, 'band'), bandColor, state === 'idle' ? 0.25 : state === 'help' ? 0.9 : 1.2);
+    // FRONT screen = the interaction (follows the passenger's panel). Everything else (rear screen, banner, band, floor arc)
+    // = the ACTIVE route: while the passenger chooses again, it keeps showing the previous route until «Guíame» (D-025).
+    const route = state === 'help' && detail?.route ? detail.route : null;
+    const sig: ConceptState = route ? route.state : state, sigDest = route ? route.destination : dest;
+    const sigCounter = `Mostrador ${sigDest}`;
+    const bandColor = sig === 'arrived' ? P.arrive : sig === 'idle' ? '#ffe0d6' : sig === 'paused' ? P.paused : P.accent;
+    setLight(named(g, 'band'), bandColor, sig === 'idle' ? 0.25 : sig === 'help' ? 0.9 : 1.2);
     setLight(named(g, 'helpGrip'), P.accent, state === 'idle' || state === 'help' ? 1.2 : 0.15);
     // floor arc: coral while the robot waits ("wait here"), green on the passenger's success
-    const arc = named(g, 'arrivalArc'); arc.visible = state === 'waiting' || state === 'arrived';
-    setLight(arc, state === 'arrived' ? P.arrive : P.accent, 0.9);
+    const arc = named(g, 'arrivalArc'); arc.visible = sig === 'waiting' || sig === 'arrived';
+    setLight(arc, sig === 'arrived' ? P.arrive : P.accent, 0.9);
     const flagGroup = named(g, 'flag');
-    flagGroup.visible = state === 'guiding' || state === 'paused' || state === 'waiting' || state === 'arrived';
-    const ft = flagTexture(state === 'arrived' ? '✓' : dest, state === 'arrived' ? P.arrive : state === 'paused' ? P.paused : P.accent);
+    flagGroup.visible = sig === 'guiding' || sig === 'paused' || sig === 'waiting' || sig === 'arrived';
+    const flagLetter = sig === 'arrived' ? '✓' : sigDest;
+    g.userData['flag'] = flagGroup.visible ? flagLetter : null;
+    const ft = flagTexture(flagLetter, sig === 'arrived' ? P.arrive : sig === 'paused' ? P.paused : P.accent);
     for (const face of ['flagBack', 'flagFront']) {
       const fm = named(g, face).material as THREE.MeshStandardMaterial;
-      fm.map = ft; fm.color.set(ft ? '#ffffff' : P.accent); fm.emissive.set(state === 'arrived' ? P.arrive : P.accent); fm.emissiveMap = ft; fm.needsUpdate = true;
+      fm.map = ft; fm.color.set(ft ? '#ffffff' : P.accent); fm.emissive.set(sig === 'arrived' ? P.arrive : P.accent); fm.emissiveMap = ft; fm.needsUpdate = true;
     }
-    if (state === 'idle') { setScreen(front, { ...base, title: 'Hola. ¿Te acompaño?', buttons: ['Pedir ayuda'] }); setScreen(rear, { ...base, title: 'Asistente de guía', sub: 'Airport HRI Lab' }); }
-    if (state === 'help') { setScreen(front, { ...base, title: '¿A qué mostrador vas?', buttons: (choices ?? [dest]).map((c) => `Mostrador ${c}`) }); setScreen(rear, { ...base, title: 'Atendiendo', sub: 'Un momento' }); }
-    if (state === 'guiding') { setScreen(front, { ...base, title: `Vamos al ${counter}`, sub: 'Toca el asa para parar' }); setScreen(rear, { ...base, title: 'Sígueme', big: dest, sub: counter }); }
-    if (state === 'paused') { setScreen(front, { ...base, accent: P.paused, title: 'Me he detenido', sub: 'Toca la pantalla para seguir' }); setScreen(rear, { ...base, accent: P.paused, title: 'Parado', big: dest, sub: counter }); }
-    if (state === 'waiting') { setScreen(front, { ...base, title: `${counter} · Te espero aquí`, big: dest }); setScreen(rear, { ...base, title: `${counter} · Te espero aquí`, big: dest }); }
-    if (state === 'arrived') { setScreen(front, { ...ok, title: 'Has llegado ✓', check: true, sub: counter }); setScreen(rear, { ...ok, title: 'Has llegado ✓', check: true, sub: counter }); }
+    // rear screen (active route)
+    if (sig === 'idle') setScreen(rear, { ...base, title: 'Asistente de guía', sub: 'Airport HRI Lab' });
+    if (sig === 'help') setScreen(rear, { ...base, title: 'Atendiendo', sub: 'Un momento' });
+    if (sig === 'guiding') setScreen(rear, { ...base, title: 'Sígueme', big: sigDest, sub: sigCounter });
+    if (sig === 'paused') setScreen(rear, { ...base, accent: P.paused, title: 'Parado', big: sigDest, sub: sigCounter });
+    if (sig === 'waiting') setScreen(rear, { ...base, title: `${sigCounter} · Te espero aquí`, big: sigDest });
+    if (sig === 'arrived') setScreen(rear, { ...ok, title: 'Has llegado ✓', check: true, sub: sigCounter });
+    // front screen (interaction)
+    const counter = `Mostrador ${dest}`;
+    if (state === 'idle') setScreen(front, { ...base, title: 'Hola. ¿Te acompaño?', buttons: ['Pedir ayuda'] });
+    if (state === 'help') {
+      const c = detail?.confirming;
+      // confirming: the same question as the panel, with the selected letter large so it can be recognised at a glance
+      if (c) setScreen(front, { ...base, title: '¿Te acompaño a este mostrador?', big: c, sub: `Mostrador ${c} · pulsa «Guíame»` });
+      else setScreen(front, { ...base, title: '¿A qué mostrador vas?', buttons: (choices ?? [dest]).map((x) => `Mostrador ${x}`) });
+    }
+    if (state === 'guiding') setScreen(front, { ...base, title: `Vamos al ${counter}`, sub: 'Toca el asa para parar' });
+    if (state === 'paused') setScreen(front, { ...base, accent: P.paused, title: 'Me he detenido', sub: 'Toca la pantalla para seguir' });
+    if (state === 'waiting') setScreen(front, { ...base, title: `${counter} · Te espero aquí`, big: dest });
+    if (state === 'arrived') setScreen(front, { ...ok, title: 'Has llegado ✓', check: true, sub: counter });
   } };
   robot.setState('idle');
   return robot;

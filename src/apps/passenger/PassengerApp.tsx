@@ -223,7 +223,7 @@ export function PassengerApp() {
       <Canvas camera={{ fov: 70, near: 0.05, far: 400, position: [21, 1.6, 55] }} dpr={[1, 2]} gl={{ antialias: true, preserveDrawingBuffer: true }} data-testid="passenger-canvas">
         <color attach="background" args={['#dfe6ec']} />
         <Terminal plan={PLAN} />
-        <RobotActor pose={() => ({ x: sim.robot.position.x, y: sim.robot.position.y, heading: sim.robot.heading })} look={snap ? robotLookFor(snap) : { state: 'idle', destination: 'A', choices: [] }} />
+        <RobotActor pose={() => ({ x: sim.robot.position.x, y: sim.robot.position.y, heading: sim.robot.heading })} look={snap ? robotLookFor(snap) : { state: 'idle', destination: 'A', choices: [], confirming: null, route: null }} />
         {camera === 'observeRobot' && <PassengerAvatar pose={() => ({ x: sim.passenger.position.x, y: sim.passenger.position.y, heading: sim.passenger.heading })} />}
         <SimDriver stepper={stepper} />
         <CameraRig sim={sim} />

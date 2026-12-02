@@ -35,8 +35,8 @@ Parámetros de URL de la vista del pasajero: `task=T-A|T-B`, `participant=P-01`,
 
 ```
 npm run build && npm run preview # versión estática, sin red, como en el aula
-npm run typecheck && npm test    # tsc strict + vitest (86 pruebas)
-npm run e2e                      # Playwright sobre la build de producción (15 pruebas, capturas en docs/screenshots/)
+npm run typecheck && npm test    # tsc strict + vitest (88 pruebas)
+npm run e2e                      # Playwright sobre la build de producción (17 pruebas, capturas en docs/screenshots/)
 npm run floorplan:build          # SVG → JSON + inventario + plano 2D + figura de rutas
 node --no-warnings tools/bench/defense-rehearsal.ts http://127.0.0.1:4173 2   # ensayo de defensa con GPU real (Chrome visible; requiere preview)
 ```

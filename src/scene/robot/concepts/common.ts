@@ -13,9 +13,13 @@ export interface ConceptRobot {
   name: string;
   group: THREE.Group;
   /** destination letter shown on screens / identifiers (A, B, C…); `choices` = destination letters offered on 'help' */
-  setState(state: ConceptState, destination?: string, choices?: string[]): void;
+  setState(state: ConceptState, destination?: string, choices?: string[], detail?: LookDetail): void;
   state: ConceptState;
 }
+/** Extra detail while the passenger chooses again on 'help' (D-025 rectification):
+ *  `confirming` = letter being confirmed on the FRONT screen (kiosk 'confirm'), null while choosing;
+ *  `route` = the active route that the REAR screen, banner, band and floor arc keep showing until «Guíame» replaces it. */
+export interface LookDetail { confirming?: string | null; route?: { state: 'paused' | 'waiting'; destination: string } | null }
 export interface ScreenSpec { title: string; big?: string; sub?: string; buttons?: string[]; bg: string; fg: string; accent: string; check?: boolean }
 
 const hasDom = typeof document !== 'undefined';
@@ -63,6 +67,8 @@ export function setScreen(mesh: THREE.Mesh, spec: ScreenSpec) {
   const m = mesh.material as THREE.MeshBasicMaterial;
   const t = screenTexture(spec);
   m.map?.dispose(); m.map = t; m.color.set(t ? '#ffffff' : spec.bg); m.needsUpdate = true;
+  // what the screen says, readable without a canvas (unit tests, read-only render probe)
+  mesh.userData['screen'] = { title: spec.title, big: spec.big ?? null, sub: spec.sub ?? null, buttons: spec.buttons ?? [] };
 }
 export function setLight(mesh: THREE.Mesh, color: string, intensity: number) {
   const m = mesh.material as THREE.MeshStandardMaterial;

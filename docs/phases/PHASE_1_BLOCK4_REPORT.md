@@ -1,6 +1,6 @@
 # Fase 1 · Bloque 4 — Integración del robot B «Compañero» (D-024, D-025)
 
-Fecha: 2026-12-02 · Estado: **entregado para revisión de Work** · Rama `fase1/b4-integrar-robot-b`, apilada sobre la PR #7 (propuestas de robot).
+Fecha: 2026-12-02 · Estado: **revisado por Work sobre `ec23c4e`; corrección del cambio de destino entregada** (§8) · Rama `fase1/b4-integrar-robot-b`, con base en `main` tras fusionar la PR #7.
 
 ## 1. Objetivos y criterios de aceptación
 | Criterio (encargo de Fabricio vía Work) | Resultado | Evidencia |
@@ -112,3 +112,41 @@ Archivos: `bench/results/2026-12-02-defense-rehearsal-m2-robot-b.json` (incluye 
 
 ## 7. Siguiente paso propuesto
 Reducir las llamadas de dibujo de la vista del investigador para cumplir M-7, y repetir el ensayo conectado a la corriente.
+
+## 8. Corrección tras la revisión de Work: cambio de destino
+**Problema reproducido.** Con el robot esperando en B o parado, al elegir A en el panel, la pantalla frontal del robot seguía diciendo «Mostrador B · Te espero aquí» o «Me he detenido». La correspondencia entre la misión y el aspecto del robot daba prioridad al estado del robot sobre el panel. La simulación ya era correcta: la ruta solo cambiaba con «Guíame» y los errores se conservaban.
+
+**Corrección** (`src/apps/shared/robotLook.ts` y `conceptB.ts`; detalle en D-025):
+- Mientras el panel elige o confirma, la pantalla frontal sigue al panel. Al confirmar muestra «¿Te acompaño a este mostrador?» con la letra elegida en grande.
+- La pantalla trasera, el estandarte, la banda y el arco del suelo conservan la ruta activa hasta «Guíame».
+
+**Casos reproducidos y pruebas de regresión:**
+
+| Caso | Prueba unitaria | Prueba E2E (×1, controles normales) |
+|---|---|---|
+| Tarea A: pide B, llega a B y rectifica a A | Errores = 2 antes y después de rectificar. Ruta y estado del robot sin cambios hasta «Guíame»; después, la ruta termina en la parada de A. Se cierra con éxito y conserva los 2 errores | Panel y frontal dicen lo mismo («¿Te acompaño a este mostrador?» con A). Trasera «Mostrador B · Te espero aquí» y estandarte B. Ruta sin cambios hasta «Guíame»; después, ruta a A con los 2 errores |
+| Tarea A: pide B, detiene el robot y cambia a A | Robot parado en la misma posición y con la misma ruta hasta «Guíame»; errores = 1 antes y después | Frontal confirma A; trasera «Parado» con B. «Guíame» sustituye la ruta por la de A sin añadir errores |
+
+Las dos pruebas unitarias **fallan con la prioridad anterior** y pasan con la corrección. Se comprobó invirtiendo temporalmente el orden de la correspondencia.
+
+**Capturas:**
+- `docs/screenshots/b4-rectificacion-en-B.png`: momento de la rectificación, en el centro de la zona de B. El frontal muestra «¿Te acompaño a este mostrador?» con una A grande, igual que el panel. El estandarte sigue en B y el arco en coral hasta «Guíame».
+- `docs/screenshots/b4-rectificacion-en-pausa.png`: rectificación durante la pausa, vista desde START-1. Se ven la trasera «Parado · B» y el estandarte ámbar con la B; el panel confirma A.
+
+**Lectura de diseño (para revisión).** Durante la confirmación, el robot muestra a la vez la A en el frontal y la B en la trasera y el estandarte. Es intencionado: el frontal refleja lo que se está confirmando y el resto, la ruta vigente, que no cambia hasta «Guíame». Si Work prefiere ocultar el estandarte durante la confirmación, es un cambio de una línea.
+
+**Pruebas tras la corrección:**
+
+| Comando | Resultado |
+|---|---|
+| `npm run typecheck` | Sin errores |
+| `npm test` | **88/88**: las 86 anteriores y las 2 de regresión |
+| `npm run e2e` | **17/17**: las 15 anteriores y las 2 de regresión |
+
+En la primera ejecución completa fallaron dos pruebas:
+- **La que comprueba B en las dos vistas.** Comparaba con igualdad exacta y la sonda ahora informa también de las pantallas. Se pasó a comparación parcial.
+- **El recorrido completo a ×1.** Falló una vez, con una duración mayor de lo habitual (1,2 min frente a unos 52 s). El error no quedó registrado y no se reprodujo en cuatro ejecuciones posteriores: tres aisladas y una de la suite completa (17/17). Queda anotado como fallo intermitente de causa desconocida.
+
+Las capturas regeneradas por las E2E se restauraron; solo se añaden las dos de rectificación.
+
+**Fuera de alcance:** la optimización de llamadas de dibujo de la vista del investigador (M-7) irá en una PR separada.

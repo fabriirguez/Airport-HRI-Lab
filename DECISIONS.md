@@ -156,3 +156,9 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
 - **Fin de tarea:** el aviso «Tarea finalizada» pasa de ventana modal a franja superior, para que «Has llegado ✓» siga visible.
 - **Sin cambios:** plano v2 (hash `1c6707e1dba8…`) y rutas aprobadas (35,87 m a A y 35,95 m a B, D-021 y D-022). Las láminas A y B de `docs/design/robot-concepts/` se conservan tal como se aprobaron en D-024; no muestran el rótulo ni los aspectos «Parado» y «Te espera», que sí aparecen en el explorador.
 - **Rendimiento:** el ensayo de dos minutos en el M2 se repitió con B integrado (`docs/phases/PHASE_1_BLOCK4_REPORT.md`).
+- **Cambio de destino (corrección tras la revisión de Work sobre `ec23c4e`).** Antes, si el pasajero elegía otro destino con el robot esperando o parado, la pantalla frontal seguía mostrando «Mostrador B · Te espero aquí» o «Me he detenido» mientras el panel confirmaba A. Ahora, mientras el panel elige o confirma:
+  - **La pantalla frontal sigue al panel.** Al elegir, muestra «¿A qué mostrador vas?» con los destinos. Al confirmar, muestra la misma pregunta del panel, «¿Te acompaño a este mostrador?», con la letra elegida en grande.
+  - **El resto del robot conserva la ruta activa** hasta pulsar «Guíame»: pantalla trasera, estandarte, banda y arco del suelo. Con el robot esperando en B siguen «Mostrador B · Te espero aquí», la B y el arco coral; con el robot parado, «Parado», la B y el ámbar.
+  - **La ruta solo se sustituye al pulsar «Guíame».** Elegir o confirmar otro destino no mueve al robot ni cambia su ruta.
+  - **Los errores anteriores se conservan.** Pedir después el mostrador de la tarea no añade error.
+  - «Te espero aquí» y «Has llegado ✓» se mantienen como antes.

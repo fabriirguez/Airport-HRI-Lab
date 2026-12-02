@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { buildConceptB } from './robot/concepts/conceptB.ts';
-import type { RobotLook } from '../apps/shared/robotLook.ts';
+import { lookKey, type RobotLook } from '../apps/shared/robotLook.ts';
 
 export interface PoseGetter { (): { x: number; y: number; heading: number } }
 /** Plan heading (atan2 in x-east / y-south) → three.js rotation.y for a model whose local forward is +Z. */
@@ -13,8 +13,8 @@ export const headingToRotY = (h: number): number => Math.PI / 2 - h;
 export function RobotActor({ pose, look }: { pose: PoseGetter; look: RobotLook }) {
   const robot = useMemo(() => buildConceptB(), []);
   const ref = useRef<THREE.Group>(null);
-  const key = `${look.state}|${look.destination}|${look.choices.join(',')}`;
-  useEffect(() => { robot.setState(look.state, look.destination, look.choices); }, [robot, key]); // eslint-disable-line react-hooks/exhaustive-deps
+  const key = lookKey(look);
+  useEffect(() => { robot.setState(look.state, look.destination, look.choices, { confirming: look.confirming, route: look.route }); }, [robot, key]); // eslint-disable-line react-hooks/exhaustive-deps
   useFrame(() => { const p = pose(); if (ref.current) { ref.current.position.set(p.x, 0, p.y); ref.current.rotation.y = headingToRotY(p.heading); } });
   return <group ref={ref} name="robot"><primitive object={robot.group} /></group>;
 }
