@@ -119,3 +119,9 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
 ## D-022 · 2026-12-02 · propuesta (bloque 3) · Activación del plano v2 y extremos exactos de las rutas
 1. El plano activo pasa a ser la v2 (propuesta C de D-021), con hash `1c6707e1dba8…`. La v1 queda congelada para el comparador histórico. El escenario sitúa al robot en (44, 51,5). El diseño del robot no cambia en este bloque.
 2. `findPath` empieza en la posición exacta de origen y termina en el punto exacto de destino, no en el centro de la celda. Los tramos añadidos quedan dentro de las celdas libres de inicio y fin, así que la holgura garantizada se mantiene. Rutas finales: robot 35,87 m a A y 35,95 m a B; pasajero 38,37 y 38,43 m.
+
+## D-023 · 2026-12-02 · registro (revisión de Work sobre c941946) · Resultado del ensayo de defensa en el M2
+- **M-9:** cumple el umbral de fluidez del ensayo (p95 ≤ 33 ms) en las cinco ejecuciones, a 1920 × 1080 / DPR 1 y a resolución nativa / DPR 2, con las vistas del pasajero y del investigador abiertas.
+- **M-7:** la vista del investigador alcanza 149 llamadas de dibujo frente al presupuesto de 60. La vista del pasajero (25–35) cumple. Queda pendiente reducir llamadas en la vista del investigador.
+- **Picos aislados** de 250 a 733 ms en tres de las cuatro ejecuciones principales: **causa sin aislar**. Una ejecución de contraste limpia no permite descartar ninguna causa.
+- El siguiente ensayo de rendimiento se hará con el modelo de robot elegido integrado en la terminal (D-024).

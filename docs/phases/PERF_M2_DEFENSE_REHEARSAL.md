@@ -1,6 +1,6 @@
 # Ensayo de defensa en el MacBook Air M2 (M-9 / F1-14)
 
-Fecha: 2026-12-02 · Commit medido: `b4a65fc` (`main` tras la PR #5) más una sonda de solo lectura (`RenderInfoProbe`) · Estado: **resultados para decidir el nivel de detalle**.
+Fecha: 2026-12-02 · Commit medido: `b4a65fc` (`main` tras la PR #5) más una sonda de solo lectura (`RenderInfoProbe`) · Estado: **revisado por Work** sobre `c941946`: M-9 cumple el umbral de fluidez; M-7 se supera en la vista del investigador (149 llamadas de dibujo frente a 60); la causa de los picos sigue sin aislarse.
 
 ## 1. Protocolo
 - **Equipo:** MacBook Air M2 (8 GB), pantalla 2880 × 1864 Retina, macOS 26.5, Google Chrome 158 con ventana visible y **GPU real** (ANGLE con Metal, Apple M2). Conectado a la corriente con la batería al 3–4 % y cargando.
@@ -60,10 +60,13 @@ Equipo: MacBook Air · Apple M2 · 8 GB · pantalla 2880 x 1864 Retina · macOS 
 GPU: ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)
 
 
-Acciones: exportar a los 44,0 y 87,8 s, reiniciar a los 44,3 y 88,3 s. **Ningún fotograma pasó de 17,8 ms**, ni en el pasajero ni en el investigador. Los picos no se reproducen con el mismo guion, así que no se deben a exportar ni a reiniciar. Se atribuyen a carga transitoria del sistema (procesos en segundo plano, recolección de memoria o la carga de la batería), sin haberlo aislado.
+Acciones: exportar a los 44,0 y 87,8 s, reiniciar a los 44,3 y 88,3 s. **Ningún fotograma pasó de 17,8 ms**, ni en el pasajero ni en el investigador.
+
+**La causa de los picos sigue sin aislarse.** Esta ejecución no los reprodujo, pero una sola ejecución limpia no basta para descartar ninguna causa, tampoco las acciones del moderador (exportar y reiniciar), que también ocurrieron en las ejecuciones con picos. Las ejecuciones principales no registraron la hora de los picos, así que no se pueden relacionar a posteriori con acciones ni con eventos del sistema. Son posibles explicaciones, no comprobadas: procesos en segundo plano, recolección de memoria, la carga de la batería y las propias acciones del moderador. Aislarla requeriría varias ejecuciones con el registro de horas activado.
 
 ## 4. Lectura
-- **Umbral de M-9 cumplido en las 5 ejecuciones.** El p95 del pasajero fue de 17,6 ms en todas. El del investigador, de 17,6 ms en cuatro y de 32,9 ms en una (1080p, ejecución 2, la de más picos).
+- **M-9 cumple el umbral de fluidez del ensayo (p95 ≤ 33 ms) en las 5 ejecuciones.** El p95 del pasajero fue de 17,6 ms en todas. El del investigador, de 17,6 ms en cuatro y de 32,9 ms en una (1080p, ejecución 2, la de más picos).
+- **M-7 no se cumple en la vista del investigador.** Alcanza **149 llamadas de dibujo frente al presupuesto de 60** de M-7. La vista del pasajero (25–35) sí está dentro. Los triángulos (≤ 7 374) están muy por debajo de los 150 000 de M-7.
 - **FPS medios:**
 
 | Vista | Mínimo | Máximo |
@@ -87,7 +90,8 @@ Acciones: exportar a los 44,0 y 87,8 s, reiniciar a los 44,3 y 88,3 s. **Ningún
 - La escena actual es ligera: decenas de llamadas de dibujo y unos 5 000–7 000 triángulos, y en el M2 se mantiene a 60 FPS en ambas resoluciones con las dos vistas abiertas.
 - Para fijar un presupuesto cuantitativo, propongo una **prueba de carga** con este mismo script: multiplicar de forma controlada la geometría y los materiales hasta que el p95 supere 33 ms. Así se obtiene el punto de ruptura en llamadas de dibujo y triángulos.
 - Mientras tanto, cada aumento de detalle (robot según S-01, mobiliario, cubierta) debe pasar este mismo ensayo con las dos resoluciones antes de fusionarse.
-- Para la defensa conviene cerrar aplicaciones en segundo plano y no ensayar con la batería casi vacía: es la explicación más probable de los picos aislados.
+- Para la defensa conviene cerrar aplicaciones en segundo plano y no ensayar con la batería casi vacía. Es una precaución razonable, no una causa demostrada de los picos (§3).
+- La vista del investigador necesita reducir llamadas de dibujo para cumplir M-7, por ejemplo instanciando pilares, rótulos y barandillas y fusionando geometría estática. Es trabajo pendiente, no aplicado.
 
 ## 6. Archivos
 - `bench/results/2026-12-02-defense-rehearsal-m2.json`: 4 ejecuciones, con entorno, guion y estadísticas por vista.
