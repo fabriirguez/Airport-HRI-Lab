@@ -49,7 +49,7 @@ const renderInfo = (p: Page, name: string) => p.evaluate((n) => (window as unkno
 /** One guided attempt with the NORMAL keyboard controls (same driver as the E2E full-route test). */
 async function guidedAttempt(page: Page, researcher: Page, deadline: number) {
   await page.getByRole('button', { name: 'Empezar' }).click();
-  await page.getByRole('button', { name: 'Elegir mostrador' }).click();
+  await page.getByRole('button', { name: 'Pedir ayuda' }).click();
   await page.getByRole('button', { name: 'Mostrador A' }).click();
   await page.getByRole('button', { name: 'Guíame' }).click();
   let k = 1, path: Vec[] = [];

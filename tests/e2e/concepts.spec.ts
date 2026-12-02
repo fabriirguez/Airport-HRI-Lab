@@ -13,7 +13,17 @@ test('robot proposals: explorer and boards render without errors', async ({ page
   }
   expect(errors).toEqual([]);
 });
-test('the mission still uses the provisional robot (no proposal parts in the passenger scene)', async ({ page }) => {
-  await page.goto('/'); await page.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown }).__hri));
+test('the mission uses robot B «Compañero» in both views (D-025)', async ({ page, context }) => {
+  type Info = { robot: { model: string; look: string | null } | null };
+  const robotOf = (p: typeof page, view: 'passenger' | 'researcher') => p.evaluate((v) => {
+    const w = window as unknown as { __hriRenderInfo?: Record<string, () => Info> };
+    return w.__hriRenderInfo?.[v]?.().robot ?? null;
+  }, view);
+  const researcher = await context.newPage(); await researcher.goto('/?view=researcher');
+  await page.goto('/'); await page.bringToFront(); // the researcher draws the robot once the visible passenger window publishes
+  await page.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown }).__hri));
   await expect(page.getByRole('dialog', { name: 'Tarea' })).toBeVisible();
+  await expect(researcher.getByTestId('conn')).toHaveText(/Conectado/, { timeout: 15_000 });
+  await expect.poll(() => robotOf(page, 'passenger')).toEqual({ model: 'ConceptB-Companero', look: 'idle' });
+  await expect.poll(() => robotOf(researcher, 'researcher')).toEqual({ model: 'ConceptB-Companero', look: 'idle' });
 });

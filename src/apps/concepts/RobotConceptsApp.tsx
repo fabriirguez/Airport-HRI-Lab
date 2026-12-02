@@ -5,7 +5,9 @@ import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { buildConceptA, A_DIMENSIONS, A_PALETTE } from '../../scene/robot/concepts/conceptA.ts';
 import { buildConceptB, B_DIMENSIONS, B_PALETTE } from '../../scene/robot/concepts/conceptB.ts';
-import { conceptCost, type ConceptRobot, type ConceptState } from '../../scene/robot/concepts/common.ts';
+import { conceptCost, MISSION_LOOKS, type ConceptRobot, type ConceptState } from '../../scene/robot/concepts/common.ts';
+
+const LOOK_LABEL: Record<ConceptState, string> = { idle: 'En espera', help: 'Pedir ayuda', guiding: 'Guiando', paused: 'Parado', waiting: 'Robot esperando', arrived: 'Llegada' };
 
 type Id = 'A' | 'B';
 const build = (id: Id) => (id === 'A' ? buildConceptA() : buildConceptB());
@@ -82,7 +84,7 @@ function Board({ id }: { id: Id }) {
         <figure className="small"><Stage id={id} state="guiding" cam={CAM.backQ} onReady={inc} /><figcaption><b>2 · Identificarlo en el recorrido</b></figcaption></figure>
         <figure className="small"><Stage id={id} state="arrived" cam={CAM.frontQ} onReady={inc} /><figcaption><b>3 · Reconocer la llegada</b></figcaption></figure>
       </div>
-      <footer>Prototipo académico · propuesta conceptual pendiente de elección · la misión actual conserva el robot provisional hasta la decisión.</footer>
+      <footer>Prototipo académico · diseño propio · B «Compañero» elegido e integrado en la misión (D-024, D-025); A se conserva como registro.</footer>
     </div>
   );
 }
@@ -92,7 +94,7 @@ function Explorer() {
   return (
     <div className="explorer">
       <header><h1>Propuestas de robot · Airport HRI Lab (D-024)</h1>
-        <div className="states">{(['idle', 'help', 'guiding', 'arrived'] as ConceptState[]).map((s) => <button key={s} className={s === state ? 'primary' : ''} onClick={() => setState(s)}>{{ idle: 'En espera', help: 'Pedir ayuda', guiding: 'Guiando', arrived: 'Llegada' }[s]}</button>)}</div>
+        <div className="states">{MISSION_LOOKS.map((s) => <button key={s} className={s === state ? 'primary' : ''} onClick={() => setState(s)}>{LOOK_LABEL[s]}</button>)}</div>
         <p>Arrastra para girar cada robot. Láminas: <a href="?view=robot-concepts&board=A">A</a> · <a href="?view=robot-concepts&board=B">B</a></p></header>
       <div className="explorer-grid">
         {(['A', 'B'] as Id[]).map((id) => <figure key={id}><Stage id={id} state={state} cam={CAM.frontQ} person={-0.8} interactive /><figcaption style={{ color: COLORS[id] }}><b>{TEXT[id].title}</b></figcaption></figure>)}

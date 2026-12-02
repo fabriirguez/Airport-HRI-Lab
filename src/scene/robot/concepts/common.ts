@@ -2,15 +2,18 @@
 // Own industrial design and interface; Incheon is only the FUNCTIONAL reference. All dimensions are design assumptions.
 import * as THREE from 'three';
 
-/** The three moments the concepts must make legible, plus the waiting state. */
-export type ConceptState = 'idle' | 'help' | 'guiding' | 'arrived';
+/** The three moments the concepts must make legible, plus the waiting state (proposal boards use these four). */
+export type ConceptState = 'idle' | 'help' | 'guiding' | 'arrived' | 'paused' | 'waiting';
 export const CONCEPT_STATES: ConceptState[] = ['idle', 'help', 'guiding', 'arrived'];
+/** Mission states of the integrated robot (D-025): 'waiting' = the ROBOT has arrived and waits for the passenger;
+ *  'arrived' = the PASSENGER succeeded (3 s in the right zone). 'paused' = stop requested during the escort. */
+export const MISSION_LOOKS: ConceptState[] = ['idle', 'help', 'guiding', 'paused', 'waiting', 'arrived'];
 export interface ConceptRobot {
   id: 'A' | 'B';
   name: string;
   group: THREE.Group;
-  /** destination letter shown on screens / identifiers (A, B, C…) */
-  setState(state: ConceptState, destination?: string): void;
+  /** destination letter shown on screens / identifiers (A, B, C…); `choices` = destination letters offered on 'help' */
+  setState(state: ConceptState, destination?: string, choices?: string[]): void;
   state: ConceptState;
 }
 export interface ScreenSpec { title: string; big?: string; sub?: string; buttons?: string[]; bg: string; fg: string; accent: string; check?: boolean }
