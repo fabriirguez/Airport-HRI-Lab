@@ -150,7 +150,7 @@ export function ResearcherApp() {
             <button onClick={() => cmd('export')} disabled={!connected} className="primary">Exportar JSON</button>
           </div>
           {lastResult && <p className="meta" data-testid="command-result">{lastResult}</p>}
-          <p className="meta">Sesión {snap.meta.sessionId} · {snap.meta.participantCode} · {snap.meta.sessionType} · ×{snap.meta.simSpeed} · floorplan {snap.meta.floorplanHash.slice(0, 10)}… · app {snap.meta.appVersion}</p>
+          <p className="meta">Sesión {snap.meta.sessionId} · {snap.meta.participantCode} · {snap.meta.sessionType} · ×{snap.meta.simSpeed} · floorplan {snap.meta.floorplanHash.slice(0, 10)}… · app <span data-testid="app-version">{snap.meta.appVersion}</span></p>
         </>}
         <MiniMap snap={snap} />
         <h3>Eventos {a && !showAll ? `del intento ${a.attempt}` : 'de la sesión'}</h3>

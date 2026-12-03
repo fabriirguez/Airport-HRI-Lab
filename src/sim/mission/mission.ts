@@ -15,7 +15,7 @@ import { EventLog, type SimEvent } from '../events/eventLog.ts';
 import { RobotController, DEFAULT_ROBOT_MOTION, type RobotMotionParams } from '../robot/robotController.ts';
 import { PassengerController, DEFAULT_PASSENGER, type PassengerInput, type PassengerParams } from '../passenger/passengerController.ts';
 
-export const APP_VERSION = '0.2.2-b2';
+export const APP_VERSION = '0.2.3-rehearsal.1'; // build for the next defense rehearsal (tag defense-rehearsal-2026-12-03 = 0.2.2-b2 code)
 export type SessionType = 'demo' | 'pilot' | 'study';
 export type AttemptStatus = 'not_started' | 'open' | 'closed';
 export type Outcome = 'success_independent' | 'success_assisted' | 'abandoned';
