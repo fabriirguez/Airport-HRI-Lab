@@ -27,16 +27,16 @@ npm run dev                      # http://localhost:5173  → vista del pasajero
 ```
 Para la sesión, abre las dos vistas en **ventanas distintas** del mismo navegador: la del pasajero ejecuta la simulación y la del investigador la observa mediante un canal local (`BroadcastChannel`, sin red). Solo puede haber **una** ventana de pasajero activa; una segunda muestra un aviso. Recargar la del pasajero empieza una sesión nueva: el investigador se vincula a ella y guarda la anterior en «Sesiones anteriores» (descargable). Si la ventana del pasajero se cierra, el investigador ofrece «Descargar la última sesión». Los tiempos exportados distinguen simulación (`t_elapsed`) y tiempo real (`t_real`); ver D-019.
 
-**Pasajero:** pulsa «Empezar», acércate al robot (ya está a 2,5 m), usa su pantalla: «Elegir mostrador» → «Mostrador A» → «Guíame», y síguelo. Controles: W/S o ↑/↓ avanzar, A/D o ←/→ girar, Q/E paso lateral, V para observar al robot sin moverte (vuelve con V). La pantalla del robot solo responde a menos de 4 m.
-**Propuestas de robot (D-024):** `http://localhost:5173/?view=robot-concepts` (explorador) y `&board=A|B` (láminas). No forman parte de la misión.
+**Pasajero:** pulsa «Empezar», acércate al robot (ya está a 2,5 m), usa su pantalla: «Pedir ayuda» → «Mostrador A» → «Guíame», y síguelo. Cuando el robot llega muestra «Mostrador A · Te espero aquí»; «Has llegado ✓» solo aparece cuando el pasajero pasa 3 s en la zona de espera (D-019, D-025). Controles: W/S o ↑/↓ avanzar, A/D o ←/→ girar, Q/E paso lateral, V para observar al robot sin moverte (vuelve con V). La pantalla del robot solo responde a menos de 4 m.
+**Robot (D-024, D-025):** la misión usa el diseño propio B «Compañero». El explorador `http://localhost:5173/?view=robot-concepts` muestra sus seis aspectos junto a la propuesta A, y `&board=A|B` muestra las láminas.
 **Investigador:** estado del intento, posiciones separadas de robot y pasajero (isométrica y mapa 2D), eventos, y botones «Marcar ayuda», «Marcar abandono», «Reiniciar intento» y «Exportar JSON».
 
 Parámetros de URL de la vista del pasajero: `task=T-A|T-B`, `participant=P-01`, `type=demo|pilot|study`, `speed=1..16` (solo pruebas: queda registrado y fuerza `sessionType=demo`).
 
 ```
 npm run build && npm run preview # versión estática, sin red, como en el aula
-npm run typecheck && npm test    # tsc strict + vitest (66 pruebas)
-npm run e2e                      # Playwright sobre la build de producción (9 pruebas, capturas en docs/screenshots/)
+npm run typecheck && npm test    # tsc strict + vitest (88 pruebas)
+npm run e2e                      # Playwright sobre la build de producción (17 pruebas, capturas en docs/screenshots/)
 npm run floorplan:build          # SVG → JSON + inventario + plano 2D + figura de rutas
 node --no-warnings tools/bench/defense-rehearsal.ts http://127.0.0.1:4173 2   # ensayo de defensa con GPU real (Chrome visible; requiere preview)
 ```

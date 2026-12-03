@@ -79,6 +79,7 @@ Parámetros iniciales del robot simulado. Todos son ajustables desde Researcher 
 | Respuestas | Guion (árbol de diálogo) o Wizard of Oz | Sin LLM real (no-objetivo) | D-007 |
 
 ## 6. Representación visual
-- **Provisional:** el arquetipo procedural de la Fase 0 (`src/scene/robot/buildRobot.ts`), usado en la misión hasta la elección.
-- **Propuestas:** A «Faro» y B «Compañero» (`src/scene/robot/concepts/`, página `?view=robot-concepts`, láminas en `docs/design/robot-concepts/`).
+- **En la misión:** B «Compañero» (`src/scene/robot/concepts/conceptB.ts`), integrado en las dos vistas (D-025). La correspondencia entre la misión y el aspecto del robot está en D-025.
+- **Propuestas:** A «Faro» y B «Compañero» (`src/scene/robot/concepts/`, página `?view=robot-concepts`, láminas en `docs/design/robot-concepts/`). A se conserva como registro.
+- El arquetipo procedural de la Fase 0 se retiró de la misión; su herramienta (`tools/robot-proto/`) queda como registro.
 - Aviso permanente en la interfaz: «Prototipo académico · no es la interfaz real del robot de Incheon».

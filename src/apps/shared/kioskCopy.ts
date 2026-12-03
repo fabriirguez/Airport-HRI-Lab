@@ -6,6 +6,6 @@ export const KIOSK_TITLE: Record<KioskScreen, string> = {
   confirm: '¿Te acompaño a este mostrador?',
   guiding: 'Sígueme.',
   paused: 'Me he detenido.',
-  arrived: 'Hemos llegado.',
+  arrived: 'Te espero aquí.',
 };
 export const counterLabel = (id: string | null): string => (id ? `Mostrador ${id.replace('CK-', '')}` : '');

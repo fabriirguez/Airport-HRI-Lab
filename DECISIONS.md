@@ -135,3 +135,34 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - Botón frontal «Pedir ayuda» y señalización trasera del destino.
   - La llegada del robot («Mostrador A/B · Te espero aquí») se distingue del éxito del pasajero («Has llegado ✓»), con la regla de los tres segundos (D-019).
   - Se mantienen el mapa y las rutas aprobados (D-021, D-022).
+
+## D-025 · 2026-12-02 · propuesta (pendiente de revisión de Work) · Integración del robot B «Compañero» en la misión
+- **Sustitución:** B reemplaza al robot provisional en las vistas del pasajero y del investigador. Se retiran `src/scene/robot/buildRobot.ts` y `src/data/robot/robot-params.json`. `tools/robot-proto/` (Fase 0) queda como registro.
+- **Correspondencia misión → aspecto del robot** (`src/apps/shared/robotLook.ts`, función pura con pruebas):
+
+| Situación de la misión | Aspecto | Pantalla frontal | Pantalla trasera | Banda · estandarte · suelo |
+|---|---|---|---|---|
+| Intento abierto, sin destino pedido | En espera | «Hola. ¿Te acompaño?» con botón «Pedir ayuda» | «Asistente de guía» | Banda cálida tenue; asa iluminada; sin estandarte |
+| Quiosco en elección o confirmación | Ayuda | «¿A qué mostrador vas?» con los destinos | «Atendiendo» | Banda coral media; asa iluminada |
+| Robot guiando | Guiando | «Vamos al Mostrador X» · «Pulsa «Detener» en la pantalla» | «Sígueme» con la letra grande | Banda coral; estandarte con la letra |
+| Robot detenido por el pasajero | Parado | «Me he detenido» · «Pulsa «Reanudar» para seguir» (ámbar) | «Parado» con la letra | Banda y estandarte ámbar |
+| **Robot llegado, intento abierto** | Te espera | **«Mostrador X · Te espero aquí»** | **«Mostrador X · Te espero aquí»** | Arco coral en el suelo; estandarte con la letra |
+| **Intento cerrado con éxito (D-019)** | Llegada | **«Has llegado ✓»** | **«Has llegado ✓»** | Banda, arco y estandarte en verde con ✓ |
+| Intento cerrado sin éxito (abandono, tiempo) | En espera | Como en espera | Como en espera | Como en espera |
+
+- **Llegada del robot frente a éxito del pasajero.** La llegada del robot nunca cierra el intento ni muestra «Has llegado». Solo cuando se cumple la regla de D-019 (el último destino pedido es el de la tarea y el pasajero pasa 3 s en su zona de espera) el robot y la pantalla del quiosco cambian a «Has llegado ✓».
+- **Orientación tras llegar:** el robot gira en el sitio hasta mirar al centro de la zona de espera, para que su pantalla quede hacia quien llega. Solo gira; no se desplaza, así que las rutas no cambian.
+- **Botón «Pedir ayuda»:** sustituye a «Elegir mostrador» como primer botón de la pantalla del robot. En el modelo 3D es un rótulo impreso bajo el asa luminosa.
+- **Fin de tarea:** el aviso «Tarea finalizada» pasa de ventana modal a franja superior, para que «Has llegado ✓» siga visible.
+- **Sin cambios:** plano v2 (hash `1c6707e1dba8…`) y rutas aprobadas (35,87 m a A y 35,95 m a B, D-021 y D-022). Las láminas A y B de `docs/design/robot-concepts/` se conservan tal como se aprobaron en D-024; no muestran el rótulo ni los aspectos «Parado» y «Te espera», que sí aparecen en el explorador.
+- **Rendimiento:** el ensayo de dos minutos en el M2 se repitió con B integrado (`docs/phases/PHASE_1_BLOCK4_REPORT.md`).
+- **Cambio de destino (corrección tras la revisión de Work sobre `ec23c4e`).** Antes, si el pasajero elegía otro destino con el robot esperando o parado, la pantalla frontal seguía mostrando «Mostrador B · Te espero aquí» o «Me he detenido» mientras el panel confirmaba A. Ahora, mientras el panel elige o confirma:
+  - **La pantalla frontal sigue al panel.** Al elegir, muestra «¿A qué mostrador vas?» con los destinos. Al confirmar, muestra la misma pregunta del panel, «¿Te acompaño a este mostrador?», con la letra elegida en grande.
+  - **El resto del robot conserva la ruta activa** hasta pulsar «Guíame»: pantalla trasera, estandarte, banda y arco del suelo. Con el robot esperando en B siguen «Mostrador B · Te espero aquí», la B y el arco coral; con el robot parado, «Parado», la B y el ámbar.
+  - **La ruta solo se sustituye al pulsar «Guíame».** Elegir o confirmar otro destino no mueve al robot ni cambia su ruta.
+  - **Los errores anteriores se conservan.** Pedir después el mostrador de la tarea no añade error.
+  - «Te espero aquí» y «Has llegado ✓» se mantienen como antes.
+  - **Aprobado por Work sobre `af1019b`.** El estandarte sigue mostrando el destino activo hasta que el pasajero pulsa «Guíame».
+- **Instrucciones de la pantalla frontal (revisión de Work sobre `af1019b`).** Nombran el botón que ofrece el panel en ese momento:
+  - Guiando: «Pulsa «Detener» en la pantalla». Sustituye a «Toca el asa para parar».
+  - En pausa: «Pulsa «Reanudar» para seguir». Sustituye a «Toca la pantalla para seguir».

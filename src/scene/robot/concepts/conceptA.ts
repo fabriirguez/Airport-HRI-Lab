@@ -37,8 +37,9 @@ export function buildConceptA(): ConceptRobot {
   const halo = add('arrivalHalo', new THREE.RingGeometry(0.5, 0.62, 64), glow(P.arrive), [0, 0.012, 0], [-Math.PI / 2, 0, 0]);
   (halo.material as THREE.MeshStandardMaterial).transparent = true; (halo.material as THREE.MeshStandardMaterial).opacity = 0.85;
 
-  const robot: ConceptRobot = { id: 'A', name: 'Faro', group: g, state: 'idle', setState(state: ConceptState, dest = 'A') {
-    robot.state = state;
+  const robot: ConceptRobot = { id: 'A', name: 'Faro', group: g, state: 'idle', setState(requested: ConceptState, dest = 'A') {
+    robot.state = requested;
+    const state: ConceptState = requested === 'paused' || requested === 'waiting' ? 'guiding' : requested; // A is a record only
     const front = named(g, 'frontScreen'), rear = named(g, 'rearDisplay');
     const base = { bg: P.screenBg, fg: P.ink, accent: P.accent };
     setLight(named(g, 'beacon'), state === 'arrived' ? P.arrive : state === 'idle' ? '#cfe9e7' : P.accent, state === 'idle' ? 0.25 : 1.2);

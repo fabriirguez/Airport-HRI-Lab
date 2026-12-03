@@ -15,7 +15,7 @@ const ready = (page: Page) => page.waitForFunction(() => Boolean((window as unkn
 
 async function startGuideTo(page: Page, label: 'Mostrador A' | 'Mostrador B', shot?: string) {
   await page.getByRole('button', { name: 'Empezar' }).click();
-  await page.getByRole('button', { name: 'Elegir mostrador' }).click();
+  await page.getByRole('button', { name: 'Pedir ayuda' }).click();
   await expect(page.getByRole('button', { name: 'Mostrador B' })).toBeVisible();
   if (shot) { await page.waitForTimeout(500); await page.screenshot({ path: shot }); }
   await page.getByRole('button', { name: label }).click();
@@ -60,6 +60,8 @@ test('decisive test: the robot arrives alone at CK-A and the attempt stays open 
   expect(s.passenger.position).toEqual(start);
   expect(s.meta).toMatchObject({ simSpeed: 8, sessionType: 'demo' });
   await expect(page.getByTestId('kiosk')).toHaveAttribute('data-screen', 'arrived');
+  await expect(page.getByTestId('kiosk')).toContainText('Mostrador A · Te espero aquí'); // robot arrival (D-025)
+  await expect(page.getByTestId('kiosk')).not.toContainText('Has llegado');
   const types = (await exportSession(page)).events.map((e) => e.type);
   expect(types).toContain('robot.arrived');
   expect(types).not.toContain('system.attempt_closed');
@@ -84,6 +86,8 @@ test('full route with normal controls at ×1: Empezar → guide to A → follow 
     if (n) seen.push({ ...n, inZone: s.passenger.inZoneOf });
   });
   expect(end.attempt).toMatchObject({ status: 'closed', outcome: 'success_independent', errors: 0, helps: 0 });
+  await expect(page.getByTestId('kiosk-success')).toBeVisible(); // passenger success, only after the 3 s rule
+  await expect(page.getByTestId('kiosk')).toContainText('Has llegado ✓');
   const dwell = seen.filter((x) => x.kind === 'dwelling');
   expect(dwell.length, `notices seen: ${JSON.stringify(seen.map((x) => x.kind))}`).toBeGreaterThan(0);
   expect(dwell[0]!.text).toMatch(/zona del Mostrador A .*Lleva \d+,\d s de los 3,0 s de espera; faltan \d+,\d s/);

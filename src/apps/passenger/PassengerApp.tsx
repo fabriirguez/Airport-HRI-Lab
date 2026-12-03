@@ -12,6 +12,7 @@ import { useMissionUi } from '../../state/missionStore.ts';
 import { openChannel, PASSENGER_LOCK, type ChannelMsg } from '../shared/channel.ts';
 import { applyCommand } from '../shared/session.ts';
 import { KIOSK_TITLE, counterLabel } from '../shared/kioskCopy.ts';
+import { robotLookFor } from '../shared/robotLook.ts';
 import type { SimEvent } from '../../sim/events/eventLog.ts';
 
 const DT = 0.05; // fixed simulation step (s)
@@ -81,10 +82,12 @@ function Kiosk({ sim, act }: { sim: MissionSim; act: (fn: () => unknown) => void
   const open = snap.attempt.status === 'open';
   const sel = snap.attempt.selectedCounterId;
   let body: React.ReactNode;
-  if (!open) body = <p className="kiosk-muted">Pantalla en espera.</p>;
+  const success = snap.attempt.status === 'closed' && (snap.attempt.outcome === 'success_independent' || snap.attempt.outcome === 'success_assisted');
+  if (success) body = <p className="kiosk-big" data-testid="kiosk-success">{counterLabel(snap.attempt.guideRequestedFor)}</p>;
+  else if (!open) body = <p className="kiosk-muted">Pantalla en espera.</p>;
   else if (!snap.canUseKiosk) body = <p className="kiosk-muted" data-testid="kiosk-out-of-range">Acércate al robot para usar su pantalla.</p>;
   else switch (snap.kiosk) {
-    case 'welcome': body = <button onClick={() => act(() => sim.openDestinations())}>Elegir mostrador</button>; break;
+    case 'welcome': body = <button className="primary" onClick={() => act(() => sim.openDestinations())}>Pedir ayuda</button>; break;
     case 'choose': body = <div className="kiosk-list">{snap.destinations.map((d) => <button key={d.counterId} onClick={() => act(() => sim.selectDestination(d.counterId))}>{d.label['es']}</button>)}</div>; break;
     case 'confirm': body = <><p className="kiosk-big">{counterLabel(sel)}</p><div className="kiosk-row"><button className="primary" onClick={() => act(() => sim.requestGuide())}>Guíame</button><button onClick={() => act(() => sim.openDestinations())}>Cambiar</button></div></>; break;
     case 'guiding': body = <><p className="kiosk-big">{counterLabel(snap.attempt.guideRequestedFor)}</p><p>Quedan {snap.robot.remaining.toFixed(0)} m</p><button onClick={() => act(() => sim.stopRobot())}>Detener</button></>; break;
@@ -94,7 +97,7 @@ function Kiosk({ sim, act }: { sim: MissionSim; act: (fn: () => unknown) => void
   return (
     <section className="kiosk" aria-label="Pantalla del robot" data-testid="kiosk" data-screen={snap.kiosk}>
       <header>Pantalla del robot</header>
-      <h2>{open ? KIOSK_TITLE[snap.kiosk] : ''}</h2>
+      <h2>{success ? 'Has llegado ✓' : !open ? '' : snap.kiosk === 'arrived' ? `${counterLabel(snap.attempt.guideRequestedFor)} · Te espero aquí` : KIOSK_TITLE[snap.kiosk]}</h2>
       {body}
     </section>
   );
@@ -112,7 +115,8 @@ function TaskCard({ sim, taskId, act }: { sim: MissionSim; taskId: string; act: 
       <button className="primary" autoFocus onClick={() => act(() => sim.acceptTask(taskId))}>Empezar</button>
     </div></div>
   );
-  if (snap.attempt.status === 'closed') return <div className="modal" role="status"><div className="card"><h1>Tarea finalizada</h1><p>Espera las indicaciones de la persona que modera la sesión.</p></div></div>;
+  // non-blocking end strip: the robot's confirmation stays visible (D-025)
+  if (snap.attempt.status === 'closed') return <div className="task-strip done" role="status"><b>Tarea finalizada</b> · Espera las indicaciones de la persona que modera la sesión.</div>;
   return <div className="task-strip" data-testid="task-strip">Tarea: {task.instruction['es']}</div>;
 }
 
@@ -219,7 +223,7 @@ export function PassengerApp() {
       <Canvas camera={{ fov: 70, near: 0.05, far: 400, position: [21, 1.6, 55] }} dpr={[1, 2]} gl={{ antialias: true, preserveDrawingBuffer: true }} data-testid="passenger-canvas">
         <color attach="background" args={['#dfe6ec']} />
         <Terminal plan={PLAN} />
-        <RobotActor pose={() => ({ x: sim.robot.position.x, y: sim.robot.position.y, heading: sim.robot.heading })} state={snap?.robot.state ?? 'idle'} screen={snap?.kiosk ?? 'welcome'} counter={snap?.attempt.guideRequestedFor ?? snap?.attempt.selectedCounterId ?? null} />
+        <RobotActor pose={() => ({ x: sim.robot.position.x, y: sim.robot.position.y, heading: sim.robot.heading })} look={snap ? robotLookFor(snap) : { state: 'idle', destination: 'A', choices: [], confirming: null, route: null }} />
         {camera === 'observeRobot' && <PassengerAvatar pose={() => ({ x: sim.passenger.position.x, y: sim.passenger.position.y, heading: sim.passenger.heading })} />}
         <SimDriver stepper={stepper} />
         <CameraRig sim={sim} />

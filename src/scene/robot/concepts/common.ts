@@ -2,17 +2,24 @@
 // Own industrial design and interface; Incheon is only the FUNCTIONAL reference. All dimensions are design assumptions.
 import * as THREE from 'three';
 
-/** The three moments the concepts must make legible, plus the waiting state. */
-export type ConceptState = 'idle' | 'help' | 'guiding' | 'arrived';
+/** The three moments the concepts must make legible, plus the waiting state (proposal boards use these four). */
+export type ConceptState = 'idle' | 'help' | 'guiding' | 'arrived' | 'paused' | 'waiting';
 export const CONCEPT_STATES: ConceptState[] = ['idle', 'help', 'guiding', 'arrived'];
+/** Mission states of the integrated robot (D-025): 'waiting' = the ROBOT has arrived and waits for the passenger;
+ *  'arrived' = the PASSENGER succeeded (3 s in the right zone). 'paused' = stop requested during the escort. */
+export const MISSION_LOOKS: ConceptState[] = ['idle', 'help', 'guiding', 'paused', 'waiting', 'arrived'];
 export interface ConceptRobot {
   id: 'A' | 'B';
   name: string;
   group: THREE.Group;
-  /** destination letter shown on screens / identifiers (A, B, C…) */
-  setState(state: ConceptState, destination?: string): void;
+  /** destination letter shown on screens / identifiers (A, B, C…); `choices` = destination letters offered on 'help' */
+  setState(state: ConceptState, destination?: string, choices?: string[], detail?: LookDetail): void;
   state: ConceptState;
 }
+/** Extra detail while the passenger chooses again on 'help' (D-025 rectification):
+ *  `confirming` = letter being confirmed on the FRONT screen (kiosk 'confirm'), null while choosing;
+ *  `route` = the active route that the REAR screen, banner, band and floor arc keep showing until «Guíame» replaces it. */
+export interface LookDetail { confirming?: string | null; route?: { state: 'paused' | 'waiting'; destination: string } | null }
 export interface ScreenSpec { title: string; big?: string; sub?: string; buttons?: string[]; bg: string; fg: string; accent: string; check?: boolean }
 
 const hasDom = typeof document !== 'undefined';
@@ -60,6 +67,8 @@ export function setScreen(mesh: THREE.Mesh, spec: ScreenSpec) {
   const m = mesh.material as THREE.MeshBasicMaterial;
   const t = screenTexture(spec);
   m.map?.dispose(); m.map = t; m.color.set(t ? '#ffffff' : spec.bg); m.needsUpdate = true;
+  // what the screen says, readable without a canvas (unit tests, read-only render probe)
+  mesh.userData['screen'] = { title: spec.title, big: spec.big ?? null, sub: spec.sub ?? null, buttons: spec.buttons ?? [] };
 }
 export function setLight(mesh: THREE.Mesh, color: string, intensity: number) {
   const m = mesh.material as THREE.MeshStandardMaterial;

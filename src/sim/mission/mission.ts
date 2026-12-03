@@ -193,7 +193,7 @@ export class MissionSim {
     if (this.attemptState.status === 'open') this.abandon('reset by moderator');
     this.closedAttempts.push(this.attemptState);
     const home = this.robotHome();
-    this.robot.position = { ...home.position }; this.robot.heading = home.heading; this.robot.setPath([]); this.robot.state = 'idle';
+    this.robot.position = { ...home.position }; this.robot.heading = home.heading; this.robot.setPath([]); this.robot.state = 'idle'; this.robot.faceTarget = null;
     this.passenger.position = { ...this.plan.start.position }; this.passenger.heading = -Math.PI / 2; this.passenger.input = { forward: 0, strafe: 0, turn: 0 };
     this.robotPath = []; this.zone = null; this.zoneErrorLogged = false; this.unguidedLogged = false;
     this.robotState = 'idle'; this.kiosk = 'welcome';
@@ -207,6 +207,9 @@ export class MissionSim {
     this.passenger.step(dt);
     if (this.robot.step(dt)) {
       this.setRobotState('arrived'); this.setKiosk('arrived');
+      // turn to face the wait zone of the requested counter: the robot's front and floor arc point to where to wait (D-025)
+      const zone = this.destinations.find((d) => d.counterId === this.attemptState.guideRequestedFor)?.waitZone.shape;
+      if (zone && zone.kind === 'circle') this.robot.faceTarget = { x: zone.cx, y: zone.cy };
       const inZone = this.zoneOf(this.passenger.position);
       this.log.push(this.tMs, 'robot', 'robot.arrived', {
         counterId: this.attemptState.guideRequestedFor, robotToPassenger: round(this.dist(this.robot.position, this.passenger.position)),

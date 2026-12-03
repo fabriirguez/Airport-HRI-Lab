@@ -1,6 +1,6 @@
 # Propuestas de robot · Airport HRI Lab (D-024)
 
-Fecha: 2026-12-02 · Estado: **elegida B · «Compañero»** (Fabricio vía Work, D-024). Las dos láminas se conservan como registro; la integración de B en la misión va en una PR separada.
+Fecha: 2026-12-02 · Estado: **elegida B · «Compañero»** (Fabricio vía Work, D-024). Las dos láminas se conservan como registro. **B está integrado en la misión (D-025)**: ver «Integración» al final.
 
 **Punto de partida.** El robot del simulador tiene diseño industrial e interfaz propios. El robot de guía y patrulla de Incheon es solo el referente funcional (`ROBOT_SPECIFICATION.md` §3). Las dos propuestas son originales, sin cabeza ni cara ni rasgos del referente (cuerpo cónico con pantalla vertical, cúpula y ojos), y responden a los requisitos RD-1 a RD-6 (`ROBOT_SPECIFICATION.md` §4). Todas las medidas son supuestos de diseño.
 
@@ -32,7 +32,7 @@ Las dos propuestas, por estado: `robot-concepts/explorer-espera.png`, `explorer-
 | Llamadas de dibujo (espera / guiado / llegada) | 13 / 13 / 14 | 8 / 10 / 11 |
 | Triángulos (guiado) | ~2 100 | ~4 500 |
 
-El robot provisional actual tiene 9 mallas. Cualquiera de las dos propuestas añade pocas llamadas de dibujo a la escena; la vista del investigador sigue por encima del presupuesto de M-7 por la terminal, no por el robot (D-023).
+El robot provisional que había en la misión tenía 9 mallas. Cualquiera de las dos propuestas añade pocas llamadas de dibujo a la escena; la vista del investigador sigue por encima del presupuesto de M-7 por la terminal, no por el robot (D-023).
 
 ## Diferencias para decidir (juicio de diseño, no medido)
 - **Identificación en el recorrido.**
@@ -51,3 +51,19 @@ El robot provisional actual tiene 9 mallas. Cualquiera de las dos propuestas añ
 1. Integrar el modelo elegido en la misión, sustituyendo al provisional, y conectar sus estados (espera, ayuda, guiado, llegada) con los de la máquina de estados de la misión.
 2. Adaptar la pantalla del quiosco a la interfaz propia elegida.
 3. Repetir el ensayo de defensa en el M2 con el modelo integrado (D-023) y comprobar M-7 y M-9.
+
+## Integración de B en la misión (D-025)
+- B sustituye al robot provisional en las dos vistas. Los pasos 1 y 2 anteriores están hechos; el 3 está en `docs/phases/PHASE_1_BLOCK4_REPORT.md`.
+- **Cambios en el modelo respecto a la lámina:**
+  - Rótulo impreso «Pedir ayuda» bajo el asa.
+  - Dos aspectos nuevos: «Parado», en ámbar, y «Te espera», cuando el robot ha llegado y el pasajero aún no.
+  - «Has llegado ✓», en verde, queda reservado al éxito del pasajero.
+- **Coste del modelo integrado**, contando las mallas visibles en cada aspecto:
+
+| Aspecto | Llamadas de dibujo | Triángulos |
+|---|---|---|
+| En espera · Ayuda | 9 | 4 510 |
+| Guiando · Parado | 11 | 4 516 |
+| Te espera · Llegada | 12 | 4 612 |
+
+- El explorador (`?view=robot-concepts`) muestra los seis aspectos de la misión. Las láminas no se regeneran.

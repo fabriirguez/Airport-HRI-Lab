@@ -13,6 +13,7 @@ import { arrivalNotice } from '../shared/arrivalNotice.ts';
 import type { Snapshot, ExportedSession } from '../../sim/mission/mission.ts';
 import type { SimEvent } from '../../sim/events/eventLog.ts';
 import { counterLabel } from '../shared/kioskCopy.ts';
+import { robotLookFor } from '../shared/robotLook.ts';
 
 const fmt = (ms: number | null) => (ms === null ? '—' : `${Math.floor(ms / 60000)}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, '0')}.${String(Math.floor(ms % 1000)).padStart(3, '0')}`);
 
@@ -107,7 +108,7 @@ export function ResearcherApp() {
           <MapControls target={center} enableRotate={false} />
           <RenderInfoProbe name="researcher" />
           <Terminal plan={PLAN} showRoof={false} />
-          {snap && <RobotActor pose={() => ({ x: snapRef.current!.robot.position.x, y: snapRef.current!.robot.position.y, heading: snapRef.current!.robot.heading })} state={snap.robot.state} screen={snap.kiosk} counter={snap.attempt.guideRequestedFor ?? snap.attempt.selectedCounterId} />}
+          {snap && <RobotActor pose={() => ({ x: snapRef.current!.robot.position.x, y: snapRef.current!.robot.position.y, heading: snapRef.current!.robot.heading })} look={robotLookFor(snap)} />}
           {snap && <PassengerAvatar pose={() => ({ x: snapRef.current!.passenger.position.x, y: snapRef.current!.passenger.position.y, heading: snapRef.current!.passenger.heading })} />}
           {snap && snap.robot.path.length > 1 && <Line points={snap.robot.path.map((p) => [p.x, 0.05, p.y] as [number, number, number])} color="#2e9d57" lineWidth={3} dashed dashSize={0.8} gapSize={0.5} />}
           <mesh position={[PLAN.start.position.x, 0.02, PLAN.start.position.y]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[PLAN.start.radius, 32]} /><meshBasicMaterial color="#e0663a" transparent opacity={0.5} /></mesh>

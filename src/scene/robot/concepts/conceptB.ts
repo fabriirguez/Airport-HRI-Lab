@@ -3,10 +3,18 @@
 // escort. Local frame: Y up, +Z forward, pivot on the floor. All dimensions are design assumptions.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { type ConceptRobot, type ConceptState, named, setLight, setScreen } from './common.ts';
+import { type ConceptRobot, type ConceptState, type LookDetail, named, setLight, setScreen } from './common.ts';
 
-export const B_PALETTE = { body: '#f6f3ec', base: '#30343b', accent: '#ff6a4d', arrive: '#3bb273', screenBg: '#1d1f24', ink: '#ffffff' };
+export const B_PALETTE = { body: '#f6f3ec', base: '#30343b', accent: '#ff6a4d', arrive: '#3bb273', paused: '#f2b134', screenBg: '#1d1f24', ink: '#ffffff' };
 export const B_DIMENSIONS = { width: 0.48, depth: 0.42, bodyTop: 1.24, screenCentre: 1.03, helpGrip: 0.86, band: 0.68, pennantTop: 1.95, rearScreenCentre: 1.0 };
+
+function labelTexture(text: string, bg: string, fg: string): THREE.CanvasTexture | null {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas'); c.width = 512; c.height = 104; const x = c.getContext('2d')!;
+  x.fillStyle = bg; x.fillRect(0, 0, 512, 104); x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = '800 62px system-ui, -apple-system, Helvetica, Arial, sans-serif'; x.fillText(text.toUpperCase(), 256, 56);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
 
 export function buildConceptB(): ConceptRobot {
   const P = B_PALETTE, D = B_DIMENSIONS, g = new THREE.Group(); g.name = 'ConceptB-Companero';
@@ -30,6 +38,9 @@ export function buildConceptB(): ConceptRobot {
   const bezel = new THREE.Mesh(new RoundedBoxGeometry(0.31, 0.24, 0.03, 3, 0.012), std(P.base, 0.6)); bezel.name = 'bezel'; panel.add(bezel);
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.2), new THREE.MeshBasicMaterial({ color: P.screenBg })); screen.name = 'frontScreen'; screen.position.z = 0.0165; panel.add(screen);
   add('helpGrip', new RoundedBoxGeometry(0.24, 0.05, 0.05, 3, 0.02), glow(P.accent), [0, D.helpGrip, D.depth / 2 + 0.005]);
+  // printed label below the grip (above it the screen bezel would hide it): the front «Pedir ayuda» button (D-024 integration)
+  const label = add('helpLabel', new THREE.PlaneGeometry(0.22, 0.045), new THREE.MeshBasicMaterial({ color: P.base }), [0, D.helpGrip - 0.058, D.depth / 2 + 0.001]);
+  const labelTex = labelTexture('Pedir ayuda', P.base, '#ffffff'); if (labelTex) { (label.material as THREE.MeshBasicMaterial).map = labelTex; (label.material as THREE.MeshBasicMaterial).color.set('#ffffff'); }
   // rear screen
   add('rearDisplay', new THREE.PlaneGeometry(0.32, 0.21), new THREE.MeshBasicMaterial({ color: P.screenBg }), [0, D.rearScreenCentre, -D.depth / 2 + 0.008], [0, Math.PI, 0]);
   // pennant: pole from the rear top and a flag with the destination letter (identification in a crowd)
@@ -62,24 +73,51 @@ export function buildConceptB(): ConceptRobot {
     x.fillText(letter, 96, 112);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   };
-  const robot: ConceptRobot = { id: 'B', name: 'Compañero', group: g, state: 'idle', setState(state: ConceptState, dest = 'A') {
-    robot.state = state;
+  const robot: ConceptRobot = { id: 'B', name: 'Compañero', group: g, state: 'idle', setState(state: ConceptState, dest = 'A', choices?: string[], detail?: LookDetail) {
+    robot.state = state; g.userData['look'] = state;
     const front = named(g, 'frontScreen'), rear = named(g, 'rearDisplay');
     const base = { bg: P.screenBg, fg: P.ink, accent: P.accent };
-    setLight(named(g, 'band'), state === 'arrived' ? P.arrive : state === 'idle' ? '#ffe0d6' : P.accent, state === 'idle' ? 0.25 : state === 'help' ? 0.9 : 1.2);
+    const ok = { ...base, accent: P.arrive };
+    // FRONT screen = the interaction (follows the passenger's panel). Everything else (rear screen, banner, band, floor arc)
+    // = the ACTIVE route: while the passenger chooses again, it keeps showing the previous route until «Guíame» (D-025).
+    const route = state === 'help' && detail?.route ? detail.route : null;
+    const sig: ConceptState = route ? route.state : state, sigDest = route ? route.destination : dest;
+    const sigCounter = `Mostrador ${sigDest}`;
+    const bandColor = sig === 'arrived' ? P.arrive : sig === 'idle' ? '#ffe0d6' : sig === 'paused' ? P.paused : P.accent;
+    setLight(named(g, 'band'), bandColor, sig === 'idle' ? 0.25 : sig === 'help' ? 0.9 : 1.2);
     setLight(named(g, 'helpGrip'), P.accent, state === 'idle' || state === 'help' ? 1.2 : 0.15);
-    named(g, 'arrivalArc').visible = state === 'arrived';
+    // floor arc: coral while the robot waits ("wait here"), green on the passenger's success
+    const arc = named(g, 'arrivalArc'); arc.visible = sig === 'waiting' || sig === 'arrived';
+    setLight(arc, sig === 'arrived' ? P.arrive : P.accent, 0.9);
     const flagGroup = named(g, 'flag');
-    flagGroup.visible = state === 'guiding' || state === 'arrived';
-    const ft = flagTexture(state === 'arrived' ? '✓' : dest, state === 'arrived' ? P.arrive : P.accent);
+    flagGroup.visible = sig === 'guiding' || sig === 'paused' || sig === 'waiting' || sig === 'arrived';
+    const flagLetter = sig === 'arrived' ? '✓' : sigDest;
+    g.userData['flag'] = flagGroup.visible ? flagLetter : null;
+    const ft = flagTexture(flagLetter, sig === 'arrived' ? P.arrive : sig === 'paused' ? P.paused : P.accent);
     for (const face of ['flagBack', 'flagFront']) {
       const fm = named(g, face).material as THREE.MeshStandardMaterial;
-      fm.map = ft; fm.color.set(ft ? '#ffffff' : P.accent); fm.emissive.set(state === 'arrived' ? P.arrive : P.accent); fm.emissiveMap = ft; fm.needsUpdate = true;
+      fm.map = ft; fm.color.set(ft ? '#ffffff' : P.accent); fm.emissive.set(sig === 'arrived' ? P.arrive : P.accent); fm.emissiveMap = ft; fm.needsUpdate = true;
     }
-    if (state === 'idle') { setScreen(front, { ...base, title: 'Hola. ¿Te acompaño?', sub: 'Toca la pantalla o el asa' }); setScreen(rear, { ...base, title: 'Asistente de guía', sub: 'Airport HRI Lab' }); }
-    if (state === 'help') { setScreen(front, { ...base, title: '¿A qué mostrador vas?', buttons: [`Mostrador ${dest}`, 'Otro destino'] }); setScreen(rear, { ...base, title: 'Atendiendo', sub: 'Un momento' }); }
-    if (state === 'guiding') { setScreen(front, { ...base, title: `Vamos al Mostrador ${dest}`, sub: 'Toca el asa para parar' }); setScreen(rear, { ...base, title: 'Sígueme', big: dest }); }
-    if (state === 'arrived') { setScreen(front, { ...base, accent: P.arrive, title: `Has llegado · Mostrador ${dest}`, check: true, sub: 'Espera en la zona marcada' }); setScreen(rear, { ...base, accent: P.arrive, title: 'Llegada', big: dest }); }
+    // rear screen (active route)
+    if (sig === 'idle') setScreen(rear, { ...base, title: 'Asistente de guía', sub: 'Airport HRI Lab' });
+    if (sig === 'help') setScreen(rear, { ...base, title: 'Atendiendo', sub: 'Un momento' });
+    if (sig === 'guiding') setScreen(rear, { ...base, title: 'Sígueme', big: sigDest, sub: sigCounter });
+    if (sig === 'paused') setScreen(rear, { ...base, accent: P.paused, title: 'Parado', big: sigDest, sub: sigCounter });
+    if (sig === 'waiting') setScreen(rear, { ...base, title: `${sigCounter} · Te espero aquí`, big: sigDest });
+    if (sig === 'arrived') setScreen(rear, { ...ok, title: 'Has llegado ✓', check: true, sub: sigCounter });
+    // front screen (interaction)
+    const counter = `Mostrador ${dest}`;
+    if (state === 'idle') setScreen(front, { ...base, title: 'Hola. ¿Te acompaño?', buttons: ['Pedir ayuda'] });
+    if (state === 'help') {
+      const c = detail?.confirming;
+      // confirming: the same question as the panel, with the selected letter large so it can be recognised at a glance
+      if (c) setScreen(front, { ...base, title: '¿Te acompaño a este mostrador?', big: c, sub: `Mostrador ${c} · pulsa «Guíame»` });
+      else setScreen(front, { ...base, title: '¿A qué mostrador vas?', buttons: (choices ?? [dest]).map((x) => `Mostrador ${x}`) });
+    }
+    if (state === 'guiding') setScreen(front, { ...base, title: `Vamos al ${counter}`, sub: 'Pulsa «Detener» en la pantalla' }); // names the panel button
+    if (state === 'paused') setScreen(front, { ...base, accent: P.paused, title: 'Me he detenido', sub: 'Pulsa «Reanudar» para seguir' }); // names the panel button
+    if (state === 'waiting') setScreen(front, { ...base, title: `${counter} · Te espero aquí`, big: dest });
+    if (state === 'arrived') setScreen(front, { ...ok, title: 'Has llegado ✓', check: true, sub: counter });
   } };
   robot.setState('idle');
   return robot;
