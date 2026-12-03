@@ -4,7 +4,7 @@ import type { Snapshot, ExportedSession } from '../../sim/mission/mission.ts';
 import type { SimEvent } from '../../sim/events/eventLog.ts';
 export type ModeratorCmd = 'help' | 'abandon' | 'reset' | 'export';
 export type ChannelMsg =
-  | { kind: 'snapshot'; sessionId: string; snap: Snapshot }
+  | { kind: 'snapshot'; sessionId: string; snap: Snapshot; sentAt?: number } // sentAt: Date.now() of the passenger window (timing record)
   | { kind: 'events'; sessionId: string; events: SimEvent[] }
   | { kind: 'hello' }
   | { kind: 'bye'; sessionId: string; session: ExportedSession }

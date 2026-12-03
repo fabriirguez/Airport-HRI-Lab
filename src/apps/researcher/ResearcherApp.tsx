@@ -1,6 +1,6 @@
 // Researcher view (separate tab, ?view=researcher): isometric 3D + 2D map + attempt state + moderator controls + export.
 // Receives snapshots from the passenger tab over a local BroadcastChannel; never shown to the participant.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrthographicCamera, MapControls, Line } from '@react-three/drei';
 import { PLAN } from '../../data/mission.ts';
@@ -11,6 +11,7 @@ import { RenderInfoProbe } from '../../scene/RenderInfoProbe.tsx';
 import { openChannel, downloadJson, type ChannelMsg, type ModeratorCmd } from '../shared/channel.ts';
 import { bindingReducer, initialBinding, activeIgnored, STALE_MS, type Binding } from '../shared/session.ts';
 import { arrivalNotice } from '../shared/arrivalNotice.ts';
+import { noteSnapshotReceived, noteEventsReceived, noteNoticeShown } from '../shared/researcherTiming.ts';
 import type { Snapshot, ExportedSession } from '../../sim/mission/mission.ts';
 import type { SimEvent } from '../../sim/events/eventLog.ts';
 import { counterLabel } from '../shared/kioskCopy.ts';
@@ -59,11 +60,12 @@ export function ResearcherApp() {
     chan.current = openChannel((m: ChannelMsg) => {
       const now = Date.now();
       if (m.kind === 'snapshot') {
+        noteSnapshotReceived(m.snap, m.sentAt ?? null, now);
         bind({ kind: 'snapshot', sessionId: m.sessionId, now });
         upsert(m.sessionId, (r) => ({ ...r, lastSnap: m.snap }));
         if (bindingRef.current.boundId === m.sessionId) snapRef.current = m.snap;
       }
-      if (m.kind === 'events') upsert(m.sessionId, (r) => { const seen = new Set(r.events.map((e) => e.seq)); return { ...r, events: [...r.events, ...m.events.filter((e) => !seen.has(e.seq))].sort((a, b) => a.seq - b.seq) }; });
+      if (m.kind === 'events') { noteEventsReceived(m.events, now); upsert(m.sessionId, (r) => { const seen = new Set(r.events.map((e) => e.seq)); return { ...r, events: [...r.events, ...m.events.filter((e) => !seen.has(e.seq))].sort((a, b) => a.seq - b.seq) }; }); }
       if (m.kind === 'bye') { bind({ kind: 'bye', sessionId: m.sessionId, now }); upsert(m.sessionId, (r) => ({ ...r, final: m.session, events: m.session.events })); }
       if (m.kind === 'command_result' && pending.current.has(m.commandId)) {
         const cmd = pending.current.get(m.commandId)!; pending.current.delete(m.commandId);
@@ -95,6 +97,9 @@ export function ResearcherApp() {
   };
   const visibleEvents = (bound?.events ?? []).filter((e) => showAll || !a || e.attempt === a.attempt);
   const notice = snap && a ? arrivalNotice(a.status, snap.arrival) : null;
+  const noticeKind = notice?.kind ?? null, attemptNo = a?.attempt ?? null;
+  // timing record: the DOM holds the new notice when this runs (before paint)
+  useLayoutEffect(() => { noteNoticeShown(noticeKind, attemptNo, snapRef.current?.t ?? null); }, [noticeKind, attemptNo]);
   const timeOnTask = a && a.acceptedAt !== null ? (a.closedAt ?? snap!.t) - a.acceptedAt : null;
   const center = useMemo(() => [PLAN.width / 2, 0, PLAN.height / 2] as [number, number, number], []);
   const downloadArchived = (r: SessionRecord) => downloadJson(
