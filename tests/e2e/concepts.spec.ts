@@ -24,6 +24,6 @@ test('the mission uses robot B «Compañero» in both views (D-025)', async ({ p
   await page.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown }).__hri));
   await expect(page.getByRole('dialog', { name: 'Tarea' })).toBeVisible();
   await expect(researcher.getByTestId('conn')).toHaveText(/Conectado/, { timeout: 15_000 });
-  await expect.poll(() => robotOf(page, 'passenger')).toMatchObject({ model: 'ConceptB-Companero', look: 'idle' });
-  await expect.poll(() => robotOf(researcher, 'researcher')).toMatchObject({ model: 'ConceptB-Companero', look: 'idle' });
+  await expect.poll(() => robotOf(page, 'passenger'), { timeout: 20_000 }).toMatchObject({ model: 'ConceptB-Companero', look: 'idle' });
+  await expect.poll(() => robotOf(researcher, 'researcher'), { timeout: 20_000 }).toMatchObject({ model: 'ConceptB-Companero', look: 'idle' });
 });

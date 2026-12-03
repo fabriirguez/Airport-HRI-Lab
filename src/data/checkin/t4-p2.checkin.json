@@ -1,0 +1,201 @@
+{
+  "$comment": "Single check-in configuration (D-028): drives the boarding card, the FIDS panel, the elevated signs, the desk numbers, the robot's screens, its navigation target and the navigation obstacles (queue barriers, kiosks). Flights and airlines are FICTIONAL. Numbering: Aena publishes per-airline ranges (e.g. Iberia 870-899); the blocks of ten, the gaps between faces and the range<->island correspondence of this sector are DIDACTIC DECISIONS where evidence is missing (docs/research/T4_CHECKIN_NUMBERING.md). Geometry (islands, wait zones) comes from the floorplan JSON; desks are derived from the island faces with the pitch below.",
+  "id": "t4-p2-checkin-config",
+  "floorplanId": "t4-p2-checkin",
+  "numbering": {
+    "$comment": "Each island face carries `perFace` desks at `pitch` metres (centred on the face). Numbers run in blocks of ten: the face starts at `first` and its two blocks of ten are contiguous (e.g. 780-789, 790-799); the omitted tens separate faces, as in Aena's airline sheets. `direction` = towards which end the numbers increase: 'north' = away from the AC-2 entrance.",
+    "pitch": 1.8,
+    "perFace": 20,
+    "margin": 0.25,
+    "direction": "north",
+    "faces": [
+      {
+        "islandId": "I1",
+        "face": "west",
+        "first": 720
+      },
+      {
+        "islandId": "I1",
+        "face": "east",
+        "first": 750
+      },
+      {
+        "islandId": "I2",
+        "face": "west",
+        "first": 780
+      },
+      {
+        "islandId": "I2",
+        "face": "east",
+        "first": 810
+      },
+      {
+        "islandId": "I3",
+        "face": "west",
+        "first": 840
+      },
+      {
+        "islandId": "I3",
+        "face": "east",
+        "first": 870
+      },
+      {
+        "islandId": "I4",
+        "face": "west",
+        "first": 900
+      },
+      {
+        "islandId": "I4",
+        "face": "east",
+        "first": 930
+      }
+    ],
+    "provenance": "DIDACTIC DECISION (D-028): ranges 720-949 laid on the four islands of the sector (own labels R2-R5), 20 desks per face, with the tens 740/770/800/830/860/890/920 left out between faces as a reading of Aena's location labels. Aena publishes per-airline ranges only; which numbers sit on which physical island is not published. See docs/research/T4_CHECKIN_NUMBERING.md."
+  },
+  "deskZone": {
+    "$comment": "Wait zone of an individual desk (when a task cites a desk number): a circle in front of the desk and the robot stop further out, like the block zones of the floorplan.",
+    "offset": 2.0,
+    "radius": 1.2,
+    "robotStopOffset": 4.0,
+    "dwellSeconds": 3
+  },
+  "airlines": [
+    {
+      "code": "ZM",
+      "name": "Aerovías Meridiano",
+      "color": "#0d7c86",
+      "$comment": "fictional"
+    },
+    {
+      "code": "ZK",
+      "name": "Línea Cantábrica",
+      "color": "#5b4dc9",
+      "$comment": "fictional"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "CK-A",
+      "letter": "A",
+      "islandId": "I2",
+      "face": "west",
+      "counters": [
+        796,
+        797,
+        798,
+        799
+      ],
+      "queueZoneId": "WZ-CK-A",
+      "airline": "ZM",
+      "$comment": "Four desks at the north end of the west face of I2 (R3). CK-A stays the internal id; its floorplan wait zone WZ-CK-A is the queue entrance. Didactic numbers."
+    },
+    {
+      "id": "CK-B",
+      "letter": "B",
+      "islandId": "I3",
+      "face": "west",
+      "counters": [
+        840,
+        841,
+        842,
+        843
+      ],
+      "queueZoneId": "WZ-CK-B",
+      "airline": "ZK",
+      "$comment": "Four desks at the south end of the west face of I3 (R4). Didactic numbers."
+    }
+  ],
+  "flights": [
+    {
+      "id": "ZM2041",
+      "airline": "ZM",
+      "number": "2041",
+      "destination": {
+        "iata": "LHR",
+        "city": {
+          "es": "Londres",
+          "en": "London"
+        }
+      },
+      "std": "12:35",
+      "blockId": "CK-A",
+      "status": {
+        "es": "Facturando",
+        "en": "Check-in open"
+      },
+      "seat": "14C"
+    },
+    {
+      "id": "ZM2043",
+      "airline": "ZM",
+      "number": "2043",
+      "destination": {
+        "iata": "CDG",
+        "city": {
+          "es": "París",
+          "en": "Paris"
+        }
+      },
+      "std": "13:05",
+      "blockId": "CK-A",
+      "status": {
+        "es": "Facturando",
+        "en": "Check-in open"
+      },
+      "seat": "9A",
+      "$comment": "second flight of the same airline sharing the queue of block CK-A (review of d63cb71)"
+    },
+    {
+      "id": "ZK1187",
+      "airline": "ZK",
+      "number": "1187",
+      "destination": {
+        "iata": "LIS",
+        "city": {
+          "es": "Lisboa",
+          "en": "Lisbon"
+        }
+      },
+      "std": "12:50",
+      "blockId": "CK-B",
+      "status": {
+        "es": "Facturando",
+        "en": "Check-in open"
+      },
+      "seat": "22A"
+    }
+  ],
+  "board": {
+    "$comment": "Departures/check-in board hung over the entrance aisle, 11.8 m north-west of START-1, facing the entering passenger. Bottom edge at 2.5 m and 10 m wide so the whole board sits inside the first-person field of view from START-1 (eye 1.6 m, vertical FOV 70°, camera pitched ~8° down). Clear of island I2 (x >= 47). Simulation assumption.",
+    "position": {
+      "x": 41.5,
+      "y": 42.5
+    },
+    "height": 2.5,
+    "width": 10.0,
+    "readableWithin": 14
+  },
+  "kiosks": {
+    "$comment": "Self-service kiosks beside the entrance aisle (Aena/Iberia place kiosks next to the counters). Visual AND navigation obstacles (0.55 x 0.55 m). Simulation assumption.",
+    "spots": [
+      {
+        "x": 36.5,
+        "y": 43.0
+      },
+      {
+        "x": 36.5,
+        "y": 44.6
+      },
+      {
+        "x": 36.5,
+        "y": 46.2
+      }
+    ]
+  },
+  "barriers": {
+    "$comment": "Queue barriers at both edges of each block's queue lane: belt rows perpendicular to the island face, from `from` to `to` metres in front of it. Navigation obstacles too. They stop 2.4 m from the face so the approved robot routes (D-022) are not crossed.",
+    "from": 0.8,
+    "to": 2.4,
+    "posts": 3
+  }
+}

@@ -8,11 +8,11 @@ export interface ArrivalNotice { kind: ArrivalNoticeKind; text: string }
 const m1 = (v: number) => v.toFixed(1).replace('.', ',');
 const s1 = (ms: number) => (ms / 1000).toFixed(1).replace('.', ',');
 
-export function arrivalNotice(status: AttemptStatus, a: ArrivalState): ArrivalNotice | null {
+export function arrivalNotice(status: AttemptStatus, a: ArrivalState, labelOf: (id: string | null) => string = counterLabel): ArrivalNotice | null {
   if (status !== 'open') return null;
-  const req = counterLabel(a.requestedCounterId), target = counterLabel(a.targetCounterId), required = s1(a.dwellRequiredMs);
+  const req = labelOf(a.requestedCounterId), target = labelOf(a.targetCounterId), required = s1(a.dwellRequiredMs);
   if (a.zoneCounterId) {
-    const zone = counterLabel(a.zoneCounterId);
+    const zone = labelOf(a.zoneCounterId);
     if (a.countsForSuccess) {
       return { kind: 'dwelling', text: `El pasajero está en la zona del ${zone} (destino pedido y objetivo). Lleva ${s1(a.dwellElapsedMs)} s de los ${required} s de espera; faltan ${s1(a.dwellRequiredMs - a.dwellElapsedMs)} s para cerrar el intento.` };
     }

@@ -11,6 +11,9 @@ const RUNS = Number(process.argv[3] ?? '2');
 const ONLY = process.env.BENCH_ONLY; // optional: run only configs whose name contains this text
 const OUT = process.env.BENCH_OUT;   // optional: output file name
 const DURATION_MS = Number(process.env.BENCH_MS ?? 120_000);
+const SCENARIO = process.env.BENCH_SCENARIO ?? 'ab';          // scenario key (?scenario=); 'facturacion' = realistic check-in (D-028)
+const CHOICE = process.env.BENCH_CHOICE ?? 'Mostrador A';      // button the passenger presses on the robot's screen
+const ZONE_ID = process.env.BENCH_ZONE_ID ?? 'CK-A';          // destination id whose wait zone is the goal (CK-A or ZM2041)
 const CONFIGS = [
   { name: '1920x1080 @ DPR 1', viewport: { width: 1920, height: 1080 }, dpr: 1 },
   { name: 'nativa 1440x932 @ DPR 2 (2880x1864 px)', viewport: { width: 1440, height: 932 }, dpr: 2 },
@@ -57,13 +60,13 @@ async function guidedAttempt(page: Page, researcher: Page, deadline: number) {
   const done = (status: 'closed' | 'timeout') => ({ status, benchFirstInZoneAt, benchFirstDwellingSeenAt, zoneSamples });
   await page.getByRole('button', { name: 'Empezar' }).click();
   await page.getByRole('button', { name: 'Pedir ayuda' }).click();
-  await page.getByRole('button', { name: 'Mostrador A' }).click();
+  await page.getByRole('button', { name: CHOICE, exact: true }).click();
   await page.getByRole('button', { name: 'Guíame' }).click();
   let k = 1, path: Vec[] = [];
   while (Date.now() < deadline) {
     const s = await snap(page);
     if (s.attempt.status === 'closed') return done('closed');
-    if (s.passenger.inZoneOf === 'CK-A') {
+    if (s.passenger.inZoneOf === ZONE_ID) {
       if (benchFirstInZoneAt === null) benchFirstInZoneAt = await page.evaluate(() => Date.now());
       zoneSamples++;
       const seen = await researcher.evaluate(() => ({ kind: document.querySelector<HTMLElement>('[data-testid="arrival-notice"]')?.dataset['kind'] ?? null, now: Date.now() }));
@@ -90,7 +93,7 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
   const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-position=0,0', '--window-size=1440,900'] });
   const context: BrowserContext = await browser.newContext({ viewport: cfg.viewport, deviceScaleFactor: cfg.dpr, acceptDownloads: true });
   const page = await context.newPage();
-  await page.goto(`${BASE}/?participant=BENCH`);
+  await page.goto(`${BASE}/?participant=BENCH&scenario=${SCENARIO}`);
   await page.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown }).__hri), undefined, { timeout: 20_000 });
   // researcher in its OWN window (popup), as in a session: both views visible and rendering
   const [researcher] = await Promise.all([
@@ -126,10 +129,10 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
     const exported = file ? (JSON.parse(readFileSync(file, 'utf8')) as Exported) : null;
     const timing = await timingOf(researcher);
     const n = attempts;
-    const entered = exported?.events.filter((e) => e.type === 'participant.entered_wait_zone' && e.attempt === n && e.data['counterId'] === 'CK-A').at(-1) ?? null;
+    const entered = exported?.events.filter((e) => e.type === 'participant.entered_wait_zone' && e.attempt === n && e.data['counterId'] === ZONE_ID).at(-1) ?? null;
     const enteredWall = entered ? Date.parse(entered.t_wall) : null;
     const after = (x: number | null) => enteredWall === null || x === null || x >= enteredWall - 5;
-    const rx = timing?.received.find((x) => x.attempt === n && x.inZoneOf === 'CK-A' && after(x.sentAt)) ?? null;
+    const rx = timing?.received.find((x) => x.attempt === n && x.inZoneOf === ZONE_ID && after(x.sentAt)) ?? null;
     const evRx = timing?.events.find((x) => x.attempt === n && x.type === 'participant.entered_wait_zone' && after(Date.parse(x.t_wall))) ?? null;
     const shown = timing?.displayed.find((x) => x.attempt === n && x.kind === 'dwelling' && after(x.at)) ?? null;
     const d = (x: number | null | undefined) => (enteredWall !== null && x != null ? x - enteredWall : null);
@@ -159,6 +162,7 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
 }
 
 const machine = {
+  scenario: SCENARIO, choice: CHOICE,
   model: execSync("system_profiler SPHardwareDataType | awk -F': ' '/Model Name|Chip|Memory/{print $2}'").toString().trim().split('\n').join(' · '),
   display: execSync("system_profiler SPDisplaysDataType | awk -F': ' '/Resolution/{print $2}' | head -1").toString().trim(),
   macos: execSync('sw_vers -productVersion').toString().trim(),

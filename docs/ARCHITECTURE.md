@@ -91,6 +91,9 @@ Convención de tipos: prefijo = `source`. Exportación CSV: una fila por evento,
 ## 3b. Convención de ejes del floorplan
 El SVG y el JSON usan x hacia el este e y hacia el sur (vial/fachada), origen en la esquina noroeste del sector, 1 unidad = 1 m. En la escena Three.js (Y arriba) se mapea `x → x`, `y_plan → z`. El grid de navegación y el minimapa usan las coordenadas del plano sin transformar.
 
+## 3c. Configuración de facturación (D-028)
+`src/data/checkin/t4-p2.checkin.json` → `src/sim/world/checkin.ts` (`resolveCheckin(plan, config)`): deriva los puestos numerados de las caras de las islas del plano, los bloques (subconjuntos de puestos con la zona de cola del plano), los vuelos ficticios y las filas del panel. Los escenarios (`src/sim/world/scenario.ts`) admiten destinos de tres clases: `counter` (mostrador del plano), `flight` (vuelo → cola de su bloque) y `desk` (puesto individual → zona derivada). La misma configuración alimenta la tarjeta, el panel (3D y HTML), la cartelería (`src/scene/Checkin.tsx`), las pantallas del robot (`robotLook.ts`) y el destino de navegación. Los escenarios se eligen con `?scenario=` (`src/data/mission.ts`).
+
 ## 4. Bucle de simulación
 - `SimClock` con paso fijo (p. ej. 50 ms) desacoplado del render; `useFrame` de R3F solo interpola.
 - Determinismo: RNG con semilla (`seedrandom` o implementación propia) para cualquier aleatoriedad (p. ej. pasajeros de fondo).

@@ -51,7 +51,7 @@ export function renderPlan(plan: FloorPlan, scenarioJson: unknown, destinationId
     out.push(`<text x="${c.x * S}" y="${c.y * S + dy}" text-anchor="middle" dominant-baseline="middle" font-size="${e.type === 'counter' ? 11 : 10}" font-weight="${e.type === 'counter' || e.type === 'start' ? 700 : 400}" fill="#222">${txt}</text>`);
   }
   // selectable vs physical counters
-  for (const d of destinations) { const s = d.counter.shape; if (s.kind === 'rect') out.push(`<rect x="${(s.x - 0.3) * S}" y="${(s.y - 0.3) * S}" width="${(s.w + 0.6) * S}" height="${(s.h + 0.6) * S}" fill="none" stroke="#2f6fdb" stroke-width="2"/>`); }
+  for (const d of destinations) { const s = d.counter!.shape; if (s.kind === 'rect') out.push(`<rect x="${(s.x - 0.3) * S}" y="${(s.y - 0.3) * S}" width="${(s.w + 0.6) * S}" height="${(s.h + 0.6) * S}" fill="none" stroke="#2f6fdb" stroke-width="2"/>`); }
   for (const c of unselectable) { const s = c.shape; if (s.kind === 'rect') out.push(`<rect x="${(s.x - 0.3) * S}" y="${(s.y - 0.3) * S}" width="${(s.w + 0.6) * S}" height="${(s.h + 0.6) * S}" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="3 2"/>`); }
   // robot stops
   for (const w of plan.waitZones) out.push(`<circle cx="${w.robotStop.x * S}" cy="${w.robotStop.y * S}" r="3" fill="#e53935"/>`);

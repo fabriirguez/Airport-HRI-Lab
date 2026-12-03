@@ -70,7 +70,7 @@ describe('routes from START-1 (M-16 clearance, example route)', () => {
   });
   it('keeps robot radius + clearance along every smoothed segment, not only at the vertices (sampled every 2 cm)', () => {
     const fp = plan.elements.find((e) => e.type === 'footprint')!.shape;
-    for (const d of resolveDestinations(plan, { ...scenario, destinations: [...scenario.destinations, { counterId: 'CK-C', label: {} }] })) {
+    for (const d of resolveDestinations(plan, { ...scenario, destinations: [...scenario.destinations, { kind: 'counter' as const, counterId: 'CK-C', label: {} }] })) {
       const path = findPath(grid, plan.start.position, d.waitZone.robotStop)!;
       let minObs = Infinity;
       for (const p of samples(path.points)) {
@@ -102,7 +102,7 @@ describe('destinations by configuration (M-14 partial, F1-3)', () => {
     expect(unselectableCounters(plan, scenario).map((c) => c.id)).toEqual(['CK-C']);
   });
   it('adding CK-C through configuration only makes it selectable, with a valid wait zone and route', () => {
-    const extended = { ...scenario, destinations: [...scenario.destinations, { counterId: 'CK-C', label: { es: 'Mostrador C', en: 'Counter C' } }] };
+    const extended = { ...scenario, destinations: [...scenario.destinations, { kind: 'counter' as const, counterId: 'CK-C', label: { es: 'Mostrador C', en: 'Counter C' } }] };
     const dests = resolveDestinations(plan, extended);
     expect(dests.map((d) => d.counterId)).toEqual(['CK-A', 'CK-B', 'CK-C']);
     const c = dests[2]!;
@@ -112,6 +112,6 @@ describe('destinations by configuration (M-14 partial, F1-3)', () => {
     expect(unselectableCounters(plan, extended)).toHaveLength(0);
   });
   it('rejects a destination that is not a physical counter', () => {
-    expect(() => resolveDestinations(plan, { ...scenario, destinations: [{ counterId: 'CK-Z', label: {} }] })).toThrow(/not a physical counter/);
+    expect(() => resolveDestinations(plan, { ...scenario, destinations: [{ kind: 'counter' as const, counterId: 'CK-Z', label: {} }] })).toThrow(/not a physical counter/);
   });
 });

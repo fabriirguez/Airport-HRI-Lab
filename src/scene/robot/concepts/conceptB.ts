@@ -69,7 +69,8 @@ export function buildConceptB(): ConceptRobot {
     if (typeof document === 'undefined') return null;
     const c = document.createElement('canvas'); c.width = 192; c.height = 256; const x = c.getContext('2d')!;
     x.fillStyle = color; x.fillRect(0, 0, 192, 256);
-    x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '800 170px system-ui, -apple-system, Helvetica, Arial, sans-serif';
+    const px = letter.length <= 1 ? 170 : letter.length === 2 ? 120 : 88; // letter, airline code or desk number
+    x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `800 ${px}px system-ui, -apple-system, Helvetica, Arial, sans-serif`;
     x.fillText(letter, 96, 112);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   };
@@ -82,7 +83,7 @@ export function buildConceptB(): ConceptRobot {
     // = the ACTIVE route: while the passenger chooses again, it keeps showing the previous route until «Guíame» (D-025).
     const route = state === 'help' && detail?.route ? detail.route : null;
     const sig: ConceptState = route ? route.state : state, sigDest = route ? route.destination : dest;
-    const sigCounter = `Mostrador ${sigDest}`;
+    const sigCounter = route?.place ?? detail?.place ?? `Mostrador ${sigDest}`;
     const bandColor = sig === 'arrived' ? P.arrive : sig === 'idle' ? '#ffe0d6' : sig === 'paused' ? P.paused : P.accent;
     setLight(named(g, 'band'), bandColor, sig === 'idle' ? 0.25 : sig === 'help' ? 0.9 : 1.2);
     setLight(named(g, 'helpGrip'), P.accent, state === 'idle' || state === 'help' ? 1.2 : 0.15);
@@ -106,15 +107,16 @@ export function buildConceptB(): ConceptRobot {
     if (sig === 'waiting') setScreen(rear, { ...base, title: `${sigCounter} · Te espero aquí`, big: sigDest });
     if (sig === 'arrived') setScreen(rear, { ...ok, title: 'Has llegado ✓', check: true, sub: sigCounter });
     // front screen (interaction)
-    const counter = `Mostrador ${dest}`;
+    const counter = detail?.place ?? `Mostrador ${dest}`;
+    const goingTo = counter.startsWith('Mostradores') ? `Vamos a los ${counter.charAt(0).toLowerCase()}${counter.slice(1)}` : `Vamos al ${counter}`;
     if (state === 'idle') setScreen(front, { ...base, title: 'Hola. ¿Te acompaño?', buttons: ['Pedir ayuda'] });
     if (state === 'help') {
       const c = detail?.confirming;
       // confirming: the same question as the panel, with the selected letter large so it can be recognised at a glance
-      if (c) setScreen(front, { ...base, title: '¿Te acompaño a este mostrador?', big: c, sub: `Mostrador ${c} · pulsa «Guíame»` });
-      else setScreen(front, { ...base, title: '¿A qué mostrador vas?', buttons: (choices ?? [dest]).map((x) => `Mostrador ${x}`) });
+      if (c) setScreen(front, { ...base, title: detail?.confirmTitle ?? '¿Te acompaño a este mostrador?', big: c, sub: `${detail?.confirmingPlace ?? `Mostrador ${c}`} · pulsa «Guíame»` });
+      else setScreen(front, { ...base, title: detail?.chooseTitle ?? '¿A qué mostrador vas?', buttons: choices ?? [`Mostrador ${dest}`] });
     }
-    if (state === 'guiding') setScreen(front, { ...base, title: `Vamos al ${counter}`, sub: 'Pulsa «Detener» en la pantalla' }); // names the panel button
+    if (state === 'guiding') setScreen(front, { ...base, title: goingTo, sub: 'Pulsa «Detener» en la pantalla' }); // names the panel button
     if (state === 'paused') setScreen(front, { ...base, accent: P.paused, title: 'Me he detenido', sub: 'Pulsa «Reanudar» para seguir' }); // names the panel button
     if (state === 'waiting') setScreen(front, { ...base, title: `${counter} · Te espero aquí`, big: dest });
     if (state === 'arrived') setScreen(front, { ...ok, title: 'Has llegado ✓', check: true, sub: counter });

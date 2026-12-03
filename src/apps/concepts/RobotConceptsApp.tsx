@@ -23,7 +23,7 @@ function Person({ x, z = 0 }: { x: number; z?: number }) {
 }
 function Stage({ id, state, cam, person, interactive = false, onReady }: { id: Id; state: ConceptState; cam: readonly [number, number, number]; person?: number; interactive?: boolean; onReady?: () => void }) {
   const robot = useMemo(() => build(id), [id]);
-  useEffect(() => { robot.setState(state, 'A'); }, [robot, state]);
+  useEffect(() => { robot.setState(state, 'A', ['Mostrador A', 'Mostrador B']); }, [robot, state]);
   return (
     <Canvas camera={{ position: [...cam], fov: 30, near: 0.05, far: 50 }} dpr={[1, 2]} gl={{ antialias: true, preserveDrawingBuffer: true }} onCreated={({ camera }) => { camera.lookAt(0, 1.0, 0); onReady?.(); }}>
       <color attach="background" args={['#f3f4f6']} />

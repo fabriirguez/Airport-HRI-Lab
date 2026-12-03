@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrthographicCamera, MapControls, Line } from '@react-three/drei';
-import { PLAN } from '../../data/mission.ts';
+import { PLAN, CHECKIN, SCENARIOS } from '../../data/mission.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
 import { StaticBatch } from '../../scene/StaticBatch.tsx';
@@ -14,15 +14,16 @@ import { arrivalNotice } from '../shared/arrivalNotice.ts';
 import { noteSnapshotReceived, noteEventsReceived, noteNoticeShown } from '../shared/researcherTiming.ts';
 import type { Snapshot, ExportedSession } from '../../sim/mission/mission.ts';
 import type { SimEvent } from '../../sim/events/eventLog.ts';
-import { counterLabel } from '../shared/kioskCopy.ts';
+import { labelOf, placeForNotice } from '../shared/kioskCopy.ts';
 import { robotLookFor } from '../shared/robotLook.ts';
 
 /** Static batching of the terminal (M-7). `?batch=off` renders the unbatched scene: only for the parity test. */
 const BATCH = new URLSearchParams(location.search).get('batch') !== 'off';
 const fmt = (ms: number | null) => (ms === null ? '—' : `${Math.floor(ms / 60000)}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, '0')}.${String(Math.floor(ms % 1000)).padStart(3, '0')}`);
 
-function MiniMap({ snap }: { snap: Snapshot | null }) {
+function MiniMap({ snap, checkin }: { snap: Snapshot | null; checkin?: typeof CHECKIN }) {
   const S = 4;
+  const target = snap?.attempt.targetCounterId ?? null, requested = snap?.attempt.guideRequestedFor ?? null;
   return (
     <svg viewBox={`0 0 ${PLAN.width * S} ${PLAN.height * S}`} className="minimap" role="img" aria-label="Mapa 2D del sector">
       <rect width={PLAN.width * S} height={PLAN.height * S} fill="#f6f7f8" />
@@ -30,7 +31,14 @@ function MiniMap({ snap }: { snap: Snapshot | null }) {
         const s = e.shape, fill = e.type === 'island' ? '#c9d2dc' : e.type === 'counter' ? '#2f6fdb' : e.type === 'column' ? '#f2c14e' : e.type === 'glass' ? '#9ec9e2' : e.type === 'poi' ? '#4caf50' : '#9aa1aa';
         return s.kind === 'rect' ? <rect key={e.id} x={s.x * S} y={s.y * S} width={s.w * S} height={s.h * S} fill={fill} /> : s.kind === 'circle' ? <circle key={e.id} cx={s.cx * S} cy={s.cy * S} r={s.r * S} fill={fill} /> : null;
       })}
-      {PLAN.waitZones.map((w) => w.shape.kind === 'circle' && <circle key={w.id} cx={w.shape.cx * S} cy={w.shape.cy * S} r={w.shape.r * S} fill={snap?.attempt.targetCounterId === w.counterId ? 'rgba(46,157,87,.35)' : 'rgba(47,111,219,.15)'} stroke="#2f6fdb" />)}
+      {checkin?.obstacles.map((o) => o.shape.kind === 'rect' && <rect key={o.id} x={o.shape.x * S} y={o.shape.y * S} width={Math.max(2, o.shape.w * S)} height={Math.max(2, o.shape.h * S)} fill="#6d7882" />)}
+      {/* real wait zone of every destination of the session (block queue or individual desk); the task's zone is highlighted */}
+      {(snap ? snap.destinations.map((d) => ({ id: d.counterId, zoneId: d.waitZone.id, shape: d.waitZone.shape, short: d.short })) : PLAN.waitZones.map((w) => ({ id: w.counterId, zoneId: w.id, shape: w.shape, short: w.counterId.replace('CK-', '') }))).map((z) => z.shape.kind === 'circle' && (
+        <g key={z.id} data-testid="map-zone" data-id={z.id} data-zone={z.zoneId} data-target={z.id === target ? 'yes' : 'no'} data-requested={z.id === requested ? 'yes' : 'no'}>
+          <circle cx={z.shape.cx * S} cy={z.shape.cy * S} r={z.shape.r * S} fill={z.id === target ? 'rgba(46,157,87,.45)' : 'rgba(47,111,219,.12)'} stroke={z.id === target ? '#2e9d57' : z.id === requested ? '#e0663a' : '#2f6fdb'} strokeWidth={z.id === target || z.id === requested ? 3 : 1} />
+          {z.id === target && <text x={z.shape.cx * S + z.shape.r * S + 3} y={z.shape.cy * S + 4} fontSize="11" fontWeight="700" fill="#2e9d57">{z.short}</text>}
+        </g>
+      ))}
       <circle cx={PLAN.start.position.x * S} cy={PLAN.start.position.y * S} r={PLAN.start.radius * S} fill="rgba(224,102,58,.25)" stroke="#e0663a" />
       <text x={PLAN.start.position.x * S + 6} y={PLAN.start.position.y * S + 16} fontSize="12">START-1</text>
       {snap && snap.robot.path.length > 1 && <polyline points={snap.robot.path.map((p) => `${p.x * S},${p.y * S}`).join(' ')} fill="none" stroke="#2e9d57" strokeWidth="2" strokeDasharray="6 4" />}
@@ -96,7 +104,9 @@ export function ResearcherApp() {
     chan.current?.post({ kind: 'command', commandId, sessionId: boundId, attempt: a.attempt, cmd: c, note });
   };
   const visibleEvents = (bound?.events ?? []).filter((e) => showAll || !a || e.attempt === a.attempt);
-  const notice = snap && a ? arrivalNotice(a.status, snap.arrival) : null;
+  // the terminal decoration follows the SESSION's scenario (isolation between the A/B mission and the check-in scenario)
+  const checkin = snap && Object.values(SCENARIOS).find((sc) => sc.id === snap.meta.scenarioId)?.checkinId ? CHECKIN : undefined;
+  const notice = snap && a ? arrivalNotice(a.status, snap.arrival, (id) => placeForNotice(snap.destinations, id)) : null;
   const noticeKind = notice?.kind ?? null, attemptNo = a?.attempt ?? null;
   // timing record: the DOM holds the new notice when this runs (before paint)
   useLayoutEffect(() => { noteNoticeShown(noticeKind, attemptNo, snapRef.current?.t ?? null); }, [noticeKind, attemptNo]);
@@ -115,7 +125,7 @@ export function ResearcherApp() {
           <OrthographicCamera makeDefault position={[center[0] + 60, 70, center[2] + 60]} zoom={Math.min(9, 800 / PLAN.width)} near={-500} far={1000} />
           <MapControls target={center} enableRotate={false} />
           <RenderInfoProbe name="researcher" />
-          {BATCH ? <StaticBatch><Terminal plan={PLAN} showRoof={false} /></StaticBatch> : <Terminal plan={PLAN} showRoof={false} />}
+          {BATCH ? <StaticBatch key={checkin ? 'checkin' : 'plain'}><Terminal plan={PLAN} checkin={checkin} showRoof={false} /></StaticBatch> : <Terminal plan={PLAN} checkin={checkin} showRoof={false} />}
           {snap && <RobotActor pose={() => ({ x: snapRef.current!.robot.position.x, y: snapRef.current!.robot.position.y, heading: snapRef.current!.robot.heading })} look={robotLookFor(snap)} />}
           {snap && <PassengerAvatar pose={() => ({ x: snapRef.current!.passenger.position.x, y: snapRef.current!.passenger.position.y, heading: snapRef.current!.passenger.heading })} />}
           {snap && snap.robot.path.length > 1 && <Line points={snap.robot.path.map((p) => [p.x, 0.05, p.y] as [number, number, number])} color="#2e9d57" lineWidth={3} dashed dashSize={0.8} gapSize={0.5} />}
@@ -136,11 +146,11 @@ export function ResearcherApp() {
         {binding.switches.length > 0 && <p className="notice" data-testid="session-switch">Nueva sesión vinculada: {binding.switches.at(-1)!.to}. La anterior ({binding.switches.at(-1)!.from}) {binding.switches.at(-1)!.reason === 'closed' ? 'se cerró o recargó' : 'dejó de emitir'}; está en «Sesiones anteriores».</p>}
         {ignored.length > 0 && <p className="warn" data-testid="ignored-sessions">Otra ventana de pasajero ({ignored.join(', ')}) está emitiendo y se ignora.</p>}
         {snap && a && <>
-          <h2>Intento {a.attempt} · {a.taskId ?? 'sin tarea'} · objetivo {counterLabel(a.targetCounterId) || '—'}</h2>
+          <h2>Intento {a.attempt} · {a.taskId ?? 'sin tarea'} · objetivo {labelOf(snap.destinations, a.targetCounterId, 'place') || '—'}</h2>
           <dl className="stats" data-testid="attempt-state" data-status={a.status} data-outcome={a.outcome ?? ''} data-attempt={a.attempt}>
             <dt>Estado del intento</dt><dd>{a.status === 'not_started' ? 'sin empezar' : a.status === 'open' ? 'ABIERTO' : `cerrado · ${a.outcome}`}</dd>
             <dt>Tiempo en tarea (sim.)</dt><dd>{fmt(timeOnTask)}</dd>
-            <dt>Último destino pedido</dt><dd>{counterLabel(a.guideRequestedFor) || '—'}</dd>
+            <dt>Último destino pedido</dt><dd>{labelOf(snap.destinations, a.guideRequestedFor, 'place') || '—'}</dd>
             <dt>Errores · ayudas</dt><dd>{a.errors} · {a.helps}</dd>
             <dt>Robot</dt><dd data-testid="robot-state">{snap.robot.state} · {snap.robot.speed.toFixed(2)} m/s · quedan {snap.robot.remaining.toFixed(1)} m · pantalla {snap.kiosk}</dd>
             <dt>Pasajero</dt><dd data-testid="passenger-pos">({snap.passenger.position.x.toFixed(1)}, {snap.passenger.position.y.toFixed(1)}) · zona {snap.passenger.inZoneOf ?? '—'}</dd>
@@ -157,7 +167,7 @@ export function ResearcherApp() {
           {lastResult && <p className="meta" data-testid="command-result">{lastResult}</p>}
           <p className="meta">Sesión {snap.meta.sessionId} · {snap.meta.participantCode} · {snap.meta.sessionType} · ×{snap.meta.simSpeed} · floorplan {snap.meta.floorplanHash.slice(0, 10)}… · app <span data-testid="app-version">{snap.meta.appVersion}</span></p>
         </>}
-        <MiniMap snap={snap} />
+        <MiniMap snap={snap} checkin={checkin} />
         <h3>Eventos {a && !showAll ? `del intento ${a.attempt}` : 'de la sesión'}</h3>
         <label className="filter"><input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /> Mostrar todos los intentos de la sesión</label>
         <ol className="events" data-testid="events">

@@ -1,0 +1,67 @@
+{
+  "$comment": "Realistic check-in scenario (D-028): the participant enters by AC-2 with a simulated boarding card, reads the FIDS board to find the counter range of the flight, and may ask the robot, which confirms the flight and guides to the queue entrance of the block. Flights are fictional (src/data/checkin/t4-p2.checkin.json). ZM 2043 shares the queue of block CK-A with ZM 2041 (two flights, one queue); a desk destination shows the block/desk distinction. robotHome as in the defense scenario (D-018).",
+  "id": "t4-p2-facturacion",
+  "floorplanId": "t4-p2-checkin",
+  "checkinId": "t4-p2-checkin-config",
+  "startId": "START-1",
+  "destinations": [
+    {
+      "kind": "flight",
+      "id": "ZM2041"
+    },
+    {
+      "kind": "flight",
+      "id": "ZM2043"
+    },
+    {
+      "kind": "flight",
+      "id": "ZK1187"
+    },
+    {
+      "kind": "desk",
+      "number": 785
+    }
+  ],
+  "robotHome": {
+    "position": {
+      "x": 44,
+      "y": 51.5
+    },
+    "heading": 1.5707963267948966
+  },
+  "tasks": [
+    {
+      "id": "T-ZM2041",
+      "targetCounterId": "ZM2041",
+      "instruction": {
+        "es": "Factura tu vuelo ZM 2041 a Londres: consulta el panel, localiza tus mostradores y llega a la entrada de su cola.",
+        "en": "Check in for flight ZM 2041 to London: read the board, find your counters and reach the entrance of their queue."
+      }
+    },
+    {
+      "id": "T-ZM2043",
+      "targetCounterId": "ZM2043",
+      "instruction": {
+        "es": "Factura tu vuelo ZM 2043 a París: consulta el panel, localiza tus mostradores y llega a la entrada de su cola.",
+        "en": "Check in for flight ZM 2043 to Paris: read the board, find your counters and reach the entrance of their queue."
+      }
+    },
+    {
+      "id": "T-ZK1187",
+      "targetCounterId": "ZK1187",
+      "instruction": {
+        "es": "Factura tu vuelo ZK 1187 a Lisboa: consulta el panel, localiza tus mostradores y llega a la entrada de su cola.",
+        "en": "Check in for flight ZK 1187 to Lisbon: read the board, find your counters and reach the entrance of their queue."
+      }
+    },
+    {
+      "id": "T-D785",
+      "targetCounterId": "DESK-785",
+      "flightId": "ZM2041",
+      "instruction": {
+        "es": "Te han citado en el mostrador 785. Pide ayuda al robot para llegar a ese puesto.",
+        "en": "You have been called to counter 785. Ask the robot for help to reach that desk."
+      }
+    }
+  ]
+}
