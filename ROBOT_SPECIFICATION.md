@@ -57,7 +57,7 @@ Son requisitos del equipo, no datos del referente:
 - **RD-2 · Identificarlo durante el recorrido:** quien sigue al robot lo identifica desde detrás y por encima de otras personas, mediante un elemento alto y la indicación del destino en la parte trasera.
 - **RD-3 · Reconocer la llegada:** la llegada se señala por más de un canal (luz, pantalla y marca en el suelo) y no depende solo del color: incluye texto o un símbolo (✓).
 - **RD-4 · Contorno:** toda la carrocería cabe en la huella circular de navegación de 0,275 m de radio (D-005). Lo comprueba una prueba unitaria vértice a vértice.
-- **RD-5 · Coste de render:** el modelo usa como mucho unas 15 llamadas de dibujo y 20 000 triángulos, para no agravar el exceso de M-7 en la vista del investigador (D-023).
+- **RD-5 · Coste de render:** el modelo usa como mucho unas 15 llamadas de dibujo y 20 000 triángulos, para no comprometer M-7 en la vista del investigador (D-023). Con la terminal agrupada, esa vista dibuja 28 llamadas en total, robot incluido (D-026).
 - **RD-6 · Identidad:** sin logotipos, marcas ni cara. Los estados se comunican con luz y pantalla. Es una decisión de diseño de las propuestas, revisable al elegir.
 
 ## 5. Arquetipo provisional de la misión (SUPUESTOS DE SIMULACIÓN)
