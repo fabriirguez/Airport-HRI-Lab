@@ -6,6 +6,7 @@ import { OrthographicCamera, MapControls, Line } from '@react-three/drei';
 import { PLAN } from '../../data/mission.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
+import { StaticBatch } from '../../scene/StaticBatch.tsx';
 import { RenderInfoProbe } from '../../scene/RenderInfoProbe.tsx';
 import { openChannel, downloadJson, type ChannelMsg, type ModeratorCmd } from '../shared/channel.ts';
 import { bindingReducer, initialBinding, activeIgnored, STALE_MS, type Binding } from '../shared/session.ts';
@@ -15,6 +16,8 @@ import type { SimEvent } from '../../sim/events/eventLog.ts';
 import { counterLabel } from '../shared/kioskCopy.ts';
 import { robotLookFor } from '../shared/robotLook.ts';
 
+/** Static batching of the terminal (M-7). `?batch=off` renders the unbatched scene: only for the parity test. */
+const BATCH = new URLSearchParams(location.search).get('batch') !== 'off';
 const fmt = (ms: number | null) => (ms === null ? '—' : `${Math.floor(ms / 60000)}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, '0')}.${String(Math.floor(ms % 1000)).padStart(3, '0')}`);
 
 function MiniMap({ snap }: { snap: Snapshot | null }) {
@@ -107,7 +110,7 @@ export function ResearcherApp() {
           <OrthographicCamera makeDefault position={[center[0] + 60, 70, center[2] + 60]} zoom={Math.min(9, 800 / PLAN.width)} near={-500} far={1000} />
           <MapControls target={center} enableRotate={false} />
           <RenderInfoProbe name="researcher" />
-          <Terminal plan={PLAN} showRoof={false} />
+          {BATCH ? <StaticBatch><Terminal plan={PLAN} showRoof={false} /></StaticBatch> : <Terminal plan={PLAN} showRoof={false} />}
           {snap && <RobotActor pose={() => ({ x: snapRef.current!.robot.position.x, y: snapRef.current!.robot.position.y, heading: snapRef.current!.robot.heading })} look={robotLookFor(snap)} />}
           {snap && <PassengerAvatar pose={() => ({ x: snapRef.current!.passenger.position.x, y: snapRef.current!.passenger.position.y, heading: snapRef.current!.passenger.heading })} />}
           {snap && snap.robot.path.length > 1 && <Line points={snap.robot.path.map((p) => [p.x, 0.05, p.y] as [number, number, number])} color="#2e9d57" lineWidth={3} dashed dashSize={0.8} gapSize={0.5} />}

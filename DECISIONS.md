@@ -136,7 +136,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - La llegada del robot («Mostrador A/B · Te espero aquí») se distingue del éxito del pasajero («Has llegado ✓»), con la regla de los tres segundos (D-019).
   - Se mantienen el mapa y las rutas aprobados (D-021, D-022).
 
-## D-025 · 2026-12-02 · propuesta (pendiente de revisión de Work) · Integración del robot B «Compañero» en la misión
+## D-025 · 2026-12-02 · **aceptada** (Work, 2026-12-03; PR #8 fusionada en `98026f3`) · Integración del robot B «Compañero» en la misión
 - **Sustitución:** B reemplaza al robot provisional en las vistas del pasajero y del investigador. Se retiran `src/scene/robot/buildRobot.ts` y `src/data/robot/robot-params.json`. `tools/robot-proto/` (Fase 0) queda como registro.
 - **Correspondencia misión → aspecto del robot** (`src/apps/shared/robotLook.ts`, función pura con pruebas):
 
@@ -166,3 +166,20 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
 - **Instrucciones de la pantalla frontal (revisión de Work sobre `af1019b`).** Nombran el botón que ofrece el panel en ese momento:
   - Guiando: «Pulsa «Detener» en la pantalla». Sustituye a «Toca el asa para parar».
   - En pausa: «Pulsa «Reanudar» para seguir». Sustituye a «Toca la pantalla para seguir».
+
+## D-026 · 2026-12-03 · propuesta (pendiente de revisión de Work) · Agrupación estática de la terminal en la vista del investigador (M-7)
+- **Contexto:** la vista del investigador dibujaba 151 llamadas frente al presupuesto de 60 de M-7 (D-023). Cada pieza de la terminal era una malla propia, y cada rótulo, una textura propia.
+- **Decisión:** la vista del investigador envuelve `<Terminal>` en `<StaticBatch>`. Tras el montaje, fusiona las mallas estáticas:
+  - Las que no tienen textura, una por grupo de parámetros de material, con el color en los vértices.
+  - Los rótulos, en un atlas de texturas.
+  - Las transparentes agrupadas no escriben profundidad.
+  - Las mallas originales quedan montadas y ocultas: `<Terminal>` sigue siendo la única fuente de geometría.
+- **Alcance:** solo la vista del investigador. La del pasajero no cambia y conserva el recorte por campo de visión. `?batch=off` dibuja sin lotes, solo para la prueba de paridad.
+- **Alternativas descartadas:**
+  - Mallas instanciadas por tipo de pieza: no resuelven los rótulos, que llevan texturas distintas.
+  - Reescribir `<Terminal>` como geometría fusionada fija: duplicaría la fuente para la vista del pasajero.
+- **Resultado (M2, mismo ensayo):** 151 → **28** llamadas en la vista del investigador. p95 de 17,4–17,6 ms antes y después. Paridad visual con un 0,009 % de píxeles distintos. Detalle en `docs/phases/PERF_M7_RESEARCHER_VIEW.md`.
+- **Consecuencias:**
+  - Los triángulos dibujados suben de 7 716 a 8 036, porque los lotes no se recortan por partes.
+  - Los rótulos del atlas van a media resolución.
+  - Cualquier elemento dinámico que se añada a `<Terminal>` debe marcarse `userData.noBatch`.

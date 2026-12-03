@@ -18,8 +18,8 @@ function Sign({ lines, big, position, rotationY = 0, width = 3.2, height = 0.8, 
   const tex = useMemo(() => signTexture(lines, { big, accent, width: 1024, height: Math.round((1024 * height) / width) }), [lines.join('|'), big, accent, width, height]);
   return (
     <group position={position} rotation={[0, rotationY, 0]}>
-      <mesh><planeGeometry args={[width, height]} /><meshBasicMaterial map={tex} side={THREE.FrontSide} toneMapped={false} /></mesh>
-      <mesh rotation={[0, Math.PI, 0]}><planeGeometry args={[width, height]} /><meshBasicMaterial map={tex} side={THREE.FrontSide} toneMapped={false} /></mesh>
+      <mesh userData={{ atlas: true }}><planeGeometry args={[width, height]} /><meshBasicMaterial map={tex} side={THREE.FrontSide} toneMapped={false} /></mesh>
+      <mesh rotation={[0, Math.PI, 0]} userData={{ atlas: true }}><planeGeometry args={[width, height]} /><meshBasicMaterial map={tex} side={THREE.FrontSide} toneMapped={false} /></mesh>
     </group>
   );
 }
@@ -119,7 +119,7 @@ function WaitZoneMark({ cx, cy, r, label }: { cx: number; cy: number; r: number;
   return (
     <group position={[cx, 0.01, cy]}>
       <mesh rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[r - 0.1, r, 48]} /><meshBasicMaterial color="#2f6fdb" /></mesh>
-      <mesh rotation={[-Math.PI / 2, 0, -Math.PI / 2]} position={[0, 0.002, 0]}><planeGeometry args={[1.8, 0.45]} /><meshBasicMaterial map={tex} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, -Math.PI / 2]} position={[0, 0.002, 0]} userData={{ atlas: true }}><planeGeometry args={[1.8, 0.45]} /><meshBasicMaterial map={tex} /></mesh>
     </group>
   );
 }
