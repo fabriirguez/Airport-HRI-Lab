@@ -19,7 +19,7 @@ export interface ConceptRobot {
 /** Extra detail while the passenger chooses again on 'help' (D-025 rectification):
  *  `confirming` = letter being confirmed on the FRONT screen (kiosk 'confirm'), null while choosing;
  *  `route` = the active route that the REAR screen, banner, band and floor arc keep showing until «Guíame» replaces it. */
-export interface LookDetail { confirming?: string | null; route?: { state: 'paused' | 'waiting'; destination: string } | null }
+export interface LookDetail { confirming?: string | null; confirmingPlace?: string | null; place?: string; chooseTitle?: string; confirmTitle?: string; route?: { state: 'paused' | 'waiting'; destination: string; place?: string } | null }
 export interface ScreenSpec { title: string; big?: string; sub?: string; buttons?: string[]; bg: string; fg: string; accent: string; check?: boolean }
 
 const hasDom = typeof document !== 'undefined';

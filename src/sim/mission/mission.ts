@@ -9,6 +9,7 @@ import type { FloorPlan } from '../world/floorplan.ts';
 import { pointInShape } from '../world/geometry.ts';
 import type { Vec2 } from '../world/geometry.ts';
 import { type Scenario, type Destination, resolveDestinations } from '../world/scenario.ts';
+import type { ResolvedCheckin } from '../world/checkin.ts';
 import { buildGrid, DEFAULT_NAV_PARAMS, type Grid, type NavParams } from '../nav/grid.ts';
 import { findPath } from '../nav/astar.ts';
 import { EventLog, type SimEvent } from '../events/eventLog.ts';
@@ -56,7 +57,7 @@ export interface Snapshot {
   distances: { robotToPassenger: number; passengerToTargetZone: number | null };
   /** Everything the researcher needs to explain why an open attempt is (not yet) a guided success (D-019). */
   arrival: ArrivalState;
-  destinations: Array<{ counterId: string; label: Record<string, string> }>;
+  destinations: Array<{ counterId: string; kind: 'counter' | 'flight' | 'desk'; label: Record<string, string>; place: Record<string, string>; short: string }>;
   task: { id: string; instruction: Record<string, string>; targetCounterId: string } | null;
   meta: SessionMeta;
 }
@@ -88,10 +89,10 @@ export class MissionSim {
   private attemptState: AttemptState; private closedAttempts: AttemptState[] = [];
 
   readonly plan: FloorPlan; readonly scenario: Scenario; readonly params: MissionParams;
-  constructor(plan: FloorPlan, scenario: Scenario, meta: Partial<SessionMeta> = {}, params: MissionParams = DEFAULT_MISSION_PARAMS, clocks: { wall?: () => string; real?: () => number } = {}) {
+  constructor(plan: FloorPlan, scenario: Scenario, meta: Partial<SessionMeta> = {}, params: MissionParams = DEFAULT_MISSION_PARAMS, clocks: { wall?: () => string; real?: () => number } = {}, checkin?: ResolvedCheckin) {
     this.plan = plan; this.scenario = scenario; this.params = params;
     this.log = new EventLog({ ...clocks, attempt: () => this.attemptState?.attempt ?? 1 });
-    this.destinations = resolveDestinations(plan, scenario);
+    this.destinations = resolveDestinations(plan, scenario, checkin);
     this.robotGrid = buildGrid(plan, params.robotNav);
     this.passengerGrid = buildGrid(plan, params.passengerNav);
     const home = this.robotHome();
@@ -176,6 +177,8 @@ export class MissionSim {
   setPassengerInput(input: PassengerInput): void { this.passenger.input = { ...input }; }
   /** Participant switched camera. Observing the robot never moves the passenger (input is ignored meanwhile). */
   logCamera(view: 'firstPerson' | 'observeRobot'): void { this.log.push(this.tMs, 'participant', 'participant.camera_changed', { view }); }
+  /** Participant opened/closed the readable check-in board (D-028). */
+  noteBoard(open: boolean): void { this.log.push(this.tMs, 'participant', 'participant.board_consulted', { open }); }
   markHelp(note = ''): boolean {
     if (this.attemptState.status !== 'open') return false;
     this.attemptState = { ...this.attemptState, helps: this.attemptState.helps + 1 };
@@ -275,7 +278,7 @@ export class MissionSim {
         passengerToTargetZone: target && target.waitZone.shape.kind === 'circle' ? Math.max(0, this.dist(this.passenger.position, { x: target.waitZone.shape.cx, y: target.waitZone.shape.cy }) - target.waitZone.shape.r) : null,
       },
       arrival: this.arrivalState(),
-      destinations: this.destinations.map((d) => ({ counterId: d.counterId, label: d.label })),
+      destinations: this.destinations.map((d) => ({ counterId: d.counterId, kind: d.kind, label: d.label, place: d.place, short: d.short })),
       task: task ? { id: task.id, instruction: task.instruction, targetCounterId: task.targetCounterId } : null,
       meta: this.meta,
     };

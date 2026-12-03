@@ -8,4 +8,25 @@ export const KIOSK_TITLE: Record<KioskScreen, string> = {
   paused: 'Me he detenido.',
   arrived: 'Te espero aquí.',
 };
+/** Titles that depend on what is being chosen (D-028): a counter, a flight (→ its counters' queue) or an individual desk. */
+export const CHOOSE_TITLE: Record<'counter' | 'flight' | 'desk', string> = { counter: KIOSK_TITLE.choose, flight: '¿Qué vuelo facturas?', desk: KIOSK_TITLE.choose };
+export const CONFIRM_TITLE: Record<'counter' | 'flight' | 'desk', string> = { counter: KIOSK_TITLE.confirm, flight: '¿Te acompaño a la cola de tus mostradores?', desk: KIOSK_TITLE.confirm };
 export const counterLabel = (id: string | null): string => (id ? `Mostrador ${id.replace('CK-', '')}` : '');
+
+export interface DestinationInfo { counterId: string; kind?: 'counter' | 'flight' | 'desk'; label: Record<string, string>; place: Record<string, string>; short: string }
+/** Label of a destination id from the snapshot's destinations ('label' = what was chosen, 'place' = where the robot guides). */
+export function labelOf(dests: readonly DestinationInfo[] | undefined, id: string | null, field: 'label' | 'place' = 'label'): string {
+  if (!id) return '';
+  const d = dests?.find((x) => x.counterId === id);
+  if (d) return d[field]['es'] ?? d[field]['en'] ?? '';
+  if (id.startsWith('DESK-')) return `Mostrador ${id.slice(5)}`;
+  return counterLabel(id);
+}
+/** Place with its article for the researcher notice: "al Mostrador A", "al bloque de mostradores 850–853 (Isla R3)". */
+export function placeForNotice(dests: readonly DestinationInfo[] | undefined, id: string | null): string {
+  const d = id ? dests?.find((x) => x.counterId === id) : undefined;
+  if (!d || d.kind === 'counter' || !d.kind) return labelOf(dests, id, 'place');
+  const place = d.place['es'] ?? '';
+  const [range, island] = place.split(' · ');
+  return d.kind === 'flight' ? `bloque de ${range!.toLowerCase()}${island ? ` (${island})` : ''}` : `${range!.charAt(0).toLowerCase()}${range!.slice(1)}${island ? ` (${island})` : ''}`;
+}

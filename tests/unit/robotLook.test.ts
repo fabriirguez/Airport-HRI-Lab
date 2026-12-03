@@ -37,7 +37,7 @@ const look = (sim: MissionSim) => robotLookFor(sim.snapshot());
 describe('mission → robot B look', () => {
   it('idle → help → guiding → paused → guiding, with the destination letter and the configured choices', () => {
     const sim = newSim(); sim.acceptTask('T-A');
-    expect(look(sim)).toMatchObject({ state: 'idle', choices: ['A', 'B'] });
+    expect(look(sim)).toMatchObject({ state: 'idle', choices: ['Mostrador A', 'Mostrador B'] });
     sim.openDestinations(); expect(look(sim).state).toBe('help');
     sim.selectDestination('CK-B'); expect(look(sim)).toMatchObject({ state: 'help', destination: 'B' });
     sim.requestGuide(); run(sim, 1); expect(look(sim)).toMatchObject({ state: 'guiding', destination: 'B' });

@@ -23,16 +23,24 @@ export function signTexture(lines: string[], o: SignOptions = {}): THREE.CanvasT
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 export function bambooTexture(): THREE.CanvasTexture {
+  // one tile = 3 m × 3 m of ceiling: 30 laminated slats of 100 mm (MOSO), warm honey tones with darker joints (estimate)
   const c = document.createElement('canvas'); c.width = 512; c.height = 512;
   const g = c.getContext('2d')!;
-  g.fillStyle = '#c9a46a'; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 512; i += 8) { g.fillStyle = i % 16 === 0 ? '#b88f55' : '#d4b07a'; g.fillRect(i, 0, 5, 512); }
+  g.fillStyle = '#c8a266'; g.fillRect(0, 0, 512, 512);
+  const slat = 512 / 30;
+  for (let i = 0; i < 30; i++) {
+    const t = ((i * 7919) % 13) / 13; // deterministic variation
+    g.fillStyle = `rgb(${Math.round(196 + t * 24)}, ${Math.round(158 + t * 22)}, ${Math.round(98 + t * 20)})`; g.fillRect(i * slat, 0, slat - 1.2, 512);
+    g.fillStyle = 'rgba(70,45,20,.55)'; g.fillRect(i * slat + slat - 1.6, 0, 1.6, 512);
+  }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 export function floorTexture(): THREE.CanvasTexture {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  // one tile = 2 × 2 stone slabs of 1.5 m with a subtle per-slab tint and narrow joints (estimate, D-029)
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
   const g = c.getContext('2d')!;
-  g.fillStyle = '#d9d6cf'; g.fillRect(0, 0, 256, 256);
-  g.strokeStyle = '#c6c2b9'; g.lineWidth = 2; g.strokeRect(1, 1, 254, 254);
+  g.fillStyle = '#bfbbb3'; g.fillRect(0, 0, 512, 512);
+  [[0, 0, '#dad7d0'], [256, 0, '#d4d1ca'], [0, 256, '#d7d4cd'], [256, 256, '#dcd9d2']].forEach(([x, y, col]) => { g.fillStyle = col as string; g.fillRect((x as number) + 2, (y as number) + 2, 252, 252); });
+  g.fillStyle = 'rgba(255,255,255,.06)'; for (let i = 0; i < 40; i++) g.fillRect((i * 97) % 512, (i * 193) % 512, 60, 3);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
 }

@@ -29,6 +29,7 @@ Para la sesión, abre las dos vistas en **ventanas distintas** del mismo navegad
 
 **Pasajero:** pulsa «Empezar», acércate al robot (ya está a 2,5 m), usa su pantalla: «Pedir ayuda» → «Mostrador A» → «Guíame», y síguelo. Cuando el robot llega muestra «Mostrador A · Te espero aquí»; «Has llegado ✓» solo aparece cuando el pasajero pasa 3 s en la zona de espera (D-019, D-025). Controles: W/S o ↑/↓ avanzar, A/D o ←/→ girar, Q/E paso lateral, V para observar al robot sin moverte (vuelve con V). La pantalla del robot solo responde a menos de 4 m.
 **Robot (D-024, D-025):** la misión usa el diseño propio B «Compañero». El explorador `http://localhost:5173/?view=robot-concepts` muestra sus seis aspectos junto a la propuesta A, y `&board=A|B` muestra las láminas.
+**Facturación realista (D-028):** `http://localhost:5173/?scenario=facturacion` abre la primera versión jugable: tarjeta de embarque simulada (vuelo ficticio ZM 2041 a Londres), panel de facturación en la boca de AC-2 (tecla **F** para leerlo), carteles de isla y de bloque con los rangos, números en todos los puestos y Compañero, que confirma el vuelo y guía a la entrada de la cola de sus mostradores. Tareas: `&task=T-ZM2041` (bloque 796–799, R3), `&task=T-ZK1187` (bloque 840–843, R4) y `&task=T-D785` (un puesto concreto). Sin `scenario` se abre el escenario A/B de la defensa. Vuelos, compañías y numeración: `src/data/checkin/t4-p2.checkin.json` (numeración didáctica, ver `docs/research/T4_CHECKIN_NUMBERING.md`).
 **Investigador:** estado del intento, posiciones separadas de robot y pasajero (isométrica y mapa 2D), eventos, y botones «Marcar ayuda», «Marcar abandono», «Reiniciar intento» y «Exportar JSON».
 
 Parámetros de URL de la vista del pasajero: `task=T-A|T-B`, `participant=P-01`, `type=demo|pilot|study`, `speed=1..16` (solo pruebas: queda registrado y fuerza `sessionType=demo`).
@@ -37,8 +38,8 @@ La vista del investigador agrupa la terminal en pocas llamadas de dibujo (D-026)
 
 ```
 npm run build && npm run preview # versión estática, sin red, como en el aula
-npm run typecheck && npm test    # tsc strict + vitest (96 pruebas)
-npm run e2e                      # Playwright sobre la build de producción (20 pruebas, capturas en docs/screenshots/)
+npm run typecheck && npm test    # tsc strict + vitest (107 pruebas)
+npm run e2e                      # Playwright sobre la build de producción (26 pruebas, capturas en docs/screenshots/)
 npm run floorplan:build          # SVG → JSON + inventario + plano 2D + figura de rutas
 node --no-warnings tools/bench/defense-rehearsal.ts http://127.0.0.1:4173 2   # ensayo de defensa con GPU real (Chrome visible; requiere preview)
 ```

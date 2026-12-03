@@ -6,6 +6,10 @@ import * as THREE from 'three';
 import type { FloorPlan, PlanElement } from '../sim/world/floorplan.ts';
 import type { Shape } from '../sim/world/geometry.ts';
 import { bambooTexture, floorTexture, signTexture } from './textures.ts';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import type { ResolvedCheckin } from '../sim/world/checkin.ts';
+import { rangeLabel } from '../sim/world/checkin.ts';
+import { CheckinFurniture } from './Checkin.tsx';
 
 export const ROOF_BASE = 13; // m, assumption
 export const ROOF_AMPLITUDE = 1.4; // m, assumption
@@ -25,7 +29,7 @@ function Sign({ lines, big, position, rotationY = 0, width = 3.2, height = 0.8, 
 }
 
 function Floor({ plan }: { plan: FloorPlan }) {
-  const tex = useMemo(() => { const t = floorTexture(); t.repeat.set(plan.width / 1.5, plan.height / 1.5); return t; }, [plan]);
+  const tex = useMemo(() => { const t = floorTexture(); t.repeat.set(plan.width / 3, plan.height / 3); return t; }, [plan]);
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[plan.width / 2, 0, plan.height / 2]} name="floor">
       <planeGeometry args={[plan.width, plan.height]} /><meshStandardMaterial map={tex} roughness={0.35} metalness={0.05} />
@@ -48,11 +52,28 @@ function Roof({ plan, visible }: { plan: FloorPlan; visible: boolean }) {
     for (let i = 0; i < pos.count; i++) pos.setY(i, roofY(pos.getX(i)));
     g.computeVertexNormals(); return g;
   }, [plan]);
-  const tex = useMemo(() => { const t = bambooTexture(); t.repeat.set(plan.width / 4, plan.height / 4); return t; }, [plan]);
+  const tex = useMemo(() => { const t = bambooTexture(); t.repeat.set(plan.width / 3, plan.height / 3); return t; }, [plan]);
+  // rooflights along each wave crest (T4: 'punctuated by rooflights', >550 in T4) and steel ribs following the wave;
+  // counts, sizes and spacing are assumptions (D-029)
+  const skylights = useMemo(() => {
+    const parts: THREE.BufferGeometry[] = [];
+    for (let x = 6; x < plan.width; x += 18) for (let z = 4; z < plan.height - 1; z += 6) { const g = new THREE.CircleGeometry(1.25, 24); g.rotateX(Math.PI / 2); g.translate(x, roofY(x) - 0.08, z); parts.push(g); }
+    return mergeGeometries(parts)!;
+  }, [plan]);
+  const ribs = useMemo(() => {
+    const parts: THREE.BufferGeometry[] = [];
+    for (let z = 4.5; z < plan.height; z += 9) {
+      const pts: THREE.Vector3[] = []; for (let x = 0; x <= plan.width; x += 1) pts.push(new THREE.Vector3(x, roofY(x) - 0.3, z));
+      parts.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.round(plan.width), 0.09, 8, false));
+    }
+    return mergeGeometries(parts)!;
+  }, [plan]);
   if (!visible) return null;
   return (
     <group name="roof">
-      <mesh geometry={geom}><meshStandardMaterial map={tex} side={THREE.DoubleSide} roughness={0.8} /></mesh>
+      <mesh geometry={geom}><meshStandardMaterial map={tex} side={THREE.DoubleSide} roughness={0.85} /></mesh>
+      <mesh geometry={skylights}><meshBasicMaterial color="#f7fbff" toneMapped={false} /></mesh>
+      <mesh geometry={ribs}><meshStandardMaterial color="#737b84" roughness={0.5} metalness={0.5} /></mesh>
       {lightStrips(plan).map((z) => (
         <mesh key={z} position={[plan.width / 2, ROOF_BASE - ROOF_AMPLITUDE - 0.05, z]} rotation={[Math.PI / 2, 0, 0]}>
           <planeGeometry args={[plan.width, 2.2]} /><meshBasicMaterial color="#fbf6e6" side={THREE.DoubleSide} />
@@ -67,8 +88,9 @@ function Column({ el, plan }: { el: PlanElement; plan: FloorPlan }) {
   const c = circ(el.shape);
   const color = useMemo(() => COLUMN_FROM.clone().lerp(COLUMN_TO, c.cx / plan.width), [c.cx, plan.width]);
   const trunkTop = 7;
-  const arms = useMemo(() => [-1, 1].map((side) => {
-    const top = new THREE.Vector3(side * 3.6, roofY(c.cx + side * 3.6) - ROOF_AMPLITUDE * 0.15 - 0.2, 0);
+  // 'tree': trunk and FOUR inclined branches (RSHP), two along the hall (x) and two across it (plan y). Assumed geometry.
+  const arms = useMemo(() => [[-1, 0], [1, 0], [0, -1], [0, 1]].map(([sx, sz]) => {
+    const top = new THREE.Vector3(sx! * 3.6, roofY(c.cx + sx! * 3.6) - ROOF_AMPLITUDE * 0.15 - 0.2, sz! * 3.6);
     const bottom = new THREE.Vector3(0, trunkTop, 0);
     const mid = bottom.clone().add(top).multiplyScalar(0.5), len = top.distanceTo(bottom);
     const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), top.clone().sub(bottom).normalize());
@@ -77,7 +99,8 @@ function Column({ el, plan }: { el: PlanElement; plan: FloorPlan }) {
   return (
     <group position={[c.cx, 0, c.cy]} name={el.id}>
       <mesh position={[0, 0.6, 0]}><cylinderGeometry args={[c.r * 0.75, c.r, 1.2, 20]} /><meshStandardMaterial color="#b9b4aa" roughness={0.9} /></mesh>
-      <mesh position={[0, 1.2 + (trunkTop - 1.2) / 2, 0]}><cylinderGeometry args={[0.28, 0.34, trunkTop - 1.2, 16]} /><meshStandardMaterial color={color} roughness={0.5} metalness={0.3} /></mesh>
+      <mesh position={[0, 1.2 + (trunkTop - 1.2) / 2, 0]}><cylinderGeometry args={[0.3, 0.38, trunkTop - 1.2, 16]} /><meshStandardMaterial color={color} roughness={0.45} metalness={0.35} /></mesh>
+      <mesh position={[0, trunkTop, 0]}><sphereGeometry args={[0.36, 16, 12]} /><meshStandardMaterial color={color} roughness={0.45} metalness={0.35} /></mesh>
       {arms.map((a, i) => (
         <mesh key={i} position={a.mid} quaternion={a.q}><cylinderGeometry args={[0.16, 0.24, a.len, 12]} /><meshStandardMaterial color={color} roughness={0.5} metalness={0.3} /></mesh>
       ))}
@@ -85,16 +108,18 @@ function Column({ el, plan }: { el: PlanElement; plan: FloorPlan }) {
   );
 }
 
-function Island({ el, index }: { el: PlanElement; index: number }) {
+function Island({ el, index, range }: { el: PlanElement; index: number; range?: { islandRef: string; first: number; last: number } }) {
   const s = rect(el.shape);
   const cx = s.x + s.w / 2, cz = s.y + s.h / 2;
+  const lines = range ? [`Isla ${range.islandRef}`, `Mostradores ${rangeLabel(range.first, range.last)}`] : [`Isla ${index}`, 'Facturación'];
+  const signW = range ? 4.8 : 3.4, signH = range ? 1.4 : 1.0, signY = range ? 4.4 : 3.6;
   return (
     <group name={el.id}>
       <mesh position={[cx, 0.55, cz]}><boxGeometry args={[s.w, 1.1, s.h]} /><meshStandardMaterial color="#eef0f2" roughness={0.5} /></mesh>
       <mesh position={[cx, 1.11, cz]}><boxGeometry args={[s.w + 0.05, 0.04, s.h + 0.05]} /><meshStandardMaterial color="#5e6872" roughness={0.4} /></mesh>
       <mesh position={[cx, 1.4, cz]}><boxGeometry args={[0.5, 2.8, s.h - 1]} /><meshStandardMaterial color="#c9ced4" roughness={0.6} /></mesh>
-      <Sign lines={[`Isla ${index}`, 'Facturación']} position={[cx, 3.6, s.y + s.h + 0.05]} width={3.4} height={1.0} />
-      <Sign lines={[`Isla ${index}`, 'Facturación']} position={[cx, 3.6, s.y - 0.05]} width={3.4} height={1.0} />
+      <Sign lines={lines} position={[cx, signY, s.y + s.h + 0.05]} width={signW} height={signH} />
+      <Sign lines={lines} position={[cx, signY, s.y - 0.05]} width={signW} height={signH} />
     </group>
   );
 }
@@ -115,6 +140,7 @@ function Counter({ el }: { el: PlanElement }) {
 }
 
 function WaitZoneMark({ cx, cy, r, label }: { cx: number; cy: number; r: number; label: string }) {
+  // label: the block range when a configured block queues here, else the counter letter
   const tex = useMemo(() => signTexture([label], { bg: '#e8eef6', fg: '#1f2b3a', width: 1024, height: 256 }), [label]);
   return (
     <group position={[cx, 0.01, cy]}>
@@ -214,20 +240,35 @@ function Poi({ el }: { el: PlanElement }) {
   );
 }
 
-export function Terminal({ plan, showRoof = true, showZones = true }: { plan: FloorPlan; showRoof?: boolean; showZones?: boolean }) {
+function SelfServiceKiosks({ plan }: { plan: FloorPlan }) {
+  const spots = useMemo(() => [0, 1.6, 3.2].map((d) => ({ x: plan.start.position.x - 7.5, y: plan.start.position.y - 11 + d })), [plan]);
+  const bodies = useMemo(() => mergeGeometries(spots.map((s) => { const g = new THREE.BoxGeometry(0.55, 1.35, 0.55); g.translate(s.x, 0.675, s.y); return g; }))!, [spots]);
+  const screens = useMemo(() => mergeGeometries(spots.map((s) => { const g = new THREE.BoxGeometry(0.06, 0.34, 0.46); g.rotateZ(-0.35); g.translate(s.x + 0.3, 1.25, s.y); return g; }))!, [spots]);
+  return (
+    <group name="kiosks">
+      <mesh geometry={bodies}><meshStandardMaterial color="#c9ced4" roughness={0.55} metalness={0.15} /></mesh>
+      <mesh geometry={screens}><meshStandardMaterial color="#9fd9e3" emissive="#5fb8c6" emissiveIntensity={0.6} roughness={0.3} /></mesh>
+    </group>
+  );
+}
+
+export function Terminal({ plan, showRoof = true, showZones = true, checkin }: { plan: FloorPlan; showRoof?: boolean; showZones?: boolean; checkin?: ResolvedCheckin }) {
   let islandIndex = 0;
+  const zoneLabel = (w: FloorPlan['waitZones'][number]) => { const b = checkin?.blocks.find((x) => x.queueZone.id === w.id); return b ? `Mostradores ${rangeLabel(b.range.first, b.range.last)}` : `Mostrador ${w.counterId.replace('CK-', '')}`; };
   return (
     <group name="terminal">
-      <hemisphereLight args={['#fffaf0', '#b9b2a6', 1.6]} />
-      <directionalLight position={[60, 40, 90]} intensity={1.4} />
-      <ambientLight intensity={0.25} />
+      <hemisphereLight args={['#fff1d6', '#9a9388', 1.5]} />
+      <directionalLight position={[60, 40, 90]} intensity={1.3} color="#fff7ea" />
+      <directionalLight position={[plan.width / 2, 18, plan.height + 60]} intensity={0.55} color="#dfe9ff" />
+      <ambientLight intensity={0.3} />
+      <SelfServiceKiosks plan={plan} />
       <Floor plan={plan} />
       <Roof plan={plan} visible={showRoof} />
       {plan.elements.map((el) => {
         switch (el.type) {
           case 'column': return <Column key={el.id} el={el} plan={plan} />;
-          case 'island': islandIndex++; return <Island key={el.id} el={el} index={islandIndex} />;
-          case 'counter': return <Counter key={el.id} el={el} />;
+          case 'island': islandIndex++; return <Island key={el.id} el={el} index={islandIndex} range={checkin?.islandRanges.find((r) => r.islandId === el.id)} />;
+          case 'counter': return checkin ? null : <Counter key={el.id} el={el} />; // with a check-in configuration the block signage replaces the counter marker
           case 'blocked': return <Blocked key={el.id} el={el} />;
           case 'glass': return <Glass key={el.id} el={el} height={roofY(rect(el.shape).x) - 1} />;
           case 'wall': return <Wall key={el.id} el={el} plan={plan} />;
@@ -235,8 +276,8 @@ export function Terminal({ plan, showRoof = true, showZones = true }: { plan: Fl
           default: return null;
         }
       })}
-      {showZones && plan.waitZones.map((w) => { const c = circ(w.shape); return <WaitZoneMark key={w.id} cx={c.cx} cy={c.cy} r={c.r} label={`Mostrador ${w.counterId.replace('CK-', '')}`} />; })}
-      <Sign lines={['Facturación · Check-in', 'Mostradores A · B · C']} position={[plan.start.position.x, 5.6, plan.start.position.y - 10]} width={5} height={1.1} />
+      {showZones && plan.waitZones.map((w) => { const c = circ(w.shape); return <WaitZoneMark key={w.id} cx={c.cx} cy={c.cy} r={c.r} label={zoneLabel(w)} />; })}
+      {checkin ? <CheckinFurniture checkin={checkin} /> : <Sign lines={['Facturación · Check-in', 'Mostradores A · B · C']} position={[plan.start.position.x, 5.6, plan.start.position.y - 10]} width={5} height={1.1} />}
     </group>
   );
 }
