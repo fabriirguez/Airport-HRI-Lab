@@ -1,6 +1,6 @@
 # Fase 1 · Bloque 5 — Facturación realista en T4-P2 y piloto visual (D-028, D-029)
 
-Fecha: 2026-12-03 · Estado: **entregado para revisión de Work** · Rama `fase2/facturacion-t4` desde `322beee` · PR abierta.
+Fecha: 2026-12-03 · Estado: **revisado por Work sobre `d63cb71`; correcciones entregadas (§12)** · Rama `fase2/facturacion-t4` desde `322beee` · PR #12 abierta.
 
 ## 1. Objetivos y criterios de aceptación
 | Criterio (encargo) | Resultado | Evidencia |
@@ -17,10 +17,10 @@ Fecha: 2026-12-03 · Estado: **entregado para revisión de Work** · Rama `fase2
 | Piloto visual: antes y después desde la misma cámara | Cumplido | §7 |
 
 ## 2. Numeración: qué se acredita y qué se asume
-- **Acreditado (Aena, T-17):** la facturación de T4 está en planta 2; Aena publica por compañía bloques de diez (720-729 … 980-989) con las decenas 740, 770, 800, 830, 860, 890, 920 y 950 omitidas, y etiquetas de localización por pares.
-- **No acreditado:** qué números están en cada isla física ni en las islas R2–R5 del plano 2642_0441_3. Iberia (T-20) habla de 174 mostradores y «10 islas» sin detallar.
-- **Supuesto didáctico (D-028):** 20 puestos por cara a 1,8 m (estimación), R2 = 720–769, R3 = 780–829, R4 = 840–889, R5 = 900–949, con las decenas omitidas de Aena entre caras; los números crecen hacia el norte. Bloques de la demo: CK-A = 796–799 (R3 oeste), CK-B = 840–843 (R4 oeste); puesto individual de ejemplo: 785.
-- Vuelos y compañías **ficticios**: ZM 2041 a Londres (Aerovías Meridiano, 12:35) y ZK 1187 a Lisboa (Línea Cantábrica, 12:50).
+- **Acreditado (Aena, T-17):** la facturación de T4 está en planta 2; Aena publica rangos **por compañía** (p. ej. Iberia 780-799, 810-829, 840-859 y 870-899) y etiquetas de localización que agrupan decenas.
+- **No acreditado:** qué números están en cada isla física. Iberia (T-20) habla de 174 mostradores y «10 islas» sin detallar. Las islas del sector llevan etiquetas propias (R2–R5) y no se atribuyen a ninguna lámina pendiente.
+- **Decisión didáctica (D-028):** 20 puestos por cara a 1,8 m (estimación), R2 = 720–769, R3 = 780–829, R4 = 840–889, R5 = 900–949, con saltos de decena entre caras leídos de las etiquetas de Aena; los números crecen hacia el norte. Ni los saltos ni la correspondencia rango–isla son hechos acreditados. Bloques de la demo: CK-A = 796–799 (R3 oeste, compartido por ZM 2041 y ZM 2043), CK-B = 840–843 (R4 oeste); puesto individual de ejemplo: 785.
+- Vuelos y compañías **ficticios**: ZM 2041 a Londres (Aerovías Meridiano, 12:35), ZM 2043 a París (misma compañía y misma cola, 13:05) y ZK 1187 a Lisboa (Línea Cantábrica, 12:50).
 
 ## 3. Qué cambia
 - **Configuración única** `src/data/checkin/t4-p2.checkin.json` (esquema `src/sim/world/checkin.ts`): numeración, zonas de puesto, compañías, bloques (con la zona de cola del plano), vuelos y posición del panel. `resolveCheckin(plan, config)` deriva los 160 puestos de las caras de las islas del plano y valida que cada bloque y cada vuelo existan.
@@ -73,42 +73,54 @@ Misma cámara: START-1, mirando al norte, ojos a 1,6 m (`tools/pilot/capture-ac2
 Limitaciones del piloto: las fotos públicas no se inspeccionaron en pantalla (el agente de investigación no pudo abrirlas), así que el acabado sigue los textos de RSHP, Lamela, MOSO, Dezeen y Aena; proporciones, colores y mobiliario son estimaciones.
 
 ## 8. Ensayo de rendimiento de dos minutos en el M2 (escenario de facturación)
-Mismo protocolo que en `PERF_M2_DEFENSE_REHEARSAL.md`, con `BENCH_SCENARIO=facturacion`: «Pedir ayuda» → «ZM 2041 · Londres» → «Guíame», seguimiento con teclado hasta la cola del bloque A, exportar y reiniciar; dos intentos cerrados por ejecución. Pasajero e investigador visibles en ventanas distintas; 1920 × 1080 / DPR 1 y nativa / DPR 2, dos ejecuciones de cada una; equipo conectado a la corriente, con `caffeinate`. El JSON registra el commit `322beee` porque se midió con el árbol de trabajo de esta PR antes de confirmar; el código medido es el de la PR.
+Mismo protocolo que en `PERF_M2_DEFENSE_REHEARSAL.md`, con `BENCH_SCENARIO=facturacion`: «Pedir ayuda» → «ZM 2041 · Londres» → «Guíame», seguimiento con teclado hasta la cola del bloque A, exportar y reiniciar; dos intentos cerrados por ejecución. Pasajero e investigador visibles en ventanas distintas; 1920 × 1080 / DPR 1 y nativa / DPR 2, dos ejecuciones de cada una; equipo conectado a la corriente, con `caffeinate`. Se hizo dos veces: tras la primera entrega (`...-checkin.json`, medido sobre el árbol de `d63cb71`) y **tras las correcciones de la revisión** (`...-checkin-v2.json`, árbol de trabajo de la segunda entrega, con barreras y kioscos en la rejilla y la tercera fila del panel). Las tablas son del segundo ensayo.
 
 | Configuración | Ejecución | Vista | FPS medios | p95 | Máx. | Fotogramas > 33 ms |
 |---|---|---|---|---|---|---|
-| 1920 × 1080 · DPR 1 | 1 | Pasajero / Investigador | 57,3 / 57,2 | 17,5 ms / 17,5 ms | 1 732 ms / 1 733 ms | 0,42 % / 0,44 % |
-| 1920 × 1080 · DPR 1 | 2 | Pasajero / Investigador | 60 / 60 | 17,4 ms / 17,4 ms | 50 ms / 50 ms | 0,01 % / 0,01 % |
-| Nativa · DPR 2 | 1 | Pasajero / Investigador | 60 / 60 | 17,6 ms / 17,6 ms | 17,8 ms / 17,8 ms | 0 % / 0 % |
-| Nativa · DPR 2 | 2 | Pasajero / Investigador | 59,5 / 59,4 | 17,6 ms / 17,6 ms | 282 ms / 282 ms | 0,18 % / 0,21 % |
+| 1920 × 1080 · DPR 1 | 1 | Pasajero / Investigador | 59,5 / 59,4 | 17,6 ms / 17,6 ms | 401 ms / 433 ms | 0,08 % / 0,11 % |
+| 1920 × 1080 · DPR 1 | 2 | Pasajero / Investigador | 60 / 60 | 17,6 ms / 17,6 ms | 33 ms / 33 ms | 0,01 % / 0 % |
+| Nativa · DPR 2 | 1 | Pasajero / Investigador | 59,3 / 59,3 | 17,7 ms / 17,6 ms | 300 ms / 217 ms | 0,20 % / 0,24 % |
+| Nativa · DPR 2 | 2 | Pasajero / Investigador | 59,9 / 59,9 | 17,6 ms / 17,6 ms | 101 ms / 101 ms | 0,04 % / 0,04 % |
 
 | Vista | Llamadas de dibujo | Triángulos | Presupuesto M-7 |
 |---|---|---|---|
 | Pasajero (agrupación estática, sin recorte por campo de visión) | **36** | 39 740 | 60 · 150 000 |
 | Investigador | **47** | 16 742 | 60 · 150 000 |
 
-- **M-9 se cumple** (p95 17,4–17,6 ms en las ocho medidas) y **M-7 se cumple** en las dos vistas con toda la nueva cartelería y el piloto visual.
+- **M-9 se cumple** (p95 17,6–17,7 ms en las ocho medidas) y **M-7 se cumple** en las dos vistas con la cartelería y el piloto visual. Iguales que en el primer ensayo (p95 17,4–17,6 ms; 36 / 47 llamadas).
 - Los triángulos del pasajero suben a 39 740 porque la vista agrupada dibuja la escena entera (antes, 5 300 con recorte por campo de visión); siguen muy por debajo del presupuesto.
-- **Picos aislados.** En la primera ejecución a 1080p hubo dos picos largos a mitad del recorrido, a los 40,2 s (1,4 s) y a los 82,9 s (1,7 s), lejos de las acciones del moderador (cierres a los 45,2 y 90,5 s); en la última ejecución nativa, uno de 282 ms a los 88,7 s, junto al reinicio. Esa primera ejecución siguió a un periodo en que el disco del equipo se llenó (la suite E2E anterior falló por falta de espacio); es una observación, no una causa demostrada. No mueven el p95.
-- El panel del investigador mostró la espera de 3 s en los 8 intentos (6–103 ms tras la entrada en la cola) y los 8 JSON exportados llevan `0.2.3-rehearsal.1`.
-- Memoria JS del pasajero: 67,3, 47,3, 40,7 y 54,7 MB.
+- **Picos aislados** de hasta 433 ms (1080p, ejecución 1, a los 23,3 y 44,7 s) y 300 ms (nativa, ejecución 1); no mueven el p95. En el primer ensayo hubo dos de 1,4 y 1,7 s tras un periodo con el disco lleno; no reaparecieron. Causa sin aislar.
+- El panel del investigador mostró la espera de 3 s en los 8 intentos (7–105 ms tras la entrada en la cola) y los 8 JSON exportados llevan `0.2.3-rehearsal.1`.
+- Memoria JS del pasajero: 48,1, 32,1, 33,4 y 49,0 MB.
 
-Archivo: `bench/results/2026-12-03-defense-rehearsal-m2-checkin.json`.
+Archivos: `bench/results/2026-12-03-defense-rehearsal-m2-checkin.json` y `...-checkin-v2.json`.
 
 ## 9. Pruebas ejecutadas
 | Comando | Resultado |
 |---|---|
 | `npm run typecheck` | Sin errores |
-| `npm test` | **107/107**: las 96 anteriores y 11 nuevas de `tests/unit/checkin.test.ts` (configuración, numeración, bloques, zonas, rutas de los dos vuelos y del puesto, vuelo equivocado, escenario A/B intacto) |
-| `npm run e2e` | **26 pruebas, todas pasadas**: las 20 anteriores y 6 nuevas de `tests/e2e/checkin.spec.ts`. En la ejecución completa fallaron 3 (dos por «ENOSPC: no space left on device» al guardar capturas, porque el disco del equipo se llenó durante la suite, y la de sesión única); tras liberar espacio, las 3 se repitieron y pasaron. Las capturas aprobadas de bloques anteriores (`b3-*`, `b4-*`, `m7-*`) se restauraron |
+| `npm test` | **111/111**: 15 de `tests/unit/checkin.test.ts` (configuración, numeración, bloques, zonas, rutas de los vuelos y del puesto, vuelo equivocado, dos vuelos en una misma cola, obstáculos del mobiliario y rutas aprobadas sin cambio, escenario A/B intacto) |
+| `npm run e2e` | **28/28** en una ejecución completa con 3,4 GiB libres en disco (8,6 min): las 20 anteriores y 8 de `tests/e2e/checkin.spec.ts` (tarjeta y panel, confirmación, rutas de los dos vuelos y del puesto, vuelo equivocado, llegada, aislamiento A/B con captura del investigador, tarea del puesto 785 con el minimapa y captura del investigador) |
 
-La prueba de paridad de la vista del investigador (D-026) sigue pasando con la nueva cartelería.
+Historial de esta entrega: en la ejecución completa anterior fallaron dos pruebas (la escena del pasajero no lista en 5 s con el rasterizador por software y la captura del giro, sensible al tiempo); se amplió la espera de la sonda a 20 s y la tolerancia de distancia de la captura, y la suite completa se repitió entera: 28/28. La primera entrega tuvo 3 fallos por disco lleno (ENOSPC), repetidos y pasados tras liberar espacio. Las capturas aprobadas de bloques anteriores (`b3-*`, `b4-*`, `m7-*`) se restauraron. La prueba de paridad de la vista del investigador (D-026) pasa con la cartelería.
 
 ## 10. Limitaciones y riesgos
 - Numeración didáctica: no afirma dónde están los rangos reales. Si Aena facilita el plano de planta 2, basta cambiar `faces` y los bloques en la configuración.
-- Las barreras de cola y los kioscos son visuales: no están en la rejilla de navegación (el pasajero puede atravesarlos).
 - El panel legible (F) es una ayuda de lectura del panel 3D; el panel 3D es legible desde START-1 en la captura, pero no se ha medido la distancia máxima de lectura.
 - La vista del pasajero ahora usa la agrupación estática: las láminas aprobadas del bloque 3/4 (`b3-*`, `b4-*`) no se regeneran.
+- Al ir hacia el bloque A por el pasillo, el pasajero cruza la zona del puesto 785 (2 m delante del puesto) sin detenerse; el investigador lo ve como «en zona» unos instantes, sin consecuencias en el registro (no se cumplen los 3 s).
 
 ## 11. Siguiente paso propuesto
 Revisión de Work de la pareja del piloto y de las capturas; después, extender la experiencia (más vuelos por bloque, estado «Cerrado» con hora, kioscos junto a los bloques) solo por configuración.
+
+## 12. Correcciones tras la revisión de Work sobre `d63cb71`
+| Punto | Qué se cambió | Comprobación |
+|---|---|---|
+| **Aislamiento A/B ↔ facturación en ambas vistas** | El mobiliario y la cartelería de facturación (puestos, carteles, panel, barreras, kioscos, botón y tecla F) solo existen cuando el escenario tiene configuración de facturación. El pasajero lo decide por el escenario abierto; el investigador, por el `scenarioId` de la sesión vinculada. El piloto visual (cubierta, árboles, luz, suelo) se conserva en ambos | E2E: en la misión A/B la sonda de render no encuentra el grupo `checkin` ni en el pasajero ni en el investigador; en el escenario de facturación lo encuentra en ambos. Captura `docs/screenshots/r-ab-investigador.png` |
+| **Barreras y kioscos en el mapa de navegación** | La configuración genera elementos `blocked` (cintas de cola y kioscos) que entran en las rejillas del robot y del pasajero; las cintas van de 0,8 a 2,4 m delante de la cara para no cruzar las rutas aprobadas. Posiciones de kioscos y cintas en la configuración (misma fuente que la escena 3D y el minimapa) | Unitarias: celdas de cinta y de kiosco bloqueadas en la misión de facturación y libres en la A/B; paradas y entradas de cola libres; longitud de las rutas del robot a A y a B igual a la aprobada (diferencia < 0,05 m) |
+| **Minimapa con la zona real de cada tarea** | Dibuja la zona de espera de cada destino de la sesión (cola del bloque o zona derivada del puesto), resalta la de la tarea y marca la última pedida; muestra los obstáculos del mobiliario | E2E: con la tarea T-D785 la zona resaltada es `WZ-DESK-785`, no la cola del bloque. Captura `docs/screenshots/r-785-investigador.png` |
+| **Dos vuelos en una misma cola** | ZM 2043 (París, 13:05) comparte el bloque CK-A con ZM 2041. Cuando varios destinos comparten una zona, la zona en la que está el pasajero se atribuye al objetivo de la tarea, después al último destino pedido y, si no, al primero | Unitarias: las tareas T-ZM2041 y T-ZM2043 se cierran ambas con éxito en la misma cola; pedir el vuelo hermano sigue contando como destino equivocado y no cierra el intento. E2E: el panel muestra las tres filas y el quiosco ofrece cuatro destinos |
+| **Nota de fuentes** | Aena publica rangos por compañía (Iberia 780-799, 810-829, 840-859 y **870-899**); los saltos entre decenas son una lectura de sus etiquetas y, junto con la correspondencia rango–isla del sector, **decisiones didácticas** allí donde falta evidencia. Se retira la atribución del sector a la lámina pendiente 2642_0441_3 (las islas R2–R5 llevan etiquetas propias del plano v2) | `docs/research/T4_CHECKIN_NUMBERING.md`, T-17, D-028, configuración |
+| **Suite completa y ensayo** | Suite de navegador completa con espacio suficiente (§9) y ensayo repetido en el M2 (§8, segundo ensayo) | |
+
+El piloto visual se conserva tal como se entregó (D-029).

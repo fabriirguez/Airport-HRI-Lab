@@ -2,7 +2,7 @@
 
 Fecha de acceso de todas las fuentes: **2026-12-03**. Método: búsqueda y lectura web, sin descargas al repositorio y sin identidad personal en las peticiones. Investigación realizada por un agente de Claude Code y revisada por el ingeniero; las fotografías **no se inspeccionaron en pantalla** (ver §4).
 
-Estado: **registro para D-028**. Conclusión: Aena publica la asignación de mostradores **por compañía**, pero **no publica qué números están en cada isla física**. La correspondencia isla ↔ rango que usa el simulador es un **supuesto didáctico**.
+Estado: **registro para D-028**, corregido tras la revisión de Work sobre `d63cb71`. Conclusión: Aena publica la asignación de mostradores **por compañía** (p. ej. Iberia 870–899), pero **no publica qué números están en cada isla física**. Los saltos entre decenas y la correspondencia rango ↔ isla que usa el sector son **decisiones didácticas** allí donde falta evidencia.
 
 ## 1. Fuentes oficiales (Aena)
 
@@ -43,7 +43,7 @@ Todas bajo `https://www.aena.es/es/madrid-barajas-adolfo-suarez/aerolineas/<slug
 | El Al (`el-al`) | «mostradores 986-989.» | «970-979 y 980-989» |
 | Air China (`air-china`) | **T1**, planta 1: 319-324 (control: no es T4) | — |
 
-- En conjunto, Aena afirma que en T4 planta 2 existen mostradores numerados al menos en los bloques **720-729, 730-739, 750-759, 760-766, 780-789, 790-799, 810-819, 820-829, 840-849, 850-859, 870-879, 880-889, 900-909, 910-919, 930-935, 940-949, 960-969, 970-979, 980-989**. Se omiten las decenas 740, 770, 800, 830, 860, 890, 920 y 950. Las fichas no mencionan 990-993 (Puente Aéreo).
+- En conjunto, Aena publica **rangos por compañía**: por ejemplo, para Iberia 780-799, 810-829, 840-859 y **870-899** (más 904-909), y para otras compañías rangos como 720-729, 730-736, 763-765, 900-903, 910-919, 930-949, 960-969 o 986-989. Las etiquetas de localización agrupan decenas («730-739 y 750-759»); de su lectura se deduce que faltan las decenas 740, 770, 800, 830, 860, 890, 920 y 950, pero **Aena no afirma esos saltos**: es una lectura de las etiquetas. Las fichas no mencionan 990-993 (Puente Aéreo).
 - Aena no afirma: ningún número de T4S; ninguna correspondencia número ↔ isla ↔ posición; ninguna orientación norte/sur de los bloques. Las fichas son dinámicas: los valores son los vigentes a 2026-12-03.
 
 ### 1.5 «Información y puntos de encuentro»
@@ -85,9 +85,9 @@ Todas bajo `https://www.aena.es/es/madrid-barajas-adolfo-suarez/aerolineas/<slug
 - El Español: https://elespanol.com/madrid/sociedad/sabias-puedes-orientar-colores-t4-aeropuerto-madrid-adolfo-suarez-barajas/713179000_0.html — columnas azules al norte, amarillas en el centro, rojas al sur.
 
 ## 3. Correspondencia isla ↔ rango: qué se puede acreditar
-- **Acreditado (Aena):** la facturación de T4 está en planta 2; existen 19 bloques numerados 720-729 … 980-989 con decenas omitidas de forma regular; Aena agrupa esos bloques en etiquetas por pares («730-739 y 750-759», …); usa «Zona de facturación 820/930» y «Mostradores de facturación 900» para puntos de información.
+- **Acreditado (Aena):** la facturación de T4 está en planta 2; Aena publica rangos por compañía entre 720 y 989 (Iberia 780-799, 810-829, 840-859, 870-899 y 904-909); agrupa decenas en etiquetas de localización («730-739 y 750-759», …); usa «Zona de facturación 820/930» y «Mostradores de facturación 900» para puntos de información.
 - **Acreditado (secundario, Iberia/Lamela):** 174 mostradores; «10 islas»; mostradores de equipaje especial 766 y 936; Iberia ocupa los «centrales» (780-910).
-- **No acreditado por ninguna fuente pública consultada:** qué números corresponden a cada isla física ni la posición de cada isla en planta; la correspondencia con las islas **R2–R5 del plano «2642_0441_3»**; dónde queda el bloque 720 respecto al 989. **No se puede verificar.**
+- **No acreditado por ninguna fuente pública consultada:** qué números corresponden a cada isla física ni la posición de cada isla en planta; los saltos entre decenas como hecho físico; dónde queda el bloque 720 respecto al 989. **No se puede verificar.** Las islas del sector llevan etiquetas propias (R2–R5 en el plano v2 del simulador) y no se atribuyen a ninguna lámina pendiente.
 - **Inferencia (supuesto de simulación si se usa):** las etiquetas por pares de Aena coinciden con las «10 islas» de Iberia; la lectura natural es que cada isla tiene dos caras con un bloque de ≈10 posiciones cada una y que las decenas omitidas separan islas o caras. La suma de posiciones de los 19 bloques publicados es 183, no 174: la inferencia no cuadra exactamente.
 
 ## 4. Referencias fotográficas públicas (URL, licencia)
@@ -116,7 +116,7 @@ Advertencia: el agente no pudo abrir las imágenes (descarga denegada por el san
 - Suelo, color exacto del bambú, altura de mostrador, tamaño de baldosa: **sin fuente textual**; se tratan como estimaciones.
 
 ## 5. Decisión para el simulador (D-028)
-1. La numeración del sector sigue la **estructura** de Aena: bloques de diez, decenas omitidas (740, 770, 800, 830, 860, 890, 920) entre caras, dos caras por isla. Los números concretos de cada isla R2–R5 son un **supuesto didáctico**: 720–769 (R2), 780–829 (R3), 840–889 (R4), 900–949 (R5), con 20 puestos por cara a 1,8 m (estimación, no cota).
+1. La numeración del sector es una **decisión didáctica** allí donde falta evidencia: bloques de diez, dos caras por isla, saltos de decena entre caras (740, 770, 800, 830, 860, 890, 920, leídos de las etiquetas de Aena) y rangos 720–769 (R2), 780–829 (R3), 840–889 (R4), 900–949 (R5), con 20 puestos por cara a 1,8 m (estimación, no cota). Aena solo publica rangos por compañía (p. ej. Iberia 870–899); ni los saltos ni la correspondencia rango–isla son hechos acreditados.
 2. Las compañías y los vuelos son **ficticios** (ZM «Aerovías Meridiano», ZK «Línea Cantábrica»); no se reproducen logotipos ni nombres reales.
-3. Los bloques de la demo son CK-A = 796–799 (cara oeste de R3) y CK-B = 840–843 (cara oeste de R4); el puesto individual de la tarea de ejemplo es el 785.
+3. Los bloques de la demo son CK-A = 796–799 (cara oeste de R3, compartido por los vuelos ZM 2041 y ZM 2043) y CK-B = 840–843 (cara oeste de R4); el puesto individual de la tarea de ejemplo es el 785.
 4. Pendientes para el equipo: abrir F1, F2 y F7 y transcribir los rótulos legibles; decidir si se solicita a Aena el plano de planta 2; preferir CC BY / CC BY-SA / CC0 (no F8) si alguna foto se cita en la memoria.

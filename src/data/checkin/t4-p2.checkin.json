@@ -1,5 +1,5 @@
 {
-  "$comment": "Single check-in configuration (D-028): drives the boarding card, the FIDS panel, the elevated signs, the desk numbers, the robot's screens and its navigation target. Flights and airlines are FICTIONAL. Numbering follows the STRUCTURE Aena publishes for T4 (blocks of ten, omitted tens 740/770/800/830/860/890/920 between faces) but the island<->range correspondence is NOT verifiable from public sources: it is a DIDACTIC ASSUMPTION (docs/research/T4_CHECKIN_NUMBERING.md). Geometry (islands, wait zones) comes from the floorplan JSON; desks are derived from the island faces with the pitch below.",
+  "$comment": "Single check-in configuration (D-028): drives the boarding card, the FIDS panel, the elevated signs, the desk numbers, the robot's screens, its navigation target and the navigation obstacles (queue barriers, kiosks). Flights and airlines are FICTIONAL. Numbering: Aena publishes per-airline ranges (e.g. Iberia 870-899); the blocks of ten, the gaps between faces and the range<->island correspondence of this sector are DIDACTIC DECISIONS where evidence is missing (docs/research/T4_CHECKIN_NUMBERING.md). Geometry (islands, wait zones) comes from the floorplan JSON; desks are derived from the island faces with the pitch below.",
   "id": "t4-p2-checkin-config",
   "floorplanId": "t4-p2-checkin",
   "numbering": {
@@ -50,7 +50,7 @@
         "first": 930
       }
     ],
-    "provenance": "DIDACTIC ASSUMPTION (D-028): block numbers 720-949 with Aena's omitted tens, 20 desks per face; which numbers sit on which physical island (R2-R5 of plan 2642_0441_3) is not published by Aena. See docs/research/T4_CHECKIN_NUMBERING.md."
+    "provenance": "DIDACTIC DECISION (D-028): ranges 720-949 laid on the four islands of the sector (own labels R2-R5), 20 desks per face, with the tens 740/770/800/830/860/890/920 left out between faces as a reading of Aena's location labels. Aena publishes per-airline ranges only; which numbers sit on which physical island is not published. See docs/research/T4_CHECKIN_NUMBERING.md."
   },
   "deskZone": {
     "$comment": "Wait zone of an individual desk (when a task cites a desk number): a circle in front of the desk and the robot stop further out, like the block zones of the floorplan.",
@@ -126,6 +126,26 @@
       "seat": "14C"
     },
     {
+      "id": "ZM2043",
+      "airline": "ZM",
+      "number": "2043",
+      "destination": {
+        "iata": "CDG",
+        "city": {
+          "es": "París",
+          "en": "Paris"
+        }
+      },
+      "std": "13:05",
+      "blockId": "CK-A",
+      "status": {
+        "es": "Facturando",
+        "en": "Check-in open"
+      },
+      "seat": "9A",
+      "$comment": "second flight of the same airline sharing the queue of block CK-A (review of d63cb71)"
+    },
+    {
       "id": "ZK1187",
       "airline": "ZK",
       "number": "1187",
@@ -154,5 +174,28 @@
     "height": 2.5,
     "width": 10.0,
     "readableWithin": 14
+  },
+  "kiosks": {
+    "$comment": "Self-service kiosks beside the entrance aisle (Aena/Iberia place kiosks next to the counters). Visual AND navigation obstacles (0.55 x 0.55 m). Simulation assumption.",
+    "spots": [
+      {
+        "x": 36.5,
+        "y": 43.0
+      },
+      {
+        "x": 36.5,
+        "y": 44.6
+      },
+      {
+        "x": 36.5,
+        "y": 46.2
+      }
+    ]
+  },
+  "barriers": {
+    "$comment": "Queue barriers at both edges of each block's queue lane: belt rows perpendicular to the island face, from `from` to `to` metres in front of it. Navigation obstacles too. They stop 2.4 m from the face so the approved robot routes (D-022) are not crossed.",
+    "from": 0.8,
+    "to": 2.4,
+    "posts": 3
   }
 }

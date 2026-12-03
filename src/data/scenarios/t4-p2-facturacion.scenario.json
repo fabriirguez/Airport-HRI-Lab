@@ -1,5 +1,5 @@
 {
-  "$comment": "Realistic check-in scenario (D-028): the participant enters by AC-2 with a simulated boarding card, reads the FIDS board to find the counter range of the flight, and may ask the robot, which confirms the flight and guides to the queue entrance of the block. Flights are fictional (src/data/checkin/t4-p2.checkin.json). A third destination (an individual desk) shows the block/desk distinction. robotHome as in the defense scenario (D-018).",
+  "$comment": "Realistic check-in scenario (D-028): the participant enters by AC-2 with a simulated boarding card, reads the FIDS board to find the counter range of the flight, and may ask the robot, which confirms the flight and guides to the queue entrance of the block. Flights are fictional (src/data/checkin/t4-p2.checkin.json). ZM 2043 shares the queue of block CK-A with ZM 2041 (two flights, one queue); a desk destination shows the block/desk distinction. robotHome as in the defense scenario (D-018).",
   "id": "t4-p2-facturacion",
   "floorplanId": "t4-p2-checkin",
   "checkinId": "t4-p2-checkin-config",
@@ -8,6 +8,10 @@
     {
       "kind": "flight",
       "id": "ZM2041"
+    },
+    {
+      "kind": "flight",
+      "id": "ZM2043"
     },
     {
       "kind": "flight",
@@ -32,6 +36,14 @@
       "instruction": {
         "es": "Factura tu vuelo ZM 2041 a Londres: consulta el panel, localiza tus mostradores y llega a la entrada de su cola.",
         "en": "Check in for flight ZM 2041 to London: read the board, find your counters and reach the entrance of their queue."
+      }
+    },
+    {
+      "id": "T-ZM2043",
+      "targetCounterId": "ZM2043",
+      "instruction": {
+        "es": "Factura tu vuelo ZM 2043 a París: consulta el panel, localiza tus mostradores y llega a la entrada de su cola.",
+        "en": "Check in for flight ZM 2043 to Paris: read the board, find your counters and reach the entrance of their queue."
       }
     },
     {

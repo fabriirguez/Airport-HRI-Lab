@@ -240,8 +240,7 @@ function Poi({ el }: { el: PlanElement }) {
   );
 }
 
-function SelfServiceKiosks({ plan }: { plan: FloorPlan }) {
-  const spots = useMemo(() => [0, 1.6, 3.2].map((d) => ({ x: plan.start.position.x - 7.5, y: plan.start.position.y - 11 + d })), [plan]);
+function SelfServiceKiosks({ spots }: { spots: Array<{ x: number; y: number }> }) {
   const bodies = useMemo(() => mergeGeometries(spots.map((s) => { const g = new THREE.BoxGeometry(0.55, 1.35, 0.55); g.translate(s.x, 0.675, s.y); return g; }))!, [spots]);
   const screens = useMemo(() => mergeGeometries(spots.map((s) => { const g = new THREE.BoxGeometry(0.06, 0.34, 0.46); g.rotateZ(-0.35); g.translate(s.x + 0.3, 1.25, s.y); return g; }))!, [spots]);
   return (
@@ -261,7 +260,7 @@ export function Terminal({ plan, showRoof = true, showZones = true, checkin }: {
       <directionalLight position={[60, 40, 90]} intensity={1.3} color="#fff7ea" />
       <directionalLight position={[plan.width / 2, 18, plan.height + 60]} intensity={0.55} color="#dfe9ff" />
       <ambientLight intensity={0.3} />
-      <SelfServiceKiosks plan={plan} />
+      {checkin && checkin.kiosks.length > 0 && <SelfServiceKiosks spots={checkin.kiosks} />}
       <Floor plan={plan} />
       <Roof plan={plan} visible={showRoof} />
       {plan.elements.map((el) => {

@@ -270,7 +270,7 @@ export function PassengerApp() {
     document.addEventListener('visibilitychange', vis);
     (window as unknown as { __hri: unknown }).__hri = { snapshot: () => sim.snapshot(), exportSession: () => sim.exportSession() };
     const down = (e: KeyboardEvent) => {
-      if (e.code === 'KeyF' && !e.repeat) { const next = !boardRef.current; boardRef.current = next; setBoard(next); sim.noteBoard(next); publish(true); return; }
+      if (e.code === 'KeyF' && !e.repeat && cfg.scenario.checkinId) { const next = !boardRef.current; boardRef.current = next; setBoard(next); sim.noteBoard(next); publish(true); return; }
       if (e.code === 'Escape' && boardRef.current) { boardRef.current = false; setBoard(false); sim.noteBoard(false); publish(true); return; }
       if (e.code === 'KeyV' && !e.repeat) { const next = useMissionUi.getState().camera === 'firstPerson' ? 'observeRobot' : 'firstPerson'; useMissionUi.getState().setCamera(next); sim.logCamera(next); publish(true); return; }
       keys.current.add(e.code);
@@ -290,7 +290,7 @@ export function PassengerApp() {
     <div className="app passenger">
       <Canvas camera={{ fov: 70, near: 0.05, far: 400, position: [21, 1.6, 55] }} dpr={[1, 2]} gl={{ antialias: true, preserveDrawingBuffer: true }} data-testid="passenger-canvas">
         <color attach="background" args={['#dfe6ec']} />
-        <StaticBatch><Terminal plan={PLAN} checkin={CHECKIN} /></StaticBatch>
+        <StaticBatch><Terminal plan={PLAN} checkin={cfg.scenario.checkinId ? CHECKIN : undefined} /></StaticBatch>
         <RobotActor pose={() => ({ x: sim.robot.position.x, y: sim.robot.position.y, heading: sim.robot.heading })} look={snap ? robotLookFor(snap) : IDLE_LOOK} />
         {camera === 'observeRobot' && <PassengerAvatar pose={() => ({ x: sim.passenger.position.x, y: sim.passenger.position.y, heading: sim.passenger.heading })} />}
         <SimDriver stepper={stepper} />
@@ -300,11 +300,11 @@ export function PassengerApp() {
       <div className="disclaimer" role="note">Prototipo académico · escenario hipotético T4-P2 · no es la interfaz real del robot de Incheon</div>
       <TaskCard sim={sim} scenario={cfg.scenario} taskId={cfg.taskId} participant={cfg.participantCode} act={act} />
       <Kiosk sim={sim} act={act} />
-      <FidsPanel open={board} near={nearBoard} />
+      {cfg.scenario.checkinId && <FidsPanel open={board} near={nearBoard} />}
       <div className="controls-help">
         <span>W/S · ↑/↓ avanzar</span><span>A/D · ←/→ girar</span><span>Q/E lateral</span>
         <button onClick={toggleCamera} data-testid="camera-toggle">{camera === 'firstPerson' ? 'Observar al robot (V)' : 'Volver a mi vista (V)'}</button>
-        <button onClick={toggleBoard} data-testid="board-toggle">{board ? 'Cerrar panel (F)' : 'Panel de facturación (F)'}</button>
+        {cfg.scenario.checkinId && <button onClick={toggleBoard} data-testid="board-toggle">{board ? 'Cerrar panel (F)' : 'Panel de facturación (F)'}</button>}
       </div>
       {camera === 'observeRobot' && <div className="observe-badge">Observando al robot · tu posición no cambia</div>}
       {cfg.speed !== 1 && <div className="speed-badge">Velocidad de simulación ×{cfg.speed} (solo pruebas)</div>}

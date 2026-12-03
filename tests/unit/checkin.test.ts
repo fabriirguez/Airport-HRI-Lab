@@ -7,6 +7,7 @@ import { checkinConfigSchema, resolveCheckin, deskZoneId, flightLabel, placeOfBl
 import { pointInShape } from '../../src/sim/world/geometry.ts';
 import { MissionSim, DEFAULT_MISSION_PARAMS } from '../../src/sim/mission/mission.ts';
 import { findPath } from '../../src/sim/nav/astar.ts';
+import { isFree, toCell } from '../../src/sim/nav/grid.ts';
 import type { Vec2 } from '../../src/sim/world/geometry.ts';
 
 const plan = floorPlanSchema.parse(JSON.parse(readFileSync('src/data/floorplans/t4-p2-checkin.json', 'utf8')));
@@ -65,7 +66,7 @@ describe('check-in configuration → desks, blocks, flights', () => {
     expect(checkin.desks.filter((d) => d.enabled).every((d) => d.blockId)).toBe(true);
   });
   it('flights resolve to blocks and the FIDS rows carry the same range as the signs and the robot', () => {
-    expect(checkin.rows.map((r) => [r.flight.id, r.block.label['es'], r.block.islandRef])).toEqual([['ZM2041', 'Mostradores 796–799', 'R3'], ['ZK1187', 'Mostradores 840–843', 'R4']]);
+    expect(checkin.rows.map((r) => [r.flight.id, r.block.label['es'], r.block.islandRef])).toEqual([['ZM2041', 'Mostradores 796–799', 'R3'], ['ZK1187', 'Mostradores 840–843', 'R4'], ['ZM2043', 'Mostradores 796–799', 'R3']]);
     expect(flightLabel(checkin.flightById('ZM2041')!)).toBe('ZM 2041 · Londres');
     expect(placeOfBlock(checkin.blockById('CK-B')!)).toBe('Mostradores 840–843 · Isla R4');
   });
@@ -91,6 +92,7 @@ describe('check-in scenario: the robot takes the right route for each destinatio
     const sim = newSim();
     expect(sim.snapshot().destinations.map((d) => [d.counterId, d.kind, d.label['es'], d.place['es'], d.short])).toEqual([
       ['ZM2041', 'flight', 'ZM 2041 · Londres', 'Mostradores 796–799 · Isla R3', 'ZM'],
+      ['ZM2043', 'flight', 'ZM 2043 · París', 'Mostradores 796–799 · Isla R3', 'ZM'],
       ['ZK1187', 'flight', 'ZK 1187 · Lisboa', 'Mostradores 840–843 · Isla R4', 'ZK'],
       ['DESK-785', 'desk', 'Mostrador 785', 'Mostrador 785 · Isla R3', '785'],
     ]);
@@ -129,5 +131,59 @@ describe('check-in scenario: the robot takes the right route for each destinatio
   it('the defense A/B scenario still resolves without the check-in configuration', () => {
     const sim = new MissionSim(plan, ab, { sessionId: 'S-AB' }, DEFAULT_MISSION_PARAMS, { wall: () => 'x', real: () => 0 });
     expect(sim.snapshot().destinations.map((d) => [d.counterId, d.kind, d.short])).toEqual([['CK-A', 'counter', 'A'], ['CK-B', 'counter', 'B']]);
+  });
+});
+
+describe('two flights assigned to the same queue (review of d63cb71)', () => {
+  const zoneA = plan.waitZones.find((w) => w.id === 'WZ-CK-A')!.shape; if (zoneA.kind !== 'circle') throw new Error();
+  const closeAt = (sim: MissionSim, flightId: string) => {
+    sim.openDestinations(); expect(sim.selectDestination(flightId)).toBe(true); expect(sim.requestGuide()).toBe(true);
+    for (let i = 0; i < 90 && sim.snapshot().robot.state !== 'arrived'; i++) run(sim, 1);
+    walkTo(sim, { x: zoneA.cx, y: zoneA.cy }, () => sim.snapshot().passenger.inZoneOf === flightId);
+    expect(sim.snapshot().passenger.inZoneOf).toBe(flightId); // the shared zone is attributed to the task's flight
+    run(sim, 3.5);
+    return sim.attempt();
+  };
+  it('both flights of block CK-A share the queue zone and each task closes with success', () => {
+    expect(checkin.blockById('CK-A')!.flights.map((f) => f.id)).toEqual(['ZM2041', 'ZM2043']);
+    const a = newSim(); a.acceptTask('T-ZM2041');
+    expect(closeAt(a, 'ZM2041')).toMatchObject({ status: 'closed', outcome: 'success_independent', errors: 0, guideRequestedFor: 'ZM2041' });
+    const b = newSim(); b.acceptTask('T-ZM2043');
+    expect(closeAt(b, 'ZM2043')).toMatchObject({ status: 'closed', outcome: 'success_independent', errors: 0, guideRequestedFor: 'ZM2043' });
+  });
+  it('asking for the sibling flight is still a wrong destination, even though the queue is the same', () => {
+    const sim = newSim(); sim.acceptTask('T-ZM2043');
+    sim.openDestinations(); sim.selectDestination('ZM2041'); sim.requestGuide();
+    expect(sim.attempt().errors).toBe(1);
+    for (let i = 0; i < 90 && sim.snapshot().robot.state !== 'arrived'; i++) run(sim, 1);
+    walkTo(sim, { x: zoneA.cx, y: zoneA.cy }, () => sim.snapshot().passenger.inZoneOf === 'ZM2043'); // (the way north crosses the zone of desk 785 without dwelling)
+    run(sim, 3.5);
+    expect(sim.attempt().status).toBe('open'); // in the target's zone but the last request was another flight: no guided success
+    expect(sim.snapshot().passenger.inZoneOf).toBe('ZM2043'); // reported as the task's own zone
+  });
+});
+
+describe('queue barriers and kiosks are navigation obstacles (review of d63cb71)', () => {
+  const blockedAt = (sim: MissionSim, p: Vec2) => { const c = toCell(sim.passengerGrid, p); return !isFree(sim.passengerGrid, c.c, c.r); };
+  it('the belts of block A and the kiosks block the grids of the check-in mission, but not those of the A/B mission', () => {
+    const ck = newSim(), abSim = new MissionSim(plan, ab, { sessionId: 'S-AB' }, DEFAULT_MISSION_PARAMS, { wall: () => 'x', real: () => 0 });
+    const a = checkin.blockById('CK-A')!;
+    expect(a.barriers.map((r) => [r.x0, r.x1, r.y])).toEqual([[44.6, 46.2, a.yMin], [44.6, 46.2, a.yMax]]);
+    const onBelt = { x: 45.4, y: a.yMin }, kiosk = checkin.kiosks[0]!;
+    expect(blockedAt(ck, onBelt)).toBe(true); expect(blockedAt(ck, kiosk)).toBe(true);
+    expect(blockedAt(abSim, onBelt)).toBe(false); expect(blockedAt(abSim, kiosk)).toBe(false);
+    expect(checkin.obstacles.length).toBe(2 * 2 + 3);
+  });
+  it('the queue entrances, the robot stops and the approved robot routes stay clear of the furniture', () => {
+    const ck = newSim(), abSim = new MissionSim(plan, ab, { sessionId: 'S-AB' }, DEFAULT_MISSION_PARAMS, { wall: () => 'x', real: () => 0 });
+    for (const [flight, zoneId] of [['ZM2041', 'WZ-CK-A'], ['ZK1187', 'WZ-CK-B']] as const) {
+      const z = plan.waitZones.find((w) => w.id === zoneId)!;
+      expect(blockedAt(ck, z.robotStop)).toBe(false);
+      const c = z.shape; if (c.kind !== 'circle') throw new Error();
+      expect(blockedAt(ck, { x: c.cx, y: c.cy })).toBe(false);
+      const withFurniture = findPath(ck.robotGrid, ck.robot.position, z.robotStop)!, approved = findPath(abSim.robotGrid, abSim.robot.position, z.robotStop)!;
+      expect(Math.abs(withFurniture.length - approved.length)).toBeLessThan(0.05); // D-022 routes unchanged
+      void flight;
+    }
   });
 });

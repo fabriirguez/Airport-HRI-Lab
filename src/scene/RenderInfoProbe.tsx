@@ -12,6 +12,7 @@ export function RenderInfoProbe({ name }: { name: 'passenger' | 'researcher' }) 
       geometries: gl.info.memory.geometries, textures: gl.info.memory.textures,
       bufferWidth: gl.domElement.width, bufferHeight: gl.domElement.height, pixelRatio: gl.getPixelRatio(),
       robot: robotInScene(),
+      hasCheckin: Boolean(scene.getObjectByName('checkin')),
     }) };
     function robotInScene() {
       let found: { model: string; look: unknown; front: unknown; rear: unknown; flag: unknown } | null = null;

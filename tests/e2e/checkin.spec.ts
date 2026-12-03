@@ -60,6 +60,7 @@ test('entrance: boarding card without counters, board readable with the range of
   await expect(panel).toHaveAttribute('data-readable', 'yes'); // START-1 is within reading distance of the board
   await expect(panel.locator('[data-testid="fids-row"][data-flight="ZM2041"]')).toHaveAttribute('data-range', '796–799');
   await expect(panel.locator('[data-testid="fids-row"][data-flight="ZK1187"]')).toHaveAttribute('data-range', '840–843');
+  await expect(panel.locator('[data-testid="fids-row"][data-flight="ZM2043"]')).toHaveAttribute('data-range', '796–799'); // shares the queue of block A
   await expect(panel).toContainText('Aerovías Meridiano');
   await page.waitForTimeout(800);
   await page.screenshot({ path: 'docs/screenshots/f1-entrada-panel.png' });
@@ -71,7 +72,7 @@ test('Compañero confirms the flight and its counters, then guides to the queue 
   await page.getByRole('button', { name: 'Empezar' }).click();
   await page.getByRole('button', { name: 'Pedir ayuda' }).click();
   await expect(page.getByTestId('kiosk')).toContainText('¿Qué vuelo facturas?');
-  await expect(page.getByTestId('kiosk-choice')).toHaveCount(3);
+  await expect(page.getByTestId('kiosk-choice')).toHaveCount(4); // three flights (two share block A) and one desk
   await page.getByRole('button', { name: 'ZM 2041 · Londres', exact: true }).click();
   const kiosk = page.getByTestId('kiosk');
   await expect(kiosk).toContainText('¿Te acompaño a la cola de tus mostradores?');
@@ -147,4 +148,47 @@ test('arrival at the queue: the passenger follows to block A and succeeds (captu
   await face(page, { x: 47, y: 14.5 }); // the open desks 796–799 of the block
   await page.waitForTimeout(600);
   await page.screenshot({ path: 'docs/screenshots/f3b-llegada-mostradores.png' });
+});
+
+// ---- Review of d63cb71: isolation between the A/B mission and the check-in scenario in BOTH views, and the minimap
+type Info = { hasCheckin: boolean; robot: { model: string } | null };
+const info = (p: Page, view: 'passenger' | 'researcher') => p.evaluate((v) => (window as unknown as { __hriRenderInfo?: Record<string, () => Info> }).__hriRenderInfo?.[v]?.() ?? null, view);
+
+test('A/B mission: no check-in furniture in the passenger view nor in the researcher view (researcher capture)', async ({ page, context }) => {
+  const researcher = await context.newPage(); await researcher.goto('/?view=researcher');
+  await page.goto('/?speed=8'); await page.bringToFront(); await ready(page);
+  await expect(researcher.getByTestId('conn')).toHaveText(/Conectado/, { timeout: 15_000 });
+  await expect(page.getByTestId('kiosk')).not.toContainText('vuelo');
+  await expect(page.getByTestId('board-toggle')).toHaveCount(0); // the board belongs to the check-in scenario
+  await expect.poll(() => info(page, 'passenger'), { timeout: 20_000 }).toMatchObject({ hasCheckin: false, robot: { model: 'ConceptB-Companero' } });
+  await expect.poll(() => info(researcher, 'researcher'), { timeout: 20_000 }).toMatchObject({ hasCheckin: false, robot: { model: 'ConceptB-Companero' } });
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await askFor(page, 'Mostrador A');
+  await page.getByRole('button', { name: 'Guíame' }).click();
+  await expect.poll(async () => (await snapshot(page)).robot.state, { timeout: 60_000 }).toBe('arrived');
+  // minimap: the task's zone (CK-A) is the highlighted one; only the A/B destinations are drawn
+  await expect(researcher.locator('[data-testid="map-zone"]')).toHaveCount(2);
+  await expect(researcher.locator('[data-testid="map-zone"][data-id="CK-A"]')).toHaveAttribute('data-target', 'yes');
+  await researcher.waitForTimeout(800);
+  await researcher.screenshot({ path: 'docs/screenshots/r-ab-investigador.png' });
+});
+
+test('check-in scenario, desk task: furniture in both views and the minimap highlights the real zone of desk 785 (researcher capture)', async ({ page, context }) => {
+  const researcher = await context.newPage(); await researcher.goto('/?view=researcher');
+  await page.goto('/?scenario=facturacion&task=T-D785&speed=8'); await page.bringToFront(); await ready(page);
+  await expect(researcher.getByTestId('conn')).toHaveText(/Conectado/, { timeout: 15_000 });
+  await expect.poll(() => info(page, 'passenger'), { timeout: 20_000 }).toMatchObject({ hasCheckin: true });
+  await expect.poll(() => info(researcher, 'researcher'), { timeout: 20_000 }).toMatchObject({ hasCheckin: true });
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await askFor(page, 'Mostrador 785');
+  await page.getByRole('button', { name: 'Guíame' }).click();
+  await expect.poll(async () => (await snapshot(page)).robot.state, { timeout: 60_000 }).toBe('arrived');
+  const zone = researcher.locator('[data-testid="map-zone"][data-id="DESK-785"]');
+  await expect(zone).toHaveAttribute('data-target', 'yes');
+  await expect(zone).toHaveAttribute('data-requested', 'yes');
+  await expect(zone).toHaveAttribute('data-zone', 'WZ-DESK-785'); // the desk's own derived zone, not the block queue
+  await expect(researcher.locator('[data-testid="map-zone"]')).toHaveCount(4);
+  await expect(researcher.getByTestId('arrival-notice')).toContainText('mostrador 785 (Isla R3)');
+  await researcher.waitForTimeout(800);
+  await researcher.screenshot({ path: 'docs/screenshots/r-785-investigador.png' });
 });

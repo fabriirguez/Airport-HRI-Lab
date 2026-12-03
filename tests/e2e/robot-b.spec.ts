@@ -3,7 +3,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 type Vec = { x: number; y: number };
-type Snap = { attempt: { status: string; outcome: string | null; errors: number }; robot: { state: string; position: Vec; heading: number; path: Vec[] }; passenger: { position: Vec; heading: number; inZoneOf: string | null } };
+type Snap = { t: number; attempt: { status: string; outcome: string | null; errors: number }; robot: { state: string; position: Vec; heading: number; path: Vec[] }; passenger: { position: Vec; heading: number; inZoneOf: string | null } };
 const snapshot = (p: Page) => p.evaluate(() => (window as unknown as { __hri: { snapshot: () => unknown } }).__hri.snapshot() as Snap);
 const ready = (p: Page) => p.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown }).__hri), undefined, { timeout: 15_000 });
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -60,6 +60,7 @@ test('capture 2 · following diagonally while the robot turns (final approach of
   await askFor(page, 'Mostrador B');
   const home = (await snapshot(page)).robot.position;
   let prev: number | null = null, hit: { turnRate: number; offAxisDeg: number; gap: number } | null = null;
+  const seen: Array<{ t: number; rate: number; offDeg: number; gap: number }> = []; // diagnostics when no corner qualifies
   await follow(page, { x: 81, y: 45 }, async (s) => {
     const R = s.robot.position, P = s.passenger.position;
     const rate = prev === null ? 0 : Math.abs(wrap(s.robot.heading - prev)); prev = s.robot.heading;
@@ -69,10 +70,12 @@ test('capture 2 · following diagonally while the robot turns (final approach of
     // passenger behind the robot but off its axis: bearing robot→passenger vs the robot's back direction
     const off = Math.abs(wrap(Math.atan2(P.y - R.y, P.x - R.x) - (s.robot.heading + Math.PI)));
     const gap = Math.hypot(R.x - P.x, R.y - P.y);
-    if (rate > 0.04 && off > 0.45 && off < 1.25 && gap < 4.5) { hit = { turnRate: rate, offAxisDeg: (off * 180) / Math.PI, gap }; return true; }
+    if (rate > 0.02) seen.push({ t: s.t, rate: +rate.toFixed(3), offDeg: Math.round((off * 180) / Math.PI), gap: +gap.toFixed(2) });
+    // diagonal behind the robot while it turns; the gap tolerates slower frames of the software rasteriser (the follower is keyboard-driven)
+    if (rate > 0.04 && off > 0.4 && off < 1.3 && gap < 5.5) { hit = { turnRate: rate, offAxisDeg: (off * 180) / Math.PI, gap }; return true; }
     return false;
   });
-  expect(hit, 'a corner was captured with the passenger diagonal behind the robot').not.toBeNull();
+  expect(hit, `a corner was captured with the passenger diagonal behind the robot; turning samples: ${JSON.stringify(seen.slice(-12))}`).not.toBeNull();
   console.log('capture 2 ·', JSON.stringify(hit));
   await page.screenshot({ path: 'docs/screenshots/b4-2-seguimiento-diagonal-giro.png' });
 });

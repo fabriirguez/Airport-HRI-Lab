@@ -55,13 +55,13 @@ function BlockSignage({ block }: { block: Block }) {
   const x = block.faceX + normal * 2.4, w = 4.2, h = (w * 680) / 2048, cy = 3.6 + h / 2;
   const barriers = useMemo(() => {
     const parts: THREE.BufferGeometry[] = [];
-    for (const y of [block.yMin, block.yMax]) {
-      const xs = [0.8, 2.0, 3.2].map((d) => block.faceX + normal * d);
-      for (const px of xs) { const p = new THREE.CylinderGeometry(0.03, 0.03, 0.95, 10); p.translate(px, 0.475, y); parts.push(p); const b = new THREE.CylinderGeometry(0.17, 0.17, 0.02, 16); b.translate(px, 0.01, y); parts.push(b); }
-      const belt = new THREE.BoxGeometry(Math.abs(xs[2]! - xs[0]!), 0.05, 0.02); belt.translate((xs[0]! + xs[2]!) / 2, 0.9, y); parts.push(belt);
+    for (const row of block.barriers) {
+      const n = 3, xs = Array.from({ length: n }, (_, i) => row.x0 + ((row.x1 - row.x0) * i) / (n - 1));
+      for (const px of xs) { const p = new THREE.CylinderGeometry(0.03, 0.03, 0.95, 10); p.translate(px, 0.475, row.y); parts.push(p); const b = new THREE.CylinderGeometry(0.17, 0.17, 0.02, 16); b.translate(px, 0.01, row.y); parts.push(b); }
+      const belt = new THREE.BoxGeometry(row.x1 - row.x0, 0.05, 0.02); belt.translate((row.x0 + row.x1) / 2, 0.9, row.y); parts.push(belt);
     }
     return mergeGeometries(parts)!;
-  }, [block, normal]);
+  }, [block]);
   return (
     <group name={`block-${block.id}`}>
       <group position={[x, cy, yC]}>
