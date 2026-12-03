@@ -13,7 +13,7 @@ Estado: **registro para D-028**, corregido tras la revisión de Work sobre `d63c
 
 ### 1.2 «Planos del aeropuerto» / Aena Maps
 - URL: https://www.aena.es/es/map.html?ca=MAD
-- Mapa interactivo (Mapbox/CARTO/OSM) y promoción de la app Aena Maps. No hay PDF ni PNG descargable de la planta 2 de la T4 ni texto con números de mostradores. El plano «2642_0441_3» que usa nuestro sector no se localiza en aena.es.
+- Mapa interactivo (Mapbox/CARTO/OSM) y promoción de la app Aena Maps. No hay PDF ni PNG descargable de la planta 2 de la T4 ni texto con números de mostradores. La lámina «2642_0441_3» (T-15) está pendiente de consulta y no se localiza en aena.es. La base geométrica utilizada por el sector es el plano de facturación «Facturación – Planta 2 – Terminal 4» del catálogo Aena/Exterior Plus, p. 14 (T-12), contrastado con el esquema del CRTM (T-02).
 - No afirma: nada sobre islas ni rangos.
 
 ### 1.3 Directorio «Aerolíneas»
