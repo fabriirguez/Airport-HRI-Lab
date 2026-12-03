@@ -44,32 +44,54 @@ export function blockSignTexture(block: Block): THREE.CanvasTexture {
   return finish(c);
 }
 
-/** Departures / check-in board (FIDS) at the entrance: one row per flight, with its counter range and island. */
+/** Departures / check-in board (FIDS) at the entrance: one row per flight, with its counter range and island.
+ *  Columns are laid out from the MEASURED width of their texts, with a gap between columns that stays visible from the
+ *  AC-2 entrance (≥ GAP_MIN px on a 2048 px canvas = 10 m board); flight numbers share one left edge and destinations
+ *  start exactly under the DESTINO header. Font sizes are kept (legibility from the passenger's position). */
 export const BOARD_TOP = 210, BOARD_ROW = 170, BOARD_PAD = 50;
+const BOARD_W = 2048, BOARD_MARGIN = 60, GAP_MIN = 70, GAP_TARGET = 110;
 export function boardTexture(rows: FidsRow[]): THREE.CanvasTexture {
-  const w = 2048, h = BOARD_TOP + rows.length * BOARD_ROW + BOARD_PAD, [c, g] = canvas(w, h);
+  const w = BOARD_W, h = BOARD_TOP + rows.length * BOARD_ROW + BOARD_PAD, [c, g] = canvas(w, h);
+  const widest = (font: string, texts: string[]) => { g.font = font; return Math.max(0, ...texts.map((t) => g.measureText(t).width)); };
+  const fonts = (k: number) => ({ std: `700 ${Math.round(80 * k)}px ${FONT}`, flight: `700 ${Math.round(80 * k)}px ${FONT}`, dest: `600 ${Math.round(68 * k)}px ${FONT}`, air: `500 ${Math.round(50 * k)}px ${FONT}`, range: `800 ${Math.round(96 * k)}px ${FONT}`, sub: `500 ${Math.round(40 * k)}px ${FONT}`, head: `600 ${Math.round(36 * k)}px ${FONT}` });
+  const texts = {
+    std: rows.map((r) => r.flight.std), flight: rows.map((r) => `${r.flight.airline} ${r.flight.number}`),
+    dest: rows.map((r) => `${r.flight.destination.city['es']} · ${r.flight.destination.iata}`), air: rows.map((r) => r.airline.name),
+    range: rows.map((r) => rangeLabel(r.block.range.first, r.block.range.last)), sub: rows.map((r) => `Isla ${r.block.islandRef} · ${r.flight.status['es']}`),
+  };
+  const DOT = 52; // airline colour dot + space before the name
+  // widths of the five columns (headers included) at a font scale k; the texts must fit with at least GAP_MIN between columns
+  const measure = (k: number) => { const F = fonts(k); return { F, widths: [Math.max(widest(F.std, texts.std), widest(F.head, ['SALIDA'])), Math.max(widest(F.flight, texts.flight), widest(F.head, ['VUELO'])),
+    Math.max(widest(F.dest, texts.dest), widest(F.head, ['DESTINO'])), DOT + Math.max(widest(F.air, texts.air), widest(F.head, ['COMPAÑÍA']) - DOT),
+    Math.max(widest(F.range, texts.range), widest(F.sub, texts.sub), widest(F.head, ['MOSTRADORES']))] }; };
+  // the base sizes are the ones legible from START-1; they shrink only as much as the longest texts require (never below 80 %)
+  let k = 1, m = measure(k);
+  for (let i = 0; i < 12 && m.widths.reduce((a, b) => a + b, 0) + 4 * GAP_MIN > w - 2 * BOARD_MARGIN && k > 0.8; i++) { k = Math.max(0.8, k - 0.02); m = measure(k); }
+  const { F, widths } = m;
+  const avail = w - 2 * BOARD_MARGIN - widths.reduce((a, b) => a + b, 0);
+  const gap = Math.max(GAP_MIN, Math.min(GAP_TARGET, avail / 4));
+  const cols = widths.reduce<number[]>((acc, wi, i) => { acc.push(i === 0 ? BOARD_MARGIN : acc[i - 1]! + widths[i - 1]! + gap); void wi; return acc; }, []);
   g.fillStyle = INK; g.fillRect(0, 0, w, h);
   g.fillStyle = BADGE; g.fillRect(0, 0, w, 14);
   g.fillStyle = '#ffffff'; g.textBaseline = 'middle'; g.textAlign = 'left';
-  g.font = `800 92px ${FONT}`; g.fillText('Facturación · Check-in', 60, 92);
-  g.font = `500 52px ${FONT}`; g.fillStyle = 'rgba(255,255,255,.75)'; g.textAlign = 'right'; g.fillText('Salidas · Departures', w - 60, 92);
-  const cols = [60, 290, 620, 1080, 1560]; // salida, vuelo, destino, compañía, mostradores
-  g.fillStyle = 'rgba(255,255,255,.55)'; g.font = `600 36px ${FONT}`; g.textAlign = 'left';
+  g.font = `800 92px ${FONT}`; g.fillText('Facturación · Check-in', BOARD_MARGIN, 92);
+  g.font = `500 52px ${FONT}`; g.fillStyle = 'rgba(255,255,255,.75)'; g.textAlign = 'right'; g.fillText('Salidas · Departures', w - BOARD_MARGIN, 92);
+  g.fillStyle = 'rgba(255,255,255,.55)'; g.font = F.head; g.textAlign = 'left';
   ['SALIDA', 'VUELO', 'DESTINO', 'COMPAÑÍA', 'MOSTRADORES'].forEach((t, i) => g.fillText(t, cols[i]!, 170));
-  g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(60, 196, w - 120, 3);
+  g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(BOARD_MARGIN, 196, w - 2 * BOARD_MARGIN, 3);
   rows.forEach((r, i) => {
     const y = BOARD_TOP + i * BOARD_ROW + BOARD_ROW / 2;
     g.fillStyle = i % 2 ? 'rgba(255,255,255,.05)' : 'transparent'; g.fillRect(30, y - BOARD_ROW / 2, w - 60, BOARD_ROW);
-    g.fillStyle = '#ffffff'; g.font = `700 80px ${FONT}`; g.textAlign = 'left';
-    g.fillText(r.flight.std, cols[0]!, y);
-    g.fillText(`${r.flight.airline} ${r.flight.number}`, cols[1]!, y);
-    g.font = `600 68px ${FONT}`; g.fillText(`${r.flight.destination.city['es']} · ${r.flight.destination.iata}`, cols[2]!, y);
+    g.fillStyle = '#ffffff'; g.textAlign = 'left';
+    g.font = F.std; g.fillText(texts.std[i]!, cols[0]!, y);
+    g.font = F.flight; g.fillText(texts.flight[i]!, cols[1]!, y);
+    g.font = F.dest; g.fillText(texts.dest[i]!, cols[2]!, y);
     g.fillStyle = r.airline.color; g.beginPath(); g.arc(cols[3]! + 18, y, 18, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#ffffff'; g.font = `500 50px ${FONT}`; g.fillText(r.airline.name, cols[3]! + 52, y);
-    g.fillStyle = BADGE; g.font = `800 96px ${FONT}`; g.fillText(rangeLabel(r.block.range.first, r.block.range.last), cols[4]!, y - 14);
-    g.fillStyle = 'rgba(255,255,255,.75)'; g.font = `500 40px ${FONT}`; g.fillText(`Isla ${r.block.islandRef} · ${r.flight.status['es']}`, cols[4]!, y + 56);
+    g.fillStyle = '#ffffff'; g.font = F.air; g.fillText(texts.air[i]!, cols[3]! + DOT, y);
+    g.fillStyle = BADGE; g.font = F.range; g.fillText(texts.range[i]!, cols[4]!, y - 14);
+    g.fillStyle = 'rgba(255,255,255,.75)'; g.font = F.sub; g.fillText(texts.sub[i]!, cols[4]!, y + 56);
   });
-  return finish(c);
+  const t = finish(c); t.userData['layout'] = { cols, widths, gap, fontScale: k }; return t;
 }
 export const BOARD_ASPECT = (rows: number) => 2048 / (BOARD_TOP + rows * BOARD_ROW + BOARD_PAD);
 export { PAPER };
