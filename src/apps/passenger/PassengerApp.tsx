@@ -171,7 +171,7 @@ export function PassengerApp() {
     lastPub.current = now;
     const s = sim.snapshot();
     useMissionUi.getState().setSnap(s);
-    chan.current?.post({ kind: 'snapshot', sessionId, snap: s });
+    chan.current?.post({ kind: 'snapshot', sessionId, snap: s, sentAt: Date.now() });
   }, [sim, sessionId]);
   const act = useCallback((fn: () => unknown) => { fn(); publish(true); }, [publish]);
   const stepper = useMemo(() => makeStepper(sim, keys, cfg.speed, publish), [sim, cfg.speed, publish]);

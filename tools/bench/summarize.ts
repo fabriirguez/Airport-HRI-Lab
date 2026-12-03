@@ -13,4 +13,11 @@ for (const r of d.results) for (const [view, s] of [['Pasajero', r.passenger], [
 lines.push('', '| Configuración | Búfer del pasajero | Llamadas de dibujo (pasajero / investigador) | Triángulos (pasajero / investigador) | Guion |', '|---|---|---|---|---|');
 for (const r of d.results) lines.push(`| ${r.config} · ${r.run} | ${r.passengerRender?.bufferWidth} × ${r.passengerRender?.bufferHeight} | ${r.passengerRender?.calls} / ${r.researcherRender?.calls} | ${r.passengerRender?.triangles} / ${r.researcherRender?.triangles} | ${r.script.join('; ')} |`);
 lines.push('', `GPU: ${[...new Set(d.results.map((r: { passengerRenderer: string }) => r.passengerRenderer))].join(', ')}`);
+type Dwell = { attempt: number; sessionId: string | null; appVersion: string | null; schema: string | null; zoneSamples: number; benchFirstDwellingSeenAt: number | null; deltaMs: { enteredToSnapshotReceived: number | null; enteredToEventReceived: number | null; enteredToDwellingShown: number | null; snapshotReceivedToShown: number | null } };
+if (d.results.some((r: { dwellChecks?: Dwell[] }) => r.dwellChecks?.length)) {
+  const ms = (x: number | null) => (x === null ? '—' : `${x} ms`);
+  lines.push('', '| Configuración · ejecución | Intento | Sesión | appVersion | Esquema | Entrada en zona → snapshot recibido | → evento recibido | → aviso de espera mostrado | Recibido → mostrado | Visto por el guion |', '|---|---|---|---|---|---|---|---|---|---|');
+  for (const r of d.results) for (const c of (r.dwellChecks ?? []) as Dwell[])
+    lines.push(`| ${r.config} · ${r.run} | ${c.attempt} | ${c.sessionId ?? '—'} | ${c.appVersion ?? '—'} | ${c.schema ?? '—'} | ${ms(c.deltaMs.enteredToSnapshotReceived)} | ${ms(c.deltaMs.enteredToEventReceived)} | ${ms(c.deltaMs.enteredToDwellingShown)} | ${ms(c.deltaMs.snapshotReceivedToShown)} | ${c.benchFirstDwellingSeenAt !== null ? 'sí' : 'NO'} (${c.zoneSamples} muestras) |`);
+}
 console.log(lines.join('\n'));

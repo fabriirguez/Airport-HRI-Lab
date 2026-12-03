@@ -3,7 +3,7 @@
 // Usage: node --no-warnings tools/bench/defense-rehearsal.ts [baseUrl] [runsPerConfig]
 // Requires the production build served (npm run build && npx vite preview --port 4173).
 import { chromium, type Page, type BrowserContext } from '@playwright/test';
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 
 const BASE = process.argv[2] ?? 'http://127.0.0.1:4173';
@@ -17,7 +17,11 @@ const CONFIGS = [
 ];
 const ZONE_A = { x: 45, y: 16 };
 type Vec = { x: number; y: number };
-type Snap = { attempt: { status: string; outcome: string | null; attempt: number }; robot: { state: string; position: Vec; path: Vec[] }; passenger: { position: Vec; heading: number }; kiosk: string };
+type Snap = { attempt: { status: string; outcome: string | null; attempt: number }; robot: { state: string; position: Vec; path: Vec[] }; passenger: { position: Vec; heading: number; inZoneOf: string | null }; kiosk: string };
+/** Timing record exposed by the researcher window (src/apps/shared/researcherTiming.ts). */
+type Timing = { received: Array<{ at: number; sentAt: number | null; simT: number; attempt: number; inZoneOf: string | null }>; events: Array<{ at: number; type: string; attempt: number; t_wall: string }>; displayed: Array<{ at: number; kind: string | null; attempt: number | null }> };
+type Exported = { schema: string; meta: { sessionId: string; appVersion: string }; events: Array<{ type: string; attempt: number; t_wall: string; data: Record<string, unknown> }> };
+const timingOf = (p: Page) => p.evaluate(() => (window as unknown as { __hriResearcherTiming?: () => Timing }).__hriResearcherTiming?.() ?? null);
 const snap = (p: Page) => p.evaluate(() => (window as unknown as { __hri: { snapshot: () => unknown } }).__hri.snapshot() as Snap);
 
 async function startRecorder(p: Page) {
@@ -48,6 +52,9 @@ const renderInfo = (p: Page, name: string) => p.evaluate((n) => (window as unkno
 
 /** One guided attempt with the NORMAL keyboard controls (same driver as the E2E full-route test). */
 async function guidedAttempt(page: Page, researcher: Page, deadline: number) {
+  // dwell check: when the bench first sees the passenger inside WZ-CK-A, and when it first sees the researcher's 'dwelling' notice
+  let benchFirstInZoneAt: number | null = null, benchFirstDwellingSeenAt: number | null = null, zoneSamples = 0;
+  const done = (status: 'closed' | 'timeout') => ({ status, benchFirstInZoneAt, benchFirstDwellingSeenAt, zoneSamples });
   await page.getByRole('button', { name: 'Empezar' }).click();
   await page.getByRole('button', { name: 'Pedir ayuda' }).click();
   await page.getByRole('button', { name: 'Mostrador A' }).click();
@@ -55,7 +62,13 @@ async function guidedAttempt(page: Page, researcher: Page, deadline: number) {
   let k = 1, path: Vec[] = [];
   while (Date.now() < deadline) {
     const s = await snap(page);
-    if (s.attempt.status === 'closed') return 'closed';
+    if (s.attempt.status === 'closed') return done('closed');
+    if (s.passenger.inZoneOf === 'CK-A') {
+      if (benchFirstInZoneAt === null) benchFirstInZoneAt = await page.evaluate(() => Date.now());
+      zoneSamples++;
+      const seen = await researcher.evaluate(() => ({ kind: document.querySelector<HTMLElement>('[data-testid="arrival-notice"]')?.dataset['kind'] ?? null, now: Date.now() }));
+      if (seen.kind === 'dwelling' && benchFirstDwellingSeenAt === null) benchFirstDwellingSeenAt = seen.now;
+    }
     if (s.robot.path.length > 1) path = s.robot.path;
     const P = s.passenger.position, R = s.robot.position, arrived = s.robot.state === 'arrived';
     while (k < path.length && Math.hypot(path[k]!.x - P.x, path[k]!.y - P.y) < 0.8) k++;
@@ -70,8 +83,7 @@ async function guidedAttempt(page: Page, researcher: Page, deadline: number) {
     await page.waitForTimeout(110);
     for (const key of keys) await page.keyboard.up(key);
   }
-  void researcher;
-  return 'timeout';
+  return done('timeout');
 }
 
 async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
@@ -97,17 +109,37 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
   const log: string[] = [];
   const at = () => `${((Date.now() - t0) / 1000).toFixed(1)} s`;
   let attempts = 0;
+  const dwellChecks: Array<Record<string, unknown>> = [];
   while (Date.now() < deadline) {
     attempts++;
     const r = await guidedAttempt(page, researcher, deadline);
-    log.push(`attempt ${attempts}: ${r} at ${((Date.now() - t0) / 1000).toFixed(1)} s`);
-    if (r !== 'closed' || Date.now() > deadline - 8000) break;
+    log.push(`attempt ${attempts}: ${r.status} at ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+    if (r.status !== 'closed' || Date.now() > deadline - 8000) break;
     // moderator: export and reset from the researcher window, then the next attempt
     const dl = researcher.waitForEvent('download', { timeout: 10_000 }).catch(() => null);
     log.push(`export click at ${at()}`);
     await researcher.getByRole('button', { name: 'Exportar JSON' }).click();
-    await dl;
+    const download = await dl;
     log.push(`download done at ${at()}`);
+    // dwell + version check for THIS attempt and THIS session: the exported JSON, the researcher's timing record and the bench's own samples
+    const file = download ? await download.path() : null;
+    const exported = file ? (JSON.parse(readFileSync(file, 'utf8')) as Exported) : null;
+    const timing = await timingOf(researcher);
+    const n = attempts;
+    const entered = exported?.events.filter((e) => e.type === 'participant.entered_wait_zone' && e.attempt === n && e.data['counterId'] === 'CK-A').at(-1) ?? null;
+    const enteredWall = entered ? Date.parse(entered.t_wall) : null;
+    const after = (x: number | null) => enteredWall === null || x === null || x >= enteredWall - 5;
+    const rx = timing?.received.find((x) => x.attempt === n && x.inZoneOf === 'CK-A' && after(x.sentAt)) ?? null;
+    const evRx = timing?.events.find((x) => x.attempt === n && x.type === 'participant.entered_wait_zone' && after(Date.parse(x.t_wall))) ?? null;
+    const shown = timing?.displayed.find((x) => x.attempt === n && x.kind === 'dwelling' && after(x.at)) ?? null;
+    const d = (x: number | null | undefined) => (enteredWall !== null && x != null ? x - enteredWall : null);
+    dwellChecks.push({
+      attempt: n, sessionId: exported?.meta.sessionId ?? null, appVersion: exported?.meta.appVersion ?? null, schema: exported?.schema ?? null,
+      passengerEnteredZoneWall: enteredWall, zoneSnapshotSentAt: rx?.sentAt ?? null, zoneSnapshotReceivedAt: rx?.at ?? null, zoneEventReceivedAt: evRx?.at ?? null, dwellingShownAt: shown?.at ?? null,
+      benchFirstInZoneAt: r.benchFirstInZoneAt, benchFirstDwellingSeenAt: r.benchFirstDwellingSeenAt, zoneSamples: r.zoneSamples,
+      deltaMs: { enteredToSnapshotReceived: d(rx?.at), enteredToEventReceived: d(evRx?.at), enteredToDwellingShown: d(shown?.at), snapshotReceivedToShown: rx && shown ? shown.at - rx.at : null, enteredToBenchSawDwelling: d(r.benchFirstDwellingSeenAt) },
+    });
+    log.push(`attempt ${n}: researcher showed the 3 s dwell ${shown && enteredWall !== null ? `${shown.at - enteredWall} ms after zone entry` : 'NOT shown'}; bench saw it ${r.benchFirstDwellingSeenAt !== null ? 'yes' : 'no'} (${r.zoneSamples} samples); exported appVersion ${exported?.meta.appVersion ?? 'none'}`);
     await researcher.getByRole('button', { name: 'Reiniciar intento' }).click();
     log.push(`reset click at ${at()}`);
     await page.getByRole('button', { name: 'Empezar' }).waitFor({ timeout: 10_000 });
@@ -120,6 +152,7 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
     jsHeapMB: await page.evaluate(() => { const m = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory; return m ? +(m.usedJSHeapSize / 1048576).toFixed(1) : null; }),
     passenger: stats(pf), researcher: stats(rf), script: log,
     slowFramesOver50ms: { passenger: slowFrames(pf, t0PerfP), researcher: slowFrames(rf, t0PerfR) },
+    dwellChecks,
   };
   await browser.close();
   return result;
