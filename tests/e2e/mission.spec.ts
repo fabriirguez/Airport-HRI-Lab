@@ -98,6 +98,11 @@ test('full route with normal controls at ×1: Empezar → guide to A → follow 
   expect(download.suggestedFilename()).toContain(sessionId);
   const session = JSON.parse(readFileSync((await download.path())!, 'utf8')) as ExportedSession;
   expect(session.meta).toMatchObject({ sessionId, simSpeed: 1, sessionType: 'demo' });
+  // the version shown in the researcher panel is the one written to the JSON, and it is the expected build identifier
+  const shownVersion = (await researcher.getByTestId('app-version').textContent())?.trim();
+  expect(shownVersion).toBe('0.2.3-rehearsal.1');
+  expect(session.meta.appVersion).toBe(shownVersion);
+  expect(session.schema).toBe('airport-hri-lab/session@0.1'); // schema unchanged by the version bump
   expect(session.attempts.at(-1)).toMatchObject({ attempt: 1, outcome: 'success_independent', guideRequestedFor: 'CK-A' });
   const types = session.events.map((e) => e.type);
   for (const t of ['participant.task_accepted', 'participant.destination_selected', 'participant.guide_requested', 'robot.guide_started', 'participant.entered_wait_zone', 'system.attempt_closed']) expect(types).toContain(t);

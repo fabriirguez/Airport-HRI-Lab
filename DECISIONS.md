@@ -183,3 +183,10 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - Los triángulos dibujados suben de 7 716 a 8 036, porque los lotes no se recortan por partes.
   - Los rótulos del atlas van a media resolución.
   - Cualquier elemento dinámico que se añada a `<Terminal>` debe marcarse `userData.noBatch`.
+
+## D-027 · 2026-12-03 · propuesta (pendiente de revisión de Work) · Identificador de versión para el ensayo de la defensa
+- **Contexto:** la versión etiquetada para el ensayo (`defense-rehearsal-2026-12-03`, en `9a9b1ec`) exporta las sesiones con `meta.appVersion = "0.2.2-b2"`, un identificador que no distingue esa compilación de las anteriores.
+- **Decisión:** la siguiente compilación lleva `APP_VERSION = "0.2.3-rehearsal.1"` (propuesta de Fabricio). La introduce el commit **`39ad323`**. El esquema de exportación sigue siendo `airport-hri-lab/session@0.1`: solo cambia el valor de `meta.appVersion`.
+- **La etiqueta no se mueve.** `defense-rehearsal-2026-12-03` sigue en `9a9b1ec`, cuyo código es el medido en el ensayo (M-7 y M-9). Si se ensaya con la nueva versión, el código de la escena y la simulación es el mismo; cambia el identificador exportado y el panel del investigador lo muestra.
+- **Comprobación:** la prueba E2E del recorrido completo exige que la versión mostrada en el panel del investigador sea la escrita en `meta.appVersion` del JSON descargado y que coincida con `0.2.3-rehearsal.1`; una prueba unitaria fija el valor y el esquema.
+- **Consecuencia:** las sesiones exportadas a partir de `39ad323` se distinguen por `meta.appVersion`; las de la etiqueta siguen diciendo `0.2.2-b2`.

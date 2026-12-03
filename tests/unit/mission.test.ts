@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { floorPlanSchema } from '../../src/sim/world/floorplan.ts';
 import { scenarioSchema } from '../../src/sim/world/scenario.ts';
-import { MissionSim, DEFAULT_MISSION_PARAMS } from '../../src/sim/mission/mission.ts';
+import { MissionSim, DEFAULT_MISSION_PARAMS, APP_VERSION } from '../../src/sim/mission/mission.ts';
 import { summarize } from '../../src/sim/mission/summary.ts';
 import { findPath } from '../../src/sim/nav/astar.ts';
 import { isFree, toCell } from '../../src/sim/nav/grid.ts';
@@ -228,5 +228,15 @@ describe('kiosk, robot and passenger rules', () => {
     expect(s.poses[1]!.t - s.poses[0]!.t).toBeGreaterThanOrEqual(200);
     expect(s.events.map((e) => e.seq)).toEqual(s.events.map((_, i) => i + 1));
     expect(s.events.every((e, i) => i === 0 || e.t_elapsed >= s.events[i - 1]!.t_elapsed)).toBe(true);
+  });
+});
+
+describe('exported session identifies the build', () => {
+  it('carries the app version of this build and the unchanged session schema', () => {
+    const sim = newSim();
+    const s = sim.exportSession();
+    expect(APP_VERSION).toBe('0.2.3-rehearsal.1');
+    expect(s.meta.appVersion).toBe(APP_VERSION);
+    expect(s.schema).toBe('airport-hri-lab/session@0.1');
   });
 });
