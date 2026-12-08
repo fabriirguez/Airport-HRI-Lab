@@ -2,7 +2,9 @@
 // ?speed=N accelerates the simulation for tests only; it is recorded in the session (simSpeed) and forces sessionType=demo.
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
 import { summarize } from '../../src/sim/mission/summary.ts';
+import { EVENT_COLUMNS, POSE_COLUMNS, ATTEMPT_COLUMNS } from '../../src/sim/export/csv.ts';
 import type { ExportedSession } from '../../src/sim/mission/mission.ts';
 
 type Vec = { x: number; y: number };
@@ -102,7 +104,29 @@ test('full route with normal controls at ×1: Empezar → guide to A → follow 
   const shownVersion = (await researcher.getByTestId('app-version').textContent())?.trim();
   expect(shownVersion).toBe('0.2.3-rehearsal.1');
   expect(session.meta.appVersion).toBe(shownVersion);
-  expect(session.schema).toBe('airport-hri-lab/session@0.1'); // schema unchanged by the version bump
+  expect(session.schema).toBe('airport-hri-lab/session@0.2'); // block 6: build and configuration identity added
+  // block 6: the build shown in the panel is the one exported, and it is the commit checked out; same configuration hash
+  const ident = researcher.getByTestId('build-identity');
+  const head = execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim();
+  expect(session.meta.build.commit).toBe(head);
+  expect(await ident.getAttribute('data-commit')).toBe(session.meta.build.commit);
+  expect(await ident.getAttribute('data-built-at')).toBe(session.meta.build.builtAtUtc);
+  expect(await ident.getAttribute('data-tree-clean')).toBe(String(session.meta.build.treeClean));
+  expect(session.meta.build.treeClean).toBe(session.meta.build.dirtyPaths === 0);
+  const age = Date.now() - Date.parse(session.meta.build.builtAtUtc);
+  expect(age).toBeGreaterThanOrEqual(0); expect(age).toBeLessThan(6 * 3600_000); // built for this run (UTC timestamp)
+  await expect(ident).toContainText(session.meta.build.commit.slice(0, 12));
+  expect(await ident.getAttribute('data-effective-hash')).toBe(session.meta.config.effectiveHash);
+  expect(session.meta.config).toMatchObject({ scenarioId: 't4-p2-checkin-mission-ab', checkinId: null, checkinHash: null });
+  // the three CSV tables of the same session carry the same identity
+  for (const [testId, suffix, columns] of [['export-csv-events', '_eventos.csv', EVENT_COLUMNS], ['export-csv-poses', '_poses.csv', POSE_COLUMNS], ['export-csv-attempts', '_intentos.csv', ATTEMPT_COLUMNS]] as const) {
+    const [csvDl] = await Promise.all([researcher.waitForEvent('download'), researcher.getByTestId(testId).click()]);
+    expect(csvDl.suggestedFilename()).toBe(`airport-hri-lab_P-DEMO_${sessionId}${suffix}`);
+    const [header, first] = readFileSync((await csvDl.path())!, 'utf8').split('\r\n');
+    expect(header).toBe(columns.join(','));
+    const row = Object.fromEntries(header!.split(',').map((c, i) => [c, first!.split(',')[i]]));
+    expect(row).toMatchObject({ session_id: sessionId, build_commit: head, config_effective_hash: session.meta.config.effectiveHash, schema: 'airport-hri-lab/session@0.2' });
+  }
   expect(session.attempts.at(-1)).toMatchObject({ attempt: 1, outcome: 'success_independent', guideRequestedFor: 'CK-A' });
   const types = session.events.map((e) => e.type);
   for (const t of ['participant.task_accepted', 'participant.destination_selected', 'participant.guide_requested', 'robot.guide_started', 'participant.entered_wait_zone', 'system.attempt_closed']) expect(types).toContain(t);
@@ -170,7 +194,7 @@ test('closing the passenger window: the researcher can download that last sessio
   expect(download.suggestedFilename()).toContain(sessionId);
   expect(download.suggestedFilename()).not.toContain('PARCIAL');
   const session = JSON.parse(readFileSync((await download.path())!, 'utf8')) as ExportedSession;
-  expect(session.schema).toBe('airport-hri-lab/session@0.1');
+  expect(session.schema).toBe('airport-hri-lab/session@0.2');
   expect(session.meta.sessionId).toBe(sessionId);
   expect(session.attempts.at(-1)).toMatchObject({ attempt: 1, status: 'open', guideRequestedFor: 'CK-A' });
   expect(session.events.map((e) => e.type)).toEqual(expect.arrayContaining(['participant.task_accepted', 'robot.guide_started', 'robot.arrived']));

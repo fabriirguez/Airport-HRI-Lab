@@ -30,16 +30,16 @@ Para la sesión, abre las dos vistas en **ventanas distintas** del mismo navegad
 **Pasajero:** pulsa «Empezar», acércate al robot (ya está a 2,5 m), usa su pantalla: «Pedir ayuda» → «Mostrador A» → «Guíame», y síguelo. Cuando el robot llega muestra «Mostrador A · Te espero aquí»; «Has llegado ✓» solo aparece cuando el pasajero pasa 3 s en la zona de espera (D-019, D-025). Controles: W/S o ↑/↓ avanzar, A/D o ←/→ girar, Q/E paso lateral, V para observar al robot sin moverte (vuelve con V). La pantalla del robot solo responde a menos de 4 m.
 **Robot (D-024, D-025):** la misión usa el diseño propio B «Compañero». El explorador `http://localhost:5173/?view=robot-concepts` muestra sus seis aspectos junto a la propuesta A, y `&board=A|B` muestra las láminas.
 **Facturación realista (D-028):** `http://localhost:5173/?scenario=facturacion` abre la primera versión jugable: tarjeta de embarque simulada (vuelos ficticios ZM 2041 a Londres, ZM 2043 a París, que comparte cola, y ZK 1187 a Lisboa), panel de facturación en la boca de AC-2 (tecla **F** para leerlo), carteles de isla y de bloque con los rangos, números en todos los puestos y Compañero, que confirma el vuelo y guía a la entrada de la cola de sus mostradores. Tareas: `&task=T-ZM2041` (bloque 796–799, R3), `&task=T-ZK1187` (bloque 840–843, R4) y `&task=T-D785` (un puesto concreto). Sin `scenario` se abre el escenario A/B de la defensa. Vuelos, compañías y numeración: `src/data/checkin/t4-p2.checkin.json` (numeración didáctica, ver `docs/research/T4_CHECKIN_NUMBERING.md`).
-**Investigador:** estado del intento, posiciones separadas de robot y pasajero (isométrica y mapa 2D), eventos, y botones «Marcar ayuda», «Marcar abandono», «Reiniciar intento» y «Exportar JSON».
+**Investigador:** estado del intento, posiciones separadas de robot y pasajero (isométrica y mapa 2D), eventos, y botones «Marcar ayuda», «Marcar abandono», «Reiniciar intento», «Exportar JSON» y «CSV: eventos · poses · intentos». Muestra la compilación (commit, fecha UTC, estado del árbol) y el hash de la configuración efectiva de la sesión.
 
 Parámetros de URL de la vista del pasajero: `task=T-A|T-B`, `participant=P-01`, `type=demo|pilot|study`, `speed=1..16` (solo pruebas: queda registrado y fuerza `sessionType=demo`).
-Las sesiones exportadas llevan `meta.appVersion` (ahora `0.2.3-rehearsal.1`, desde el commit `39ad323`; esquema `airport-hri-lab/session@0.1`) y el panel del investigador muestra la misma versión. La versión medida en el ensayo de la defensa está etiquetada como `defense-rehearsal-2026-12-03` (D-027).
+Las sesiones exportadas (`airport-hri-lab/session@0.2`, bloque 6) llevan la **compilación** (`meta.build`: commit completo, fecha UTC, árbol limpio o con cambios) y la **configuración efectiva** (`meta.config`: hashes SHA-256 de escenario, plano, facturación y parámetros). `meta.appVersion` (`0.2.3-rehearsal.1`) queda como etiqueta legible. Campos y columnas: `docs/DATA_DICTIONARY.md`. Para convertir archivos JSON ya exportados, también `session@0.1`, a CSV: `node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta>]`. La versión medida en el ensayo de la defensa está etiquetada como `defense-rehearsal-2026-12-03` (D-027).
 La vista del investigador agrupa la terminal en pocas llamadas de dibujo (D-026). `?view=researcher&batch=off` la dibuja sin agrupar, solo para la prueba de paridad.
 
 ```
 npm run build && npm run preview # versión estática, sin red, como en el aula
-npm run typecheck && npm test    # tsc strict + vitest (111 pruebas)
-npm run e2e                      # Playwright sobre la build de producción (28 pruebas, capturas en docs/screenshots/)
+npm run typecheck && npm test    # tsc strict + vitest (132 pruebas)
+npm run e2e                      # Playwright sobre la build de producción (34 pruebas, capturas en docs/screenshots/)
 npm run floorplan:build          # SVG → JSON + inventario + plano 2D + figura de rutas
 node --no-warnings tools/bench/defense-rehearsal.ts http://127.0.0.1:4173 2   # ensayo de defensa con GPU real (Chrome visible; requiere preview)
 ```

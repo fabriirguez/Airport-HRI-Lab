@@ -53,31 +53,90 @@ test('capture 1 · first contact: robot B in front of START-1 with the front «P
   await page.screenshot({ path: 'docs/screenshots/b4-1-primer-contacto.png' });
 });
 
+/** One sample of the turn capture: simulation time, robot state, heading, and the passenger relative to the robot. */
+type TurnSample = { t: number; state: string; heading: number; offAxis: number; gap: number };
+/**
+ * Capture criterion of «capture 2» (review of bd24dcd). The robot must be turning NOW: its heading changes between this
+ * sample and the previous sample with a DIFFERENT simulation time (consecutive samples can share t when no frame ran in
+ * between). The accumulated turn since the passenger stopped must also exceed 6°, the robot must still be guiding, and the
+ * passenger must stand behind the robot (< 90°), clearly off its axis (> 20°) and within 6 m.
+ * A robot that has finished turning (same heading at two different times) is rejected whatever the accumulated turn.
+ */
+export function turnCaptureOk(prevDistinct: TurnSample | null, cur: TurnSample, startHeading: number): boolean {
+  if (cur.state !== 'guide' || !prevDistinct || prevDistinct.t === cur.t) return false;
+  const turningNow = Math.abs(wrap(cur.heading - prevDistinct.heading)) > 0.005;
+  const turned = Math.abs(wrap(cur.heading - startHeading)) > 0.1;
+  return turningNow && turned && cur.offAxis > 0.35 && cur.offAxis < 1.5 && cur.gap < 6;
+}
+
+test('turn criterion: accepts a robot turning now; rejects one that finished turning, a repeated sample and an aligned passenger', () => {
+  const base: TurnSample = { t: 41_000, state: 'guide', heading: -0.18, offAxis: 0.6, gap: 3.6 };
+  const turning = { ...base, t: 41_050, heading: -0.26 };
+  expect(turnCaptureOk({ ...base, heading: -0.21 }, turning, -0.18 + 0.0)).toBe(false); // accumulated 4.6° only
+  expect(turnCaptureOk({ ...base, t: 41_000, heading: -0.25 }, { ...turning, heading: -0.33 }, -0.18)).toBe(true); // turning now, 8.6° so far
+  // finished turning: 41° accumulated but the same heading at two different simulation times
+  expect(turnCaptureOk({ ...base, t: 41_400, heading: -0.89 }, { ...base, t: 41_450, heading: -0.89 }, -0.18)).toBe(false);
+  // two samples with the same simulation time say nothing about turning
+  expect(turnCaptureOk({ ...base, t: 41_450, heading: -0.80 }, { ...base, t: 41_450, heading: -0.89 }, -0.18)).toBe(false);
+  // passenger aligned behind the robot (off axis < 20°), or no longer guiding
+  expect(turnCaptureOk({ ...base, heading: -0.25 }, { ...turning, heading: -0.33, offAxis: 0.2 }, -0.18)).toBe(false);
+  expect(turnCaptureOk({ ...base, heading: -0.25 }, { ...turning, heading: -0.33, state: 'arrived' }, -0.18)).toBe(false);
+});
+
 test('capture 2 · following diagonally while the robot turns (final approach of the route to B)', async ({ page }) => {
+  // What it must show: the passenger following behind the robot and OFF its axis (diagonal) while the robot turns, with the
+  // rear signage («Sígueme · B») in view. Both approved routes are straight after the first step (D-022), so the only turn
+  // with the passenger behind is the final approach to the stop of B, a LEFT turn of ~41° lasting ~0.2 s.
+  // Why it was intermittent (31/32 on 2026-12-08): (a) the follower sampled every ~0.15 s and caught the short turn only
+  // sometimes; (b) a passenger on the robot's RIGHT gets more aligned as the robot turns left; (c) key presses shorter than
+  // a frame of the software renderer could be lost. Stabilised, with the normal controls only:
+  //  1. follow until the robot is 9 m from its stop;
+  //  2. hold W+Q (forward + left side-step) until the passenger is ≥ 1.5 m to the robot's LEFT, then keep pace with W
+  //     (only while > 2.6 m behind) until the robot is at its stop; keys are held/released on the SIMULATION's positions;
+  //  3. stand still, sample every frame and capture when `turnCaptureOk` holds (turning NOW, passenger diagonal behind).
+  // The capture goes to b6-giro-estabilizado.png; the approved b4-2 capture is not overwritten.
   test.setTimeout(180_000);
   await page.goto('/?task=T-B'); await ready(page);
   await page.getByRole('button', { name: 'Empezar' }).click();
   await askFor(page, 'Mostrador B');
-  const home = (await snapshot(page)).robot.position;
-  let prev: number | null = null, hit: { turnRate: number; offAxisDeg: number; gap: number } | null = null;
-  const seen: Array<{ t: number; rate: number; offDeg: number; gap: number }> = []; // diagnostics when no corner qualifies
-  await follow(page, { x: 81, y: 45 }, async (s) => {
+  const STOP = { x: 79, y: 45 }; // WZ-CK-B robot stop (floorplan v2)
+  await follow(page, { x: 81, y: 45 }, async (s) => s.robot.state === 'guide' && Math.hypot(s.robot.position.x - STOP.x, s.robot.position.y - STOP.y) < 9);
+  /** passenger position in the robot's frame: `back` metres behind it, `left` metres to its left (plan y points south) */
+  const rel = (s: Snap) => { const dx = s.passenger.position.x - s.robot.position.x, dy = s.passenger.position.y - s.robot.position.y, c = Math.cos(s.robot.heading), n = Math.sin(s.robot.heading); return { back: -(dx * c + dy * n), left: dx * n - dy * c }; };
+  const holdUntil = async (keys: string[], done: (s: Snap) => boolean, maxMs = 8000) => {
+    for (const k of keys) await page.keyboard.down(k);
+    const t0 = Date.now(); let s = await snapshot(page);
+    while (!done(s) && s.robot.state === 'guide' && Date.now() - t0 < maxMs) { await page.waitForTimeout(15); s = await snapshot(page); }
+    for (const k of keys) await page.keyboard.up(k);
+    return s;
+  };
+  const nearStop = (s: Snap) => Math.hypot(s.robot.position.x - STOP.x, s.robot.position.y - STOP.y) < 0.7;
+  await holdUntil(['KeyW', 'KeyQ'], (s) => rel(s).left >= 1.5 || nearStop(s));
+  // keep pace (W only while more than 2.6 m behind) until the robot is about to turn at its stop
+  for (let s = await snapshot(page), held = false, t0 = Date.now(); s.robot.state === 'guide' && !nearStop(s) && Date.now() - t0 < 15_000; s = await snapshot(page)) {
+    const want = rel(s).back > 2.6;
+    if (want !== held) { if (want) await page.keyboard.down('KeyW'); else await page.keyboard.up('KeyW'); held = want; }
+    await page.waitForTimeout(15);
+  }
+  await page.keyboard.up('KeyW');
+  const start = await snapshot(page);
+  const sample = (s: Snap): TurnSample => {
     const R = s.robot.position, P = s.passenger.position;
-    const rate = prev === null ? 0 : Math.abs(wrap(s.robot.heading - prev)); prev = s.robot.heading;
-    // Both approved routes are straight after the first step (LOS smoothing, D-022): while the passenger follows, the only
-    // turn with the passenger behind is the final approach to the robot stop (the departure turn is in front of START-1).
-    if (s.robot.state !== 'guide' || Math.hypot(R.x - home.x, R.y - home.y) < 4) return false;
-    // passenger behind the robot but off its axis: bearing robot→passenger vs the robot's back direction
-    const off = Math.abs(wrap(Math.atan2(P.y - R.y, P.x - R.x) - (s.robot.heading + Math.PI)));
-    const gap = Math.hypot(R.x - P.x, R.y - P.y);
-    if (rate > 0.02) seen.push({ t: s.t, rate: +rate.toFixed(3), offDeg: Math.round((off * 180) / Math.PI), gap: +gap.toFixed(2) });
-    // diagonal behind the robot while it turns; the gap tolerates slower frames of the software rasteriser (the follower is keyboard-driven)
-    if (rate > 0.04 && off > 0.4 && off < 1.3 && gap < 5.5) { hit = { turnRate: rate, offAxisDeg: (off * 180) / Math.PI, gap }; return true; }
-    return false;
-  });
-  expect(hit, `a corner was captured with the passenger diagonal behind the robot; turning samples: ${JSON.stringify(seen.slice(-12))}`).not.toBeNull();
-  console.log('capture 2 ·', JSON.stringify(hit));
-  await page.screenshot({ path: 'docs/screenshots/b4-2-seguimiento-diagonal-giro.png' });
+    return { t: s.t, state: s.robot.state, heading: s.robot.heading, offAxis: Math.abs(wrap(Math.atan2(P.y - R.y, P.x - R.x) - (s.robot.heading + Math.PI))), gap: Math.hypot(R.x - P.x, R.y - P.y) };
+  };
+  let hit: (TurnSample & { stepDeg: number; turnDeg: number }) | null = null, prevDistinct: TurnSample | null = null, last: TurnSample | null = null;
+  const seen: Array<{ t: number; headingDeg: number; offDeg: number; gap: number; state: string }> = [];
+  for (let i = 0; i < 600 && !hit; i++) {
+    const cur = sample(await snapshot(page));
+    seen.push({ t: cur.t, headingDeg: Math.round((cur.heading * 180) / Math.PI), offDeg: Math.round((cur.offAxis * 180) / Math.PI), gap: +cur.gap.toFixed(2), state: cur.state });
+    if (last && last.t !== cur.t) prevDistinct = last; // previous sample with a different simulation time
+    if (turnCaptureOk(prevDistinct, cur, start.robot.heading)) hit = { ...cur, stepDeg: (Math.abs(wrap(cur.heading - prevDistinct!.heading)) * 180) / Math.PI, turnDeg: (Math.abs(wrap(cur.heading - start.robot.heading)) * 180) / Math.PI };
+    else if (cur.state !== 'guide') break;
+    else { last = cur; await page.waitForTimeout(10); }
+  }
+  expect(hit, `the robot was turning with the passenger diagonal behind it; start ${JSON.stringify(rel(start))}; samples: ${JSON.stringify(seen.slice(-8))}`).not.toBeNull();
+  console.log('capture 2 ·', JSON.stringify({ stepDeg: +hit!.stepDeg.toFixed(1), turnDeg: +hit!.turnDeg.toFixed(1), offAxisDeg: +((hit!.offAxis * 180) / Math.PI).toFixed(1), gap: +hit!.gap.toFixed(2), t: hit!.t }));
+  await page.screenshot({ path: 'docs/screenshots/b6-giro-estabilizado.png' });
 });
 
 test('capture 3 · arrival: the passenger reaches A, the robot faces the zone and shows «Has llegado ✓»', async ({ page }) => {

@@ -18,8 +18,9 @@ export function openChannel(onMsg: (m: ChannelMsg) => void): { post: (m: Channel
   ch.onmessage = (e: MessageEvent<ChannelMsg>) => onMsg(e.data);
   return { post: (m) => ch.postMessage(m), close: () => ch.close() };
 }
-export function downloadJson(name: string, data: unknown): void {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+export function downloadJson(name: string, data: unknown): void { downloadText(name, JSON.stringify(data, null, 2), 'application/json'); }
+export function downloadText(name: string, text: string, type: string): void {
+  const blob = new Blob([text], { type });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

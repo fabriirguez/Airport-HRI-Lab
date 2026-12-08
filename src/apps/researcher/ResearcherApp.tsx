@@ -8,7 +8,9 @@ import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
 import { StaticBatch } from '../../scene/StaticBatch.tsx';
 import { RenderInfoProbe } from '../../scene/RenderInfoProbe.tsx';
-import { openChannel, downloadJson, type ChannelMsg, type ModeratorCmd } from '../shared/channel.ts';
+import { openChannel, downloadJson, downloadText, type ChannelMsg, type ModeratorCmd } from '../shared/channel.ts';
+import { sessionCsvFiles } from '../../sim/export/csv.ts';
+import { buildLabel } from '../../sim/build/buildInfo.ts';
 import { bindingReducer, initialBinding, activeIgnored, STALE_MS, type Binding } from '../shared/session.ts';
 import { arrivalNotice } from '../shared/arrivalNotice.ts';
 import { noteSnapshotReceived, noteEventsReceived, noteNoticeShown } from '../shared/researcherTiming.ts';
@@ -59,6 +61,8 @@ export function ResearcherApp() {
   const bindingRef = useRef<Binding>(initialBinding);
   const snapRef = useRef<Snapshot | null>(null);
   const pending = useRef<Map<string, ModeratorCmd>>(new Map());
+  /** format requested for each export command (the command result arrives before the exported session) */
+  const exportFormat = useRef<Map<string, 'json' | 'csv-events' | 'csv-poses' | 'csv-attempts'>>(new Map());
   const chan = useRef<ReturnType<typeof openChannel> | null>(null);
 
   useEffect(() => {
@@ -80,7 +84,9 @@ export function ResearcherApp() {
         setLastResult(m.status === 'applied' ? `Orden «${cmd}» aplicada a ${m.sessionId}.` : `Orden «${cmd}» rechazada por ${m.sessionId}: ${m.reason}.`);
       }
       if (m.kind === 'export' && m.sessionId === bindingRef.current.boundId) {
-        downloadJson(`airport-hri-lab_${m.session.meta.participantCode}_${m.sessionId}.json`, m.session);
+        const fmt = exportFormat.current.get(m.commandId) ?? 'json'; exportFormat.current.delete(m.commandId);
+        if (fmt === 'json') downloadJson(`airport-hri-lab_${m.session.meta.participantCode}_${m.sessionId}.json`, m.session);
+        else { const f = sessionCsvFiles(m.session)[fmt === 'csv-events' ? 0 : fmt === 'csv-poses' ? 1 : 2]!; downloadText(f.name, f.csv, 'text/csv;charset=utf-8'); }
       }
     });
     chan.current.post({ kind: 'hello' });
@@ -97,10 +103,11 @@ export function ResearcherApp() {
   const boundGone = !!boundId && !connected; // closed/reloaded (bye) or silent: its data must stay downloadable here
   const ignored = activeIgnored(binding, now);
   const archived = Object.values(sessions).filter((r) => r.sessionId !== boundId);
-  const cmd = (c: ModeratorCmd, note?: string) => {
+  const cmd = (c: ModeratorCmd, note?: string, format: 'json' | 'csv-events' | 'csv-poses' | 'csv-attempts' = 'json') => {
     if (!boundId || !a) return;
     const commandId = crypto.randomUUID();
     pending.current.set(commandId, c);
+    if (c === 'export') exportFormat.current.set(commandId, format);
     chan.current?.post({ kind: 'command', commandId, sessionId: boundId, attempt: a.attempt, cmd: c, note });
   };
   const visibleEvents = (bound?.events ?? []).filter((e) => showAll || !a || e.attempt === a.attempt);
@@ -163,9 +170,19 @@ export function ResearcherApp() {
             <button onClick={() => cmd('abandon')} disabled={!connected || a.status !== 'open'}>Marcar abandono</button>
             <button onClick={() => cmd('reset')} disabled={!connected}>Reiniciar intento</button>
             <button onClick={() => cmd('export')} disabled={!connected} className="primary">Exportar JSON</button>
+            <span className="csv-group" role="group" aria-label="Exportar CSV">
+              <span className="csv-label">CSV:</span>
+              <button onClick={() => cmd('export', undefined, 'csv-events')} disabled={!connected} data-testid="export-csv-events">eventos</button>
+              <button onClick={() => cmd('export', undefined, 'csv-poses')} disabled={!connected} data-testid="export-csv-poses">poses</button>
+              <button onClick={() => cmd('export', undefined, 'csv-attempts')} disabled={!connected} data-testid="export-csv-attempts">intentos</button>
+            </span>
           </div>
           {lastResult && <p className="meta" data-testid="command-result">{lastResult}</p>}
           <p className="meta">Sesión {snap.meta.sessionId} · {snap.meta.participantCode} · {snap.meta.sessionType} · ×{snap.meta.simSpeed} · floorplan {snap.meta.floorplanHash.slice(0, 10)}… · app <span data-testid="app-version">{snap.meta.appVersion}</span></p>
+          {/* build and effective configuration of THIS session, the same values written to the JSON and CSV exports (block 6) */}
+          <p className="meta" data-testid="build-identity" data-commit={snap.meta.build?.commit ?? 'unknown'} data-built-at={snap.meta.build?.builtAtUtc ?? 'unknown'} data-tree-clean={String(snap.meta.build?.treeClean ?? 'unknown')} data-effective-hash={snap.meta.config?.effectiveHash ?? 'unknown'}>
+            Compilación {snap.meta.build ? buildLabel(snap.meta.build) : 'desconocida'} · configuración {snap.meta.config ? `${snap.meta.config.effectiveHash.slice(0, 12)}…` : 'desconocida'}
+          </p>
         </>}
         <MiniMap snap={snap} checkin={checkin} />
         <h3>Eventos {a && !showAll ? `del intento ${a.attempt}` : 'de la sesión'}</h3>

@@ -237,6 +237,6 @@ describe('exported session identifies the build', () => {
     const s = sim.exportSession();
     expect(APP_VERSION).toBe('0.2.3-rehearsal.1');
     expect(s.meta.appVersion).toBe(APP_VERSION);
-    expect(s.schema).toBe('airport-hri-lab/session@0.1');
+    expect(s.schema).toBe('airport-hri-lab/session@0.2'); // block 6: build and config identity added
   });
 });
