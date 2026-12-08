@@ -10,13 +10,16 @@ import { pointInShape } from '../world/geometry.ts';
 import type { Vec2, Shape } from '../world/geometry.ts';
 import { type Scenario, type Destination, resolveDestinations } from '../world/scenario.ts';
 import { planWithFurniture, type ResolvedCheckin } from '../world/checkin.ts';
+import { BUILD, type BuildInfo } from '../build/buildInfo.ts';
+import { hashOf } from '../build/hash.ts';
 import { buildGrid, DEFAULT_NAV_PARAMS, type Grid, type NavParams } from '../nav/grid.ts';
 import { findPath } from '../nav/astar.ts';
 import { EventLog, type SimEvent } from '../events/eventLog.ts';
 import { RobotController, DEFAULT_ROBOT_MOTION, type RobotMotionParams } from '../robot/robotController.ts';
 import { PassengerController, DEFAULT_PASSENGER, type PassengerInput, type PassengerParams } from '../passenger/passengerController.ts';
 
-export const APP_VERSION = '0.2.3-rehearsal.1'; // build for the next defense rehearsal (tag defense-rehearsal-2026-12-03 = 0.2.2-b2 code)
+export const APP_VERSION = '0.2.3-rehearsal.1'; // human label only; the code is identified by meta.build (block 6)
+export const SESSION_SCHEMA = 'airport-hri-lab/session@0.2' as const;
 export type SessionType = 'demo' | 'pilot' | 'study';
 export type AttemptStatus = 'not_started' | 'open' | 'closed';
 export type Outcome = 'success_independent' | 'success_assisted' | 'abandoned';
@@ -37,6 +40,19 @@ export interface SessionMeta {
   appVersion: string; scenarioId: string; floorplanId: string; floorplanHash: string; sessionType: SessionType;
   participantCode: string; condition: string; seed: number; simSpeed: number; createdAt: string;
   timeModel: string;
+  /** code that produced the session: full commit, UTC build time, working-tree state (block 6) */
+  build: BuildInfo;
+  /** effective configuration: SHA-256 of the canonical JSON of each part, and of the four together (block 6) */
+  config: ConfigIdentity;
+}
+export interface ConfigIdentity {
+  scenarioId: string; scenarioHash: string;
+  floorplanId: string; floorplanHash: string;
+  /** null when the scenario uses no check-in configuration (A/B mission) */
+  checkinId: string | null; checkinHash: string | null;
+  paramsHash: string;
+  /** hash of { scenarioHash, floorplanHash, checkinHash, paramsHash } */
+  effectiveHash: string;
 }
 export const TIME_MODEL = 't_elapsed = simulation clock (ms; fixed 50 ms steps at simSpeed x real time; catches up after background throttling); t_real = real monotonic ms since session start; t_wall = ISO wall clock (informative)';
 export interface Pose { t: number; robot: { x: number; y: number; h: number }; passenger: { x: number; y: number; h: number } }
@@ -74,7 +90,7 @@ export interface ArrivalState {
   dwellRequiredMs: number;
 }
 export interface ExportedSession {
-  schema: 'airport-hri-lab/session@0.1';
+  schema: typeof SESSION_SCHEMA;
   meta: SessionMeta; params: MissionParams; robotHome: { position: Vec2; heading: number };
   attempts: AttemptState[]; events: SimEvent[]; poses: Pose[];
 }
@@ -88,13 +104,17 @@ export class MissionSim {
   private robotPath: Vec2[] = []; private zone: string | null = null; private zoneEnteredAt = 0; private zoneErrorLogged = false; private unguidedLogged = false;
   private attemptState: AttemptState; private closedAttempts: AttemptState[] = [];
 
-  readonly plan: FloorPlan; readonly scenario: Scenario; readonly params: MissionParams;
+  readonly plan: FloorPlan; readonly scenario: Scenario; readonly params: MissionParams; readonly checkin: ResolvedCheckin | null;
   constructor(plan: FloorPlan, scenario: Scenario, meta: Partial<SessionMeta> = {}, params: MissionParams = DEFAULT_MISSION_PARAMS, clocks: { wall?: () => string; real?: () => number } = {}, checkin?: ResolvedCheckin) {
     this.plan = plan; this.scenario = scenario; this.params = params;
+    // the check-in configuration takes part ONLY when the scenario declares it (the A/B mission ignores it: no furniture
+    // obstacles in its grids and no check-in hash in its identity) — block 6, defect found while hashing the config
+    const ck = scenario.checkinId ? checkin : undefined;
+    this.checkin = ck ?? null;
     this.log = new EventLog({ ...clocks, attempt: () => this.attemptState?.attempt ?? 1 });
-    this.destinations = resolveDestinations(plan, scenario, checkin);
+    this.destinations = resolveDestinations(plan, scenario, ck);
     // queue barriers and kiosks of the check-in configuration are obstacles for both grids (review of d63cb71)
-    const navPlan = checkin ? planWithFurniture(plan, checkin) : plan;
+    const navPlan = ck ? planWithFurniture(plan, ck) : plan;
     this.robotGrid = buildGrid(navPlan, params.robotNav);
     this.passengerGrid = buildGrid(navPlan, params.passengerNav);
     const home = this.robotHome();
@@ -103,7 +123,7 @@ export class MissionSim {
     this.meta = {
       sessionId: 'S-LOCAL', appVersion: APP_VERSION, scenarioId: scenario.id, floorplanId: plan.id, floorplanHash: plan.floorplanHash,
       sessionType: 'demo', participantCode: 'P-DEMO', condition: 'screen-only', seed: 0, simSpeed: 1, createdAt: clocks.wall ? clocks.wall() : new Date().toISOString(),
-      timeModel: TIME_MODEL, ...meta,
+      timeModel: TIME_MODEL, build: BUILD, config: configIdentity(plan, scenario, params, ck), ...meta,
     };
     this.attemptState = this.freshAttempt(1);
     this.log.push(0, 'system', 'system.session_created', { ...this.meta });
@@ -287,7 +307,7 @@ export class MissionSim {
   }
   exportSession(): ExportedSession {
     return {
-      schema: 'airport-hri-lab/session@0.1', meta: this.meta, params: this.params, robotHome: this.robotHome(),
+      schema: SESSION_SCHEMA, meta: this.meta, params: this.params, robotHome: this.robotHome(),
       attempts: [...this.closedAttempts, this.attemptState], events: [...this.log.all()], poses: [...this.poses],
     };
   }
@@ -334,3 +354,13 @@ export class MissionSim {
   }
 }
 const round = (v: number): number => Math.round(v * 1000) / 1000;
+
+/** Identity of the effective configuration of a mission (block 6): what the simulation actually used. */
+export function configIdentity(plan: FloorPlan, scenario: Scenario, params: MissionParams, checkin?: ResolvedCheckin | null): ConfigIdentity {
+  const scenarioHash = hashOf(scenario), paramsHash = hashOf(params), checkinHash = checkin ? hashOf(checkin.config) : null;
+  return {
+    scenarioId: scenario.id, scenarioHash, floorplanId: plan.id, floorplanHash: plan.floorplanHash,
+    checkinId: checkin ? checkin.config.id : null, checkinHash, paramsHash,
+    effectiveHash: hashOf({ scenarioHash, floorplanHash: plan.floorplanHash, checkinHash, paramsHash }),
+  };
+}

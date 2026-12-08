@@ -54,28 +54,56 @@ test('capture 1 · first contact: robot B in front of START-1 with the front «P
 });
 
 test('capture 2 · following diagonally while the robot turns (final approach of the route to B)', async ({ page }) => {
+  // What it must show: the passenger following behind the robot and OFF its axis (diagonal) while the robot turns, with the
+  // rear signage («Sígueme · B») in view. Both approved routes are straight after the first step (D-022), so the only turn
+  // with the passenger behind is the final approach to the stop of B, a LEFT turn of ~41° lasting ~0.2 s.
+  // Why it was intermittent (31/32 on 2026-12-08): (a) the follower sampled every ~0.15 s and caught the short turn only
+  // sometimes; (b) a passenger on the robot's RIGHT gets more aligned as the robot turns left; (c) key presses shorter than
+  // a frame of the software renderer could be lost. Stabilised, with the normal controls only:
+  //  1. follow until the robot is 9 m from its stop;
+  //  2. hold W+Q (forward + left side-step) until the passenger is ≥ 1.5 m to the robot's LEFT, then keep pace with W
+  //     (only while > 2.6 m behind) until the robot is at its stop; keys are held/released on the SIMULATION's positions;
+  //  3. stand still and sample every frame until the robot turns; capture during the turn.
   test.setTimeout(180_000);
   await page.goto('/?task=T-B'); await ready(page);
   await page.getByRole('button', { name: 'Empezar' }).click();
   await askFor(page, 'Mostrador B');
-  const home = (await snapshot(page)).robot.position;
-  let prev: number | null = null, hit: { turnRate: number; offAxisDeg: number; gap: number } | null = null;
-  const seen: Array<{ t: number; rate: number; offDeg: number; gap: number }> = []; // diagnostics when no corner qualifies
-  await follow(page, { x: 81, y: 45 }, async (s) => {
-    const R = s.robot.position, P = s.passenger.position;
-    const rate = prev === null ? 0 : Math.abs(wrap(s.robot.heading - prev)); prev = s.robot.heading;
-    // Both approved routes are straight after the first step (LOS smoothing, D-022): while the passenger follows, the only
-    // turn with the passenger behind is the final approach to the robot stop (the departure turn is in front of START-1).
-    if (s.robot.state !== 'guide' || Math.hypot(R.x - home.x, R.y - home.y) < 4) return false;
-    // passenger behind the robot but off its axis: bearing robot→passenger vs the robot's back direction
-    const off = Math.abs(wrap(Math.atan2(P.y - R.y, P.x - R.x) - (s.robot.heading + Math.PI)));
+  const STOP = { x: 79, y: 45 }; // WZ-CK-B robot stop (floorplan v2)
+  await follow(page, { x: 81, y: 45 }, async (s) => s.robot.state === 'guide' && Math.hypot(s.robot.position.x - STOP.x, s.robot.position.y - STOP.y) < 9);
+  /** passenger position in the robot's frame: `back` metres behind it, `left` metres to its left (plan y points south) */
+  const rel = (s: Snap) => { const dx = s.passenger.position.x - s.robot.position.x, dy = s.passenger.position.y - s.robot.position.y, c = Math.cos(s.robot.heading), n = Math.sin(s.robot.heading); return { back: -(dx * c + dy * n), left: dx * n - dy * c }; };
+  const holdUntil = async (keys: string[], done: (s: Snap) => boolean, maxMs = 8000) => {
+    for (const k of keys) await page.keyboard.down(k);
+    const t0 = Date.now(); let s = await snapshot(page);
+    while (!done(s) && s.robot.state === 'guide' && Date.now() - t0 < maxMs) { await page.waitForTimeout(15); s = await snapshot(page); }
+    for (const k of keys) await page.keyboard.up(k);
+    return s;
+  };
+  const nearStop = (s: Snap) => Math.hypot(s.robot.position.x - STOP.x, s.robot.position.y - STOP.y) < 0.7;
+  await holdUntil(['KeyW', 'KeyQ'], (s) => rel(s).left >= 1.5 || nearStop(s));
+  // keep pace (W only while more than 2.6 m behind) until the robot is about to turn at its stop
+  for (let s = await snapshot(page), held = false, t0 = Date.now(); s.robot.state === 'guide' && !nearStop(s) && Date.now() - t0 < 15_000; s = await snapshot(page)) {
+    const want = rel(s).back > 2.6;
+    if (want !== held) { if (want) await page.keyboard.down('KeyW'); else await page.keyboard.up('KeyW'); held = want; }
+    await page.waitForTimeout(15);
+    if (Date.now() - t0 >= 15_000 - 20 && held) await page.keyboard.up('KeyW');
+  }
+  await page.keyboard.up('KeyW');
+  const start = await snapshot(page);
+  let hit: { turnDeg: number; offAxisDeg: number; gap: number } | null = null;
+  const seen: Array<{ t: number; turnDeg: number; offDeg: number; gap: number; back: number; left: number; state: string }> = [];
+  for (let i = 0; i < 600 && !hit; i++) {
+    const s = await snapshot(page), R = s.robot.position, P = s.passenger.position, r = rel(s);
+    const turn = Math.abs(wrap(s.robot.heading - start.robot.heading)); // turned since the passenger stopped
+    const off = Math.abs(wrap(Math.atan2(P.y - R.y, P.x - R.x) - (s.robot.heading + Math.PI))); // passenger vs robot's back
     const gap = Math.hypot(R.x - P.x, R.y - P.y);
-    if (rate > 0.02) seen.push({ t: s.t, rate: +rate.toFixed(3), offDeg: Math.round((off * 180) / Math.PI), gap: +gap.toFixed(2) });
-    // diagonal behind the robot while it turns; the gap tolerates slower frames of the software rasteriser (the follower is keyboard-driven)
-    if (rate > 0.04 && off > 0.4 && off < 1.3 && gap < 5.5) { hit = { turnRate: rate, offAxisDeg: (off * 180) / Math.PI, gap }; return true; }
-    return false;
-  });
-  expect(hit, `a corner was captured with the passenger diagonal behind the robot; turning samples: ${JSON.stringify(seen.slice(-12))}`).not.toBeNull();
+    seen.push({ t: s.t, turnDeg: Math.round((turn * 180) / Math.PI), offDeg: Math.round((off * 180) / Math.PI), gap: +gap.toFixed(2), back: +r.back.toFixed(2), left: +r.left.toFixed(2), state: s.robot.state });
+    // turning, the passenger behind the robot (off < 90°) and clearly off its axis (> 20°), close enough to read the rear screen
+    if (s.robot.state === 'guide' && turn > 0.1 && off > 0.35 && off < 1.5 && gap < 6) hit = { turnDeg: (turn * 180) / Math.PI, offAxisDeg: (off * 180) / Math.PI, gap };
+    else if (s.robot.state !== 'guide') break;
+    else await page.waitForTimeout(10);
+  }
+  expect(hit, `the robot turned with the passenger diagonal behind it; start ${JSON.stringify(rel(start))}; samples: ${JSON.stringify(seen.slice(-8))}`).not.toBeNull();
   console.log('capture 2 ·', JSON.stringify(hit));
   await page.screenshot({ path: 'docs/screenshots/b4-2-seguimiento-diagonal-giro.png' });
 });

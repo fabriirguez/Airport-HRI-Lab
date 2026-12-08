@@ -81,3 +81,4 @@ button:disabled { opacity: .45; cursor: default; }
   .fids td::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .6; margin-bottom: 2px; }
 }
 @container (max-width: 480px) { .fids tr { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.csv-group { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; } .csv-label { font-size: 12px; color: var(--muted); }
