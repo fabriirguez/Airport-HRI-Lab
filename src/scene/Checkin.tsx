@@ -77,7 +77,7 @@ function BlockSignage({ block }: { block: Block }) {
 
 /** Departures / check-in board at the AC-2 mouth, facing the entering passenger (plan +y = south). */
 function Board({ checkin }: { checkin: ResolvedCheckin }) {
-  const tex = useMemo(() => boardTexture(checkin.rows), [checkin]);
+  const tex = useMemo(() => { const t = boardTexture(checkin.rows); (window as unknown as { __hriBoardLayout?: unknown }).__hriBoardLayout = t.userData['layout']; return t; }, [checkin]);
   const b = checkin.config.board, w = b.width, h = w / BOARD_ASPECT(checkin.rows.length);
   return (
     <group name="board" position={[b.position.x, b.height + h / 2, b.position.y]}>
