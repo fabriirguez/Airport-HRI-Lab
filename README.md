@@ -41,8 +41,8 @@ La vista del investigador agrupa la terminal en pocas llamadas de dibujo (D-026)
 
 ```
 npm run build && npm run preview # versión estática, sin red, como en el aula
-npm run typecheck && npm test    # tsc strict + vitest (165 pruebas)
-npm run e2e                      # Playwright sobre la build de producción (39 pruebas, capturas en docs/screenshots/)
+npm run typecheck && npm test    # tsc strict + vitest (192 pruebas)
+npm run e2e                      # Playwright sobre la build de producción (72 pruebas, capturas en docs/screenshots/)
 npm run floorplan:build          # SVG → JSON + inventario + plano 2D + figura de rutas
 node --no-warnings tools/bench/defense-rehearsal.ts http://127.0.0.1:4173 2   # ensayo de defensa con GPU real (Chrome visible; requiere preview)
 ```

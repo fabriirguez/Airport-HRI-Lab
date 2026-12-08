@@ -1,8 +1,8 @@
 # Bloque 8 — Recorrido por teclado, revisión de accesibilidad acotada, catálogo de estados y modo de inspección (D-032)
 
-Fecha: 2026-12-08 · Estado: **entregado para revisión de Work** · Rama `fase2/b8-teclado-accesibilidad` desde `f8b3ee5` (PR #16 fusionada) · PR independiente, abierta.
+Fecha: 2026-12-08/09 · Estado: **entregado para revisión de Work** · Rama `fase2/b8-teclado-accesibilidad` desde `f8b3ee5` (PR #16 fusionada) · PR independiente, abierta.
 
-**Versiones.** La versión académica sigue siendo **`8a91a40`** (`appVersion` `0.2.2-b2`, plano v2, misión A/B con guiado fijo). Este bloque no la modifica. Todos los resultados de este informe corresponden al código nuevo, identificado por el commit del build (§6), y se guardan en archivos propios: capturas `b8-*` y `st-*`, resultados de axe en `test-results/a11y/` y el ensayo en `bench/results/…-b8-…json`.
+**Versiones.** La versión académica sigue siendo **`8a91a40`** (`appVersion` `0.2.2-b2`, plano v2, misión A/B con guiado fijo). Este bloque no la modifica. Todos los resultados de este informe corresponden al código nuevo, identificado por el commit del build (§6), y se guardan en archivos propios: capturas `b8-*` y `st-*`, resultados de axe en `test-results/a11y/` y la comprobación funcional del ensayo en `bench/results/2026-12-09-…-b8-functional.json`.
 
 ## 1. Encargo y resultado
 | Punto (autorización de Work, 2026-12-08) | Resultado | Evidencia |
@@ -159,7 +159,39 @@ axe-core solo cubre la parte automatizable: un análisis sin infracciones **no a
 - Capturas: `docs/screenshots/st-01.png` … `st-23.png` (hoja de inspección) y `st-10-sin-color.png`, `st-12-sin-color.png`, `st-15-sin-color.png`.
 
 ## 6. Pruebas, commit medido y ensayo
-PENDIENTE
+**Commit medido:** `c3346dfc0fb288fc11edb0476ed474a65cfe609b`, con el árbol limpio. Las E2E construyen la versión de producción al empezar. Los recorridos R1 y R3 comprueban que el JSON exportado lleva ese commit (`git rev-parse HEAD`) y las condiciones de cada recorrido:
+
+| Recorrido | `meta.build.commit` | `treeClean` | `meta.conditions` |
+|---|---|---|---|
+| R1 (A/B) | `c3346df…` | sí | fijo / sin colisiones |
+| R3 (facturación, JSON descargado por teclado) | `c3346df…` | sí | adaptativo / colisiones |
+
+| Comando | Resultado |
+|---|---|
+| `npm run typecheck` | Sin errores |
+| `npm test` | **192/192** (165 anteriores y 27 del catálogo) |
+| `npm run e2e` | **72/72** en una ejecución completa sobre `c3346df` (15,7 min): 39 anteriores y 33 nuevas |
+| axe-core en las E2E | 40 análisis, **0 infracciones**. 38 elementos «incompletos», todos de `color-contrast` sobre la escena 3D, comprobados a mano (§4) |
+
+**Incidencia durante la verificación:**
+- Una ejecución completa anterior, sobre el árbol sin confirmar, dio 71/72. La prueba «rectification at B» de `robot-b.spec.ts` se quedó sin respuesta del navegador durante unos 18 minutos.
+- Al repetir esa spec, Chrome no llegó a arrancar en 3 minutos. En ese momento el sistema tenía una carga media de 11: `mobileassetd` al 114 % de CPU, purga de caché por el disco casi lleno (2 GB libres), un instalador del sistema y una copia de Time Machine.
+- Con la carga por debajo de 5, la spec pasó **7/7**, y la ejecución completa sobre `c3346df` pasó 72/72. Atribuyo el fallo a la carga del sistema, no al código.
+- La traza se guarda en `.local/e2e-traces/2026-12-08-b8/`.
+
+**Ensayo:**
+- **No he repetido el ensayo de rendimiento de dos minutos.** Al terminar las pruebas el equipo funcionaba con batería, y el protocolo exige corriente.
+- Sí hice una **comprobación funcional** del cambio pedido en el punto 5, que **no es una medida de rendimiento**: una ejecución a 1920 × 1080, sobre `c3346df` con el árbol limpio y condiciones por defecto.
+- El archivo guarda el cierre de cada intento desde `system.attempt_closed`:
+
+| Intento | `outcome` | Errores | Ayudas | Tiempo en tarea | Último destino |
+|---|---|---|---|---|---|
+| 1 | `success_independent` | 0 | 0 | 43.700 ms | `CK-A` |
+| 2 | `success_independent` | 0 | 0 | 43.450 ms | `CK-A` |
+
+- `verification.outcomes = {success_independent: 2}`; commit y condiciones coinciden.
+- Archivo: `bench/results/2026-12-09-defense-rehearsal-m2-b8-functional.json`.
+- El ensayo completo con corriente queda pendiente. El bloque cambia la capa HTML, no la escena 3D.
 
 ## 7. Preguntas para Work
 1. **Atajos de una tecla (2.1.4):** ¿se añade un ajuste para desactivar o reasignar W/A/S/D, Q/E, F y V, por ejemplo activándolos solo con el foco en la escena? Cambia la forma de controlar la tarea, así que afecta al protocolo.
