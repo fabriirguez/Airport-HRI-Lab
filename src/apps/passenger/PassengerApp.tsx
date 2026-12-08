@@ -135,6 +135,7 @@ function BoardingCard({ flight, participant }: { flight: Flight; participant: st
   );
 }
 
+const FIDS_COLUMNS = ['Salida', 'Vuelo', 'Destino', 'Compañía', 'Mostradores', 'Estado'] as const;
 /** Readable check-in board (same rows as the 3D board). Opened with F or the button; readable only near the board. */
 function FidsPanel({ open, near }: { open: boolean; near: boolean }) {
   if (!open) return null;
@@ -142,13 +143,17 @@ function FidsPanel({ open, near }: { open: boolean; near: boolean }) {
     <section className="fids" role="dialog" aria-label="Panel de facturación" data-testid="fids-panel" data-readable={near ? 'yes' : 'no'}>
       <header><b>Facturación · Check-in</b><span>Salidas · Departures</span></header>
       {near ? (
-        <table>
-          <thead><tr><th>Salida</th><th>Vuelo</th><th>Destino</th><th>Compañía</th><th>Mostradores</th><th>Estado</th></tr></thead>
-          <tbody>{CHECKIN.rows.map((r) => (
-            <tr key={r.flight.id} data-testid="fids-row" data-flight={r.flight.id} data-range={rangeLabel(r.block.range.first, r.block.range.last)}>
-              <td>{r.flight.std}</td><td><b>{r.flight.airline} {r.flight.number}</b></td><td>{r.flight.destination.city['es']} · {r.flight.destination.iata}</td>
-              <td><span className="al-dot" style={{ background: r.airline.color }} />{r.airline.name}</td>
-              <td><b>{rangeLabel(r.block.range.first, r.block.range.last)}</b> · Isla {r.block.islandRef}</td><td>{r.flight.status['es']}</td>
+        // explicit table roles: the narrow layout turns rows into cards with CSS, the semantics stay those of a table
+        <table role="table" aria-label="Vuelos en facturación">
+          <thead role="rowgroup"><tr role="row">{FIDS_COLUMNS.map((c) => <th key={c} role="columnheader">{c}</th>)}</tr></thead>
+          <tbody role="rowgroup">{CHECKIN.rows.map((r) => (
+            <tr key={r.flight.id} role="row" data-testid="fids-row" data-flight={r.flight.id} data-range={rangeLabel(r.block.range.first, r.block.range.last)}>
+              <td role="cell" data-label="Salida">{r.flight.std}</td>
+              <td role="cell" data-label="Vuelo"><b>{r.flight.airline} {r.flight.number}</b></td>
+              <td role="cell" data-label="Destino">{r.flight.destination.city['es']} · {r.flight.destination.iata}</td>
+              <td role="cell" data-label="Compañía"><span className="al-dot" style={{ background: r.airline.color }} />{r.airline.name}</td>
+              <td role="cell" data-label="Mostradores"><b>{rangeLabel(r.block.range.first, r.block.range.last)}</b> · Isla {r.block.islandRef}</td>
+              <td role="cell" data-label="Estado" data-testid="fids-status">{r.flight.status['es']}</td>
             </tr>
           ))}</tbody>
         </table>

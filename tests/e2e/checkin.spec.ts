@@ -192,3 +192,42 @@ test('check-in scenario, desk task: furniture in both views and the minimap high
   await researcher.waitForTimeout(800);
   await researcher.screenshot({ path: 'docs/screenshots/r-785-investigador.png' });
 });
+
+// ---- Review of a959d29: the enlarged panel fits the window at 720, 820 and 1280 px; the 3D board passes its bounds check
+for (const width of [720, 820, 1280]) {
+  test(`enlarged panel at ${width} × 900 px: every field of the three rows is inside the window (capture)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/?scenario=facturacion'); await ready(page);
+    await page.getByRole('button', { name: 'Empezar' }).click();
+    await page.keyboard.press('KeyF');
+    const panel = page.getByTestId('fids-panel');
+    await expect(panel).toHaveAttribute('data-readable', 'yes');
+    await expect(panel.getByTestId('fids-row')).toHaveCount(3);
+    const box = await panel.evaluate((el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, scrollW: el.scrollWidth, clientW: el.clientWidth }; });
+    expect(box.left).toBeGreaterThanOrEqual(0); expect(box.right).toBeLessThanOrEqual(width);
+    expect(box.scrollW).toBeLessThanOrEqual(box.clientW + 1); // no horizontal overflow inside the panel
+    const cells = await panel.locator('td').evaluateAll((tds) => tds.map((td) => { const r = td.getBoundingClientRect(); return { label: td.getAttribute('data-label'), text: td.textContent, left: r.left, right: r.right, w: r.width }; }));
+    expect(cells.length).toBe(18);
+    for (const c of cells) {
+      expect(c.left, `${c.label} «${c.text}» starts inside the panel`).toBeGreaterThanOrEqual(box.left - 0.5);
+      expect(c.right, `${c.label} «${c.text}» ends inside the panel`).toBeLessThanOrEqual(box.right + 0.5);
+      expect(c.w).toBeGreaterThan(0);
+    }
+    for (const status of await panel.getByTestId('fids-status').all()) { await expect(status).toBeVisible(); await expect(status).toBeInViewport({ ratio: 1 }); }
+    await page.screenshot({ path: `docs/screenshots/f1c-panel-ampliado-${width}.png` });
+  });
+}
+
+test('3D board: bounds check passes in the browser; flight and counters at their base size, no name cut with the demo data', async ({ page }) => {
+  await page.goto('/?scenario=facturacion'); await ready(page);
+  const layout = await page.waitForFunction(() => (window as unknown as { __hriBoardLayout?: unknown }).__hriBoardLayout ?? null, undefined, { timeout: 20_000 }).then((h) => h.jsonValue()) as {
+    violations: string[]; fonts: Record<string, { px: number }>; rows: Array<{ flight: string; range: string; cut: string[] }>; gap: number; destScale: number; airScale: number;
+  };
+  expect(layout.violations).toEqual([]);
+  expect(layout.fonts['flight']!.px).toBe(80); expect(layout.fonts['range']!.px).toBe(96); expect(layout.fonts['std']!.px).toBe(80);
+  expect(layout.rows.map((r) => r.flight)).toEqual(['ZM 2041', 'ZK 1187', 'ZM 2043']);
+  expect(layout.rows.flatMap((r) => r.cut)).toEqual([]);
+  expect(layout.gap).toBeGreaterThanOrEqual(70);
+  expect(layout.destScale).toBeGreaterThanOrEqual(layout.airScale);
+  console.log('board layout ·', JSON.stringify({ gap: Math.round(layout.gap), destScale: layout.destScale, airScale: layout.airScale }));
+});
