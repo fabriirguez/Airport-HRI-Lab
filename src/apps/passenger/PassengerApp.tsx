@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { PLAN, CHECKIN, scenarioByKey } from '../../data/mission.ts';
 import { rangeLabel, type Flight } from '../../sim/world/checkin.ts';
 import type { Scenario } from '../../sim/world/scenario.ts';
-import { MissionSim, type SessionType } from '../../sim/mission/mission.ts';
+import { MissionSim, DEFAULT_MISSION_PARAMS, type SessionType } from '../../sim/mission/mission.ts';
 import { NO_INPUT } from '../../sim/passenger/passengerController.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
@@ -27,7 +27,10 @@ function readUrl() {
   const { key: scenarioKey, scenario } = scenarioByKey(q.get('scenario')); // default: the defense A/B mission (D-028)
   const wanted = q.get('task');
   const taskId = wanted && scenario.tasks.some((t) => t.id === wanted) ? wanted : scenario.tasks[0]!.id;
-  return { speed, scenarioKey, scenario, taskId, participantCode: q.get('participant') ?? 'P-DEMO', sessionType: speed === 1 ? type : ('demo' as SessionType) };
+  // block 7 (D-031): two independent conditions; defaults keep the historical behaviour (fixed guiding, no collisions)
+  const following = q.get('following') === 'adaptive' ? 'adaptive' : 'fixed';
+  const collisions = q.get('collisions') === 'on' ? 'on' : 'off';
+  return { speed, scenarioKey, scenario, taskId, following, collisions, participantCode: q.get('participant') ?? 'P-DEMO', sessionType: speed === 1 ? type : ('demo' as SessionType) } as const;
 }
 
 const MAX_CATCHUP_S = 600; // longest real-time gap simulated in one update (e.g. laptop sleep); beyond it is logged as capped
@@ -100,9 +103,12 @@ function Kiosk({ sim, act }: { sim: MissionSim; act: (fn: () => unknown) => void
     case 'welcome': body = <button className="primary" onClick={() => act(() => sim.openDestinations())}>Pedir ayuda</button>; break;
     case 'choose': body = <div className="kiosk-list">{snap.destinations.map((d) => <button key={d.counterId} data-testid="kiosk-choice" data-destination={d.counterId} onClick={() => act(() => sim.selectDestination(d.counterId))}>{d.label['es']}</button>)}</div>; break;
     case 'confirm': body = <><p className="kiosk-big">{L(sel)}</p>{L(sel, 'place') !== L(sel) && <p className="kiosk-place" data-testid="kiosk-place">{L(sel, 'place')}</p>}<div className="kiosk-row"><button className="primary" onClick={() => act(() => sim.requestGuide())}>Guíame</button><button onClick={() => act(() => sim.openDestinations())}>Cambiar</button></div></>; break;
-    case 'guiding': body = <><p className="kiosk-big">{L(req, 'place')}</p><p>Quedan {snap.robot.remaining.toFixed(0)} m</p><button onClick={() => act(() => sim.stopRobot())}>Detener</button></>; break;
+    case 'guiding': body = <><p className="kiosk-big">{L(req, 'place')}</p>{snap.robot.state === 'blocked' ? <p data-testid="kiosk-blocked">Hay alguien delante: me detengo hasta que quede libre.</p> : <p>Quedan {snap.robot.remaining.toFixed(0)} m</p>}<button onClick={() => act(() => sim.stopRobot())}>Detener</button></>; break;
     case 'paused': body = <div className="kiosk-row"><button className="primary" onClick={() => act(() => sim.resumeRobot())}>Reanudar</button><button onClick={() => act(() => sim.openDestinations())}>Cambiar destino</button></div>; break;
     case 'arrived': body = <><p className="kiosk-big">{L(req, 'place')}</p><button onClick={() => act(() => sim.openDestinations())}>Elegir otro mostrador</button></>; break;
+    case 'follow_wait': body = snap.follow.recovered
+      ? <><p data-testid="follow-wait-text">Ya estás cerca. Pulsa «Reanudar» para seguir.</p><div className="kiosk-row"><button className="primary" onClick={() => act(() => sim.resumeRobot())}>Reanudar</button><button onClick={() => act(() => sim.openDestinations())}>Cambiar destino</button></div></>
+      : <><p data-testid="follow-wait-text">Te has quedado atrás. Acércate para continuar.</p><div className="kiosk-row"><button onClick={() => act(() => sim.openDestinations())}>Cambiar destino</button></div></>; break;
   }
   const title = success ? 'Has llegado ✓' : !open ? '' : snap.kiosk === 'arrived' ? `${placeShort(req)} · Te espero aquí` : snap.kiosk === 'choose' ? CHOOSE_TITLE[chooseKind] : snap.kiosk === 'confirm' ? CONFIRM_TITLE[kindOf(sel)] : KIOSK_TITLE[snap.kiosk];
   return (
@@ -226,7 +232,7 @@ export function PassengerGate() {
 export function PassengerApp() {
   const cfg = useMemo(readUrl, []);
   const [board, setBoard] = useState(false); const boardRef = useRef(false);
-  const sim = useMemo(() => new MissionSim(PLAN, cfg.scenario, { sessionId: `S-${crypto.randomUUID().slice(0, 8)}`, participantCode: cfg.participantCode, sessionType: cfg.sessionType, simSpeed: cfg.speed, condition: 'screen-only' }, undefined, undefined, CHECKIN), [cfg]);
+  const sim = useMemo(() => new MissionSim(PLAN, cfg.scenario, { sessionId: `S-${crypto.randomUUID().slice(0, 8)}`, participantCode: cfg.participantCode, sessionType: cfg.sessionType, simSpeed: cfg.speed, condition: 'screen-only' }, { ...DEFAULT_MISSION_PARAMS, following: { ...DEFAULT_MISSION_PARAMS.following, mode: cfg.following }, collisions: { ...DEFAULT_MISSION_PARAMS.collisions, mode: cfg.collisions } }, undefined, CHECKIN), [cfg]);
   const sessionId = sim.meta.sessionId;
   const keys = useRef(new Set<string>());
   const chan = useRef<ReturnType<typeof openChannel> | null>(null);

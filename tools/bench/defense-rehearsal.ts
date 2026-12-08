@@ -14,6 +14,7 @@ const DURATION_MS = Number(process.env.BENCH_MS ?? 120_000);
 const SCENARIO = process.env.BENCH_SCENARIO ?? 'ab';          // scenario key (?scenario=); 'facturacion' = realistic check-in (D-028)
 const CHOICE = process.env.BENCH_CHOICE ?? 'Mostrador A';      // button the passenger presses on the robot's screen
 const ZONE_ID = process.env.BENCH_ZONE_ID ?? 'CK-A';          // destination id whose wait zone is the goal (CK-A or ZM2041)
+const EXTRA_QUERY = process.env.BENCH_QUERY ?? '';             // extra passenger URL parameters, e.g. '&following=adaptive&collisions=on' (block 7)
 const CONFIGS = [
   { name: '1920x1080 @ DPR 1', viewport: { width: 1920, height: 1080 }, dpr: 1 },
   { name: 'nativa 1440x932 @ DPR 2 (2880x1864 px)', viewport: { width: 1440, height: 932 }, dpr: 2 },
@@ -23,7 +24,7 @@ type Vec = { x: number; y: number };
 type Snap = { attempt: { status: string; outcome: string | null; attempt: number }; robot: { state: string; position: Vec; path: Vec[] }; passenger: { position: Vec; heading: number; inZoneOf: string | null }; kiosk: string };
 /** Timing record exposed by the researcher window (src/apps/shared/researcherTiming.ts). */
 type Timing = { received: Array<{ at: number; sentAt: number | null; simT: number; attempt: number; inZoneOf: string | null }>; events: Array<{ at: number; type: string; attempt: number; t_wall: string }>; displayed: Array<{ at: number; kind: string | null; attempt: number | null }> };
-type Exported = { schema: string; meta: { sessionId: string; appVersion: string }; events: Array<{ type: string; attempt: number; t_wall: string; data: Record<string, unknown> }> };
+type Exported = { schema: string; meta: { sessionId: string; appVersion: string; build?: { commit: string; treeClean: boolean | null }; conditions?: { following: string; collisions: string } }; events: Array<{ type: string; attempt: number; t_wall: string; data: Record<string, unknown> }> };
 const timingOf = (p: Page) => p.evaluate(() => (window as unknown as { __hriResearcherTiming?: () => Timing }).__hriResearcherTiming?.() ?? null);
 const snap = (p: Page) => p.evaluate(() => (window as unknown as { __hri: { snapshot: () => unknown } }).__hri.snapshot() as Snap);
 
@@ -93,7 +94,7 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
   const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-position=0,0', '--window-size=1440,900'] });
   const context: BrowserContext = await browser.newContext({ viewport: cfg.viewport, deviceScaleFactor: cfg.dpr, acceptDownloads: true });
   const page = await context.newPage();
-  await page.goto(`${BASE}/?participant=BENCH&scenario=${SCENARIO}`);
+  await page.goto(`${BASE}/?participant=BENCH&scenario=${SCENARIO}${EXTRA_QUERY}`);
   await page.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown }).__hri), undefined, { timeout: 20_000 });
   // researcher in its OWN window (popup), as in a session: both views visible and rendering
   const [researcher] = await Promise.all([
@@ -138,11 +139,13 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
     const d = (x: number | null | undefined) => (enteredWall !== null && x != null ? x - enteredWall : null);
     dwellChecks.push({
       attempt: n, sessionId: exported?.meta.sessionId ?? null, appVersion: exported?.meta.appVersion ?? null, schema: exported?.schema ?? null,
+      // review of 4b041ce: what the EXPORTED session says about the measured code and the conditions
+      buildCommit: exported?.meta.build?.commit ?? null, buildTreeClean: exported?.meta.build?.treeClean ?? null, conditions: exported?.meta.conditions ?? null,
       passengerEnteredZoneWall: enteredWall, zoneSnapshotSentAt: rx?.sentAt ?? null, zoneSnapshotReceivedAt: rx?.at ?? null, zoneEventReceivedAt: evRx?.at ?? null, dwellingShownAt: shown?.at ?? null,
       benchFirstInZoneAt: r.benchFirstInZoneAt, benchFirstDwellingSeenAt: r.benchFirstDwellingSeenAt, zoneSamples: r.zoneSamples,
       deltaMs: { enteredToSnapshotReceived: d(rx?.at), enteredToEventReceived: d(evRx?.at), enteredToDwellingShown: d(shown?.at), snapshotReceivedToShown: rx && shown ? shown.at - rx.at : null, enteredToBenchSawDwelling: d(r.benchFirstDwellingSeenAt) },
     });
-    log.push(`attempt ${n}: researcher showed the 3 s dwell ${shown && enteredWall !== null ? `${shown.at - enteredWall} ms after zone entry` : 'NOT shown'}; bench saw it ${r.benchFirstDwellingSeenAt !== null ? 'yes' : 'no'} (${r.zoneSamples} samples); exported appVersion ${exported?.meta.appVersion ?? 'none'}`);
+    log.push(`attempt ${n}: researcher showed the 3 s dwell ${shown && enteredWall !== null ? `${shown.at - enteredWall} ms after zone entry` : 'NOT shown'}; bench saw it ${r.benchFirstDwellingSeenAt !== null ? 'yes' : 'no'} (${r.zoneSamples} samples); exported appVersion ${exported?.meta.appVersion ?? 'none'}, build ${exported?.meta.build?.commit?.slice(0, 12) ?? 'none'} (tree clean: ${exported?.meta.build?.treeClean ?? 'unknown'}), conditions ${JSON.stringify(exported?.meta.conditions ?? null)}`);
     await researcher.getByRole('button', { name: 'Reiniciar intento' }).click();
     log.push(`reset click at ${at()}`);
     await page.getByRole('button', { name: 'Empezar' }).waitFor({ timeout: 10_000 });
@@ -162,13 +165,14 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
 }
 
 const machine = {
-  scenario: SCENARIO, choice: CHOICE,
+  scenario: SCENARIO, choice: CHOICE, query: EXTRA_QUERY,
   model: execSync("system_profiler SPHardwareDataType | awk -F': ' '/Model Name|Chip|Memory/{print $2}'").toString().trim().split('\n').join(' · '),
   display: execSync("system_profiler SPDisplaysDataType | awk -F': ' '/Resolution/{print $2}' | head -1").toString().trim(),
   macos: execSync('sw_vers -productVersion').toString().trim(),
   chrome: execSync("'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --version").toString().trim(),
   power: execSync('pmset -g batt | head -2').toString().trim().replace(/\s+/g, ' '),
-  commit: execSync('git rev-parse --short HEAD').toString().trim(),
+  commit: execSync('git rev-parse --short HEAD').toString().trim(), // HEAD of the checkout running the bench; the served build's own commit is in dwellChecks[].buildCommit
+  treeClean: execSync('git status --porcelain').toString().trim() === '',
   date: new Date().toISOString(),
 };
 const results: unknown[] = [];
@@ -182,4 +186,18 @@ for (const cfg of CONFIGS.filter((c) => !ONLY || c.name.includes(ONLY))) for (le
   results.push(r);
   save(); // after every run, so a failed run does not lose the finished ones
 }
+// Review of 4b041ce: state which code was really measured and under which conditions, from the EXPORTED sessions.
+const expectCond = { following: /following=adaptive/.test(EXTRA_QUERY) ? 'adaptive' : 'fixed', collisions: /collisions=on/.test(EXTRA_QUERY) ? 'on' : 'off' };
+const checks = (results as Array<{ dwellChecks: Array<{ buildCommit: string | null; buildTreeClean: boolean | null; conditions: { following: string; collisions: string } | null }> }>).flatMap((r) => r.dwellChecks);
+const commits = [...new Set(checks.map((c) => c.buildCommit))];
+const verification = {
+  expectedConditions: expectCond,
+  exportedSessions: checks.length,
+  buildCommits: commits,
+  allTreesClean: checks.every((c) => c.buildTreeClean === true),
+  buildMatchesHead: commits.length === 1 && typeof commits[0] === 'string' && commits[0].startsWith(machine.commit),
+  allConditionsMatch: checks.length > 0 && checks.every((c) => c.conditions?.following === expectCond.following && c.conditions?.collisions === expectCond.collisions),
+};
+writeFileSync(file, JSON.stringify({ protocol: 'M-9 / F1-14: 2-minute defense rehearsal at x1, passenger + researcher windows, rAF frame intervals', machine, verification, results }, null, 2) + '\n');
+console.log('verification', JSON.stringify(verification));
 console.log('written', file);

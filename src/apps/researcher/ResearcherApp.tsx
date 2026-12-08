@@ -160,6 +160,8 @@ export function ResearcherApp() {
             <dt>Último destino pedido</dt><dd>{labelOf(snap.destinations, a.guideRequestedFor, 'place') || '—'}</dd>
             <dt>Errores · ayudas</dt><dd>{a.errors} · {a.helps}</dd>
             <dt>Robot</dt><dd data-testid="robot-state">{snap.robot.state} · {snap.robot.speed.toFixed(2)} m/s · quedan {snap.robot.remaining.toFixed(1)} m · pantalla {snap.kiosk}</dd>
+            <dt>Condiciones</dt><dd data-testid="conditions" data-following={snap.meta.conditions?.following ?? 'unknown'} data-collisions={snap.meta.conditions?.collisions ?? 'unknown'}>seguimiento {snap.meta.conditions?.following === 'adaptive' ? 'adaptativo' : 'fijo'} · colisiones {snap.meta.conditions?.collisions === 'on' ? 'activadas' : 'desactivadas'}</dd>
+            {snap.follow?.mode === 'adaptive' && <><dt>Seguimiento</dt><dd data-testid="follow-status">{snap.robot.state === 'waiting_passenger' ? (snap.follow.recovered ? 'esperando · distancia recuperada, pendiente de «Reanudar»' : `esperando · recuperación ${(snap.follow.recoveryMs / 1000).toFixed(1).replace('.', ',')} s`) : `separación sostenida ${(snap.follow.separationMs / 1000).toFixed(1).replace('.', ',')} s`}</dd></>}
             <dt>Pasajero</dt><dd data-testid="passenger-pos">({snap.passenger.position.x.toFixed(1)}, {snap.passenger.position.y.toFixed(1)}) · zona {snap.passenger.inZoneOf ?? '—'}</dd>
             <dt>Robot ↔ pasajero</dt><dd data-testid="robot-passenger-distance">{snap.distances.robotToPassenger.toFixed(1)} m</dd>
             <dt>Pasajero → zona objetivo</dt><dd>{snap.distances.passengerToTargetZone === null ? '—' : `${snap.distances.passengerToTargetZone.toFixed(1)} m`}</dd>

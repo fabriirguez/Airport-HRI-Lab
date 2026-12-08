@@ -11,10 +11,10 @@ export const UNKNOWN = 'unknown';
 type Cell = string | number | boolean | null | undefined;
 
 /** Session-level identifiers repeated in every row of every table (joinable across tables and files). */
-export const ID_COLUMNS = ['schema', 'session_id', 'participant_code', 'session_type', 'condition', 'app_version', 'build_commit', 'build_built_at_utc', 'build_tree_clean', 'config_effective_hash', 'scenario_id', 'scenario_hash', 'floorplan_hash', 'checkin_id', 'checkin_hash', 'params_hash'] as const;
+export const ID_COLUMNS = ['schema', 'session_id', 'participant_code', 'session_type', 'condition', 'following', 'collisions', 'exported_at_t_elapsed_ms', 'app_version', 'build_commit', 'build_built_at_utc', 'build_tree_clean', 'config_effective_hash', 'scenario_id', 'scenario_hash', 'floorplan_hash', 'checkin_id', 'checkin_hash', 'params_hash'] as const;
 export const EVENT_COLUMNS = [...ID_COLUMNS, 'attempt', 'seq', 't_elapsed_ms', 't_real_ms', 't_wall_iso', 'origin', 'type', 'destination_id', 'data_json'] as const;
 export const POSE_COLUMNS = [...ID_COLUMNS, 'attempt', 'attempt_basis', 't_elapsed_ms', 'origin', 'robot_x_m', 'robot_y_m', 'robot_heading_rad', 'passenger_x_m', 'passenger_y_m', 'passenger_heading_rad'] as const;
-export const ATTEMPT_COLUMNS = [...ID_COLUMNS, 'attempt', 'origin', 'task_id', 'target_id', 'status', 'outcome', 'time_on_task_ms', 'time_on_task_real_ms', 'errors', 'helps', 'last_guide_requested_for', 'robot_arrived_before_close', 'reached_target_unguided'] as const;
+export const ATTEMPT_COLUMNS = [...ID_COLUMNS, 'attempt', 'origin', 'task_id', 'target_id', 'status', 'outcome', 'time_on_task_ms', 'time_on_task_real_ms', 'errors', 'helps', 'last_guide_requested_for', 'robot_arrived_before_close', 'reached_target_unguided', 'follow_waits', 'follow_wait_ms', 'blocks', 'blocked_ms'] as const;
 
 /** RFC 4180 cell: quoted when it contains a comma, quote or line break; null/undefined → empty. */
 export function csvCell(v: Cell): string {
@@ -34,6 +34,9 @@ export function sessionIds(s: ExportedSession | Record<string, unknown>): Record
   const or = (v: unknown): Cell => (v === undefined ? UNKNOWN : (v as Cell));
   return {
     schema: or(x.schema), session_id: or(m['sessionId']), participant_code: or(m['participantCode']), session_type: or(m['sessionType']), condition: or(m['condition']),
+    // block 7: sessions before it ran with fixed guiding and no collisions, but the file does not record it: unknown
+    exported_at_t_elapsed_ms: or((x as { exportedAt?: { t_elapsed?: number } }).exportedAt?.t_elapsed),
+    following: or((m['conditions'] as Record<string, unknown> | undefined)?.['following']), collisions: or((m['conditions'] as Record<string, unknown> | undefined)?.['collisions']),
     app_version: or(m['appVersion']), build_commit: or(build['commit']), build_built_at_utc: or(build['builtAtUtc']),
     build_tree_clean: build['treeClean'] === undefined || build['treeClean'] === null ? UNKNOWN : (build['treeClean'] as boolean),
     config_effective_hash: or(cfg['effectiveHash']), scenario_id: or(m['scenarioId']), scenario_hash: or(cfg['scenarioHash']),
@@ -89,6 +92,8 @@ export function attemptsCsv(s: ExportedSession): string {
       outcome: sum?.outcome ?? 'open', time_on_task_ms: sum?.timeOnTaskMs ?? '', time_on_task_real_ms: sum?.timeOnTaskRealMs ?? '',
       errors: sum?.errors ?? st?.errors ?? 0, helps: sum?.helps ?? st?.helps ?? 0, last_guide_requested_for: sum?.lastGuideRequestedFor ?? st?.guideRequestedFor ?? '',
       robot_arrived_before_close: sum?.robotArrivedBeforeClose ?? false, reached_target_unguided: sum?.reachedTargetUnguided ?? 0,
+      follow_waits: sum?.followWaits ?? 0, follow_wait_ms: sum ? (sum.followWaitMs === null ? UNKNOWN : sum.followWaitMs) : 0,
+      blocks: sum?.blocks ?? 0, blocked_ms: sum ? (sum.blockedMs === null ? UNKNOWN : sum.blockedMs) : 0,
     };
   }));
 }

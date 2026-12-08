@@ -43,8 +43,18 @@ function richSession(): ExportedSession {
   const blocked = new MissionSim(unreachable, ab, { sessionId: 'S-DICT2' }, DEFAULT_MISSION_PARAMS, { wall: () => 'x', real: () => 0 });
   blocked.acceptTask('T-A'); blocked.openDestinations(); blocked.selectDestination('CK-A');
   expect(blocked.requestGuide()).toBe(false);
+  // block 7: adaptive following and collisions on → follow_lost / follow_recovered / follow_resumed / blocked / unblocked
+  const b7 = new MissionSim(plan, ab, { sessionId: 'S-DICT4' }, { ...DEFAULT_MISSION_PARAMS, following: { ...DEFAULT_MISSION_PARAMS.following, mode: 'adaptive' }, collisions: { ...DEFAULT_MISSION_PARAMS.collisions, mode: 'on' } }, { wall: () => 'x', real: () => 0 });
+  b7.acceptTask('T-A'); b7.openDestinations(); b7.selectDestination('CK-A'); b7.requestGuide();
+  for (let i = 0; i < 2000 && b7.snapshot().robot.state !== 'waiting_passenger'; i++) b7.step(0.05);
+  const behind = (k: number) => { const h = b7.robot.heading; b7.passenger.position = { x: b7.robot.position.x - Math.cos(h) * k, y: b7.robot.position.y - Math.sin(h) * k }; };
+  behind(2); run(b7, 1.2); behind(3.5); run(b7, 0.1); behind(2); run(b7, 1.2); b7.resumeRobot(); run(b7, 1); // includes a revoked recovery
+  const h = b7.robot.heading; b7.passenger.position = { x: b7.robot.position.x + Math.cos(h) * 1.2, y: b7.robot.position.y + Math.sin(h) * 1.2 };
+  for (let i = 0; i < 200 && b7.snapshot().robot.state !== 'blocked'; i++) b7.step(0.05);
+  b7.stopRobot();
+  const extra = b7.exportSession().events.filter((e) => /^robot\.(follow_|blocked|unblocked)/.test(e.type));
   const s = sim.exportSession();
-  return { ...s, events: [...s.events, ...blocked.exportSession().events.filter((e) => e.type === 'robot.no_route')] };
+  return { ...s, events: [...s.events, ...blocked.exportSession().events.filter((e) => e.type === 'robot.no_route'), ...extra] };
 }
 /** Leaf fields of the exported JSON (the dictionary documents leaves; `events[].data` is described per event type). */
 function paths(v: unknown, prefix: string, out: Set<string>) {
