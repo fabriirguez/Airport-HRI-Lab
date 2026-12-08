@@ -84,17 +84,19 @@ export function buildConceptB(): ConceptRobot {
     const route = state === 'help' && detail?.route ? detail.route : null;
     const sig: ConceptState = route ? route.state : state, sigDest = route ? route.destination : dest;
     const sigCounter = route?.place ?? detail?.place ?? `Mostrador ${sigDest}`;
-    const bandColor = sig === 'arrived' ? P.arrive : sig === 'idle' ? '#ffe0d6' : sig === 'paused' ? P.paused : P.accent;
+    // amber = the robot is stopped: manual pause, waiting for the passenger (block 7) or blocked by proximity (block 7)
+    const stopped = sig === 'paused' || sig === 'follow_wait' || sig === 'blocked';
+    const bandColor = sig === 'arrived' ? P.arrive : sig === 'idle' ? '#ffe0d6' : stopped ? P.paused : P.accent;
     setLight(named(g, 'band'), bandColor, sig === 'idle' ? 0.25 : sig === 'help' ? 0.9 : 1.2);
     setLight(named(g, 'helpGrip'), P.accent, state === 'idle' || state === 'help' ? 1.2 : 0.15);
     // floor arc: coral while the robot waits ("wait here"), green on the passenger's success
     const arc = named(g, 'arrivalArc'); arc.visible = sig === 'waiting' || sig === 'arrived';
     setLight(arc, sig === 'arrived' ? P.arrive : P.accent, 0.9);
     const flagGroup = named(g, 'flag');
-    flagGroup.visible = sig === 'guiding' || sig === 'paused' || sig === 'waiting' || sig === 'arrived';
+    flagGroup.visible = sig === 'guiding' || stopped || sig === 'waiting' || sig === 'arrived';
     const flagLetter = sig === 'arrived' ? '✓' : sigDest;
     g.userData['flag'] = flagGroup.visible ? flagLetter : null;
-    const ft = flagTexture(flagLetter, sig === 'arrived' ? P.arrive : sig === 'paused' ? P.paused : P.accent);
+    const ft = flagTexture(flagLetter, sig === 'arrived' ? P.arrive : stopped ? P.paused : P.accent);
     for (const face of ['flagBack', 'flagFront']) {
       const fm = named(g, face).material as THREE.MeshStandardMaterial;
       fm.map = ft; fm.color.set(ft ? '#ffffff' : P.accent); fm.emissive.set(sig === 'arrived' ? P.arrive : P.accent); fm.emissiveMap = ft; fm.needsUpdate = true;
@@ -103,7 +105,8 @@ export function buildConceptB(): ConceptRobot {
     if (sig === 'idle') setScreen(rear, { ...base, title: 'Asistente de guía', sub: 'Airport HRI Lab' });
     if (sig === 'help') setScreen(rear, { ...base, title: 'Atendiendo', sub: 'Un momento' });
     if (sig === 'guiding') setScreen(rear, { ...base, title: 'Sígueme', big: sigDest, sub: sigCounter });
-    if (sig === 'paused') setScreen(rear, { ...base, accent: P.paused, title: 'Parado', big: sigDest, sub: sigCounter });
+    if (sig === 'paused' || sig === 'blocked') setScreen(rear, { ...base, accent: P.paused, title: 'Parado', big: sigDest, sub: sigCounter });
+    if (sig === 'follow_wait') setScreen(rear, { ...base, accent: P.paused, title: 'Te espero aquí', big: sigDest, sub: sigCounter });
     if (sig === 'waiting') setScreen(rear, { ...base, title: `${sigCounter} · Te espero aquí`, big: sigDest });
     if (sig === 'arrived') setScreen(rear, { ...ok, title: 'Has llegado ✓', check: true, sub: sigCounter });
     // front screen (interaction)
@@ -118,6 +121,9 @@ export function buildConceptB(): ConceptRobot {
     }
     if (state === 'guiding') setScreen(front, { ...base, title: goingTo, sub: 'Pulsa «Detener» en la pantalla' }); // names the panel button
     if (state === 'paused') setScreen(front, { ...base, accent: P.paused, title: 'Me he detenido', sub: 'Pulsa «Reanudar» para seguir' }); // names the panel button
+    // block 7: waiting because the passenger fell behind; «Reanudar» only once the distance has been recovered
+    if (state === 'follow_wait') setScreen(front, { ...base, accent: P.paused, title: 'Te espero aquí', big: dest, sub: detail?.recovered ? 'Pulsa «Reanudar» para seguir' : 'Acércate para continuar' });
+    if (state === 'blocked') setScreen(front, { ...base, accent: P.paused, title: 'Hay alguien delante', sub: 'Me detengo hasta que quede libre' });
     if (state === 'waiting') setScreen(front, { ...base, title: `${counter} · Te espero aquí`, big: dest });
     if (state === 'arrived') setScreen(front, { ...ok, title: 'Has llegado ✓', check: true, sub: counter });
   } };

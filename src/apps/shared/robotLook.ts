@@ -8,7 +8,7 @@
 import type { Snapshot } from '../../sim/mission/mission.ts';
 import type { ConceptState, LookDetail } from '../../scene/robot/concepts/common.ts';
 import { CHOOSE_TITLE, CONFIRM_TITLE, labelOf, type DestinationInfo } from './kioskCopy.ts';
-export interface RobotLook { state: ConceptState; destination: string; choices: string[]; confirming: string | null; route: LookDetail['route']; place: string; confirmingPlace: string | null; chooseTitle: string; confirmTitle: string }
+export interface RobotLook { state: ConceptState; destination: string; choices: string[]; confirming: string | null; route: LookDetail['route']; place: string; confirmingPlace: string | null; chooseTitle: string; confirmTitle: string; recovered?: boolean }
 const shortOf = (dests: readonly DestinationInfo[], id: string | null | undefined) => (id ? (dests.find((d) => d.counterId === id)?.short ?? id.replace('CK-', '').replace('DESK-', '')) : '');
 /** Place as the robot's screens show it: "Mostrador A", "Mostradores 850–853", "Mostrador 839" (the island goes on the signs). */
 const placeOf = (dests: readonly DestinationInfo[], id: string | null | undefined) => (labelOf(dests, id ?? null, 'place').split(' · ')[0] ?? '');
@@ -28,15 +28,18 @@ export function robotLookFor(s: Snapshot): RobotLook {
     const selected = shortOf(dests, a.selectedCounterId);
     const active = shortOf(dests, a.guideRequestedFor);
     const route = active && s.robot.state === 'arrived' ? { state: 'waiting' as const, destination: active, place: placeOf(dests, a.guideRequestedFor) }
+      : active && s.robot.state === 'waiting_passenger' ? { state: 'follow_wait' as const, destination: active, place: placeOf(dests, a.guideRequestedFor) }
       : active && s.robot.state === 'paused' ? { state: 'paused' as const, destination: active, place: placeOf(dests, a.guideRequestedFor) } : null;
     return look('help', { destination: selected || destination, confirming: s.kiosk === 'confirm' && selected ? selected : null, confirmingPlace: s.kiosk === 'confirm' && selected ? placeOf(dests, a.selectedCounterId) : null, route });
   }
   if (s.robot.state === 'arrived') return look('waiting');
   if (s.robot.state === 'guide') return look('guiding');
   if (s.robot.state === 'paused') return look('paused');
+  if (s.robot.state === 'waiting_passenger') return look('follow_wait', { recovered: s.follow.recovered });
+  if (s.robot.state === 'blocked') return look('blocked');
   if (s.robot.state === 'interact') return look('help');
   return look('idle');
 }
 export const IDLE_LOOK: RobotLook = { state: 'idle', destination: 'A', choices: [], confirming: null, route: null, place: 'Mostrador A', confirmingPlace: null, chooseTitle: CHOOSE_TITLE.counter, confirmTitle: CONFIRM_TITLE.counter };
 /** Stable key of a look (re-apply the robot's screens only when it changes). */
-export const lookKey = (l: RobotLook) => `${l.state}|${l.destination}|${l.place}|${l.choices.join(',')}|${l.confirming ?? ''}|${l.confirmingPlace ?? ''}|${l.route ? `${l.route.state}:${l.route.destination}:${l.route.place ?? ''}` : ''}`;
+export const lookKey = (l: RobotLook) => `${l.state}|${l.recovered ? 'rec' : ''}|${l.destination}|${l.place}|${l.choices.join(',')}|${l.confirming ?? ''}|${l.confirmingPlace ?? ''}|${l.route ? `${l.route.state}:${l.route.destination}:${l.route.place ?? ''}` : ''}`;

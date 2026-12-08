@@ -7,7 +7,7 @@ import { buildConceptA, A_DIMENSIONS, A_PALETTE } from '../../scene/robot/concep
 import { buildConceptB, B_DIMENSIONS, B_PALETTE } from '../../scene/robot/concepts/conceptB.ts';
 import { conceptCost, MISSION_LOOKS, type ConceptRobot, type ConceptState } from '../../scene/robot/concepts/common.ts';
 
-const LOOK_LABEL: Record<ConceptState, string> = { idle: 'En espera', help: 'Pedir ayuda', guiding: 'Guiando', paused: 'Parado', waiting: 'Robot esperando', arrived: 'Llegada' };
+const LOOK_LABEL: Record<ConceptState, string> = { idle: 'En espera', help: 'Pedir ayuda', guiding: 'Guiando', paused: 'Parado', follow_wait: 'Espera al pasajero', blocked: 'Paso bloqueado', waiting: 'Robot esperando', arrived: 'Llegada' };
 
 type Id = 'A' | 'B';
 const build = (id: Id) => (id === 'A' ? buildConceptA() : buildConceptB());

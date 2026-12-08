@@ -215,13 +215,36 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
 - **Rendimiento:** la vista del pasajero pasa a usar la agrupación estática (D-026) con las tiras de números y el panel fuera del atlas (resolución completa). Resultado en el ensayo de dos minutos: `docs/phases/PHASE_1_BLOCK5_REPORT.md`.
 - **Fuera de alcance:** AutoCAD o Blender, reservados a una necesidad geométrica o visual concreta.
 
-## D-030 · 2026-12-08 · propuesta (bloque 6, pendiente de revisión de Work) · Identidad de compilación y de configuración en las exportaciones; CSV y diccionario de datos
+## D-030 · 2026-12-08 · **aceptada** (Work, 2026-12-08; PR #15 fusionada en `46b0fee`) · Identidad de compilación y de configuración en las exportaciones; CSV y diccionario de datos
 - **Contexto:** `meta.appVersion` era la única identidad de una sesión y builds distintos exportaban la misma etiqueta: `8a91a40` y `9a9b1ec` dan `0.2.2-b2`; `322beee` y `e74552e` dan `0.2.3-rehearsal.1`. R5 pide exportación abierta con diccionario; R7, reproducibilidad.
 - **Identidad de compilación (`meta.build`):** commit completo, fecha UTC de la compilación y estado del árbol (`treeClean`, `dirtyPaths`), inyectados por `vite.config.ts` al construir. Fuera de una compilación de Vite, por ejemplo en las pruebas unitarias, valen `unknown`/`null`. El panel del investigador muestra los mismos valores que la exportación.
 - **Identidad de configuración (`meta.config`):** SHA-256 del JSON canónico (claves ordenadas) del escenario, de la configuración de facturación y de los parámetros, más el hash del plano ya existente y un `effectiveHash` de los cuatro. El identificador de sesión y el participante no entran: dos sesiones con la misma configuración dan los mismos hashes.
-- **Esquema `airport-hri-lab/session@0.2`:** añade `meta.build` y `meta.config`; el resto no cambia. En archivos `session@0.1` esos datos figuran como **desconocidos** (`unknown`), nunca supuestos. Compatibilidad en `docs/DATA_DICTIONARY.md` §3.
+- **Esquema `airport-hri-lab/session@0.2`:** añade `meta.build`, `meta.config` y el intento de cada pose (`poses[].attempt`); los demás campos no cambian. En archivos `session@0.1` esos datos figuran como **desconocidos** (`unknown`), nunca supuestos. Compatibilidad en `docs/DATA_DICTIONARY.md` §3.
 - **CSV:** tres tablas por sesión (eventos, poses e intentos), con los identificadores de sesión, compilación y configuración en cada fila, unidades en los nombres de columna y columna `origin` (`participant`, `robot`, `moderator`, `system`, `sim`, `derived`). Se descargan desde la vista del investigador o con `tools/export/session-to-csv.ts`, que también convierte archivos 0.1.
 - **Diccionario de datos:** `docs/DATA_DICTIONARY.md`. La prueba `tests/unit/dataDictionary.test.ts` falla si se exporta un campo, una columna o un tipo de evento no documentado. Recorre una sesión que emite los 23 tipos de evento del simulador.
 - **Defecto corregido al calcular la configuración efectiva — cambio de comportamiento respecto a `e74552e`:** la aplicación pasaba la configuración de facturación también a la misión A/B. El aislamiento aprobado en `6361cc9` cubría el dibujo, pero las cintas de cola y los kioscos, invisibles en A/B, bloqueaban sus rejillas de navegación. Ahora la configuración solo interviene si el escenario la declara (`checkinId`): la misión A/B no la usa ni en la navegación ni en su identidad (`checkinId: null`). **En la misión A/B el pasajero puede volver a pasar por donde estaban esas cintas y kioscos invisibles.** Las rutas del robot no cambian.
 - **Intento de cada pose (revisión de Work sobre `bd24dcd`):** cada pose registra el intento vigente al capturarla (`poses[].attempt`) y el CSV lo usa tal cual. La derivación anterior por eventos asignaba al intento nuevo la pose capturada en el instante de un reinicio. Para archivos sin ese dato, la reconstrucción por reinicios y los casos `unknown` están en `docs/DATA_DICTIONARY.md` §3.1.
 - **Arranque sin acceso externo (F1-13):** prueba E2E que bloquea cualquier host que no sea el servidor local y recorre misión y exportaciones en los dos escenarios; exige que no se intente ninguna petición externa.
+
+## D-031 · 2026-12-08 · propuesta (bloque 7, pendiente de revisión de Work) · Seguimiento adaptativo y colisiones como condiciones opcionales
+- **Contexto:** decisiones de Work del 2026-12-08 (`docs/phases/PLAN_CIERRE.md` §7). El guiado fijo es el comportamiento histórico y sigue siendo el valor por defecto.
+- **Dos ajustes independientes** en `params` (y por tanto en `config.paramsHash`, en `meta.conditions` y en todas las exportaciones). En la vista del pasajero se eligen con `?following=adaptive` y `?collisions=on`:
+  - `following.mode`: `fixed` (por defecto) o `adaptive`.
+  - `collisions.mode`: `off` (por defecto) u `on`.
+- **Seguimiento adaptativo:**
+  - Si la separación entre los centros del robot y del pasajero en el plano es mayor de **6 m** durante **2 s continuos**, el robot se detiene en el sitio y muestra «Te espero aquí». Estado `waiting_passenger`, evento `robot.follow_lost`.
+  - Con **3 m o menos** durante **1 s continuo** se habilita «Reanudar» (`robot.follow_recovered`). **No hay reanudación automática.** Al pulsar «Reanudar» el robot sigue guiando (`robot.follow_resumed`).
+  - El robot no vuelve a buscar al pasajero.
+  - Una pausa manual (`paused`) no inicia la espera ni se elimina al recuperar la distancia.
+- **Colisiones:**
+  - Huellas declaradas: robot 0,275 m (`robotNav.footprintRadius`) y pasajero 0,25 m (`passengerNav.footprintRadius`). El pasajero no puede entrar en la huella del robot, pero siempre puede alejarse; nunca es empujado ni teletransportado.
+  - El robot deja de avanzar (`blocked`, evento `robot.blocked`) si el pasajero está en su zona delantera (±70° alrededor del rumbo) y más cerca que la suma de huellas más 0,3 m.
+  - Sigue por sí solo cuando el pasajero se aparta más de 0,2 m adicionales o sale de esa zona (`robot.unblocked`).
+  - Una pausa manual sustituye al bloqueo.
+- **Supuestos configurables del simulador**, no especificaciones de sensores reales. La distancia es entre centros en el plano. Los temporizadores usan el reloj de simulación en pasos fijos de 50 ms: se evalúan una vez por paso, después de mover al pasajero y antes de mover al robot, y un paso que no cumple la condición los pone a 0.
+- **Tres paradas distintas:** pausa manual (`paused`), espera por distancia (`waiting_passenger`) y bloqueo por proximidad (`blocked`), cada una con su estado, sus eventos y su aspecto en el robot.
+- **Datos:**
+  - La espera y el bloqueo no añaden errores, no cierran el intento y **no descuentan** tiempo de la tarea. El resumen por intento informa aparte de esperas, bloqueos y su duración (`follow_waits`, `follow_wait_ms`, `blocks`, `blocked_ms`).
+  - La regla de éxito no cambia: destino correcto pedido y 3 s en su zona (D-019).
+  - Los archivos anteriores no registran las condiciones: figuran como `unknown`.
+- **Consecuencia:** como `params` incluye ahora los dos ajustes, el `paramsHash` de una sesión con guiado fijo y sin colisiones es distinto del de las sesiones del bloque 6, aunque el comportamiento sea el mismo.

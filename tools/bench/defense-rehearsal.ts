@@ -14,6 +14,7 @@ const DURATION_MS = Number(process.env.BENCH_MS ?? 120_000);
 const SCENARIO = process.env.BENCH_SCENARIO ?? 'ab';          // scenario key (?scenario=); 'facturacion' = realistic check-in (D-028)
 const CHOICE = process.env.BENCH_CHOICE ?? 'Mostrador A';      // button the passenger presses on the robot's screen
 const ZONE_ID = process.env.BENCH_ZONE_ID ?? 'CK-A';          // destination id whose wait zone is the goal (CK-A or ZM2041)
+const EXTRA_QUERY = process.env.BENCH_QUERY ?? '';             // extra passenger URL parameters, e.g. '&following=adaptive&collisions=on' (block 7)
 const CONFIGS = [
   { name: '1920x1080 @ DPR 1', viewport: { width: 1920, height: 1080 }, dpr: 1 },
   { name: 'nativa 1440x932 @ DPR 2 (2880x1864 px)', viewport: { width: 1440, height: 932 }, dpr: 2 },
@@ -93,7 +94,7 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
   const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-position=0,0', '--window-size=1440,900'] });
   const context: BrowserContext = await browser.newContext({ viewport: cfg.viewport, deviceScaleFactor: cfg.dpr, acceptDownloads: true });
   const page = await context.newPage();
-  await page.goto(`${BASE}/?participant=BENCH&scenario=${SCENARIO}`);
+  await page.goto(`${BASE}/?participant=BENCH&scenario=${SCENARIO}${EXTRA_QUERY}`);
   await page.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown }).__hri), undefined, { timeout: 20_000 });
   // researcher in its OWN window (popup), as in a session: both views visible and rendering
   const [researcher] = await Promise.all([
@@ -162,7 +163,7 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
 }
 
 const machine = {
-  scenario: SCENARIO, choice: CHOICE,
+  scenario: SCENARIO, choice: CHOICE, query: EXTRA_QUERY,
   model: execSync("system_profiler SPHardwareDataType | awk -F': ' '/Model Name|Chip|Memory/{print $2}'").toString().trim().split('\n').join(' · '),
   display: execSync("system_profiler SPDisplaysDataType | awk -F': ' '/Resolution/{print $2}' | head -1").toString().trim(),
   macos: execSync('sw_vers -productVersion').toString().trim(),

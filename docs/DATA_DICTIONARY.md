@@ -1,6 +1,6 @@
 # Diccionario de datos · Airport HRI Lab
 
-Versión del esquema: **`airport-hri-lab/session@0.2`** (bloque 6, 2026-12-08). Cubre la exportación JSON de una sesión y las tres tablas CSV (eventos, poses e intentos). Una prueba (`tests/unit/dataDictionary.test.ts`) falla si el simulador exporta un campo, una columna o un tipo de evento que no esté en este documento.
+Versión del esquema: **`airport-hri-lab/session@0.2`** (bloque 6, 2026-12-08; ampliado en el bloque 7 con las condiciones de seguimiento y colisiones). Cubre la exportación JSON de una sesión y las tres tablas CSV (eventos, poses e intentos). Una prueba (`tests/unit/dataDictionary.test.ts`) falla si el simulador exporta un campo, una columna o un tipo de evento que no esté en este documento.
 
 Convenciones:
 - **Unidades:** metros (`m`), radianes (`rad`, 0 = este, π/2 = sur del plano), milisegundos (`ms`). En el CSV, la unidad va en el nombre de la columna (`_m`, `_rad`, `_ms`, `_iso`, `_utc`).
@@ -48,6 +48,8 @@ Convenciones:
 | `meta.timeModel` | texto | Definición de los tres relojes |
 | `meta.build` | objeto | Compilación que produjo la sesión (§1.3) |
 | `meta.config` | objeto | Configuración efectiva de la sesión (§1.3) |
+| `meta.conditions.following` | texto | Condición de seguimiento (bloque 7): `fixed` (guiado fijo, comportamiento histórico y por defecto) o `adaptive` (el robot espera si el pasajero se queda atrás). Copia de `params.following.mode` |
+| `meta.conditions.collisions` | texto | Condición de colisiones (bloque 7): `off` (por defecto, las huellas pueden solaparse) u `on` (sin solapamiento; el robot se detiene ante el pasajero). Copia de `params.collisions.mode` |
 
 ### 1.3 Identidad de compilación y de configuración (nuevo en 0.2)
 | Campo | Tipo | Descripción |
@@ -80,6 +82,15 @@ Convenciones:
 | `params.passenger.turnRate` | rad/s | Velocidad de giro del pasajero |
 | `params.kioskRange` | m | Distancia máxima para usar la pantalla del robot |
 | `params.poseIntervalMs` | ms | Intervalo entre muestras de pose |
+| `params.following.mode` | — | `fixed` o `adaptive` (bloque 7, D-031) |
+| `params.following.lostDistance` | m | Separación, **estrictamente mayor**, entre los centros del robot y del pasajero en el plano a partir de la cual cuenta la pérdida (6) |
+| `params.following.lostSeconds` | s | Tiempo **continuo** de separación para que el robot se detenga y espere (2), en reloj de simulación |
+| `params.following.recoverDistance` | m | Separación, **igual o menor**, entre centros que cuenta como recuperación (3) |
+| `params.following.recoverSeconds` | s | Tiempo **continuo** de recuperación para habilitar «Reanudar» (1); no hay reanudación automática |
+| `params.collisions.mode` | — | `off` u `on` (bloque 7, D-031) |
+| `params.collisions.frontMargin` | m | Margen sumado a las huellas declaradas (`robotNav.footprintRadius` + `passengerNav.footprintRadius`): el robot se detiene si el pasajero está delante y más cerca que esa suma (0,3) |
+| `params.collisions.releaseMargin` | m | Histéresis: el robot sigue cuando el pasajero está más lejos que la distancia de bloqueo más este margen, o fuera de la zona delantera (0,2) |
+| `params.collisions.frontHalfAngle` | rad | Semiángulo de la zona delantera del robot, alrededor de su rumbo, en la que el pasajero lo bloquea (70°) |
 
 ### 1.5 `robotHome`
 | Campo | Unidad | Descripción |
@@ -140,7 +151,7 @@ Convenciones:
 | `participant.guide_requested` | `counterId` | «Guíame» |
 | `participant.error` | `kind` (`wrong_destination_requested` o `wrong_counter_reached`), `counterId`, `targetCounterId` | Destino incorrecto pedido, o 3 s en una zona que no es la objetivo |
 | `participant.robot_stop_requested` | — | «Detener» |
-| `participant.robot_resume_requested` | — | «Reanudar» |
+| `participant.robot_resume_requested` | `after` (`manual_pause` o `follow_wait`) | «Reanudar», tras una pausa manual o tras una espera por distancia ya recuperada |
 | `participant.camera_changed` | `view` (`firstPerson` u `observeRobot`) | Tecla V o botón |
 | `participant.board_consulted` | `open` | Panel de facturación abierto o cerrado (F) |
 | `participant.entered_wait_zone` | `counterId` | Entrada en una zona de espera |
@@ -150,7 +161,12 @@ Convenciones:
 | `robot.guide_started` | `counterId`, `pathLength` (m), `waypoints` | Inicio del guiado |
 | `robot.arrived` | `counterId`, `robotToPassenger` (m), `passengerInTargetZone` | El robot llega a su parada |
 | `robot.screen_changed` | `screen` | Cambio de pantalla del robot |
-| `robot.state_changed` | `from`, `to` | Cambio de estado del robot |
+| `robot.state_changed` | `from`, `to` | Cambio de estado del robot: `idle`, `interact`, `guide`, `paused` (pausa manual), `arrived`, `waiting_passenger` (espera por distancia, bloque 7) o `blocked` (bloqueo por proximidad, bloque 7) |
+| `robot.follow_lost` | `distanceM` (m), `thresholdM` (m), `sustainedMs` (ms, simulación) | Seguimiento adaptativo: separación mayor que el umbral sostenida el tiempo configurado; el robot se detiene y espera |
+| `robot.follow_recovered` | `distanceM` (m), `thresholdM` (m), `sustainedMs` (ms), `waitedMs` (ms desde el inicio de la espera) | Separación igual o menor que el umbral de recuperación sostenida el tiempo configurado; se habilita «Reanudar» |
+| `robot.follow_resumed` | `waitedMs` (ms) | El pasajero pulsa «Reanudar» tras recuperar la distancia; el robot sigue guiando |
+| `robot.blocked` | `reason` (`passenger_ahead`), `distanceM` (m), `thresholdM` (m) | Colisiones activadas: el pasajero está delante del robot y más cerca que la distancia de bloqueo; el robot deja de avanzar |
+| `robot.unblocked` | `reason` (`passenger_clear` o `manual_pause`), `blockedMs` (ms), `distanceM` (m) | Fin del bloqueo: el pasajero se apartó, o una pausa manual lo sustituye |
 | `moderator.help_given` | `note` | «Marcar ayuda» |
 | `moderator.abandon_marked` | `reason` | «Marcar abandono» o reinicio con intento abierto |
 | `moderator.attempt_reset` | `attempt` | «Reiniciar intento» |
@@ -173,6 +189,8 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 | `participant_code` | `meta.participantCode` |
 | `session_type` | `meta.sessionType` |
 | `condition` | `meta.condition` |
+| `following` | `meta.conditions.following` (`fixed` o `adaptive`); `unknown` en archivos anteriores al bloque 7 |
+| `collisions` | `meta.conditions.collisions` (`off` u `on`); `unknown` en archivos anteriores al bloque 7 |
 | `app_version` | `meta.appVersion` (etiqueta legible) |
 | `build_commit` | `meta.build.commit`; `unknown` en archivos 0.1 |
 | `build_built_at_utc` | `meta.build.builtAtUtc`; `unknown` en 0.1 |
@@ -228,6 +246,10 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 | `last_guide_requested_for` | — | Destino del último `robot.guide_started` |
 | `robot_arrived_before_close` | — | `true` si hubo `robot.arrived` antes del cierre |
 | `reached_target_unguided` | — | Veces que el pasajero pasó 3 s en la zona objetivo sin haberla pedido |
+| `follow_waits` | — | Esperas por distancia del intento (transiciones a `waiting_passenger`) |
+| `follow_wait_ms` | ms (simulación) | Tiempo total en espera por distancia. **No se descuenta** de `time_on_task_ms`; una espera abierta al cerrar el intento termina con el cierre |
+| `blocks` | — | Bloqueos por proximidad del intento (transiciones a `blocked`) |
+| `blocked_ms` | ms (simulación) | Tiempo total bloqueado por proximidad; tampoco se descuenta del tiempo en tarea |
 
 ## 3. Compatibilidad con `session@0.1`
 | Aspecto | `session@0.1` | `session@0.2` |
@@ -235,6 +257,7 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 | `schema` | `airport-hri-lab/session@0.1` | `airport-hri-lab/session@0.2` |
 | `meta.build` | No existe: compilación **desconocida** (`unknown`) | Commit completo, fecha UTC y estado del árbol |
 | `meta.config` | No existe: hashes **desconocidos**, salvo el del plano (`meta.floorplanHash`) | Hashes de escenario, plano, facturación y parámetros, y el efectivo |
+| `meta.conditions`, `params.following`, `params.collisions` | No existen: condiciones **desconocidas** (`unknown`). Esas versiones solo tenían guiado fijo sin colisiones, pero el archivo no lo registra | Condiciones de la sesión (bloque 7) |
 | `meta.appVersion` | Etiqueta manual; **no** distingue compilaciones (p. ej. `8a91a40` y `9a9b1ec` exportan ambos `0.2.2-b2`) | Igual, pero la identidad está en `meta.build` |
 | `poses[].attempt` | No existe: se reconstruye (§3.1) o queda `unknown` | Intento vigente al capturar cada muestra |
 | Resto de campos | Iguales | Iguales |
@@ -252,3 +275,9 @@ Solo los reinicios del moderador (`moderator.attempt_reset`, con el nuevo númer
 | Pose con el **mismo** instante que uno o varios reinicios | No puede saberse si se capturó antes o después del reinicio | `unknown` (intento `unknown`) |
 
 La regla anterior de este bloque («intento del último evento con `t_elapsed` ≤ instante de la pose») asignaba al intento nuevo una pose capturada en el instante de un reinicio. Por ejemplo, con T-A aceptada, 40 pasos de 0,05 s, reinicio y nueva aceptación sin otro paso, la pose de 2.000 ms del intento 1 salía como intento 2. Por eso el intento se registra ahora al capturar cada pose (revisión de Work sobre `bd24dcd`).
+
+## 4. Supuestos del seguimiento y de las colisiones (bloque 7, D-031)
+- **Distancia:** entre los **centros** del robot y del pasajero en el plano, en metros. No modela sensores, oclusiones ni alcance real.
+- **Reloj:** el de simulación (`t_elapsed`), en pasos fijos de 50 ms. Los temporizadores se evalúan una vez por paso, después de mover al pasajero y antes de mover al robot. «Continuo» significa que la condición se cumple en cada paso; un solo paso que no la cumple pone el temporizador a 0.
+- **Valores por defecto:** pérdida a más de 6 m durante 2 s, recuperación a 3 m o menos durante 1 s, margen de bloqueo 0,3 m, histéresis 0,2 m, zona delantera de ±70°. Son **supuestos configurables del simulador**, no especificaciones de un robot real.
+- **Huellas:** las declaradas en `params.robotNav.footprintRadius` (0,275 m) y `params.passengerNav.footprintRadius` (0,25 m).

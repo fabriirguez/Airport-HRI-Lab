@@ -16,11 +16,13 @@ export class RobotController {
   private path: Vec2[] = []; private next = 0;
   /** after arriving, turn in place to face this point (e.g. the passenger wait zone) */
   faceTarget: Vec2 | null = null;
+  /** block 7: while true the robot does not advance nor turn along its path (proximity block); its path is kept */
+  hold = false;
   readonly params: RobotMotionParams;
   constructor(start: Vec2, heading: number, params: RobotMotionParams = DEFAULT_ROBOT_MOTION) { this.position = { ...start }; this.heading = heading; this.params = params; }
 
   setPath(points: Vec2[]): void {
-    this.path = points.map((p) => ({ ...p })); this.next = 1; this.speed = 0; this.faceTarget = null;
+    this.path = points.map((p) => ({ ...p })); this.next = 1; this.speed = 0; this.faceTarget = null; this.hold = false;
     this.state = points.length >= 2 ? 'moving' : 'arrived';
   }
   pause(): void { if (this.state === 'moving') this.state = 'paused'; }
@@ -34,7 +36,7 @@ export class RobotController {
 
   /** Advances dt seconds. Returns true on the step the robot arrives. */
   step(dt: number): boolean {
-    if (this.state === 'paused') { this.speed = Math.max(0, this.speed - this.params.accel * 2 * dt); return false; }
+    if (this.state === 'paused' || (this.hold && this.state === 'moving')) { this.speed = Math.max(0, this.speed - this.params.accel * 2 * dt); return false; }
     if (this.state === 'arrived' && this.faceTarget) {
       const want = Math.atan2(this.faceTarget.y - this.position.y, this.faceTarget.x - this.position.x);
       const e = wrap(want - this.heading), max = this.params.turnRate * dt;

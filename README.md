@@ -33,13 +33,14 @@ Para la sesión, abre las dos vistas en **ventanas distintas** del mismo navegad
 **Investigador:** estado del intento, posiciones separadas de robot y pasajero (isométrica y mapa 2D), eventos, y botones «Marcar ayuda», «Marcar abandono», «Reiniciar intento», «Exportar JSON» y «CSV: eventos · poses · intentos». Muestra la compilación (commit, fecha UTC, estado del árbol) y el hash de la configuración efectiva de la sesión.
 
 Parámetros de URL de la vista del pasajero: `task=T-A|T-B`, `participant=P-01`, `type=demo|pilot|study`, `speed=1..16` (solo pruebas: queda registrado y fuerza `sessionType=demo`).
+**Condiciones del bloque 7 (D-031):** `following=adaptive` (el robot espera si el pasajero se queda a más de 6 m durante 2 s; «Reanudar» tras volver a 3 m o menos durante 1 s) y `collisions=on` (sin solapamiento; el robot se detiene ante el pasajero). Por defecto: guiado fijo y sin colisiones, como en la misión histórica. La vista del investigador muestra las condiciones de la sesión.
 Las sesiones exportadas (`airport-hri-lab/session@0.2`, bloque 6) llevan la **compilación** (`meta.build`: commit completo, fecha UTC, árbol limpio o con cambios) y la **configuración efectiva** (`meta.config`: hashes SHA-256 de escenario, plano, facturación y parámetros). `meta.appVersion` (`0.2.3-rehearsal.1`) queda como etiqueta legible. Campos y columnas: `docs/DATA_DICTIONARY.md`. Para convertir archivos JSON ya exportados, también `session@0.1`, a CSV: `node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta>]`. La versión medida en el ensayo de la defensa está etiquetada como `defense-rehearsal-2026-12-03` (D-027).
 La vista del investigador agrupa la terminal en pocas llamadas de dibujo (D-026). `?view=researcher&batch=off` la dibuja sin agrupar, solo para la prueba de paridad.
 
 ```
 npm run build && npm run preview # versión estática, sin red, como en el aula
-npm run typecheck && npm test    # tsc strict + vitest (132 pruebas)
-npm run e2e                      # Playwright sobre la build de producción (34 pruebas, capturas en docs/screenshots/)
+npm run typecheck && npm test    # tsc strict + vitest (156 pruebas)
+npm run e2e                      # Playwright sobre la build de producción (38 pruebas, capturas en docs/screenshots/)
 npm run floorplan:build          # SVG → JSON + inventario + plano 2D + figura de rutas
 node --no-warnings tools/bench/defense-rehearsal.ts http://127.0.0.1:4173 2   # ensayo de defensa con GPU real (Chrome visible; requiere preview)
 ```

@@ -39,7 +39,7 @@ export function buildConceptA(): ConceptRobot {
 
   const robot: ConceptRobot = { id: 'A', name: 'Faro', group: g, state: 'idle', setState(requested: ConceptState, dest = 'A') {
     robot.state = requested;
-    const state: ConceptState = requested === 'paused' || requested === 'waiting' ? 'guiding' : requested; // A is a record only
+    const state: ConceptState = requested === 'paused' || requested === 'waiting' || requested === 'follow_wait' || requested === 'blocked' ? 'guiding' : requested; // A is a record only
     const front = named(g, 'frontScreen'), rear = named(g, 'rearDisplay');
     const base = { bg: P.screenBg, fg: P.ink, accent: P.accent };
     setLight(named(g, 'beacon'), state === 'arrived' ? P.arrive : state === 'idle' ? '#cfe9e7' : P.accent, state === 'idle' ? 0.25 : 1.2);

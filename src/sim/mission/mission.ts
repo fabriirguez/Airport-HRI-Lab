@@ -23,17 +23,41 @@ export const SESSION_SCHEMA = 'airport-hri-lab/session@0.2' as const;
 export type SessionType = 'demo' | 'pilot' | 'study';
 export type AttemptStatus = 'not_started' | 'open' | 'closed';
 export type Outcome = 'success_independent' | 'success_assisted' | 'abandoned';
-export type KioskScreen = 'welcome' | 'choose' | 'confirm' | 'guiding' | 'paused' | 'arrived';
-export type RobotState = 'idle' | 'interact' | 'guide' | 'paused' | 'arrived';
+export type KioskScreen = 'welcome' | 'choose' | 'confirm' | 'guiding' | 'paused' | 'arrived' | 'follow_wait';
+/** `paused` = stopped by the passenger («Detener»); `waiting_passenger` = adaptive following: the passenger fell behind
+ *  (block 7); `blocked` = collisions on: the passenger is in front of the robot (block 7). */
+export type RobotState = 'idle' | 'interact' | 'guide' | 'paused' | 'arrived' | 'waiting_passenger' | 'blocked';
 
 export interface MissionParams {
   robotNav: NavParams; passengerNav: NavParams; robotMotion: RobotMotionParams; passenger: PassengerParams;
   /** metres; the passenger can use the robot screen only within this distance. SIMULATION ASSUMPTION (D-018) */ kioskRange: number;
   /** ms between pose samples (R14). SIMULATION ASSUMPTION (D-016) */ poseIntervalMs: number;
+  /** block 7 (D-031): adaptive following. SIMULATION ASSUMPTIONS, not real sensor specifications. Distances are between the
+   *  CENTRES of robot and passenger in the plan; times run on the SIMULATION clock, evaluated once per 50 ms step. */
+  following: FollowingParams;
+  /** block 7 (D-031): passenger–robot collisions with the declared footprints (robotNav / passengerNav footprintRadius). */
+  collisions: CollisionParams;
+}
+export interface FollowingParams {
+  /** 'fixed' = historical behaviour (the robot guides regardless of the passenger); 'adaptive' = waits when left behind */
+  mode: 'fixed' | 'adaptive';
+  /** m: separation strictly above this, sustained `lostSeconds`, makes the robot stop and wait */ lostDistance: number;
+  /** s */ lostSeconds: number;
+  /** m: separation at or below this, sustained `recoverSeconds`, enables «Reanudar» (no automatic resume) */ recoverDistance: number;
+  /** s */ recoverSeconds: number;
+}
+export interface CollisionParams {
+  /** 'off' = historical behaviour (footprints may overlap); 'on' = no overlap, the robot stops in front of the passenger */
+  mode: 'off' | 'on';
+  /** m added to the sum of footprint radii: the robot stops when the passenger is in front and closer than that */ frontMargin: number;
+  /** m of hysteresis: the robot moves on when the passenger is farther than block distance + this, or not in front */ releaseMargin: number;
+  /** rad: half-angle of the zone in front of the robot (around its heading) where the passenger blocks it */ frontHalfAngle: number;
 }
 export const DEFAULT_MISSION_PARAMS: MissionParams = {
   robotNav: DEFAULT_NAV_PARAMS, passengerNav: { footprintRadius: 0.25, clearance: 0 },
   robotMotion: DEFAULT_ROBOT_MOTION, passenger: DEFAULT_PASSENGER, kioskRange: 4, poseIntervalMs: 200,
+  following: { mode: 'fixed', lostDistance: 6, lostSeconds: 2, recoverDistance: 3, recoverSeconds: 1 },
+  collisions: { mode: 'off', frontMargin: 0.3, releaseMargin: 0.2, frontHalfAngle: (70 * Math.PI) / 180 },
 };
 export interface SessionMeta {
   /** unique id of this passenger session (one browser tab lifetime) */ sessionId: string;
@@ -44,6 +68,8 @@ export interface SessionMeta {
   build: BuildInfo;
   /** effective configuration: SHA-256 of the canonical JSON of each part, and of the four together (block 6) */
   config: ConfigIdentity;
+  /** block 7: the two independent conditions of this session (also inside `params`, hence in `config.paramsHash`) */
+  conditions: { following: FollowingParams['mode']; collisions: CollisionParams['mode'] };
 }
 export interface ConfigIdentity {
   scenarioId: string; scenarioHash: string;
@@ -77,6 +103,9 @@ export interface Snapshot {
   destinations: Array<{ counterId: string; kind: 'counter' | 'flight' | 'desk'; label: Record<string, string>; place: Record<string, string>; short: string; waitZone: { id: string; shape: Shape; robotStop: Vec2 } }>;
   task: { id: string; instruction: Record<string, string>; targetCounterId: string } | null;
   meta: SessionMeta;
+  /** block 7: adaptive following and collision status (modes 'fixed'/'off' keep the timers at 0) */
+  follow: { mode: FollowingParams['mode']; separationMs: number; recoveryMs: number; recovered: boolean };
+  collision: { mode: CollisionParams['mode']; blocked: boolean };
 }
 export interface ArrivalState {
   robotArrived: boolean;
@@ -104,6 +133,8 @@ export class MissionSim {
   private robotState: RobotState = 'idle'; private kiosk: KioskScreen = 'welcome';
   private robotPath: Vec2[] = []; private zone: string | null = null; private zoneEnteredAt = 0; private zoneErrorLogged = false; private unguidedLogged = false;
   private attemptState: AttemptState; private closedAttempts: AttemptState[] = [];
+  /** block 7 timers (simulation ms): continuous separation, continuous recovery, start of the current wait / block */
+  private sepMs = 0; private recMs = 0; private recovered = false; private waitStartedAt = 0; private blockedAt = 0;
 
   readonly plan: FloorPlan; readonly scenario: Scenario; readonly params: MissionParams; readonly checkin: ResolvedCheckin | null;
   constructor(plan: FloorPlan, scenario: Scenario, meta: Partial<SessionMeta> = {}, params: MissionParams = DEFAULT_MISSION_PARAMS, clocks: { wall?: () => string; real?: () => number } = {}, checkin?: ResolvedCheckin) {
@@ -121,10 +152,14 @@ export class MissionSim {
     const home = this.robotHome();
     this.robot = new RobotController(home.position, home.heading, params.robotMotion);
     this.passenger = new PassengerController(plan.start.position, -Math.PI / 2, this.passengerGrid, params.passenger);
+    // block 7: with collisions on, the robot's declared footprint is an obstacle the passenger cannot enter
+    this.passenger.radius = params.passengerNav.footprintRadius;
+    if (params.collisions.mode === 'on') this.passenger.blockers = () => [{ position: this.robot.position, radius: params.robotNav.footprintRadius }];
     this.meta = {
       sessionId: 'S-LOCAL', appVersion: APP_VERSION, scenarioId: scenario.id, floorplanId: plan.id, floorplanHash: plan.floorplanHash,
       sessionType: 'demo', participantCode: 'P-DEMO', condition: 'screen-only', seed: 0, simSpeed: 1, createdAt: clocks.wall ? clocks.wall() : new Date().toISOString(),
-      timeModel: TIME_MODEL, build: BUILD, config: configIdentity(plan, scenario, params, ck), ...meta,
+      timeModel: TIME_MODEL, build: BUILD, config: configIdentity(plan, scenario, params, ck),
+      conditions: { following: params.following.mode, collisions: params.collisions.mode }, ...meta,
     };
     this.attemptState = this.freshAttempt(1);
     this.log.push(0, 'system', 'system.session_created', { ...this.meta });
@@ -150,7 +185,7 @@ export class MissionSim {
   canUseKiosk(): boolean { return this.dist(this.robot.position, this.passenger.position) <= this.params.kioskRange; }
 
   openDestinations(): boolean {
-    if (!this.interactive() || !['welcome', 'arrived', 'confirm', 'paused'].includes(this.kiosk)) return false;
+    if (!this.interactive() || !['welcome', 'arrived', 'confirm', 'paused', 'follow_wait'].includes(this.kiosk)) return false;
     this.setKiosk('choose');
     if (this.robotState === 'idle') this.setRobotState('interact');
     this.log.push(this.tMs, 'participant', 'participant.kiosk_destinations_opened', {});
@@ -179,23 +214,37 @@ export class MissionSim {
     this.attemptState = { ...this.attemptState, guideRequestedFor: counterId, guideRequestedAt: this.tMs };
     this.unguidedLogged = false;
     this.robotPath = path.points;
-    this.robot.setPath(path.points);
+    this.robot.setPath(path.points); // also clears a proximity hold
+    this.resetFollowTimers();
     this.setRobotState('guide');
     this.setKiosk('guiding');
     this.log.push(this.tMs, 'robot', 'robot.guide_started', { counterId, pathLength: round(path.length), waypoints: path.points.length });
     return true;
   }
   stopRobot(): boolean {
-    if (!this.interactive() || this.robotState !== 'guide') return false;
-    this.robot.pause(); this.setRobotState('paused'); this.setKiosk('paused');
+    // «Detener» works while guiding or while blocked by proximity (the manual pause then replaces the block)
+    if (!this.interactive() || (this.robotState !== 'guide' && this.robotState !== 'blocked')) return false;
+    if (this.robotState === 'blocked') this.endBlock('manual_pause');
+    this.robot.pause(); this.setRobotState('paused'); this.setKiosk('paused'); this.resetFollowTimers();
     this.log.push(this.tMs, 'participant', 'participant.robot_stop_requested', {});
     return true;
   }
+  /** «Reanudar»: after a manual pause, or after a wait for the passenger once the distance has been recovered (block 7). */
   resumeRobot(): boolean {
-    if (!this.interactive() || this.robotState !== 'paused') return false;
-    this.robot.resume(); this.setRobotState('guide'); this.setKiosk('guiding');
-    this.log.push(this.tMs, 'participant', 'participant.robot_resume_requested', {});
-    return true;
+    if (!this.interactive()) return false;
+    if (this.robotState === 'paused') {
+      this.robot.resume(); this.setRobotState('guide'); this.setKiosk('guiding'); this.resetFollowTimers();
+      this.log.push(this.tMs, 'participant', 'participant.robot_resume_requested', { after: 'manual_pause' });
+      return true;
+    }
+    if (this.robotState === 'waiting_passenger' && this.recovered) {
+      const waitedMs = Math.round(this.tMs - this.waitStartedAt);
+      this.robot.resume(); this.setRobotState('guide'); this.setKiosk('guiding'); this.resetFollowTimers();
+      this.log.push(this.tMs, 'participant', 'participant.robot_resume_requested', { after: 'follow_wait' });
+      this.log.push(this.tMs, 'robot', 'robot.follow_resumed', { waitedMs });
+      return true;
+    }
+    return false;
   }
   setPassengerInput(input: PassengerInput): void { this.passenger.input = { ...input }; }
   /** Participant switched camera. Observing the robot never moves the passenger (input is ignored meanwhile). */
@@ -219,7 +268,8 @@ export class MissionSim {
     if (this.attemptState.status === 'open') this.abandon('reset by moderator');
     this.closedAttempts.push(this.attemptState);
     const home = this.robotHome();
-    this.robot.position = { ...home.position }; this.robot.heading = home.heading; this.robot.setPath([]); this.robot.state = 'idle'; this.robot.faceTarget = null;
+    this.robot.position = { ...home.position }; this.robot.heading = home.heading; this.robot.setPath([]); this.robot.state = 'idle'; this.robot.faceTarget = null; this.robot.hold = false;
+    this.resetFollowTimers();
     this.passenger.position = { ...this.plan.start.position }; this.passenger.heading = -Math.PI / 2; this.passenger.input = { forward: 0, strafe: 0, turn: 0 };
     this.robotPath = []; this.zone = null; this.zoneErrorLogged = false; this.unguidedLogged = false;
     this.robotState = 'idle'; this.kiosk = 'welcome';
@@ -231,6 +281,9 @@ export class MissionSim {
   step(dt: number): void {
     this.tMs += dt * 1000;
     this.passenger.step(dt);
+    // block 7: once per step, after the passenger moves and before the robot moves
+    if (this.params.collisions.mode === 'on') this.updateCollision();
+    if (this.params.following.mode === 'adaptive') this.updateFollowing(dt);
     if (this.robot.step(dt)) {
       this.setRobotState('arrived'); this.setKiosk('arrived');
       // turn to face the wait zone of the requested counter: the robot's front and floor arc point to where to wait (D-025)
@@ -246,6 +299,49 @@ export class MissionSim {
     this.samplePose(false);
   }
 
+  private resetFollowTimers(): void { this.sepMs = 0; this.recMs = 0; this.recovered = false; }
+  /** Adaptive following (block 7, D-031). Continuous thresholds on the simulation clock: any step that does not meet the
+   *  condition sets its timer back to 0. The wait never resumes by itself and never touches a manual pause. */
+  private updateFollowing(dt: number): void {
+    const f = this.params.following, d = this.dist(this.robot.position, this.passenger.position), ms = dt * 1000;
+    if (this.robotState === 'guide') {
+      this.sepMs = d > f.lostDistance ? this.sepMs + ms : 0;
+      if (this.sepMs >= f.lostSeconds * 1000 - 1e-6) {
+        const sustainedMs = Math.round(this.sepMs);
+        this.robot.pause(); this.setRobotState('waiting_passenger'); this.setKiosk('follow_wait');
+        this.recMs = 0; this.recovered = false; this.waitStartedAt = this.tMs; this.sepMs = 0;
+        this.log.push(this.tMs, 'robot', 'robot.follow_lost', { distanceM: round(d), thresholdM: f.lostDistance, sustainedMs });
+      }
+      return;
+    }
+    if (this.robotState === 'waiting_passenger' && !this.recovered) {
+      this.recMs = d <= f.recoverDistance ? this.recMs + ms : 0;
+      if (this.recMs >= f.recoverSeconds * 1000 - 1e-6) {
+        this.recovered = true;
+        this.log.push(this.tMs, 'robot', 'robot.follow_recovered', { distanceM: round(d), thresholdM: f.recoverDistance, sustainedMs: Math.round(this.recMs), waitedMs: Math.round(this.tMs - this.waitStartedAt) });
+      }
+      return;
+    }
+    if (this.robotState !== 'waiting_passenger') this.sepMs = 0;
+  }
+  /** Proximity block (block 7, D-031): the robot does not advance while the passenger is in front of it and closer than the
+   *  sum of the declared footprints plus a margin; it moves on by itself once the passenger is clear (with hysteresis). */
+  private updateCollision(): void {
+    if (this.robotState !== 'guide' && this.robotState !== 'blocked') return;
+    const c = this.params.collisions, R = this.robot.position, P = this.passenger.position;
+    const d = this.dist(R, P), blockAt = this.params.robotNav.footprintRadius + this.params.passengerNav.footprintRadius + c.frontMargin;
+    const inFront = d > 1e-9 && Math.abs(wrapAngle(Math.atan2(P.y - R.y, P.x - R.x) - this.robot.heading)) <= c.frontHalfAngle;
+    if (this.robotState === 'guide' && inFront && d < blockAt) {
+      this.robot.hold = true; this.blockedAt = this.tMs; this.setRobotState('blocked');
+      this.log.push(this.tMs, 'robot', 'robot.blocked', { reason: 'passenger_ahead', distanceM: round(d), thresholdM: round(blockAt) });
+    } else if (this.robotState === 'blocked' && (!inFront || d > blockAt + c.releaseMargin)) {
+      this.endBlock('passenger_clear'); this.setRobotState('guide');
+    }
+  }
+  private endBlock(reason: 'passenger_clear' | 'manual_pause'): void {
+    this.robot.hold = false;
+    this.log.push(this.tMs, 'robot', 'robot.unblocked', { reason, blockedMs: Math.round(this.tMs - this.blockedAt), distanceM: round(this.dist(this.robot.position, this.passenger.position)) });
+  }
   private updateZones(): void {
     const z = this.zoneOf(this.passenger.position);
     if (z !== this.zone) {
@@ -304,6 +400,8 @@ export class MissionSim {
       destinations: this.destinations.map((d) => ({ counterId: d.counterId, kind: d.kind, label: d.label, place: d.place, short: d.short, waitZone: { id: d.waitZone.id, shape: d.waitZone.shape, robotStop: d.waitZone.robotStop } })),
       task: task ? { id: task.id, instruction: task.instruction, targetCounterId: task.targetCounterId } : null,
       meta: this.meta,
+      follow: { mode: this.params.following.mode, separationMs: Math.round(this.sepMs), recoveryMs: Math.round(this.recMs), recovered: this.recovered },
+      collision: { mode: this.params.collisions.mode, blocked: this.robotState === 'blocked' },
     };
   }
   exportSession(): ExportedSession {
@@ -355,6 +453,7 @@ export class MissionSim {
   }
 }
 const round = (v: number): number => Math.round(v * 1000) / 1000;
+const wrapAngle = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
 
 /** Identity of the effective configuration of a mission (block 6): what the simulation actually used. */
 export function configIdentity(plan: FloorPlan, scenario: Scenario, params: MissionParams, checkin?: ResolvedCheckin | null): ConfigIdentity {
