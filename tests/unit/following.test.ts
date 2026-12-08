@@ -156,7 +156,7 @@ describe('collisions (declared footprints)', () => {
     expect(sim.snapshot().robot.state).toBe('blocked');
     expect(minD).toBeGreaterThanOrEqual(rSum);
     const p = { ...sim.robot.position }; step(sim, 40); expect(sim.robot.position).toEqual(p);
-    expect(events(sim, 'robot.blocked')[0]!.data).toMatchObject({ reason: 'passenger_ahead' });
+    expect(events(sim, 'robot.blocked')[0]!.data).toMatchObject({ reason: 'passenger_in_path' });
     // the passenger steps aside with normal input (strafe), the robot is released and continues
     sim.setPassengerInput({ forward: 0, strafe: 1, turn: 0 }); step(sim, 30); sim.setPassengerInput({ forward: 0, strafe: 0, turn: 0 });
     step(sim, 5);

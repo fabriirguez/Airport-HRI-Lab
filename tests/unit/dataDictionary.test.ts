@@ -48,7 +48,7 @@ function richSession(): ExportedSession {
   b7.acceptTask('T-A'); b7.openDestinations(); b7.selectDestination('CK-A'); b7.requestGuide();
   for (let i = 0; i < 2000 && b7.snapshot().robot.state !== 'waiting_passenger'; i++) b7.step(0.05);
   const behind = (k: number) => { const h = b7.robot.heading; b7.passenger.position = { x: b7.robot.position.x - Math.cos(h) * k, y: b7.robot.position.y - Math.sin(h) * k }; };
-  behind(2); run(b7, 1.2); b7.resumeRobot(); run(b7, 1);
+  behind(2); run(b7, 1.2); behind(3.5); run(b7, 0.1); behind(2); run(b7, 1.2); b7.resumeRobot(); run(b7, 1); // includes a revoked recovery
   const h = b7.robot.heading; b7.passenger.position = { x: b7.robot.position.x + Math.cos(h) * 1.2, y: b7.robot.position.y + Math.sin(h) * 1.2 };
   for (let i = 0; i < 200 && b7.snapshot().robot.state !== 'blocked'; i++) b7.step(0.05);
   b7.stopRobot();

@@ -226,7 +226,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
 - **Intento de cada pose (revisión de Work sobre `bd24dcd`):** cada pose registra el intento vigente al capturarla (`poses[].attempt`) y el CSV lo usa tal cual. La derivación anterior por eventos asignaba al intento nuevo la pose capturada en el instante de un reinicio. Para archivos sin ese dato, la reconstrucción por reinicios y los casos `unknown` están en `docs/DATA_DICTIONARY.md` §3.1.
 - **Arranque sin acceso externo (F1-13):** prueba E2E que bloquea cualquier host que no sea el servidor local y recorre misión y exportaciones en los dos escenarios; exige que no se intente ninguna petición externa.
 
-## D-031 · 2026-12-08 · propuesta (bloque 7, pendiente de revisión de Work) · Seguimiento adaptativo y colisiones como condiciones opcionales
+## D-031 · 2026-12-08 · propuesta (bloque 7, corregida tras la revisión de Work de 4b041ce; pendiente de nueva revisión) · Seguimiento adaptativo y colisiones como condiciones opcionales
 - **Contexto:** decisiones de Work del 2026-12-08 (`docs/phases/PLAN_CIERRE.md` §7). El guiado fijo es el comportamiento histórico y sigue siendo el valor por defecto.
 - **Dos ajustes independientes** en `params` (y por tanto en `config.paramsHash`, en `meta.conditions` y en todas las exportaciones). En la vista del pasajero se eligen con `?following=adaptive` y `?collisions=on`:
   - `following.mode`: `fixed` (por defecto) o `adaptive`.
@@ -234,17 +234,20 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
 - **Seguimiento adaptativo:**
   - Si la separación entre los centros del robot y del pasajero en el plano es mayor de **6 m** durante **2 s continuos**, el robot se detiene en el sitio y muestra «Te espero aquí». Estado `waiting_passenger`, evento `robot.follow_lost`.
   - Con **3 m o menos** durante **1 s continuo** se habilita «Reanudar» (`robot.follow_recovered`). **No hay reanudación automática.** Al pulsar «Reanudar» el robot sigue guiando (`robot.follow_resumed`).
+  - **La recuperación es revocable (revisión de 4b041ce):** si, ya habilitado «Reanudar», el pasajero vuelve a superar los 3 m antes de pulsarlo, «Reanudar» se retira (`robot.follow_recovery_revoked`), el contador vuelve a 0 y hace falta otro segundo continuo a 3 m o menos. El robot sigue esperando en el sitio.
   - El robot no vuelve a buscar al pasajero.
   - Una pausa manual (`paused`) no inicia la espera ni se elimina al recuperar la distancia.
 - **Colisiones:**
   - Huellas declaradas: robot 0,275 m (`robotNav.footprintRadius`) y pasajero 0,25 m (`passengerNav.footprintRadius`). El pasajero no puede entrar en la huella del robot, pero siempre puede alejarse; nunca es empujado ni teletransportado.
-  - El robot deja de avanzar (`blocked`, evento `robot.blocked`) si el pasajero está en su zona delantera (±70° alrededor del rumbo) y más cerca que la suma de huellas más 0,3 m.
-  - Sigue por sí solo cuando el pasajero se aparta más de 0,2 m adicionales o sale de esa zona (`robot.unblocked`).
-  - Una pausa manual sustituye al bloqueo.
+  - **Comprobación del movimiento real (revisión de 4b041ce):** antes de aplicar cada desplazamiento, el robot comprueba el punto al que llegaría. Si ese punto queda más cerca del pasajero que la suma de huellas más 0,3 m y además lo acerca, el desplazamiento no se aplica: el robot se detiene (`blocked`, evento `robot.blocked` con `reason: passenger_in_path`). Moverse para alejarse siempre está permitido.
+  - Sustituye a la zona delantera de ±70° de la propuesta inicial. Esa zona dejaba avanzar al robot durante un giro hacia un pasajero que estaba a un lado: Work reprodujo 0,476 m de separación con 0,525 m de suma de huellas. Desaparece el parámetro `frontHalfAngle`.
+  - Sigue por sí solo cuando el siguiente desplazamiento ya no se rechaza; mientras está bloqueado se exige 0,2 m adicionales (`releaseMargin`) para no alternar en el límite (`robot.unblocked`, `reason: passenger_clear`).
+  - Una pausa manual sustituye al bloqueo (`robot.unblocked`, `reason: manual_pause`).
 - **Supuestos configurables del simulador**, no especificaciones de sensores reales. La distancia es entre centros en el plano. Los temporizadores usan el reloj de simulación en pasos fijos de 50 ms: se evalúan una vez por paso, después de mover al pasajero y antes de mover al robot, y un paso que no cumple la condición los pone a 0.
 - **Tres paradas distintas:** pausa manual (`paused`), espera por distancia (`waiting_passenger`) y bloqueo por proximidad (`blocked`), cada una con su estado, sus eventos y su aspecto en el robot.
 - **Datos:**
   - La espera y el bloqueo no añaden errores, no cierran el intento y **no descuentan** tiempo de la tarea. El resumen por intento informa aparte de esperas, bloqueos y su duración (`follow_waits`, `follow_wait_ms`, `blocks`, `blocked_ms`).
   - La regla de éxito no cambia: destino correcto pedido y 3 s en su zona (D-019).
-  - Los archivos anteriores no registran las condiciones: figuran como `unknown`.
+  - **Instante de corte (revisión de 4b041ce):** cada exportación registra `exportedAt` (`t_elapsed`, `t_real`, `t_wall`). Una espera o un bloqueo que sigue abierto en el intento abierto se mide hasta `exportedAt.t_elapsed`. La exportación no cierra el intento ni añade eventos, así que una exportación posterior vuelve a medir desde el inicio del intervalo hasta su propio corte y no suma tiempo dos veces. Los intervalos de un intento cerrado terminan en el cierre y no cambian entre exportaciones.
+  - Los archivos anteriores no registran las condiciones: figuran como `unknown`. Tampoco tienen `exportedAt`: sus intervalos abiertos se informan como `null` en JSON y `unknown` en CSV, nunca como 0 (`docs/DATA_DICTIONARY.md` §4.1).
 - **Consecuencia:** como `params` incluye ahora los dos ajustes, el `paramsHash` de una sesión con guiado fijo y sin colisiones es distinto del de las sesiones del bloque 6, aunque el comportamiento sea el mismo.

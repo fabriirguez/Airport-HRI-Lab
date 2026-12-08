@@ -1,6 +1,7 @@
 // Block 7 (D-031) with the normal controls: the adaptive-following cycle follow → fall behind → wait → approach → resume,
 // with captures from the passenger's and the researcher's views; and the collision condition. Fixed guiding stays the default.
 import { test, expect, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 type Vec = { x: number; y: number };
 type Snap = { t: number; attempt: { status: string; errors: number }; kiosk: string; robot: { state: string; position: Vec; heading: number; path: Vec[] }; passenger: { position: Vec; heading: number }; follow: { mode: string; separationMs: number; recoveryMs: number; recovered: boolean }; collision: { mode: string; blocked: boolean }; meta: { conditions: { following: string; collisions: string } } };
@@ -114,4 +115,56 @@ test('fixed guiding is the default: no following condition, no wait when the pas
   await expect.poll(async () => (await snapshot(page)).robot.state, { timeout: 60_000 }).toBe('arrived');
   expect((await events(page)).filter((e) => /follow_|blocked/.test(e.type))).toEqual([]);
   expect((await snapshot(page)).attempt.status).toBe('open');
+});
+
+// Review of 4b041ce: integrated run in the check-in scenario with BOTH conditions on, normal controls at ×1. The passenger
+// falls behind (wait), approaches (recovered), steps back beyond 3 m (recovery revoked: «Reanudar» disappears), approaches
+// again, resumes, follows to the queue of block A and succeeds. The JSON downloaded from the researcher carries the conditions.
+test('check-in + adaptive following + collisions: wait, revoked recovery, resume, success; conditions in the downloaded JSON', async ({ page, context }) => {
+  test.setTimeout(240_000);
+  const researcher = await context.newPage(); await researcher.goto('/?view=researcher');
+  await page.goto('/?scenario=facturacion&following=adaptive&collisions=on'); await page.bringToFront(); await ready(page);
+  await expect(researcher.getByTestId('conn')).toHaveText(/Conectado/, { timeout: 15_000 });
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await page.getByRole('button', { name: 'Pedir ayuda' }).click();
+  await page.getByRole('button', { name: 'ZM 2041 · Londres', exact: true }).click();
+  await page.getByRole('button', { name: 'Guíame' }).click();
+  await expect.poll(async () => (await snapshot(page)).robot.state, { timeout: 40_000 }).toBe('waiting_passenger');
+  const kiosk = page.getByTestId('kiosk');
+  await walkToRobot(page, (s) => dist(s) <= 2.4, 30_000);
+  await expect.poll(async () => (await snapshot(page)).follow.recovered, { timeout: 10_000 }).toBe(true);
+  await expect(kiosk.getByRole('button', { name: 'Reanudar' })).toBeVisible();
+  // step back (S) beyond 3 m: recovery revoked, «Reanudar» no longer offered
+  await face(page, (await snapshot(page)).robot.position);
+  await page.keyboard.down('KeyS');
+  for (let i = 0; i < 200 && dist(await snapshot(page)) <= 3.1; i++) await page.waitForTimeout(15);
+  await page.keyboard.up('KeyS');
+  await expect.poll(async () => (await snapshot(page)).follow.recovered, { timeout: 5_000 }).toBe(false);
+  await expect(kiosk.getByRole('button', { name: 'Reanudar' })).toHaveCount(0);
+  await walkToRobot(page, (s) => dist(s) <= 2.4, 30_000);
+  await expect.poll(async () => (await snapshot(page)).follow.recovered, { timeout: 10_000 }).toBe(true);
+  await kiosk.getByRole('button', { name: 'Reanudar' }).click();
+  await expect.poll(async () => (await snapshot(page)).robot.state).toBe('guide');
+  // follow (keeping ≥ 2.2 m) until the robot waits at the queue, then stand in the queue zone of block A for 3 s
+  await walkToRobot(page, (s) => s.robot.state === 'arrived', 90_000, 2.2);
+  const queue = { x: 45, y: 16 }; // WZ-CK-A centre (floorplan v2)
+  for (let i = 0; i < 400 && (await snapshot(page)).attempt.status !== 'closed'; i++) {
+    const s = await snapshot(page), e = wrap(Math.atan2(queue.y - s.passenger.position.y, queue.x - s.passenger.position.x) - s.passenger.heading);
+    const near = Math.hypot(queue.x - s.passenger.position.x, queue.y - s.passenger.position.y) < 0.4;
+    const keys = near ? [] : Math.abs(e) > 0.12 ? [e > 0 ? 'KeyD' : 'KeyA'] : [];
+    if (!near && Math.abs(e) < 0.5) keys.push('KeyW');
+    for (const k of keys) await page.keyboard.down(k);
+    await page.waitForTimeout(near ? 100 : 40);
+    for (const k of keys) await page.keyboard.up(k);
+  }
+  const end = await snapshot(page);
+  expect(end.attempt).toMatchObject({ status: 'closed', errors: 0 });
+  const [download] = await Promise.all([researcher.waitForEvent('download'), researcher.getByRole('button', { name: 'Exportar JSON' }).click()]);
+  const session = JSON.parse(readFileSync((await download.path())!, 'utf8')) as { meta: { conditions: unknown; config: { checkinId: string | null } }; events: Ev[]; exportedAt: { t_elapsed: number } };
+  expect(session.meta.conditions).toEqual({ following: 'adaptive', collisions: 'on' });
+  expect(session.meta.config.checkinId).toBe('t4-p2-checkin-config');
+  expect(session.exportedAt.t_elapsed).toBeGreaterThan(0);
+  const types = session.events.map((e) => e.type);
+  for (const t of ['robot.follow_lost', 'robot.follow_recovered', 'robot.follow_recovery_revoked', 'robot.follow_resumed', 'system.attempt_closed']) expect(types).toContain(t);
+  expect(session.events.find((e) => e.type === 'system.attempt_closed')!.data).toMatchObject({ outcome: 'success_independent', errors: 0 });
 });

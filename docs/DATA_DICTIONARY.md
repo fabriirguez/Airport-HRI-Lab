@@ -30,6 +30,9 @@ Convenciones:
 | `attempts` | lista | Estado final de cada intento (§1.6) |
 | `events` | lista | Registro de eventos en orden (§1.7) |
 | `poses` | lista | Posiciones de robot y pasajero a intervalo fijo (§1.8) |
+| `exportedAt.t_elapsed` | ms (simulación) | **Instante de corte** de esta exportación (revisión de `4b041ce`). Las esperas y bloqueos aún abiertos se miden hasta él en el resumen; el intento no se cierra |
+| `exportedAt.t_real` | ms (real) | Instante de corte en tiempo real |
+| `exportedAt.t_wall` | texto ISO | Instante de corte en hora de pared (informativo) |
 
 ### 1.2 `meta`
 | Campo | Tipo | Descripción |
@@ -88,9 +91,8 @@ Convenciones:
 | `params.following.recoverDistance` | m | Separación, **igual o menor**, entre centros que cuenta como recuperación (3) |
 | `params.following.recoverSeconds` | s | Tiempo **continuo** de recuperación para habilitar «Reanudar» (1); no hay reanudación automática |
 | `params.collisions.mode` | — | `off` u `on` (bloque 7, D-031) |
-| `params.collisions.frontMargin` | m | Margen sumado a las huellas declaradas (`robotNav.footprintRadius` + `passengerNav.footprintRadius`): el robot se detiene si el pasajero está delante y más cerca que esa suma (0,3) |
-| `params.collisions.releaseMargin` | m | Histéresis: el robot sigue cuando el pasajero está más lejos que la distancia de bloqueo más este margen, o fuera de la zona delantera (0,2) |
-| `params.collisions.frontHalfAngle` | rad | Semiángulo de la zona delantera del robot, alrededor de su rumbo, en la que el pasajero lo bloquea (70°) |
+| `params.collisions.frontMargin` | m | Margen sumado a las huellas declaradas (`robotNav.footprintRadius` + `passengerNav.footprintRadius`): el robot no da un paso que le acerque al pasajero por debajo de esa distancia. Se comprueba su **desplazamiento real** antes de aplicarlo, sea cual sea su rumbo (0,3) |
+| `params.collisions.releaseMargin` | m | Histéresis: una vez bloqueado, un paso solo vuelve a permitirse si mantiene al menos la distancia de bloqueo más este margen (0,2) |
 
 ### 1.5 `robotHome`
 | Campo | Unidad | Descripción |
@@ -164,8 +166,9 @@ Convenciones:
 | `robot.state_changed` | `from`, `to` | Cambio de estado del robot: `idle`, `interact`, `guide`, `paused` (pausa manual), `arrived`, `waiting_passenger` (espera por distancia, bloque 7) o `blocked` (bloqueo por proximidad, bloque 7) |
 | `robot.follow_lost` | `distanceM` (m), `thresholdM` (m), `sustainedMs` (ms, simulación) | Seguimiento adaptativo: separación mayor que el umbral sostenida el tiempo configurado; el robot se detiene y espera |
 | `robot.follow_recovered` | `distanceM` (m), `thresholdM` (m), `sustainedMs` (ms), `waitedMs` (ms desde el inicio de la espera) | Separación igual o menor que el umbral de recuperación sostenida el tiempo configurado; se habilita «Reanudar» |
+| `robot.follow_recovery_revoked` | `distanceM` (m), `thresholdM` (m), `waitedMs` (ms) | Tras recuperar, el pasajero vuelve a superar el umbral de recuperación: «Reanudar» se deshabilita y el contador vuelve a 0 (revisión de `4b041ce`) |
 | `robot.follow_resumed` | `waitedMs` (ms) | El pasajero pulsa «Reanudar» tras recuperar la distancia; el robot sigue guiando |
-| `robot.blocked` | `reason` (`passenger_ahead`), `distanceM` (m), `thresholdM` (m) | Colisiones activadas: el pasajero está delante del robot y más cerca que la distancia de bloqueo; el robot deja de avanzar |
+| `robot.blocked` | `reason` (`passenger_in_path`), `distanceM` (m), `thresholdM` (m) | Colisiones activadas: el siguiente desplazamiento real del robot le acercaría al pasajero por debajo de la distancia de bloqueo; el robot deja de avanzar |
 | `robot.unblocked` | `reason` (`passenger_clear` o `manual_pause`), `blockedMs` (ms), `distanceM` (m) | Fin del bloqueo: el pasajero se apartó, o una pausa manual lo sustituye |
 | `moderator.help_given` | `note` | «Marcar ayuda» |
 | `moderator.abandon_marked` | `reason` | «Marcar abandono» o reinicio con intento abierto |
@@ -191,6 +194,7 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 | `condition` | `meta.condition` |
 | `following` | `meta.conditions.following` (`fixed` o `adaptive`); `unknown` en archivos anteriores al bloque 7 |
 | `collisions` | `meta.conditions.collisions` (`off` u `on`); `unknown` en archivos anteriores al bloque 7 |
+| `exported_at_t_elapsed_ms` | `exportedAt.t_elapsed`: instante de corte de la exportación (ms, simulación); `unknown` en archivos anteriores |
 | `app_version` | `meta.appVersion` (etiqueta legible) |
 | `build_commit` | `meta.build.commit`; `unknown` en archivos 0.1 |
 | `build_built_at_utc` | `meta.build.builtAtUtc`; `unknown` en 0.1 |
@@ -247,9 +251,9 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 | `robot_arrived_before_close` | — | `true` si hubo `robot.arrived` antes del cierre |
 | `reached_target_unguided` | — | Veces que el pasajero pasó 3 s en la zona objetivo sin haberla pedido |
 | `follow_waits` | — | Esperas por distancia del intento (transiciones a `waiting_passenger`) |
-| `follow_wait_ms` | ms (simulación) | Tiempo total en espera por distancia. **No se descuenta** de `time_on_task_ms`; una espera abierta al cerrar el intento termina con el cierre |
+| `follow_wait_ms` | ms (simulación) | Tiempo total en espera por distancia. **No se descuenta** de `time_on_task_ms`. Una espera abierta al cerrar el intento termina con el cierre; una espera abierta en un intento todavía abierto se mide **hasta el instante de corte** (`exportedAt`). En un archivo sin corte esa duración es `unknown` |
 | `blocks` | — | Bloqueos por proximidad del intento (transiciones a `blocked`) |
-| `blocked_ms` | ms (simulación) | Tiempo total bloqueado por proximidad; tampoco se descuenta del tiempo en tarea |
+| `blocked_ms` | ms (simulación) | Tiempo total bloqueado por proximidad; tampoco se descuenta del tiempo en tarea. Mismo tratamiento de los bloqueos abiertos que `follow_wait_ms` |
 
 ## 3. Compatibilidad con `session@0.1`
 | Aspecto | `session@0.1` | `session@0.2` |
@@ -279,5 +283,10 @@ La regla anterior de este bloque («intento del último evento con `t_elapsed` �
 ## 4. Supuestos del seguimiento y de las colisiones (bloque 7, D-031)
 - **Distancia:** entre los **centros** del robot y del pasajero en el plano, en metros. No modela sensores, oclusiones ni alcance real.
 - **Reloj:** el de simulación (`t_elapsed`), en pasos fijos de 50 ms. Los temporizadores se evalúan una vez por paso, después de mover al pasajero y antes de mover al robot. «Continuo» significa que la condición se cumple en cada paso; un solo paso que no la cumple pone el temporizador a 0.
-- **Valores por defecto:** pérdida a más de 6 m durante 2 s, recuperación a 3 m o menos durante 1 s, margen de bloqueo 0,3 m, histéresis 0,2 m, zona delantera de ±70°. Son **supuestos configurables del simulador**, no especificaciones de un robot real.
+- **Valores por defecto:** pérdida a más de 6 m durante 2 s, recuperación a 3 m o menos durante 1 s, margen de bloqueo 0,3 m, histéresis 0,2 m. Son **supuestos configurables del simulador**, no especificaciones de un robot real.
 - **Huellas:** las declaradas en `params.robotNav.footprintRadius` (0,275 m) y `params.passengerNav.footprintRadius` (0,25 m).
+
+### 4.1 Instante de corte y archivos antiguos
+- Cada exportación lleva `exportedAt`, su instante de corte. El resumen por intento mide hasta él las esperas y los bloqueos que siguen abiertos en un intento abierto. Exportar **no cierra** el intento.
+- Cada exportación recalcula desde los eventos, así que no se acumulan tiempos de exportaciones anteriores. Una espera abierta durante 5 s y exportada vale 5.000 ms; exportada otra vez 3 s después, vale 8.000 ms, no 13.000.
+- **Archivos sin `exportedAt`** (anteriores a la revisión de `4b041ce`): las esperas y bloqueos cerrados se suman con normalidad. Si alguno sigue abierto al final de los eventos, su duración es `unknown`, porque el archivo no dice hasta cuándo se exportó. Los archivos anteriores al bloque 7 no tienen esperas ni bloqueos.

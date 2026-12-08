@@ -49,15 +49,15 @@ export interface FollowingParams {
 export interface CollisionParams {
   /** 'off' = historical behaviour (footprints may overlap); 'on' = no overlap, the robot stops in front of the passenger */
   mode: 'off' | 'on';
-  /** m added to the sum of footprint radii: the robot stops when the passenger is in front and closer than that */ frontMargin: number;
-  /** m of hysteresis: the robot moves on when the passenger is farther than block distance + this, or not in front */ releaseMargin: number;
-  /** rad: half-angle of the zone in front of the robot (around its heading) where the passenger blocks it */ frontHalfAngle: number;
+  /** m added to the sum of footprint radii: the robot does not take a step that would bring it closer to the passenger
+   *  than that distance (its real displacement is checked before it is applied, whatever its heading) */ frontMargin: number;
+  /** m of hysteresis: once blocked, a step is allowed again only if it keeps at least block distance + this */ releaseMargin: number;
 }
 export const DEFAULT_MISSION_PARAMS: MissionParams = {
   robotNav: DEFAULT_NAV_PARAMS, passengerNav: { footprintRadius: 0.25, clearance: 0 },
   robotMotion: DEFAULT_ROBOT_MOTION, passenger: DEFAULT_PASSENGER, kioskRange: 4, poseIntervalMs: 200,
   following: { mode: 'fixed', lostDistance: 6, lostSeconds: 2, recoverDistance: 3, recoverSeconds: 1 },
-  collisions: { mode: 'off', frontMargin: 0.3, releaseMargin: 0.2, frontHalfAngle: (70 * Math.PI) / 180 },
+  collisions: { mode: 'off', frontMargin: 0.3, releaseMargin: 0.2 },
 };
 export interface SessionMeta {
   /** unique id of this passenger session (one browser tab lifetime) */ sessionId: string;
@@ -123,6 +123,9 @@ export interface ExportedSession {
   schema: typeof SESSION_SCHEMA;
   meta: SessionMeta; params: MissionParams; robotHome: { position: Vec2; heading: number };
   attempts: AttemptState[]; events: SimEvent[]; poses: Pose[];
+  /** review of 4b041ce: instant of THIS export (cut). Intervals still open (a wait, a block) are measured up to it in the
+   *  summary; the attempt is not closed and a later export measures again from the events, so nothing is counted twice. */
+  exportedAt: { t_elapsed: number; t_real: number; t_wall: string };
 }
 
 export class MissionSim {
@@ -137,8 +140,10 @@ export class MissionSim {
   private sepMs = 0; private recMs = 0; private recovered = false; private waitStartedAt = 0; private blockedAt = 0;
 
   readonly plan: FloorPlan; readonly scenario: Scenario; readonly params: MissionParams; readonly checkin: ResolvedCheckin | null;
+  private readonly wallNow: () => string;
   constructor(plan: FloorPlan, scenario: Scenario, meta: Partial<SessionMeta> = {}, params: MissionParams = DEFAULT_MISSION_PARAMS, clocks: { wall?: () => string; real?: () => number } = {}, checkin?: ResolvedCheckin) {
     this.plan = plan; this.scenario = scenario; this.params = params;
+    this.wallNow = clocks.wall ?? (() => new Date().toISOString());
     // the check-in configuration takes part ONLY when the scenario declares it (the A/B mission ignores it: no furniture
     // obstacles in its grids and no check-in hash in its identity) — block 6, defect found while hashing the config
     const ck = scenario.checkinId ? checkin : undefined;
@@ -155,6 +160,12 @@ export class MissionSim {
     // block 7: with collisions on, the robot's declared footprint is an obstacle the passenger cannot enter
     this.passenger.radius = params.passengerNav.footprintRadius;
     if (params.collisions.mode === 'on') this.passenger.blockers = () => [{ position: this.robot.position, radius: params.robotNav.footprintRadius }];
+    // block 7 (review of 4b041ce): the robot checks its REAL next displacement; it never moves the passenger
+    if (params.collisions.mode === 'on') this.robot.canMove = (from, to) => {
+      const P = this.passenger.position, now = this.dist(from, P), next = this.dist(to, P);
+      const keep = this.blockDistance() + (this.robotState === 'blocked' ? params.collisions.releaseMargin : 0);
+      return next >= keep || next > now; // moving away is always allowed
+    };
     this.meta = {
       sessionId: 'S-LOCAL', appVersion: APP_VERSION, scenarioId: scenario.id, floorplanId: plan.id, floorplanHash: plan.floorplanHash,
       sessionType: 'demo', participantCode: 'P-DEMO', condition: 'screen-only', seed: 0, simSpeed: 1, createdAt: clocks.wall ? clocks.wall() : new Date().toISOString(),
@@ -281,10 +292,12 @@ export class MissionSim {
   step(dt: number): void {
     this.tMs += dt * 1000;
     this.passenger.step(dt);
-    // block 7: once per step, after the passenger moves and before the robot moves
-    if (this.params.collisions.mode === 'on') this.updateCollision();
+    // block 7: following once per step, after the passenger moves and before the robot moves; the proximity block is decided
+    // by the robot's own displacement check (canMove) during its step
     if (this.params.following.mode === 'adaptive') this.updateFollowing(dt);
-    if (this.robot.step(dt)) {
+    const arrivedNow = this.robot.step(dt);
+    this.updateCollisionAfterStep();
+    if (arrivedNow) {
       this.setRobotState('arrived'); this.setKiosk('arrived');
       // turn to face the wait zone of the requested counter: the robot's front and floor arc point to where to wait (D-025)
       const zone = this.destinations.find((d) => d.counterId === this.attemptState.guideRequestedFor)?.waitZone.shape;
@@ -314,32 +327,39 @@ export class MissionSim {
       }
       return;
     }
-    if (this.robotState === 'waiting_passenger' && !this.recovered) {
-      this.recMs = d <= f.recoverDistance ? this.recMs + ms : 0;
-      if (this.recMs >= f.recoverSeconds * 1000 - 1e-6) {
-        this.recovered = true;
-        this.log.push(this.tMs, 'robot', 'robot.follow_recovered', { distanceM: round(d), thresholdM: f.recoverDistance, sustainedMs: Math.round(this.recMs), waitedMs: Math.round(this.tMs - this.waitStartedAt) });
+    if (this.robotState === 'waiting_passenger') {
+      if (d <= f.recoverDistance) {
+        this.recMs += ms;
+        if (!this.recovered && this.recMs >= f.recoverSeconds * 1000 - 1e-6) {
+          this.recovered = true;
+          this.log.push(this.tMs, 'robot', 'robot.follow_recovered', { distanceM: round(d), thresholdM: f.recoverDistance, sustainedMs: Math.round(this.recMs), waitedMs: Math.round(this.tMs - this.waitStartedAt) });
+        }
+      } else {
+        // review of 4b041ce: recovery is revocable — leaving the threshold disables «Reanudar» and restarts the count
+        if (this.recovered) {
+          this.recovered = false;
+          this.log.push(this.tMs, 'robot', 'robot.follow_recovery_revoked', { distanceM: round(d), thresholdM: f.recoverDistance, waitedMs: Math.round(this.tMs - this.waitStartedAt) });
+        }
+        this.recMs = 0;
       }
       return;
     }
-    if (this.robotState !== 'waiting_passenger') this.sepMs = 0;
+    this.sepMs = 0; // any other state: the separation is not being counted
   }
-  /** Proximity block (block 7, D-031): the robot does not advance while the passenger is in front of it and closer than the
-   *  sum of the declared footprints plus a margin; it moves on by itself once the passenger is clear (with hysteresis). */
-  private updateCollision(): void {
-    if (this.robotState !== 'guide' && this.robotState !== 'blocked') return;
-    const c = this.params.collisions, R = this.robot.position, P = this.passenger.position;
-    const d = this.dist(R, P), blockAt = this.params.robotNav.footprintRadius + this.params.passengerNav.footprintRadius + c.frontMargin;
-    const inFront = d > 1e-9 && Math.abs(wrapAngle(Math.atan2(P.y - R.y, P.x - R.x) - this.robot.heading)) <= c.frontHalfAngle;
-    if (this.robotState === 'guide' && inFront && d < blockAt) {
-      this.robot.hold = true; this.blockedAt = this.tMs; this.setRobotState('blocked');
-      this.log.push(this.tMs, 'robot', 'robot.blocked', { reason: 'passenger_ahead', distanceM: round(d), thresholdM: round(blockAt) });
-    } else if (this.robotState === 'blocked' && (!inFront || d > blockAt + c.releaseMargin)) {
+  private blockDistance(): number { return this.params.robotNav.footprintRadius + this.params.passengerNav.footprintRadius + this.params.collisions.frontMargin; }
+  /** Proximity block (block 7, D-031; review of 4b041ce): after the robot's step, a refused displacement means the
+   *  passenger is in its way → `blocked`; an allowed displacement while blocked → released (hysteresis in `canMove`). */
+  private updateCollisionAfterStep(): void {
+    if (this.params.collisions.mode !== 'on') return;
+    const d = this.dist(this.robot.position, this.passenger.position);
+    if (this.robotState === 'guide' && this.robot.moveRefused) {
+      this.blockedAt = this.tMs; this.setRobotState('blocked');
+      this.log.push(this.tMs, 'robot', 'robot.blocked', { reason: 'passenger_in_path', distanceM: round(d), thresholdM: round(this.blockDistance()) });
+    } else if (this.robotState === 'blocked' && !this.robot.moveRefused) {
       this.endBlock('passenger_clear'); this.setRobotState('guide');
     }
   }
   private endBlock(reason: 'passenger_clear' | 'manual_pause'): void {
-    this.robot.hold = false;
     this.log.push(this.tMs, 'robot', 'robot.unblocked', { reason, blockedMs: Math.round(this.tMs - this.blockedAt), distanceM: round(this.dist(this.robot.position, this.passenger.position)) });
   }
   private updateZones(): void {
@@ -408,6 +428,7 @@ export class MissionSim {
     return {
       schema: SESSION_SCHEMA, meta: this.meta, params: this.params, robotHome: this.robotHome(),
       attempts: [...this.closedAttempts, this.attemptState], events: [...this.log.all()], poses: [...this.poses],
+      exportedAt: { t_elapsed: Math.round(this.tMs), t_real: Math.round(this.log.realNow()), t_wall: this.wallNow() },
     };
   }
 
@@ -453,7 +474,6 @@ export class MissionSim {
   }
 }
 const round = (v: number): number => Math.round(v * 1000) / 1000;
-const wrapAngle = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
 
 /** Identity of the effective configuration of a mission (block 6): what the simulation actually used. */
 export function configIdentity(plan: FloorPlan, scenario: Scenario, params: MissionParams, checkin?: ResolvedCheckin | null): ConfigIdentity {

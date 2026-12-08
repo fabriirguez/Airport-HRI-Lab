@@ -26,6 +26,7 @@ Fecha: 2026-12-08 · Estado: **entregado para revisión de Work** · Rama `fase2
 | Guiando | — | Avanza por la ruta aprobada | — |
 | Pérdida | Separación **> 6 m** durante **2 s continuos** | Se detiene en el sitio; pantalla «Te espero aquí · Acércate para continuar» | `robot.follow_lost {distanceM, thresholdM, sustainedMs}`; estado `waiting_passenger`; pantalla `follow_wait` |
 | Recuperación | Separación **≤ 3 m** durante **1 s continuo** | Sigue esperando; pantalla «Te espero aquí · Pulsa «Reanudar» para seguir» | `robot.follow_recovered {distanceM, thresholdM, sustainedMs, waitedMs}` |
+| Revocación | Ya recuperado, separación **> 3 m** antes de pulsar «Reanudar» | Sigue esperando; retira «Reanudar»; hace falta otro segundo continuo a 3 m o menos | `robot.follow_recovery_revoked {distanceM, thresholdM, waitedMs}` *(añadido tras la revisión de 4b041ce, §8)* |
 | Reanudar | El pasajero pulsa «Reanudar» (dentro del alcance de la pantalla) | Sigue guiando | `participant.robot_resume_requested {after: 'follow_wait'}`, `robot.follow_resumed {waitedMs}` |
 
 - **Distancia:** entre los centros del robot y del pasajero en el plano.
@@ -35,7 +36,7 @@ Fecha: 2026-12-08 · Estado: **entregado para revisión de Work** · Rama `fase2
 **Colisiones** (`?collisions=on`):
 - Huellas declaradas: robot 0,275 m y pasajero 0,25 m.
 - **Pasajero:** no puede entrar en la huella del robot. Alejarse siempre está permitido, también si ya estuviera demasiado cerca. El robot nunca lo mueve.
-- **Robot:** deja de avanzar (`blocked`) si el pasajero está en su zona delantera (±70°) a menos de 0,825 m (0,275 + 0,25 + 0,3). Sigue por sí solo cuando el pasajero se aleja más de 1,025 m o sale de esa zona. Eventos `robot.blocked` y `robot.unblocked {reason, blockedMs}`.
+- **Robot:** antes de aplicar cada desplazamiento comprueba el punto al que llegaría. Si ese punto lo deja a menos de 0,825 m (0,275 + 0,25 + 0,3) del pasajero y además lo acerca, no se mueve y pasa a `blocked`. Sigue por sí solo cuando el siguiente desplazamiento ya no se rechaza, con 0,2 m adicionales de margen mientras está bloqueado. Eventos `robot.blocked {reason: passenger_in_path}` y `robot.unblocked {reason, blockedMs}`. *(Corregido tras la revisión de 4b041ce; la versión revisada usaba una zona delantera de ±70°, §8.)*
 - Con «Detener», la pausa manual sustituye al bloqueo (`unblocked` con `reason: manual_pause`).
 
 **Las tres paradas son distintas:**
@@ -105,5 +106,5 @@ Archivo: `bench/results/2026-12-08-defense-rehearsal-m2-b7.json`.
 
 ## 7. Límites
 - **Seguidor del ensayo:** el guion del ensayo sigue al robot a unos 1,8 m, así que no provoca esperas ni bloqueos. El ensayo mide el coste de las condiciones activadas, no el ciclo de espera. El ciclo se comprueba en la E2E (§4).
-- **Bloqueo:** se decide con la zona delantera del robot, no con su trayectoria futura. Un pasajero justo al lado no lo detiene, pero tampoco puede entrar en su huella.
+- **Bloqueo:** se decide con el siguiente desplazamiento del robot, no con su ruta completa. El robot no rodea al pasajero ni replanifica: espera a que el pasajero se aparte.
 - **Velocidad de marcha:** el pasajero camina a 1,4 m/s y el robot a 1,0 m/s, supuestos de D-018 y D-005. Un pasajero que se queda atrás puede alcanzarlo en pocos segundos.
