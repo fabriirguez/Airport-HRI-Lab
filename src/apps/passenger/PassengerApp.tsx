@@ -14,7 +14,8 @@ import { StaticBatch } from '../../scene/StaticBatch.tsx';
 import { useMissionUi } from '../../state/missionStore.ts';
 import { openChannel, PASSENGER_LOCK, type ChannelMsg } from '../shared/channel.ts';
 import { applyCommand } from '../shared/session.ts';
-import { KIOSK_TITLE, CHOOSE_TITLE, CONFIRM_TITLE, labelOf } from '../shared/kioskCopy.ts';
+import { BUSY_NOTICE } from '../shared/kioskCopy.ts';
+import { kioskModel, kioskFocusKey, runKioskAction, type KioskButton, type KioskLine } from '../shared/kioskModel.ts';
 import { robotLookFor, IDLE_LOOK } from '../shared/robotLook.ts';
 import type { SimEvent } from '../../sim/events/eventLog.ts';
 
@@ -67,7 +68,7 @@ function SimDriver({ stepper }: { stepper: Stepper }) {
   return null;
 }
 
-function CameraRig({ sim }: { sim: MissionSim }) {
+export function CameraRig({ sim }: { sim: MissionSim }) {
   const { camera } = useThree();
   const target = useMemo(() => new THREE.Vector3(), []);
   useFrame(() => {
@@ -85,37 +86,37 @@ function CameraRig({ sim }: { sim: MissionSim }) {
   return null;
 }
 
-function Kiosk({ sim, act }: { sim: MissionSim; act: (fn: () => unknown) => void }) {
+/**
+ * The robot's passenger panel, rendered from `kioskModel` (block 8). Keyboard (WCAG 2.1.1, 2.4.3): when the panel offers a
+ * new set of buttons and the focus was lost with the old ones (or was already in the panel), the focus moves to the PANEL
+ * itself (tabindex -1, no visible ring), so the next Tab reaches its first button. It deliberately does not focus a button:
+ * a highlighted first option (e.g. «Mostrador A», the target of T-A) could steer the participant's choice, and mouse users
+ * would see a ring they did not ask for. The focus is never taken from another control. The title is a polite live region
+ * (4.1.3): a change of screen is announced without moving the reading position.
+ */
+export function Kiosk({ run, manageFocus = true }: { run: (b: KioskButton) => void; manageFocus?: boolean }) {
   const snap = useMissionUi((s) => s.snap);
-  if (!snap) return null;
-  const open = snap.attempt.status === 'open';
-  const sel = snap.attempt.selectedCounterId, req = snap.attempt.guideRequestedFor;
-  const L = (id: string | null, field: 'label' | 'place' = 'label') => labelOf(snap.destinations, id, field);
-  const placeShort = (id: string | null) => L(id, 'place').split(' · ')[0] ?? '';
-  const kindOf = (id: string | null) => snap.destinations.find((d) => d.counterId === id)?.kind ?? 'counter';
-  const chooseKind = snap.destinations.some((d) => d.kind === 'flight') ? 'flight' : 'counter';
-  let body: React.ReactNode;
-  const success = snap.attempt.status === 'closed' && (snap.attempt.outcome === 'success_independent' || snap.attempt.outcome === 'success_assisted');
-  if (success) body = <p className="kiosk-big" data-testid="kiosk-success">{L(req, 'place')}</p>;
-  else if (!open) body = <p className="kiosk-muted">Pantalla en espera.</p>;
-  else if (!snap.canUseKiosk) body = <p className="kiosk-muted" data-testid="kiosk-out-of-range">Acércate al robot para usar su pantalla.</p>;
-  else switch (snap.kiosk) {
-    case 'welcome': body = <button className="primary" onClick={() => act(() => sim.openDestinations())}>Pedir ayuda</button>; break;
-    case 'choose': body = <div className="kiosk-list">{snap.destinations.map((d) => <button key={d.counterId} data-testid="kiosk-choice" data-destination={d.counterId} onClick={() => act(() => sim.selectDestination(d.counterId))}>{d.label['es']}</button>)}</div>; break;
-    case 'confirm': body = <><p className="kiosk-big">{L(sel)}</p>{L(sel, 'place') !== L(sel) && <p className="kiosk-place" data-testid="kiosk-place">{L(sel, 'place')}</p>}<div className="kiosk-row"><button className="primary" onClick={() => act(() => sim.requestGuide())}>Guíame</button><button onClick={() => act(() => sim.openDestinations())}>Cambiar</button></div></>; break;
-    case 'guiding': body = <><p className="kiosk-big">{L(req, 'place')}</p>{snap.robot.state === 'blocked' ? <p data-testid="kiosk-blocked">Hay alguien delante: me detengo hasta que quede libre.</p> : <p>Quedan {snap.robot.remaining.toFixed(0)} m</p>}<button onClick={() => act(() => sim.stopRobot())}>Detener</button></>; break;
-    case 'paused': body = <div className="kiosk-row"><button className="primary" onClick={() => act(() => sim.resumeRobot())}>Reanudar</button><button onClick={() => act(() => sim.openDestinations())}>Cambiar destino</button></div>; break;
-    case 'arrived': body = <><p className="kiosk-big">{L(req, 'place')}</p><button onClick={() => act(() => sim.openDestinations())}>Elegir otro mostrador</button></>; break;
-    case 'follow_wait': body = snap.follow.recovered
-      ? <><p data-testid="follow-wait-text">Ya estás cerca. Pulsa «Reanudar» para seguir.</p><div className="kiosk-row"><button className="primary" onClick={() => act(() => sim.resumeRobot())}>Reanudar</button><button onClick={() => act(() => sim.openDestinations())}>Cambiar destino</button></div></>
-      : <><p data-testid="follow-wait-text">Te has quedado atrás. Acércate para continuar.</p><div className="kiosk-row"><button onClick={() => act(() => sim.openDestinations())}>Cambiar destino</button></div></>; break;
-  }
-  const title = success ? 'Has llegado ✓' : !open ? '' : snap.kiosk === 'arrived' ? `${placeShort(req)} · Te espero aquí` : snap.kiosk === 'choose' ? CHOOSE_TITLE[chooseKind] : snap.kiosk === 'confirm' ? CONFIRM_TITLE[kindOf(sel)] : KIOSK_TITLE[snap.kiosk];
+  const ref = useRef<HTMLElement>(null);
+  const model = snap ? kioskModel(snap) : null;
+  const focusKey = model && snap ? `${snap.attempt.status}|${kioskFocusKey(model)}` : ''; // status: the task card closing frees the focus
+  useEffect(() => {
+    const root = ref.current, active = document.activeElement;
+    if (!manageFocus || !root || !model || model.buttons.length === 0) return;
+    if (active && active !== document.body && !root.contains(active)) return; // another control has the focus: leave it
+    if (document.querySelector('.modal')) return; // the task card owns the focus while it is open
+    root.focus({ preventScroll: true });
+  }, [focusKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!snap || !model) return null;
+  const line = (l: KioskLine, i: number) => <p key={i} className={l.style === 'big' ? 'kiosk-big' : l.style === 'place' ? 'kiosk-place' : l.style === 'muted' ? 'kiosk-muted' : undefined} data-testid={l.testid}>{l.text}</p>;
+  const button = (b: KioskButton) => <button key={`${b.action}:${b.arg ?? b.label}`} className={b.primary ? 'primary' : undefined} data-testid={b.testid} data-destination={b.action === 'selectDestination' ? b.arg : undefined} onClick={() => run(b)}>{b.label}</button>;
   return (
-    <section className="kiosk" aria-label="Pantalla del robot" data-testid="kiosk" data-screen={snap.kiosk}>
+    <section ref={ref} tabIndex={-1} className="kiosk" aria-label="Pantalla del robot" data-testid="kiosk" data-screen={snap.kiosk} data-view={model.view}>
       <header>Pantalla del robot</header>
-      <h2>{title}</h2>
-      {body}
+      <h2 aria-live="polite">{model.title}</h2>
+      {model.lines.map(line)}
+      {model.layout === 'list' ? <div className="kiosk-list">{model.buttons.map(button)}</div>
+        : model.layout === 'row' ? <div className="kiosk-row">{model.buttons.map(button)}</div>
+        : model.buttons.map(button)}
     </section>
   );
 }
@@ -124,7 +125,7 @@ function Kiosk({ sim, act }: { sim: MissionSim; act: (fn: () => unknown) => void
 const flightForTask = (task: Scenario['tasks'][number]): Flight | null => CHECKIN.flightById(task.flightId ?? task.targetCounterId) ?? null;
 
 /** Simulated boarding card: airline, flight, destination and time; it does NOT say where to check in (the board does). */
-function BoardingCard({ flight, participant }: { flight: Flight; participant: string }) {
+export function BoardingCard({ flight, participant }: { flight: Flight; participant: string }) {
   const airline = CHECKIN.airlineByCode(flight.airline)!;
   return (
     <div className="boarding-card" data-testid="boarding-card" style={{ borderColor: airline.color }}>
@@ -143,7 +144,7 @@ function BoardingCard({ flight, participant }: { flight: Flight; participant: st
 
 const FIDS_COLUMNS = ['Salida', 'Vuelo', 'Destino', 'Compañía', 'Mostradores', 'Estado'] as const;
 /** Readable check-in board (same rows as the 3D board). Opened with F or the button; readable only near the board. */
-function FidsPanel({ open, near }: { open: boolean; near: boolean }) {
+export function FidsPanel({ open, near }: { open: boolean; near: boolean }) {
   if (!open) return null;
   return (
     <section className="fids" role="dialog" aria-label="Panel de facturación" data-testid="fids-panel" data-readable={near ? 'yes' : 'no'}>
@@ -169,7 +170,7 @@ function FidsPanel({ open, near }: { open: boolean; near: boolean }) {
   );
 }
 
-function TaskCard({ sim, scenario, taskId, participant, act }: { sim: MissionSim; scenario: Scenario; taskId: string; participant: string; act: (fn: () => unknown) => void }) {
+export function TaskCard({ sim, scenario, taskId, participant, act }: { sim: MissionSim; scenario: Scenario; taskId: string; participant: string; act: (fn: () => unknown) => void }) {
   const snap = useMissionUi((s) => s.snap);
   const task = scenario.tasks.find((t) => t.id === taskId)!;
   const flight = flightForTask(task);
@@ -198,6 +199,11 @@ function TaskCard({ sim, scenario, taskId, participant, act }: { sim: MissionSim
  * Only ONE passenger tab may run a session (Web Locks API). A second tab shows a notice and neither simulates nor emits.
  * The lock is released when the tab closes or reloads; the reloaded tab starts a NEW session (new sessionId).
  */
+/** Second-window notice (also shown by the inspection view, ST-23). */
+export function BusyNotice({ onRetry }: { onRetry: () => void }) {
+  return <><h1>{BUSY_NOTICE.title}</h1><p>{BUSY_NOTICE.text}</p><button className="primary" onClick={onRetry}>{BUSY_NOTICE.button}</button></>;
+}
+
 export function PassengerGate() {
   const [state, setState] = useState<'checking' | 'owner' | 'busy'>('checking');
   const [retry, setRetry] = useState(0);
@@ -219,11 +225,7 @@ export function PassengerGate() {
   return (
     <div className="app blocked" data-testid="passenger-blocked" data-state={state}>
       <div className="card">
-        {state === 'checking' ? <p>Comprobando la sesión…</p> : <>
-          <h1>Ya hay una ventana de pasajero abierta</h1>
-          <p>Solo una ventana puede ejecutar la sesión del pasajero. Usa la ventana existente o ciérrala y pulsa «Reintentar».</p>
-          <button className="primary" onClick={() => setRetry((n) => n + 1)}>Reintentar</button>
-        </>}
+        {state === 'checking' ? <p>Comprobando la sesión…</p> : <BusyNotice onRetry={() => setRetry((n) => n + 1)} />}
       </div>
     </div>
   );
@@ -309,13 +311,17 @@ export function PassengerApp() {
         <RenderInfoProbe name="passenger" />
       </Canvas>
       <div className="disclaimer" role="note">Prototipo académico · escenario hipotético T4-P2 · no es la interfaz real del robot de Incheon</div>
-      <TaskCard sim={sim} scenario={cfg.scenario} taskId={cfg.taskId} participant={cfg.participantCode} act={act} />
-      <Kiosk sim={sim} act={act} />
-      {cfg.scenario.checkinId && <FidsPanel open={board} near={nearBoard} />}
-      <div className="controls-help">
-        <span>W/S · ↑/↓ avanzar</span><span>A/D · ←/→ girar</span><span>Q/E lateral</span>
-        <button onClick={toggleCamera} data-testid="camera-toggle">{camera === 'firstPerson' ? 'Observar al robot (V)' : 'Volver a mi vista (V)'}</button>
-        {cfg.scenario.checkinId && <button onClick={toggleBoard} data-testid="board-toggle">{board ? 'Cerrar panel (F)' : 'Panel de facturación (F)'}</button>}
+      {/* overlays in reading order (block 8, WCAG 2.4.3 / 1.3.2): task, controls (bottom left), board, robot panel (bottom
+          right); on narrow screens the same order becomes one column (1.4.10) */}
+      <div className="hud">
+        <TaskCard sim={sim} scenario={cfg.scenario} taskId={cfg.taskId} participant={cfg.participantCode} act={act} />
+        <div className="controls-help">
+          <span>W/S · ↑/↓ avanzar</span><span>A/D · ←/→ girar</span><span>Q/E lateral</span>
+          <button onClick={toggleCamera} data-testid="camera-toggle">{camera === 'firstPerson' ? 'Observar al robot (V)' : 'Volver a mi vista (V)'}</button>
+          {cfg.scenario.checkinId && <button onClick={toggleBoard} data-testid="board-toggle">{board ? 'Cerrar panel (F)' : 'Panel de facturación (F)'}</button>}
+        </div>
+        {cfg.scenario.checkinId && <FidsPanel open={board} near={nearBoard} />}
+        <Kiosk run={(b) => act(() => runKioskAction(sim, b))} />
       </div>
       {camera === 'observeRobot' && <div className="observe-badge">Observando al robot · tu posición no cambia</div>}
       {cfg.speed !== 1 && <div className="speed-badge">Velocidad de simulación ×{cfg.speed} (solo pruebas)</div>}

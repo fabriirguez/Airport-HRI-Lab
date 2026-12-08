@@ -18,9 +18,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
-    "floorplan:figure": "node --no-warnings tools/floorplan/figure.ts"
+    "floorplan:figure": "node --no-warnings tools/floorplan/figure.ts",
+    "catalogue": "UPDATE_CATALOGUE=1 vitest run tests/unit/stateCatalogue.test.ts"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^24.0.0",
     "@types/react": "^19.3.3",

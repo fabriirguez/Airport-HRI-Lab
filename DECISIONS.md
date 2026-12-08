@@ -226,7 +226,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
 - **Intento de cada pose (revisión de Work sobre `bd24dcd`):** cada pose registra el intento vigente al capturarla (`poses[].attempt`) y el CSV lo usa tal cual. La derivación anterior por eventos asignaba al intento nuevo la pose capturada en el instante de un reinicio. Para archivos sin ese dato, la reconstrucción por reinicios y los casos `unknown` están en `docs/DATA_DICTIONARY.md` §3.1.
 - **Arranque sin acceso externo (F1-13):** prueba E2E que bloquea cualquier host que no sea el servidor local y recorre misión y exportaciones en los dos escenarios; exige que no se intente ninguna petición externa.
 
-## D-031 · 2026-12-08 · propuesta (bloque 7, corregida tras la revisión de Work de 4b041ce; pendiente de nueva revisión) · Seguimiento adaptativo y colisiones como condiciones opcionales
+## D-031 · 2026-12-08 · **aceptada** (Work, 2026-12-08; PR #16 fusionada en `f8b3ee5`, cabeza `ed2e313`) · Seguimiento adaptativo y colisiones como condiciones opcionales
 - **Contexto:** decisiones de Work del 2026-12-08 (`docs/phases/PLAN_CIERRE.md` §7). El guiado fijo es el comportamiento histórico y sigue siendo el valor por defecto.
 - **Dos ajustes independientes** en `params` (y por tanto en `config.paramsHash`, en `meta.conditions` y en todas las exportaciones). En la vista del pasajero se eligen con `?following=adaptive` y `?collisions=on`:
   - `following.mode`: `fixed` (por defecto) o `adaptive`.
@@ -251,3 +251,22 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - **Instante de corte (revisión de 4b041ce):** cada exportación registra `exportedAt` (`t_elapsed`, `t_real`, `t_wall`). Una espera o un bloqueo que sigue abierto en el intento abierto se mide hasta `exportedAt.t_elapsed`. La exportación no cierra el intento ni añade eventos, así que una exportación posterior vuelve a medir desde el inicio del intervalo hasta su propio corte y no suma tiempo dos veces. Los intervalos de un intento cerrado terminan en el cierre y no cambian entre exportaciones.
   - Los archivos anteriores no registran las condiciones: figuran como `unknown`. Tampoco tienen `exportedAt`: sus intervalos abiertos se informan como `null` en JSON y `unknown` en CSV, nunca como 0 (`docs/DATA_DICTIONARY.md` §4.1).
 - **Consecuencia:** como `params` incluye ahora los dos ajustes, el `paramsHash` de una sesión con guiado fijo y sin colisiones es distinto del de las sesiones del bloque 6, aunque el comportamiento sea el mismo.
+
+## D-032 · 2026-12-08 · propuesta (bloque 8, pendiente de revisión de Work) · Recorrido por teclado, revisión de accesibilidad acotada, catálogo de estados y modo de inspección
+- **Contexto:** autorización de Work del 2026-12-08 para el bloque 8 (`PLAN_CIERRE.md` §5.3; F2-2, F2-3, F2-8; C01, C02, C03; R10). La versión académica sigue siendo `8a91a40`; los resultados de este bloque se identifican por el commit del build y se guardan aparte.
+- **Panel del pasajero desde un modelo puro** (`src/apps/shared/kioskModel.ts`): título, textos y botones de cada pantalla. Lo usan el componente y el catálogo, así que el catálogo enumera lo que ve el participante. Los textos no cambian.
+- **Foco tras un cambio de pantalla:** si el foco se perdió con los botones anteriores, o ya estaba en el panel, pasa al **panel** (`tabindex="-1"`, sin anillo) y el siguiente Tab llega a su primer botón. No se enfoca un botón porque resaltaría una opción: en T-A, «Mostrador A» es la respuesta correcta y la primera de la lista. Nunca se quita el foco a otro control. Con ratón no hay cambio visible.
+- **Orden de lectura:** los elementos superpuestos van en un contenedor en el orden tarea → controles → panel de facturación → panel del robot. Coincide con el orden visual en pantallas anchas (de izquierda a derecha) y en estrechas (una columna).
+- **Indicador de foco de dos colores** (técnica C40): halo amarillo `#f2c14e` junto al control y anillo `#0b1626` alrededor; contraste entre ambos 10,8:1.
+- **Correcciones de contraste** detectadas por axe-core o por cálculo: cabecera de la tarjeta de embarque (4,03:1 → 4,95:1), eventos `system` en la vista del investigador (3,46:1 → 5,35:1), aviso de velocidad de prueba (3,43:1 → 5,55:1).
+- **Pantallas estrechas (320 px):** la tarjeta de la tarea queda por encima del panel del robot (antes lo tapaba y ocultaba «Empezar»), y los paneles se apilan en una columna que se desplaza.
+- **Título del panel como región `aria-live="polite"`:** anuncia el cambio de pantalla. No se ha verificado con un lector de pantalla.
+- **Catálogo de estados** (`src/apps/inspect/stateCatalogue.ts`, 23 fichas ST-01…ST-23; el prefijo S- ya identifica fuentes): cada ficha se construye con la misión real y declara el estado del robot, la pantalla del panel y el intento. `docs/STATE_CATALOGUE.md` se genera desde el código (`npm run catalogue`) y una prueba falla si no coincide o si falta algún estado del robot o pantalla.
+- **Modo de inspección** (`?view=inspect`, `?view=inspect&state=ST-xx`): acceso directo a cada ficha con la escena 3D y el robot B, vista «sin color» (escala de grises) y vista de observación. **No es una sesión:** no avanza la simulación, no toma el bloqueo de ventana, no abre el canal con el investigador y los botones del panel no actúan.
+- **Herramienta de prueba:** `@axe-core/playwright` 4.14.1 como dependencia de desarrollo (licencia MPL-2.0; no entra en el build). Solo cubre una parte automatizable de WCAG y no acredita conformidad.
+- **Sin cambios** en la simulación, los datos exportados, el esquema `session@0.2` ni la misión académica.
+- **Ensayo:** el guion de `tools/bench/defense-rehearsal.ts` guarda ahora el cierre exacto de cada intento desde `system.attempt_closed` (petición de Work tras `ed2e313`).
+- **Alternativas descartadas:**
+  - Enfocar el primer botón de cada pantalla: más rápido con teclado, pero resalta una opción.
+  - Un modo de inspección con botones activos: el estado dejaría de ser el catalogado.
+

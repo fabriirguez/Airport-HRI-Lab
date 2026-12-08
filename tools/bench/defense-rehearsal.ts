@@ -24,7 +24,7 @@ type Vec = { x: number; y: number };
 type Snap = { attempt: { status: string; outcome: string | null; attempt: number }; robot: { state: string; position: Vec; path: Vec[] }; passenger: { position: Vec; heading: number; inZoneOf: string | null }; kiosk: string };
 /** Timing record exposed by the researcher window (src/apps/shared/researcherTiming.ts). */
 type Timing = { received: Array<{ at: number; sentAt: number | null; simT: number; attempt: number; inZoneOf: string | null }>; events: Array<{ at: number; type: string; attempt: number; t_wall: string }>; displayed: Array<{ at: number; kind: string | null; attempt: number | null }> };
-type Exported = { schema: string; meta: { sessionId: string; appVersion: string; build?: { commit: string; treeClean: boolean | null }; conditions?: { following: string; collisions: string } }; events: Array<{ type: string; attempt: number; t_wall: string; data: Record<string, unknown> }> };
+type Exported = { schema: string; meta: { sessionId: string; appVersion: string; build?: { commit: string; treeClean: boolean | null }; conditions?: { following: string; collisions: string } }; events: Array<{ type: string; attempt: number; t_elapsed: number; t_wall: string; data: Record<string, unknown> }> };
 const timingOf = (p: Page) => p.evaluate(() => (window as unknown as { __hriResearcherTiming?: () => Timing }).__hriResearcherTiming?.() ?? null);
 const snap = (p: Page) => p.evaluate(() => (window as unknown as { __hri: { snapshot: () => unknown } }).__hri.snapshot() as Snap);
 
@@ -137,15 +137,19 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
     const evRx = timing?.events.find((x) => x.attempt === n && x.type === 'participant.entered_wait_zone' && after(Date.parse(x.t_wall))) ?? null;
     const shown = timing?.displayed.find((x) => x.attempt === n && x.kind === 'dwelling' && after(x.at)) ?? null;
     const d = (x: number | null | undefined) => (enteredWall !== null && x != null ? x - enteredWall : null);
+    // review of ed2e313 (Work): keep the EXACT closing of this attempt from its system.attempt_closed event, not just "closed"
+    const closedEv = exported?.events.find((e) => e.type === 'system.attempt_closed' && e.attempt === n) ?? null;
+    const closed = closedEv ? { outcome: closedEv.data['outcome'] ?? null, errors: closedEv.data['errors'] ?? null, helps: closedEv.data['helps'] ?? null, timeOnTaskMs: closedEv.data['timeOnTaskMs'] ?? null, lastGuideRequestedFor: closedEv.data['lastGuideRequestedFor'] ?? null, t_elapsed: closedEv.t_elapsed } : null;
     dwellChecks.push({
       attempt: n, sessionId: exported?.meta.sessionId ?? null, appVersion: exported?.meta.appVersion ?? null, schema: exported?.schema ?? null,
       // review of 4b041ce: what the EXPORTED session says about the measured code and the conditions
       buildCommit: exported?.meta.build?.commit ?? null, buildTreeClean: exported?.meta.build?.treeClean ?? null, conditions: exported?.meta.conditions ?? null,
+      closed,
       passengerEnteredZoneWall: enteredWall, zoneSnapshotSentAt: rx?.sentAt ?? null, zoneSnapshotReceivedAt: rx?.at ?? null, zoneEventReceivedAt: evRx?.at ?? null, dwellingShownAt: shown?.at ?? null,
       benchFirstInZoneAt: r.benchFirstInZoneAt, benchFirstDwellingSeenAt: r.benchFirstDwellingSeenAt, zoneSamples: r.zoneSamples,
       deltaMs: { enteredToSnapshotReceived: d(rx?.at), enteredToEventReceived: d(evRx?.at), enteredToDwellingShown: d(shown?.at), snapshotReceivedToShown: rx && shown ? shown.at - rx.at : null, enteredToBenchSawDwelling: d(r.benchFirstDwellingSeenAt) },
     });
-    log.push(`attempt ${n}: researcher showed the 3 s dwell ${shown && enteredWall !== null ? `${shown.at - enteredWall} ms after zone entry` : 'NOT shown'}; bench saw it ${r.benchFirstDwellingSeenAt !== null ? 'yes' : 'no'} (${r.zoneSamples} samples); exported appVersion ${exported?.meta.appVersion ?? 'none'}, build ${exported?.meta.build?.commit?.slice(0, 12) ?? 'none'} (tree clean: ${exported?.meta.build?.treeClean ?? 'unknown'}), conditions ${JSON.stringify(exported?.meta.conditions ?? null)}`);
+    log.push(`attempt ${n}: researcher showed the 3 s dwell ${shown && enteredWall !== null ? `${shown.at - enteredWall} ms after zone entry` : 'NOT shown'}; bench saw it ${r.benchFirstDwellingSeenAt !== null ? 'yes' : 'no'} (${r.zoneSamples} samples); exported appVersion ${exported?.meta.appVersion ?? 'none'}, build ${exported?.meta.build?.commit?.slice(0, 12) ?? 'none'} (tree clean: ${exported?.meta.build?.treeClean ?? 'unknown'}), conditions ${JSON.stringify(exported?.meta.conditions ?? null)}; closed ${closed ? `${String(closed.outcome)} (errors ${String(closed.errors)}, helps ${String(closed.helps)})` : 'NOT FOUND'}`);
     await researcher.getByRole('button', { name: 'Reiniciar intento' }).click();
     log.push(`reset click at ${at()}`);
     await page.getByRole('button', { name: 'Empezar' }).waitFor({ timeout: 10_000 });
@@ -188,7 +192,7 @@ for (const cfg of CONFIGS.filter((c) => !ONLY || c.name.includes(ONLY))) for (le
 }
 // Review of 4b041ce: state which code was really measured and under which conditions, from the EXPORTED sessions.
 const expectCond = { following: /following=adaptive/.test(EXTRA_QUERY) ? 'adaptive' : 'fixed', collisions: /collisions=on/.test(EXTRA_QUERY) ? 'on' : 'off' };
-const checks = (results as Array<{ dwellChecks: Array<{ buildCommit: string | null; buildTreeClean: boolean | null; conditions: { following: string; collisions: string } | null }> }>).flatMap((r) => r.dwellChecks);
+const checks = (results as Array<{ dwellChecks: Array<{ buildCommit: string | null; buildTreeClean: boolean | null; conditions: { following: string; collisions: string } | null; closed: { outcome: unknown } | null }> }>).flatMap((r) => r.dwellChecks);
 const commits = [...new Set(checks.map((c) => c.buildCommit))];
 const verification = {
   expectedConditions: expectCond,
@@ -197,6 +201,8 @@ const verification = {
   allTreesClean: checks.every((c) => c.buildTreeClean === true),
   buildMatchesHead: commits.length === 1 && typeof commits[0] === 'string' && commits[0].startsWith(machine.commit),
   allConditionsMatch: checks.length > 0 && checks.every((c) => c.conditions?.following === expectCond.following && c.conditions?.collisions === expectCond.collisions),
+  // exact closings from system.attempt_closed (review of ed2e313)
+  outcomes: checks.reduce<Record<string, number>>((acc, c) => { const k = c.closed ? String(c.closed.outcome) : 'missing'; acc[k] = (acc[k] ?? 0) + 1; return acc; }, {}),
 };
 writeFileSync(file, JSON.stringify({ protocol: 'M-9 / F1-14: 2-minute defense rehearsal at x1, passenger + researcher windows, rAF frame intervals', machine, verification, results }, null, 2) + '\n');
 console.log('verification', JSON.stringify(verification));

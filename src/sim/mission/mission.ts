@@ -23,10 +23,14 @@ export const SESSION_SCHEMA = 'airport-hri-lab/session@0.2' as const;
 export type SessionType = 'demo' | 'pilot' | 'study';
 export type AttemptStatus = 'not_started' | 'open' | 'closed';
 export type Outcome = 'success_independent' | 'success_assisted' | 'abandoned';
-export type KioskScreen = 'welcome' | 'choose' | 'confirm' | 'guiding' | 'paused' | 'arrived' | 'follow_wait';
+/** every screen of the passenger panel (exhaustive list: the state catalogue must cover each one, block 8) */
+export const KIOSK_SCREENS = ['welcome', 'choose', 'confirm', 'guiding', 'paused', 'arrived', 'follow_wait'] as const;
+export type KioskScreen = typeof KIOSK_SCREENS[number];
+/** every state of the robot FSM (exhaustive list: the state catalogue must cover each one, block 8) */
+export const ROBOT_STATES = ['idle', 'interact', 'guide', 'paused', 'arrived', 'waiting_passenger', 'blocked'] as const;
 /** `paused` = stopped by the passenger («Detener»); `waiting_passenger` = adaptive following: the passenger fell behind
  *  (block 7); `blocked` = collisions on: the passenger is in front of the robot (block 7). */
-export type RobotState = 'idle' | 'interact' | 'guide' | 'paused' | 'arrived' | 'waiting_passenger' | 'blocked';
+export type RobotState = typeof ROBOT_STATES[number];
 
 export interface MissionParams {
   robotNav: NavParams; passengerNav: NavParams; robotMotion: RobotMotionParams; passenger: PassengerParams;
