@@ -1,6 +1,6 @@
 # Bloque 7 — Seguimiento adaptativo y colisiones (D-031)
 
-Fecha: 2026-12-08 · Estado: **entregado para revisión de Work** · Rama `fase2/b7-seguimiento-colisiones` desde `46b0fee` (PR #15 fusionada) · PR independiente, abierta.
+Fecha: 2026-12-08 · Estado: **corregido tras la revisión de Work de `4b041ce` (§8); entregado para nueva revisión** · Rama `fase2/b7-seguimiento-colisiones` desde `46b0fee` (PR #15 fusionada) · PR independiente, abierta.
 
 ## 1. Encargo y resultado
 | Punto (autorización de Work, 2026-12-08) | Resultado | Evidencia |
@@ -77,34 +77,94 @@ La prueba también comprueba:
 | Comando | Resultado |
 |---|---|
 | `npm run typecheck` | Sin errores |
-| `npm test` | **156/156**. Nueva `tests/unit/following.test.ts` (17 pruebas): umbral continuo exacto (39 pasos sin espera y 40 con espera, a 2.000 ms) y su reinicio; espera en el sitio; sin errores ni cierre; recuperación continua y su reinicio; «Reanudar» rechazado antes de recuperar; sin reanudación automática; tiempo en tarea sin descuento y resumen; pausa manual con el pasajero lejos y luego cerca; reinicio de temporizadores por destino nuevo y por reinicio; guiado fijo M-12; hashes de los cuatro pares de condiciones; bloqueo y liberación; sin solapamiento; pasajero nunca empujado; solapamiento previo; pausa manual sobre bloqueo; colisiones desactivadas como antes. La cobertura del diccionario incluye los cinco eventos nuevos |
-| `npm run e2e` | **38/38** en una ejecución completa (10,0 min). Nuevas en `tests/e2e/following.spec.ts`: el ciclo completo con capturas, la colisión con los controles normales y el guiado fijo por defecto. La prueba decisiva M-12 («el robot llega solo y el intento sigue abierto») pasa en la condición fija |
+| `npm test` | **165/165** tras las correcciones (§8); 156/156 en la entrega anterior. Nueva `tests/unit/following.test.ts` (17 pruebas): umbral continuo exacto (39 pasos sin espera y 40 con espera, a 2.000 ms) y su reinicio; espera en el sitio; sin errores ni cierre; recuperación continua y su reinicio; «Reanudar» rechazado antes de recuperar; sin reanudación automática; tiempo en tarea sin descuento y resumen; pausa manual con el pasajero lejos y luego cerca; reinicio de temporizadores por destino nuevo y por reinicio; guiado fijo M-12; hashes de los cuatro pares de condiciones; bloqueo y liberación; sin solapamiento; pasajero nunca empujado; solapamiento previo; pausa manual sobre bloqueo; colisiones desactivadas como antes. La cobertura del diccionario incluye los cinco eventos nuevos |
+| `npm run e2e` | **39/39** en una ejecución completa tras las correcciones (11,8 min); 38/38 en la entrega anterior. Nuevas en `tests/e2e/following.spec.ts`: el ciclo completo con capturas, la colisión con los controles normales y el guiado fijo por defecto. La prueba decisiva M-12 («el robot llega solo y el intento sigue abierto») pasa en la condición fija |
 
 ## 6. Ensayo de dos minutos en el M2
-**Protocolo:** el de siempre, con las dos condiciones nuevas activadas.
-- Escenario A/B, con `BENCH_QUERY='&following=adaptive&collisions=on'`.
+**Protocolo:** el de siempre, con las dos condiciones activadas (`BENCH_QUERY='&following=adaptive&collisions=on'`).
 - Pasajero e investigador visibles, cada uno en su ventana.
 - 1920 × 1080 / DPR 1 y nativa / DPR 2, dos ejecuciones de cada una.
 - Equipo conectado a la corriente, con `caffeinate`.
-- El JSON registra el commit `46b0fee` porque se midió con el árbol de trabajo de esta PR antes de confirmar.
+- **Código medido:** build de producción del commit `75cd71b`, con el árbol limpio. El ensayo lo comprueba en cada JSON exportado, no solo en el `HEAD` del equipo (§8.4).
+
+**Escenario A/B** (Mostrador A):
 
 | Configuración | Ejecución | Pasajero: FPS · p95 · máx. | Investigador: FPS · p95 · máx. | Llamadas (pasajero / investigador) |
 |---|---|---|---|---|
-| 1920 × 1080 · DPR 1 | 1 | 59,6 · 17,7 ms · 200 ms | 59,5 · 17,7 ms · 200 ms | 28 / 29 |
-| 1920 × 1080 · DPR 1 | 2 | 60 · 17,6 ms · 34 ms | 60 · 17,6 ms · 68 ms | 28 / 29 |
-| Nativa · DPR 2 | 1 | 59,2 · 17,7 ms · 417 ms | 59 · 17,6 ms · 284 ms | 28 / 29 |
-| Nativa · DPR 2 | 2 | 60 · 17,6 ms · 23 ms | 59,9 · 17,7 ms · 34 ms | 28 / 29 |
+| 1920 × 1080 · DPR 1 | 1 | 59,9 · 17,4 ms · 50 ms | 59,9 · 17,4 ms · 67 ms | 28 / 29 |
+| 1920 × 1080 · DPR 1 | 2 | 60 · 17,6 ms · 20 ms | 60 · 17,6 ms · 33 ms | 28 / 29 |
+| Nativa · DPR 2 | 1 | 59,9 · 17,6 ms · 100 ms | 59,9 · 17,6 ms · 100 ms | 28 / 29 |
+| Nativa · DPR 2 | 2 | 59,9 · 17,6 ms · 50 ms | 59,9 · 17,6 ms · 83 ms | 28 / 29 |
 
-- **M-9 se cumple** (p95 17,6–17,7 ms en las ocho medidas) y **M-7 también** (28 / 29 llamadas frente a 60).
-- **Picos aislados** de hasta 417 ms, que no mueven el p95; causa sin aislar, como en ensayos anteriores.
-- **Guion:** cada ejecución cerró dos intentos con éxito, a unos 44 y 88 s, igual que en los ensayos previos.
-- **Espera de 3 s:** el investigador la mostró en los 8 intentos, entre 22 y 107 ms tras la entrada en la zona, y las exportaciones llevan `0.2.3-rehearsal.1`.
-- **Memoria JS del pasajero:** 30,1, 55,8, 41,4 y 49,2 MB.
-- **Límite:** el ensayo pasa las condiciones por URL y registra esa consulta (`machine.query`), pero no comprueba en cada JSON exportado que `meta.conditions` dijera `adaptive`/`on`. La correspondencia entre URL y condiciones la comprueba la E2E (§4).
+**Escenario de facturación** (vuelo ZM 2041 → cola del bloque A, `BENCH_ZONE_ID=ZM2041`):
 
-Archivo: `bench/results/2026-12-08-defense-rehearsal-m2-b7.json`.
+| Configuración | Ejecución | Pasajero: FPS · p95 · máx. | Investigador: FPS · p95 · máx. | Llamadas (pasajero / investigador) |
+|---|---|---|---|---|
+| 1920 × 1080 · DPR 1 | 1 | 59,9 · 17,7 ms · 50 ms | 59,9 · 17,7 ms · 66 ms | 36 / 47 |
+| 1920 × 1080 · DPR 1 | 2 | 59,7 · 17,6 ms · 300 ms | 59,7 · 17,6 ms · 250 ms | 36 / 47 |
+| Nativa · DPR 2 | 1 | 60 · 17,6 ms · 51 ms | 60 · 17,6 ms · 51 ms | 36 / 47 |
+| Nativa · DPR 2 | 2 | 59,6 · 17,6 ms · 150 ms | 59,6 · 17,6 ms · 166 ms | 36 / 47 |
+
+- **M-9 se cumple** en las 16 medidas (p95 entre 17,4 y 17,7 ms). **M-7 también** (28 / 29 y 36 / 47 llamadas, frente a 60).
+- **Picos aislados** de hasta 300 ms en facturación, que no mueven el p95; causa sin aislar, como en ensayos anteriores.
+- **Guion:** cada ejecución cerró dos intentos, a unos 44 y 88 s. El ensayo no guarda el resultado de cada intento; como pide el destino correcto y no abandona, el cierre solo puede ser por éxito (D-019).
+- **Espera de 3 s en el investigador:** se mostró en los 16 intentos, entre 36 y 103 ms tras la entrada en la zona en A/B y entre 6 y 97 ms en facturación.
+- **Memoria JS del pasajero:** entre 40 y 51 MB en A/B y entre 36 y 76 MB en facturación.
+
+Archivos: `bench/results/2026-12-08-defense-rehearsal-m2-b7-review-ab.json` y `…-b7-review-checkin.json`. El archivo `2026-12-08-defense-rehearsal-m2-b7.json` es el ensayo de la entrega anterior: midió el árbol de trabajo sin confirmar sobre `46b0fee` y no sirve para el código actual.
 
 ## 7. Límites
-- **Seguidor del ensayo:** el guion del ensayo sigue al robot a unos 1,8 m, así que no provoca esperas ni bloqueos. El ensayo mide el coste de las condiciones activadas, no el ciclo de espera. El ciclo se comprueba en la E2E (§4).
+- **Seguidor del ensayo:** el guion del ensayo sigue al robot a unos 1,8 m, así que no provoca esperas ni bloqueos. El ensayo mide el coste de las condiciones activadas, no el ciclo de espera. El ciclo se comprueba en las E2E (§4 y §8.4).
 - **Bloqueo:** se decide con el siguiente desplazamiento del robot, no con su ruta completa. El robot no rodea al pasajero ni replanifica: espera a que el pasajero se aparte.
 - **Velocidad de marcha:** el pasajero camina a 1,4 m/s y el robot a 1,0 m/s, supuestos de D-018 y D-005. Un pasajero que se queda atrás puede alcanzarlo en pocos segundos.
+
+## 8. Correcciones tras la revisión de Work de `4b041ce`
+Work reprodujo tres problemas en `4b041ce`. Los reproduje también antes de corregirlos, en una copia de trabajo de ese commit.
+
+| Problema | Reproducción en `4b041ce` |
+|---|---|
+| Solapamiento al girar | T-A con colisiones, pasajero a 0,55 m al norte del robot antes de guiar a CK-A: separación mínima 0,476 m, con suma de huellas de 0,525 m |
+| Recuperación no revocable | Tras 1 s a 2,5 m, «Reanudar» queda habilitado; 0,5 s después a 5 m sigue habilitado |
+| Duración de una espera abierta | Una espera abierta de 5 s exporta `followWaitMs = 0` |
+
+### 8.1 Colisiones durante los giros
+- **Causa:** la zona delantera de ±70° se evaluaba con el rumbo del robot, pero el robot avanza hacia el siguiente punto de la ruta mientras gira. Un pasajero a un lado quedaba fuera de la zona aunque el desplazamiento lo acercaba.
+- **Corrección:** antes de aplicar cada desplazamiento, el robot comprueba el punto al que llegaría. Si ese punto queda a menos de la suma de huellas más 0,3 m y acerca al robot al pasajero, el desplazamiento no se aplica y el robot pasa a `blocked` (`reason: passenger_in_path`). El pasajero nunca se mueve por el robot. Desaparece `frontHalfAngle`.
+- **Regresiones** (`tests/unit/following.review.test.ts`): el caso de Work, sin bajar de 0,525 m y con el pasajero inmóvil; un barrido con el pasajero en 8 direcciones y 3 distancias junto al inicio de cada ruta aprobada; el robot sigue cuando el pasajero se aparta.
+
+### 8.2 Recuperación revocable
+- Si, ya habilitado «Reanudar», el pasajero vuelve a superar los 3 m, «Reanudar» se retira, el contador vuelve a 0 y hace falta otro segundo continuo a 3 m o menos. Evento `robot.follow_recovery_revoked {distanceM, thresholdM, waitedMs}`.
+- La pausa manual no cambia: sigue siendo independiente de la distancia.
+- **Regresiones:** revocación, reinicio del contador y nuevo segundo completo; pantalla del pasajero y pausa manual intacta; la E2E integrada de facturación comprueba que el botón desaparece.
+
+### 8.3 Duraciones en la exportación
+- Cada exportación lleva `exportedAt {t_elapsed, t_real, t_wall}`, su instante de corte. Las esperas y los bloqueos abiertos en un intento abierto se miden hasta ese instante. Exportar no cierra el intento ni añade eventos.
+- Cada exportación recalcula desde los eventos: una espera abierta de 5 s vale 5.000 ms y, exportada otra vez 3 s después, 8.000 ms, no 13.000. Cerrada a los 9 s vale 9.000 ms en cualquier exportación posterior.
+- El CSV añade la columna `exported_at_t_elapsed_ms`.
+- **Archivos antiguos:** sin `exportedAt`, un intervalo que sigue abierto al final de los eventos se informa como `null` en el resumen y `unknown` en el CSV, nunca como 0. Los intervalos cerrados se suman con normalidad. Los archivos anteriores al bloque 7 no tienen esperas ni bloqueos (`docs/DATA_DICTIONARY.md` §4.1).
+- **Regresiones:** espera abierta hasta el corte sin doble cómputo; bloqueo abierto hasta el corte; archivo sin corte.
+
+### 8.4 Prueba integrada y ensayo
+- **Unitaria integrada:** facturación con seguimiento adaptativo y colisiones, vuelo ZM 2041. Recorre espera, revocación, reanudación, un bloqueo en el camino, llegada a la cola y éxito, y comprueba las condiciones en la exportación.
+- **E2E integrada** (`tests/e2e/following.spec.ts`): la misma secuencia en el navegador con los controles normales a ×1, salvo el bloqueo. Descarga el JSON desde la vista del investigador y comprueba `meta.conditions = {adaptive, on}`, la configuración de facturación, `exportedAt`, los eventos de pérdida, recuperación, revocación y reanudación, y el cierre con `success_independent` sin errores.
+- **Ensayo (§6):** el ensayo lee ahora cada JSON exportado y registra `meta.build.commit`, `meta.build.treeClean` y `meta.conditions`. Al terminar añade un bloque `verification` al archivo de resultados:
+
+| Comprobación | A/B | Facturación |
+|---|---|---|
+| Sesiones exportadas | 8 | 8 |
+| Commit en los JSON | `75cd71bf5007caa4a52995675901f000114e435b` | el mismo |
+| Árbol limpio en la build | sí, en las 8 | sí, en las 8 |
+| Coincide con el `HEAD` del equipo | sí | sí |
+| Condiciones `adaptive` / `on` | sí, en las 8 | sí, en las 8 |
+
+- **Comprobación previa:** el bundle servido contiene `75cd71bf…` con `treeClean: true`.
+- **Incidencia del ensayo:** un primer intento en facturación falló al pedir «Mostrador A», que no existe en ese escenario. Un segundo intento con el vuelo correcto pero con la zona `CK-A` midió bien el rendimiento y verificó commit y condiciones, pero no la espera de 3 s, porque la zona del vuelo es `ZM2041`. Solo se conserva el tercero, con la zona correcta.
+
+### 8.5 Pruebas tras las correcciones
+| Comando | Resultado |
+|---|---|
+| `npm run typecheck` | Sin errores (incluye `tools/bench`) |
+| `npm test` | **165/165** (nueva `following.review.test.ts`, 9 pruebas; el barrido de 48 casos tarda unos 10 s y tiene un límite de 60 s) |
+| `npm run e2e` | **39/39** en una ejecución completa (11,8 min) |
+
+Las capturas regeneradas por la E2E se restauraron a las versiones aprobadas; las correcciones no cambian el ciclo de las capturas c7.
