@@ -1,6 +1,6 @@
 # Bloque 6 — Identidad de compilación, configuración y datos (D-030)
 
-Fecha: 2026-12-08 · Estado: **entregado para revisión de Work** · Rama `fase2/b6-identidad-datos` desde `e74552e` · PR independiente, abierta. Sin cambios de comportamiento de la misión salvo la corrección de aislamiento de §6.
+Fecha: 2026-12-08 · Estado: **revisado por Work sobre `bd24dcd`; correcciones entregadas (§10)** · Rama `fase2/b6-identidad-datos` desde `e74552e` · PR #15, abierta. La misión no cambia de comportamiento salvo la corrección de aislamiento de §6, que **sí es un cambio de comportamiento** respecto a `e74552e`.
 
 ## 1. Encargo y resultado
 | Punto (autorización de Work, 2026-12-08) | Resultado | Evidencia |
@@ -32,6 +32,7 @@ JSON canónico (claves ordenadas) + SHA-256. El identificador de sesión y el pa
 ## 4. CSV y diccionario
 - Tres archivos por sesión: `…_eventos.csv`, `…_poses.csv` y `…_intentos.csv`. RFC 4180, UTF-8, CRLF.
 - Cada fila lleva los identificadores de sesión, compilación y configuración, para poder unir tablas y archivos.
+- **Intento de cada pose:** se registra al capturar la muestra (`poses[].attempt`) y se exporta tal cual con `attempt_basis = recorded`. Ver §10.
 - Las unidades van en los nombres de columna (`_ms`, `_m`, `_rad`, `_iso`).
 - La columna `origin` separa los datos del participante (`participant`) de las métricas internas (`robot`, `system`, `sim`), las acciones del moderador (`moderator`) y los valores calculados (`derived`).
 - El resumen por intento se recalcula desde los eventos con la misma función que la aplicación (R4).
@@ -49,36 +50,85 @@ JSON canónico (claves ordenadas) + SHA-256. El identificador de sesión y el pa
 **Estabilización, solo con los controles normales:**
 1. Seguir al robot hasta 9 m de su parada.
 2. Mantener W+Q hasta quedar a 1,5 m o más a la **izquierda** del robot. Después acompasar el paso con W, solo mientras está a más de 2,6 m por detrás, hasta la parada. Las teclas se sueltan según las posiciones que informa la simulación, no por tiempo.
-3. Quedarse quieto y muestrear cada fotograma hasta que el robot gira; captura durante el giro.
+3. Quedarse quieto, muestrear cada fotograma y capturar cuando se cumple el criterio.
 
-**Criterio:** robot en guiado, girando más de 6°, pasajero detrás (menos de 90°) y fuera del eje (más de 20°), a menos de 6 m.
+**Criterio (`turnCaptureOk`, endurecido tras la revisión de `bd24dcd`):**
+- El robot está **girando en ese momento**: su orientación cambia más de 0,3° entre la muestra actual y la anterior con **distinto tiempo de simulación**. Dos muestras con el mismo tiempo no cuentan, porque entre ellas no corrió ningún fotograma.
+- Además, ha girado más de 6° desde que el pasajero se detuvo y sigue en guiado.
+- El pasajero está detrás (menos de 90°), fuera del eje (más de 20°) y a menos de 6 m.
+- Un robot que ya terminó de girar se rechaza aunque el giro acumulado sea grande. Una prueba sin navegador lo comprueba con muestras sintéticas: acepta un giro en curso; rechaza un giro terminado (misma orientación en dos tiempos distintos), dos muestras del mismo instante, un pasajero alineado y un robot que ya no guía.
 
-| Repetición | Giro al capturar | Ángulo fuera del eje | Distancia |
-|---|---|---|---|
-| 1–8 (8/8 pasan) | 9–13,5° | 29–37° | 3,6–3,8 m |
+| Ejecución | Resultado | Cambio entre muestras | Giro acumulado | Fuera del eje | Distancia |
+|---|---|---|---|---|---|
+| Criterio anterior (solo giro acumulado), 8 repeticiones | 8/8 | no se medía | 9–13,5° | 29–37° | 3,6–3,8 m |
+| Criterio nuevo, 6 repeticiones seguidas | 6/6 | 4,5–9° | 9–13,5° | 33,6–42,3° | 3,5–4,0 m |
 
-Captura con el procedimiento nuevo: `docs/screenshots/b6-giro-estabilizado.png`. La captura aprobada `b4-2-seguimiento-diagonal-giro.png` no se sustituye.
+La captura se guarda directamente en `docs/screenshots/b6-giro-estabilizado.png`. La prueba ya no escribe en la captura aprobada `b4-2-seguimiento-diagonal-giro.png`, que queda intacta.
 
-## 6. Defecto encontrado y corregido: aislamiento de la misión A/B
+## 6. Defecto encontrado y corregido: aislamiento de la misión A/B (cambio de comportamiento respecto a `e74552e`)
 Al calcular la configuración efectiva apareció que la aplicación pasaba la configuración de facturación también a la misión A/B.
 
 **Consecuencia:** las cintas de cola y los kioscos, que no se dibujan en A/B (aislamiento de `6361cc9`), sí bloqueaban sus rejillas de navegación. Eran obstáculos invisibles para el pasajero en la misión histórica. Las rutas del robot no cambiaban: las cintas quedan fuera de ellas.
 
-**Corrección:** la configuración solo interviene si el escenario la declara (`checkinId`). Una prueba unitaria construye la misión A/B pasándole la configuración, como hace la aplicación, y comprueba que las celdas de cinta y de kiosco quedan libres y que su identidad dice `checkinId: null`.
+**Corrección:** la configuración solo interviene si el escenario la declara (`checkinId`). **Es un cambio de comportamiento:** en la misión A/B el pasajero puede volver a pasar por donde estaban esas cintas y kioscos invisibles, como en las versiones anteriores a la facturación. Las rutas del robot no cambian. Una prueba unitaria construye la misión A/B pasándole la configuración, como hace la aplicación, y comprueba que las celdas de cinta y de kiosco quedan libres y que su identidad dice `checkinId: null`.
 
 ## 7. Pruebas
 | Comando | Resultado |
 |---|---|
 | `npm run typecheck` | Sin errores |
-| `npm test` | **132/132**. Nuevas: `exportIdentity.test.ts` (hashes contra `node:crypto`, identidad por escenario, aislamiento A/B, CSV, conversión de 0.1) y `dataDictionary.test.ts` (cobertura) |
-| `npm run e2e` | **34/34** (§8) |
+| `npm test` | **139/139**. Nuevas: `exportIdentity.test.ts` (hashes contra `node:crypto`, identidad por escenario, aislamiento A/B, CSV, conversión de 0.1), `dataDictionary.test.ts` (cobertura) y `poseAttempt.test.ts` (intento de cada pose, §10) |
+| `npm run e2e` | **35/35** (§8) |
 
 ## 8. Suite completa de navegador
-`npm run e2e`: **34/34** en una única ejecución completa (9,5 min, 3,1 GiB libres en disco). Incluye las dos pruebas sin acceso externo, la comprobación de identidad y CSV en el recorrido completo y la captura del giro estabilizada (35° fuera del eje a 3,8 m en esta ejecución). No hubo fallos, así que no hay trazas nuevas.
+| Ejecución | Commit | Resultado |
+|---|---|---|
+| Primera entrega | `bd24dcd` | 34/34 en una ejecución completa |
+| Tras las correcciones de §10 | este commit | **35/35** en una ejecución completa (9,5 min, 2,1 GiB libres en disco). La prueba nueva es la del criterio de giro. La captura del giro se tomó con 9° de cambio entre muestras, 13,5° acumulados, 46,5° fuera del eje y 4,0 m. Sin fallos, así que no hay trazas nuevas |
 
-Antecedente: en la PR #13 la suite completa dio 31/32 (falló esta captura del giro) y la repetición aislada pasó; esa repetición no resolvía el fallo. La estabilización de §5 sí lo aborda: 8/8 repeticiones seguidas y la suite completa sin fallos. Una sola ejecución completa no demuestra que el fallo no pueda volver; las trazas se conservan si reaparece (`trace: retain-on-failure`).
+Antecedente: en la PR #13 la suite completa dio 31/32 (falló esta captura del giro) y la repetición aislada pasó; esa repetición no resolvía el fallo. Con la estabilización de §5: 8/8 y 6/6 repeticiones seguidas y dos suites completas sin fallos. Dos ejecuciones completas no demuestran que el fallo no pueda volver; si reaparece, las trazas se conservan (`trace: retain-on-failure`).
 
 ## 9. Pendiente y límites
 - Las sesiones exportadas antes de este bloque siguen sin identidad de compilación: se leen como `unknown`.
 - `treeClean` describe el árbol **al compilar**. Una compilación con cambios locales queda marcada, pero los cambios no se guardan en la sesión.
 - El bloque 7 (seguimiento y colisiones) no ha empezado; sus decisiones están registradas en `docs/phases/PLAN_CIERRE.md` §7.
+
+## 10. Correcciones tras la revisión de Work sobre `bd24dcd`
+### 10.1 Intento de cada pose
+**Fallo reproducido (el caso de Work):** aceptar T-A, avanzar 40 pasos de 0,05 s, reiniciar y aceptar de nuevo sin otro paso. La pose capturada a 2.000 ms durante el intento 1 se exportaba como intento 2. La función `attemptAt` deducía el intento del último evento con `t_elapsed` ≤ instante de la pose, y el reinicio tiene el mismo instante. Las pruebas nuevas fallaban antes de la corrección (7 de 7) y pasan después.
+
+**Corrección:**
+- Cada pose guarda el intento vigente **al capturarla** (`poses[].attempt`, contrato de `session@0.2`).
+- El CSV lo usa tal cual, con la columna nueva `attempt_basis = recorded`.
+- Para archivos sin ese dato (0.1), la reconstrucción usa los instantes de los reinicios (`docs/DATA_DICTIONARY.md` §3.1). Una pose con el mismo instante que un reinicio queda **`unknown`**, porque el archivo no permite saber si fue antes o después.
+
+**Regresiones (`tests/unit/poseAttempt.test.ts`):**
+
+| Caso | Qué se comprueba |
+|---|---|
+| Reinicio exactamente en un instante de muestreo (caso de Work) | La pose de 2.000 ms sigue en el intento 1, en el JSON y en el CSV (`recorded`); la de 2.200 ms es del intento 2 |
+| Reinicio entre dos muestras | Todas las poses hasta 2.000 ms siguen en el intento 1; la siguiente es del 2 |
+| Varios reinicios sin avanzar el reloj | Ninguna pose anterior cambia (comparación del JSON antes y después); la siguiente es del intento 4 |
+| Secuencia mixta | Toda pose tiene intento y el intento nunca retrocede |
+| Archivo sin el dato: reinicio en un instante de muestreo | Pose anterior → 1; pose del instante del reinicio → `unknown`; posterior → 2 (`reconstructed`) |
+| Archivo sin el dato: varios reinicios en un instante | Pose del instante → `unknown`; posterior → intento del último reinicio |
+| Archivo con el dato | Se usa el registrado; nunca se reconstruye |
+
+El diccionario y la prueba de cobertura incluyen `poses[].attempt` y `attempt_basis`.
+
+### 10.2 Prueba de giro
+- El criterio exige, además del giro acumulado, un **cambio de orientación entre muestras consecutivas con distinto tiempo de simulación**. Rechaza un robot que ya terminó de girar (§5).
+- Una prueba sin navegador comprueba el criterio con muestras sintéticas.
+- Se conserva la comprobación de la posición diagonal del pasajero.
+- La captura se guarda en `b6-giro-estabilizado.png` sin tocar la aprobada `b4-2`.
+- **Resultado:** 6/6 repeticiones seguidas y la suite completa (§8).
+
+### 10.3 Cambio de comportamiento identificado
+La corrección de obstáculos invisibles de §6 **es un cambio de comportamiento** respecto a `e74552e`: en la misión A/B el pasajero vuelve a poder pasar por donde estaban las cintas y kioscos de facturación, que en esa misión no se dibujan. Está registrado así en D-030 y en este informe.
+
+### 10.4 Qué se comprobó realmente
+| Comprobación | Resultado |
+|---|---|
+| `npm run typecheck` | Sin errores |
+| `npm test` | 139/139 |
+| Prueba de giro y su criterio, aislados | 6/6 seguidas |
+| `npm run e2e` (completa) | 35/35 |

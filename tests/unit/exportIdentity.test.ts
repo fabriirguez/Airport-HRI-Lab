@@ -87,7 +87,7 @@ describe('CSV tables', () => {
     expect(rows[0]!['config_effective_hash']).toBe(s.meta.config.effectiveHash);
     expect(rows[0]!['build_commit']).toBe('unknown'); // node: no Vite build
   });
-  it('poses: units in metres and radians, origin sim, attempt derived from the events', () => {
+  it('poses: units in metres and radians, origin sim, attempt recorded when captured', () => {
     const rows = parse(posesCsv(s));
     expect(rows.length).toBe(s.poses.length);
     expect(rows.every((r) => r['origin'] === 'sim')).toBe(true);

@@ -13,7 +13,7 @@ type Cell = string | number | boolean | null | undefined;
 /** Session-level identifiers repeated in every row of every table (joinable across tables and files). */
 export const ID_COLUMNS = ['schema', 'session_id', 'participant_code', 'session_type', 'condition', 'app_version', 'build_commit', 'build_built_at_utc', 'build_tree_clean', 'config_effective_hash', 'scenario_id', 'scenario_hash', 'floorplan_hash', 'checkin_id', 'checkin_hash', 'params_hash'] as const;
 export const EVENT_COLUMNS = [...ID_COLUMNS, 'attempt', 'seq', 't_elapsed_ms', 't_real_ms', 't_wall_iso', 'origin', 'type', 'destination_id', 'data_json'] as const;
-export const POSE_COLUMNS = [...ID_COLUMNS, 'attempt', 't_elapsed_ms', 'origin', 'robot_x_m', 'robot_y_m', 'robot_heading_rad', 'passenger_x_m', 'passenger_y_m', 'passenger_heading_rad'] as const;
+export const POSE_COLUMNS = [...ID_COLUMNS, 'attempt', 'attempt_basis', 't_elapsed_ms', 'origin', 'robot_x_m', 'robot_y_m', 'robot_heading_rad', 'passenger_x_m', 'passenger_y_m', 'passenger_heading_rad'] as const;
 export const ATTEMPT_COLUMNS = [...ID_COLUMNS, 'attempt', 'origin', 'task_id', 'target_id', 'status', 'outcome', 'time_on_task_ms', 'time_on_task_real_ms', 'errors', 'helps', 'last_guide_requested_for', 'robot_arrived_before_close', 'reached_target_unguided'] as const;
 
 /** RFC 4180 cell: quoted when it contains a comma, quote or line break; null/undefined → empty. */
@@ -52,16 +52,28 @@ export function eventsCsv(s: ExportedSession): string {
   })));
 }
 
-/** Attempt a pose belongs to: the attempt of the last event stamped at or before the pose (derived, see dictionary). */
-function attemptAt(events: readonly SimEvent[], t: number): number {
-  let a = events[0]?.attempt ?? 1;
-  for (const e of events) { if (e.t_elapsed > t) break; a = e.attempt; }
-  return a;
+/**
+ * Attempt of each pose. session@0.2 records it when the pose is captured: it is used as is. For older files (0.1) it is
+ * reconstructed from the moderator resets, the only events that change the attempt: a pose stamped strictly before the
+ * first reset belongs to the initial attempt, strictly between two reset instants to the attempt opened by the earlier
+ * one. A pose stamped at the SAME instant as a reset (or several) cannot be placed before or after it from the file: unknown.
+ */
+export function reconstructPoseAttempts(s: ExportedSession): Array<number | typeof UNKNOWN> {
+  const resets = s.events.filter((e) => e.type === 'moderator.attempt_reset').map((e) => ({ t: e.t_elapsed, attempt: Number(e.data['attempt']) }));
+  const initial = s.events.find((e) => e.type === 'system.session_created')?.attempt ?? 1;
+  return s.poses.map((p) => {
+    const recorded = (p as Partial<Pose>).attempt;
+    if (typeof recorded === 'number') return recorded;
+    if (resets.some((r) => r.t === p.t)) return UNKNOWN;
+    const last = [...resets].reverse().find((r) => r.t < p.t);
+    return last ? last.attempt : initial;
+  });
 }
 export function posesCsv(s: ExportedSession): string {
-  const ids = sessionIds(s);
-  return toCsv(POSE_COLUMNS, s.poses.map((p: Pose) => ({
-    ...ids, attempt: attemptAt(s.events, p.t), t_elapsed_ms: p.t, origin: 'sim',
+  const ids = sessionIds(s), attempts = reconstructPoseAttempts(s);
+  return toCsv(POSE_COLUMNS, s.poses.map((p: Pose, i) => ({
+    ...ids, attempt: attempts[i], attempt_basis: typeof (p as Partial<Pose>).attempt === 'number' ? 'recorded' : attempts[i] === UNKNOWN ? 'unknown' : 'reconstructed',
+    t_elapsed_ms: p.t, origin: 'sim',
     robot_x_m: p.robot.x, robot_y_m: p.robot.y, robot_heading_rad: p.robot.h, passenger_x_m: p.passenger.x, passenger_y_m: p.passenger.y, passenger_heading_rad: p.passenger.h,
   })));
 }

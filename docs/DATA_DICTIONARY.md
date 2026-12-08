@@ -122,6 +122,7 @@ Convenciones:
 | Campo | Unidad | Descripción |
 |---|---|---|
 | `poses[].t` | ms (simulación) | Instante de la muestra |
+| `poses[].attempt` | — | Intento vigente **en el momento de capturar** la muestra (nuevo en 0.2). Un reinicio posterior, aunque ocurra en el mismo instante de simulación, no lo cambia |
 | `poses[].robot.x` | m | Posición del robot |
 | `poses[].robot.y` | m | Posición del robot |
 | `poses[].robot.h` | rad | Rumbo del robot |
@@ -200,7 +201,8 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 ### 2.3 `…_poses.csv` (una fila por muestra)
 | Columna | Unidad | Descripción |
 |---|---|---|
-| `attempt` | — | **Derivado:** intento del último evento con `t_elapsed` ≤ instante de la pose |
+| `attempt` | — | `poses[].attempt` tal como se registró. En archivos sin ese dato (0.1) se reconstruye con la regla de §3.1; `unknown` si no puede resolverse con certeza |
+| `attempt_basis` | — | `recorded` (registrado al capturar la muestra), `reconstructed` (reconstruido, §3.1) o `unknown` |
 | `t_elapsed_ms` | ms (simulación) | `poses[].t` |
 | `origin` | — | Siempre `sim` |
 | `robot_x_m` | m | `poses[].robot.x` |
@@ -234,7 +236,19 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 | `meta.build` | No existe: compilación **desconocida** (`unknown`) | Commit completo, fecha UTC y estado del árbol |
 | `meta.config` | No existe: hashes **desconocidos**, salvo el del plano (`meta.floorplanHash`) | Hashes de escenario, plano, facturación y parámetros, y el efectivo |
 | `meta.appVersion` | Etiqueta manual; **no** distingue compilaciones (p. ej. `8a91a40` y `9a9b1ec` exportan ambos `0.2.2-b2`) | Igual, pero la identidad está en `meta.build` |
+| `poses[].attempt` | No existe: se reconstruye (§3.1) o queda `unknown` | Intento vigente al capturar cada muestra |
 | Resto de campos | Iguales | Iguales |
 
 - Un lector de `session@0.2` puede leer archivos 0.1 tratando `meta.build` y `meta.config` como ausentes. `tools/export/session-to-csv.ts` y `sessionIds()` (`src/sim/export/csv.ts`) lo hacen y escriben `unknown`.
 - `checkin_id` y `checkin_hash` valen `unknown` en archivos 0.1, porque esos archivos no dicen si se usó configuración de facturación. No se interpretan como «no usada».
+
+### 3.1 Reconstrucción del intento de cada pose en archivos sin `poses[].attempt`
+Solo los reinicios del moderador (`moderator.attempt_reset`, con el nuevo número de intento en `data.attempt`) cambian el intento. Con los instantes de esos eventos:
+
+| Caso | Intento asignado | `attempt_basis` |
+|---|---|---|
+| Pose anterior, estrictamente, al primer reinicio | Intento inicial de la sesión (el del evento `system.session_created`) | `reconstructed` |
+| Pose estrictamente entre dos instantes de reinicio, o después del último | El intento abierto por el reinicio anterior más reciente | `reconstructed` |
+| Pose con el **mismo** instante que uno o varios reinicios | No puede saberse si se capturó antes o después del reinicio | `unknown` (intento `unknown`) |
+
+La regla anterior de este bloque («intento del último evento con `t_elapsed` ≤ instante de la pose») asignaba al intento nuevo una pose capturada en el instante de un reinicio. Por ejemplo, con T-A aceptada, 40 pasos de 0,05 s, reinicio y nueva aceptación sin otro paso, la pose de 2.000 ms del intento 1 salía como intento 2. Por eso el intento se registra ahora al capturar cada pose (revisión de Work sobre `bd24dcd`).

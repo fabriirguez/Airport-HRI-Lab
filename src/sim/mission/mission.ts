@@ -55,7 +55,8 @@ export interface ConfigIdentity {
   effectiveHash: string;
 }
 export const TIME_MODEL = 't_elapsed = simulation clock (ms; fixed 50 ms steps at simSpeed x real time; catches up after background throttling); t_real = real monotonic ms since session start; t_wall = ISO wall clock (informative)';
-export interface Pose { t: number; robot: { x: number; y: number; h: number }; passenger: { x: number; y: number; h: number } }
+/** `attempt`: the attempt that was current when the pose was CAPTURED (session@0.2; absent in 0.1 files). */
+export interface Pose { t: number; attempt: number; robot: { x: number; y: number; h: number }; passenger: { x: number; y: number; h: number } }
 export interface AttemptState {
   attempt: number; status: AttemptStatus; taskId: string | null; targetCounterId: string | null;
   /** simulation ms */ acceptedAt: number | null; /** simulation ms */ closedAt: number | null;
@@ -349,7 +350,7 @@ export class MissionSim {
   private dist(a: Vec2, b: Vec2): number { return Math.hypot(a.x - b.x, a.y - b.y); }
   private samplePose(force: boolean): void {
     if (!force && this.tMs < this.nextPoseAt) return;
-    this.poses.push({ t: Math.round(this.tMs), robot: { x: round(this.robot.position.x), y: round(this.robot.position.y), h: round(this.robot.heading) }, passenger: { x: round(this.passenger.position.x), y: round(this.passenger.position.y), h: round(this.passenger.heading) } });
+    this.poses.push({ t: Math.round(this.tMs), attempt: this.attemptState.attempt, robot: { x: round(this.robot.position.x), y: round(this.robot.position.y), h: round(this.robot.heading) }, passenger: { x: round(this.passenger.position.x), y: round(this.passenger.position.y), h: round(this.passenger.heading) } });
     this.nextPoseAt = this.tMs + this.params.poseIntervalMs;
   }
 }
