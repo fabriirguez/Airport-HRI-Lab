@@ -31,3 +31,9 @@ export function placeForNotice(dests: readonly DestinationInfo[] | undefined, id
   const [range, island] = place.split(' · ');
   return d.kind === 'flight' ? `bloque de ${range!.toLowerCase()}${island ? ` (${island})` : ''}` : `${range!.charAt(0).toLowerCase()}${range!.slice(1)}${island ? ` (${island})` : ''}`;
 }
+/** Notice of a second passenger window (only one window runs the session). Shared with the state catalogue (block 8). */
+export const BUSY_NOTICE = {
+  title: 'Ya hay una ventana de pasajero abierta',
+  text: 'Solo una ventana puede ejecutar la sesión del pasajero. Usa la ventana existente o ciérrala y pulsa «Reintentar».',
+  button: 'Reintentar',
+} as const;

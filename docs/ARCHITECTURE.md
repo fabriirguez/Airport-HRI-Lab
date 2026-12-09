@@ -41,6 +41,8 @@ src/
     shell/            Layout de paneles, barra de modo, i18n provider
     passenger/        Pantalla del robot (kiosco), selector de destino, consultas
     researcher/       Configurador de experimento, panel WoZ, log, exportación
+    inspect/          Modo de inspección y catálogo de estados (bloque 8, F2-2/F2-3): reutiliza los componentes del pasajero; no es una sesión
+    shared/           Modelo del panel del pasajero (kioskModel), textos, aspecto del robot, canal local
     control-room/     Mapa 2D/3D de estado del robot, alertas, modo guía/patrulla
   scene/
     terminal/         FloorPlan.tsx, Columns.tsx, CheckInIsland.tsx, Signage.tsx

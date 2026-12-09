@@ -5,7 +5,8 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { type ConceptRobot, type ConceptState, type LookDetail, named, setLight, setScreen } from './common.ts';
 
-export const B_PALETTE = { body: '#f6f3ec', base: '#30343b', accent: '#ff6a4d', arrive: '#3bb273', paused: '#f2b134', screenBg: '#1d1f24', ink: '#ffffff' };
+// button: fill of the on-screen buttons — #c23f25 gives 5.21:1 with white (block 8, approved by Work; #ff6a4d gave 2.83:1)
+export const B_PALETTE = { body: '#f6f3ec', base: '#30343b', accent: '#ff6a4d', button: '#c23f25', arrive: '#3bb273', paused: '#f2b134', screenBg: '#1d1f24', ink: '#ffffff' };
 export const B_DIMENSIONS = { width: 0.48, depth: 0.42, bodyTop: 1.24, screenCentre: 1.03, helpGrip: 0.86, band: 0.68, pennantTop: 1.95, rearScreenCentre: 1.0 };
 
 function labelTexture(text: string, bg: string, fg: string): THREE.CanvasTexture | null {
@@ -36,13 +37,13 @@ export function buildConceptB(): ConceptRobot {
   // vertical screen proud of the flat front face (the body face is at z = 0.20), kept inside the circular footprint
   const panel = new THREE.Group(); panel.position.set(0, D.screenCentre, 0.216); g.add(panel);
   const bezel = new THREE.Mesh(new RoundedBoxGeometry(0.31, 0.24, 0.03, 3, 0.012), std(P.base, 0.6)); bezel.name = 'bezel'; panel.add(bezel);
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.2), new THREE.MeshBasicMaterial({ color: P.screenBg })); screen.name = 'frontScreen'; screen.position.z = 0.0165; panel.add(screen);
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.2), new THREE.MeshBasicMaterial({ color: P.screenBg, toneMapped: false })); screen.name = 'frontScreen'; screen.position.z = 0.0165; panel.add(screen); // displays show their own colours: no tone mapping (block 8, measured contrast)
   add('helpGrip', new RoundedBoxGeometry(0.24, 0.05, 0.05, 3, 0.02), glow(P.accent), [0, D.helpGrip, D.depth / 2 + 0.005]);
   // printed label below the grip (above it the screen bezel would hide it): the front «Pedir ayuda» button (D-024 integration)
-  const label = add('helpLabel', new THREE.PlaneGeometry(0.22, 0.045), new THREE.MeshBasicMaterial({ color: P.base }), [0, D.helpGrip - 0.058, D.depth / 2 + 0.001]);
+  const label = add('helpLabel', new THREE.PlaneGeometry(0.22, 0.045), new THREE.MeshBasicMaterial({ color: P.base, toneMapped: false }), [0, D.helpGrip - 0.058, D.depth / 2 + 0.001]);
   const labelTex = labelTexture('Pedir ayuda', P.base, '#ffffff'); if (labelTex) { (label.material as THREE.MeshBasicMaterial).map = labelTex; (label.material as THREE.MeshBasicMaterial).color.set('#ffffff'); }
   // rear screen
-  add('rearDisplay', new THREE.PlaneGeometry(0.32, 0.21), new THREE.MeshBasicMaterial({ color: P.screenBg }), [0, D.rearScreenCentre, -D.depth / 2 + 0.008], [0, Math.PI, 0]);
+  add('rearDisplay', new THREE.PlaneGeometry(0.32, 0.21), new THREE.MeshBasicMaterial({ color: P.screenBg, toneMapped: false }), [0, D.rearScreenCentre, -D.depth / 2 + 0.008], [0, Math.PI, 0]);
   // pennant: pole from the rear top and a flag with the destination letter (identification in a crowd)
   add('pole', new THREE.CylinderGeometry(0.009, 0.012, D.pennantTop - D.bodyTop, 10), std(P.base, 0.5, 0.4), [0.12, (D.pennantTop + D.bodyTop) / 2, -0.12]);
   // banner hanging from the pole TOWARDS the centre (inside the footprint); two single-sided faces so the letter reads
@@ -77,7 +78,7 @@ export function buildConceptB(): ConceptRobot {
   const robot: ConceptRobot = { id: 'B', name: 'Compañero', group: g, state: 'idle', setState(state: ConceptState, dest = 'A', choices?: string[], detail?: LookDetail) {
     robot.state = state; g.userData['look'] = state;
     const front = named(g, 'frontScreen'), rear = named(g, 'rearDisplay');
-    const base = { bg: P.screenBg, fg: P.ink, accent: P.accent };
+    const base = { bg: P.screenBg, fg: P.ink, accent: P.accent, buttonBg: P.button };
     const ok = { ...base, accent: P.arrive };
     // FRONT screen = the interaction (follows the passenger's panel). Everything else (rear screen, banner, band, floor arc)
     // = the ACTIVE route: while the passenger chooses again, it keeps showing the previous route until «Guíame» (D-025).

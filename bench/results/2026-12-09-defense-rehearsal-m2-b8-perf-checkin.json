@@ -1,0 +1,890 @@
+{
+  "protocol": "M-9 / F1-14: 2-minute defense rehearsal at x1, passenger + researcher windows, rAF frame intervals",
+  "machine": {
+    "scenario": "facturacion",
+    "choice": "ZM 2041 · Londres",
+    "query": "",
+    "model": "MacBook Air · Apple M2 · 8 GB",
+    "display": "2880 x 1864 Retina",
+    "macos": "26.5",
+    "chrome": "Google Chrome 158.0.8127.108",
+    "power": "Now drawing from 'AC Power' -InternalBattery-0 (id=22675555) 48%; charging; 4:12 remaining present: true",
+    "commit": "309d754",
+    "treeClean": true,
+    "date": "2026-12-09T14:13:12.045Z"
+  },
+  "verification": {
+    "expectedConditions": {
+      "following": "fixed",
+      "collisions": "off"
+    },
+    "exportedSessions": 8,
+    "buildCommits": [
+      "309d7548e0ec7cbc45f894550f0f8b5813772517"
+    ],
+    "allTreesClean": true,
+    "buildMatchesHead": true,
+    "allConditionsMatch": true,
+    "outcomes": {
+      "success_independent": 8
+    }
+  },
+  "results": [
+    {
+      "config": "1920x1080 @ DPR 1",
+      "run": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "dpr": 1,
+      "passengerRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "researcherRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "passengerVisible": "visible",
+      "researcherVisible": "visible",
+      "passengerRender": {
+        "calls": 36,
+        "triangles": 39740,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 26,
+        "bufferWidth": 1920,
+        "bufferHeight": 1080,
+        "pixelRatio": 1,
+        "robot": {
+          "model": "ConceptB-Companero",
+          "look": "guiding",
+          "front": {
+            "title": "Vamos a los mostradores 796–799",
+            "big": null,
+            "sub": "Pulsa «Detener» en la pantalla",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "rear": {
+            "title": "Sígueme",
+            "big": "ZM",
+            "sub": "Mostradores 796–799",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "flag": "ZM"
+        },
+        "hasCheckin": true
+      },
+      "researcherRender": {
+        "calls": 47,
+        "triangles": 16742,
+        "lines": 0,
+        "geometries": 48,
+        "textures": 25,
+        "bufferWidth": 560,
+        "bufferHeight": 760,
+        "pixelRatio": 1,
+        "robot": {
+          "model": "ConceptB-Companero",
+          "look": "guiding",
+          "front": {
+            "title": "Vamos a los mostradores 796–799",
+            "big": null,
+            "sub": "Pulsa «Detener» en la pantalla",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "rear": {
+            "title": "Sígueme",
+            "big": "ZM",
+            "sub": "Mostradores 796–799",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "flag": "ZM"
+        },
+        "hasCheckin": true
+      },
+      "jsHeapMB": 51,
+      "passenger": {
+        "frames": 7200,
+        "seconds": 120,
+        "avgFps": 60,
+        "p50Ms": 16.7,
+        "p95Ms": 17.6,
+        "p99Ms": 17.7,
+        "maxMs": 17.8,
+        "over33msPct": 0,
+        "over50msPct": 0
+      },
+      "researcher": {
+        "frames": 7202,
+        "seconds": 120,
+        "avgFps": 60,
+        "p50Ms": 16.7,
+        "p95Ms": 17.6,
+        "p99Ms": 17.7,
+        "maxMs": 17.8,
+        "over33msPct": 0,
+        "over50msPct": 0
+      },
+      "script": [
+        "attempt 1: closed at 43.7 s",
+        "export click at 43.7 s",
+        "download done at 43.8 s",
+        "attempt 1: researcher showed the 3 s dwell 56 ms after zone entry; bench saw it yes (25 samples); exported appVersion 0.3.0-b8, build 309d7548e0ec (tree clean: true), conditions {\"following\":\"fixed\",\"collisions\":\"off\"}; closed success_independent (errors 0, helps 0)",
+        "reset click at 44.1 s",
+        "attempt 2: closed at 87.7 s",
+        "export click at 87.7 s",
+        "download done at 87.7 s",
+        "attempt 2: researcher showed the 3 s dwell 39 ms after zone entry; bench saw it yes (25 samples); exported appVersion 0.3.0-b8, build 309d7548e0ec (tree clean: true), conditions {\"following\":\"fixed\",\"collisions\":\"off\"}; closed success_independent (errors 0, helps 0)",
+        "reset click at 87.9 s",
+        "attempt 3: timeout at 120.0 s"
+      ],
+      "slowFramesOver50ms": {
+        "passenger": [],
+        "researcher": []
+      },
+      "dwellChecks": [
+        {
+          "attempt": 1,
+          "sessionId": "S-81ebc9d4",
+          "appVersion": "0.3.0-b8",
+          "schema": "airport-hri-lab/session@0.2",
+          "buildCommit": "309d7548e0ec7cbc45f894550f0f8b5813772517",
+          "buildTreeClean": true,
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off"
+          },
+          "closed": {
+            "outcome": "success_independent",
+            "errors": 0,
+            "helps": 0,
+            "timeOnTaskMs": 43650,
+            "lastGuideRequestedFor": "ZM2041",
+            "t_elapsed": 47250
+          },
+          "passengerEnteredZoneWall": 1796825638518,
+          "zoneSnapshotSentAt": 1796825638568,
+          "zoneSnapshotReceivedAt": 1796825638571,
+          "zoneEventReceivedAt": 1796825638620,
+          "dwellingShownAt": 1796825638574,
+          "benchFirstInZoneAt": 1796825638613,
+          "benchFirstDwellingSeenAt": 1796825638614,
+          "zoneSamples": 25,
+          "deltaMs": {
+            "enteredToSnapshotReceived": 53,
+            "enteredToEventReceived": 102,
+            "enteredToDwellingShown": 56,
+            "snapshotReceivedToShown": 3,
+            "enteredToBenchSawDwelling": 96
+          }
+        },
+        {
+          "attempt": 2,
+          "sessionId": "S-81ebc9d4",
+          "appVersion": "0.3.0-b8",
+          "schema": "airport-hri-lab/session@0.2",
+          "buildCommit": "309d7548e0ec7cbc45f894550f0f8b5813772517",
+          "buildTreeClean": true,
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off"
+          },
+          "closed": {
+            "outcome": "success_independent",
+            "errors": 0,
+            "helps": 0,
+            "timeOnTaskMs": 43550,
+            "lastGuideRequestedFor": "ZM2041",
+            "t_elapsed": 91200
+          },
+          "passengerEnteredZoneWall": 1796825682468,
+          "zoneSnapshotSentAt": 1796825682502,
+          "zoneSnapshotReceivedAt": 1796825682504,
+          "zoneEventReceivedAt": 1796825682569,
+          "dwellingShownAt": 1796825682507,
+          "benchFirstInZoneAt": 1796825682564,
+          "benchFirstDwellingSeenAt": 1796825682564,
+          "zoneSamples": 25,
+          "deltaMs": {
+            "enteredToSnapshotReceived": 36,
+            "enteredToEventReceived": 101,
+            "enteredToDwellingShown": 39,
+            "snapshotReceivedToShown": 3,
+            "enteredToBenchSawDwelling": 96
+          }
+        }
+      ]
+    },
+    {
+      "config": "1920x1080 @ DPR 1",
+      "run": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "dpr": 1,
+      "passengerRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "researcherRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "passengerVisible": "visible",
+      "researcherVisible": "visible",
+      "passengerRender": {
+        "calls": 36,
+        "triangles": 39740,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 26,
+        "bufferWidth": 1920,
+        "bufferHeight": 1080,
+        "pixelRatio": 1,
+        "robot": {
+          "model": "ConceptB-Companero",
+          "look": "guiding",
+          "front": {
+            "title": "Vamos a los mostradores 796–799",
+            "big": null,
+            "sub": "Pulsa «Detener» en la pantalla",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "rear": {
+            "title": "Sígueme",
+            "big": "ZM",
+            "sub": "Mostradores 796–799",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "flag": "ZM"
+        },
+        "hasCheckin": true
+      },
+      "researcherRender": {
+        "calls": 47,
+        "triangles": 16742,
+        "lines": 0,
+        "geometries": 48,
+        "textures": 25,
+        "bufferWidth": 560,
+        "bufferHeight": 760,
+        "pixelRatio": 1,
+        "robot": {
+          "model": "ConceptB-Companero",
+          "look": "guiding",
+          "front": {
+            "title": "Vamos a los mostradores 796–799",
+            "big": null,
+            "sub": "Pulsa «Detener» en la pantalla",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "rear": {
+            "title": "Sígueme",
+            "big": "ZM",
+            "sub": "Mostradores 796–799",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "flag": "ZM"
+        },
+        "hasCheckin": true
+      },
+      "jsHeapMB": 51.1,
+      "passenger": {
+        "frames": 7200,
+        "seconds": 120.1,
+        "avgFps": 60,
+        "p50Ms": 16.7,
+        "p95Ms": 17.6,
+        "p99Ms": 17.7,
+        "maxMs": 50.2,
+        "over33msPct": 0.03,
+        "over50msPct": 0.01
+      },
+      "researcher": {
+        "frames": 7201,
+        "seconds": 120.1,
+        "avgFps": 60,
+        "p50Ms": 16.7,
+        "p95Ms": 17.6,
+        "p99Ms": 17.7,
+        "maxMs": 65.9,
+        "over33msPct": 0.03,
+        "over50msPct": 0.01
+      },
+      "script": [
+        "attempt 1: closed at 43.9 s",
+        "export click at 43.9 s",
+        "download done at 44.0 s",
+        "attempt 1: researcher showed the 3 s dwell 5 ms after zone entry; bench saw it yes (26 samples); exported appVersion 0.3.0-b8, build 309d7548e0ec (tree clean: true), conditions {\"following\":\"fixed\",\"collisions\":\"off\"}; closed success_independent (errors 0, helps 0)",
+        "reset click at 44.5 s",
+        "attempt 2: closed at 88.2 s",
+        "export click at 88.2 s",
+        "download done at 88.3 s",
+        "attempt 2: researcher showed the 3 s dwell 71 ms after zone entry; bench saw it yes (26 samples); exported appVersion 0.3.0-b8, build 309d7548e0ec (tree clean: true), conditions {\"following\":\"fixed\",\"collisions\":\"off\"}; closed success_independent (errors 0, helps 0)",
+        "reset click at 88.4 s",
+        "attempt 3: timeout at 120.1 s"
+      ],
+      "slowFramesOver50ms": {
+        "passenger": [
+          {
+            "atS": 38.89,
+            "ms": 50.2
+          }
+        ],
+        "researcher": [
+          {
+            "atS": 38.89,
+            "ms": 65.9
+          }
+        ]
+      },
+      "dwellChecks": [
+        {
+          "attempt": 1,
+          "sessionId": "S-fd7c5303",
+          "appVersion": "0.3.0-b8",
+          "schema": "airport-hri-lab/session@0.2",
+          "buildCommit": "309d7548e0ec7cbc45f894550f0f8b5813772517",
+          "buildTreeClean": true,
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off"
+          },
+          "closed": {
+            "outcome": "success_independent",
+            "errors": 0,
+            "helps": 0,
+            "timeOnTaskMs": 43700,
+            "lastGuideRequestedFor": "ZM2041",
+            "t_elapsed": 47300
+          },
+          "passengerEnteredZoneWall": 1796825765453,
+          "zoneSnapshotSentAt": 1796825765454,
+          "zoneSnapshotReceivedAt": 1796825765455,
+          "zoneEventReceivedAt": 1796825765554,
+          "dwellingShownAt": 1796825765458,
+          "benchFirstInZoneAt": 1796825765502,
+          "benchFirstDwellingSeenAt": 1796825765508,
+          "zoneSamples": 26,
+          "deltaMs": {
+            "enteredToSnapshotReceived": 2,
+            "enteredToEventReceived": 101,
+            "enteredToDwellingShown": 5,
+            "snapshotReceivedToShown": 3,
+            "enteredToBenchSawDwelling": 55
+          }
+        },
+        {
+          "attempt": 2,
+          "sessionId": "S-fd7c5303",
+          "appVersion": "0.3.0-b8",
+          "schema": "airport-hri-lab/session@0.2",
+          "buildCommit": "309d7548e0ec7cbc45f894550f0f8b5813772517",
+          "buildTreeClean": true,
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off"
+          },
+          "closed": {
+            "outcome": "success_independent",
+            "errors": 0,
+            "helps": 0,
+            "timeOnTaskMs": 43600,
+            "lastGuideRequestedFor": "ZM2041",
+            "t_elapsed": 91650
+          },
+          "passengerEnteredZoneWall": 1796825809803,
+          "zoneSnapshotSentAt": 1796825809870,
+          "zoneSnapshotReceivedAt": 1796825809872,
+          "zoneEventReceivedAt": 1796825809905,
+          "dwellingShownAt": 1796825809874,
+          "benchFirstInZoneAt": 1796825809831,
+          "benchFirstDwellingSeenAt": 1796825809948,
+          "zoneSamples": 26,
+          "deltaMs": {
+            "enteredToSnapshotReceived": 69,
+            "enteredToEventReceived": 102,
+            "enteredToDwellingShown": 71,
+            "snapshotReceivedToShown": 2,
+            "enteredToBenchSawDwelling": 145
+          }
+        }
+      ]
+    },
+    {
+      "config": "nativa 1440x932 @ DPR 2 (2880x1864 px)",
+      "run": 1,
+      "viewport": {
+        "width": 1440,
+        "height": 932
+      },
+      "dpr": 2,
+      "passengerRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "researcherRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "passengerVisible": "visible",
+      "researcherVisible": "visible",
+      "passengerRender": {
+        "calls": 36,
+        "triangles": 39740,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 25,
+        "bufferWidth": 2880,
+        "bufferHeight": 1864,
+        "pixelRatio": 2,
+        "robot": {
+          "model": "ConceptB-Companero",
+          "look": "guiding",
+          "front": {
+            "title": "Vamos a los mostradores 796–799",
+            "big": null,
+            "sub": "Pulsa «Detener» en la pantalla",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "rear": {
+            "title": "Sígueme",
+            "big": "ZM",
+            "sub": "Mostradores 796–799",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "flag": "ZM"
+        },
+        "hasCheckin": true
+      },
+      "researcherRender": {
+        "calls": 47,
+        "triangles": 16742,
+        "lines": 0,
+        "geometries": 48,
+        "textures": 25,
+        "bufferWidth": 1120,
+        "bufferHeight": 1520,
+        "pixelRatio": 2,
+        "robot": {
+          "model": "ConceptB-Companero",
+          "look": "guiding",
+          "front": {
+            "title": "Vamos a los mostradores 796–799",
+            "big": null,
+            "sub": "Pulsa «Detener» en la pantalla",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "rear": {
+            "title": "Sígueme",
+            "big": "ZM",
+            "sub": "Mostradores 796–799",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "flag": "ZM"
+        },
+        "hasCheckin": true
+      },
+      "jsHeapMB": 43.8,
+      "passenger": {
+        "frames": 7191,
+        "seconds": 120.1,
+        "avgFps": 59.9,
+        "p50Ms": 16.7,
+        "p95Ms": 17.6,
+        "p99Ms": 17.7,
+        "maxMs": 100.4,
+        "over33msPct": 0.06,
+        "over50msPct": 0.04
+      },
+      "researcher": {
+        "frames": 7193,
+        "seconds": 120.1,
+        "avgFps": 59.9,
+        "p50Ms": 16.7,
+        "p95Ms": 17.6,
+        "p99Ms": 17.7,
+        "maxMs": 100.3,
+        "over33msPct": 0.04,
+        "over50msPct": 0.04
+      },
+      "script": [
+        "attempt 1: closed at 44.2 s",
+        "export click at 44.2 s",
+        "download done at 44.4 s",
+        "attempt 1: researcher showed the 3 s dwell 86 ms after zone entry; bench saw it yes (26 samples); exported appVersion 0.3.0-b8, build 309d7548e0ec (tree clean: true), conditions {\"following\":\"fixed\",\"collisions\":\"off\"}; closed success_independent (errors 0, helps 0)",
+        "reset click at 44.9 s",
+        "attempt 2: closed at 88.4 s",
+        "export click at 88.4 s",
+        "download done at 88.5 s",
+        "attempt 2: researcher showed the 3 s dwell 53 ms after zone entry; bench saw it yes (26 samples); exported appVersion 0.3.0-b8, build 309d7548e0ec (tree clean: true), conditions {\"following\":\"fixed\",\"collisions\":\"off\"}; closed success_independent (errors 0, helps 0)",
+        "reset click at 88.6 s",
+        "attempt 3: timeout at 120.1 s"
+      ],
+      "slowFramesOver50ms": {
+        "passenger": [
+          {
+            "atS": 0.29,
+            "ms": 83.2
+          },
+          {
+            "atS": 0.54,
+            "ms": 100.4
+          },
+          {
+            "atS": 39.19,
+            "ms": 50.6
+          }
+        ],
+        "researcher": [
+          {
+            "atS": 0.27,
+            "ms": 83.3
+          },
+          {
+            "atS": 0.52,
+            "ms": 100.3
+          },
+          {
+            "atS": 39.17,
+            "ms": 50.6
+          }
+        ]
+      },
+      "dwellChecks": [
+        {
+          "attempt": 1,
+          "sessionId": "S-640f8fb0",
+          "appVersion": "0.3.0-b8",
+          "schema": "airport-hri-lab/session@0.2",
+          "buildCommit": "309d7548e0ec7cbc45f894550f0f8b5813772517",
+          "buildTreeClean": true,
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off"
+          },
+          "closed": {
+            "outcome": "success_independent",
+            "errors": 0,
+            "helps": 0,
+            "timeOnTaskMs": 43900,
+            "lastGuideRequestedFor": "ZM2041",
+            "t_elapsed": 47750
+          },
+          "passengerEnteredZoneWall": 1796825893105,
+          "zoneSnapshotSentAt": 1796825893188,
+          "zoneSnapshotReceivedAt": 1796825893190,
+          "zoneEventReceivedAt": 1796825893220,
+          "dwellingShownAt": 1796825893191,
+          "benchFirstInZoneAt": 1796825893163,
+          "benchFirstDwellingSeenAt": 1796825893287,
+          "zoneSamples": 26,
+          "deltaMs": {
+            "enteredToSnapshotReceived": 85,
+            "enteredToEventReceived": 115,
+            "enteredToDwellingShown": 86,
+            "snapshotReceivedToShown": 1,
+            "enteredToBenchSawDwelling": 182
+          }
+        },
+        {
+          "attempt": 2,
+          "sessionId": "S-640f8fb0",
+          "appVersion": "0.3.0-b8",
+          "schema": "airport-hri-lab/session@0.2",
+          "buildCommit": "309d7548e0ec7cbc45f894550f0f8b5813772517",
+          "buildTreeClean": true,
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off"
+          },
+          "closed": {
+            "outcome": "success_independent",
+            "errors": 0,
+            "helps": 0,
+            "timeOnTaskMs": 43500,
+            "lastGuideRequestedFor": "ZM2041",
+            "t_elapsed": 92050
+          },
+          "passengerEnteredZoneWall": 1796825937406,
+          "zoneSnapshotSentAt": 1796825937456,
+          "zoneSnapshotReceivedAt": 1796825937457,
+          "zoneEventReceivedAt": 1796825937507,
+          "dwellingShownAt": 1796825937459,
+          "benchFirstInZoneAt": 1796825937433,
+          "benchFirstDwellingSeenAt": 1796825937550,
+          "zoneSamples": 26,
+          "deltaMs": {
+            "enteredToSnapshotReceived": 51,
+            "enteredToEventReceived": 101,
+            "enteredToDwellingShown": 53,
+            "snapshotReceivedToShown": 2,
+            "enteredToBenchSawDwelling": 144
+          }
+        }
+      ]
+    },
+    {
+      "config": "nativa 1440x932 @ DPR 2 (2880x1864 px)",
+      "run": 2,
+      "viewport": {
+        "width": 1440,
+        "height": 932
+      },
+      "dpr": 2,
+      "passengerRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "researcherRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "passengerVisible": "visible",
+      "researcherVisible": "visible",
+      "passengerRender": {
+        "calls": 36,
+        "triangles": 39740,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 26,
+        "bufferWidth": 2880,
+        "bufferHeight": 1864,
+        "pixelRatio": 2,
+        "robot": {
+          "model": "ConceptB-Companero",
+          "look": "guiding",
+          "front": {
+            "title": "Vamos a los mostradores 796–799",
+            "big": null,
+            "sub": "Pulsa «Detener» en la pantalla",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "rear": {
+            "title": "Sígueme",
+            "big": "ZM",
+            "sub": "Mostradores 796–799",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "flag": "ZM"
+        },
+        "hasCheckin": true
+      },
+      "researcherRender": {
+        "calls": 47,
+        "triangles": 16742,
+        "lines": 0,
+        "geometries": 48,
+        "textures": 25,
+        "bufferWidth": 1120,
+        "bufferHeight": 1520,
+        "pixelRatio": 2,
+        "robot": {
+          "model": "ConceptB-Companero",
+          "look": "guiding",
+          "front": {
+            "title": "Vamos a los mostradores 796–799",
+            "big": null,
+            "sub": "Pulsa «Detener» en la pantalla",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "rear": {
+            "title": "Sígueme",
+            "big": "ZM",
+            "sub": "Mostradores 796–799",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "flag": "ZM"
+        },
+        "hasCheckin": true
+      },
+      "jsHeapMB": 56.8,
+      "passenger": {
+        "frames": 7197,
+        "seconds": 120,
+        "avgFps": 60,
+        "p50Ms": 16.7,
+        "p95Ms": 17.6,
+        "p99Ms": 17.7,
+        "maxMs": 49.1,
+        "over33msPct": 0.03,
+        "over50msPct": 0
+      },
+      "researcher": {
+        "frames": 7199,
+        "seconds": 120.1,
+        "avgFps": 60,
+        "p50Ms": 16.7,
+        "p95Ms": 17.6,
+        "p99Ms": 17.7,
+        "maxMs": 49.1,
+        "over33msPct": 0.03,
+        "over50msPct": 0
+      },
+      "script": [
+        "attempt 1: closed at 43.7 s",
+        "export click at 43.7 s",
+        "download done at 43.9 s",
+        "attempt 1: researcher showed the 3 s dwell 7 ms after zone entry; bench saw it yes (26 samples); exported appVersion 0.3.0-b8, build 309d7548e0ec (tree clean: true), conditions {\"following\":\"fixed\",\"collisions\":\"off\"}; closed success_independent (errors 0, helps 0)",
+        "reset click at 44.4 s",
+        "attempt 2: closed at 88.0 s",
+        "export click at 88.0 s",
+        "download done at 88.2 s",
+        "attempt 2: researcher showed the 3 s dwell 55 ms after zone entry; bench saw it yes (25 samples); exported appVersion 0.3.0-b8, build 309d7548e0ec (tree clean: true), conditions {\"following\":\"fixed\",\"collisions\":\"off\"}; closed success_independent (errors 0, helps 0)",
+        "reset click at 88.7 s",
+        "attempt 3: timeout at 120.0 s"
+      ],
+      "slowFramesOver50ms": {
+        "passenger": [],
+        "researcher": []
+      },
+      "dwellChecks": [
+        {
+          "attempt": 1,
+          "sessionId": "S-b4ca5334",
+          "appVersion": "0.3.0-b8",
+          "schema": "airport-hri-lab/session@0.2",
+          "buildCommit": "309d7548e0ec7cbc45f894550f0f8b5813772517",
+          "buildTreeClean": true,
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off"
+          },
+          "closed": {
+            "outcome": "success_independent",
+            "errors": 0,
+            "helps": 0,
+            "timeOnTaskMs": 43650,
+            "lastGuideRequestedFor": "ZM2041",
+            "t_elapsed": 47200
+          },
+          "passengerEnteredZoneWall": 1796826019674,
+          "zoneSnapshotSentAt": 1796826019674,
+          "zoneSnapshotReceivedAt": 1796826019677,
+          "zoneEventReceivedAt": 1796826019774,
+          "dwellingShownAt": 1796826019681,
+          "benchFirstInZoneAt": 1796826019686,
+          "benchFirstDwellingSeenAt": 1796826019693,
+          "zoneSamples": 26,
+          "deltaMs": {
+            "enteredToSnapshotReceived": 3,
+            "enteredToEventReceived": 100,
+            "enteredToDwellingShown": 7,
+            "snapshotReceivedToShown": 4,
+            "enteredToBenchSawDwelling": 19
+          }
+        },
+        {
+          "attempt": 2,
+          "sessionId": "S-b4ca5334",
+          "appVersion": "0.3.0-b8",
+          "schema": "airport-hri-lab/session@0.2",
+          "buildCommit": "309d7548e0ec7cbc45f894550f0f8b5813772517",
+          "buildTreeClean": true,
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off"
+          },
+          "closed": {
+            "outcome": "success_independent",
+            "errors": 0,
+            "helps": 0,
+            "timeOnTaskMs": 43550,
+            "lastGuideRequestedFor": "ZM2041",
+            "t_elapsed": 91550
+          },
+          "passengerEnteredZoneWall": 1796826064024,
+          "zoneSnapshotSentAt": 1796826064074,
+          "zoneSnapshotReceivedAt": 1796826064077,
+          "zoneEventReceivedAt": 1796826064125,
+          "dwellingShownAt": 1796826064079,
+          "benchFirstInZoneAt": 1796826064111,
+          "benchFirstDwellingSeenAt": 1796826064115,
+          "zoneSamples": 25,
+          "deltaMs": {
+            "enteredToSnapshotReceived": 53,
+            "enteredToEventReceived": 101,
+            "enteredToDwellingShown": 55,
+            "snapshotReceivedToShown": 2,
+            "enteredToBenchSawDwelling": 91
+          }
+        }
+      ]
+    }
+  ]
+}

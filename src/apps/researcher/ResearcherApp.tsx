@@ -38,7 +38,7 @@ function MiniMap({ snap, checkin }: { snap: Snapshot | null; checkin?: typeof CH
       {(snap ? snap.destinations.map((d) => ({ id: d.counterId, zoneId: d.waitZone.id, shape: d.waitZone.shape, short: d.short })) : PLAN.waitZones.map((w) => ({ id: w.counterId, zoneId: w.id, shape: w.shape, short: w.counterId.replace('CK-', '') }))).map((z) => z.shape.kind === 'circle' && (
         <g key={z.id} data-testid="map-zone" data-id={z.id} data-zone={z.zoneId} data-target={z.id === target ? 'yes' : 'no'} data-requested={z.id === requested ? 'yes' : 'no'}>
           <circle cx={z.shape.cx * S} cy={z.shape.cy * S} r={z.shape.r * S} fill={z.id === target ? 'rgba(46,157,87,.45)' : 'rgba(47,111,219,.12)'} stroke={z.id === target ? '#2e9d57' : z.id === requested ? '#e0663a' : '#2f6fdb'} strokeWidth={z.id === target || z.id === requested ? 3 : 1} />
-          {z.id === target && <text x={z.shape.cx * S + z.shape.r * S + 3} y={z.shape.cy * S + 4} fontSize="11" fontWeight="700" fill="#2e9d57">{z.short}</text>}
+          {z.id === target && <text x={z.shape.cx * S + z.shape.r * S + 3} y={z.shape.cy * S + 4} fontSize="11" fontWeight="700" fill="#1f7a43">{z.short}</text>}
         </g>
       ))}
       <circle cx={PLAN.start.position.x * S} cy={PLAN.start.position.y * S} r={PLAN.start.radius * S} fill="rgba(224,102,58,.25)" stroke="#e0663a" />
@@ -161,6 +161,7 @@ export function ResearcherApp() {
             <dt>Errores · ayudas</dt><dd>{a.errors} · {a.helps}</dd>
             <dt>Robot</dt><dd data-testid="robot-state">{snap.robot.state} · {snap.robot.speed.toFixed(2)} m/s · quedan {snap.robot.remaining.toFixed(1)} m · pantalla {snap.kiosk}</dd>
             <dt>Condiciones</dt><dd data-testid="conditions" data-following={snap.meta.conditions?.following ?? 'unknown'} data-collisions={snap.meta.conditions?.collisions ?? 'unknown'}>seguimiento {snap.meta.conditions?.following === 'adaptive' ? 'adaptativo' : 'fijo'} · colisiones {snap.meta.conditions?.collisions === 'on' ? 'activadas' : 'desactivadas'}</dd>
+            <dt>Atajos de una tecla</dt><dd data-testid="shortcuts" data-shortcuts={snap.input?.singleKeyShortcuts ?? 'unknown'}>{snap.input?.singleKeyShortcuts === 'off' ? 'desactivados' : snap.input?.singleKeyShortcuts === 'on' ? 'activados' : 'desconocido'}{snap.meta.input && snap.input && snap.meta.input.singleKeyShortcuts !== snap.input.singleKeyShortcuts ? ` (al empezar: ${snap.meta.input.singleKeyShortcuts === 'on' ? 'activados' : 'desactivados'})` : ''}</dd>
             {snap.follow?.mode === 'adaptive' && <><dt>Seguimiento</dt><dd data-testid="follow-status">{snap.robot.state === 'waiting_passenger' ? (snap.follow.recovered ? 'esperando · distancia recuperada, pendiente de «Reanudar»' : `esperando · recuperación ${(snap.follow.recoveryMs / 1000).toFixed(1).replace('.', ',')} s`) : `separación sostenida ${(snap.follow.separationMs / 1000).toFixed(1).replace('.', ',')} s`}</dd></>}
             <dt>Pasajero</dt><dd data-testid="passenger-pos">({snap.passenger.position.x.toFixed(1)}, {snap.passenger.position.y.toFixed(1)}) · zona {snap.passenger.inZoneOf ?? '—'}</dd>
             <dt>Robot ↔ pasajero</dt><dd data-testid="robot-passenger-distance">{snap.distances.robotToPassenger.toFixed(1)} m</dd>

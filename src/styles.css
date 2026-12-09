@@ -1,30 +1,35 @@
-:root { --ink: #1f2b3a; --muted: #5e6872; --blue: #2f6fdb; --line: #d5dbe1; --panel: #ffffff; --bg: #eef1f4; font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: var(--ink); }
+:root { --ink: #1f2b3a; --muted: #5e6872; --blue: #2f6fdb; --line: #d5dbe1; --panel: #ffffff; --bg: #eef1f4; --focus-ring: #0b1626; --focus-halo: #f2c14e; font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: var(--ink); }
 * { box-sizing: border-box; }
 html, body, #root { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
 button { font: inherit; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; font-weight: 600; }
-button:focus-visible { outline: 3px solid #f2c14e; outline-offset: 2px; }
+/* two-colour focus indicator (WCAG 2.4.7, 1.4.11; technique C40): a yellow halo next to the control and a dark ring around it,
+   so one of the two contrasts with any background (white panel, blue button, the 3D scene) — block 8 */
+button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; box-shadow: 0 0 0 3px var(--focus-halo); }
 button.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
 button:disabled { opacity: .45; cursor: default; }
 .app { position: relative; width: 100%; height: 100%; }
 .app.passenger canvas { display: block; }
 .disclaimer { position: absolute; top: 0; left: 0; right: 0; padding: 6px 12px; background: rgba(31,43,58,.88); color: #fff; font-size: 13px; text-align: center; pointer-events: none; }
 .task-strip { position: absolute; top: 40px; left: 16px; padding: 8px 14px; background: rgba(255,255,255,.92); border-radius: 10px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
-.modal { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(31,43,58,.35); }
-.card { background: #fff; border-radius: 16px; padding: 28px 32px; max-width: 520px; box-shadow: 0 12px 40px rgba(0,0,0,.2); }
+.modal { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(31,43,58,.35); z-index: 10; } /* above the robot panel: at narrow widths the panel covered «Empezar» (block 8) */
+.card { background: #fff; border-radius: 16px; padding: 28px 32px; max-width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow-y: auto; box-shadow: 0 12px 40px rgba(0,0,0,.2); }
 .card h1 { font-size: 24px; margin: 6px 0 12px; } .card p { color: var(--muted); line-height: 1.45; }
 .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 700; color: var(--blue) !important; margin: 0; }
-.kiosk { position: absolute; right: 16px; bottom: 16px; width: 330px; background: #fff; border-radius: 18px; padding: 14px 18px 18px; box-shadow: 0 10px 30px rgba(0,0,0,.25); border: 6px solid #2b2f36; }
+.kiosk { position: absolute; right: 16px; bottom: 16px; width: min(330px, calc(100% - 32px)); max-height: calc(100% - 56px); overflow-y: auto; background: #fff; border-radius: 18px; padding: 14px 18px 18px; box-shadow: 0 10px 30px rgba(0,0,0,.25); border: 6px solid #2b2f36; }
+/* the panel takes the focus only programmatically (tabindex -1) after a change of screen: no ring, so no option is highlighted */
+.kiosk:focus, .kiosk:focus-visible { outline: none; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 .kiosk header { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .kiosk h2 { font-size: 22px; margin: 6px 0 12px; min-height: 28px; }
 .kiosk .kiosk-big { font-size: 26px; font-weight: 800; color: var(--blue); margin: 4px 0 10px; }
 .kiosk-list, .kiosk-row { display: flex; gap: 10px; flex-wrap: wrap; } .kiosk-list button { flex: 1 1 120px; font-size: 18px; min-height: 56px; }
 .kiosk-muted { color: var(--muted); }
-.controls-help { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--ink); }
+.controls-help { position: absolute; left: 16px; bottom: 16px; right: calc(min(330px, 100% - 32px) + 32px); display: flex; gap: 8px 10px; align-items: center; align-content: flex-end; flex-wrap: wrap; font-size: 13px; color: var(--ink); } /* right: stops before the robot panel (width min(330px, 100% − 32px) + 16 px margins); extra rows grow upwards (review of PR #17) */
 .controls-help span { background: rgba(255,255,255,.85); padding: 6px 10px; border-radius: 8px; }
+.controls-help .shortcut-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; background: rgba(255,255,255,.85); padding: 4px 10px; border-radius: 8px; cursor: pointer; } .shortcut-toggle input { width: 18px; height: 18px; margin: 0; }
 .observe-badge, .speed-badge { position: absolute; top: 40px; right: 16px; padding: 6px 12px; background: #f2c14e; border-radius: 8px; font-weight: 700; font-size: 13px; }
-.speed-badge { top: 76px; background: #e0663a; color: #fff; }
-.app.researcher { display: grid; grid-template-columns: 1fr 440px; }
-.researcher-3d { position: relative; min-height: 0; }
+.speed-badge { top: 76px; background: #b4441c; color: #fff; } /* darker than #e0663a: white text ≥ 4.5:1 (block 8, 1.4.3) */
+.app.researcher { display: grid; grid-template-columns: minmax(0, 1fr) 440px; } /* minmax(0, …): the 3D canvas must not hold the column open when the window narrows (block 8) */
+.researcher-3d { position: relative; min-height: 0; min-width: 0; overflow: hidden; }
 .researcher-badge { position: absolute; top: 8px; left: 8px; padding: 6px 10px; background: var(--ink); color: #fff; border-radius: 8px; font-size: 12px; }
 .researcher-panel { background: var(--panel); border-left: 1px solid var(--line); padding: 14px 16px; overflow: auto; font-size: 13px; }
 .researcher-panel h2 { font-size: 16px; margin: 8px 0; } .researcher-panel h3 { font-size: 13px; margin: 12px 0 6px; }
@@ -35,7 +40,7 @@ button:disabled { opacity: .45; cursor: default; }
 .meta { color: var(--muted); font-size: 11px; }
 .minimap { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
 .events { list-style: none; padding: 0; margin: 0; font-size: 11px; font-family: ui-monospace, Menlo, monospace; } .events li { padding: 3px 0; border-bottom: 1px solid #f0f2f4; overflow-wrap: anywhere; }
-.actor-participant { color: #c4501f; } .actor-robot { color: #2f6fdb; } .actor-moderator { color: #7a4fb3; } .actor-system { color: #2e9d57; }
+.actor-participant { color: #c4501f; } .actor-robot { color: #2f6fdb; } .actor-moderator { color: #7a4fb3; } .actor-system { color: #1f7a43; } /* was #2e9d57 (3.5:1 on white): ≥ 4.5:1 (block 8, axe color-contrast) */
 .app.blocked { display: grid; place-items: center; background: var(--bg); }
 .session-tag { font-family: ui-monospace, Menlo, monospace; background: #eef1f4; padding: 1px 6px; border-radius: 6px; }
 .notice { background: #e8eef6; border-left: 4px solid var(--blue); padding: 8px 10px; border-radius: 6px; margin: 6px 0; }
@@ -62,7 +67,7 @@ button:disabled { opacity: .45; cursor: default; }
 
 /* boarding card and check-in board (D-028) */
 .boarding-card { border: 2px solid #0d7c86; border-radius: 12px; overflow: hidden; margin: 10px 0 14px; font-size: 14px; }
-.boarding-card .bc-head { color: #fff; display: flex; justify-content: space-between; padding: 8px 12px; } .boarding-card .bc-head span { opacity: .85; font-size: 12px; }
+.boarding-card .bc-head { color: #fff; display: flex; justify-content: space-between; padding: 8px 12px; } .boarding-card .bc-head span { font-size: 12px; } /* no opacity: white on the airline colour ≥ 4.5:1 (block 8, axe color-contrast) */
 .boarding-card .bc-body { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 12px; padding: 10px 12px; }
 .boarding-card .bc-body small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
 .bc-chip { display: inline-block; color: #fff; border-radius: 8px; padding: 2px 8px; margin-right: 8px; font-weight: 700; }
@@ -82,3 +87,33 @@ button:disabled { opacity: .45; cursor: default; }
 }
 @container (max-width: 480px) { .fids tr { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .csv-group { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; } .csv-label { font-size: 12px; color: var(--muted); }
+
+/* inspection view (block 8, F2-2) */
+.app.inspect { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
+.inspect-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 8px 12px; background: #0b1626; color: #fff; font-size: 13px; }
+.inspect-bar a { color: #fff; } .inspect-bar .inspect-cond { opacity: .85; }
+.inspect-bar .inspect-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-left: auto; }
+.inspect-bar button { min-height: 32px; padding: 0 10px; font-size: 13px; }
+.inspect-bar button[aria-pressed="true"] { background: #f2c14e; border-color: #f2c14e; }
+.inspect-stage { position: relative; min-height: 0; overflow: hidden; }
+.inspect-stage.nocolour { filter: grayscale(1); }
+.inspect-index { height: 100%; overflow: auto; padding: 18px 24px; background: #fff; max-width: 980px; }
+.inspect-index h1 { font-size: 22px; } .inspect-index h2 { font-size: 16px; margin: 18px 0 6px; }
+.inspect-index li { margin: 4px 0; } .inspect-index .inspect-cond { color: var(--muted); font-size: 12px; }
+.inspect-index a { color: #1d4fa8; font-weight: 600; }
+/* narrow viewports (block 8, WCAG 1.4.10 at 320 CSS px): the panels stay inside the view and scroll inside themselves */
+.hud { position: absolute; inset: 0; pointer-events: none; } .hud > * { pointer-events: auto; }
+@media (max-width: 640px) {
+  .disclaimer { font-size: 12px; z-index: 5; background: #1f2b3a; } /* the scrolling column passes under an opaque bar */
+  .hud { display: flex; flex-direction: column; gap: 8px; padding: 50px 16px 16px; overflow-y: auto; pointer-events: auto; }
+  .hud > .task-strip, .hud > .controls-help, .hud > .kiosk { position: static; width: auto; max-height: none; flex: none; }
+  .hud > .kiosk { margin-top: auto; }
+  .task-strip { font-size: 13px; }
+  .kiosk h2 { font-size: 18px; } .kiosk .kiosk-big { font-size: 22px; }
+  .card { padding: 18px 18px; }
+  .boarding-card .bc-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app.researcher { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 40%) minmax(0, 60%); }
+  .researcher-panel { min-width: 0; }
+  .mod-buttons button { flex: 1 1 auto; }
+  .researcher-panel { border-left: 0; border-top: 1px solid var(--line); }
+}
