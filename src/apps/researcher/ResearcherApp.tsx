@@ -38,7 +38,7 @@ function MiniMap({ snap, checkin }: { snap: Snapshot | null; checkin?: typeof CH
       {(snap ? snap.destinations.map((d) => ({ id: d.counterId, zoneId: d.waitZone.id, shape: d.waitZone.shape, short: d.short })) : PLAN.waitZones.map((w) => ({ id: w.counterId, zoneId: w.id, shape: w.shape, short: w.counterId.replace('CK-', '') }))).map((z) => z.shape.kind === 'circle' && (
         <g key={z.id} data-testid="map-zone" data-id={z.id} data-zone={z.zoneId} data-target={z.id === target ? 'yes' : 'no'} data-requested={z.id === requested ? 'yes' : 'no'}>
           <circle cx={z.shape.cx * S} cy={z.shape.cy * S} r={z.shape.r * S} fill={z.id === target ? 'rgba(46,157,87,.45)' : 'rgba(47,111,219,.12)'} stroke={z.id === target ? '#2e9d57' : z.id === requested ? '#e0663a' : '#2f6fdb'} strokeWidth={z.id === target || z.id === requested ? 3 : 1} />
-          {z.id === target && <text x={z.shape.cx * S + z.shape.r * S + 3} y={z.shape.cy * S + 4} fontSize="11" fontWeight="700" fill="#2e9d57">{z.short}</text>}
+          {z.id === target && <text x={z.shape.cx * S + z.shape.r * S + 3} y={z.shape.cy * S + 4} fontSize="11" fontWeight="700" fill="#1f7a43">{z.short}</text>}
         </g>
       ))}
       <circle cx={PLAN.start.position.x * S} cy={PLAN.start.position.y * S} r={PLAN.start.radius * S} fill="rgba(224,102,58,.25)" stroke="#e0663a" />
