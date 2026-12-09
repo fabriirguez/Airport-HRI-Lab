@@ -152,7 +152,22 @@ axe-core solo cubre la parte automatizable: un análisis sin infracciones **no a
 - La vista de propuestas de robot.
 
 ### 4.1 Resultados «incompletos» de axe-core
-<<AXE>>
+En la ejecución final (`834d7a4`, 40 análisis), axe-core dejó **38 resultados «incompletos», que agrupan 117 nodos**, todos de la regla `color-contrast`. En la entrega anterior eran 38 resultados con 126 nodos; la diferencia viene de los cambios de la tarjeta y de los controles.
+- **Motivo:** axe no pudo determinar el color de fondo:
+  - en 75 nodos, porque detrás está el lienzo 3D («contains an image node»);
+  - en 42, porque otra capa se superpone («overlapped by another element»).
+- **Comprobación manual que cubre cada grupo:** el fondo más desfavorable posible de la escena (negro bajo las capas claras, blanco bajo las oscuras), mezclado con la opacidad de cada capa:
+
+| Nodos | Elemento | Comprobación manual | Contraste |
+|---|---|---|---|
+| 37 | Aviso superior `.disclaimer` (blanco sobre `#1f2b3a` al 88 %; opaco en pantallas estrechas) | Peor caso: escena blanca debajo | 9,9:1 |
+| 30 | Tira de la tarea `.task-strip` (tinta `#1f2b3a` sobre blanco al 92 %) | Peor caso: escena negra debajo | 12,0:1 |
+| 36 | Ayudas de control `.controls-help > span` (tinta sobre blanco al 85 %) | Peor caso: escena negra debajo | 10,2:1 |
+| 12 | Casilla «Atajos de una tecla» (`label`, mismo fondo que las ayudas) | Peor caso: escena negra debajo | 10,2:1 |
+| 2 | Textos del mapa 2D del investigador (`svg text`) | Color de fondo del mapa `#f6f7f8` | «START-1» 19,6:1. La etiqueta del destino, verde `#2e9d57`, daba **3,22:1**: **corregida** a `#1f7a43`, 4,99:1 |
+
+- La etiqueta del chip de vuelo de la tira (blanco sobre el color de la compañía) da 4,95:1 con el color más claro, `#0d7c86`.
+- Con estas comprobaciones, **ningún nodo incompleto queda sin cubrir**. El único fallo encontrado ha sido la etiqueta del mapa, ya corregida.
 
 ### 4.2 Lectores de pantalla y VoiceOver
 **Qué se ha comprobado** (`tests/e2e/screenreader.spec.ts`, A/B con seguimiento adaptativo):
@@ -173,7 +188,7 @@ axe-core solo cubre la parte automatizable: un análisis sin infracciones **no a
   - de nuevo «Te has quedado atrás…» al retirarse la recuperación, y otra vez «Ya estás cerca…»;
   - la llegada del robot;
   - «Has llegado ✓ Mostrador A».
-- La distancia restante no se anuncia, para no saturar. El recorrido produjo <<NANN>> anuncios en total.
+- La distancia restante no se anuncia, para no saturar. El recorrido produjo 14 contenidos distintos de la región de estado, incluido el inicial.
 - **«Reanudar»:** su disponibilidad cambia sin que cambie el título («Te espero aquí.»). En `9266fc0` no se anunciaba, porque la región viva era solo el título. Ahora el mensaje forma parte de la región y el cambio se anuncia una vez.
 
 **VoiceOver no se ha ejecutado.**
@@ -214,7 +229,35 @@ axe-core solo cubre la parte automatizable: un análisis sin infracciones **no a
 - Capturas: `docs/screenshots/st-01.png` … `st-23.png` (hoja de inspección) y `st-10-sin-color.png`, `st-12-sin-color.png`, `st-15-sin-color.png`.
 
 ## 6. Pruebas, commit medido y ensayo
-<<RESULTS>>
+**Commits medidos:**
+- **`834d7a4`** (árbol limpio): todas las correcciones de la revisión.
+- **`a229608`**: cambia solo el color de la etiqueta del destino en el mapa del investigador (§4.1).
+
+| Comando | Commit | Resultado |
+|---|---|---|
+| `npm run typecheck` | ambos | Sin errores |
+| `npm test` | ambos | **200/200**: 192 anteriores y 8 de `block8.review.test.ts` |
+| `npm run e2e` completa | `834d7a4` | **84/84** en una ejecución (17,0 min, sistema con carga media de 3,7 al empezar) |
+| Specs que dibujan la vista del investigador: `checkin`, `researcher-m7`, `reflow`, `mission` | `a229608` | **29/29** |
+| axe-core | `834d7a4` | 40 análisis, **0 infracciones**; 38 resultados incompletos con 117 nodos (§4.1) |
+| Contraste renderizado de la pantalla del robot | `834d7a4` | 6/6 (§9.4) |
+
+**Commit y condiciones en los JSON exportados** (`834d7a4`):
+
+| Recorrido | `meta.build.commit` | `treeClean` | `meta.conditions` | `meta.input` |
+|---|---|---|---|---|
+| R1 (A/B, teclado) | `834d7a4…` | sí | fijo / sin colisiones | atajos activados |
+| R3 (facturación, JSON descargado por teclado) | `834d7a4…` | sí | adaptativo / colisiones | atajos activados |
+| Atajos (`shortcuts.spec.ts`) | `834d7a4…` | sí | fijo / sin colisiones | `off` al empezar, o `on` con dos cambios registrados |
+
+**Ejecuciones descartadas:**
+- Una ejecución completa nocturna sobre `64595eb` dio 56/84. El reloj del sistema saltó de 01:15 a 10:23, así que el equipo se suspendió durante la ejecución, y casi todos los fallos fueron tiempos agotados de 15 a 30 minutos.
+- Los fallos rápidos, de pocos segundos, sí eran reales: las pruebas antiguas buscan el diálogo de la tarea por el nombre «Tarea», que el cambio a `aria-labelledby` había quitado. Corregido en `834d7a4`.
+- Una repetición parcial posterior, con carga media de 12 y batería, agotó el tiempo en dos pruebas que después pasaron.
+- **La causa de esos tiempos agotados no está aislada:** coinciden con la suspensión y con la carga.
+
+**Ensayo de dos minutos:** pendiente de hacerse con el equipo conectado a la corriente (ver la actualización al final de esta sección).
+
 
 **Entrega anterior** (`c3346df`, revisada por Work en `9266fc0`):
 - **Pruebas:** 192/192 unitarias y 72/72 E2E.
