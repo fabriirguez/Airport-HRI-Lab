@@ -436,5 +436,5 @@ No quedan preguntas abiertas en este bloque.
 - VoiceOver: pendiente de comprobación manual de Fabricio antes de la defensa (§4.2).
 - Resultados del ensayo con sus condiciones explícitas: §6.
 
-**Pruebas de esta ronda:** <<R8>>
+**Pruebas de esta ronda** (`90d3769`, árbol limpio): `npm run typecheck` sin errores; `npm test` 200/200; `npm run e2e` **97/97** en una ejecución completa (19,4 min), con las 13 de `layout.spec.ts`. Los JSON de los recorridos por teclado llevan `90d3769` y sus condiciones: fijo / sin colisiones (R1) y adaptativo / colisiones (R3).
 
