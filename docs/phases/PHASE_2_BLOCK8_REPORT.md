@@ -1,6 +1,6 @@
 # Bloque 8 — Recorrido por teclado, revisión de accesibilidad acotada, catálogo de estados y modo de inspección (D-032)
 
-Fecha: 2026-12-08/09 · Estado: **corregido tras la revisión de Work de `9266fc0` (§9); entregado para nueva revisión** · Rama `fase2/b8-teclado-accesibilidad` desde `f8b3ee5` (PR #16 fusionada) · PR independiente, abierta.
+Fecha: 2026-12-08/09 · Estado: **corregido tras las revisiones de Work de `9266fc0` (§9) y de la PR #17 (§9.8); PR abierta para cerrar la revisión** · Rama `fase2/b8-teclado-accesibilidad` desde `f8b3ee5` (PR #16 fusionada) · PR independiente, abierta.
 
 **Versiones.** La versión académica sigue siendo **`8a91a40`** (`appVersion` `0.2.2-b2`, plano v2, misión A/B con guiado fijo). Este bloque no la modifica. Todos los resultados de este informe corresponden al código nuevo, identificado por el commit del build (§6), y se guardan en archivos propios: capturas `b8-*` y `st-*`, resultados de axe en `test-results/a11y/` las comprobaciones funcionales del ensayo y las mediciones de rendimiento en archivos separados: `bench/results/…-b8-functional.json` y `…-b8-perf-ab.json` / `…-b8-perf-checkin.json` (§6). Desde la revisión, las sesiones nuevas llevan además la etiqueta `appVersion` `0.3.0-b8`, aprobada por Work.
 
@@ -103,7 +103,7 @@ axe-core solo cubre la parte automatizable: un análisis sin infracciones **no a
 | 1.4.10 Reflujo (AA) | 320 × 568 y 320 × 256 en A/B y facturación. Investigador con una sesión real, abierto a 320 px y estrechado desde 1280 px | Se cumple en los paneles, sin desplazamiento horizontal ni solapamientos. **Corregido en la revisión:** el panel del investigador medía 840 px tras estrechar la ventana (§9.2). La escena 3D necesita una disposición bidimensional (excepción del criterio) |
 | 1.4.11 Contraste no textual (AA) | Cálculo del indicador de foco | Se cumple: halo y anillo 10,8:1 entre sí; anillo 18,2:1 sobre blanco y 3,8:1 sobre el botón azul |
 | 4.1.2 Nombre, función y valor (A) | Reglas de axe-core (nombres de botón, roles de tabla y región, `aria-pressed`) | Sin infracciones automáticas |
-| 4.1.3 Mensajes de estado (AA) | `tests/e2e/screenreader.spec.ts`: árbol de accesibilidad y registro de cada cambio de la región de estado | Se cumple en lo examinado. Desde la revisión también se anuncia que «Reanudar» pasa a estar disponible o deja de estarlo (§9.6). **VoiceOver no se ha ejecutado** (§4.2) |
+| 4.1.3 Mensajes de estado (AA) | `tests/e2e/screenreader.spec.ts`: árbol de accesibilidad y registro de cada cambio de la región de estado | **Región de estado actualizada y verificada automáticamente**, también cuando «Reanudar» pasa a estar disponible o deja de estarlo (§9.6). **Mensaje escuchado con VoiceOver: no comprobado**, pendiente de Fabricio antes de la defensa (§4.2) |
 
 **Contrastes corregidos:**
 
@@ -170,6 +170,13 @@ En la ejecución final (`834d7a4`, 40 análisis), axe-core dejó **38 resultados
 - Con estas comprobaciones, **ningún nodo incompleto queda sin cubrir**. El único fallo encontrado ha sido la etiqueta del mapa, ya corregida.
 
 ### 4.2 Lectores de pantalla y VoiceOver
+| Nivel de comprobación | Estado | Cómo |
+|---|---|---|
+| **Región de estado actualizada y verificada automáticamente** | Comprobado | `tests/e2e/screenreader.spec.ts` en la ejecución final. Árbol de accesibilidad de Chrome y registro de cada cambio de la región |
+| **Mensaje escuchado con VoiceOver** | **No comprobado** | Pendiente de una comprobación manual de Fabricio antes de la defensa, con el protocolo de esta sección |
+
+La primera fila no implica la segunda: que la región cambie y esté bien marcada no garantiza que VoiceOver la lea a tiempo, completa o sin interrumpir otra lectura. Este informe **no declara conformidad de accesibilidad**, completa ni parcial, con WCAG 2.2.
+
 **Qué se ha comprobado** (`tests/e2e/screenreader.spec.ts`, A/B con seguimiento adaptativo):
 - El **árbol de accesibilidad** que Chrome expone, en cada paso: tarea, selección, confirmación, espera, recuperación, recuperación retirada y éxito. En macOS, VoiceOver lee de ese árbol a través del sistema.
 - Cada cambio de la **región de estado** del panel, registrado en orden con un `MutationObserver`.
@@ -191,7 +198,7 @@ En la ejecución final (`834d7a4`, 40 análisis), axe-core dejó **38 resultados
 - La distancia restante no se anuncia, para no saturar. El recorrido produjo 14 contenidos distintos de la región de estado, incluido el inicial.
 - **«Reanudar»:** su disponibilidad cambia sin que cambie el título («Te espero aquí.»). En `9266fc0` no se anunciaba, porque la región viva era solo el título. Ahora el mensaje forma parte de la región y el cambio se anuncia una vez.
 
-**VoiceOver no se ha ejecutado.**
+**VoiceOver no se ha ejecutado** (decisión de Work: queda pendiente de una comprobación manual de Fabricio antes de la defensa).
 - Comprobarlo de forma automática exige activar en este Mac el control de VoiceOver por AppleScript y conceder permisos de automatización. Son ajustes del sistema del usuario y piden confirmaciones en pantalla; con la sesión desatendida no he podido hacerlo.
 - La comprobación del árbol y de los anuncios verifica **qué información se ofrece**, no **cómo la dice VoiceOver**.
 - Queda pendiente una sesión manual de unos 10 minutos, con este protocolo:
@@ -258,20 +265,20 @@ En la ejecución final (`834d7a4`, 40 análisis), axe-core dejó **38 resultados
 
 **Mediciones de rendimiento: ensayo de dos minutos con corriente** (2026-12-09, 15:04–15:21):
 - Medido sobre `309d754`, con el mismo código que `a229608`, el árbol limpio y carga media de 3,75 al empezar.
-- Condiciones por defecto (guiado fijo, sin colisiones).
+- **Condiciones: guiado fijo y colisiones desactivadas** (las de por defecto), comprobadas en `meta.conditions` de las 16 sesiones exportadas. Estas medidas **no** valen para el seguimiento adaptativo ni para las colisiones activadas: el ensayo con esas condiciones es el del bloque 7 sobre `75cd71b`.
 - Pasajero e investigador en ventanas separadas, `caffeinate`.
 - Dos ejecuciones de cada configuración en cada escenario.
 
-| Escenario | Configuración | Ejecución | Pasajero: FPS · p95 · máx. | Investigador: FPS · p95 · máx. | Llamadas |
+| Escenario y condiciones | Configuración | Ejecución | Pasajero: FPS · p95 · máx. | Investigador: FPS · p95 · máx. | Llamadas |
 |---|---|---|---|---|---|
-| A/B | 1920 × 1080 · DPR 1 | 1 | 60 · 17,5 ms · 50 ms | 60 · 17,5 ms · 67 ms | 28 / 29 |
-| A/B | 1920 × 1080 · DPR 1 | 2 | 60 · 17,6 ms · 50 ms | 59,9 · 17,6 ms · 67 ms | 28 / 29 |
-| A/B | Nativa · DPR 2 | 1 | 59,8 · 17,6 ms · 133 ms | 59,8 · 17,6 ms · 133 ms | 28 / 29 |
-| A/B | Nativa · DPR 2 | 2 | 60 · 17,6 ms · 33 ms | 60 · 17,6 ms · 33 ms | 28 / 29 |
-| Facturación | 1920 × 1080 · DPR 1 | 1 | 60 · 17,6 ms · 18 ms | 60 · 17,6 ms · 18 ms | 36 / 47 |
-| Facturación | 1920 × 1080 · DPR 1 | 2 | 60 · 17,6 ms · 50 ms | 60 · 17,6 ms · 66 ms | 36 / 47 |
-| Facturación | Nativa · DPR 2 | 1 | 59,9 · 17,6 ms · 100 ms | 59,9 · 17,6 ms · 100 ms | 36 / 47 |
-| Facturación | Nativa · DPR 2 | 2 | 60 · 17,6 ms · 49 ms | 60 · 17,6 ms · 49 ms | 36 / 47 |
+| A/B · guiado fijo · colisiones desactivadas | 1920 × 1080 · DPR 1 | 1 | 60 · 17,5 ms · 50 ms | 60 · 17,5 ms · 67 ms | 28 / 29 |
+| A/B · guiado fijo · colisiones desactivadas | 1920 × 1080 · DPR 1 | 2 | 60 · 17,6 ms · 50 ms | 59,9 · 17,6 ms · 67 ms | 28 / 29 |
+| A/B · guiado fijo · colisiones desactivadas | Nativa · DPR 2 | 1 | 59,8 · 17,6 ms · 133 ms | 59,8 · 17,6 ms · 133 ms | 28 / 29 |
+| A/B · guiado fijo · colisiones desactivadas | Nativa · DPR 2 | 2 | 60 · 17,6 ms · 33 ms | 60 · 17,6 ms · 33 ms | 28 / 29 |
+| Facturación · guiado fijo · colisiones desactivadas | 1920 × 1080 · DPR 1 | 1 | 60 · 17,6 ms · 18 ms | 60 · 17,6 ms · 18 ms | 36 / 47 |
+| Facturación · guiado fijo · colisiones desactivadas | 1920 × 1080 · DPR 1 | 2 | 60 · 17,6 ms · 50 ms | 60 · 17,6 ms · 66 ms | 36 / 47 |
+| Facturación · guiado fijo · colisiones desactivadas | Nativa · DPR 2 | 1 | 59,9 · 17,6 ms · 100 ms | 59,9 · 17,6 ms · 100 ms | 36 / 47 |
+| Facturación · guiado fijo · colisiones desactivadas | Nativa · DPR 2 | 2 | 60 · 17,6 ms · 49 ms | 60 · 17,6 ms · 49 ms | 36 / 47 |
 
 - **M-9 se cumple** en las 16 medidas: p95 entre 17,5 y 17,6 ms.
 - **M-7 también:** 28 / 29 y 36 / 47 llamadas, frente al límite de 60.
@@ -308,10 +315,12 @@ Resueltas en la revisión de `9266fc0`:
 3. Etiqueta `0.3.0-b8` (§9.5).
 4. Comprobación de lector de pantalla incluida en este bloque (§4.2, §9.6).
 
-Nuevas:
-1. **VoiceOver:** ¿ejecuta Fabricio el protocolo de §4.2 (unos 10 minutos), o se acepta como límite la comprobación automática del árbol y de los anuncios?
-2. **Mapeo tonal de las pantallas del robot B** (§9.4): ahora se dibujan sin mapeo tonal, con los colores de diseño. Cambia ligeramente su aspecto en todas las capturas, que son más brillantes y con el blanco puro. ¿Se acepta?
-3. **Sin movimiento antes de «Empezar»** (§9.1): es un cambio de comportamiento menor. Antes se podía caminar detrás de la tarjeta, aunque no tenía efecto en la tarea. ¿Se acepta?
+Resueltas en la revisión de la PR #17:
+1. **VoiceOver:** queda pendiente de una comprobación manual de Fabricio antes de la defensa (§4.2).
+2. **Pantallas del robot B sin mapeo tonal:** aceptado.
+3. **Sin movimiento antes de «Empezar»:** aceptado como regla del protocolo actual (§9.8).
+
+No quedan preguntas abiertas en este bloque.
 
 ## 8. Límites
 - La revisión es acotada (§4) y se apoya en pruebas automáticas y cálculo. No hay pruebas con personas usuarias de tecnologías de apoyo.
@@ -394,4 +403,38 @@ Nuevas:
 ### 9.7 Precisiones del informe
 - **axe:** los «38 elementos incompletos» eran 38 resultados que agrupaban 126 nodos. Lo he comprobado en la copia guardada de la ejecución previa a `c3346df`, con los mismos 40 análisis; los archivos de la ejecución sobre `c3346df` se sobrescribieron después. El detalle de la entrega final está en §4.1.
 - **Cuelgue:** se describe como coincidente con alta carga, con la causa sin aislar (§6).
+
+### 9.8 Revisión de la PR #17
+**Solapamiento de los controles y el panel del robot.**
+- **Problema (Work):** en facturación, a 1280 × 720 y después de «Empezar», el panel del robot tapaba parte de la casilla «Atajos de una tecla…».
+- **Medición:** los controles ocupaban una sola fila desde el borde izquierdo y llegaban por debajo del panel en estos anchos:
+
+| Escenario | Anchos con solapamiento (alto 720 px) |
+|---|---|
+| Facturación | 641, 800, 1.024, 1.280 y 1.440 px |
+| A/B | 641, 800 y 1.024 px |
+
+- Por debajo de 641 px ya se usa la disposición en una columna (§4).
+- **Corrección:** los controles terminan antes del panel. Su borde derecho deja el ancho del panel, `min(330px, 100% − 32px)`, más los márgenes, y lo que no cabe pasa a otra fila que crece hacia arriba.
+- **Prueba** (`tests/e2e/layout.spec.ts`, 13 casos). Para A/B y facturación, a 641, 800, 1.024, 1.280, 1.440 y 1.920 px de ancho y 720 de alto, en la bienvenida y en la lista de destinos, comprueba:
+  - que cada control, la tira de la tarea y el panel del robot están dentro de la ventana;
+  - que no se solapan entre sí;
+  - que en cuatro puntos interiores (a 8 px de cada esquina) y en el centro el elemento visible es el propio elemento.
+  - Hay un caso más a 1.280 × 720 con los atajos desactivados.
+- **Comprobación de la prueba:** con los estilos anteriores fallan 9 de los 13 casos, incluido el de Work («covered … by SECTION.kiosk»). Con la corrección pasan los 13.
+- **Captura:** `docs/screenshots/b8-controles-1280x720-facturacion.png`.
+
+**Regla del protocolo actual: sin movimiento antes de «Empezar».**
+- Aceptada por Work. Mientras la tarjeta de la tarea está abierta, el pasajero no se mueve y no actúan V ni F.
+- Las poses anteriores a `participant.task_accepted` quedan en el punto de salida.
+- Rige desde `0.3.0-b8`.
+- **La referencia académica `8a91a40` no cambia:** en esa versión, y hasta `0.2.3-rehearsal.1`, se podía caminar detrás de la tarjeta, aunque no tenía efecto en la tarea. Los datos de esas versiones se interpretan con su regla.
+- Registrada en D-032, en `docs/DATA_DICTIONARY.md` (poses) y en el README.
+
+**Otras decisiones de Work:**
+- Pantallas del robot B sin mapeo tonal: aceptado.
+- VoiceOver: pendiente de comprobación manual de Fabricio antes de la defensa (§4.2).
+- Resultados del ensayo con sus condiciones explícitas: §6.
+
+**Pruebas de esta ronda:** <<R8>>
 

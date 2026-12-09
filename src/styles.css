@@ -23,7 +23,7 @@ button:disabled { opacity: .45; cursor: default; }
 .kiosk .kiosk-big { font-size: 26px; font-weight: 800; color: var(--blue); margin: 4px 0 10px; }
 .kiosk-list, .kiosk-row { display: flex; gap: 10px; flex-wrap: wrap; } .kiosk-list button { flex: 1 1 120px; font-size: 18px; min-height: 56px; }
 .kiosk-muted { color: var(--muted); }
-.controls-help { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--ink); }
+.controls-help { position: absolute; left: 16px; bottom: 16px; right: calc(min(330px, 100% - 32px) + 32px); display: flex; gap: 8px 10px; align-items: center; align-content: flex-end; flex-wrap: wrap; font-size: 13px; color: var(--ink); } /* right: stops before the robot panel (width min(330px, 100% − 32px) + 16 px margins); extra rows grow upwards (review of PR #17) */
 .controls-help span { background: rgba(255,255,255,.85); padding: 6px 10px; border-radius: 8px; }
 .controls-help .shortcut-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; background: rgba(255,255,255,.85); padding: 4px 10px; border-radius: 8px; cursor: pointer; } .shortcut-toggle input { width: 18px; height: 18px; margin: 0; }
 .observe-badge, .speed-badge { position: absolute; top: 40px; right: 16px; padding: 6px 12px; background: #f2c14e; border-radius: 8px; font-weight: 700; font-size: 13px; }

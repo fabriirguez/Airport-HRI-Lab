@@ -144,6 +144,8 @@ Convenciones:
 | `poses[].passenger.y` | m | Posición del pasajero |
 | `poses[].passenger.h` | rad | Rumbo del pasajero |
 
+**Antes de «Empezar»** (regla del protocolo actual, aceptada por Work en la revisión de la PR #17): desde `appVersion` `0.3.0-b8`, mientras la tarjeta de la tarea está abierta el pasajero no se mueve, y las poses anteriores a `participant.task_accepted` quedan en el punto de salida. En la versión académica `8a91a40` y hasta `0.2.3-rehearsal.1` el pasajero podía caminar detrás de la tarjeta, así que sus poses previas a la aceptación pueden variar.
+
 ### 1.9 Tipos de evento y sus datos
 | Tipo | Datos (`data`) | Cuándo |
 |---|---|---|

@@ -277,4 +277,9 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - **Región de estado del panel:** el título y el mensaje visibles (`role="status"`, `aria-atomic`). Anuncia el cambio de disponibilidad de «Reanudar» y no repite el mensaje. La distancia restante queda fuera.
   - **Etiqueta de versión** `0.3.0-b8` (aprobada por Work). La identidad sigue en `meta.build` y `meta.config`.
   - **Modo de inspección:** vista «Pantalla del robot de cerca» para leer y medir la pantalla frontal.
+- **Revisión de Work sobre la PR #17** (2026-12-09):
+  - **Aceptado:** pantallas del robot B sin mapeo tonal.
+  - **Aceptado como regla del protocolo actual** (desde `0.3.0-b8`): sin movimiento ni atajos antes de «Empezar». La referencia académica `8a91a40` no cambia; allí, y hasta `0.2.3-rehearsal.1`, se podía caminar detrás de la tarjeta.
+  - **Corrección:** los controles terminan antes del panel del robot y crecen hacia arriba. A 1280 × 720 en facturación, el panel tapaba la casilla de atajos. Prueba de visibilidad completa entre 641 y 1920 px.
+  - **VoiceOver:** pendiente de una comprobación manual de Fabricio antes de la defensa. Se distingue «región de estado actualizada y verificada automáticamente» de «mensaje escuchado con VoiceOver», y no se declara conformidad de accesibilidad.
 
