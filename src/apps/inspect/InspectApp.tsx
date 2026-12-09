@@ -46,7 +46,7 @@ function StateView({ entry }: { entry: CatalogueEntry }) {
   }, [sim, entry]);
   const i = CATALOGUE.indexOf(entry), prev = CATALOGUE[i - 1], next = CATALOGUE[i + 1];
   const scenario = SCENARIOS[entry.scenario]!;
-  const toggleCamera = () => useMissionUi.getState().setCamera(camera === 'firstPerson' ? 'observeRobot' : 'firstPerson');
+  const toggleCamera = () => useMissionUi.getState().setCamera(camera === 'observeRobot' ? 'firstPerson' : 'observeRobot');
   return (
     <div className="app inspect">
       <nav className="inspect-bar" aria-label="Modo de inspección" data-testid="inspect-bar" data-state={entry.id} data-robot={snap?.robot.state ?? ''} data-kiosk={snap?.kiosk ?? ''}>
@@ -57,6 +57,7 @@ function StateView({ entry }: { entry: CatalogueEntry }) {
           <a href="?view=inspect">Índice</a>
           {next ? <a href={href(next.id)} data-testid="inspect-next">{next.id} →</a> : null}
           {sim && <button onClick={toggleCamera} data-testid="inspect-camera">{camera === 'firstPerson' ? 'Observar al robot' : 'Vista del pasajero'}</button>}
+          {sim && <button onClick={() => useMissionUi.getState().setCamera(camera === 'robotScreen' ? 'firstPerson' : 'robotScreen')} aria-pressed={camera === 'robotScreen'} data-testid="inspect-screen">Pantalla del robot de cerca</button>}
           <button onClick={() => setNoColour((v) => !v)} aria-pressed={noColour} data-testid="inspect-nocolour">Ver sin color</button>
         </span>
       </nav>
@@ -73,9 +74,9 @@ function StateView({ entry }: { entry: CatalogueEntry }) {
           </Canvas>
           <div className="disclaimer" role="note">Prototipo académico · escenario hipotético T4-P2 · no es la interfaz real del robot de Incheon</div>
           <div className="hud">
-            <TaskCard sim={sim} scenario={scenario} taskId={sim.attempt().taskId ?? scenario.tasks[0]!.id} participant="INSPECCION" act={() => {}} />
-            {scenario.checkinId && <FidsPanel open={Boolean(entry.ui?.board)} near={boardReadable(sim)} />}
-            <Kiosk run={() => {}} manageFocus={false} />
+            <TaskCard sim={sim} scenario={scenario} taskId={sim.attempt().taskId ?? scenario.tasks[0]!.id} participant="INSPECCION" act={() => {}} trap={false} />
+            {scenario.checkinId && <FidsPanel open={Boolean(entry.ui?.board)} near={boardReadable(sim)} inert={snap?.attempt.status === 'not_started'} />}
+            <Kiosk run={() => {}} manageFocus={false} inert={snap?.attempt.status === 'not_started'} />
           </div>
           {camera === 'observeRobot' && <div className="observe-badge">Observando al robot · tu posición no cambia</div>}
         </>}

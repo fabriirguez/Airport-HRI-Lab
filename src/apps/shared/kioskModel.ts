@@ -5,7 +5,9 @@ import type { Snapshot, KioskScreen } from '../../sim/mission/mission.ts';
 import { KIOSK_TITLE, CHOOSE_TITLE, CONFIRM_TITLE, labelOf } from './kioskCopy.ts';
 
 export type KioskAction = 'openDestinations' | 'selectDestination' | 'requestGuide' | 'stopRobot' | 'resumeRobot';
-export interface KioskLine { text: string; style: 'big' | 'place' | 'muted' | 'plain'; testid?: string }
+/** `announce: false` = rendered after the status region and left out of it (the remaining distance changes every 100 ms);
+ *  only the last line of a screen may be `false`, so the visual order does not change */
+export interface KioskLine { text: string; style: 'big' | 'place' | 'muted' | 'plain'; testid?: string; announce?: boolean }
 export interface KioskButton { label: string; action: KioskAction; arg?: string; primary?: boolean; testid?: string }
 /** `view` = what the panel is showing: a kiosk screen, or a panel state that is not a screen of the robot's FSM. */
 export type KioskView = KioskScreen | 'success' | 'standby' | 'out_of_range';
@@ -40,7 +42,7 @@ export function kioskModel(snap: Snapshot): KioskModel {
         view: k, title: KIOSK_TITLE.guiding, layout: 'single', buttons: [{ label: 'Detener', action: 'stopRobot' }],
         lines: [{ text: L(req, 'place'), style: 'big' }, snap.robot.state === 'blocked'
           ? { text: 'Hay alguien delante: me detengo hasta que quede libre.', style: 'plain', testid: 'kiosk-blocked' }
-          : { text: `Quedan ${snap.robot.remaining.toFixed(0)} m`, style: 'plain' }],
+          : { text: `Quedan ${snap.robot.remaining.toFixed(0)} m`, style: 'plain', announce: false }],
       };
     case 'paused':
       return { view: k, title: KIOSK_TITLE.paused, lines: [], buttons: [{ label: 'Reanudar', action: 'resumeRobot', primary: true }, change('Cambiar destino')], layout: 'row' };
@@ -52,6 +54,9 @@ export function kioskModel(snap: Snapshot): KioskModel {
         : { view: k, title: KIOSK_TITLE.follow_wait, lines: [{ text: 'Te has quedado atrás. Acércate para continuar.', style: 'plain', testid: 'follow-wait-text' }], buttons: [change('Cambiar destino')], layout: 'row' };
   }
 }
+/** What a screen reader announces when the panel changes (block 8, review of 9266fc0): the title and the screen's message.
+ *  It changes when «Reanudar» becomes available or is withdrawn, although the title stays «Te espero aquí.». */
+export const kioskAnnouncement = (m: KioskModel): string => [m.title, ...m.lines.filter((l) => l.announce !== false).map((l) => l.text)].filter(Boolean).join(' ');
 /** Stable key of what the panel offers: focus is moved only when it changes (not on every distance update). */
 export const kioskFocusKey = (m: KioskModel): string => `${m.view}|${m.buttons.map((b) => `${b.action}:${b.arg ?? ''}`).join(',')}`;
 

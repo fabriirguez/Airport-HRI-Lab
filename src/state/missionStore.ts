@@ -2,7 +2,8 @@
 import { create } from 'zustand';
 import type { Snapshot } from '../sim/mission/mission.ts';
 import type { SimEvent } from '../sim/events/eventLog.ts';
-export type PassengerCamera = 'firstPerson' | 'observeRobot';
+/** 'robotScreen' = close-up of the robot's front screen, only in the inspection view (block 8) */
+export type PassengerCamera = 'firstPerson' | 'observeRobot' | 'robotScreen';
 interface MissionUi { snap: Snapshot | null; events: SimEvent[]; camera: PassengerCamera; setSnap: (s: Snapshot) => void; addEvents: (e: SimEvent[]) => void; setCamera: (c: PassengerCamera) => void; reset: () => void }
 export const useMissionUi = create<MissionUi>((set) => ({
   snap: null, events: [], camera: 'firstPerson',

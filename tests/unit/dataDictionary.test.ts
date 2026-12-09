@@ -25,6 +25,7 @@ const run = (sim: MissionSim, s: number) => { for (let i = 0; i < Math.round(s /
 function richSession(): ExportedSession {
   const sim = new MissionSim(plan, ab, { sessionId: 'S-DICT' }, DEFAULT_MISSION_PARAMS, { wall: () => '2026-12-08T00:00:00.000Z', real: () => 0 });
   sim.acceptTask('T-A'); sim.logCamera('observeRobot'); sim.logCamera('firstPerson'); sim.noteBoard(true); sim.noteBoard(false);
+  sim.setSingleKeyShortcuts(false); sim.setSingleKeyShortcuts(true); // block 8
   sim.noteVisibility(true); sim.noteVisibility(false); sim.noteTimeGap(2000, 2000, false);
   sim.openDestinations(); sim.selectDestination('CK-B'); sim.requestGuide();       // error: wrong destination requested
   run(sim, 2); sim.stopRobot(); sim.resumeRobot(); sim.markHelp('test');

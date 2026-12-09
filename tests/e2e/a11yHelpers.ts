@@ -73,14 +73,15 @@ export async function tabTo(p: Page, name: string | RegExp, max = 12): Promise<s
 }
 
 export const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-export interface AxeSummary { label: string; url: string; violations: Array<{ id: string; nodes: number; targets: string[] }>; incomplete: Array<{ id: string; nodes: number }>; passes: string[] }
+export interface AxeSummary { label: string; url: string; violations: Array<{ id: string; nodes: number; targets: string[] }>; incomplete: Array<{ id: string; nodes: number; items: Array<{ target: string; reason: string }> }>; passes: string[] }
 /** axe-core scan (automated subset only; it cannot establish conformance). Saved under test-results/a11y for the report. */
 export async function axeScan(p: Page, label: string): Promise<AxeSummary> {
   const r = await new AxeBuilder({ page: p }).withTags(WCAG_TAGS).analyze();
   const s: AxeSummary = {
     label, url: p.url(),
     violations: r.violations.map((v) => ({ id: v.id, nodes: v.nodes.length, targets: v.nodes.slice(0, 5).map((n) => n.target.join(' ')) })),
-    incomplete: r.incomplete.map((v) => ({ id: v.id, nodes: v.nodes.length })),
+    // every undecided node with its target and axe's reason, so the report can say which manual check covers it
+    incomplete: r.incomplete.map((v) => ({ id: v.id, nodes: v.nodes.length, items: v.nodes.map((n) => ({ target: n.target.join(' '), reason: [...n.any, ...n.all, ...n.none].map((c) => c.message).join(' | ') })) })),
     passes: r.passes.map((v) => v.id),
   };
   mkdirSync('test-results/a11y', { recursive: true });

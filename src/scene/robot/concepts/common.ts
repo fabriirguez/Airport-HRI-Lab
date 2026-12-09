@@ -20,7 +20,9 @@ export interface ConceptRobot {
  *  `confirming` = letter being confirmed on the FRONT screen (kiosk 'confirm'), null while choosing;
  *  `route` = the active route that the REAR screen, banner, band and floor arc keep showing until «Guíame» replaces it. */
 export interface LookDetail { confirming?: string | null; confirmingPlace?: string | null; place?: string; chooseTitle?: string; confirmTitle?: string; route?: { state: 'paused' | 'waiting' | 'follow_wait'; destination: string; place?: string } | null; recovered?: boolean }
-export interface ScreenSpec { title: string; big?: string; sub?: string; buttons?: string[]; bg: string; fg: string; accent: string; check?: boolean }
+/** `buttonBg`: fill of the on-screen buttons (white text); defaults to `accent`. Block 8: robot B uses a darker coral so that
+ *  white button text reaches 4.5:1 (approved by Work). */
+export interface ScreenSpec { title: string; big?: string; sub?: string; buttons?: string[]; bg: string; fg: string; accent: string; buttonBg?: string; check?: boolean }
 
 const hasDom = typeof document !== 'undefined';
 /** Canvas texture for a robot screen (own UI design, system fonts, offline). Returns null outside the browser (tests). */
@@ -47,7 +49,7 @@ export function screenTexture(spec: ScreenSpec, w = 512, h = 352): THREE.CanvasT
     const n = spec.buttons.length, bw = (w * 0.86) / n - 10;
     spec.buttons.forEach((b, i) => {
       const x = w * 0.07 + i * (bw + 10 + 10 / n);
-      g.fillStyle = spec.accent; roundRect(g, x, h * 0.42, bw, h * 0.32, 18); g.fill();
+      g.fillStyle = spec.buttonBg ?? spec.accent; roundRect(g, x, h * 0.42, bw, h * 0.32, 18); g.fill();
       g.fillStyle = '#ffffff'; g.font = font(700, Math.round(h * 0.09)); wrap(g, b, x + bw / 2, h * 0.58, bw * 0.9, h * 0.1);
     });
   }
@@ -68,7 +70,7 @@ export function setScreen(mesh: THREE.Mesh, spec: ScreenSpec) {
   const t = screenTexture(spec);
   m.map?.dispose(); m.map = t; m.color.set(t ? '#ffffff' : spec.bg); m.needsUpdate = true;
   // what the screen says, readable without a canvas (unit tests, read-only render probe)
-  mesh.userData['screen'] = { title: spec.title, big: spec.big ?? null, sub: spec.sub ?? null, buttons: spec.buttons ?? [] };
+  mesh.userData['screen'] = { title: spec.title, big: spec.big ?? null, sub: spec.sub ?? null, buttons: spec.buttons ?? [], colours: { bg: spec.bg, fg: spec.fg, accent: spec.accent, button: spec.buttonBg ?? spec.accent } };
 }
 export function setLight(mesh: THREE.Mesh, color: string, intensity: number) {
   const m = mesh.material as THREE.MeshStandardMaterial;

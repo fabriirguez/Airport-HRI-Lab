@@ -252,7 +252,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - Los archivos anteriores no registran las condiciones: figuran como `unknown`. Tampoco tienen `exportedAt`: sus intervalos abiertos se informan como `null` en JSON y `unknown` en CSV, nunca como 0 (`docs/DATA_DICTIONARY.md` §4.1).
 - **Consecuencia:** como `params` incluye ahora los dos ajustes, el `paramsHash` de una sesión con guiado fijo y sin colisiones es distinto del de las sesiones del bloque 6, aunque el comportamiento sea el mismo.
 
-## D-032 · 2026-12-08 · propuesta (bloque 8, pendiente de revisión de Work) · Recorrido por teclado, revisión de accesibilidad acotada, catálogo de estados y modo de inspección
+## D-032 · 2026-12-08 · propuesta (bloque 8; corregida tras la revisión de Work de `9266fc0`, pendiente de nueva revisión) · Recorrido por teclado, revisión de accesibilidad acotada, catálogo de estados y modo de inspección
 - **Contexto:** autorización de Work del 2026-12-08 para el bloque 8 (`PLAN_CIERRE.md` §5.3; F2-2, F2-3, F2-8; C01, C02, C03; R10). La versión académica sigue siendo `8a91a40`; los resultados de este bloque se identifican por el commit del build y se guardan aparte.
 - **Panel del pasajero desde un modelo puro** (`src/apps/shared/kioskModel.ts`): título, textos y botones de cada pantalla. Lo usan el componente y el catálogo, así que el catálogo enumera lo que ve el participante. Los textos no cambian.
 - **Foco tras un cambio de pantalla:** si el foco se perdió con los botones anteriores, o ya estaba en el panel, pasa al **panel** (`tabindex="-1"`, sin anillo) y el siguiente Tab llega a su primer botón. No se enfoca un botón porque resaltaría una opción: en T-A, «Mostrador A» es la respuesta correcta y la primera de la lista. Nunca se quita el foco a otro control. Con ratón no hay cambio visible.
@@ -269,4 +269,12 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
 - **Alternativas descartadas:**
   - Enfocar el primer botón de cada pantalla: más rápido con teclado, pero resalta una opción.
   - Un modo de inspección con botones activos: el estado dejaría de ser el catalogado.
+- **Revisión de Work sobre `9266fc0`** (2026-12-09):
+  - **Tarjeta de la tarea como diálogo modal:** `aria-modal`, el foco se queda dentro con Tab y Mayús+Tab, y el resto lleva `inert`. Mientras está abierta no actúan los atajos ni el movimiento; antes se podía caminar detrás de ella (cambio de comportamiento menor).
+  - **Rejilla del investigador:** columnas y filas con `minmax(0, …)`. El lienzo 3D conservaba su ancho anterior al estrechar la ventana o ampliar al 400 %.
+  - **Atajos de una tecla (WCAG 2.1.4):** se pueden desactivar con una casilla o con `?shortcuts=off`; por defecto siguen activados. Mayús + ←/→ es el paso lateral alternativo a Q/E. Registro: `meta.input.singleKeyShortcuts` (valor inicial), evento `participant.shortcuts_changed` y columna CSV `single_key_shortcuts`. Es un ajuste de interfaz: no entra en los hashes. Campo aditivo: el esquema sigue siendo `session@0.2`.
+  - **Pantallas del robot B:** fondo de los botones `#c23f25` (aprobado por Work). Pantallas y etiqueta impresa **sin mapeo tonal**: con el mapeo, el contraste renderizado era 3,75:1; sin él es 5,17:1. Su aspecto pasa a ser el de los colores de diseño.
+  - **Región de estado del panel:** el título y el mensaje visibles (`role="status"`, `aria-atomic`). Anuncia el cambio de disponibilidad de «Reanudar» y no repite el mensaje. La distancia restante queda fuera.
+  - **Etiqueta de versión** `0.3.0-b8` (aprobada por Work). La identidad sigue en `meta.build` y `meta.config`.
+  - **Modo de inspección:** vista «Pantalla del robot de cerca» para leer y medir la pantalla frontal.
 

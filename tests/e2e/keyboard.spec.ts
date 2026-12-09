@@ -158,3 +158,37 @@ test('check-in, adaptive following + collisions: board (F, Esc, button), flight 
   for (const t of ['robot.follow_lost', 'robot.follow_recovered', 'robot.follow_resumed', 'participant.board_consulted']) expect(session.events.map((e) => e.type)).toContain(t);
   console.log(`[keyboard check-in] build ${session.meta.build.commit} (tree clean: ${session.meta.build.treeClean}) conditions ${JSON.stringify(session.meta.conditions)}`);
 });
+
+// Review of 9266fc0: the task card is a modal dialog — Tab and Shift+Tab stay inside it, and the content behind it (controls,
+// robot panel, check-in board) is inert: neither the keyboard focus nor the single-key shortcuts reach it.
+for (const scenario of ['ab', 'facturacion'] as const) {
+  test(`task card (${scenario}): Tab and Shift+Tab stay in the dialog; what is behind it is inert until «Empezar»`, async ({ page }) => {
+    await page.goto(`/?scenario=${scenario}`); await ready(page);
+    const dialog = page.getByTestId('task-dialog');
+    await expect(dialog).toHaveAttribute('aria-modal', 'true');
+    await expectFocusShown(page, 'Empezar');
+    for (const key of ['Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Tab']) {
+      await page.keyboard.press(key);
+      const f = await focusInfo(page);
+      expect(f.name, `${key} → ${JSON.stringify(f)}`).toBe('Empezar');
+    }
+    await expect(page.locator('.controls-help')).toHaveAttribute('inert', '');
+    await expect(page.getByTestId('kiosk')).toHaveAttribute('inert', '');
+    // nothing behind reacts: no camera change, no board, no movement
+    const before = await snapshot(page);
+    for (const k of ['KeyV', 'KeyF']) await page.keyboard.press(k);
+    await page.keyboard.down('KeyW'); await page.waitForTimeout(500); await page.keyboard.up('KeyW');
+    await page.keyboard.down('ArrowUp'); await page.waitForTimeout(300); await page.keyboard.up('ArrowUp');
+    const after = await snapshot(page);
+    expect(after.passenger.position).toEqual(before.passenger.position);
+    await expect(page.getByTestId('camera-toggle')).toHaveText(/Observar al robot/);
+    await expect(page.getByTestId('fids-panel')).toHaveCount(0);
+    const evs = await page.evaluate(() => (window as unknown as { __hri: { exportSession: () => { events: Array<{ type: string }> } } }).__hri.exportSession().events.map((e) => e.type));
+    expect(evs).not.toContain('participant.camera_changed');
+    expect(evs).not.toContain('participant.board_consulted');
+    // after «Empezar» the rest is active again
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.controls-help')).not.toHaveAttribute('inert', '');
+    await tabTo(page, 'Pedir ayuda');
+  });
+}

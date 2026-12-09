@@ -235,7 +235,7 @@ describe('exported session identifies the build', () => {
   it('carries the app version of this build and the unchanged session schema', () => {
     const sim = newSim();
     const s = sim.exportSession();
-    expect(APP_VERSION).toBe('0.2.3-rehearsal.1');
+    expect(APP_VERSION).toBe('0.3.0-b8');
     expect(s.meta.appVersion).toBe(APP_VERSION);
     expect(s.schema).toBe('airport-hri-lab/session@0.2'); // block 6: build and config identity added
   });

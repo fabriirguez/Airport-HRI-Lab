@@ -15,11 +15,13 @@ import { useMissionUi } from '../../state/missionStore.ts';
 import { openChannel, PASSENGER_LOCK, type ChannelMsg } from '../shared/channel.ts';
 import { applyCommand } from '../shared/session.ts';
 import { BUSY_NOTICE } from '../shared/kioskCopy.ts';
-import { kioskModel, kioskFocusKey, runKioskAction, type KioskButton, type KioskLine } from '../shared/kioskModel.ts';
+import { kioskModel, kioskFocusKey, kioskAnnouncement, runKioskAction, type KioskButton, type KioskLine } from '../shared/kioskModel.ts';
 import { robotLookFor, IDLE_LOOK } from '../shared/robotLook.ts';
 import type { SimEvent } from '../../sim/events/eventLog.ts';
 
 const DT = 0.05; // fixed simulation step (s)
+/** single-key shortcuts that the participant can switch off (block 8, WCAG 2.1.4); arrows, Shift+arrows, Tab, Enter, Space and Esc stay */
+const LETTER_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'KeyF', 'KeyV']);
 
 function readUrl() {
   const q = new URLSearchParams(location.search);
@@ -31,7 +33,9 @@ function readUrl() {
   // block 7 (D-031): two independent conditions; defaults keep the historical behaviour (fixed guiding, no collisions)
   const following = q.get('following') === 'adaptive' ? 'adaptive' : 'fixed';
   const collisions = q.get('collisions') === 'on' ? 'on' : 'off';
-  return { speed, scenarioKey, scenario, taskId, following, collisions, participantCode: q.get('participant') ?? 'P-DEMO', sessionType: speed === 1 ? type : ('demo' as SessionType) } as const;
+  // block 8 (WCAG 2.1.4): single-key shortcuts on by default; `shortcuts=off` starts the session with them off
+  const shortcuts = q.get('shortcuts') === 'off' ? 'off' : 'on';
+  return { speed, scenarioKey, scenario, taskId, following, collisions, shortcuts, participantCode: q.get('participant') ?? 'P-DEMO', sessionType: speed === 1 ? type : ('demo' as SessionType) } as const;
 }
 
 const MAX_CATCHUP_S = 600; // longest real-time gap simulated in one update (e.g. laptop sleep); beyond it is logged as capped
@@ -51,10 +55,13 @@ function makeStepper(sim: MissionSim, keys: React.RefObject<Set<string>>, speed:
     const k = keys.current!;
     const on = (...codes: string[]) => (codes.some((c) => k.has(c)) ? 1 : 0);
     const observing = useMissionUi.getState().camera !== 'firstPerson';
-    sim.setPassengerInput(observing || document.hidden ? NO_INPUT : {
+    // block 8: no movement while the task card (modal) is open; Shift+←/→ = side step, the alternative to Q/E
+    const taskCardOpen = sim.attempt().status === 'not_started';
+    const shift = on('ShiftLeft', 'ShiftRight');
+    sim.setPassengerInput(observing || document.hidden || taskCardOpen ? NO_INPUT : {
       forward: on('KeyW', 'ArrowUp') - on('KeyS', 'ArrowDown'),
-      turn: on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft'),
-      strafe: on('KeyE') - on('KeyQ'),
+      turn: on('KeyD') - on('KeyA') + (shift ? 0 : on('ArrowRight') - on('ArrowLeft')),
+      strafe: on('KeyE') - on('KeyQ') + (shift ? on('ArrowRight') - on('ArrowLeft') : 0),
     });
     if (gapMs > GAP_LOG_MS) sim.noteTimeGap(gapMs, real * 1000 * speed, gapMs / 1000 > MAX_CATCHUP_S);
     acc += real * speed;
@@ -76,6 +83,11 @@ export function CameraRig({ sim }: { sim: MissionSim }) {
       const p = sim.passenger.position, h = sim.passenger.heading;
       camera.position.set(p.x, 1.6, p.y); // eye height 1.60 m (assumption D-018)
       camera.lookAt(p.x + Math.cos(h), 1.45, p.y + Math.sin(h));
+    } else if (useMissionUi.getState().camera === 'robotScreen') {
+      // inspection only: 0.55 m in front of the robot's front screen (centre 1.03 m, D-024), looking at it
+      const r = sim.robot.position, h = sim.robot.heading;
+      camera.position.set(r.x + 0.75 * Math.cos(h), 1.03, r.y + 0.75 * Math.sin(h));
+      camera.lookAt(r.x, 1.03, r.y);
     } else {
       const r = sim.robot.position, h = sim.robot.heading;
       target.set(r.x - 4.2 * Math.cos(h), 2.8, r.y - 4.2 * Math.sin(h));
@@ -91,10 +103,10 @@ export function CameraRig({ sim }: { sim: MissionSim }) {
  * new set of buttons and the focus was lost with the old ones (or was already in the panel), the focus moves to the PANEL
  * itself (tabindex -1, no visible ring), so the next Tab reaches its first button. It deliberately does not focus a button:
  * a highlighted first option (e.g. «Mostrador A», the target of T-A) could steer the participant's choice, and mouse users
- * would see a ring they did not ask for. The focus is never taken from another control. The title is a polite live region
- * (4.1.3): a change of screen is announced without moving the reading position.
+ * would see a ring they did not ask for. The focus is never taken from another control. A polite status (4.1.3) carries the
+ * title and the message of the screen, so changes are announced without moving the reading position.
  */
-export function Kiosk({ run, manageFocus = true }: { run: (b: KioskButton) => void; manageFocus?: boolean }) {
+export function Kiosk({ run, manageFocus = true, inert = false }: { run: (b: KioskButton) => void; manageFocus?: boolean; inert?: boolean }) {
   const snap = useMissionUi((s) => s.snap);
   const ref = useRef<HTMLElement>(null);
   const model = snap ? kioskModel(snap) : null;
@@ -110,10 +122,15 @@ export function Kiosk({ run, manageFocus = true }: { run: (b: KioskButton) => vo
   const line = (l: KioskLine, i: number) => <p key={i} className={l.style === 'big' ? 'kiosk-big' : l.style === 'place' ? 'kiosk-place' : l.style === 'muted' ? 'kiosk-muted' : undefined} data-testid={l.testid}>{l.text}</p>;
   const button = (b: KioskButton) => <button key={`${b.action}:${b.arg ?? b.label}`} className={b.primary ? 'primary' : undefined} data-testid={b.testid} data-destination={b.action === 'selectDestination' ? b.arg : undefined} onClick={() => run(b)}>{b.label}</button>;
   return (
-    <section ref={ref} tabIndex={-1} className="kiosk" aria-label="Pantalla del robot" data-testid="kiosk" data-screen={snap.kiosk} data-view={model.view}>
+    <section ref={ref} tabIndex={-1} inert={inert} className="kiosk" aria-label="Pantalla del robot" data-testid="kiosk" data-screen={snap.kiosk} data-view={model.view}>
       <header>Pantalla del robot</header>
-      <h2 aria-live="polite">{model.title}</h2>
-      {model.lines.map(line)}
+      {/* the visible title and message ARE the polite status (atomic): a change, e.g. «Reanudar» becoming available while the
+          title stays «Te espero aquí.», is announced once and read once; the remaining distance stays outside it */}
+      <div role="status" aria-atomic="true" data-testid="kiosk-status" data-announcement={kioskAnnouncement(model)}>
+        <h2>{model.title}</h2>
+        {model.lines.filter((l) => l.announce !== false).map(line)}
+      </div>
+      {model.lines.filter((l) => l.announce === false).map(line)}
       {model.layout === 'list' ? <div className="kiosk-list">{model.buttons.map(button)}</div>
         : model.layout === 'row' ? <div className="kiosk-row">{model.buttons.map(button)}</div>
         : model.buttons.map(button)}
@@ -144,10 +161,10 @@ export function BoardingCard({ flight, participant }: { flight: Flight; particip
 
 const FIDS_COLUMNS = ['Salida', 'Vuelo', 'Destino', 'Compañía', 'Mostradores', 'Estado'] as const;
 /** Readable check-in board (same rows as the 3D board). Opened with F or the button; readable only near the board. */
-export function FidsPanel({ open, near }: { open: boolean; near: boolean }) {
+export function FidsPanel({ open, near, shortcuts = true, inert = false }: { open: boolean; near: boolean; shortcuts?: boolean; inert?: boolean }) {
   if (!open) return null;
   return (
-    <section className="fids" role="dialog" aria-label="Panel de facturación" data-testid="fids-panel" data-readable={near ? 'yes' : 'no'}>
+    <section inert={inert} className="fids" role="dialog" aria-label="Panel de facturación" data-testid="fids-panel" data-readable={near ? 'yes' : 'no'}>
       <header><b>Facturación · Check-in</b><span>Salidas · Departures</span></header>
       {near ? (
         // explicit table roles: the narrow layout turns rows into cards with CSS, the semantics stay those of a table
@@ -165,23 +182,37 @@ export function FidsPanel({ open, near }: { open: boolean; near: boolean }) {
           ))}</tbody>
         </table>
       ) : <p className="kiosk-muted" data-testid="fids-far">Acércate al panel de facturación de la entrada para leerlo.</p>}
-      <p className="kiosk-muted">Pulsa F para cerrar.</p>
+      <p className="kiosk-muted">{shortcuts ? 'Pulsa F o Esc para cerrar.' : 'Pulsa Esc para cerrar.'}</p>
     </section>
   );
 }
 
-export function TaskCard({ sim, scenario, taskId, participant, act }: { sim: MissionSim; scenario: Scenario; taskId: string; participant: string; act: (fn: () => unknown) => void }) {
+/** Keeps Tab / Shift+Tab inside a modal dialog: cycles between its first and last focusable controls. */
+function trapTab(e: React.KeyboardEvent<HTMLElement>) {
+  if (e.key !== 'Tab') return;
+  const items = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+  e.preventDefault();
+  if (items.length === 0) return;
+  const i = items.indexOf(document.activeElement as HTMLElement);
+  const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === -1 || i === items.length - 1 ? 0 : i + 1);
+  items[next]!.focus();
+}
+
+export function TaskCard({ sim, scenario, taskId, participant, act, trap = true }: { sim: MissionSim; scenario: Scenario; taskId: string; participant: string; act: (fn: () => unknown) => void; trap?: boolean }) {
   const snap = useMissionUi((s) => s.snap);
   const task = scenario.tasks.find((t) => t.id === taskId)!;
   const flight = flightForTask(task);
   const airline = flight ? CHECKIN.airlineByCode(flight.airline) : undefined;
   if (!snap) return null;
+  const keys = snap.input.singleKeyShortcuts === 'on';
+  // block 8 (review of 9266fc0): a real modal dialog — the focus stays inside (Tab and Shift+Tab cycle its controls) and
+  // everything behind it is inert (see PassengerApp). Escape does not close it: the task starts only with «Empezar».
   if (snap.attempt.status === 'not_started') return (
-    <div className="modal" role="dialog" aria-label="Tarea"><div className="card">
+    <div className="modal" role="dialog" aria-modal="true" aria-labelledby="task-title" data-testid="task-dialog" onKeyDown={trap ? trapTab : undefined}><div className="card">
       <p className="eyebrow">Tarea · intento {snap.attempt.attempt}</p>
       {flight && <BoardingCard flight={flight} participant={participant} />}
-      <h1>{task.instruction['es']}</h1>
-      <p>Muévete con W/S o ↑/↓ y gira con A/D o ←/→. Usa la pantalla del robot cuando estés cerca.{flight ? ' Pulsa F junto al panel de facturación para leerlo.' : ''}</p>
+      <h1 id="task-title">{task.instruction['es']}</h1>
+      <p>{keys ? 'Muévete con W/S o ↑/↓ y gira con A/D o ←/→.' : 'Muévete con ↑/↓ y gira con ←/→ (Mayús + ←/→ para un paso lateral).'} Usa la pantalla del robot cuando estés cerca.{flight ? (keys ? ' Pulsa F junto al panel de facturación para leerlo.' : ' Abre el panel de facturación con su botón para leerlo.') : ''}</p>
       <button className="primary" autoFocus onClick={() => act(() => sim.acceptTask(taskId))}>Empezar</button>
     </div></div>
   );
@@ -234,9 +265,10 @@ export function PassengerGate() {
 export function PassengerApp() {
   const cfg = useMemo(readUrl, []);
   const [board, setBoard] = useState(false); const boardRef = useRef(false);
-  const sim = useMemo(() => new MissionSim(PLAN, cfg.scenario, { sessionId: `S-${crypto.randomUUID().slice(0, 8)}`, participantCode: cfg.participantCode, sessionType: cfg.sessionType, simSpeed: cfg.speed, condition: 'screen-only' }, { ...DEFAULT_MISSION_PARAMS, following: { ...DEFAULT_MISSION_PARAMS.following, mode: cfg.following }, collisions: { ...DEFAULT_MISSION_PARAMS.collisions, mode: cfg.collisions } }, undefined, CHECKIN), [cfg]);
+  const sim = useMemo(() => new MissionSim(PLAN, cfg.scenario, { sessionId: `S-${crypto.randomUUID().slice(0, 8)}`, participantCode: cfg.participantCode, sessionType: cfg.sessionType, simSpeed: cfg.speed, condition: 'screen-only', input: { singleKeyShortcuts: cfg.shortcuts } }, { ...DEFAULT_MISSION_PARAMS, following: { ...DEFAULT_MISSION_PARAMS.following, mode: cfg.following }, collisions: { ...DEFAULT_MISSION_PARAMS.collisions, mode: cfg.collisions } }, undefined, CHECKIN), [cfg]);
   const sessionId = sim.meta.sessionId;
   const keys = useRef(new Set<string>());
+  const shortcutsRef = useRef(cfg.shortcuts === 'on');
   const chan = useRef<ReturnType<typeof openChannel> | null>(null);
   const lastPub = useRef(0);
   const camera = useMissionUi((s) => s.camera);
@@ -283,6 +315,9 @@ export function PassengerApp() {
     document.addEventListener('visibilitychange', vis);
     (window as unknown as { __hri: unknown }).__hri = { snapshot: () => sim.snapshot(), exportSession: () => sim.exportSession() };
     const down = (e: KeyboardEvent) => {
+      // block 8: nothing behind the task card reacts while it is open; single-key shortcuts can be switched off (2.1.4)
+      if (sim.attempt().status === 'not_started') return;
+      if (LETTER_KEYS.has(e.code) && !shortcutsRef.current) return;
       if (e.code === 'KeyF' && !e.repeat && cfg.scenario.checkinId) { const next = !boardRef.current; boardRef.current = next; setBoard(next); sim.noteBoard(next); publish(true); return; }
       if (e.code === 'Escape' && boardRef.current) { boardRef.current = false; setBoard(false); sim.noteBoard(false); publish(true); return; }
       if (e.code === 'KeyV' && !e.repeat) { const next = useMissionUi.getState().camera === 'firstPerson' ? 'observeRobot' : 'firstPerson'; useMissionUi.getState().setCamera(next); sim.logCamera(next); publish(true); return; }
@@ -295,6 +330,9 @@ export function PassengerApp() {
     return () => { unsub(); window.removeEventListener('pagehide', bye); document.removeEventListener('visibilitychange', vis); chan.current?.close(); window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); window.removeEventListener('blur', blur); };
   }, [sim, publish, sessionId]);
 
+  const shortcutsOn = (snap?.input.singleKeyShortcuts ?? cfg.shortcuts) === 'on';
+  const setShortcuts = (on: boolean) => { shortcutsRef.current = on; if (!on) for (const k of LETTER_KEYS) keys.current.delete(k); sim.setSingleKeyShortcuts(on); publish(true); };
+  const taskOpen = snap?.attempt.status === 'not_started'; // the task card is a modal dialog: the rest is inert
   const toggleCamera = () => { const next = camera === 'firstPerson' ? 'observeRobot' : 'firstPerson'; useMissionUi.getState().setCamera(next); sim.logCamera(next); publish(true); };
   const toggleBoard = useCallback(() => { const next = !boardRef.current; boardRef.current = next; setBoard(next); sim.noteBoard(next); publish(true); }, [sim, publish]);
   const nearBoard = snap ? Math.hypot(snap.passenger.position.x - CHECKIN.config.board.position.x, snap.passenger.position.y - CHECKIN.config.board.position.y) <= CHECKIN.config.board.readableWithin : false;
@@ -315,13 +353,16 @@ export function PassengerApp() {
           right); on narrow screens the same order becomes one column (1.4.10) */}
       <div className="hud">
         <TaskCard sim={sim} scenario={cfg.scenario} taskId={cfg.taskId} participant={cfg.participantCode} act={act} />
-        <div className="controls-help">
-          <span>W/S · ↑/↓ avanzar</span><span>A/D · ←/→ girar</span><span>Q/E lateral</span>
-          <button onClick={toggleCamera} data-testid="camera-toggle">{camera === 'firstPerson' ? 'Observar al robot (V)' : 'Volver a mi vista (V)'}</button>
-          {cfg.scenario.checkinId && <button onClick={toggleBoard} data-testid="board-toggle">{board ? 'Cerrar panel (F)' : 'Panel de facturación (F)'}</button>}
+        <div className="controls-help" inert={taskOpen}>
+          {shortcutsOn
+            ? <><span>W/S · ↑/↓ avanzar</span><span>A/D · ←/→ girar</span><span>Q/E · Mayús+←/→ lateral</span></>
+            : <><span>↑/↓ avanzar</span><span>←/→ girar</span><span>Mayús+←/→ lateral</span></>}
+          <button onClick={toggleCamera} data-testid="camera-toggle">{camera === 'firstPerson' ? `Observar al robot${shortcutsOn ? ' (V)' : ''}` : `Volver a mi vista${shortcutsOn ? ' (V)' : ''}`}</button>
+          {cfg.scenario.checkinId && <button onClick={toggleBoard} data-testid="board-toggle">{board ? `Cerrar panel${shortcutsOn ? ' (F)' : ''}` : `Panel de facturación${shortcutsOn ? ' (F)' : ''}`}</button>}
+          <label className="shortcut-toggle"><input type="checkbox" checked={shortcutsOn} onChange={(e) => setShortcuts(e.target.checked)} data-testid="shortcuts-toggle" /> Atajos de una tecla (W/A/S/D, Q/E, F, V)</label>
         </div>
-        {cfg.scenario.checkinId && <FidsPanel open={board} near={nearBoard} />}
-        <Kiosk run={(b) => act(() => runKioskAction(sim, b))} />
+        {cfg.scenario.checkinId && <FidsPanel open={board} near={nearBoard} shortcuts={shortcutsOn} inert={taskOpen} />}
+        <Kiosk run={(b) => act(() => runKioskAction(sim, b))} inert={taskOpen} />
       </div>
       {camera === 'observeRobot' && <div className="observe-badge">Observando al robot · tu posición no cambia</div>}
       {cfg.speed !== 1 && <div className="speed-badge">Velocidad de simulación ×{cfg.speed} (solo pruebas)</div>}

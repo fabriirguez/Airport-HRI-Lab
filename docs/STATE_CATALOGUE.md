@@ -68,6 +68,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-01`
 - **Robot:** estado `idle`; aspecto `idle`. **Intento:** `not_started`, errores 0.
 - **Panel del pasajero** (`standby`): título «(sin título)»; texto: «Pantalla en espera.»; sin botones.
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Pantalla en espera.».
 - **Pantalla frontal del robot:** Hola. ¿Te acompaño? · botones: «Pedir ayuda».
 - **Pantalla trasera del robot:** Asistente de guía · Airport HRI Lab.
 
@@ -78,6 +79,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-02`
 - **Robot:** estado `idle`; aspecto `idle`. **Intento:** `open`, errores 0.
 - **Panel del pasajero** (`welcome`): título «Hola. Puedo acompañarte a tu mostrador.»; botones: «Pedir ayuda» (principal).
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Hola. Puedo acompañarte a tu mostrador.».
 - **Pantalla frontal del robot:** Hola. ¿Te acompaño? · botones: «Pedir ayuda».
 - **Pantalla trasera del robot:** Asistente de guía · Airport HRI Lab.
 
@@ -88,6 +90,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-03`
 - **Robot:** estado `interact`; aspecto `help`. **Intento:** `open`, errores 0.
 - **Panel del pasajero** (`choose`): título «¿A qué mostrador vas?»; botones: «Mostrador A», «Mostrador B».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «¿A qué mostrador vas?».
 - **Pantalla frontal del robot:** ¿A qué mostrador vas? · botones: «Mostrador A», «Mostrador B».
 - **Pantalla trasera del robot:** Atendiendo · Un momento.
 
@@ -98,6 +101,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-04`
 - **Robot:** estado `interact`; aspecto `help`. **Intento:** `open`, errores 0.
 - **Panel del pasajero** (`choose`): título «¿Qué vuelo facturas?»; botones: «ZM 2041 · Londres», «ZM 2043 · París», «ZK 1187 · Lisboa», «Mostrador 785».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «¿Qué vuelo facturas?».
 - **Pantalla frontal del robot:** ¿Qué vuelo facturas? · botones: «ZM 2041 · Londres», «ZM 2043 · París», «ZK 1187 · Lisboa», «Mostrador 785».
 - **Pantalla trasera del robot:** Atendiendo · Un momento.
 
@@ -108,6 +112,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-05`
 - **Robot:** estado `interact`; aspecto `help`. **Intento:** `open`, errores 0.
 - **Panel del pasajero** (`confirm`): título «¿Te acompaño a este mostrador?»; texto: «Mostrador A»; botones: «Guíame» (principal), «Cambiar».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «¿Te acompaño a este mostrador? Mostrador A».
 - **Pantalla frontal del robot:** ¿Te acompaño a este mostrador? · **A** · Mostrador A · pulsa «Guíame».
 - **Pantalla trasera del robot:** Atendiendo · Un momento.
 
@@ -118,6 +123,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-06`
 - **Robot:** estado `interact`; aspecto `help`. **Intento:** `open`, errores 0.
 - **Panel del pasajero** (`confirm`): título «¿Te acompaño a la cola de tus mostradores?»; texto: «ZM 2041 · Londres», «Mostradores 796–799 · Isla R3»; botones: «Guíame» (principal), «Cambiar».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «¿Te acompaño a la cola de tus mostradores? ZM 2041 · Londres Mostradores 796–799 · Isla R3».
 - **Pantalla frontal del robot:** ¿Te acompaño a la cola de tus mostradores? · **ZM** · Mostradores 796–799 · pulsa «Guíame».
 - **Pantalla trasera del robot:** Atendiendo · Un momento.
 
@@ -128,6 +134,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-07`
 - **Robot:** estado `guide`; aspecto `guiding`. **Intento:** `open`, errores 0.
 - **Panel del pasajero** (`guiding`): título «Sígueme.»; texto: «Mostrador A», «Quedan 34 m»; botones: «Detener».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Sígueme. Mostrador A».
 - **Pantalla frontal del robot:** Vamos al Mostrador A · Pulsa «Detener» en la pantalla.
 - **Pantalla trasera del robot:** Sígueme · **A** · Mostrador A.
 
@@ -138,6 +145,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-08`
 - **Robot:** estado `guide`; aspecto `guiding`. **Intento:** `open`, errores 0.
 - **Panel del pasajero** (`guiding`): título «Sígueme.»; texto: «Mostradores 796–799 · Isla R3», «Quedan 34 m»; botones: «Detener».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Sígueme. Mostradores 796–799 · Isla R3».
 - **Pantalla frontal del robot:** Vamos a los mostradores 796–799 · Pulsa «Detener» en la pantalla.
 - **Pantalla trasera del robot:** Sígueme · **ZM** · Mostradores 796–799.
 
@@ -148,6 +156,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-09`
 - **Robot:** estado `guide`; aspecto `guiding`. **Intento:** `open`, errores 0.
 - **Panel del pasajero** (`out_of_range`): título «Sígueme.»; texto: «Acércate al robot para usar su pantalla.»; sin botones.
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Sígueme. Acércate al robot para usar su pantalla.».
 - **Pantalla frontal del robot:** Vamos al Mostrador A · Pulsa «Detener» en la pantalla.
 - **Pantalla trasera del robot:** Sígueme · **A** · Mostrador A.
 
@@ -158,6 +167,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-10`
 - **Robot:** estado `paused`; aspecto `paused`. **Intento:** `open`, errores 0.
 - **Panel del pasajero** (`paused`): título «Me he detenido.»; botones: «Reanudar» (principal), «Cambiar destino».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Me he detenido.».
 - **Pantalla frontal del robot:** Me he detenido · Pulsa «Reanudar» para seguir.
 - **Pantalla trasera del robot:** Parado · **A** · Mostrador A.
 
@@ -168,6 +178,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-11`
 - **Robot:** estado `paused`; aspecto `help` con la ruta activa `paused` en la trasera. **Intento:** `open`, errores 0.
 - **Panel del pasajero** (`choose`): título «¿A qué mostrador vas?»; botones: «Mostrador A», «Mostrador B».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «¿A qué mostrador vas?».
 - **Pantalla frontal del robot:** ¿A qué mostrador vas? · botones: «Mostrador A», «Mostrador B».
 - **Pantalla trasera del robot:** Parado · **A** · Mostrador A.
 
@@ -178,6 +189,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-12`
 - **Robot:** estado `blocked`; aspecto `blocked`. **Intento:** `open`, errores 0.
 - **Panel del pasajero** (`guiding`): título «Sígueme.»; texto: «Mostrador A», «Hay alguien delante: me detengo hasta que quede libre.»; botones: «Detener».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Sígueme. Mostrador A Hay alguien delante: me detengo hasta que quede libre.».
 - **Pantalla frontal del robot:** Hay alguien delante · Me detengo hasta que quede libre.
 - **Pantalla trasera del robot:** Parado · **A** · Mostrador A.
 
@@ -189,6 +201,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Robot:** estado `waiting_passenger`; aspecto `follow_wait`. **Intento:** `open`, errores 0.
 - **Seguimiento:** «Reanudar» no habilitado; distancia al robot 8.0 m.
 - **Panel del pasajero** (`out_of_range`): título «Te espero aquí.»; texto: «Acércate al robot para usar su pantalla.»; sin botones.
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Te espero aquí. Acércate al robot para usar su pantalla.».
 - **Pantalla frontal del robot:** Te espero aquí · **A** · Acércate para continuar.
 - **Pantalla trasera del robot:** Te espero aquí · **A** · Mostrador A.
 
@@ -200,6 +213,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Robot:** estado `waiting_passenger`; aspecto `follow_wait`. **Intento:** `open`, errores 0.
 - **Seguimiento:** «Reanudar» no habilitado; distancia al robot 3.5 m.
 - **Panel del pasajero** (`follow_wait`): título «Te espero aquí.»; texto: «Te has quedado atrás. Acércate para continuar.»; botones: «Cambiar destino».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Te espero aquí. Te has quedado atrás. Acércate para continuar.».
 - **Pantalla frontal del robot:** Te espero aquí · **A** · Acércate para continuar.
 - **Pantalla trasera del robot:** Te espero aquí · **A** · Mostrador A.
 
@@ -211,6 +225,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Robot:** estado `waiting_passenger`; aspecto `follow_wait`. **Intento:** `open`, errores 0.
 - **Seguimiento:** «Reanudar» habilitado; distancia al robot 2.5 m.
 - **Panel del pasajero** (`follow_wait`): título «Te espero aquí.»; texto: «Ya estás cerca. Pulsa «Reanudar» para seguir.»; botones: «Reanudar» (principal), «Cambiar destino».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Te espero aquí. Ya estás cerca. Pulsa «Reanudar» para seguir.».
 - **Pantalla frontal del robot:** Te espero aquí · **A** · Pulsa «Reanudar» para seguir.
 - **Pantalla trasera del robot:** Te espero aquí · **A** · Mostrador A.
 
@@ -221,6 +236,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-16`
 - **Robot:** estado `arrived`; aspecto `waiting`. **Intento:** `open`, errores 0.
 - **Panel del pasajero** (`arrived`): título «Mostrador A · Te espero aquí»; texto: «Mostrador A»; botones: «Elegir otro mostrador».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Mostrador A · Te espero aquí Mostrador A».
 - **Pantalla frontal del robot:** Mostrador A · Te espero aquí · **A**.
 - **Pantalla trasera del robot:** Mostrador A · Te espero aquí · **A**.
 
@@ -231,6 +247,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-17`
 - **Robot:** estado `arrived`; aspecto `arrived`. **Intento:** `closed` (`success_independent`), errores 0.
 - **Panel del pasajero** (`success`): título «Has llegado ✓»; texto: «Mostrador A»; sin botones.
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Has llegado ✓ Mostrador A».
 - **Pantalla frontal del robot:** Has llegado ✓ · Mostrador A.
 - **Pantalla trasera del robot:** Has llegado ✓ · Mostrador A.
 
@@ -242,6 +259,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Robot:** estado `guide`; aspecto `guiding`. **Intento:** `open`, errores 1.
 - **Errores registrados:** `wrong_destination_requested` (solo en los datos y en la vista del investigador).
 - **Panel del pasajero** (`guiding`): título «Sígueme.»; texto: «Mostrador B», «Quedan 33 m»; botones: «Detener».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Sígueme. Mostrador B».
 - **Pantalla frontal del robot:** Vamos al Mostrador B · Pulsa «Detener» en la pantalla.
 - **Pantalla trasera del robot:** Sígueme · **B** · Mostrador B.
 
@@ -253,6 +271,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Robot:** estado `arrived`; aspecto `waiting`. **Intento:** `open`, errores 2.
 - **Errores registrados:** `wrong_destination_requested`, `wrong_counter_reached` (solo en los datos y en la vista del investigador).
 - **Panel del pasajero** (`arrived`): título «Mostrador B · Te espero aquí»; texto: «Mostrador B»; botones: «Elegir otro mostrador».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Mostrador B · Te espero aquí Mostrador B».
 - **Pantalla frontal del robot:** Mostrador B · Te espero aquí · **B**.
 - **Pantalla trasera del robot:** Mostrador B · Te espero aquí · **B**.
 
@@ -263,6 +282,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-20`
 - **Robot:** estado `idle`; aspecto `idle`. **Intento:** `closed` (`abandoned`), errores 0.
 - **Panel del pasajero** (`standby`): título «(sin título)»; texto: «Pantalla en espera.»; sin botones.
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Pantalla en espera.».
 - **Pantalla frontal del robot:** Hola. ¿Te acompaño? · botones: «Pedir ayuda».
 - **Pantalla trasera del robot:** Asistente de guía · Airport HRI Lab.
 
@@ -273,6 +293,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-21`
 - **Robot:** estado `idle`; aspecto `idle`. **Intento:** `open`, errores 0.
 - **Panel del pasajero** (`welcome`): título «Hola. Puedo acompañarte a tu mostrador.»; botones: «Pedir ayuda» (principal).
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Hola. Puedo acompañarte a tu mostrador.».
 - **Pantalla frontal del robot:** Hola. ¿Te acompaño? · botones: «Pedir ayuda».
 - **Pantalla trasera del robot:** Asistente de guía · Airport HRI Lab.
 - **Panel de facturación:** abierto; legible (tabla de vuelos).
@@ -284,6 +305,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-22`
 - **Robot:** estado `idle`; aspecto `idle`. **Intento:** `open`, errores 0.
 - **Panel del pasajero** (`out_of_range`): título «Hola. Puedo acompañarte a tu mostrador.»; texto: «Acércate al robot para usar su pantalla.»; sin botones.
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Hola. Puedo acompañarte a tu mostrador. Acércate al robot para usar su pantalla.».
 - **Pantalla frontal del robot:** Hola. ¿Te acompaño? · botones: «Pedir ayuda».
 - **Pantalla trasera del robot:** Asistente de guía · Airport HRI Lab.
 - **Panel de facturación:** abierto; demasiado lejos: «Acércate al panel de facturación de la entrada para leerlo.».

@@ -38,7 +38,7 @@ Convenciones:
 | Campo | Tipo | Descripción |
 |---|---|---|
 | `meta.sessionId` | texto | Identificador único de la sesión (una vida de la pestaña del pasajero) |
-| `meta.appVersion` | texto | Etiqueta legible de la versión (p. ej. `0.2.3-rehearsal.1`). **No identifica el código**: ver `meta.build` |
+| `meta.appVersion` | texto | Etiqueta legible de la versión: `0.3.0-b8` desde el bloque 8 (antes `0.2.3-rehearsal.1`; la versión académica `8a91a40` exporta `0.2.2-b2`). **No identifica el código**: ver `meta.build` |
 | `meta.scenarioId` | texto | Escenario usado (`t4-p2-checkin-mission-ab`, `t4-p2-facturacion`) |
 | `meta.floorplanId` | texto | Plano usado |
 | `meta.floorplanHash` | texto | SHA-256 del plano compilado (se conserva en la raíz de `meta` por compatibilidad con 0.1) |
@@ -52,6 +52,7 @@ Convenciones:
 | `meta.build` | objeto | Compilación que produjo la sesión (§1.3) |
 | `meta.config` | objeto | Configuración efectiva de la sesión (§1.3) |
 | `meta.conditions.following` | texto | Condición de seguimiento (bloque 7): `fixed` (guiado fijo, comportamiento histórico y por defecto) o `adaptive` (el robot espera si el pasajero se queda atrás). Copia de `params.following.mode` |
+| `meta.input.singleKeyShortcuts` | texto | Atajos de una tecla de la vista del pasajero (W/A/S/D, Q/E, F, V) **al empezar la sesión** (bloque 8): `on` (por defecto) u `off` (`?shortcuts=off` o la casilla «Atajos de una tecla»). Los cambios posteriores son eventos `participant.shortcuts_changed`. Es un ajuste de interfaz, no un parámetro de simulación: no entra en los hashes de `meta.config` |
 | `meta.conditions.collisions` | texto | Condición de colisiones (bloque 7): `off` (por defecto, las huellas pueden solaparse) u `on` (sin solapamiento; el robot se detiene ante el pasajero). Copia de `params.collisions.mode` |
 
 ### 1.3 Identidad de compilación y de configuración (nuevo en 0.2)
@@ -156,6 +157,7 @@ Convenciones:
 | `participant.robot_resume_requested` | `after` (`manual_pause` o `follow_wait`) | «Reanudar», tras una pausa manual o tras una espera por distancia ya recuperada |
 | `participant.camera_changed` | `view` (`firstPerson` u `observeRobot`) | Tecla V o botón |
 | `participant.board_consulted` | `open` | Panel de facturación abierto o cerrado (F) |
+| `participant.shortcuts_changed` | `singleKeyShortcuts` | Atajos de una tecla activados (`on`) o desactivados (`off`) durante la sesión (bloque 8). Solo se registra cuando cambian |
 | `participant.entered_wait_zone` | `counterId` | Entrada en una zona de espera |
 | `participant.left_wait_zone` | `counterId` | Salida de una zona de espera |
 | `participant.reached_target_unguided` | `counterId`, `lastGuideRequestedFor` | 3 s en la zona objetivo sin haberla pedido al robot |
@@ -194,6 +196,7 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 | `condition` | `meta.condition` |
 | `following` | `meta.conditions.following` (`fixed` o `adaptive`); `unknown` en archivos anteriores al bloque 7 |
 | `collisions` | `meta.conditions.collisions` (`off` u `on`); `unknown` en archivos anteriores al bloque 7 |
+| `single_key_shortcuts` | `meta.input.singleKeyShortcuts` al empezar la sesión (`on` u `off`); los cambios están en los eventos. `unknown` en archivos anteriores al bloque 8 |
 | `exported_at_t_elapsed_ms` | `exportedAt.t_elapsed`: instante de corte de la exportación (ms, simulación); `unknown` en archivos anteriores |
 | `app_version` | `meta.appVersion` (etiqueta legible) |
 | `build_commit` | `meta.build.commit`; `unknown` en archivos 0.1 |
@@ -262,6 +265,7 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 | `meta.build` | No existe: compilación **desconocida** (`unknown`) | Commit completo, fecha UTC y estado del árbol |
 | `meta.config` | No existe: hashes **desconocidos**, salvo el del plano (`meta.floorplanHash`) | Hashes de escenario, plano, facturación y parámetros, y el efectivo |
 | `meta.conditions`, `params.following`, `params.collisions` | No existen: condiciones **desconocidas** (`unknown`). Esas versiones solo tenían guiado fijo sin colisiones, pero el archivo no lo registra | Condiciones de la sesión (bloque 7) |
+| `meta.input` | No existe: atajos **desconocidos** (`unknown`). Tampoco existe en archivos 0.2 anteriores al bloque 8; el campo es aditivo y no cambia el esquema | Atajos de una tecla al empezar (bloque 8) |
 | `meta.appVersion` | Etiqueta manual; **no** distingue compilaciones (p. ej. `8a91a40` y `9a9b1ec` exportan ambos `0.2.2-b2`) | Igual, pero la identidad está en `meta.build` |
 | `poses[].attempt` | No existe: se reconstruye (§3.1) o queda `unknown` | Intento vigente al capturar cada muestra |
 | Resto de campos | Iguales | Iguales |

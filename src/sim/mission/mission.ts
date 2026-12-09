@@ -18,7 +18,7 @@ import { EventLog, type SimEvent } from '../events/eventLog.ts';
 import { RobotController, DEFAULT_ROBOT_MOTION, type RobotMotionParams } from '../robot/robotController.ts';
 import { PassengerController, DEFAULT_PASSENGER, type PassengerInput, type PassengerParams } from '../passenger/passengerController.ts';
 
-export const APP_VERSION = '0.2.3-rehearsal.1'; // human label only; the code is identified by meta.build (block 6)
+export const APP_VERSION = '0.3.0-b8'; // human label only (approved by Work for block 8); the code is identified by meta.build (block 6)
 export const SESSION_SCHEMA = 'airport-hri-lab/session@0.2' as const;
 export type SessionType = 'demo' | 'pilot' | 'study';
 export type AttemptStatus = 'not_started' | 'open' | 'closed';
@@ -74,6 +74,9 @@ export interface SessionMeta {
   config: ConfigIdentity;
   /** block 7: the two independent conditions of this session (also inside `params`, hence in `config.paramsHash`) */
   conditions: { following: FollowingParams['mode']; collisions: CollisionParams['mode'] };
+  /** block 8: single-key shortcuts of the passenger view (W/A/S/D, Q/E, F, V) at the START of the session; later changes
+   *  are `participant.shortcuts_changed` events. An interface setting, not a simulation parameter: outside the hashes. */
+  input: { singleKeyShortcuts: 'on' | 'off' };
 }
 export interface ConfigIdentity {
   scenarioId: string; scenarioHash: string;
@@ -110,6 +113,8 @@ export interface Snapshot {
   /** block 7: adaptive following and collision status (modes 'fixed'/'off' keep the timers at 0) */
   follow: { mode: FollowingParams['mode']; separationMs: number; recoveryMs: number; recovered: boolean };
   collision: { mode: CollisionParams['mode']; blocked: boolean };
+  /** block 8: current single-key shortcut setting of the passenger view */
+  input: { singleKeyShortcuts: 'on' | 'off' };
 }
 export interface ArrivalState {
   robotArrived: boolean;
@@ -142,6 +147,8 @@ export class MissionSim {
   private attemptState: AttemptState; private closedAttempts: AttemptState[] = [];
   /** block 7 timers (simulation ms): continuous separation, continuous recovery, start of the current wait / block */
   private sepMs = 0; private recMs = 0; private recovered = false; private waitStartedAt = 0; private blockedAt = 0;
+  /** block 8: current state of the single-key shortcuts (initial value in meta.input) */
+  private shortcuts: 'on' | 'off' = 'on';
 
   readonly plan: FloorPlan; readonly scenario: Scenario; readonly params: MissionParams; readonly checkin: ResolvedCheckin | null;
   private readonly wallNow: () => string;
@@ -174,8 +181,9 @@ export class MissionSim {
       sessionId: 'S-LOCAL', appVersion: APP_VERSION, scenarioId: scenario.id, floorplanId: plan.id, floorplanHash: plan.floorplanHash,
       sessionType: 'demo', participantCode: 'P-DEMO', condition: 'screen-only', seed: 0, simSpeed: 1, createdAt: clocks.wall ? clocks.wall() : new Date().toISOString(),
       timeModel: TIME_MODEL, build: BUILD, config: configIdentity(plan, scenario, params, ck),
-      conditions: { following: params.following.mode, collisions: params.collisions.mode }, ...meta,
+      conditions: { following: params.following.mode, collisions: params.collisions.mode }, input: { singleKeyShortcuts: 'on' }, ...meta,
     };
+    this.shortcuts = this.meta.input.singleKeyShortcuts;
     this.attemptState = this.freshAttempt(1);
     this.log.push(0, 'system', 'system.session_created', { ...this.meta });
     this.samplePose(true);
@@ -264,6 +272,14 @@ export class MissionSim {
   setPassengerInput(input: PassengerInput): void { this.passenger.input = { ...input }; }
   /** Participant switched camera. Observing the robot never moves the passenger (input is ignored meanwhile). */
   logCamera(view: 'firstPerson' | 'observeRobot'): void { this.log.push(this.tMs, 'participant', 'participant.camera_changed', { view }); }
+  /** Single-key shortcuts switched on/off in the passenger view (block 8, WCAG 2.1.4). Logged only when it changes. */
+  setSingleKeyShortcuts(enabled: boolean): boolean {
+    const v = enabled ? 'on' : 'off';
+    if (v === this.shortcuts) return false;
+    this.shortcuts = v;
+    this.log.push(this.tMs, 'participant', 'participant.shortcuts_changed', { singleKeyShortcuts: v });
+    return true;
+  }
   /** Participant opened/closed the readable check-in board (D-028). */
   noteBoard(open: boolean): void { this.log.push(this.tMs, 'participant', 'participant.board_consulted', { open }); }
   markHelp(note = ''): boolean {
@@ -426,6 +442,7 @@ export class MissionSim {
       meta: this.meta,
       follow: { mode: this.params.following.mode, separationMs: Math.round(this.sepMs), recoveryMs: Math.round(this.recMs), recovered: this.recovered },
       collision: { mode: this.params.collisions.mode, blocked: this.robotState === 'blocked' },
+      input: { singleKeyShortcuts: this.shortcuts },
     };
   }
   exportSession(): ExportedSession {

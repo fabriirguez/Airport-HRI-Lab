@@ -2,7 +2,7 @@
 // data imports: `npm run catalogue` writes the file; tests/unit/stateCatalogue.test.ts fails if the file is out of date.
 import { CATALOGUE, buildEntry, boardReadable, type CatalogueEntry } from '../../src/apps/inspect/stateCatalogue.ts';
 import { ROBOT_STATES, KIOSK_SCREENS, type Snapshot } from '../../src/sim/mission/mission.ts';
-import { kioskModel, type KioskModel } from '../../src/apps/shared/kioskModel.ts';
+import { kioskModel, kioskAnnouncement, type KioskModel } from '../../src/apps/shared/kioskModel.ts';
 import { robotLookFor, type RobotLook } from '../../src/apps/shared/robotLook.ts';
 import { BUSY_NOTICE } from '../../src/apps/shared/kioskCopy.ts';
 import { buildConceptB } from '../../src/scene/robot/concepts/conceptB.ts';
@@ -64,6 +64,7 @@ export function catalogueMarkdown(): string {
     if (e.following === 'adaptive') out.push(`- **Seguimiento:** «Reanudar» ${s.follow.recovered ? 'habilitado' : 'no habilitado'}; distancia al robot ${s.distances.robotToPassenger.toFixed(1)} m.`);
     if (v.errors.length) out.push(`- **Errores registrados:** ${v.errors.map((k) => `\`${k}\``).join(', ')} (solo en los datos y en la vista del investigador).`);
     out.push(`- **Panel del pasajero** (\`${p.view}\`): título «${p.title || '(sin título)'}»${p.lines.length ? `; texto: ${p.lines.map((l) => `«${l.text}»`).join(', ')}` : ''}${p.buttons.length ? `; botones: ${p.buttons.map((b) => `«${b.label}»${b.primary ? ' (principal)' : ''}`).join(', ')}` : '; sin botones'}.`);
+    out.push(`- **Anuncio para lectores de pantalla** (región de estado del panel): «${kioskAnnouncement(p)}».`);
     out.push(`- **Pantalla frontal del robot:** ${screenLine(v.front)}.`);
     out.push(`- **Pantalla trasera del robot:** ${screenLine(v.rear)}.`);
     if (v.boardReadable !== null) out.push(`- **Panel de facturación:** abierto; ${v.boardReadable ? 'legible (tabla de vuelos)' : 'demasiado lejos: «Acércate al panel de facturación de la entrada para leerlo.»'}.`);
