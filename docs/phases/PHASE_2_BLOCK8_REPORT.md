@@ -160,7 +160,7 @@ axe-core solo cubre la parte automatizable: un análisis sin infracciones **no a
 - Cada cambio de la **región de estado** del panel, registrado en orden con un `MutationObserver`.
 
 **Resultado:**
-- La tarjeta de la tarea es un diálogo modal con nombre: la instrucción. Tiene el botón «Empezar».
+- La tarjeta de la tarea es un diálogo modal con nombre «Tarea · intento 1» seguido de la instrucción. Tiene el botón «Empezar».
 - El panel es una región llamada «Pantalla del robot». Su título y su mensaje forman una región de estado cortés y atómica.
 - Los botones tienen nombre. Al terminar, la tira «Tarea finalizada» es otra región de estado.
 - Se anuncian, en orden:
@@ -180,7 +180,7 @@ axe-core solo cubre la parte automatizable: un análisis sin infracciones **no a
 - Comprobarlo de forma automática exige activar en este Mac el control de VoiceOver por AppleScript y conceder permisos de automatización. Son ajustes del sistema del usuario y piden confirmaciones en pantalla; con la sesión desatendida no he podido hacerlo.
 - La comprobación del árbol y de los anuncios verifica **qué información se ofrece**, no **cómo la dice VoiceOver**.
 - Queda pendiente una sesión manual de unos 10 minutos, con este protocolo:
-  1. Activar VoiceOver (Cmd+F5) en Safari o Chrome y abrir `/?following=adaptive`. Debe leer el diálogo «Llega al Mostrador A con ayuda del robot.» y el botón «Empezar».
+  1. Activar VoiceOver (Cmd+F5) en Safari o Chrome y abrir `/?following=adaptive`. Debe leer el diálogo «Tarea · intento 1 Llega al Mostrador A con ayuda del robot.» y el botón «Empezar».
   2. Pulsar Intro. Comprobar que se anuncia «Hola. Puedo acompañarte a tu mostrador.».
   3. Tab hasta «Pedir ayuda» e Intro. Se anuncia «¿A qué mostrador vas?».
   4. Elegir «Mostrador A» y luego «Guíame». Se anuncian la confirmación y «Sígueme. Mostrador A».
@@ -251,7 +251,7 @@ Nuevas:
 ### 9.1 Tarjeta inicial como diálogo modal
 - **Problema:** desde «Empezar», Tab llegaba a «Observar al robot», detrás de la capa modal.
 - **Corrección:**
-  - La tarjeta es un diálogo con `aria-modal="true"`, nombrado por la instrucción.
+  - La tarjeta es un diálogo con `aria-modal="true"`, nombrado por «Tarea · intento N» y la instrucción.
   - Tab y Mayús+Tab recorren solo sus controles; hoy solo «Empezar».
   - Los controles, el panel del robot y el panel de facturación llevan `inert` mientras está abierta.
   - Esc no la cierra: la tarea empieza solo con «Empezar».

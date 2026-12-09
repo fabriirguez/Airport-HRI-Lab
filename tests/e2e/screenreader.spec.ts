@@ -22,7 +22,7 @@ test('A/B, adaptive following: task, selection, confirmation, wait, recovery (al
   await page.goto('/?following=adaptive'); await ready(page);
   // task: a modal dialog named by the instruction, with «Empezar»
   const t0 = await tree(page, '1-tarea');
-  expect(t0).toContain('dialog "Llega al Mostrador A con ayuda del robot."');
+  expect(t0).toContain('dialog "Tarea · intento 1 Llega al Mostrador A con ayuda del robot."');
   expect(t0).toContain('button "Empezar"');
   await record(page);
   await page.keyboard.press('Enter');

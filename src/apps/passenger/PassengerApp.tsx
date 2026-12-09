@@ -208,8 +208,8 @@ export function TaskCard({ sim, scenario, taskId, participant, act, trap = true 
   // block 8 (review of 9266fc0): a real modal dialog — the focus stays inside (Tab and Shift+Tab cycle its controls) and
   // everything behind it is inert (see PassengerApp). Escape does not close it: the task starts only with «Empezar».
   if (snap.attempt.status === 'not_started') return (
-    <div className="modal" role="dialog" aria-modal="true" aria-labelledby="task-title" data-testid="task-dialog" onKeyDown={trap ? trapTab : undefined}><div className="card">
-      <p className="eyebrow">Tarea · intento {snap.attempt.attempt}</p>
+    <div className="modal" role="dialog" aria-modal="true" aria-labelledby="task-eyebrow task-title" data-testid="task-dialog" onKeyDown={trap ? trapTab : undefined}><div className="card">
+      <p className="eyebrow" id="task-eyebrow">Tarea · intento {snap.attempt.attempt}</p>
       {flight && <BoardingCard flight={flight} participant={participant} />}
       <h1 id="task-title">{task.instruction['es']}</h1>
       <p>{keys ? 'Muévete con W/S o ↑/↓ y gira con A/D o ←/→.' : 'Muévete con ↑/↓ y gira con ←/→ (Mayús + ←/→ para un paso lateral).'} Usa la pantalla del robot cuando estés cerca.{flight ? (keys ? ' Pulsa F junto al panel de facturación para leerlo.' : ' Abre el panel de facturación con su botón para leerlo.') : ''}</p>
