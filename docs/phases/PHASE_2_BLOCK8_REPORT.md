@@ -1,6 +1,6 @@
 # Bloque 8 — Recorrido por teclado, revisión de accesibilidad acotada, catálogo de estados y modo de inspección (D-032)
 
-Fecha: 2026-12-08/09 · Estado: **corregido tras las revisiones de Work de `9266fc0` (§9) y de la PR #17 (§9.8); PR abierta para cerrar la revisión** · Rama `fase2/b8-teclado-accesibilidad` desde `f8b3ee5` (PR #16 fusionada) · PR independiente, abierta.
+Fecha: 2026-12-08/09 · Estado: **cerrado: visto bueno técnico de Work; PR #17 fusionada en `656b20d` (cabeza `14855a7`)**. VoiceOver sigue pendiente de una comprobación manual de Fabricio antes de la defensa (§4.2) · Rama `fase2/b8-teclado-accesibilidad` desde `f8b3ee5` (PR #16 fusionada) · PR independiente, abierta.
 
 **Versiones.** La versión académica sigue siendo **`8a91a40`** (`appVersion` `0.2.2-b2`, plano v2, misión A/B con guiado fijo). Este bloque no la modifica. Todos los resultados de este informe corresponden al código nuevo, identificado por el commit del build (§6), y se guardan en archivos propios: capturas `b8-*` y `st-*`, resultados de axe en `test-results/a11y/` las comprobaciones funcionales del ensayo y las mediciones de rendimiento en archivos separados: `bench/results/…-b8-functional.json` y `…-b8-perf-ab.json` / `…-b8-perf-checkin.json` (§6). Desde la revisión, las sesiones nuevas llevan además la etiqueta `appVersion` `0.3.0-b8`, aprobada por Work.
 
@@ -337,7 +337,7 @@ No quedan preguntas abiertas en este bloque.
   - Tab y Mayús+Tab recorren solo sus controles; hoy solo «Empezar».
   - Los controles, el panel del robot y el panel de facturación llevan `inert` mientras está abierta.
   - Esc no la cierra: la tarea empieza solo con «Empezar».
-  - **Además**, mientras está abierta no actúan los atajos (V, F) ni el movimiento. Antes se podía caminar detrás de la tarjeta: es un cambio de comportamiento menor (§7).
+  - **Además**, mientras está abierta no actúan los atajos (V, F) ni el movimiento. Es un cambio de comportamiento respecto a las versiones anteriores (§9.8). En `8a91a40` y hasta `0.2.3-rehearsal.1` el pasajero podía caminar detrás de la tarjeta, así que el intento podía empezar desde una posición distinta del punto de salida; desde `0.3.0-b8` siempre empieza en el punto de salida.
   - En el modo de inspección, la tarjeta de ST-01 no retiene el foco, para que la barra de inspección siga siendo accesible.
 - **Pruebas:** `keyboard.spec.ts`, una por escenario (A/B y facturación). Comprueban Tab, Tab, Mayús+Tab, Mayús+Tab y Tab, siempre en «Empezar». Comprueban también el atributo `inert`, que V, F, W y ↑ no tienen efecto ni generan eventos, y que tras «Empezar» todo vuelve a estar activo.
 
@@ -428,7 +428,7 @@ No quedan preguntas abiertas en este bloque.
 - Aceptada por Work. Mientras la tarjeta de la tarea está abierta, el pasajero no se mueve y no actúan V ni F.
 - Las poses anteriores a `participant.task_accepted` quedan en el punto de salida.
 - Rige desde `0.3.0-b8`.
-- **La referencia académica `8a91a40` no cambia:** en esa versión, y hasta `0.2.3-rehearsal.1`, se podía caminar detrás de la tarjeta, aunque no tenía efecto en la tarea. Los datos de esas versiones se interpretan con su regla.
+- **La referencia académica `8a91a40` no cambia.** En `8a91a40` y hasta `0.2.3-rehearsal.1` el pasajero podía caminar detrás de la tarjeta, así que el intento podía empezar desde una posición distinta del punto de salida; desde `0.3.0-b8` siempre empieza en el punto de salida. Los datos de cada versión se interpretan con su regla.
 - Registrada en D-032, en `docs/DATA_DICTIONARY.md` (poses) y en el README.
 
 **Otras decisiones de Work:**
