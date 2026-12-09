@@ -2,7 +2,7 @@
 
 Fecha: 2026-12-08/09 · Estado: **corregido tras la revisión de Work de `9266fc0` (§9); entregado para nueva revisión** · Rama `fase2/b8-teclado-accesibilidad` desde `f8b3ee5` (PR #16 fusionada) · PR independiente, abierta.
 
-**Versiones.** La versión académica sigue siendo **`8a91a40`** (`appVersion` `0.2.2-b2`, plano v2, misión A/B con guiado fijo). Este bloque no la modifica. Todos los resultados de este informe corresponden al código nuevo, identificado por el commit del build (§6), y se guardan en archivos propios: capturas `b8-*` y `st-*`, resultados de axe en `test-results/a11y/` las comprobaciones funcionales del ensayo y las mediciones de rendimiento en archivos `bench/results/…-b8-…json` separados (§6). Desde la revisión, las sesiones nuevas llevan además la etiqueta `appVersion` `0.3.0-b8`, aprobada por Work.
+**Versiones.** La versión académica sigue siendo **`8a91a40`** (`appVersion` `0.2.2-b2`, plano v2, misión A/B con guiado fijo). Este bloque no la modifica. Todos los resultados de este informe corresponden al código nuevo, identificado por el commit del build (§6), y se guardan en archivos propios: capturas `b8-*` y `st-*`, resultados de axe en `test-results/a11y/` las comprobaciones funcionales del ensayo y las mediciones de rendimiento en archivos separados: `bench/results/…-b8-functional.json` y `…-b8-perf-ab.json` / `…-b8-perf-checkin.json` (§6). Desde la revisión, las sesiones nuevas llevan además la etiqueta `appVersion` `0.3.0-b8`, aprobada por Work.
 
 ## 1. Encargo y resultado
 | Punto (autorización de Work, 2026-12-08) | Resultado | Evidencia |
@@ -256,7 +256,37 @@ En la ejecución final (`834d7a4`, 40 análisis), axe-core dejó **38 resultados
 - Una repetición parcial posterior, con carga media de 12 y batería, agotó el tiempo en dos pruebas que después pasaron.
 - **La causa de esos tiempos agotados no está aislada:** coinciden con la suspensión y con la carga.
 
-**Ensayo de dos minutos:** pendiente de hacerse con el equipo conectado a la corriente (ver la actualización al final de esta sección).
+**Mediciones de rendimiento: ensayo de dos minutos con corriente** (2026-12-09, 15:04–15:21):
+- Medido sobre `309d754`, con el mismo código que `a229608`, el árbol limpio y carga media de 3,75 al empezar.
+- Condiciones por defecto (guiado fijo, sin colisiones).
+- Pasajero e investigador en ventanas separadas, `caffeinate`.
+- Dos ejecuciones de cada configuración en cada escenario.
+
+| Escenario | Configuración | Ejecución | Pasajero: FPS · p95 · máx. | Investigador: FPS · p95 · máx. | Llamadas |
+|---|---|---|---|---|---|
+| A/B | 1920 × 1080 · DPR 1 | 1 | 60 · 17,5 ms · 50 ms | 60 · 17,5 ms · 67 ms | 28 / 29 |
+| A/B | 1920 × 1080 · DPR 1 | 2 | 60 · 17,6 ms · 50 ms | 59,9 · 17,6 ms · 67 ms | 28 / 29 |
+| A/B | Nativa · DPR 2 | 1 | 59,8 · 17,6 ms · 133 ms | 59,8 · 17,6 ms · 133 ms | 28 / 29 |
+| A/B | Nativa · DPR 2 | 2 | 60 · 17,6 ms · 33 ms | 60 · 17,6 ms · 33 ms | 28 / 29 |
+| Facturación | 1920 × 1080 · DPR 1 | 1 | 60 · 17,6 ms · 18 ms | 60 · 17,6 ms · 18 ms | 36 / 47 |
+| Facturación | 1920 × 1080 · DPR 1 | 2 | 60 · 17,6 ms · 50 ms | 60 · 17,6 ms · 66 ms | 36 / 47 |
+| Facturación | Nativa · DPR 2 | 1 | 59,9 · 17,6 ms · 100 ms | 59,9 · 17,6 ms · 100 ms | 36 / 47 |
+| Facturación | Nativa · DPR 2 | 2 | 60 · 17,6 ms · 49 ms | 60 · 17,6 ms · 49 ms | 36 / 47 |
+
+- **M-9 se cumple** en las 16 medidas: p95 entre 17,5 y 17,6 ms.
+- **M-7 también:** 28 / 29 y 36 / 47 llamadas, frente al límite de 60.
+- Picos aislados de hasta 133 ms, que no mueven el p95.
+- Memoria JS del pasajero entre 38,7 y 56,8 MB.
+- Archivos: `bench/results/2026-12-09-defense-rehearsal-m2-b8-perf-ab.json` y `…-b8-perf-checkin.json`.
+
+**Comprobación funcional de esos ensayos** (separada de las medidas):
+
+| Escenario | Sesiones exportadas | Commit en los JSON | Árbol limpio | Condiciones | Desenlaces (`system.attempt_closed`) | Espera de 3 s mostrada al investigador |
+|---|---|---|---|---|---|---|
+| A/B | 8 | `309d7548…` = HEAD | sí | fijo / sin colisiones, 8 de 8 | `success_independent` × 8 | 8 de 8, entre 5 y 105 ms tras entrar en la zona |
+| Facturación | 8 | `309d7548…` = HEAD | sí | fijo / sin colisiones, 8 de 8 | `success_independent` × 8 | 8 de 8, entre 5 y 86 ms |
+
+La comprobación funcional anterior, hecha con batería sobre `c3346df` (`…-b8-functional.json`), **no** es una medida de rendimiento y no se mezcla con esta tabla.
 
 
 **Entrega anterior** (`c3346df`, revisada por Work en `9266fc0`):
