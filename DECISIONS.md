@@ -283,7 +283,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - **Corrección:** los controles terminan antes del panel del robot y crecen hacia arriba. A 1280 × 720 en facturación, el panel tapaba la casilla de atajos. Prueba de visibilidad completa entre 641 y 1920 px.
   - **VoiceOver:** pendiente de una comprobación manual de Fabricio antes de la defensa. Se distingue «región de estado actualizada y verificada automáticamente» de «mensaje escuchado con VoiceOver», y no se declara conformidad de accesibilidad.
 
-## D-033 · 2026-12-10 · **aceptada** (Work, 2026-12-10; visto bueno técnico sobre `262ef0f`, PR #19) · Modo C09 «Mago de Oz»: operador en otra ventana, guion cerrado e interacción mixta
+## D-033 · 2026-12-10 · **aceptada** (Work, 2026-12-10; PR #19 fusionada en `8feea4f`, cabeza `cdbe5e5`) · Modo C09 «Mago de Oz»: operador en otra ventana, guion cerrado e interacción mixta
 - **Contexto:** autorización de Work del 2026-12-10 para el bloque 9 (C09; F3-1…F3-3; R6, R12; D-007). La versión académica `8a91a40` y la misión por defecto no cambian.
 - **Alcance:** el modo C09 es opcional (`?mode=wizard`) y solo existe para la misión A/B, tarea T-A, guiado fijo y colisiones desactivadas. Cualquier otra combinación se rechaza **antes** de crear la sesión: aviso en la vista del pasajero y error en la simulación.
 - **Canal fijado por Work: interacción mixta.**
@@ -338,4 +338,25 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - **Nombres y recuentos:** la salida en pantalla se cuenta aparte de las aclaraciones; «turnos posteriores a una aclaración» sustituye a «reformulaciones», que queda reservada a una codificación de lo dicho.
   - **Bienvenida C09:** sin «Pedir ayuda» (aceptado). La etiqueta impresa del robot B dice «Pide ayuda hablando» solo en C09, y la tarjeta inicial no invita a tocar la pantalla antes de hablar.
   - **Etiqueta de versión** `0.4.0-b9`, aprobada por Work; commit, hashes y compatibilidad de exportación sin cambios.
+
+## D-034 · 2026-12-11 · propuesta (bloque 10, pendiente de auditoría final de Work) · Reproductor de sesiones y acabado visual acotado
+- **Contexto:** cierre del simulador (Work, 2026-12-10): bloque 10 agrupado con reproductor (C10; F3-4, F3-5; R8), acabado visual acotado, documentación para Claude Desktop y validación final. La misión predeterminada y la referencia académica `8a91a40` no cambian.
+- **Reproductor** (`?view=replay`, `src/sim/replay/replay.ts` puro y `src/apps/replay/ReplayApp.tsx`):
+  - Carga un JSON exportado (`session@0.1` o `0.2`) en el navegador. Rechaza archivos de otro plano o que no sean sesiones.
+  - **No vuelve a simular:** reconstruye cada instante plegando los eventos hasta ese instante y leyendo las poses a 5 Hz.
+  - **Fidelidad declarada por dato:** `exacto` (eventos y muestras de pose), `interpolado` (poses entre dos muestras del mismo intento, lineal), `mantenido` (última muestra), `estimado` (distancia restante: línea recta hasta la parada del destino pedido) y `no registrado` (ruta planificada, temporizador de espera de 3 s, cámara del participante, pulsaciones).
+  - Tras un reinicio y hasta la primera muestra del intento nuevo, robot y pasajero se sitúan en sus posiciones de salida, que es lo que hace la simulación.
+  - El panel del pasajero y las pantallas del robot B se reconstruyen con el **mismo código** que la vista en vivo (`kioskModel`, `robotLookFor`) a partir del estado reconstruido: mismo título, mensaje y botones.
+  - Reproducción en reloj real por una velocidad (×0,5 a ×4), pausa, barra de instante, salto al evento anterior o siguiente y lista de eventos.
+  - **Comparación original / reconstruido** (F3-5): una E2E captura momentos de una sesión en vivo a ×1, exporta el JSON y compara los mismos instantes en el reproductor; el resultado se guarda en `docs/samples/c10/comparacion-original-reconstruido.json`. Las unitarias comparan todos los pasos de 50 ms de cuatro sesiones.
+- **Acabado visual acotado** (sin cambios de geometría, navegación ni presupuesto de llamadas; sin mapas de sombras):
+  - Suelo: piedra gris más fría con junta y veteado leves (textura procedural), rugosidad 0,5.
+  - Luz: menos luz ambiente plana, luz cálida principal más intensa y relleno frío desde la fachada acristalada; una luz de contra tenue. Intensidades estimadas (D-029).
+  - Islas: remate superior oscuro satinado y cuerpo más claro.
+  - Compañero: carcasa más brillante y plinto satinado. **Solo acabado:** el diseño y las cotas de D-024/D-025 no cambian.
+  - Referencias: textos de D-029 y las fotografías de prensa del robot de Incheon (`assets/reference-private`, no publicadas), solo como pista de acabado general (robot blanco brillante, suelo pulido); **no se reproduce la forma** del robot real (D-024).
+  - Capturas comparables con la misma cámara: `docs/screenshots/visual-before/` y `visual-after/`.
+- **Alternativas descartadas:**
+  - Volver a simular desde los eventos para reproducir: daría posiciones distintas de las registradas y ocultaría qué está en el archivo.
+  - Mapas de sombras: duplicarían las llamadas de dibujo y pondrían en riesgo M-7.
 
