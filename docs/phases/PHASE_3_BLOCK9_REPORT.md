@@ -200,6 +200,7 @@ Los cuatro fallos de datos se reprodujeron antes de corregirlos, en una prueba t
 
 **Prueba de facturación del vuelo equivocado.**
 - Corre a **×1**. Tras «Guíame», el participante camina hacia el robot mientras pulsa «Detener» cuando lo tiene al alcance, como haría una persona; el robot es más lento que el pasajero, así que la parada no depende de la velocidad del clic. Las comprobaciones son las mismas: un error por pedir Lisboa, cambio a Londres, ruta hasta la parada de A y un solo error.
+- **Tiempo límite de la prueba:** pasó de 120 a 180 s porque el recorrido a ×1 dura más que a ×8. Lo que estabiliza la prueba es el recorrido, no el margen; el comentario de la PR que decía «no se amplió el timeout» era incorrecto (corrección documental aceptada por Work, sin repetir pruebas; los resultados de `1cad7be` se conservan).
 
 **Pruebas de esta ronda:** (`1cad7be`, árbol limpio)
 

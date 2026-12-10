@@ -283,7 +283,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - **Corrección:** los controles terminan antes del panel del robot y crecen hacia arriba. A 1280 × 720 en facturación, el panel tapaba la casilla de atajos. Prueba de visibilidad completa entre 641 y 1920 px.
   - **VoiceOver:** pendiente de una comprobación manual de Fabricio antes de la defensa. Se distingue «región de estado actualizada y verificada automáticamente» de «mensaje escuchado con VoiceOver», y no se declara conformidad de accesibilidad.
 
-## D-033 · 2026-12-10 · propuesta (bloque 9, pendiente de revisión de Work) · Modo C09 «Mago de Oz»: operador en otra ventana, guion cerrado e interacción mixta
+## D-033 · 2026-12-10 · **aceptada** (Work, 2026-12-10; visto bueno técnico sobre `262ef0f`, PR #19) · Modo C09 «Mago de Oz»: operador en otra ventana, guion cerrado e interacción mixta
 - **Contexto:** autorización de Work del 2026-12-10 para el bloque 9 (C09; F3-1…F3-3; R6, R12; D-007). La versión académica `8a91a40` y la misión por defecto no cambian.
 - **Alcance:** el modo C09 es opcional (`?mode=wizard`) y solo existe para la misión A/B, tarea T-A, guiado fijo y colisiones desactivadas. Cualquier otra combinación se rechaza **antes** de crear la sesión: aviso en la vista del pasajero y error en la simulación.
 - **Canal fijado por Work: interacción mixta.**
