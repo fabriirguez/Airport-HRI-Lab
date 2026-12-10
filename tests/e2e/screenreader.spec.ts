@@ -62,6 +62,7 @@ test('A/B, adaptive following: task, selection, confirmation, wait, recovery (al
   await walkTowards(page, robotPos, (s) => s.robot.state === 'arrived', 120_000, 2.2);
   await walkTowards(page, (s) => zoneOf(s, 'CK-A'), (s) => s.passenger.inZoneOf === 'CK-A', 30_000, 0.3);
   await expect.poll(async () => (await snapshot(page)).attempt.status, { timeout: 10_000 }).toBe('closed');
+  await expect(page.getByTestId('kiosk')).toHaveAttribute('data-view', 'success'); // the panel redraws on the next publish (≤ 100 ms)
   const t7 = await tree(page, '7-exito');
   expect(t7).toMatch(/- status:\n\s+- heading "Has llegado ✓"[^\n]*\n\s+- paragraph: Mostrador A/);
   expect(t7).toMatch(/status: Tarea finalizada/);

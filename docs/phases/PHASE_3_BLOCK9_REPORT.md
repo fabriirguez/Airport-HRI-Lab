@@ -186,5 +186,15 @@ Los cuatro fallos de datos se reprodujeron antes de corregirlos, en una prueba t
 - **Versión:** `0.4.0-b9`.
 
 ### 9.7 Pruebas de esta ronda
-<<R9>>
+**Commit medido:** `9c7f8e6` (árbol limpio): `33c8f52` con las correcciones y `9c7f8e6` con el ajuste de la etiqueta impresa, que se recortaba.
+
+| Comando | Resultado |
+|---|---|
+| `npm run typecheck` | Sin errores |
+| `npm test` | **240/240**: 13 regresiones nuevas en `wizard.test.ts` (los cinco puntos y las decisiones), etiqueta del robot en `robotConcepts.test.ts`, sesión C09 ampliada en el diccionario, catálogo con 32 fichas |
+| `npm run e2e` completa | **118/120** sobre `9c7f8e6` (25,5 min). Las dos falladas, `checkin.spec.ts` (vuelo equivocado) y `screenreader.spec.ts`, agotaron su tiempo con una carga media del sistema de 17. Repetidas aisladas con carga 8: **13/13**. La causa de esas dos no está aislada; coinciden con la carga |
+| `screenreader.spec.ts` | Tenía además una carrera propia: tomaba el árbol de accesibilidad al cerrar el intento, antes de que el panel se redibujara (≤ 100 ms). Ahora espera a que el panel muestre el éxito. Repetida tras el cambio: 1/1 |
+| `wizard.spec.ts` | 14/14, con las dos E2E nuevas: nota atrasada rechazada y respuesta decidida fuera de alcance confirmada una sola vez al volver |
+
+**Sesión de prueba exportada** (`docs/samples/c09/`), regenerada en la ejecución completa sobre `9c7f8e6`: `appVersion` `0.4.0-b9`, guion `c09-v2`, cinco respuestas con su decisión y su confirmación de pintado, sin rechazos; marcada como prueba automática.
 
