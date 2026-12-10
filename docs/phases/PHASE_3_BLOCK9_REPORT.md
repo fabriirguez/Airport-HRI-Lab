@@ -94,7 +94,35 @@ La vista del operador se vincula a la sesión del pasajero con la misma regla qu
 **Sesión de prueba** (`docs/samples/c09/`): JSON y los cuatro CSV de una sesión completa generada por la E2E. El recorrido es fuera del catálogo, dos aclaraciones, A, «Guíame», éxito y explicación final. Está marcada como prueba automática (`LEEME.md`).
 
 ## 6. Pruebas
-<<RESULTS>>
+**Commit medido:** `58df637` (árbol limpio).
+
+| Comando | Resultado |
+|---|---|
+| `npm run typecheck` | Sin errores |
+| `npm test` | **227/227**. Nuevas: `wizard.test.ts` (18) y la sesión C09 del diccionario de datos; catálogo con 31 fichas |
+| `npm run e2e` | **117/117** en una ejecución completa (21,3 min, carga media de 4,9 al empezar). Nuevas: `wizard.spec.ts` (12) y las ocho fichas C09 del modo de inspección |
+
+**Qué comprueba `wizard.spec.ts`**, con dos ventanas reales y los controles de la vista del operador:
+- **Sesión completa:**
+  - destino fuera del catálogo, dos aclaraciones y petición clara de A;
+  - confirmación en la pantalla, sin «Guíame» en la vista del operador;
+  - «Guíame» del participante, seguimiento y éxito;
+  - explicación final;
+  - descarga del JSON y de los cuatro CSV desde el investigador.
+- **Rama B:** tramitada sin corrección, con la discrepancia registrada; «Guíame» hacia B es un error del participante.
+- **Tres peticiones ambiguas:** la lista en pantalla y la elección del participante tocando.
+- **Desviación del guion:** necesita un segundo clic y queda como error del operador, no del participante.
+- **Aislamiento:** orden duplicada, otra sesión, otro intento y pasajero recargado.
+- **La vista del participante no delata al operador:** no aparecen «operador», «Mago de Oz», «voz simulada», la transcripción ni las notas.
+- **Configuraciones no válidas:** facturación, seguimiento adaptativo, colisiones activadas y otra tarea se rechazan sin crear sesión.
+- **Misión por defecto intacta:** «Pedir ayuda», condiciones `scripted/screen` y la vista del operador que avisa de que no hay modo C09.
+- **Accesibilidad:** axe-core sin infracciones en la vista del operador y en la respuesta C09; «Inicio de turno» se alcanza y se pulsa con teclado.
+
+**Sesión de prueba exportada** (`docs/samples/c09/`):
+- `meta.build.commit = 58df637…`, `treeClean = true`;
+- `meta.automatedTest = true`, `sessionType = demo`, participante `PRUEBA-AUTOMATICA`;
+- condiciones `fixed / off / wizard / oral_request_written_response`; guion `c09-v1`;
+- cierre `success_independent` sin errores; cuatro turnos en `…_turnos.csv`.
 
 ## 7. Preguntas para Work
 1. **Texto de la explicación final** (propuesto): «Gracias por tu participación. En esta prueba, una persona del equipo escuchaba lo que le decías al robot y elegía su respuesta entre frases preparadas de antemano. El robot no entendía la voz por sí mismo ni usaba inteligencia artificial. Si tienes alguna pregunta, puedes hacerla ahora.» ¿Se aprueba o se sustituye?
