@@ -39,7 +39,7 @@ La etiqueta `appVersion` es legible pero **no identifica el código**: cada sesi
 6. **Mago de Oz (C09)** con operador, guion `c09-v2`, confirmación de presentación en pantalla separada de la decisión del operador, procedencia de los errores del participante y explicación final aprobada (bloque 9).
 7. **Reproductor de sesiones** y acabado visual acotado (bloque 10).
 
-La misión A/B por defecto conserva el comportamiento, las reglas de éxito y los parámetros de la referencia; sus hashes de configuración cambiaron solo cuando se añadieron parámetros nuevos (bloque 7), documentado en D-031.
+La misión A/B por defecto **conserva las reglas de éxito** de la referencia (destino correcto pedido y 3 s en su zona, D-019) y sus condiciones predeterminadas (guiado fijo, sin colisiones, control por pantalla). **No es idéntica a `8a91a40`:** hay cambios documentados que afectan a lo que ve y hace el participante: el robot B con sus pantallas (D-025), la tarjeta inicial como diálogo modal que **impide moverse antes de «Empezar»** (D-032; en `8a91a40` se podía caminar detrás de la tarjeta y el intento podía empezar desde otra posición), el foco gestionado y los atajos desactivables, el panel y los textos del robot revisados, los parámetros nuevos en `params` (que cambian los hashes de configuración, D-031) y el acabado visual. Los datos de `8a91a40` y los de la versión final se interpretan cada uno con sus reglas.
 
 ## 5. Datos que produce
 - **JSON** `airport-hri-lab/session@0.2`: `meta` (sesión, condiciones, compilación, configuración), `params`, `attempts`, `events` (con actor `participant`, `robot`, `moderator`, `operator` o `system`), `poses` a 5 Hz y `exportedAt`.

@@ -4,7 +4,7 @@
 // researcher downloads; the RECONSTRUCTED moments come from the replay at the same instants. Their comparison is
 // written to docs/samples/c10/ for the report (F3-5).
 import { test, expect, type Page } from '@playwright/test';
-import { mkdirSync, writeFileSync, copyFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, copyFileSync, readFileSync } from 'node:fs';
 import { snapshot, ready, walkTowards, robotPos, zoneOf, expectNoAxeViolations, tabTo } from './a11yHelpers.ts';
 
 type Moment = { label: string; t: number; kiosk: string; view: string; title: string; robot: string; attempt: { attempt: number; status: string; outcome: string | null; errors: number }; rx: number; ry: number; px: number; py: number };
@@ -104,4 +104,13 @@ test('the C09 sample session replays the operator replies and the final explanat
   await expect(page.getByTestId('replay-error')).toContainText('plano');
   await page.getByTestId('replay-file').setInputFiles({ name: 'no.json', mimeType: 'application/json', buffer: Buffer.from('{"x":1}') });
   await expect(page.getByTestId('replay-error')).toContainText('no es una sesión');
+  // review of PR #20: a file of an older version (same floorplan, other interface) loads with its limitation declared
+  const sample = JSON.parse(readFileSync('docs/samples/c09/sesion-prueba-automatica.json', 'utf8')) as { meta: Record<string, unknown>; poses: Array<Record<string, unknown>> };
+  sample.meta['appVersion'] = '0.2.2-b2'; delete sample.meta['build']; for (const p of sample.poses) delete p['attempt'];
+  await page.getByTestId('replay-file').setInputFiles({ name: 'antigua.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(sample)) });
+  await expect(page.getByTestId('replay-time')).toBeVisible();
+  await expect(page.getByTestId('replay-compat').first()).toContainText('0.2.2-b2');
+  await expect(page.getByTestId('replay-compat').first()).toContainText('No son evidencia histórica exacta');
+  await expect(page.getByTestId('replay-texts')).toContainText('no comprobados');
+  await page.screenshot({ path: 'docs/screenshots/b10-reproductor-version-antigua.png' });
 });

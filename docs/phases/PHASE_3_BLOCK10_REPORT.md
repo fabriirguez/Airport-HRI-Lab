@@ -1,6 +1,6 @@
 # Bloque 10 — Reproductor de sesiones, acabado visual acotado y cierre (C10; F3-4, F3-5; F5; D-034)
 
-Fecha: 2026-12-11 · Estado: **entregado para auditoría final de Work** · Rama `fase3/b10-reproductor-acabado` desde `8feea4f` (PR #19 fusionada) · PR independiente, abierta, con commits separados por parte.
+Fecha: 2026-12-11 · Estado: **corregido tras la revisión de Work de la PR #20 (§8); entregado para nueva revisión** · Rama `fase3/b10-reproductor-acabado` desde `8feea4f` (PR #19 fusionada) · PR independiente, abierta, con commits separados por parte.
 
 **Versiones.** La referencia académica sigue siendo **`8a91a40`**. La misión predeterminada (A/B, guiado fijo, sin colisiones, control guionizado) no cambia. `appVersion` sigue en `0.4.0-b9`. Los resultados de este informe se identifican por el commit del build (§6).
 
@@ -22,17 +22,19 @@ Fecha: 2026-12-11 · Estado: **entregado para auditoría final de Work** · Rama
 
 | Dato | Fidelidad | Fuente |
 |---|---|---|
-| Pantalla del panel, título, texto y botones | **Exacta** en cada instante | `robot.screen_changed`, destinos elegidos y pedidos, respuestas C09 |
+| Pantalla del panel (qué pantalla) y sus botones | **Exacta** en cada instante | `robot.screen_changed`, destinos elegidos y pedidos, respuestas C09 |
+| Título y texto del panel y de las pantallas del robot | **Exactos solo en archivos de `0.3.0-b8` y `0.4.0-b9`** (mismo código de textos). En versiones anteriores, incluida `8a91a40`, se muestran los textos actuales con una advertencia: no son evidencia histórica | `kioskModel` / `robotLookFor` sobre el estado reconstruido |
 | Estado del robot (idle, interact, guide, paused, arrived, waiting_passenger, blocked) | **Exacta** | `robot.state_changed` |
 | Intento: estado, destino elegido y pedido, errores, ayudas, desenlace | **Exacta** | eventos del participante, moderador y sistema |
 | «Reanudar» disponible en la espera adaptativa | **Exacta** | `follow_recovered`, `follow_recovery_revoked`, `follow_resumed` |
 | Respuestas del operador (C09), confirmación tramitada, explicación final | **Exacta** | `operator.response_selected`, `operator.debrief_shown` |
-| Posiciones y rumbos | **Exactas** en cada muestra (cada 200 ms); **interpoladas** linealmente entre muestras; **mantenidas** tras la última | `poses[]` |
-| Tras un reinicio, hasta la primera muestra nueva | **Exacta** por regla (salida del robot y del pasajero) | `moderator.attempt_reset`, `robotHome`, `plan.start` |
+| Posiciones y rumbos | **Exactas** en cada muestra (cada 200 ms); **interpoladas** linealmente entre dos muestras del mismo intento; **mantenidas** tras la última. En archivos sin `poses[].attempt` el intento de cada muestra se reconstruye desde los reinicios; la muestra del instante de un reinicio no se usa | `poses[]`, `moderator.attempt_reset` |
+| Tras un reinicio | **Exacta** en el instante del reinicio (salida del robot y del pasajero); **mantenida** hasta la primera muestra del intento nuevo, porque el participante puede haber empezado a moverse | `moderator.attempt_reset`, `robotHome`, `plan.start` |
+| Zona del pasajero (colas compartidas) | **Exacta**: misma regla que la simulación (objetivo, último pedido, otro coincidente) | poses y destinos |
 | Distancia restante («Quedan N m») | **Estimada**: línea recta hasta la parada del destino pedido | no está en el archivo |
 | Ruta planificada, temporizador de espera de 3 s, aviso del investigador, cámara del participante, pulsaciones | **No registrados** | — |
 
-Cada dato lleva su etiqueta en la vista («exacto», «interpolado entre muestras», «estimado», «no registrado»). Un archivo de otro plano o que no sea una sesión se rechaza con el motivo.
+Cada dato lleva su etiqueta en la vista («exacto», «interpolado entre muestras», «estimado», «no registrado»), y la fila «Textos del panel» dice si son los de la versión del archivo. Un archivo de otro plano, de otra configuración de facturación o que no sea una sesión se rechaza con el motivo; un archivo de una versión con otros textos se carga con la advertencia visible.
 
 ## 3. Comparación original / reconstruido (F3-5)
 **Unitarias** (`tests/unit/replay.test.ts`): cuatro sesiones simuladas paso a paso, con el pasajero caminando con la entrada normal (sin teletransportes): A/B con destino incorrecto, pausa, reanudación, reinicio y éxito; seguimiento adaptativo con espera, recuperación retirada y reanudación; facturación; y C09. En **todos los pasos de 50 ms** coinciden pantalla, estado del robot, intento, «Reanudar», título y botones del panel y aspecto del robot. Las posiciones son exactas en cada muestra y se desvían como máximo 0,15 m entre muestras (interpolación a 200 ms con ≤ 1,4 m/s).
@@ -96,3 +98,12 @@ En los ocho momentos coinciden pantalla, vista del panel, título, estado del ro
 
 ## 7. Pendientes (lista única)
 Ver `docs/LIMITATIONS.md`. Los que dependen de personas: la comprobación manual con VoiceOver (Fabricio, antes de la defensa), la auditoría final de Work y la aprobación de las decisiones que siguen como propuestas (D-026 a D-029 y D-034).
+
+## 8. Correcciones tras la revisión de Work de la PR #20
+1. **Reinicios y archivos antiguos.** Sin `poses[].attempt`, tras el primer reinicio la reproducción se quedaba en la salida. Ahora el intento de cada muestra se reconstruye desde los reinicios (una muestra estrictamente posterior a un reinicio pertenece al intento que abrió; la tomada en el mismo instante es ambigua y no se usa), nunca se interpola entre intentos y la posición de salida solo es «exacta» en el instante del reinicio: después queda «mantenida» hasta la primera muestra. **Regresión:** archivo sin `poses[].attempt` ni `exportedAt` con movimiento en el segundo intento, comparado paso a paso con la sesión en vivo.
+2. **Colas compartidas.** Caso de Work reproducido (tarea T-ZM2043, petición ZM2041, pasajero en la cola compartida: la simulación da ZM2043 y el reproductor daba ZM2041). Ahora aplica la misma prioridad que `MissionSim.zoneOf`: objetivo de la tarea, último destino pedido y después otro destino coincidente. **Regresión:** ese caso y el de destino pedido frente a otro coincidente, comparados con la simulación en todos los pasos.
+3. **Compatibilidad.** El hash del plano no bastaba. El reproductor declara ahora qué permite reconstruir fielmente: pantallas, estados, intento y posiciones se leen del archivo en cualquier versión; los **textos** solo son los que vio el participante en `0.3.0-b8` y `0.4.0-b9`, cuyo código de textos es el actual. Con otra versión, incluida `8a91a40`, se carga con una advertencia visible y la fila «Textos del panel» lo indica. Una configuración de facturación distinta se rechaza. **Regresiones:** unitaria (clasificación de versiones) y E2E (archivo con `appVersion` `0.2.2-b2` y sin `poses[].attempt`: advertencia y etiqueta).
+4. **Documentación.** La tabla de fidelidad (§2) distingue pantalla de textos y la salida tras un reinicio; `docs/LIMITATIONS.md` y D-034 lo recogen; el resumen para Claude Desktop sustituye «conserva el comportamiento de la referencia» por la lista de cambios documentados, incluido impedir el movimiento antes de «Empezar».
+
+**Pruebas de esta ronda:** <<R10>>
+

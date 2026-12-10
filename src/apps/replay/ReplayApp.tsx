@@ -28,6 +28,9 @@ function load(text: string): { replay: SessionReplay; scenario: Scenario } {
   const scenario = Object.values(SCENARIOS).find((sc) => sc.id === s.meta.scenarioId);
   if (!scenario) throw new Error(`Escenario desconocido en el archivo: ${s.meta.scenarioId}.`);
   if (s.meta.floorplanHash !== PLAN.floorplanHash) throw new Error(`El plano del archivo (${s.meta.floorplanId}, hash ${s.meta.floorplanHash.slice(0, 8)}…) no es el de esta versión (${PLAN.floorplanHash.slice(0, 8)}…): la escena podría no corresponder.`);
+  // the configuration of the file must be the one this code knows (the check-in configuration, when the scenario uses one)
+  const cfg = (s.meta as { config?: { checkinId?: string | null } }).config;
+  if (cfg?.checkinId && cfg.checkinId !== CHECKIN.config.id) throw new Error(`La configuración de facturación del archivo (${cfg.checkinId}) no es la de esta versión.`);
   return { replay: new SessionReplay(s, PLAN, scenario, scenario.checkinId ? CHECKIN : undefined), scenario };
 }
 
@@ -79,6 +82,7 @@ export function ReplayApp() {
         {loaded && <span className="session-tag" data-testid="replay-session">{loaded.replay.session.meta.sessionId}</span>}
         {loaded && <span className="meta">{loaded.name} · {loaded.replay.session.schema} · {loaded.replay.session.meta.appVersion} · build {loaded.replay.session.meta.build?.commit?.slice(0, 7) ?? 'desconocido'}{loaded.replay.session.meta.automatedTest ? ' · prueba automática' : ''}</span>}
         {error && <p className="warn" role="alert" data-testid="replay-error">{error}</p>}
+        {loaded && loaded.replay.compat.notes.map((n, i) => <p key={i} className="warn" role="status" data-testid="replay-compat">{n}</p>)}
       </header>
       {loaded && frame && snap && <>
         <div className="replay-controls" role="group" aria-label="Controles de reproducción">
@@ -112,6 +116,7 @@ export function ReplayApp() {
               <dt>Robot</dt><dd>{snap.robot.state} · ({snap.robot.position.x.toFixed(2)}, {snap.robot.position.y.toFixed(2)})</dd>
               <dt>Pasajero</dt><dd>({snap.passenger.position.x.toFixed(2)}, {snap.passenger.position.y.toFixed(2)}) · zona {snap.passenger.inZoneOf ?? '—'}</dd>
               <dt>Pantalla del robot</dt><dd>{snap.kiosk}</dd>
+              <dt>Textos del panel</dt><dd data-testid="replay-texts">{frame.fidelity.texts === 'exact' ? 'exactos (versión con los mismos textos)' : 'de la versión actual; no comprobados para la versión del archivo'}</dd>
               <dt>Poses</dt><dd>{FIDELITY[frame.fidelity.pose]}</dd>
               <dt>Distancia restante</dt><dd>{FIDELITY[frame.fidelity.remaining]}{frame.fidelity.remaining === 'estimated' ? ' (línea recta hasta la parada)' : ''}</dd>
               <dt>Ruta planificada</dt><dd>{FIDELITY[frame.fidelity.route]}</dd>

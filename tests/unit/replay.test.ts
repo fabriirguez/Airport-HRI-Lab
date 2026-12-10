@@ -133,3 +133,59 @@ describe('session replay (block 10)', () => {
     expect(replay.at(1100).snapshot.robot.state).toBe('idle');
   });
 });
+
+describe('review of PR #20 (Work, 2026-12-11)', () => {
+  it('1. old file without poses[].attempt: the second attempt moves (attempt reconstructed from the resets); no interpolation across the reset; home only exact AT the reset', () => {
+    const sim = new MissionSim(plan, ab, { sessionId: 'S-R6' }, DEFAULT_MISSION_PARAMS, clocks());
+    sim.acceptTask('T-A'); sim.openDestinations(); sim.selectDestination('CK-A'); sim.requestGuide();
+    const live = record(sim, [
+      (s, i) => { if (i < 40) toward(s, s.robot.position, 2); if (i === 40) { still(s); s.resetAttempt(); } if (i === 44) s.acceptTask('T-A'); if (i === 48) s.openDestinations(); if (i === 50) s.selectDestination('CK-A'); if (i === 52) s.requestGuide(); if (i > 52) toward(s, s.robot.position, 2); },
+    ], 160);
+    const old = JSON.parse(JSON.stringify(sim.exportSession())) as Record<string, unknown>; delete old['exportedAt'];
+    for (const p of old['poses'] as Array<Record<string, unknown>>) delete p['attempt'];
+    const replay = new SessionReplay(old as unknown as ReturnType<MissionSim['exportSession']>, plan, ab);
+    expect(replay.compat.poseAttemptRecorded).toBe(false);
+    // movement in the second attempt is reproduced
+    const late = replay.at(150 * 50).snapshot;
+    expect(Math.hypot(late.robot.position.x - 44, late.robot.position.y - 51.5)).toBeGreaterThan(1.5); // the robot left home (≈ 5 s of guiding)
+    expect(late.attempt.attempt).toBe(2);
+    for (let i = 0; i < live.length; i++) compare(live[i]!, replay.at(i * 50), i % 4 === 0 ? 0.001 : 0.15);
+    // at the reset: exact home; 50 ms later (before the first sample of attempt 2): held, not exact; no sample of attempt 1 used
+    expect(replay.at(2000).fidelity.pose).toBe('exact'); expect(replay.at(2000).snapshot.robot.position).toEqual({ x: 44, y: 51.5 });
+    expect(replay.at(2050).fidelity.pose).toBe('held');
+    // the sample taken at the instant of the reset (attempt 1) is never attributed to attempt 2
+    expect(replay.at(2199).snapshot.passenger.position).toEqual({ x: 44, y: 54 });
+  });
+  it('2. shared queue: task T-ZM2043, request ZM2041, passenger inside the shared queue → zone ZM2043 (target first), as the simulation', () => {
+    const sim = new MissionSim(plan, fact, { sessionId: 'S-R7' }, DEFAULT_MISSION_PARAMS, clocks(), checkin);
+    sim.acceptTask('T-ZM2043'); sim.openDestinations(); sim.selectDestination('ZM2041');
+    const live = record(sim, [(s, i) => { if (i === 2) s.requestGuide(); if (i > 2) { if (s.snapshot().robot.state === 'arrived') toward(s, zoneA, 0.2); else toward(s, s.robot.position, 2); } }], 1200);
+    const inZone = live.filter((l) => l.passenger.inZoneOf !== null);
+    expect(inZone.length).toBeGreaterThan(10);
+    expect(new Set(inZone.map((l) => l.passenger.inZoneOf))).toEqual(new Set(['ZM2043'])); // the simulation names the task's flight
+    const replay = new SessionReplay(sim.exportSession(), plan, fact, checkin);
+    // at the pose samples the zone is the simulation's; between samples the interpolated position may cross the boundary a
+    // few centimetres earlier or later, but the zone NAMED is never the other flight of the shared queue
+    const seen = new Set<string | null>();
+    for (let i = 0; i < live.length; i++) { const f = replay.at(i * 50).snapshot; seen.add(f.passenger.inZoneOf); if (i % 4 === 0) { expect(f.passenger.inZoneOf, `t=${i * 50}`).toBe(live[i]!.passenger.inZoneOf); expect(f.arrival.zoneCounterId).toBe(live[i]!.arrival.zoneCounterId); } }
+    expect(seen).toEqual(new Set([null, 'ZM2043']));
+    // the other orders too: requested destination before another match
+    const sim2 = new MissionSim(plan, fact, { sessionId: 'S-R8' }, DEFAULT_MISSION_PARAMS, clocks(), checkin);
+    sim2.acceptTask('T-ZK1187'); sim2.openDestinations(); sim2.selectDestination('ZM2043'); sim2.requestGuide(); sim2.passenger.position = zoneA; for (let i = 0; i < 4; i++) sim2.step(0.05); // up to the next pose sample (t = 200)
+    expect(sim2.snapshot().passenger.inZoneOf).toBe('ZM2043');
+    expect(new SessionReplay(sim2.exportSession(), plan, fact, checkin).at(sim2.now).snapshot.passenger.inZoneOf).toBe('ZM2043');
+  });
+  it('3. compatibility: texts are exact only for 0.3.0-b8 and 0.4.0-b9; an older version loads with the limitation declared', () => {
+    const sim = new MissionSim(plan, ab, { sessionId: 'S-R9' }, DEFAULT_MISSION_PARAMS, clocks()); sim.acceptTask('T-A'); sim.step(0.05);
+    const current = new SessionReplay(sim.exportSession(), plan, ab);
+    expect(current.compat).toMatchObject({ appVersion: '0.4.0-b9', faithfulTexts: true, poseAttemptRecorded: true, notes: [] });
+    expect(current.at(50).fidelity.texts).toBe('exact');
+    const old = JSON.parse(JSON.stringify(sim.exportSession())) as { meta: Record<string, unknown>; poses: Array<Record<string, unknown>> };
+    old.meta['appVersion'] = '0.2.2-b2'; delete old.meta['build']; for (const p of old.poses) delete p['attempt'];
+    const r = new SessionReplay(old as unknown as ReturnType<MissionSim['exportSession']>, plan, ab);
+    expect(r.compat).toMatchObject({ appVersion: '0.2.2-b2', buildCommit: null, faithfulTexts: false, poseAttemptRecorded: false });
+    expect(r.compat.notes).toHaveLength(2);
+    expect(r.compat.notes[0]).toContain('No son evidencia histórica exacta');
+    expect(r.at(50).fidelity.texts).toBe('estimated');
+  });
+});

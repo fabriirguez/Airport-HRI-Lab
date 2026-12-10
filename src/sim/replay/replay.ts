@@ -20,11 +20,22 @@ export type Fidelity = 'exact' | 'interpolated' | 'held' | 'estimated' | 'missin
 export interface ReplayFrame {
   t: number;
   snapshot: Snapshot;
-  fidelity: { pose: Fidelity; attempt: Fidelity; robotState: Fidelity; screen: Fidelity; remaining: Fidelity; route: Fidelity; arrival: Fidelity };
+  fidelity: { pose: Fidelity; attempt: Fidelity; robotState: Fidelity; screen: Fidelity; /** texts of the panel and robot screens: exact only for the versions whose texts equal this code */ texts: Fidelity; remaining: Fidelity; route: Fidelity; arrival: Fidelity };
   /** events up to and including t (the last one is what the panel reflects) */
   eventIndex: number;
 }
 export interface ReplayMark { t: number; label: string; seq: number; type: string }
+/** Which parts of a file this version can rebuild faithfully (review of PR #20). */
+export interface ReplayCompat {
+  /** version label and build of the file */ appVersion: string; buildCommit: string | null;
+  /** true when the panel and robot texts of the file's version are the ones of this code (verified: 0.3.0-b8 and 0.4.0-b9) */
+  faithfulTexts: boolean;
+  /** true when poses carry their attempt (session@0.2 from block 6); otherwise the attempt of a pose is reconstructed from the resets */
+  poseAttemptRecorded: boolean;
+  /** Spanish explanation shown in the view when something is not faithful */ notes: string[];
+}
+/** Versions whose panel and robot texts equal the current code (kioskCopy/kioskModel unchanged for the scripted screens). */
+export const FAITHFUL_TEXT_VERSIONS = ['0.3.0-b8', '0.4.0-b9'];
 
 const WRAP = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 const lerpAngle = (a: number, b: number, k: number) => a + WRAP(b - a) * k;
@@ -47,7 +58,10 @@ export class SessionReplay {
   readonly marks: ReplayMark[];
   readonly destinations: Destination[];
   private readonly poses: ExportedSession['poses'];
+  /** attempt of each pose: recorded (0.2) or reconstructed from the resets (undefined = ambiguous: a sample at the instant of a reset) */
+  private readonly poseAttempt: Array<number | undefined>;
   private readonly kioskRange: number;
+  readonly compat: ReplayCompat;
   readonly session: ExportedSession; readonly plan: FloorPlan; readonly scenario: Scenario;
   constructor(session: ExportedSession, plan: FloorPlan, scenario: Scenario, checkin?: ResolvedCheckin) {
     this.session = session; this.plan = plan; this.scenario = scenario;
@@ -58,6 +72,23 @@ export class SessionReplay {
     this.destinations = resolveDestinations(plan, scenario, scenario.checkinId ? checkin : undefined);
     this.kioskRange = (session.params as Partial<typeof DEFAULT_MISSION_PARAMS> | undefined)?.kioskRange ?? DEFAULT_MISSION_PARAMS.kioskRange;
     this.marks = this.events.filter((e) => MARKS[e.type]).map((e) => ({ t: e.t_elapsed, label: MARKS[e.type]!, seq: e.seq, type: e.type }));
+    // attempt of each pose. Recorded since block 6 (session@0.2 with poses[].attempt). In older files it is reconstructed
+    // from the resets, the only events that change the attempt: a sample strictly after a reset belongs to the attempt it
+    // opened; a sample AT the instant of a reset is ambiguous and is attributed to no attempt (never used across the reset).
+    const resets = this.events.filter((e) => e.type === 'moderator.attempt_reset').map((e) => ({ t: e.t_elapsed, attempt: Number(e.data['attempt']) }));
+    const initial = this.events.find((e) => e.type === 'system.session_created')?.attempt ?? 1;
+    const recorded = this.poses.length > 0 && this.poses.every((p) => typeof (p as { attempt?: number }).attempt === 'number');
+    this.poseAttempt = this.poses.map((p) => {
+      const rec = (p as { attempt?: number }).attempt; if (typeof rec === 'number') return rec;
+      if (resets.some((r) => r.t === p.t)) return undefined;
+      const last = [...resets].reverse().find((r) => r.t < p.t); return last ? last.attempt : initial;
+    });
+    const meta = session.meta as Partial<ExportedSession['meta']>;
+    const appVersion = meta.appVersion ?? 'desconocida', faithfulTexts = FAITHFUL_TEXT_VERSIONS.includes(appVersion);
+    const notes: string[] = [];
+    if (!faithfulTexts) notes.push(`Archivo de la versión ${appVersion}: las pantallas, los estados y las posiciones se reconstruyen del archivo, pero los textos del panel y de las pantallas del robot que se muestran son los de la versión actual (${FAITHFUL_TEXT_VERSIONS.join(', ')}) y pueden no coincidir con los que vio el participante. No son evidencia histórica exacta.`);
+    if (!recorded) notes.push('Las poses no llevan su intento (archivo anterior al bloque 6): el intento de cada muestra se reconstruye a partir de los reinicios; una muestra tomada en el mismo instante que un reinicio no se usa.');
+    this.compat = { appVersion, buildCommit: meta.build?.commit ?? null, faithfulTexts, poseAttemptRecorded: recorded, notes };
   }
 
   /** State at simulation instant t (ms). Events with t_elapsed ≤ t have happened. */
@@ -99,8 +130,9 @@ export class SessionReplay {
     }
     // ---- poses: exact at a sample, interpolated between two samples of the same attempt, held after the last one
     const { robot, passenger, fidelity: poseFidelity } = this.poseAt(t, attempt.attempt, resetAt);
-    const zone = this.destinations.find((dd) => pointInShape(passenger, dd.waitZone.shape));
-    const zoneId = zone ? (zone.counterId === attempt.targetCounterId ? zone.counterId : (this.destinations.find((dd) => dd.counterId === attempt.guideRequestedFor && pointInShape(passenger, dd.waitZone.shape))?.counterId ?? zone.counterId)) : null;
+    // same rule as MissionSim.zoneOf (shared queues): the task's target first, then the last requested destination, then the first match
+    const inside = this.destinations.filter((dd) => pointInShape(passenger, dd.waitZone.shape));
+    const zoneId = inside.length === 0 ? null : (inside.find((dd) => dd.counterId === attempt.targetCounterId) ?? inside.find((dd) => dd.counterId === attempt.guideRequestedFor) ?? inside[0]!).counterId;
     const target = this.destinations.find((dd) => dd.counterId === attempt.targetCounterId), requested = this.destinations.find((dd) => dd.counterId === attempt.guideRequestedFor);
     // remaining distance: NOT recorded; estimated as the straight line to the stop of the requested destination
     const remaining = requested && (robotState === 'guide' || robotState === 'paused' || robotState === 'waiting_passenger' || robotState === 'blocked') ? dist(robot, requested.waitZone.robotStop) : 0;
@@ -123,28 +155,28 @@ export class SessionReplay {
     };
     return {
       t, snapshot, eventIndex,
-      fidelity: { pose: poseFidelity, attempt: 'exact', robotState: 'exact', screen: 'exact', remaining: requested ? 'estimated' : 'exact', route: 'missing', arrival: 'missing' },
+      fidelity: { pose: poseFidelity, attempt: 'exact', robotState: 'exact', screen: 'exact', texts: this.compat.faithfulTexts ? 'exact' : 'estimated', remaining: requested ? 'estimated' : 'exact', route: 'missing', arrival: 'missing' },
     };
   }
 
   private wizardMode(): boolean { return (this.session.meta as Partial<Snapshot['meta']>).conditions?.control === 'wizard'; }
 
   private poseAt(t: number, attempt: number, resetAt: number | null): { robot: { x: number; y: number; h: number }; passenger: { x: number; y: number; h: number }; fidelity: Fidelity } {
-    const P = this.poses;
-    // a reset puts robot and passenger back home (session.robotHome, plan.start, heading south as the simulation does);
-    // until the first pose sample after it, that is the exact pose (the file samples poses every 200 ms, not at the reset)
-    if (resetAt !== null && resetAt <= t && !P.some((p) => p.t >= resetAt && p.t <= t && (p as { attempt?: number }).attempt === attempt)) {
-      const home = this.session.robotHome;
-      return { robot: { x: home.position.x, y: home.position.y, h: home.heading }, passenger: { x: this.plan.start.position.x, y: this.plan.start.position.y, h: -Math.PI / 2 }, fidelity: 'exact' };
-    }
+    const P = this.poses, A = this.poseAttempt;
     if (P.length === 0) return { robot: { x: 0, y: 0, h: 0 }, passenger: { x: 0, y: 0, h: 0 }, fidelity: 'missing' };
-    // last sample at or before t, first sample after t
-    let lo = -1; for (let i = 0; i < P.length; i++) { if (P[i]!.t <= t) lo = i; else break; }
+    // a reset puts robot and passenger back home (session.robotHome, plan.start, heading south as the simulation does). That
+    // pose is exact AT the reset; afterwards the participant may already be walking, so until the first sample of the new
+    // attempt it is only held (review of PR #20). The file samples poses every 200 ms, not at the reset.
+    if (resetAt !== null && resetAt <= t && !P.some((p, i) => A[i] === attempt && p.t >= resetAt && p.t <= t)) {
+      const home = this.session.robotHome;
+      return { robot: { x: home.position.x, y: home.position.y, h: home.heading }, passenger: { x: this.plan.start.position.x, y: this.plan.start.position.y, h: -Math.PI / 2 }, fidelity: t === resetAt ? 'exact' : 'held' };
+    }
+    // last sample of THIS attempt at or before t and its next sample: never interpolate across attempts (ambiguous samples excluded)
+    let lo = -1, hi = -1;
+    for (let i = 0; i < P.length; i++) { if (A[i] !== attempt) continue; if (P[i]!.t <= t) lo = i; else { hi = i; break; } }
     if (lo < 0) return { robot: P[0]!.robot, passenger: P[0]!.passenger, fidelity: 'held' };
-    const a = P[lo]!, b = P[lo + 1];
+    const a = P[lo]!, b = hi >= 0 ? P[hi]! : undefined;
     if (a.t === t || !b) return { robot: a.robot, passenger: a.passenger, fidelity: a.t === t ? 'exact' : 'held' };
-    const sameAttempt = ((a as { attempt?: number }).attempt ?? attempt) === ((b as { attempt?: number }).attempt ?? attempt);
-    if (!sameAttempt) return { robot: a.robot, passenger: a.passenger, fidelity: 'held' }; // a reset in between: no interpolation across it
     const k = (t - a.t) / (b.t - a.t);
     const mix = (p: typeof a.robot, q: typeof b.robot) => ({ x: p.x + (q.x - p.x) * k, y: p.y + (q.y - p.y) * k, h: lerpAngle(p.h, q.h, k) });
     return { robot: mix(a.robot, b.robot), passenger: mix(a.passenger, b.passenger), fidelity: 'interpolated' };
