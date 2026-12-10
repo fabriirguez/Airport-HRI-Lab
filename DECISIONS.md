@@ -252,7 +252,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - Los archivos anteriores no registran las condiciones: figuran como `unknown`. Tampoco tienen `exportedAt`: sus intervalos abiertos se informan como `null` en JSON y `unknown` en CSV, nunca como 0 (`docs/DATA_DICTIONARY.md` §4.1).
 - **Consecuencia:** como `params` incluye ahora los dos ajustes, el `paramsHash` de una sesión con guiado fijo y sin colisiones es distinto del de las sesiones del bloque 6, aunque el comportamiento sea el mismo.
 
-## D-032 · 2026-12-08 · propuesta (bloque 8; corregida tras la revisión de Work de `9266fc0`, pendiente de nueva revisión) · Recorrido por teclado, revisión de accesibilidad acotada, catálogo de estados y modo de inspección
+## D-032 · 2026-12-08 · **aceptada** (Work, 2026-12-09; PR #17 fusionada en `656b20d`, cabeza `14855a7`) · Recorrido por teclado, revisión de accesibilidad acotada, catálogo de estados y modo de inspección
 - **Contexto:** autorización de Work del 2026-12-08 para el bloque 8 (`PLAN_CIERRE.md` §5.3; F2-2, F2-3, F2-8; C01, C02, C03; R10). La versión académica sigue siendo `8a91a40`; los resultados de este bloque se identifican por el commit del build y se guardan aparte.
 - **Panel del pasajero desde un modelo puro** (`src/apps/shared/kioskModel.ts`): título, textos y botones de cada pantalla. Lo usan el componente y el catálogo, así que el catálogo enumera lo que ve el participante. Los textos no cambian.
 - **Foco tras un cambio de pantalla:** si el foco se perdió con los botones anteriores, o ya estaba en el panel, pasa al **panel** (`tabindex="-1"`, sin anillo) y el siguiente Tab llega a su primer botón. No se enfoca un botón porque resaltaría una opción: en T-A, «Mostrador A» es la respuesta correcta y la primera de la lista. Nunca se quita el foco a otro control. Con ratón no hay cambio visible.
@@ -270,7 +270,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - Enfocar el primer botón de cada pantalla: más rápido con teclado, pero resalta una opción.
   - Un modo de inspección con botones activos: el estado dejaría de ser el catalogado.
 - **Revisión de Work sobre `9266fc0`** (2026-12-09):
-  - **Tarjeta de la tarea como diálogo modal:** `aria-modal`, el foco se queda dentro con Tab y Mayús+Tab, y el resto lleva `inert`. Mientras está abierta no actúan los atajos ni el movimiento; antes se podía caminar detrás de ella (cambio de comportamiento menor).
+  - **Tarjeta de la tarea como diálogo modal:** `aria-modal`, el foco se queda dentro con Tab y Mayús+Tab, y el resto lleva `inert`. Mientras está abierta no actúan los atajos ni el movimiento. Es un cambio de comportamiento: en `8a91a40` y hasta `0.2.3-rehearsal.1` el pasajero podía caminar detrás de la tarjeta, así que el intento podía empezar desde una posición distinta del punto de salida; desde `0.3.0-b8` siempre empieza en el punto de salida.
   - **Rejilla del investigador:** columnas y filas con `minmax(0, …)`. El lienzo 3D conservaba su ancho anterior al estrechar la ventana o ampliar al 400 %.
   - **Atajos de una tecla (WCAG 2.1.4):** se pueden desactivar con una casilla o con `?shortcuts=off`; por defecto siguen activados. Mayús + ←/→ es el paso lateral alternativo a Q/E. Registro: `meta.input.singleKeyShortcuts` (valor inicial), evento `participant.shortcuts_changed` y columna CSV `single_key_shortcuts`. Es un ajuste de interfaz: no entra en los hashes. Campo aditivo: el esquema sigue siendo `session@0.2`.
   - **Pantallas del robot B:** fondo de los botones `#c23f25` (aprobado por Work). Pantallas y etiqueta impresa **sin mapeo tonal**: con el mapeo, el contraste renderizado era 3,75:1; sin él es 5,17:1. Su aspecto pasa a ser el de los colores de diseño.
@@ -279,7 +279,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - **Modo de inspección:** vista «Pantalla del robot de cerca» para leer y medir la pantalla frontal.
 - **Revisión de Work sobre la PR #17** (2026-12-09):
   - **Aceptado:** pantallas del robot B sin mapeo tonal.
-  - **Aceptado como regla del protocolo actual** (desde `0.3.0-b8`): sin movimiento ni atajos antes de «Empezar». La referencia académica `8a91a40` no cambia; allí, y hasta `0.2.3-rehearsal.1`, se podía caminar detrás de la tarjeta.
+  - **Aceptado como regla del protocolo actual** (desde `0.3.0-b8`): sin movimiento ni atajos antes de «Empezar». La referencia académica `8a91a40` no cambia. En `8a91a40` y hasta `0.2.3-rehearsal.1` el pasajero podía caminar detrás de la tarjeta, así que el intento podía empezar desde una posición distinta del punto de salida; desde `0.3.0-b8` siempre empieza en el punto de salida.
   - **Corrección:** los controles terminan antes del panel del robot y crecen hacia arriba. A 1280 × 720 en facturación, el panel tapaba la casilla de atajos. Prueba de visibilidad completa entre 641 y 1920 px.
   - **VoiceOver:** pendiente de una comprobación manual de Fabricio antes de la defensa. Se distingue «región de estado actualizada y verificada automáticamente» de «mensaje escuchado con VoiceOver», y no se declara conformidad de accesibilidad.
 
