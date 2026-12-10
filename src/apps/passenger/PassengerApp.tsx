@@ -388,19 +388,25 @@ export function PassengerApp() {
   // C09 (review of PR #19): the PASSENGER PANEL confirms that the operator's response is painted. After the DOM shows the
   // expected screen (and the reply text), the confirmation is sent after the frame that paints it (double rAF). Once per
   // response; the simulation refuses duplicates. It does not show that the participant read it; the 3D screen is not measured.
-  const confirming = useRef<string | null>(null);
+  // The key and the confirmation carry the ATTEMPT (review of 32121b4): a callback scheduled for a response of a previous
+  // attempt is cancelled when the pending response changes, and the simulation refuses it anyway.
+  const confirming = useRef<{ key: string; raf: number } | null>(null);
   useLayoutEffect(() => {
     const aw = snap?.wizard?.awaitingPresentation;
-    if (!aw) { confirming.current = null; return; }
-    const key = `${aw.turn}/${aw.responseId}`; if (confirming.current === key) return;
+    const key = aw ? `${aw.attempt}/${aw.turn}/${aw.responseId}` : null;
+    if (confirming.current && confirming.current.key !== key) { cancelAnimationFrame(confirming.current.raf); confirming.current = null; } // obsolete callback
+    if (!aw || !key || confirming.current) return;
     const el = document.querySelector('[data-testid="kiosk"]');
     const reply = snap?.wizard?.reply;
     if (!el || el.getAttribute('data-view') !== aw.screen || (reply && !(el.textContent ?? '').includes(reply.text))) return; // e.g. out of range: not painted yet
-    confirming.current = key;
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (sim.snapshot().wizard?.awaitingPresentation?.responseId !== aw.responseId) return;
-      sim.confirmResponsePresented(aw.turn, aw.responseId, 'passenger_panel'); publish(true);
-    }));
+    const entry = { key, raf: 0 };
+    confirming.current = entry;
+    entry.raf = requestAnimationFrame(() => { entry.raf = requestAnimationFrame(() => {
+      if (confirming.current !== entry) return; // cancelled meanwhile
+      const now = sim.snapshot().wizard?.awaitingPresentation;
+      if (!now || now.attempt !== aw.attempt || now.turn !== aw.turn || now.responseId !== aw.responseId) return;
+      sim.confirmResponsePresented(aw.attempt, aw.turn, aw.responseId, 'passenger_panel'); publish(true);
+    }); });
   }, [snap, sim, publish]);
   const toggleCamera = () => { const next = camera === 'firstPerson' ? 'observeRobot' : 'firstPerson'; useMissionUi.getState().setCamera(next); sim.logCamera(next); publish(true); };
   const toggleBoard = useCallback(() => { const next = !boardRef.current; boardRef.current = next; setBoard(next); sim.noteBoard(next); publish(true); }, [sim, publish]);

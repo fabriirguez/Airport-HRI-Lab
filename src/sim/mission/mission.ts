@@ -135,7 +135,7 @@ export interface WizardSnapshot {
   expectedResponseId: string | null; responded: boolean; ambiguousSoFar: number;
   reply: { responseId: string; text: string; screen: 'choose' | null } | null; debrief: boolean;
   /** response applied to the kiosk state whose painting the passenger view has not confirmed yet */
-  awaitingPresentation: { turn: number; responseId: string; screen: KioskScreen } | null;
+  awaitingPresentation: { attempt: number; turn: number; responseId: string; screen: KioskScreen } | null;
 }
 export interface ArrivalState {
   robotArrived: boolean;
@@ -340,6 +340,7 @@ export class MissionSim {
     this.resetFollowTimers();
     this.passenger.position = { ...this.plan.start.position }; this.passenger.heading = -Math.PI / 2; this.passenger.input = { forward: 0, strafe: 0, turn: 0 };
     this.robotPath = []; this.zone = null; this.zoneErrorLogged = false; this.unguidedLogged = false;
+    if (this.wiz.awaiting) this.log.push(this.tMs, 'robot', 'robot.presentation_unconfirmed', { turn: this.wiz.awaiting.turn, responseId: this.wiz.awaiting.responseId, reason: 'attempt_reset' });
     this.robotState = 'idle'; this.kiosk = 'welcome'; this.wiz = freshWizard(); // C09: turns are numbered per attempt
     this.attemptState = this.freshAttempt(this.attemptState.attempt + 1);
     this.log.push(this.tMs, 'moderator', 'moderator.attempt_reset', { attempt: this.attemptState.attempt });
@@ -443,15 +444,18 @@ export class MissionSim {
   /** The passenger view confirms that the response of the turn is painted on the PASSENGER PANEL (the HTML robot screen;
    *  not the 3D screen, which is not measured, and not that the participant read it). Once per response; a duplicate, a
    *  confirmation for another response or one after the screen moved on is refused and recorded. */
-  confirmResponsePresented(turn: number, responseId: string, confirmedBy: 'passenger_panel' | 'test' = 'passenger_panel'): { ok: boolean; reason?: string } {
+  confirmResponsePresented(attempt: number, turn: number, responseId: string, confirmedBy: 'passenger_panel' | 'test' = 'passenger_panel'): { ok: boolean; reason?: string } {
     if (!this.script) return { ok: false, reason: 'not_wizard_session' };
-    const a = this.wiz.awaiting;
-    const reject = (reason: string) => { this.log.push(this.tMs, 'robot', 'robot.presentation_confirmation_rejected', { turn, responseId, reason, confirmedBy }); return { ok: false, reason }; };
-    if (!a) return reject(this.wiz.confirmed.has(`${turn}/${responseId}`) ? 'duplicate' : 'nothing_pending');
+    const a = this.wiz.awaiting, key = `${attempt}/${turn}/${responseId}`;
+    const reject = (reason: string) => { this.log.push(this.tMs, 'robot', 'robot.presentation_confirmation_rejected', { attempt, turn, responseId, reason, confirmedBy }); return { ok: false, reason }; };
+    // review of 32121b4: the confirmation names its ATTEMPT; a late one from a previous attempt is refused even if the new
+    // attempt has the same turn number and response pending
+    if (attempt !== this.attemptState.attempt) return reject('other_attempt');
+    if (!a) return reject(this.wiz.confirmed.has(key) ? 'duplicate' : 'nothing_pending');
     if (a.turn !== turn || a.responseId !== responseId) return reject('other_response');
     if (this.kiosk !== a.screen) return reject('screen_changed');
     const real = this.log.realNow();
-    this.wiz.awaiting = null; this.wiz.confirmed.add(`${turn}/${responseId}`);
+    this.wiz.awaiting = null; this.wiz.confirmed.add(key);
     this.log.push(this.tMs, 'robot', 'robot.response_presented', {
       turn, responseId, screen: a.screen, confirmedBy,
       presentationLatencyFromDecisionMs: Math.round(this.tMs - a.decidedAt), presentationLatencyFromDecisionRealMs: Math.round(real - a.decidedAtReal),
@@ -618,7 +622,7 @@ export class MissionSim {
         // once answered, the response the script prescribed AT THE DECISION (the ladder has moved on since)
         expectedResponseId: this.wiz.responded ? this.wiz.expectedAtDecision : this.wiz.category ? expectedResponse(this.script, this.wiz.category, this.wiz.ambiguous) : null,
         responded: this.wiz.responded, ambiguousSoFar: this.wiz.ambiguous, reply: this.wiz.reply, debrief: this.wiz.debrief,
-        awaitingPresentation: this.wiz.awaiting ? { turn: this.wiz.awaiting.turn, responseId: this.wiz.awaiting.responseId, screen: this.wiz.awaiting.screen } : null,
+        awaitingPresentation: this.wiz.awaiting ? { attempt: this.attemptState.attempt, turn: this.wiz.awaiting.turn, responseId: this.wiz.awaiting.responseId, screen: this.wiz.awaiting.screen } : null,
       } : null,
     };
   }

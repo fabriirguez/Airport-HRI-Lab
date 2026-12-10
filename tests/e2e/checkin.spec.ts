@@ -3,7 +3,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 type Vec = { x: number; y: number };
-type Snap = { attempt: { status: string; outcome: string | null; errors: number; guideRequestedFor: string | null }; robot: { state: string; position: Vec; heading: number; path: Vec[] }; passenger: { position: Vec; heading: number; inZoneOf: string | null }; kiosk: string };
+type Snap = { canUseKiosk: boolean; attempt: { status: string; outcome: string | null; errors: number; guideRequestedFor: string | null }; robot: { state: string; position: Vec; heading: number; path: Vec[] }; passenger: { position: Vec; heading: number; inZoneOf: string | null }; kiosk: string };
 type RobotInfo = { look: string; front: { title: string; big: string | null; sub: string | null }; rear: { title: string; big: string | null }; flag: string | null };
 const snapshot = (p: Page) => p.evaluate(() => (window as unknown as { __hri: { snapshot: () => unknown } }).__hri.snapshot() as Snap);
 const ready = (p: Page) => p.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown }).__hri), undefined, { timeout: 15_000 });
@@ -116,13 +116,26 @@ test('a task that cites a desk number guides to that desk, not to the block queu
   await expect.poll(() => robotSays(page)).toMatchObject({ look: 'guiding', flag: '785' });
 });
 
+// Review of 32121b4: at ×8 the robot left the 4 m reach of the screen (and arrived) before «Detener» could be pressed, so the
+// button became unstable and disappeared. Now at ×1, and the participant walks after the robot while pressing «Detener»,
+// as a person would: the stop does not depend on how fast the click lands. The checks are the same.
 test('asking for the other flight counts as an error; the right one is then guided', async ({ page }) => {
-  await page.goto('/?scenario=facturacion&speed=8'); await ready(page);
+  test.setTimeout(180_000);
+  await page.goto('/?scenario=facturacion'); await ready(page);
   await page.getByRole('button', { name: 'Empezar' }).click();
   await askFor(page, 'ZK 1187 · Lisboa');
   await page.getByRole('button', { name: 'Guíame' }).click();
   expect((await snapshot(page)).attempt.errors).toBe(1);
-  await page.getByRole('button', { name: 'Detener' }).click();
+  await expect.poll(async () => (await snapshot(page)).robot.state).toBe('guide');
+  const stop = page.getByRole('button', { name: 'Detener' });
+  for (let i = 0; i < 300 && (await snapshot(page)).robot.state === 'guide'; i++) {
+    const s = await snapshot(page);
+    if (s.canUseKiosk && (await stop.count()) > 0) { await stop.click({ timeout: 1_000 }).catch(() => undefined); continue; }
+    // out of reach: step towards the robot (the passenger is faster than the robot)
+    await face(page, s.robot.position);
+    await page.keyboard.down('KeyW'); await page.waitForTimeout(150); await page.keyboard.up('KeyW');
+  }
+  await expect.poll(async () => (await snapshot(page)).robot.state).toBe('paused');
   await page.getByRole('button', { name: 'Cambiar destino' }).click();
   await page.getByRole('button', { name: 'ZM 2041 · Londres', exact: true }).click();
   await page.getByRole('button', { name: 'Guíame' }).click();

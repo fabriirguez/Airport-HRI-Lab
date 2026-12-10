@@ -30,7 +30,7 @@ const turn = (sim: MissionSim, cat: Cat, pick?: string) => {
   const r = sim.wizardRespond(t.turn, pick ?? sim.snapshot().wizard!.expectedResponseId!); expect(r.ok, r.reason).toBe(true);
   run(sim, 0.2);
   // the UI confirms the painting (here the test does, after 0.2 s of simulation)
-  const aw = sim.snapshot().wizard!.awaitingPresentation; if (aw) expect(sim.confirmResponsePresented(aw.turn, aw.responseId, 'test').ok).toBe(true);
+  const aw = sim.snapshot().wizard!.awaitingPresentation; if (aw) expect(sim.confirmResponsePresented(aw.attempt, aw.turn, aw.responseId, 'test').ok).toBe(true);
   return t.turn;
 };
 const types = (sim: MissionSim) => sim.events().map((e) => e.type);
@@ -168,7 +168,7 @@ describe('command isolation (sessions, attempts, duplicates)', () => {
     const sim = new MissionSim(plan, ab, { sessionId: 'S-SCRIPTED' }, DEFAULT_MISSION_PARAMS, clocks());
     expect(applyWizardCommand(sim, cmd(sim, {}))).toEqual({ status: 'rejected', reason: 'not_wizard_session' });
     expect(sim.wizardTurnStart()).toEqual({ ok: false, reason: 'not_wizard_session' });
-    expect(sim.confirmResponsePresented(1, 'x')).toEqual({ ok: false, reason: 'not_wizard_session' });
+    expect(sim.confirmResponsePresented(1, 1, 'x')).toEqual({ ok: false, reason: 'not_wizard_session' });
   });
 });
 
@@ -277,17 +277,17 @@ describe('review of PR #19 (Work, 2026-12-10)', () => {
     run(sim, 0.5); sim.wizardRespond(t.turn, 'clarify_which');
     const dec = sim.events().find((e) => e.type === 'operator.response_selected')!;
     expect(sim.events().find((e) => e.type === 'robot.response_presented')).toBeUndefined(); // nothing painted yet
-    expect(sim.snapshot().wizard!.awaitingPresentation).toEqual({ turn: 1, responseId: 'clarify_which', screen: 'wizard_reply' });
+    expect(sim.snapshot().wizard!.awaitingPresentation).toEqual({ attempt: 1, turn: 1, responseId: 'clarify_which', screen: 'wizard_reply' });
     run(sim, 0.3); // the view lags 300 ms (simulation) before confirming
-    expect(sim.confirmResponsePresented(1, 'clarify_which', 'test').ok).toBe(true);
+    expect(sim.confirmResponsePresented(1, 1, 'clarify_which', 'test').ok).toBe(true);
     const pres = sim.events().find((e) => e.type === 'robot.response_presented')!;
     expect(pres.t_elapsed - dec.t_elapsed).toBe(300);
     expect(pres.data).toMatchObject({ confirmedBy: 'test', presentationLatencyFromDecisionMs: 300, presentationLatencyFromTurnEndMs: 800 });
     expect(dec.data['decisionLatencyFromTurnEndMs']).toBe(500);
     expect(pres.t_real).toBeGreaterThan(dec.t_real);
     // duplicates and confirmations for another response
-    expect(sim.confirmResponsePresented(1, 'clarify_which', 'test')).toEqual({ ok: false, reason: 'duplicate' });
-    expect(sim.confirmResponsePresented(1, 'clarify_letter', 'test')).toEqual({ ok: false, reason: 'nothing_pending' });
+    expect(sim.confirmResponsePresented(1, 1, 'clarify_which', 'test')).toEqual({ ok: false, reason: 'duplicate' });
+    expect(sim.confirmResponsePresented(1, 1, 'clarify_letter', 'test')).toEqual({ ok: false, reason: 'nothing_pending' });
     expect(sim.events().filter((e) => e.type === 'robot.response_presented')).toHaveLength(1);
     expect(sim.events().filter((e) => e.type === 'robot.presentation_confirmation_rejected').map((e) => e.data['reason'])).toEqual(['duplicate', 'nothing_pending']);
     const w = summarize(sim.exportSession())[0]!.wizard!;
@@ -298,7 +298,7 @@ describe('review of PR #19 (Work, 2026-12-10)', () => {
     const t = sim.wizardTurnStart(); if (!t.ok) throw new Error(); sim.wizardTurnEnd(t.turn); sim.wizardClassify(t.turn, 'ambiguous'); sim.wizardRespond(t.turn, 'clarify_which');
     const t2 = sim.wizardTurnStart(); if (!t2.ok) throw new Error(); sim.wizardTurnEnd(t2.turn); sim.wizardClassify(t2.turn, 'clear_A'); sim.wizardRespond(t2.turn, 'route_CK-A');
     expect(sim.events().filter((e) => e.type === 'robot.presentation_unconfirmed').map((e) => [e.data['turn'], e.data['reason']])).toEqual([[1, 'replaced']]);
-    expect(sim.confirmResponsePresented(1, 'clarify_which', 'test')).toEqual({ ok: false, reason: 'other_response' });
+    expect(sim.confirmResponsePresented(1, 1, 'clarify_which', 'test')).toEqual({ ok: false, reason: 'other_response' });
     sim.openDestinations(); // the participant moves the screen on before the confirmation of turn 2
     expect(sim.events().filter((e) => e.type === 'robot.presentation_unconfirmed').map((e) => [e.data['turn'], e.data['reason']])).toEqual([[1, 'replaced'], [2, 'screen_changed']]);
     expect(summarize(sim.exportSession())[0]!.wizard).toMatchObject({ responsesApplied: 2, responsesPresented: 0, presentationLatencyMedianRealMs: null });
@@ -347,6 +347,29 @@ describe('review of PR #19 (Work, 2026-12-10)', () => {
     expect(shown(sim)).toMatchObject({ view: 'wizard_reply', title: 'Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?' });
     expect(sim.attempt().errors).toBe(0);
     expect(sim.events().filter((e) => e.type === 'operator.error' || e.type === 'participant.error')).toEqual([]);
+  });
+});
+
+describe('review of 32121b4 (Work, 2026-12-10): the confirmation is bound to its attempt', () => {
+  it("attempt 1 turn 1 route_CK-A pending → reset → attempt 2 turn 1 route_CK-A: the late confirmation of attempt 1 is refused, the new one is confirmed once", () => {
+    const sim = newSim();
+    const t1 = sim.wizardTurnStart(); if (!t1.ok) throw new Error(); sim.wizardTurnEnd(t1.turn); sim.wizardClassify(t1.turn, 'clear_A'); sim.wizardRespond(t1.turn, 'route_CK-A');
+    expect(sim.snapshot().wizard!.awaitingPresentation).toEqual({ attempt: 1, turn: 1, responseId: 'route_CK-A', screen: 'confirm' });
+    sim.resetAttempt(); sim.acceptTask('T-A');
+    expect(sim.events().filter((e) => e.type === 'robot.presentation_unconfirmed').map((e) => [e.attempt, e.data['reason']])).toEqual([[1, 'attempt_reset']]);
+    const t2 = sim.wizardTurnStart(); if (!t2.ok) throw new Error(); sim.wizardTurnEnd(t2.turn); sim.wizardClassify(t2.turn, 'clear_A'); sim.wizardRespond(t2.turn, 'route_CK-A');
+    expect(sim.snapshot().wizard!.awaitingPresentation).toEqual({ attempt: 2, turn: 1, responseId: 'route_CK-A', screen: 'confirm' });
+    // the late confirmation of attempt 1 (same turn number and response id)
+    expect(sim.confirmResponsePresented(1, 1, 'route_CK-A', 'test')).toEqual({ ok: false, reason: 'other_attempt' });
+    expect(sim.events().filter((e) => e.type === 'robot.response_presented')).toEqual([]);
+    // the new one, once
+    expect(sim.confirmResponsePresented(2, 1, 'route_CK-A', 'test').ok).toBe(true);
+    expect(sim.confirmResponsePresented(2, 1, 'route_CK-A', 'test')).toEqual({ ok: false, reason: 'duplicate' });
+    const presented = sim.events().filter((e) => e.type === 'robot.response_presented');
+    expect(presented).toHaveLength(1); expect(presented[0]!.attempt).toBe(2);
+    expect(sim.events().filter((e) => e.type === 'robot.presentation_confirmation_rejected').map((e) => [e.data['attempt'], e.data['reason']])).toEqual([[1, 'other_attempt'], [2, 'duplicate']]);
+    const sums = summarize(sim.exportSession());
+    expect(sums.map((x) => [x.attempt, x.wizard!.responsesApplied, x.wizard!.responsesPresented])).toEqual([[1, 1, 0], [2, 1, 1]]);
   });
 });
 

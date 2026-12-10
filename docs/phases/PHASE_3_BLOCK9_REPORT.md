@@ -1,6 +1,6 @@
 # Bloque 9 — Mago de Oz (C09; F3-1…F3-3; D-033)
 
-Fecha: 2026-12-10 · Estado: **corregido tras la auditoría de Work sobre `58df637` (§9); entregado para nueva revisión** · Rama `fase3/b9-mago-de-oz` desde `d25836e` (PR #18 fusionada) · PR independiente, abierta.
+Fecha: 2026-12-10 · Estado: **corregido tras las revisiones de Work sobre `58df637` (§9) y `32121b4` (§9.8); entregado para nueva revisión** · Rama `fase3/b9-mago-de-oz` desde `d25836e` (PR #18 fusionada) · PR independiente, abierta.
 
 **Versiones.**
 - La referencia académica sigue siendo **`8a91a40`**.
@@ -162,7 +162,7 @@ Los cuatro fallos de datos se reprodujeron antes de corregirlos, en una prueba t
 - `operator.response_selected` registra la **decisión y su aplicación** al estado de la pantalla, en el mismo instante dentro del simulador, con `decisionLatencyFromTurnEnd*`.
 - `robot.response_presented` lo emite ahora la **vista del pasajero**: cuando el DOM de su panel (`data-testid="kiosk"`, la pantalla HTML del robot) muestra la pantalla esperada y el texto de la respuesta, envía la confirmación después del fotograma que la pinta (doble `requestAnimationFrame`). Lleva `confirmedBy: passenger_panel` y las latencias desde la decisión y desde el fin del turno.
 - **Qué pantalla confirma:** el panel del pasajero. **Límites:** no se mide la pantalla 3D del robot, que se actualiza en el mismo fotograma pero no se comprueba; y la confirmación no demuestra que el participante haya leído la respuesta.
-- Una respuesta se confirma una sola vez. Los duplicados, las confirmaciones de otra respuesta y las posteriores a un cambio de pantalla se rechazan y registran (`robot.presentation_confirmation_rejected`). Una respuesta sustituida por otra, o cuya pantalla cambió antes de confirmarse, queda como `robot.presentation_unconfirmed`.
+- Una respuesta se confirma una sola vez. La confirmación nombra **intento**, turno y respuesta (§9.8). Los duplicados, las de otro intento, las de otra respuesta y las posteriores a un cambio de pantalla se rechazan y registran (`robot.presentation_confirmation_rejected`). Una respuesta sustituida por otra, cuya pantalla cambió antes de confirmarse o cuyo intento se reinició queda como `robot.presentation_unconfirmed`.
 - El resumen separa `decision_latency_median_real_ms` y `presentation_latency_median_real_ms`, y cuenta `responses_applied` y `responses_presented`.
 - **Regresiones:** unitarias con actualización retrasada (la confirmación llega 300 ms de simulación después y conserva su tiempo), duplicados y respuestas sin confirmar; E2E con el participante fuera de alcance: la respuesta se decide, queda pendiente y se confirma una sola vez cuando el participante vuelve y el panel la pinta, con más de un segundo de diferencia entre decisión y presentación.
 - En la sesión de muestra, las cinco respuestas llevan su decisión y su confirmación posterior, sin rechazos.
@@ -185,16 +185,20 @@ Los cuatro fallos de datos se reprodujeron antes de corregirlos, en una prueba t
 - **Peticiones ajenas a la tarea:** categoría `off_task` y respuesta `redirect_to_task`, registrada aparte; ni sin respuesta ni error del participante. Ficha ST-32 del catálogo.
 - **Versión:** `0.4.0-b9`.
 
-### 9.7 Pruebas de esta ronda
-**Commit medido:** `9c7f8e6` (árbol limpio): `33c8f52` con las correcciones y `9c7f8e6` con el ajuste de la etiqueta impresa, que se recortaba.
+### 9.7 Pruebas de la ronda anterior (`9c7f8e6`)
+- `npm run typecheck` sin errores; `npm test` 240/240.
+- `npm run e2e` completa: **118/120** (25,5 min), con una carga media del sistema de 17 durante parte de la ejecución. Los dos fallos, descritos por separado:
+  - **`checkin.spec.ts`, «asking for the other flight…»:** agotó el tiempo de 120 s al pulsar «Detener». La traza muestra el botón inestable y después desaparecido; la captura final, el robot ya en destino y el pasajero fuera del alcance de la pantalla. La prueba corría a ×8 y dependía de que el clic llegara antes de que el robot saliera de los 4 m. **Causa en la prueba**, corregida en §9.8.
+  - **`screenreader.spec.ts`:** **no fue un timeout**, sino una aserción sobre el contenido del árbol de accesibilidad: el árbol se tomaba al cerrar el intento, antes de que el panel se redibujara con el éxito (≤ 100 ms). La prueba espera ahora al panel de éxito (`32121b4`).
+- Repetidas aisladas pasaron (13/13), pero una repetición aislada no sustituye a la ejecución completa; la carga alta es una circunstancia observada, no una causa demostrada.
 
-| Comando | Resultado |
-|---|---|
-| `npm run typecheck` | Sin errores |
-| `npm test` | **240/240**: 13 regresiones nuevas en `wizard.test.ts` (los cinco puntos y las decisiones), etiqueta del robot en `robotConcepts.test.ts`, sesión C09 ampliada en el diccionario, catálogo con 32 fichas |
-| `npm run e2e` completa | **118/120** sobre `9c7f8e6` (25,5 min). Las dos falladas, `checkin.spec.ts` (vuelo equivocado) y `screenreader.spec.ts`, agotaron su tiempo con una carga media del sistema de 17. Repetidas aisladas con carga 8: **13/13**. La causa de esas dos no está aislada; coinciden con la carga |
-| `screenreader.spec.ts` | Tenía además una carrera propia: tomaba el árbol de accesibilidad al cerrar el intento, antes de que el panel se redibujara (≤ 100 ms). Ahora espera a que el panel muestre el éxito. Repetida tras el cambio: 1/1 |
-| `wizard.spec.ts` | 14/14, con las dos E2E nuevas: nota atrasada rechazada y respuesta decidida fuera de alcance confirmada una sola vez al volver |
+### 9.8 Revisión de Work sobre `32121b4`
+**Confirmación de pantalla vinculada al intento.**
+- **Caso reproducido por Work:** intento 1, turno 1, `route_CK-A` pendiente de confirmación; reinicio; intento 2, turno 1, `route_CK-A`; llega la confirmación atrasada del intento 1 y se aceptaba en el intento 2.
+- **Corrección:** la confirmación lleva el intento (`confirmResponsePresented(attempt, turn, responseId)`), la clave de seguimiento es intento/turno/respuesta y la simulación rechaza con `other_attempt` la que no es del intento actual. Al reiniciar, una presentación pendiente queda como `robot.presentation_unconfirmed` (`attempt_reset`) en el intento antiguo. En la vista del pasajero, la clave del callback incluye el intento, el `requestAnimationFrame` pendiente se cancela cuando cambia la respuesta pendiente y el callback vuelve a comprobar intento, turno y respuesta antes de confirmar.
+- **Regresión** (`wizard.test.ts`): el caso exacto de Work; la confirmación antigua se rechaza, la nueva se confirma una vez y la segunda es `duplicate`; los resúmenes de los dos intentos quedan 1 aplicada / 0 confirmadas y 1 / 1.
 
-**Sesión de prueba exportada** (`docs/samples/c09/`), regenerada en la ejecución completa sobre `9c7f8e6`: `appVersion` `0.4.0-b9`, guion `c09-v2`, cinco respuestas con su decisión y su confirmación de pintado, sin rechazos; marcada como prueba automática.
+**Prueba de facturación del vuelo equivocado.**
+- Corre a **×1**. Tras «Guíame», el participante camina hacia el robot mientras pulsa «Detener» cuando lo tiene al alcance, como haría una persona; el robot es más lento que el pasajero, así que la parada no depende de la velocidad del clic. Las comprobaciones son las mismas: un error por pedir Lisboa, cambio a Londres, ruta hasta la parada de A y un solo error.
 
+**Pruebas de esta ronda:** <<R9B>>

@@ -35,7 +35,7 @@ function wizardSession(): ExportedSession {
   turn('out_of_catalogue'); turn('off_task'); turn('ambiguous'); turn('ambiguous', 'offer_screen_choice'); // a deviation from the script
   sim.noteOperatorRejection('respond', 'duplicate', { commandId: 'c-1' }); sim.wizardNote(sim.snapshot().wizard!.turn, 'nota del operador');
   // presentation confirmed by the UI (here: the test), a duplicate confirmation, a response left unconfirmed
-  const aw = sim.snapshot().wizard!.awaitingPresentation!; sim.confirmResponsePresented(aw.turn, aw.responseId, 'test'); sim.confirmResponsePresented(aw.turn, aw.responseId, 'test');
+  const aw = sim.snapshot().wizard!.awaitingPresentation!; sim.confirmResponsePresented(aw.attempt, aw.turn, aw.responseId, 'test'); sim.confirmResponsePresented(aw.attempt, aw.turn, aw.responseId, 'test');
   turn('clear_B'); sim.openDestinations(); turn('clear_A', 'route_CK-B'); sim.requestGuide(); // error after an operator deviation
   sim.resetAttempt(); sim.acceptTask('T-A'); turn('clear_A');
   sim.requestGuide(); for (let i = 0; i < 90 && sim.snapshot().robot.state !== 'arrived'; i++) run(sim, 1);
