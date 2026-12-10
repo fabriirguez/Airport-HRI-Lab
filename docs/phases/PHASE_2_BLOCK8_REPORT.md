@@ -1,6 +1,6 @@
 # Bloque 8 — Recorrido por teclado, revisión de accesibilidad acotada, catálogo de estados y modo de inspección (D-032)
 
-Fecha: 2026-12-08/09 · Estado: **cerrado: visto bueno técnico de Work; PR #17 fusionada en `656b20d` (cabeza `14855a7`)**. VoiceOver sigue pendiente de una comprobación manual de Fabricio antes de la defensa (§4.2) · Rama `fase2/b8-teclado-accesibilidad` desde `f8b3ee5` (PR #16 fusionada) · PR independiente, abierta.
+Fecha: 2026-12-08/09 · Estado: **cerrado: visto bueno técnico de Work; PR #17 fusionada en `656b20d` (cabeza `14855a7`)**. VoiceOver sigue pendiente de una comprobación manual de Fabricio antes de la defensa (§4.2) · Rama `fase2/b8-teclado-accesibilidad` desde `f8b3ee5` (PR #16 fusionada) · PR #17, fusionada en `656b20d`.
 
 **Versiones.** La versión académica sigue siendo **`8a91a40`** (`appVersion` `0.2.2-b2`, plano v2, misión A/B con guiado fijo). Este bloque no la modifica. Todos los resultados de este informe corresponden al código nuevo, identificado por el commit del build (§6), y se guardan en archivos propios: capturas `b8-*` y `st-*`, resultados de axe en `test-results/a11y/` las comprobaciones funcionales del ensayo y las mediciones de rendimiento en archivos separados: `bench/results/…-b8-functional.json` y `…-b8-perf-ab.json` / `…-b8-perf-checkin.json` (§6). Desde la revisión, las sesiones nuevas llevan además la etiqueta `appVersion` `0.3.0-b8`, aprobada por Work.
 
