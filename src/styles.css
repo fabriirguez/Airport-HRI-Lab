@@ -40,7 +40,7 @@ button:disabled { opacity: .45; cursor: default; }
 .meta { color: var(--muted); font-size: 11px; }
 .minimap { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
 .events { list-style: none; padding: 0; margin: 0; font-size: 11px; font-family: ui-monospace, Menlo, monospace; } .events li { padding: 3px 0; border-bottom: 1px solid #f0f2f4; overflow-wrap: anywhere; }
-.actor-participant { color: #c4501f; } .actor-robot { color: #2f6fdb; } .actor-moderator { color: #7a4fb3; } .actor-system { color: #1f7a43; } /* was #2e9d57 (3.5:1 on white): ≥ 4.5:1 (block 8, axe color-contrast) */
+.actor-participant { color: #c4501f; } .actor-robot { color: #2f6fdb; } .actor-moderator { color: #7a4fb3; } .actor-system { color: #1f7a43; } .actor-operator { color: #8a4b00; } /* was #2e9d57 (3.5:1 on white): ≥ 4.5:1 (block 8, axe color-contrast) */
 .app.blocked { display: grid; place-items: center; background: var(--bg); }
 .session-tag { font-family: ui-monospace, Menlo, monospace; background: #eef1f4; padding: 1px 6px; border-radius: 6px; }
 .notice { background: #e8eef6; border-left: 4px solid var(--blue); padding: 8px 10px; border-radius: 6px; margin: 6px 0; }
@@ -117,3 +117,17 @@ button:disabled { opacity: .45; cursor: default; }
   .mod-buttons button { flex: 1 1 auto; }
   .researcher-panel { border-left: 0; border-top: 1px solid var(--line); }
 }
+
+/* operator view of C09 «Mago de Oz» (block 9) */
+.operator { height: 100%; overflow: auto; padding: 14px 18px; background: #fff; max-width: 980px; font-size: 14px; }
+.operator h1 { font-size: 20px; margin: 0 0 6px; } .operator h2 { font-size: 15px; margin: 0 0 6px; }
+.operator-label { background: #fff4d6; border-left: 4px solid #f2c14e; padding: 8px 10px; border-radius: 6px; }
+.operator-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+.operator-field { display: block; margin: 8px 0; border: 0; padding: 0; } .operator-field textarea { display: block; width: 100%; font: inherit; margin-top: 4px; }
+.operator-choice { display: block; margin: 4px 0; min-height: 36px; text-align: left; } .operator-choice[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.operator-responses { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.operator-responses button { min-height: 36px; text-align: left; }
+.operator textarea + button, .operator-field + button { margin-top: 6px; }
+.wizard-card { display: inline-block; border: 2px solid var(--ink); border-radius: 10px; padding: 10px 18px; margin: 4px 0 12px; font-size: 20px; background: #fff; }
+.wizard-chip { background: var(--ink); }
+.debrief .card { max-width: min(560px, calc(100% - 32px)); }

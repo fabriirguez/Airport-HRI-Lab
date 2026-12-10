@@ -10,7 +10,11 @@ export type ChannelMsg =
   | { kind: 'bye'; sessionId: string; session: ExportedSession }
   | { kind: 'command'; commandId: string; sessionId: string; attempt: number; cmd: ModeratorCmd; note?: string }
   | { kind: 'command_result'; commandId: string; sessionId: string; status: 'applied' | 'rejected'; reason?: string }
-  | { kind: 'export'; commandId: string; sessionId: string; session: ExportedSession };
+  | { kind: 'export'; commandId: string; sessionId: string; session: ExportedSession }
+  // block 9 (C09): operator commands, each naming the session, the attempt and the turn it targets; and their result
+  | { kind: 'wizard'; commandId: string; sessionId: string; attempt: number; turn: number | null; op: WizardOp; text?: string; category?: string; responseId?: string }
+  | { kind: 'wizard_result'; commandId: string; sessionId: string; status: 'applied' | 'rejected'; reason?: string };
+export type WizardOp = 'turn_start' | 'turn_end' | 'transcribe' | 'classify' | 'respond' | 'note' | 'debrief';
 export const CHANNEL_NAME = 'airport-hri-lab/v2';
 export const PASSENGER_LOCK = 'airport-hri-lab/passenger-session';
 export function openChannel(onMsg: (m: ChannelMsg) => void): { post: (m: ChannelMsg) => void; close: () => void } {

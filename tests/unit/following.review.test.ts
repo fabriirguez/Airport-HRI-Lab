@@ -123,7 +123,7 @@ describe('(3) durations of waits and blocks still open at export time', () => {
 describe('integrated: check-in scenario with adaptive following AND collisions on', () => {
   it('flight ZM 2041: wait, revoked recovery, resume, a block on the way, arrival at the queue and success; conditions in the export', () => {
     const sim = new MissionSim(plan, fact, { sessionId: 'S-INT' }, P('adaptive', 'on'), { wall: () => 'x', real: () => 0 }, checkin);
-    expect(sim.meta.conditions).toEqual({ following: 'adaptive', collisions: 'on' });
+    expect(sim.meta.conditions).toEqual({ following: 'adaptive', collisions: 'on', control: 'scripted', channel: 'screen' });
     sim.acceptTask('T-ZM2041'); sim.openDestinations(); sim.selectDestination('ZM2041'); sim.requestGuide();
     let min = Infinity; const track = () => { min = Math.min(min, d(sim)); };
     // the passenger stays behind → wait; comes close, steps away (revoked), comes close again → resume
@@ -144,7 +144,7 @@ describe('integrated: check-in scenario with adaptive following AND collisions o
     expect(sim.attempt()).toMatchObject({ status: 'closed', outcome: 'success_independent', errors: 0, guideRequestedFor: 'ZM2041' });
     expect(min).toBeGreaterThanOrEqual(R_SUM);
     const s = sim.exportSession(), sum = summarize(s)[0]!;
-    expect(s.meta.conditions).toEqual({ following: 'adaptive', collisions: 'on' });
+    expect(s.meta.conditions).toEqual({ following: 'adaptive', collisions: 'on', control: 'scripted', channel: 'screen' });
     expect(s.meta.config.checkinId).toBe('t4-p2-checkin-config');
     expect(sum).toMatchObject({ followWaits: 1, blocks: 1 });
     expect(sum.followWaitMs).toBeGreaterThan(0); expect(sum.blockedMs).toBeGreaterThan(0);

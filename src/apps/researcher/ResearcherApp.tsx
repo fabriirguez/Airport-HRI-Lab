@@ -62,7 +62,7 @@ export function ResearcherApp() {
   const snapRef = useRef<Snapshot | null>(null);
   const pending = useRef<Map<string, ModeratorCmd>>(new Map());
   /** format requested for each export command (the command result arrives before the exported session) */
-  const exportFormat = useRef<Map<string, 'json' | 'csv-events' | 'csv-poses' | 'csv-attempts'>>(new Map());
+  const exportFormat = useRef<Map<string, 'json' | 'csv-events' | 'csv-poses' | 'csv-attempts' | 'csv-turns'>>(new Map());
   const chan = useRef<ReturnType<typeof openChannel> | null>(null);
 
   useEffect(() => {
@@ -86,7 +86,7 @@ export function ResearcherApp() {
       if (m.kind === 'export' && m.sessionId === bindingRef.current.boundId) {
         const fmt = exportFormat.current.get(m.commandId) ?? 'json'; exportFormat.current.delete(m.commandId);
         if (fmt === 'json') downloadJson(`airport-hri-lab_${m.session.meta.participantCode}_${m.sessionId}.json`, m.session);
-        else { const f = sessionCsvFiles(m.session)[fmt === 'csv-events' ? 0 : fmt === 'csv-poses' ? 1 : 2]!; downloadText(f.name, f.csv, 'text/csv;charset=utf-8'); }
+        else { const f = sessionCsvFiles(m.session)[fmt === 'csv-events' ? 0 : fmt === 'csv-poses' ? 1 : fmt === 'csv-attempts' ? 2 : 3]; if (f) downloadText(f.name, f.csv, 'text/csv;charset=utf-8'); }
       }
     });
     chan.current.post({ kind: 'hello' });
@@ -103,7 +103,7 @@ export function ResearcherApp() {
   const boundGone = !!boundId && !connected; // closed/reloaded (bye) or silent: its data must stay downloadable here
   const ignored = activeIgnored(binding, now);
   const archived = Object.values(sessions).filter((r) => r.sessionId !== boundId);
-  const cmd = (c: ModeratorCmd, note?: string, format: 'json' | 'csv-events' | 'csv-poses' | 'csv-attempts' = 'json') => {
+  const cmd = (c: ModeratorCmd, note?: string, format: 'json' | 'csv-events' | 'csv-poses' | 'csv-attempts' | 'csv-turns' = 'json') => {
     if (!boundId || !a) return;
     const commandId = crypto.randomUUID();
     pending.current.set(commandId, c);
@@ -161,6 +161,7 @@ export function ResearcherApp() {
             <dt>Errores · ayudas</dt><dd>{a.errors} · {a.helps}</dd>
             <dt>Robot</dt><dd data-testid="robot-state">{snap.robot.state} · {snap.robot.speed.toFixed(2)} m/s · quedan {snap.robot.remaining.toFixed(1)} m · pantalla {snap.kiosk}</dd>
             <dt>Condiciones</dt><dd data-testid="conditions" data-following={snap.meta.conditions?.following ?? 'unknown'} data-collisions={snap.meta.conditions?.collisions ?? 'unknown'}>seguimiento {snap.meta.conditions?.following === 'adaptive' ? 'adaptativo' : 'fijo'} · colisiones {snap.meta.conditions?.collisions === 'on' ? 'activadas' : 'desactivadas'}</dd>
+            <dt>Control</dt><dd data-testid="control" data-control={snap.meta.conditions?.control ?? 'unknown'}>{snap.meta.conditions?.control === 'wizard' ? `Mago de Oz (C09) · voz simulada: petición oral, respuesta escrita · turno ${snap.wizard?.turn ?? 0}` : 'guionizado por pantalla'}{snap.meta.automatedTest ? ' · prueba automática' : ''}</dd>
             <dt>Atajos de una tecla</dt><dd data-testid="shortcuts" data-shortcuts={snap.input?.singleKeyShortcuts ?? 'unknown'}>{snap.input?.singleKeyShortcuts === 'off' ? 'desactivados' : snap.input?.singleKeyShortcuts === 'on' ? 'activados' : 'desconocido'}{snap.meta.input && snap.input && snap.meta.input.singleKeyShortcuts !== snap.input.singleKeyShortcuts ? ` (al empezar: ${snap.meta.input.singleKeyShortcuts === 'on' ? 'activados' : 'desactivados'})` : ''}</dd>
             {snap.follow?.mode === 'adaptive' && <><dt>Seguimiento</dt><dd data-testid="follow-status">{snap.robot.state === 'waiting_passenger' ? (snap.follow.recovered ? 'esperando · distancia recuperada, pendiente de «Reanudar»' : `esperando · recuperación ${(snap.follow.recoveryMs / 1000).toFixed(1).replace('.', ',')} s`) : `separación sostenida ${(snap.follow.separationMs / 1000).toFixed(1).replace('.', ',')} s`}</dd></>}
             <dt>Pasajero</dt><dd data-testid="passenger-pos">({snap.passenger.position.x.toFixed(1)}, {snap.passenger.position.y.toFixed(1)}) · zona {snap.passenger.inZoneOf ?? '—'}</dd>
@@ -178,6 +179,7 @@ export function ResearcherApp() {
               <button onClick={() => cmd('export', undefined, 'csv-events')} disabled={!connected} data-testid="export-csv-events">eventos</button>
               <button onClick={() => cmd('export', undefined, 'csv-poses')} disabled={!connected} data-testid="export-csv-poses">poses</button>
               <button onClick={() => cmd('export', undefined, 'csv-attempts')} disabled={!connected} data-testid="export-csv-attempts">intentos</button>
+              {snap?.control.mode === 'wizard' && <button onClick={() => cmd('export', undefined, 'csv-turns')} disabled={!connected} data-testid="export-csv-turns">turnos</button>}
             </span>
           </div>
           {lastResult && <p className="meta" data-testid="command-result">{lastResult}</p>}

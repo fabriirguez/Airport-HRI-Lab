@@ -10,25 +10,26 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 
 | Estado del robot | Fichas |
 |---|---|
-| `idle` | ST-01, ST-02, ST-20, ST-21, ST-22 |
-| `interact` | ST-03, ST-04, ST-05, ST-06 |
+| `idle` | ST-01, ST-02, ST-20, ST-21, ST-22, ST-24 |
+| `interact` | ST-03, ST-04, ST-05, ST-06, ST-25, ST-26, ST-27, ST-28, ST-29, ST-30 |
 | `guide` | ST-07, ST-08, ST-09, ST-18 |
 | `paused` | ST-10, ST-11 |
-| `arrived` | ST-16, ST-17, ST-19 |
+| `arrived` | ST-16, ST-17, ST-19, ST-31 |
 | `waiting_passenger` | ST-13, ST-14, ST-15 |
 | `blocked` | ST-12 |
 
 | Pantalla del panel | Fichas |
 |---|---|
-| `welcome` | ST-02, ST-21 |
-| `choose` | ST-03, ST-04, ST-11 |
-| `confirm` | ST-05, ST-06 |
+| `welcome` | ST-02, ST-21, ST-24 |
+| `choose` | ST-03, ST-04, ST-11, ST-27 |
+| `confirm` | ST-05, ST-06, ST-29, ST-30 |
 | `guiding` | ST-07, ST-08, ST-12, ST-18 |
 | `paused` | ST-10 |
 | `arrived` | ST-16, ST-19 |
 | `follow_wait` | ST-14, ST-15 |
+| `wizard_reply` | ST-25, ST-26, ST-28 |
 | `out_of_range` (no es pantalla de la máquina de estados) | ST-09, ST-13, ST-22 |
-| `success` (no es pantalla de la máquina de estados) | ST-17 |
+| `success` (no es pantalla de la máquina de estados) | ST-17, ST-31 |
 | `standby` (no es pantalla de la máquina de estados) | ST-01, ST-20 |
 
 ## Índice
@@ -58,6 +59,14 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 | ST-21 | Panel de facturación legible | Panel de facturación | Facturación · seguimiento fijo · colisiones desactivadas | `idle` | `welcome` |
 | ST-22 | Panel de facturación demasiado lejos | Panel de facturación | Facturación · seguimiento fijo · colisiones desactivadas | `idle` | `out_of_range` |
 | ST-23 | Segunda ventana de pasajero | Sistema | A/B · seguimiento fijo · colisiones desactivadas | — | — |
+| ST-24 | C09 · Bienvenida: petición oral | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `idle` | `welcome` |
+| ST-25 | C09 · Primera aclaración | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `interact` | `wizard_reply` |
+| ST-26 | C09 · Segunda aclaración | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `interact` | `wizard_reply` |
+| ST-27 | C09 · Elegir en la pantalla | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `interact` | `choose` |
+| ST-28 | C09 · Destino fuera del catálogo | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `interact` | `wizard_reply` |
+| ST-29 | C09 · Confirmación tramitada (mostrador A) | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `interact` | `confirm` |
+| ST-30 | C09 · Petición clara de B (discrepancia registrada) | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `interact` | `confirm` |
+| ST-31 | C09 · Explicación final | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `arrived` | `success` |
 
 ## Fichas
 
@@ -317,18 +326,115 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Inspección:** `?view=inspect&state=ST-23`
 - **Vista del pasajero:** sustituida por el aviso «Ya hay una ventana de pasajero abierta». Solo una ventana puede ejecutar la sesión del pasajero. Usa la ventana existente o ciérrala y pulsa «Reintentar». Botón «Reintentar».
 
+### ST-24 · C09 · Bienvenida: petición oral
+
+- **Grupo:** Mago de Oz (C09). **Escenario y condiciones:** A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita.
+- **Cómo se llega:** Tras «Empezar» en modo C09: la pantalla saluda sin botones; el participante pide ayuda de viva voz.
+- **Inspección:** `?view=inspect&state=ST-24`
+- **Robot:** estado `idle`; aspecto `idle`. **Intento:** `open`, errores 0.
+- **Panel del pasajero** (`welcome`): título «Hola. Puedo acompañarte a tu mostrador.»; sin botones.
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Hola. Puedo acompañarte a tu mostrador.».
+- **Pantalla frontal del robot:** Hola. ¿Te acompaño?.
+- **Pantalla trasera del robot:** Asistente de guía · Airport HRI Lab.
+- **Operador:** turno 0. Solo lo ven el operador y el investigador.
+
+### ST-25 · C09 · Primera aclaración
+
+- **Grupo:** Mago de Oz (C09). **Escenario y condiciones:** A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita.
+- **Cómo se llega:** Petición ambigua: el operador presenta «¿A qué mostrador quieres ir?».
+- **Inspección:** `?view=inspect&state=ST-25`
+- **Robot:** estado `interact`; aspecto `help`. **Intento:** `open`, errores 0.
+- **Panel del pasajero** (`wizard_reply`): título «¿A qué mostrador quieres ir?»; sin botones.
+- **Anuncio para lectores de pantalla** (región de estado del panel): «¿A qué mostrador quieres ir?».
+- **Pantalla frontal del robot:** ¿A qué mostrador quieres ir?.
+- **Pantalla trasera del robot:** Atendiendo · Un momento.
+- **Operador:** turno 1, última clasificación `ambiguous`, respuesta presentada `clarify_which`. Solo lo ven el operador y el investigador.
+
+### ST-26 · C09 · Segunda aclaración
+
+- **Grupo:** Mago de Oz (C09). **Escenario y condiciones:** A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita.
+- **Cómo se llega:** Sigue ambigua: «Dime la letra de tu mostrador».
+- **Inspección:** `?view=inspect&state=ST-26`
+- **Robot:** estado `interact`; aspecto `help`. **Intento:** `open`, errores 0.
+- **Panel del pasajero** (`wizard_reply`): título «Dime la letra de tu mostrador»; sin botones.
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Dime la letra de tu mostrador».
+- **Pantalla frontal del robot:** Dime la letra de tu mostrador.
+- **Pantalla trasera del robot:** Atendiendo · Un momento.
+- **Operador:** turno 2, última clasificación `ambiguous`, respuesta presentada `clarify_letter`. Solo lo ven el operador y el investigador.
+
+### ST-27 · C09 · Elegir en la pantalla
+
+- **Grupo:** Mago de Oz (C09). **Escenario y condiciones:** A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita.
+- **Cómo se llega:** No concreta: «Puedes elegir tu mostrador en la pantalla» y la lista de mostradores.
+- **Inspección:** `?view=inspect&state=ST-27`
+- **Robot:** estado `interact`; aspecto `help`. **Intento:** `open`, errores 0.
+- **Panel del pasajero** (`choose`): título «Puedes elegir tu mostrador en la pantalla»; botones: «Mostrador A», «Mostrador B».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Puedes elegir tu mostrador en la pantalla».
+- **Pantalla frontal del robot:** Puedes elegir tu mostrador en la pantalla · botones: «Mostrador A», «Mostrador B».
+- **Pantalla trasera del robot:** Atendiendo · Un momento.
+- **Operador:** turno 3, última clasificación `ambiguous`, respuesta presentada `clarify_screen`. Solo lo ven el operador y el investigador.
+
+### ST-28 · C09 · Destino fuera del catálogo
+
+- **Grupo:** Mago de Oz (C09). **Escenario y condiciones:** A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita.
+- **Cómo se llega:** Pide un destino que no está en la prueba: «En esta prueba puedo acompañarte al mostrador A o al B. ¿A cuál quieres ir?».
+- **Inspección:** `?view=inspect&state=ST-28`
+- **Robot:** estado `interact`; aspecto `help`. **Intento:** `open`, errores 0.
+- **Panel del pasajero** (`wizard_reply`): título «En esta prueba puedo acompañarte al mostrador A o al B. ¿A cuál quieres ir?»; sin botones.
+- **Anuncio para lectores de pantalla** (región de estado del panel): «En esta prueba puedo acompañarte al mostrador A o al B. ¿A cuál quieres ir?».
+- **Pantalla frontal del robot:** En esta prueba puedo acompañarte al mostrador A o al B. ¿A cuál quieres ir?.
+- **Pantalla trasera del robot:** Atendiendo · Un momento.
+- **Operador:** turno 1, última clasificación `out_of_catalogue`, respuesta presentada `out_of_catalogue`. Solo lo ven el operador y el investigador.
+
+### ST-29 · C09 · Confirmación tramitada (mostrador A)
+
+- **Grupo:** Mago de Oz (C09). **Escenario y condiciones:** A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita.
+- **Cómo se llega:** Petición clara de A: el operador tramita A y aparece la confirmación existente; «Guíame» es del participante.
+- **Inspección:** `?view=inspect&state=ST-29`
+- **Robot:** estado `interact`; aspecto `help`. **Intento:** `open`, errores 0.
+- **Panel del pasajero** (`confirm`): título «¿Te acompaño a este mostrador?»; texto: «Mostrador A»; botones: «Guíame» (principal), «Cambiar».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «¿Te acompaño a este mostrador? Mostrador A».
+- **Pantalla frontal del robot:** ¿Te acompaño a este mostrador? · **A** · Mostrador A · pulsa «Guíame».
+- **Pantalla trasera del robot:** Atendiendo · Un momento.
+- **Operador:** turno 1, última clasificación `clear_A`. Solo lo ven el operador y el investigador.
+
+### ST-30 · C09 · Petición clara de B (discrepancia registrada)
+
+- **Grupo:** Mago de Oz (C09). **Escenario y condiciones:** A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita.
+- **Cómo se llega:** Pide B con claridad: se tramita B sin corregirla hacia A; la discrepancia con la tarea queda en los datos.
+- **Inspección:** `?view=inspect&state=ST-30`
+- **Robot:** estado `interact`; aspecto `help`. **Intento:** `open`, errores 0.
+- **Panel del pasajero** (`confirm`): título «¿Te acompaño a este mostrador?»; texto: «Mostrador B»; botones: «Guíame» (principal), «Cambiar».
+- **Anuncio para lectores de pantalla** (región de estado del panel): «¿Te acompaño a este mostrador? Mostrador B».
+- **Pantalla frontal del robot:** ¿Te acompaño a este mostrador? · **B** · Mostrador B · pulsa «Guíame».
+- **Pantalla trasera del robot:** Atendiendo · Un momento.
+- **Operador:** turno 1, última clasificación `clear_B`. Solo lo ven el operador y el investigador.
+
+### ST-31 · C09 · Explicación final
+
+- **Grupo:** Mago de Oz (C09). **Escenario y condiciones:** A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita.
+- **Cómo se llega:** Cerrado el intento, el operador muestra la explicación final prevista en C09.
+- **Inspección:** `?view=inspect&state=ST-31`
+- **Robot:** estado `arrived`; aspecto `arrived`. **Intento:** `closed` (`success_independent`), errores 0.
+- **Panel del pasajero** (`success`): título «Has llegado ✓»; texto: «Mostrador A»; sin botones.
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Has llegado ✓ Mostrador A».
+- **Pantalla frontal del robot:** Has llegado ✓ · Mostrador A.
+- **Pantalla trasera del robot:** Has llegado ✓ · Mostrador A.
+- **Explicación final** (C09, propuesta pendiente de aprobación): «Gracias por tu participación». En esta prueba, una persona del equipo escuchaba lo que le decías al robot y elegía su respuesta entre frases preparadas de antemano. El robot no entendía la voz por sí mismo ni usaba inteligencia artificial. Si tienes alguna pregunta, puedes hacerla ahora.
+- **Operador:** turno 1, última clasificación `clear_A`. Solo lo ven el operador y el investigador.
+
 ## Estados del robot sin depender del color
 
 Cada aspecto del robot se distingue por su texto, no solo por el color de la banda o de la pantalla (WCAG 1.4.1, revisión acotada del bloque 8). La prueba del catálogo comprueba que los pares de títulos no se repiten entre aspectos.
 
 | Aspecto | Título frontal | Título trasero | Fichas |
 |---|---|---|---|
-| `idle` | Hola. ¿Te acompaño? | Asistente de guía | ST-01, ST-02, ST-20, ST-21, ST-22 |
-| `help` | ¿A qué mostrador vas? | Atendiendo | ST-03, ST-04, ST-05, ST-06 |
+| `idle` | Hola. ¿Te acompaño? | Asistente de guía | ST-01, ST-02, ST-20, ST-21, ST-22, ST-24 |
+| `help` | ¿A qué mostrador vas? | Atendiendo | ST-03, ST-04, ST-05, ST-06, ST-25, ST-26, ST-27, ST-28, ST-29, ST-30 |
 | `guiding` | Vamos al Mostrador A | Sígueme | ST-07, ST-08, ST-09, ST-18 |
 | `paused` | Me he detenido | Parado | ST-10 |
 | `help + ruta paused` | ¿A qué mostrador vas? | Parado | ST-11 |
 | `blocked` | Hay alguien delante | Parado | ST-12 |
 | `follow_wait` | Te espero aquí | Te espero aquí | ST-13, ST-14, ST-15 |
 | `waiting` | Mostrador A · Te espero aquí | Mostrador A · Te espero aquí | ST-16, ST-19 |
-| `arrived` | Has llegado ✓ | Has llegado ✓ | ST-17 |
+| `arrived` | Has llegado ✓ | Has llegado ✓ | ST-17, ST-31 |

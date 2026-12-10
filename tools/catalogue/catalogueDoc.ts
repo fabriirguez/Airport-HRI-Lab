@@ -5,6 +5,7 @@ import { ROBOT_STATES, KIOSK_SCREENS, type Snapshot } from '../../src/sim/missio
 import { kioskModel, kioskAnnouncement, type KioskModel } from '../../src/apps/shared/kioskModel.ts';
 import { robotLookFor, type RobotLook } from '../../src/apps/shared/robotLook.ts';
 import { BUSY_NOTICE } from '../../src/apps/shared/kioskCopy.ts';
+import { C09_SCRIPT } from '../../src/data/mission.ts';
 import { buildConceptB } from '../../src/scene/robot/concepts/conceptB.ts';
 import { named } from '../../src/scene/robot/concepts/common.ts';
 
@@ -14,7 +15,7 @@ export interface EntryView { entry: CatalogueEntry; snap: Snapshot | null; panel
 /** Robot B's front and rear screens for a look, read from the meshes exactly as the 3D view sets them. */
 export function robotScreens(look: RobotLook): { front: ScreenText; rear: ScreenText } {
   const robot = buildConceptB();
-  robot.setState(look.state, look.destination, look.choices, { confirming: look.confirming, confirmingPlace: look.confirmingPlace, place: look.place, chooseTitle: look.chooseTitle, confirmTitle: look.confirmTitle, route: look.route, recovered: look.recovered });
+  robot.setState(look.state, look.destination, look.choices, { confirming: look.confirming, confirmingPlace: look.confirmingPlace, place: look.place, chooseTitle: look.chooseTitle, confirmTitle: look.confirmTitle, route: look.route, recovered: look.recovered, oral: look.oral });
   const read = (name: string) => named(robot.group, name).userData['screen'] as ScreenText;
   return { front: read('frontScreen'), rear: read('rearDisplay') };
 }
@@ -27,7 +28,7 @@ export function viewOf(entry: CatalogueEntry): EntryView {
 }
 
 const SCEN = { ab: 'A/B', facturacion: 'Facturación' } as const;
-const cond = (e: CatalogueEntry) => `${SCEN[e.scenario]} · seguimiento ${e.following === 'fixed' ? 'fijo' : 'adaptativo'} · colisiones ${e.collisions === 'off' ? 'desactivadas' : 'activadas'}`;
+const cond = (e: CatalogueEntry) => `${SCEN[e.scenario]} · seguimiento ${e.following === 'fixed' ? 'fijo' : 'adaptativo'} · colisiones ${e.collisions === 'off' ? 'desactivadas' : 'activadas'}${e.control === 'wizard' ? ' · Mago de Oz (C09): petición oral, respuesta escrita' : ''}`;
 const code = (s: string | null | undefined) => (s ? `\`${s}\`` : '—');
 const screenLine = (t: ScreenText | null) => !t ? '—' : [t.title, t.big ? `**${t.big}**` : null, t.sub, t.buttons.length ? `botones: ${t.buttons.map((b) => `«${b}»`).join(', ')}` : null].filter(Boolean).join(' · ');
 const esc = (s: string) => s.replace(/\|/g, '\\|');
@@ -67,6 +68,8 @@ export function catalogueMarkdown(): string {
     out.push(`- **Anuncio para lectores de pantalla** (región de estado del panel): «${kioskAnnouncement(p)}».`);
     out.push(`- **Pantalla frontal del robot:** ${screenLine(v.front)}.`);
     out.push(`- **Pantalla trasera del robot:** ${screenLine(v.rear)}.`);
+    if (e.ui?.debrief) out.push(`- **Explicación final** (C09, propuesta pendiente de aprobación): «${C09_SCRIPT.debrief.title['es']}». ${C09_SCRIPT.debrief.text['es']}`);
+    if (e.control === 'wizard' && s.wizard) out.push(`- **Operador:** turno ${s.wizard.turn}${s.wizard.category ? `, última clasificación \`${s.wizard.category}\`` : ''}${s.wizard.reply ? `, respuesta presentada \`${s.wizard.reply.responseId}\`` : ''}. Solo lo ven el operador y el investigador.`);
     if (v.boardReadable !== null) out.push(`- **Panel de facturación:** abierto; ${v.boardReadable ? 'legible (tabla de vuelos)' : 'demasiado lejos: «Acércate al panel de facturación de la entrada para leerlo.»'}.`);
     out.push('');
   }

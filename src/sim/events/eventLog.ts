@@ -4,7 +4,8 @@
 //  - t_real:    real monotonic ms since the session was created (performance.now based),
 //  - t_wall:    ISO wall-clock timestamp, informative only.
 // No participant data is ever generated here: participant.* events are only recorded in response to participant input.
-export type Actor = 'participant' | 'robot' | 'moderator' | 'system';
+/** 'operator' = the C09 «Mago de Oz» operator (block 9): its turns, decisions and errors are kept apart from the participant's */
+export type Actor = 'participant' | 'robot' | 'moderator' | 'operator' | 'system';
 export interface SimEvent {
   seq: number;
   /** attempt number the event belongs to (the visible attempt when it was recorded) */

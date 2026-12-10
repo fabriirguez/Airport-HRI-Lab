@@ -41,3 +41,28 @@ export function applyCommand(sim: MissionSim, m: CommandMsg): CommandOutcome {
     case 'reset': sim.resetAttempt(); return { status: 'applied' };
   }
 }
+
+export type WizardMsg = Extract<ChannelMsg, { kind: 'wizard' }>;
+/**
+ * Applies a C09 operator command in the passenger's simulation (block 9). Refused — and recorded as operator data — when it
+ * is addressed to another session, repeats a command id, targets another attempt or a stale turn, or the step is not
+ * possible now. Nothing is applied twice and nothing reaches another session.
+ */
+export function applyWizardCommand(sim: MissionSim, m: WizardMsg): { status: 'applied' } | { status: 'rejected'; reason: string } {
+  const current = sim.attempt();
+  const reject = (reason: string, extra: Record<string, unknown> = {}) => { sim.noteOperatorRejection(m.op, reason, { commandId: m.commandId, commandAttempt: m.attempt, commandTurn: m.turn, currentAttempt: current.attempt, ...extra }); return { status: 'rejected' as const, reason }; };
+  if (!sim.script) return { status: 'rejected', reason: 'not_wizard_session' };
+  if (m.sessionId !== sim.meta.sessionId) return reject('other_session', { commandSessionId: m.sessionId });
+  if (!sim.acceptCommandId(m.commandId)) return reject('duplicate');
+  if (m.attempt !== current.attempt) return reject('other_attempt');
+  const t = m.turn ?? -1;
+  const r = m.op === 'turn_start' ? sim.wizardTurnStart()
+    : m.op === 'turn_end' ? sim.wizardTurnEnd(t)
+    : m.op === 'transcribe' ? sim.wizardTranscribe(t, m.text ?? '')
+    : m.op === 'classify' ? sim.wizardClassify(t, m.category as never)
+    : m.op === 'respond' ? sim.wizardRespond(t, m.responseId ?? '')
+    : m.op === 'note' ? sim.wizardNote(m.text ?? '')
+    : sim.wizardDebrief();
+  return r.ok ? { status: 'applied' } : reject(r.reason ?? 'refused');
+}
+

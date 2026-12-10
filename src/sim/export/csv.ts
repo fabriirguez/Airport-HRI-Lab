@@ -11,10 +11,14 @@ export const UNKNOWN = 'unknown';
 type Cell = string | number | boolean | null | undefined;
 
 /** Session-level identifiers repeated in every row of every table (joinable across tables and files). */
-export const ID_COLUMNS = ['schema', 'session_id', 'participant_code', 'session_type', 'condition', 'following', 'collisions', 'single_key_shortcuts', 'exported_at_t_elapsed_ms', 'app_version', 'build_commit', 'build_built_at_utc', 'build_tree_clean', 'config_effective_hash', 'scenario_id', 'scenario_hash', 'floorplan_hash', 'checkin_id', 'checkin_hash', 'params_hash'] as const;
+export const ID_COLUMNS = ['schema', 'session_id', 'participant_code', 'session_type', 'automated_test', 'condition', 'control', 'channel', 'wizard_script_id', 'wizard_script_hash', 'following', 'collisions', 'single_key_shortcuts', 'exported_at_t_elapsed_ms', 'app_version', 'build_commit', 'build_built_at_utc', 'build_tree_clean', 'config_effective_hash', 'scenario_id', 'scenario_hash', 'floorplan_hash', 'checkin_id', 'checkin_hash', 'params_hash'] as const;
 export const EVENT_COLUMNS = [...ID_COLUMNS, 'attempt', 'seq', 't_elapsed_ms', 't_real_ms', 't_wall_iso', 'origin', 'type', 'destination_id', 'data_json'] as const;
 export const POSE_COLUMNS = [...ID_COLUMNS, 'attempt', 'attempt_basis', 't_elapsed_ms', 'origin', 'robot_x_m', 'robot_y_m', 'robot_heading_rad', 'passenger_x_m', 'passenger_y_m', 'passenger_heading_rad'] as const;
-export const ATTEMPT_COLUMNS = [...ID_COLUMNS, 'attempt', 'origin', 'task_id', 'target_id', 'status', 'outcome', 'time_on_task_ms', 'time_on_task_real_ms', 'errors', 'helps', 'last_guide_requested_for', 'robot_arrived_before_close', 'reached_target_unguided', 'follow_waits', 'follow_wait_ms', 'blocks', 'blocked_ms'] as const;
+export const ATTEMPT_COLUMNS = [...ID_COLUMNS, 'attempt', 'origin', 'task_id', 'target_id', 'status', 'outcome', 'time_on_task_ms', 'time_on_task_real_ms', 'errors', 'helps', 'last_guide_requested_for', 'robot_arrived_before_close', 'reached_target_unguided', 'follow_waits', 'follow_wait_ms', 'blocks', 'blocked_ms', 'wizard_turns', 'wizard_clarifications', 'wizard_reformulations', 'operator_errors', 'request_discrepancies', 'operator_latency_median_real_ms'] as const;
+/** block 9: one row per C09 turn (operator record). Boundaries are MARKED BY HAND by the operator, not detected speech times. */
+export const TURN_COLUMNS = [...ID_COLUMNS, 'attempt', 'turn', 'origin', 'boundary', 'turn_started_t_elapsed_ms', 'turn_ended_t_elapsed_ms', 'turn_duration_real_ms', 'transcript', 'transcript_revisions', 'category', 'expected_response_id', 'chosen_response_id', 'follows_script', 'presented_kind', 'presented_text', 'presented_destination', 'presented_t_elapsed_ms', 'latency_from_turn_end_real_ms', 'operator_errors'] as const;
+/** value of the C09 columns in sessions without the «Mago de Oz» mode */
+export const NOT_APPLICABLE = 'na';
 
 /** RFC 4180 cell: quoted when it contains a comma, quote or line break; null/undefined → empty. */
 export function csvCell(v: Cell): string {
@@ -38,6 +42,9 @@ export function sessionIds(s: ExportedSession | Record<string, unknown>): Record
     exported_at_t_elapsed_ms: or((x as { exportedAt?: { t_elapsed?: number } }).exportedAt?.t_elapsed),
     // block 8: shortcut setting at the start of the session (changes are events); files before block 8: unknown
     single_key_shortcuts: or((m['input'] as Record<string, unknown> | undefined)?.['singleKeyShortcuts']),
+    // block 9: files before it do not record the control mode or the channel: unknown (they were scripted, screen only)
+    automated_test: or(m['automatedTest']), control: or((m['conditions'] as Record<string, unknown> | undefined)?.['control']), channel: or((m['conditions'] as Record<string, unknown> | undefined)?.['channel']),
+    wizard_script_id: cfg['wizardScriptId'] === undefined ? UNKNOWN : (cfg['wizardScriptId'] as Cell) ?? '', wizard_script_hash: cfg['wizardScriptHash'] === undefined ? UNKNOWN : (cfg['wizardScriptHash'] as Cell) ?? '',
     following: or((m['conditions'] as Record<string, unknown> | undefined)?.['following']), collisions: or((m['conditions'] as Record<string, unknown> | undefined)?.['collisions']),
     app_version: or(m['appVersion']), build_commit: or(build['commit']), build_built_at_utc: or(build['builtAtUtc']),
     build_tree_clean: build['treeClean'] === undefined || build['treeClean'] === null ? UNKNOWN : (build['treeClean'] as boolean),
@@ -96,12 +103,42 @@ export function attemptsCsv(s: ExportedSession): string {
       robot_arrived_before_close: sum?.robotArrivedBeforeClose ?? false, reached_target_unguided: sum?.reachedTargetUnguided ?? 0,
       follow_waits: sum?.followWaits ?? 0, follow_wait_ms: sum ? (sum.followWaitMs === null ? UNKNOWN : sum.followWaitMs) : 0,
       blocks: sum?.blocks ?? 0, blocked_ms: sum ? (sum.blockedMs === null ? UNKNOWN : sum.blockedMs) : 0,
+      ...wizardCells(ids.control, sum?.wizard ?? null),
     };
   }));
 }
 
-/** The three CSV files of a session, with their file names. */
+/** C09 columns of the attempt table: values in «Mago de Oz» sessions, `na` in scripted ones, `unknown` before block 9. */
+function wizardCells(control: Cell, w: import('../mission/summary.ts').WizardSummary | null): Record<string, Cell> {
+  const fill = (v: Cell) => ({ wizard_turns: v, wizard_clarifications: v, wizard_reformulations: v, operator_errors: v, request_discrepancies: v, operator_latency_median_real_ms: v });
+  if (control === UNKNOWN) return fill(UNKNOWN);
+  if (control !== 'wizard' || !w) return fill(NOT_APPLICABLE);
+  return { wizard_turns: w.turns, wizard_clarifications: w.clarifications, wizard_reformulations: w.reformulations, operator_errors: w.operatorErrors, request_discrepancies: w.requestDiscrepancies, operator_latency_median_real_ms: w.operatorLatencyMedianRealMs ?? '' };
+}
+/** block 9: the C09 turns of a session, rebuilt from the operator and robot events (empty table in scripted sessions). */
+export function turnsCsv(s: ExportedSession): string {
+  const ids = sessionIds(s);
+  type Row = Record<string, Cell>;
+  const rows = new Map<string, Row>();
+  const row = (attempt: number, turn: number): Row => { const k = `${attempt}/${turn}`; if (!rows.has(k)) rows.set(k, { ...ids, attempt, turn, origin: 'operator', boundary: 'manual', transcript_revisions: 0, operator_errors: 0 }); return rows.get(k)!; };
+  for (const e of s.events) {
+    const turn = e.data['turn']; if (typeof turn !== 'number' || turn < 1) continue;
+    const r = () => row(e.attempt, turn);
+    if (e.type === 'operator.turn_started') r()['turn_started_t_elapsed_ms'] = e.t_elapsed;
+    if (e.type === 'operator.turn_ended') { r()['turn_ended_t_elapsed_ms'] = e.t_elapsed; r()['turn_duration_real_ms'] = e.data['durationRealMs'] as number; }
+    if (e.type === 'operator.request_transcribed') { r()['transcript'] = e.data['text'] as string; r()['transcript_revisions'] = (r()['transcript_revisions'] as number) + 1; }
+    if (e.type === 'operator.request_classified') { r()['category'] = e.data['category'] as string; r()['expected_response_id'] = e.data['expectedResponseId'] as string; }
+    if (e.type === 'operator.response_selected') { r()['chosen_response_id'] = e.data['responseId'] as string; r()['expected_response_id'] = e.data['expectedResponseId'] as string; r()['follows_script'] = e.data['followsScript'] as boolean; }
+    if (e.type === 'robot.response_presented') { r()['presented_kind'] = e.data['kind'] as string; r()['presented_text'] = (e.data['text'] as string | undefined) ?? ''; r()['presented_destination'] = (e.data['destination'] as string | undefined) ?? ''; r()['presented_t_elapsed_ms'] = e.t_elapsed; r()['latency_from_turn_end_real_ms'] = e.data['latencyFromTurnEndRealMs'] as number; }
+    if (e.type === 'operator.error') r()['operator_errors'] = (r()['operator_errors'] as number) + 1;
+  }
+  return toCsv(TURN_COLUMNS, [...rows.values()]);
+}
+
+/** The CSV files of a session, with their file names (the turns table only in C09 sessions). */
 export function sessionCsvFiles(s: ExportedSession): Array<{ name: string; csv: string }> {
   const base = `airport-hri-lab_${s.meta?.participantCode ?? UNKNOWN}_${s.meta?.sessionId ?? UNKNOWN}`;
-  return [{ name: `${base}_eventos.csv`, csv: eventsCsv(s) }, { name: `${base}_poses.csv`, csv: posesCsv(s) }, { name: `${base}_intentos.csv`, csv: attemptsCsv(s) }];
+  const files = [{ name: `${base}_eventos.csv`, csv: eventsCsv(s) }, { name: `${base}_poses.csv`, csv: posesCsv(s) }, { name: `${base}_intentos.csv`, csv: attemptsCsv(s) }];
+  if (s.meta?.conditions?.control === 'wizard') files.push({ name: `${base}_turnos.csv`, csv: turnsCsv(s) });
+  return files;
 }

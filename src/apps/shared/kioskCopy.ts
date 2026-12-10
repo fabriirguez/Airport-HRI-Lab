@@ -8,6 +8,7 @@ export const KIOSK_TITLE: Record<KioskScreen, string> = {
   paused: 'Me he detenido.',
   arrived: 'Te espero aquí.',
   follow_wait: 'Te espero aquí.', // block 7: the passenger fell behind (adaptive following)
+  wizard_reply: '', // block 9 (C09): the title is the scripted response the operator presented
 };
 /** Titles that depend on what is being chosen (D-028): a counter, a flight (→ its counters' queue) or an individual desk. */
 export const CHOOSE_TITLE: Record<'counter' | 'flight' | 'desk', string> = { counter: KIOSK_TITLE.choose, flight: '¿Qué vuelo facturas?', desk: KIOSK_TITLE.choose };

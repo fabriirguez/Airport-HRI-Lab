@@ -43,6 +43,7 @@ Convenciones:
 | `meta.floorplanId` | texto | Plano usado |
 | `meta.floorplanHash` | texto | SHA-256 del plano compilado (se conserva en la raíz de `meta` por compatibilidad con 0.1) |
 | `meta.sessionType` | texto | `demo`, `pilot` o `study` (R13); una velocidad distinta de ×1 fuerza `demo` |
+| `meta.automatedTest` | — | `true` en sesiones generadas por pruebas automáticas (`?test=automated`; fuerza `sessionType=demo`). **No son datos de participantes.** Bloque 9 |
 | `meta.participantCode` | texto | Código del participante; nunca un nombre (R11) |
 | `meta.condition` | texto | Condición experimental (`screen-only` en la misión actual) |
 | `meta.seed` | número | Semilla; hoy no hay azar y vale 0 (F1-12) |
@@ -54,6 +55,8 @@ Convenciones:
 | `meta.conditions.following` | texto | Condición de seguimiento (bloque 7): `fixed` (guiado fijo, comportamiento histórico y por defecto) o `adaptive` (el robot espera si el pasajero se queda atrás). Copia de `params.following.mode` |
 | `meta.input.singleKeyShortcuts` | texto | Atajos de una tecla de la vista del pasajero (W/A/S/D, Q/E, F, V) **al empezar la sesión** (bloque 8): `on` (por defecto) u `off` (`?shortcuts=off` o la casilla «Atajos de una tecla»). Los cambios posteriores son eventos `participant.shortcuts_changed`. Es un ajuste de interfaz, no un parámetro de simulación: no entra en los hashes de `meta.config` |
 | `meta.conditions.collisions` | texto | Condición de colisiones (bloque 7): `off` (por defecto, las huellas pueden solaparse) u `on` (sin solapamiento; el robot se detiene ante el pasajero). Copia de `params.collisions.mode` |
+| `meta.conditions.control` | texto | Control del diálogo del robot (bloque 9, D-033): `scripted` (pantalla, por defecto) o `wizard` (C09, Mago de Oz: un operador oculto elige respuestas de un guion cerrado) |
+| `meta.conditions.channel` | texto | Canal de la interacción: `screen` (por defecto) u `oral_request_written_response` (C09: **interacción mixta**; la petición es oral y la escucha el operador, la respuesta es escrita en la pantalla del robot). Sin reconocimiento de voz ni LLM: la comprensión de la voz es **simulada** por el operador (R12) |
 
 ### 1.3 Identidad de compilación y de configuración (nuevo en 0.2)
 | Campo | Tipo | Descripción |
@@ -69,6 +72,8 @@ Convenciones:
 | `meta.config.checkinId` | texto o nulo | Configuración de facturación usada; `null` si el escenario no la usa (misión A/B) |
 | `meta.config.checkinHash` | texto o nulo | SHA-256 del JSON canónico de la configuración de facturación; `null` si no se usa |
 | `meta.config.paramsHash` | texto | SHA-256 del JSON canónico de `params` |
+| `meta.config.wizardScriptId` | texto | Guion C09 usado (`c09-v1`); `null` fuera del modo Mago de Oz (bloque 9) |
+| `meta.config.wizardScriptHash` | texto | SHA-256 del JSON canónico del guion C09; `null` fuera del modo. Entra en `effectiveHash` **solo** en sesiones C09, así que el hash efectivo de las sesiones guionizadas no cambia |
 | `meta.config.effectiveHash` | texto | SHA-256 de `{scenarioHash, floorplanHash, checkinHash, paramsHash}`: dos sesiones con el mismo valor usaron la misma configuración efectiva |
 
 ### 1.4 `params` (supuestos de simulación, D-005, D-016, D-018)
@@ -94,6 +99,9 @@ Convenciones:
 | `params.collisions.mode` | — | `off` u `on` (bloque 7, D-031) |
 | `params.collisions.frontMargin` | m | Margen sumado a las huellas declaradas (`robotNav.footprintRadius` + `passengerNav.footprintRadius`): el robot no da un paso que le acerque al pasajero por debajo de esa distancia. Se comprueba su **desplazamiento real** antes de aplicarlo, sea cual sea su rumbo (0,3) |
 | `params.collisions.releaseMargin` | m | Histéresis: una vez bloqueado, un paso solo vuelve a permitirse si mantiene al menos la distancia de bloqueo más este margen (0,2) |
+| `params.control.mode` | — | `wizard`. **El objeto `params.control` no existe** en las sesiones guionizadas (por defecto), de modo que su `paramsHash` no cambia (bloque 9, D-033) |
+| `params.control.channel` | — | `oral_request_written_response` |
+| `params.control.scriptId` | — | Identificador del guion C09 (`c09-v1`) |
 
 ### 1.5 `robotHome`
 | Campo | Unidad | Descripción |
@@ -128,7 +136,7 @@ Convenciones:
 | `events[].t_elapsed` | ms (simulación) | Reloj de simulación |
 | `events[].t_real` | ms (real) | Tiempo real desde el inicio de la sesión |
 | `events[].t_wall` | texto ISO | Hora de pared (informativa) |
-| `events[].actor` | texto | `participant`, `robot`, `moderator` o `system`; coincide con el prefijo del tipo |
+| `events[].actor` | texto | `participant`, `robot`, `moderator`, `operator` (operador del Mago de Oz, C09, bloque 9) o `system`; coincide con el prefijo del tipo |
 | `events[].type` | texto | Tipo de evento (§1.9) |
 | `events[].data` | objeto | Datos del evento, según el tipo (§1.9) |
 
@@ -180,9 +188,20 @@ Convenciones:
 | `system.attempt_closed` | `attempt`, `outcome`, `taskId`, `lastGuideRequestedFor`, `timeOnTaskMs` (ms, simulación), `timeOnTaskRealMs` (ms, real), `errors`, `helps` | Cierre del intento |
 | `system.visibility_changed` | `hidden` | La pestaña del pasajero se oculta o vuelve |
 | `system.time_gap` | `realGapMs`, `simulatedMs`, `capped` | Hueco largo entre fotogramas (p. ej. reposo) |
+| `system.request_target_discrepancy` | `turn`, `requested`, `target`, `basis` | C09: el operador clasifica una petición clara de un destino distinto del de la tarea (p. ej. B con la tarea A). Se registra y **no se corrige** (`basis: operator_classification`) |
+| `operator.turn_started` | `turn`, `boundary` | C09: el operador marca el inicio de un turno del participante. `boundary: manual`: **marca manual, no un tiempo de habla detectado** |
+| `operator.turn_ended` | `turn`, `boundary`, `durationMs` (ms, simulación), `durationRealMs` (ms, real) | C09: marca manual del fin del turno |
+| `operator.request_transcribed` | `turn`, `text`, `origin`, `revision` | C09: transcripción manual de lo que el operador oyó (`origin: manual_transcription`). Cada guardado es una revisión. **Nunca se muestra al participante** |
+| `operator.request_classified` | `turn`, `category`, `destination`, `expectedResponseId`, `reclassified` | C09: clasificación de la petición (`clear_A`, `clear_B`, `ambiguous`, `out_of_catalogue`) y respuesta que prescribe el guion |
+| `operator.response_selected` | `turn`, `responseId`, `expectedResponseId`, `followsScript`, `category` | C09: **decisión del operador**. Solo respuestas del guion; `followsScript: false` si no es la prescrita |
+| `operator.error` | `turn`, `kind`, `expectedResponseId`, `chosenResponseId`, `category` | C09: equivocación del operador (`kind: script_deviation`). Separada de `participant.error` |
+| `operator.note` | `turn`, `text` | C09: nota libre del operador; no se muestra al participante |
+| `operator.command_rejected` | `op`, `reason`, `commandId`, `commandAttempt`, `commandTurn`, `currentAttempt`, `commandSessionId` | C09: orden del operador rechazada: `other_session`, `duplicate`, `other_attempt`, `stale_turn`, `turn_not_ended`, `not_classified`, `already_responded`, `guidance_already_requested`, etc. No cambia nada |
+| `operator.debrief_shown` | `scriptId`, `textStatus` | C09: el operador muestra la explicación final al participante, con el intento cerrado |
+| `robot.response_presented` | `turn`, `responseId`, `kind`, `text`, `destination`, `screen`, `latencyFromTurnEndMs` (ms, simulación), `latencyFromTurnEndRealMs` (ms, real) | C09: **respuesta efectivamente presentada** en la pantalla del robot. `kind: route` muestra la confirmación existente del destino; `clarification` o `information` muestran el texto. La latencia va desde la marca manual del fin del turno |
 
 ## 2. CSV
-Tres archivos por sesión, separados por comas, codificación UTF-8, fin de línea CRLF (RFC 4180). Desde la vista del investigador: botones «CSV: eventos · poses · intentos». Para archivos JSON ya exportados, incluidos los `session@0.1`:
+Tres archivos por sesión (cuatro en sesiones C09: §2.5), separados por comas, codificación UTF-8, fin de línea CRLF (RFC 4180). Desde la vista del investigador: botones «CSV: eventos · poses · intentos». Para archivos JSON ya exportados, incluidos los `session@0.1`:
 
 ```
 node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta>]
@@ -199,6 +218,11 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 | `following` | `meta.conditions.following` (`fixed` o `adaptive`); `unknown` en archivos anteriores al bloque 7 |
 | `collisions` | `meta.conditions.collisions` (`off` u `on`); `unknown` en archivos anteriores al bloque 7 |
 | `single_key_shortcuts` | `meta.input.singleKeyShortcuts` al empezar la sesión (`on` u `off`); los cambios están en los eventos. `unknown` en archivos anteriores al bloque 8 |
+| `automated_test` | `meta.automatedTest` (`true` en pruebas automáticas); `unknown` en archivos anteriores al bloque 9 |
+| `control` | `meta.conditions.control` (`scripted` o `wizard`); `unknown` en archivos anteriores al bloque 9, que eran guionizados |
+| `channel` | `meta.conditions.channel` (`screen` u `oral_request_written_response`); `unknown` en archivos anteriores al bloque 9 |
+| `wizard_script_id` | `meta.config.wizardScriptId`; vacío fuera de C09; `unknown` en archivos anteriores al bloque 9 |
+| `wizard_script_hash` | `meta.config.wizardScriptHash`; vacío fuera de C09; `unknown` en archivos anteriores al bloque 9 |
 | `exported_at_t_elapsed_ms` | `exportedAt.t_elapsed`: instante de corte de la exportación (ms, simulación); `unknown` en archivos anteriores |
 | `app_version` | `meta.appVersion` (etiqueta legible) |
 | `build_commit` | `meta.build.commit`; `unknown` en archivos 0.1 |
@@ -220,7 +244,7 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 | `t_elapsed_ms` | ms (simulación) | `events[].t_elapsed` |
 | `t_real_ms` | ms (real) | `events[].t_real` |
 | `t_wall_iso` | ISO | `events[].t_wall` |
-| `origin` | — | `events[].actor`: `participant`, `robot`, `moderator` o `system` |
+| `origin` | — | `events[].actor`: `participant`, `robot`, `moderator`, `operator` (C09, bloque 9) o `system`. Los datos del operador (turnos, transcripciones, decisiones, errores) nunca llevan `participant` |
 | `type` | — | `events[].type` (§1.9) |
 | `destination_id` | — | `data.counterId` cuando el evento lo tiene (mostrador, vuelo o `DESK-n`); vacío si no |
 | `data_json` | — | `events[].data` completo, en JSON |
@@ -259,6 +283,33 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 | `follow_wait_ms` | ms (simulación) | Tiempo total en espera por distancia. **No se descuenta** de `time_on_task_ms`. Una espera abierta al cerrar el intento termina con el cierre; una espera abierta en un intento todavía abierto se mide **hasta el instante de corte** (`exportedAt`). En un archivo sin corte esa duración es `unknown` |
 | `blocks` | — | Bloqueos por proximidad del intento (transiciones a `blocked`) |
 | `blocked_ms` | ms (simulación) | Tiempo total bloqueado por proximidad; tampoco se descuenta del tiempo en tarea. Mismo tratamiento de los bloqueos abiertos que `follow_wait_ms` |
+| `wizard_turns` | — | C09: turnos marcados por el operador. `na` en sesiones guionizadas; `unknown` en archivos anteriores al bloque 9 (igual en las cinco columnas siguientes) |
+| `wizard_clarifications` | — | C09: aclaraciones presentadas (`robot.response_presented` con `kind: clarification`) |
+| `wizard_reformulations` | — | C09: turnos que siguen a una aclaración o a la información de fuera del catálogo (el participante reformula) |
+| `operator_errors` | — | C09: `operator.error` del intento (equivocaciones del operador, separadas de `errors`, que son del participante) |
+| `request_discrepancies` | — | C09: peticiones claras de un destino distinto del de la tarea |
+| `operator_latency_median_real_ms` | ms (real) | C09: mediana de la latencia del operador, desde la marca manual del fin del turno hasta la respuesta presentada; vacío si no hubo respuestas |
+
+### 2.5 `…_turnos.csv` (una fila por turno C09; bloque 9)
+Solo en sesiones C09. Reconstruido de los eventos `operator.*` y `robot.response_presented`. Lleva las columnas comunes de §2.1.
+| Columna | Unidad | Descripción |
+|---|---|---|
+| `turn` | — | Número de turno dentro del intento |
+| `boundary` | — | `manual`: los límites del turno los marca el operador a mano; **no son tiempos de habla detectados** |
+| `turn_started_t_elapsed_ms` | ms (simulación) | Marca de inicio |
+| `turn_ended_t_elapsed_ms` | ms (simulación) | Marca de fin |
+| `turn_duration_real_ms` | ms (real) | Entre las dos marcas |
+| `transcript` | — | Última transcripción manual (`origin` del evento: `manual_transcription`) |
+| `transcript_revisions` | — | Veces que se guardó la transcripción |
+| `category` | — | Clasificación del operador |
+| `expected_response_id` | — | Respuesta que prescribe el guion |
+| `chosen_response_id` | — | Respuesta elegida por el operador |
+| `follows_script` | — | `true` si coinciden |
+| `presented_kind` | — | `route`, `clarification` o `information` |
+| `presented_text` | — | Texto presentado (vacío en `route`: se muestra la confirmación existente) |
+| `presented_destination` | — | Destino tramitado en `route` |
+| `presented_t_elapsed_ms` | ms (simulación) | Instante de la presentación |
+| `latency_from_turn_end_real_ms` | ms (real) | Latencia del operador |
 
 ## 3. Compatibilidad con `session@0.1`
 | Aspecto | `session@0.1` | `session@0.2` |
@@ -267,6 +318,7 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 | `meta.build` | No existe: compilación **desconocida** (`unknown`) | Commit completo, fecha UTC y estado del árbol |
 | `meta.config` | No existe: hashes **desconocidos**, salvo el del plano (`meta.floorplanHash`) | Hashes de escenario, plano, facturación y parámetros, y el efectivo |
 | `meta.conditions`, `params.following`, `params.collisions` | No existen: condiciones **desconocidas** (`unknown`). Esas versiones solo tenían guiado fijo sin colisiones, pero el archivo no lo registra | Condiciones de la sesión (bloque 7) |
+| `meta.conditions.control`, `meta.conditions.channel`, `meta.automatedTest`, `meta.config.wizardScript*`, `params.control` | No existen: modo y canal **desconocidos** (`unknown`); esas versiones eran guionizadas por pantalla. Campos aditivos de 0.2 (bloque 9): el esquema no cambia | Modo C09 y canal (bloque 9) |
 | `meta.input` | No existe: atajos **desconocidos** (`unknown`). Tampoco existe en archivos 0.2 anteriores al bloque 8; el campo es aditivo y no cambia el esquema | Atajos de una tecla al empezar (bloque 8) |
 | `meta.appVersion` | Etiqueta manual; **no** distingue compilaciones (p. ej. `8a91a40` y `9a9b1ec` exportan ambos `0.2.2-b2`) | Igual, pero la identidad está en `meta.build` |
 | `poses[].attempt` | No existe: se reconstruye (§3.1) o queda `unknown` | Intento vigente al capturar cada muestra |
@@ -296,3 +348,20 @@ La regla anterior de este bloque («intento del último evento con `t_elapsed` �
 - Cada exportación lleva `exportedAt`, su instante de corte. El resumen por intento mide hasta él las esperas y los bloqueos que siguen abiertos en un intento abierto. Exportar **no cierra** el intento.
 - Cada exportación recalcula desde los eventos, así que no se acumulan tiempos de exportaciones anteriores. Una espera abierta durante 5 s y exportada vale 5.000 ms; exportada otra vez 3 s después, vale 8.000 ms, no 13.000.
 - **Archivos sin `exportedAt`** (anteriores a la revisión de `4b041ce`): las esperas y bloqueos cerrados se suman con normalidad. Si alguno sigue abierto al final de los eventos, su duración es `unknown`, porque el archivo no dice hasta cuándo se exportó. Los archivos anteriores al bloque 7 no tienen esperas ni bloqueos.
+
+## 5. Modo C09 «Mago de Oz» (bloque 9, D-033)
+- **Configuración:** solo misión A/B, tarea T-A, guiado fijo y colisiones desactivadas (`?mode=wizard`). Otra combinación se rechaza antes de crear la sesión.
+- **Canal (interacción mixta):** el participante pide de viva voz. El operador lo escucha en la sala, sin reconocimiento de voz, y elige una respuesta escrita de un guion cerrado (`src/data/wizard/c09.script.json`) que aparece en la pantalla del robot. **La comprensión de la voz es simulada** (R12).
+- **Tres registros distintos:**
+  - **Petición transcrita a mano:** `operator.request_transcribed`, con `origin: manual_transcription`.
+  - **Decisión del operador:** `operator.request_classified` y `operator.response_selected`.
+  - **Respuesta efectivamente presentada:** `robot.response_presented`.
+  - Ninguno de los tres es un evento `participant.*`. Lo que el participante hace en la pantalla, como «Guíame», sigue siendo `participant.*`.
+- **Límites del turno:** los marca el operador a mano. Las duraciones y latencias se miden entre marcas manuales, **no** son tiempos de habla detectados.
+- **Latencia del operador:** reloj real, desde la marca de fin del turno hasta la presentación de la respuesta.
+- **Reformulación:** un turno que sigue a una aclaración o a la información de fuera del catálogo.
+- **Escalera de aclaraciones** (supuesto de protocolo, D-033): la n-ésima petición ambigua del intento recibe la n-ésima aclaración, y la última a partir de ahí. Se cuenta hasta que se tramita un destino; una petición fuera del catálogo no la reinicia.
+- **Errores del operador:** presentar una respuesta del guion distinta de la prescrita para su clasificación (`operator.error`, `script_deviation`). Se separan de los errores del participante.
+- **Órdenes rechazadas** (`operator.command_rejected`): las dirigidas a otra sesión, las repetidas (mismo identificador), las de otro intento o de un turno anterior, y las imposibles en ese momento.
+- **Datos de prueba:** las sesiones de pruebas automáticas llevan `meta.automatedTest = true` y `sessionType = demo`.
+

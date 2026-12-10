@@ -283,3 +283,50 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - **Corrección:** los controles terminan antes del panel del robot y crecen hacia arriba. A 1280 × 720 en facturación, el panel tapaba la casilla de atajos. Prueba de visibilidad completa entre 641 y 1920 px.
   - **VoiceOver:** pendiente de una comprobación manual de Fabricio antes de la defensa. Se distingue «región de estado actualizada y verificada automáticamente» de «mensaje escuchado con VoiceOver», y no se declara conformidad de accesibilidad.
 
+## D-033 · 2026-12-10 · propuesta (bloque 9, pendiente de revisión de Work) · Modo C09 «Mago de Oz»: operador en otra ventana, guion cerrado e interacción mixta
+- **Contexto:** autorización de Work del 2026-12-10 para el bloque 9 (C09; F3-1…F3-3; R6, R12; D-007). La versión académica `8a91a40` y la misión por defecto no cambian.
+- **Alcance:** el modo C09 es opcional (`?mode=wizard`) y solo existe para la misión A/B, tarea T-A, guiado fijo y colisiones desactivadas. Cualquier otra combinación se rechaza **antes** de crear la sesión: aviso en la vista del pasajero y error en la simulación.
+- **Canal fijado por Work: interacción mixta.**
+  - La petición es **oral** y la escucha el operador en la sala.
+  - La respuesta es **escrita** en la pantalla del robot.
+  - Sin reconocimiento de voz, LLM ni servicios externos. La comprensión de la voz es **simulada** por el operador (R12).
+  - Registrado como `meta.conditions.channel = oral_request_written_response`.
+- **Guion cerrado** (`src/data/wizard/c09.script.json`, `c09-v1`, validado con zod). Consigna, tarjeta, cuatro ramas y respuestas tal como las fija Work:
+  - **Petición clara de A:** se tramita A sin aclaración.
+  - **Petición clara de B:** se tramita B sin corregirla hacia A, y se registra la discrepancia con la tarea (`system.request_target_discrepancy`).
+  - **Petición ambigua:** «¿A qué mostrador quieres ir?»; si sigue ambigua, «Dime la letra de tu mostrador»; si no concreta, «Puedes elegir tu mostrador en la pantalla», con la lista de mostradores.
+  - **Destino fuera del catálogo:** «En esta prueba puedo acompañarte al mostrador A o al B. ¿A cuál quieres ir?»; después siguen las ramas.
+- **Supuesto de protocolo (escalera de aclaraciones):** la n-ésima petición ambigua del intento recibe la n-ésima aclaración, y la última a partir de ahí. Se cuenta hasta que se tramita un destino; una petición fuera del catálogo no la reinicia.
+- **Vista del operador** (`?view=operator`, otra ventana; F3-1):
+  - Marcas **manuales** de inicio y fin de turno, declaradas así en los datos: no son tiempos de habla detectados.
+  - Transcripción y notas en texto libre, que nunca se muestran al participante.
+  - Clasificación en cuatro categorías.
+  - Respuesta solo del guion, con la prescrita destacada. Una respuesta distinta exige confirmar y se registra como error del operador (`operator.error`, `script_deviation`).
+  - Explicación final, con el intento cerrado.
+- **El participante conserva «Guíame»:** tramitar un destino solo muestra la confirmación existente. La bienvenida C09 no ofrece «Pedir ayuda», porque la petición es oral.
+- **Registro (F3-2, F3-3):**
+  - Nuevo actor `operator`.
+  - Tres registros distintos:
+    - la petición transcrita (`operator.request_transcribed`, `origin: manual_transcription`);
+    - la decisión del operador (`operator.request_classified`, `operator.response_selected`);
+    - la respuesta efectivamente presentada (`robot.response_presented`, con la latencia desde el fin del turno en reloj real).
+  - Errores, órdenes rechazadas y notas del operador, separados de los del participante.
+- **Aislamiento:** cada orden del operador nombra sesión, intento y turno, y la valida la simulación del pasajero. Se rechazan y registran:
+  - la orden para otra sesión, incluida la de una pestaña recargada;
+  - el identificador de orden repetido;
+  - la de otro intento o de un turno anterior;
+  - el paso imposible en ese momento.
+- **Identidad de la configuración:**
+  - `params.control = {mode, channel, scriptId}` **solo en sesiones C09**. Las guionizadas conservan `params` y por tanto `paramsHash` y `effectiveHash` de antes.
+  - `meta.config.wizardScriptId` y `wizardScriptHash`; el hash del guion entra en `effectiveHash` solo en C09.
+  - `meta.conditions.control` y `channel`.
+  - `meta.automatedTest` marca las sesiones de pruebas automáticas.
+  - Campos aditivos: el esquema sigue siendo `session@0.2`.
+  - CSV: columnas nuevas (`na` fuera de C09, `unknown` en archivos anteriores) y la tabla `…_turnos.csv`.
+- **Explicación final de C09:** la muestra el operador al terminar el intento. **Su texto es una propuesta pendiente de aprobación**, porque C09 prevé una «explicación posterior» sin fijar el texto.
+- **La etiqueta «voz simulada»** aparece en la vista del operador, la del investigador, los datos y la explicación final. No aparece en la vista del participante durante la tarea, porque R6 pide que no delate al operador.
+- **Alternativas descartadas:**
+  - Que el operador pulse «Guíame»: excluido por Work.
+  - Texto libre hacia el participante: excluido por R6 y por Work.
+  - Reconocimiento de voz: fuera de alcance (R12).
+

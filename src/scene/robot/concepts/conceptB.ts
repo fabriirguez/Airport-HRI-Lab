@@ -113,7 +113,7 @@ export function buildConceptB(): ConceptRobot {
     // front screen (interaction)
     const counter = detail?.place ?? `Mostrador ${dest}`;
     const goingTo = counter.startsWith('Mostradores') ? `Vamos a los ${counter.charAt(0).toLowerCase()}${counter.slice(1)}` : `Vamos al ${counter}`;
-    if (state === 'idle') setScreen(front, { ...base, title: 'Hola. ¿Te acompaño?', buttons: ['Pedir ayuda'] });
+    if (state === 'idle') setScreen(front, detail?.oral ? { ...base, title: 'Hola. ¿Te acompaño?' } : { ...base, title: 'Hola. ¿Te acompaño?', buttons: ['Pedir ayuda'] });
     if (state === 'help') {
       const c = detail?.confirming;
       // confirming: the same question as the panel, with the selected letter large so it can be recognised at a glance

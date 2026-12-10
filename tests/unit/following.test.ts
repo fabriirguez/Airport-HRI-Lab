@@ -131,7 +131,7 @@ describe('timers are reset by a new destination and by a new attempt', () => {
 describe('fixed guiding (default) keeps the historical behaviour', () => {
   it('the robot reaches its stop alone and the attempt stays open (M-12); no following event', () => {
     const sim = new MissionSim(plan, ab, { sessionId: 'S-FIX' }, DEFAULT_MISSION_PARAMS, { wall: () => 'x', real: () => 0 });
-    expect(sim.meta.conditions).toEqual({ following: 'fixed', collisions: 'off' });
+    expect(sim.meta.conditions).toEqual({ following: 'fixed', collisions: 'off', control: 'scripted', channel: 'screen' });
     startGuide(sim);
     for (let i = 0; i < 1200 && sim.snapshot().robot.state !== 'arrived'; i++) step(sim);
     expect(sim.snapshot().robot.state).toBe('arrived');
@@ -141,7 +141,7 @@ describe('fixed guiding (default) keeps the historical behaviour', () => {
   it('each condition is its own setting and enters the parameters hash', () => {
     const h = (f: 'fixed' | 'adaptive', c: 'off' | 'on') => newSim(f, c).meta.config.paramsHash;
     expect(new Set([h('fixed', 'off'), h('adaptive', 'off'), h('fixed', 'on'), h('adaptive', 'on')]).size).toBe(4);
-    expect(newSim('fixed', 'on').meta.conditions).toEqual({ following: 'fixed', collisions: 'on' });
+    expect(newSim('fixed', 'on').meta.conditions).toEqual({ following: 'fixed', collisions: 'on', control: 'scripted', channel: 'screen' });
   });
 });
 

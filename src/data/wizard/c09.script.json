@@ -1,0 +1,35 @@
+{
+  "$comment": "Guion cerrado del modo C09 (Mago de Oz), bloque 9. Textos de la consigna, la tarjeta, las cuatro ramas y las respuestas: los fija Work (2026-12-10). PROPUESTA pendiente de aprobación: el texto de la explicación final (C09 prevé una «explicación posterior» sin fijar su texto) y las etiquetas de la vista del operador. Canal: petición oral escuchada por el operador, respuesta escrita en la pantalla del robot (interacción mixta). Sin reconocimiento de voz, LLM ni servicios externos (D-007, R12).",
+  "id": "c09-v1",
+  "version": 1,
+  "channel": "oral_request_written_response",
+  "scenarioId": "t4-p2-checkin-mission-ab",
+  "taskId": "T-A",
+  "instruction": { "es": "Tienes que facturar. Pídele al robot de viva voz que te ayude a llegar a tu mostrador." },
+  "card": { "es": "Mostrador A" },
+  "categories": [
+    { "id": "clear_A", "label": { "es": "Petición clara del mostrador A" }, "destination": "CK-A" },
+    { "id": "clear_B", "label": { "es": "Petición clara del mostrador B" }, "destination": "CK-B" },
+    { "id": "ambiguous", "label": { "es": "Petición ambigua" } },
+    { "id": "out_of_catalogue", "label": { "es": "Destino fuera del catálogo" } }
+  ],
+  "responses": [
+    { "id": "route_CK-A", "kind": "route", "destination": "CK-A", "label": { "es": "Tramitar el mostrador A (confirmación en pantalla)" } },
+    { "id": "route_CK-B", "kind": "route", "destination": "CK-B", "label": { "es": "Tramitar el mostrador B (confirmación en pantalla)" } },
+    { "id": "clarify_which", "kind": "clarification", "text": { "es": "¿A qué mostrador quieres ir?" } },
+    { "id": "clarify_letter", "kind": "clarification", "text": { "es": "Dime la letra de tu mostrador" } },
+    { "id": "clarify_screen", "kind": "clarification", "screen": "choose", "text": { "es": "Puedes elegir tu mostrador en la pantalla" } },
+    { "id": "out_of_catalogue", "kind": "information", "text": { "es": "En esta prueba puedo acompañarte al mostrador A o al B. ¿A cuál quieres ir?" } }
+  ],
+  "branches": {
+    "clear_A": ["route_CK-A"],
+    "clear_B": ["route_CK-B"],
+    "ambiguous": ["clarify_which", "clarify_letter", "clarify_screen"],
+    "out_of_catalogue": ["out_of_catalogue"]
+  },
+  "debrief": {
+    "status": "propuesta pendiente de aprobación",
+    "title": { "es": "Gracias por tu participación" },
+    "text": { "es": "En esta prueba, una persona del equipo escuchaba lo que le decías al robot y elegía su respuesta entre frases preparadas de antemano. El robot no entendía la voz por sí mismo ni usaba inteligencia artificial. Si tienes alguna pregunta, puedes hacerla ahora." }
+  }
+}

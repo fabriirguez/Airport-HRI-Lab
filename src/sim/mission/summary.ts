@@ -9,14 +9,27 @@ export interface AttemptSummary {
    *  time is NOT subtracted from the time on task. A wait or block still open at the end is measured up to the export cut
    *  (`exportedAt`); in a file without a cut its duration is unknown (null). */
   followWaits: number; followWaitMs: number | null; blocks: number; blockedMs: number | null;
+  /** block 9: C09 «Mago de Oz» metrics (null in scripted sessions: not applicable). Turn boundaries are marked by hand by
+   *  the operator; the latency runs on the REAL clock from the marked end of the turn to the presented response. */
+  wizard: WizardSummary | null;
 }
+export interface WizardSummary {
+  turns: number; clarifications: number;
+  /** turns that follow a clarification or the out-of-catalogue information (the participant reformulates) */ reformulations: number;
+  operatorErrors: number; requestDiscrepancies: number;
+  /** median over the responses of the attempt; null when there was none */ operatorLatencyMedianRealMs: number | null;
+}
+const median = (xs: number[]): number | null => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b), m = Math.floor(s.length / 2); return s.length % 2 ? s[m]! : Math.round((s[m - 1]! + s[m]!) / 2); };
 export function summarize(session: ExportedSession): AttemptSummary[] {
   const out: AttemptSummary[] = [];
+  const wizardMode = (session.meta as Partial<ExportedSession['meta']>).conditions?.control === 'wizard';
+  let lastReplyKind: string | null = null; let latencies: number[] = [];
   let cur: AttemptSummary | null = null; let acceptedAt = 0, acceptedAtReal = 0;
   let waitFrom: number | null = null, blockFrom: number | null = null;
   for (const e of session.events) {
     if (e.type === 'participant.task_accepted') {
-      cur = { attempt: e.data['attempt'] as number, taskId: e.data['taskId'] as string, outcome: 'open', timeOnTaskMs: null, timeOnTaskRealMs: null, errors: 0, helps: 0, robotArrivedBeforeClose: false, reachedTargetUnguided: 0, lastGuideRequestedFor: null, followWaits: 0, followWaitMs: 0, blocks: 0, blockedMs: 0 };
+      cur = { attempt: e.data['attempt'] as number, taskId: e.data['taskId'] as string, outcome: 'open', timeOnTaskMs: null, timeOnTaskRealMs: null, errors: 0, helps: 0, robotArrivedBeforeClose: false, reachedTargetUnguided: 0, lastGuideRequestedFor: null, followWaits: 0, followWaitMs: 0, blocks: 0, blockedMs: 0, wizard: wizardMode ? { turns: 0, clarifications: 0, reformulations: 0, operatorErrors: 0, requestDiscrepancies: 0, operatorLatencyMedianRealMs: null } : null };
+      lastReplyKind = null; latencies = [];
       acceptedAt = e.t_elapsed; acceptedAtReal = e.t_real; out.push(cur); waitFrom = null; blockFrom = null;
     }
     if (!cur || cur.outcome !== 'open' || e.attempt !== cur.attempt) continue;
@@ -26,6 +39,13 @@ export function summarize(session: ExportedSession): AttemptSummary[] {
       if (from === 'blocked' && blockFrom !== null) { cur.blockedMs = (cur.blockedMs ?? 0) + e.t_elapsed - blockFrom; blockFrom = null; }
       if (to === 'waiting_passenger') { cur.followWaits++; waitFrom = e.t_elapsed; }
       if (to === 'blocked') { cur.blocks++; blockFrom = e.t_elapsed; }
+    }
+    if (cur.wizard) {
+      const w = cur.wizard;
+      if (e.type === 'operator.turn_started') { w.turns++; if (lastReplyKind === 'clarification' || lastReplyKind === 'information') w.reformulations++; }
+      if (e.type === 'robot.response_presented') { lastReplyKind = e.data['kind'] as string; if (e.data['kind'] === 'clarification') w.clarifications++; latencies.push(e.data['latencyFromTurnEndRealMs'] as number); w.operatorLatencyMedianRealMs = median(latencies); }
+      if (e.type === 'operator.error') w.operatorErrors++;
+      if (e.type === 'system.request_target_discrepancy') w.requestDiscrepancies++;
     }
     if (e.type === 'participant.error') cur.errors++;
     if (e.type === 'moderator.help_given') cur.helps++;

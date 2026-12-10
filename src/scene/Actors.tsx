@@ -14,7 +14,7 @@ export function RobotActor({ pose, look }: { pose: PoseGetter; look: RobotLook }
   const robot = useMemo(() => buildConceptB(), []);
   const ref = useRef<THREE.Group>(null);
   const key = lookKey(look);
-  useEffect(() => { robot.setState(look.state, look.destination, look.choices, { confirming: look.confirming, confirmingPlace: look.confirmingPlace, place: look.place, chooseTitle: look.chooseTitle, confirmTitle: look.confirmTitle, route: look.route, recovered: look.recovered }); }, [robot, key]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { robot.setState(look.state, look.destination, look.choices, { confirming: look.confirming, confirmingPlace: look.confirmingPlace, place: look.place, chooseTitle: look.chooseTitle, confirmTitle: look.confirmTitle, route: look.route, recovered: look.recovered, oral: look.oral }); }, [robot, key]); // eslint-disable-line react-hooks/exhaustive-deps
   useFrame(() => { const p = pose(); if (ref.current) { ref.current.position.set(p.x, 0, p.y); ref.current.rotation.y = headingToRotY(p.heading); } });
   return <group ref={ref} name="robot"><primitive object={robot.group} /></group>;
 }
