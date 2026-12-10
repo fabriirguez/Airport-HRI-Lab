@@ -13,7 +13,10 @@ function labelTexture(text: string, bg: string, fg: string): THREE.CanvasTexture
   if (typeof document === 'undefined') return null;
   const c = document.createElement('canvas'); c.width = 512; c.height = 104; const x = c.getContext('2d')!;
   x.fillStyle = bg; x.fillRect(0, 0, 512, 104); x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.font = '800 62px system-ui, -apple-system, Helvetica, Arial, sans-serif'; x.fillText(text.toUpperCase(), 256, 56);
+  // the font shrinks so that a longer label («PIDE AYUDA HABLANDO», C09) fits the plate with a margin
+  let px = 62; const label = text.toUpperCase();
+  for (; px > 20; px -= 2) { x.font = `800 ${px}px system-ui, -apple-system, Helvetica, Arial, sans-serif`; if (x.measureText(label).width <= 480) break; }
+  x.fillText(label, 256, 56);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 
