@@ -114,7 +114,7 @@ describe('session replay (block 10)', () => {
     turn('ambiguous'); const tReply = sim.now; sim.step(0.05); turn('clear_A'); const tConfirm = sim.now; sim.step(0.05);
     sim.requestGuide(); for (let i = 0; i < 900 && sim.snapshot().robot.state !== 'arrived'; i++) { behind(sim, 2); sim.step(0.05); }
     sim.passenger.position = { x: za.cx, y: za.cy }; for (let i = 0; i < 70; i++) sim.step(0.05); sim.wizardDebrief();
-    const replay = new SessionReplay(sim.exportSession(), plan, ab);
+    const replay = new SessionReplay(sim.exportSession(), plan, ab, undefined, script);
     const r1 = replay.at(tReply); expect(r1.snapshot.kiosk).toBe('wizard_reply'); expect(kioskModel(r1.snapshot).title).toBe('¿A qué mostrador quieres ir?');
     expect(robotLookFor(r1.snapshot)).toMatchObject({ state: 'help', chooseTitle: '¿A qué mostrador quieres ir?', oral: true });
     const r2 = replay.at(tConfirm); expect(r2.snapshot.kiosk).toBe('confirm'); expect(kioskModel(r2.snapshot).buttons.map((b) => b.label)).toEqual(['Guíame', 'Cambiar']);
@@ -187,5 +187,50 @@ describe('review of PR #20 (Work, 2026-12-11)', () => {
     expect(r.compat.notes).toHaveLength(2);
     expect(r.compat.notes[0]).toContain('No son evidencia histórica exacta');
     expect(r.at(50).fidelity.texts).toBe('estimated');
+  });
+});
+
+describe('review of e468fe5 (Work, 2026-12-11): configuration verified by hash, not by id', () => {
+  const clk = () => ({ wall: () => 'x', real: () => 0 });
+  const edited = <T,>(v: T, f: (x: T) => void): T => { const c = JSON.parse(JSON.stringify(v)) as T; f(c); return c; };
+  it("same check-in id, other content («ZM 2043 · Roma» recorded, «París» here): the file is refused, not shown as exact", () => {
+    const otherCfg = edited(checkin.config, (c) => { const f = (c as unknown as { flights: Array<{ id: string; destination: { city: Record<string, string> } }> }).flights.find((x) => x.id === 'ZM2043')!; f.destination.city['es'] = 'Roma'; });
+    expect((otherCfg as unknown as { id: string }).id).toBe(checkin.config.id);
+    const otherCheckin = resolveCheckin(plan, checkinConfigSchema.parse(otherCfg));
+    const sim = new MissionSim(plan, fact, { sessionId: 'S-ROMA' }, DEFAULT_MISSION_PARAMS, clk(), otherCheckin);
+    sim.acceptTask('T-ZM2043'); sim.openDestinations(); sim.selectDestination('ZM2043'); sim.step(0.05);
+    expect(kioskModel(sim.snapshot()).lines[0]!.text).toBe('ZM 2043 · Roma');
+    const file = sim.exportSession();
+    expect(file.meta.config.checkinId).toBe(checkin.config.id);
+    expect(() => new SessionReplay(file, plan, fact, checkin)).toThrow(/facturación.*no coincide.*identificador sea el mismo/);
+    // with its own configuration it replays, and the text is the recorded one
+    const ok = new SessionReplay(file, plan, fact, otherCheckin);
+    expect(ok.compat.config).toMatchObject({ scenario: 'match', checkin: 'match', wizardScript: 'not_used' });
+    expect(kioskModel(ok.at(50).snapshot).lines[0]!.text).toBe('ZM 2043 · Roma');
+  });
+  it('same scenario id with another destination list, and same script id with another text: refused', () => {
+    const otherScenario = scenarioSchema.parse(edited(ab, (s) => { (s as unknown as { destinations: Array<{ label: Record<string, string> }> }).destinations[0]!.label['es'] = 'Mostrador Z'; }));
+    const s1 = new MissionSim(plan, otherScenario, { sessionId: 'S-SC' }, DEFAULT_MISSION_PARAMS, clk()); s1.acceptTask('T-A'); s1.step(0.05);
+    expect(() => new SessionReplay(s1.exportSession(), plan, ab)).toThrow(/escenario.*no coincide/);
+    const otherScript = wizardScriptSchema.parse(edited(script, (sc) => { sc.responses.find((r) => r.id === 'clarify_which')!.text = { es: 'otro texto' }; }));
+    const s2 = new MissionSim(plan, ab, { sessionId: 'S-WZ' }, { ...DEFAULT_MISSION_PARAMS, control: { mode: 'wizard', channel: WIZARD_CHANNEL, scriptId: otherScript.id } }, clk(), undefined, otherScript); s2.acceptTask('T-A'); s2.step(0.05);
+    expect(() => new SessionReplay(s2.exportSession(), plan, ab, undefined, script)).toThrow(/guion C09.*no coincide/);
+    expect(new SessionReplay(s2.exportSession(), plan, ab, undefined, otherScript).compat.config.wizardScript).toBe('match');
+    expect(() => new SessionReplay(s2.exportSession(), plan, ab)).toThrow(/C09 y no se ha cargado el guion/);
+  });
+  it('a file without hashes (before block 6) loads, declares what could not be verified and does not call its texts exact', () => {
+    const sim = new MissionSim(plan, fact, { sessionId: 'S-OLD' }, DEFAULT_MISSION_PARAMS, clk(), checkin); sim.acceptTask('T-ZM2041'); sim.step(0.05);
+    const old = JSON.parse(JSON.stringify(sim.exportSession())) as { meta: Record<string, unknown> };
+    delete old.meta['config']; old.meta['appVersion'] = '0.2.3-rehearsal.1';
+    const r = new SessionReplay(old as unknown as ReturnType<MissionSim['exportSession']>, plan, fact, checkin);
+    expect(r.compat.config).toEqual({ floorplan: 'match', scenario: 'unverified', checkin: 'unverified', wizardScript: 'not_used' });
+    expect(r.compat.faithfulTexts).toBe(false);
+    expect(r.compat.notes.some((n) => n.includes('No se ha podido verificar'))).toBe(true);
+    // current version with hashes but an edited scenarioHash field: refused as well
+    const tampered = JSON.parse(JSON.stringify(sim.exportSession())) as { meta: { config: Record<string, unknown> } };
+    tampered.meta.config['scenarioHash'] = 'f'.repeat(64);
+    expect(() => new SessionReplay(tampered as unknown as ReturnType<MissionSim['exportSession']>, plan, fact, checkin)).toThrow(/Reproducción incompatible/);
+    // the sessions this version exports verify completely
+    expect(new SessionReplay(sim.exportSession(), plan, fact, checkin).compat).toMatchObject({ faithfulTexts: true, config: { floorplan: 'match', scenario: 'match', checkin: 'match', wizardScript: 'not_used' } });
   });
 });

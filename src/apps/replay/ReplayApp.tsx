@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrthographicCamera, MapControls } from '@react-three/drei';
-import { PLAN, CHECKIN, SCENARIOS } from '../../data/mission.ts';
+import { PLAN, CHECKIN, SCENARIOS, C09_SCRIPT } from '../../data/mission.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
 import { StaticBatch } from '../../scene/StaticBatch.tsx';
@@ -27,11 +27,9 @@ function load(text: string): { replay: SessionReplay; scenario: Scenario } {
   if (typeof s?.schema !== 'string' || !s.schema.startsWith('airport-hri-lab/session@')) throw new Error('El archivo no es una sesión exportada de Airport HRI Lab.');
   const scenario = Object.values(SCENARIOS).find((sc) => sc.id === s.meta.scenarioId);
   if (!scenario) throw new Error(`Escenario desconocido en el archivo: ${s.meta.scenarioId}.`);
-  if (s.meta.floorplanHash !== PLAN.floorplanHash) throw new Error(`El plano del archivo (${s.meta.floorplanId}, hash ${s.meta.floorplanHash.slice(0, 8)}…) no es el de esta versión (${PLAN.floorplanHash.slice(0, 8)}…): la escena podría no corresponder.`);
-  // the configuration of the file must be the one this code knows (the check-in configuration, when the scenario uses one)
-  const cfg = (s.meta as { config?: { checkinId?: string | null } }).config;
-  if (cfg?.checkinId && cfg.checkinId !== CHECKIN.config.id) throw new Error(`La configuración de facturación del archivo (${cfg.checkinId}) no es la de esta versión.`);
-  return { replay: new SessionReplay(s, PLAN, scenario, scenario.checkinId ? CHECKIN : undefined), scenario };
+  // the floorplan, scenario, check-in configuration and C09 script of the file are compared by HASH with this version's
+  // (SessionReplay refuses a mismatch and declares what it could not verify)
+  return { replay: new SessionReplay(s, PLAN, scenario, scenario.checkinId ? CHECKIN : undefined, C09_SCRIPT), scenario };
 }
 
 export function ReplayApp() {

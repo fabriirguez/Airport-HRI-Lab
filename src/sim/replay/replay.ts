@@ -15,6 +15,8 @@ import type { FloorPlan } from '../world/floorplan.ts';
 import { type Scenario, type Destination, resolveDestinations } from '../world/scenario.ts';
 import type { ResolvedCheckin } from '../world/checkin.ts';
 import { pointInShape } from '../world/geometry.ts';
+import { hashOf } from '../build/hash.ts';
+import type { WizardScript } from '../wizard/script.ts';
 
 export type Fidelity = 'exact' | 'interpolated' | 'held' | 'estimated' | 'missing';
 export interface ReplayFrame {
@@ -32,6 +34,10 @@ export interface ReplayCompat {
   faithfulTexts: boolean;
   /** true when poses carry their attempt (session@0.2 from block 6); otherwise the attempt of a pose is reconstructed from the resets */
   poseAttemptRecorded: boolean;
+  /** configuration identity of the file against this code, with the SAME hashes the exports use (`hashOf` of the canonical
+   *  JSON): 'match', or 'unverified' when the file has no hash for that part (files before block 6, or no C09 script).
+   *  A 'mismatch' never gets here: the constructor refuses the file (review of PR #20, same id with other content). */
+  config: { floorplan: 'match' | 'unverified'; scenario: 'match' | 'unverified'; checkin: 'match' | 'unverified' | 'not_used'; wizardScript: 'match' | 'unverified' | 'not_used' };
   /** Spanish explanation shown in the view when something is not faithful */ notes: string[];
 }
 /** Versions whose panel and robot texts equal the current code (kioskCopy/kioskModel unchanged for the scripted screens). */
@@ -63,8 +69,31 @@ export class SessionReplay {
   private readonly kioskRange: number;
   readonly compat: ReplayCompat;
   readonly session: ExportedSession; readonly plan: FloorPlan; readonly scenario: Scenario;
-  constructor(session: ExportedSession, plan: FloorPlan, scenario: Scenario, checkin?: ResolvedCheckin) {
+  constructor(session: ExportedSession, plan: FloorPlan, scenario: Scenario, checkin?: ResolvedCheckin, wizardScript?: WizardScript) {
     this.session = session; this.plan = plan; this.scenario = scenario;
+    // ---- configuration identity: the file's hashes against this code's, computed exactly as the exports compute them
+    const meta0 = session.meta as Partial<ExportedSession['meta']> & { floorplanHash?: string; scenarioId?: string };
+    const cfg = (meta0.config ?? {}) as Partial<ExportedSession['meta']['config']>;
+    const wizardMode = meta0.conditions?.control === 'wizard';
+    const problems: string[] = [];
+    if (meta0.scenarioId !== undefined && meta0.scenarioId !== scenario.id) problems.push(`el escenario del archivo (${meta0.scenarioId}) no es ${scenario.id}`);
+    if (meta0.floorplanHash !== undefined && meta0.floorplanHash !== plan.floorplanHash) problems.push(`el plano del archivo (hash ${meta0.floorplanHash.slice(0, 8)}…) no es el de esta versión`);
+    const cmp = (name: string, fileHash: string | null | undefined, current: string | null): 'match' | 'unverified' | 'not_used' => {
+      if (current === null) { if (fileHash) problems.push(`el archivo usa ${name} y esta reproducción no`); return 'not_used'; }
+      if (fileHash === undefined || fileHash === null) return 'unverified';
+      if (fileHash !== current) problems.push(`${name} del archivo (hash ${fileHash.slice(0, 8)}…) no coincide con la de esta versión (${current.slice(0, 8)}…) aunque el identificador sea el mismo`);
+      return 'match';
+    };
+    const usesCheckin = Boolean(scenario.checkinId);
+    const config = {
+      floorplan: (meta0.floorplanHash === undefined ? 'unverified' : 'match') as 'match' | 'unverified',
+      scenario: cmp('la configuración del escenario', cfg.scenarioHash, hashOf(scenario)) as 'match' | 'unverified',
+      checkin: cmp('la configuración de facturación', cfg.checkinHash, usesCheckin && checkin ? hashOf(checkin.config) : null),
+      wizardScript: cmp('el guion C09', cfg.wizardScriptHash, wizardMode && wizardScript ? hashOf(wizardScript) : null),
+    };
+    if (usesCheckin && !checkin) problems.push('el escenario necesita la configuración de facturación y no se ha cargado');
+    if (wizardMode && !wizardScript) problems.push('la sesión es C09 y no se ha cargado el guion');
+    if (problems.length) throw new Error(`Reproducción incompatible: ${problems.join('; ')}.`);
     this.events = [...session.events].sort((a, b) => a.seq - b.seq);
     this.poses = [...session.poses].sort((a, b) => a.t - b.t);
     const lastEvent = this.events.at(-1)?.t_elapsed ?? 0, lastPose = this.poses.at(-1)?.t ?? 0;
@@ -88,7 +117,11 @@ export class SessionReplay {
     const notes: string[] = [];
     if (!faithfulTexts) notes.push(`Archivo de la versión ${appVersion}: las pantallas, los estados y las posiciones se reconstruyen del archivo, pero los textos del panel y de las pantallas del robot que se muestran son los de la versión actual (${FAITHFUL_TEXT_VERSIONS.join(', ')}) y pueden no coincidir con los que vio el participante. No son evidencia histórica exacta.`);
     if (!recorded) notes.push('Las poses no llevan su intento (archivo anterior al bloque 6): el intento de cada muestra se reconstruye a partir de los reinicios; una muestra tomada en el mismo instante que un reinicio no se usa.');
-    this.compat = { appVersion, buildCommit: meta.build?.commit ?? null, faithfulTexts, poseAttemptRecorded: recorded, notes };
+    const unverified = Object.entries(config).filter(([, v]) => v === 'unverified').map(([k]) => ({ floorplan: 'el plano', scenario: 'la configuración del escenario', checkin: 'la configuración de facturación', wizardScript: 'el guion C09' })[k]!);
+    if (unverified.length) notes.push(`No se ha podido verificar que ${unverified.join(', ')} del archivo sea${unverified.length > 1 ? 'n' : ''} la de esta versión: el archivo no lleva su hash (anterior al bloque 6). Los textos y destinos mostrados son los de la configuración actual.`);
+    // texts are exact only with the same text code AND a verified configuration (the destination labels come from it)
+    const configVerified = config.scenario === 'match' && config.checkin !== 'unverified' && config.wizardScript !== 'unverified';
+    this.compat = { appVersion, buildCommit: meta.build?.commit ?? null, faithfulTexts: faithfulTexts && configVerified, poseAttemptRecorded: recorded, notes, config };
   }
 
   /** State at simulation instant t (ms). Events with t_elapsed ≤ t have happened. */

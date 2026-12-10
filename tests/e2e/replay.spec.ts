@@ -113,4 +113,16 @@ test('the C09 sample session replays the operator replies and the final explanat
   await expect(page.getByTestId('replay-compat').first()).toContainText('No son evidencia histórica exacta');
   await expect(page.getByTestId('replay-texts')).toContainText('no comprobados');
   await page.screenshot({ path: 'docs/screenshots/b10-reproductor-version-antigua.png' });
+  // review of e468fe5: same identifiers but another configuration (hash) → refused; no hashes → declared unverified
+  const c10 = JSON.parse(readFileSync('docs/samples/c10/sesion-ab-prueba-automatica.json', 'utf8')) as { meta: { config: Record<string, unknown> } };
+  const tampered = JSON.parse(JSON.stringify(c10)) as typeof c10; tampered.meta.config['scenarioHash'] = 'f'.repeat(64);
+  await page.getByTestId('replay-file').setInputFiles({ name: 'otra-config.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(tampered)) });
+  await expect(page.getByTestId('replay-error')).toContainText('Reproducción incompatible');
+  await expect(page.getByTestId('replay-error')).toContainText('aunque el identificador sea el mismo');
+  await expect(page.getByTestId('replay-time')).toHaveCount(0);
+  const noHashes = JSON.parse(JSON.stringify(c10)) as { meta: Record<string, unknown> }; delete noHashes.meta['config'];
+  await page.getByTestId('replay-file').setInputFiles({ name: 'sin-hashes.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(noHashes)) });
+  await expect(page.getByTestId('replay-time')).toBeVisible();
+  await expect(page.getByTestId('replay-compat').first()).toContainText('No se ha podido verificar');
+  await expect(page.getByTestId('replay-texts')).toContainText('no comprobados');
 });
