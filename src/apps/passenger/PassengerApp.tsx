@@ -95,7 +95,9 @@ function SimDriver({ stepper }: { stepper: Stepper }) {
   return null;
 }
 
-export function CameraRig({ sim }: { sim: MissionSim }) {
+/** Anything with a robot and a passenger pose (the live simulation, or the replay's frame holder). */
+export interface PoseSource { passenger: { position: { x: number; y: number }; heading: number }; robot: { position: { x: number; y: number }; heading: number } }
+export function CameraRig({ sim }: { sim: PoseSource }) {
   const { camera } = useThree();
   const target = useMemo(() => new THREE.Vector3(), []);
   useFrame(() => {
@@ -228,7 +230,7 @@ export function Debrief() {
   );
 }
 
-export function TaskCard({ sim, scenario, taskId, participant, act, trap = true }: { sim: MissionSim; scenario: Scenario; taskId: string; participant: string; act: (fn: () => unknown) => void; trap?: boolean }) {
+export function TaskCard({ sim, scenario, taskId, participant, act, trap = true }: { sim: { acceptTask: (taskId: string) => unknown }; scenario: Scenario; taskId: string; participant: string; act: (fn: () => unknown) => void; trap?: boolean }) {
   const snap = useMissionUi((s) => s.snap);
   const task = scenario.tasks.find((t) => t.id === taskId)!;
   const flight = flightForTask(task);
