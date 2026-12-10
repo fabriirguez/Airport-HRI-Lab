@@ -201,4 +201,12 @@ Los cuatro fallos de datos se reprodujeron antes de corregirlos, en una prueba t
 **Prueba de facturación del vuelo equivocado.**
 - Corre a **×1**. Tras «Guíame», el participante camina hacia el robot mientras pulsa «Detener» cuando lo tiene al alcance, como haría una persona; el robot es más lento que el pasajero, así que la parada no depende de la velocidad del clic. Las comprobaciones son las mismas: un error por pedir Lisboa, cambio a Londres, ruta hasta la parada de A y un solo error.
 
-**Pruebas de esta ronda:** <<R9B>>
+**Pruebas de esta ronda:** (`1cad7be`, árbol limpio)
+
+| Comando | Resultado |
+|---|---|
+| `npm run typecheck` | Sin errores |
+| `npm test` | **241/241** (nueva: el caso exacto de Work sobre el intento) |
+| `npm run e2e` completa | **120/120** (23,9 min; carga media de 5,0 al empezar), sin repeticiones aisladas |
+
+Sesión de prueba (`docs/samples/c09/`) regenerada en esa ejecución sobre `1cad7be`.
