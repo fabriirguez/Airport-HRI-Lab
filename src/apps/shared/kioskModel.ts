@@ -22,14 +22,20 @@ export function kioskModel(snap: Snapshot): KioskModel {
   const success = a.status === 'closed' && (a.outcome === 'success_independent' || a.outcome === 'success_assisted');
   const change = (label: string): KioskButton => ({ label, action: 'openDestinations' });
   // the title follows the screen even when the passenger is out of range (as before block 8)
-  const screenTitle = (k: KioskScreen): string => k === 'arrived' ? `${placeShort(req)} · Te espero aquí` : k === 'choose' ? CHOOSE_TITLE[chooseKind] : k === 'confirm' ? CONFIRM_TITLE[kindOf(sel)] : KIOSK_TITLE[k];
+  // block 9 (C09): a reply the operator presented is the title of its screen (also the list after «Puedes elegir…»)
+  const reply = snap.wizard?.reply ?? null;
+  const screenTitle = (k: KioskScreen): string => k === 'wizard_reply' ? (reply?.text ?? '') : k === 'choose' && reply?.screen === 'choose' ? reply.text : k === 'arrived' ? `${placeShort(req)} · Te espero aquí` : k === 'choose' ? CHOOSE_TITLE[chooseKind] : k === 'confirm' ? CONFIRM_TITLE[kindOf(sel)] : KIOSK_TITLE[k];
   if (success) return { view: 'success', title: 'Has llegado ✓', lines: [{ text: L(req, 'place'), style: 'big', testid: 'kiosk-success' }], buttons: [], layout: 'none' };
   if (a.status !== 'open') return { view: 'standby', title: '', lines: [{ text: 'Pantalla en espera.', style: 'muted' }], buttons: [], layout: 'none' };
   if (!snap.canUseKiosk) return { view: 'out_of_range', title: screenTitle(snap.kiosk), lines: [{ text: 'Acércate al robot para usar su pantalla.', style: 'muted', testid: 'kiosk-out-of-range' }], buttons: [], layout: 'none' };
   const k = snap.kiosk;
   switch (k) {
     case 'welcome':
+      // C09: the request is ORAL — no «Pedir ayuda» button (the channel fixed by Work: oral request, written response)
+      if (snap.control.mode === 'wizard') return { view: k, title: KIOSK_TITLE.welcome, lines: [], buttons: [], layout: 'none' };
       return { view: k, title: KIOSK_TITLE.welcome, lines: [], buttons: [{ label: 'Pedir ayuda', action: 'openDestinations', primary: true }], layout: 'single' };
+    case 'wizard_reply':
+      return { view: k, title: screenTitle(k), lines: [], buttons: [], layout: 'none' };
     case 'choose':
       return { view: k, title: screenTitle(k), lines: [], buttons: snap.destinations.map((d) => ({ label: d.label['es'] ?? d.counterId, action: 'selectDestination', arg: d.counterId, testid: 'kiosk-choice' })), layout: 'list' };
     case 'confirm': {

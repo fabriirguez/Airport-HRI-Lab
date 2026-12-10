@@ -17,14 +17,15 @@ import { findPath } from '../nav/astar.ts';
 import { EventLog, type SimEvent } from '../events/eventLog.ts';
 import { RobotController, DEFAULT_ROBOT_MOTION, type RobotMotionParams } from '../robot/robotController.ts';
 import { PassengerController, DEFAULT_PASSENGER, type PassengerInput, type PassengerParams } from '../passenger/passengerController.ts';
+import { WIZARD_CHANNEL, expectedResponse, responseById, type WizardScript, type RequestCategory } from '../wizard/script.ts';
 
-export const APP_VERSION = '0.3.0-b8'; // human label only (approved by Work for block 8); the code is identified by meta.build (block 6)
+export const APP_VERSION = '0.4.0-b9'; // human label only (approved by Work for block 9); the code is identified by meta.build (block 6)
 export const SESSION_SCHEMA = 'airport-hri-lab/session@0.2' as const;
 export type SessionType = 'demo' | 'pilot' | 'study';
 export type AttemptStatus = 'not_started' | 'open' | 'closed';
 export type Outcome = 'success_independent' | 'success_assisted' | 'abandoned';
 /** every screen of the passenger panel (exhaustive list: the state catalogue must cover each one, block 8) */
-export const KIOSK_SCREENS = ['welcome', 'choose', 'confirm', 'guiding', 'paused', 'arrived', 'follow_wait'] as const;
+export const KIOSK_SCREENS = ['welcome', 'choose', 'confirm', 'guiding', 'paused', 'arrived', 'follow_wait', 'wizard_reply'] as const;
 export type KioskScreen = typeof KIOSK_SCREENS[number];
 /** every state of the robot FSM (exhaustive list: the state catalogue must cover each one, block 8) */
 export const ROBOT_STATES = ['idle', 'interact', 'guide', 'paused', 'arrived', 'waiting_passenger', 'blocked'] as const;
@@ -41,7 +42,11 @@ export interface MissionParams {
   following: FollowingParams;
   /** block 7 (D-031): passenger–robot collisions with the declared footprints (robotNav / passengerNav footprintRadius). */
   collisions: CollisionParams;
+  /** block 9 (D-033): ABSENT = scripted control through the robot screen (historical default, same params hash as before).
+   *  Present = C09 «Mago de Oz»: an operator hears the oral request and presents scripted written responses. */
+  control?: ControlParams;
 }
+export interface ControlParams { mode: 'wizard'; channel: typeof WIZARD_CHANNEL; scriptId: string }
 export interface FollowingParams {
   /** 'fixed' = historical behaviour (the robot guides regardless of the passenger); 'adaptive' = waits when left behind */
   mode: 'fixed' | 'adaptive';
@@ -73,10 +78,12 @@ export interface SessionMeta {
   /** effective configuration: SHA-256 of the canonical JSON of each part, and of the four together (block 6) */
   config: ConfigIdentity;
   /** block 7: the two independent conditions of this session (also inside `params`, hence in `config.paramsHash`) */
-  conditions: { following: FollowingParams['mode']; collisions: CollisionParams['mode'] };
+  conditions: { following: FollowingParams['mode']; collisions: CollisionParams['mode']; control: 'scripted' | 'wizard'; channel: 'screen' | typeof WIZARD_CHANNEL };
   /** block 8: single-key shortcuts of the passenger view (W/A/S/D, Q/E, F, V) at the START of the session; later changes
    *  are `participant.shortcuts_changed` events. An interface setting, not a simulation parameter: outside the hashes. */
   input: { singleKeyShortcuts: 'on' | 'off' };
+  /** block 9: true for sessions produced by automated tests (`?test=automated`); never participant data */
+  automatedTest: boolean;
 }
 export interface ConfigIdentity {
   scenarioId: string; scenarioHash: string;
@@ -84,7 +91,9 @@ export interface ConfigIdentity {
   /** null when the scenario uses no check-in configuration (A/B mission) */
   checkinId: string | null; checkinHash: string | null;
   paramsHash: string;
-  /** hash of { scenarioHash, floorplanHash, checkinHash, paramsHash } */
+  /** block 9: C09 script of a «Mago de Oz» session (null otherwise); its hash enters effectiveHash only when present */
+  wizardScriptId: string | null; wizardScriptHash: string | null;
+  /** hash of { scenarioHash, floorplanHash, checkinHash, paramsHash } (+ wizardScriptHash in C09 sessions) */
   effectiveHash: string;
 }
 export const TIME_MODEL = 't_elapsed = simulation clock (ms; fixed 50 ms steps at simSpeed x real time; catches up after background throttling); t_real = real monotonic ms since session start; t_wall = ISO wall clock (informative)';
@@ -115,6 +124,18 @@ export interface Snapshot {
   collision: { mode: CollisionParams['mode']; blocked: boolean };
   /** block 8: current single-key shortcut setting of the passenger view */
   input: { singleKeyShortcuts: 'on' | 'off' };
+  /** block 9: control of the robot's dialogue */
+  control: { mode: 'scripted' | 'wizard'; channel: 'screen' | typeof WIZARD_CHANNEL };
+  /** block 9: operator state of the current attempt (C09 sessions only). Read by the operator and researcher views; the
+   *  passenger view uses only `reply` (what the robot screen says) and `debrief`. */
+  wizard: WizardSnapshot | null;
+}
+export interface WizardSnapshot {
+  scriptId: string; turn: number; turnOpen: boolean; transcript: string | null; category: RequestCategory | null;
+  expectedResponseId: string | null; responded: boolean; ambiguousSoFar: number;
+  reply: { responseId: string; text: string; screen: 'choose' | null } | null; debrief: boolean;
+  /** response applied to the kiosk state whose painting the passenger view has not confirmed yet */
+  awaitingPresentation: { attempt: number; turn: number; responseId: string; screen: KioskScreen } | null;
 }
 export interface ArrivalState {
   robotArrived: boolean;
@@ -151,9 +172,19 @@ export class MissionSim {
   private shortcuts: 'on' | 'off' = 'on';
 
   readonly plan: FloorPlan; readonly scenario: Scenario; readonly params: MissionParams; readonly checkin: ResolvedCheckin | null;
+  /** block 9: C09 script (only in «Mago de Oz» sessions) and the operator's state for the current attempt */
+  readonly script: WizardScript | null = null;
+  private wiz = freshWizard();
+  private readonly seenCommands = new Set<string>();
   private readonly wallNow: () => string;
-  constructor(plan: FloorPlan, scenario: Scenario, meta: Partial<SessionMeta> = {}, params: MissionParams = DEFAULT_MISSION_PARAMS, clocks: { wall?: () => string; real?: () => number } = {}, checkin?: ResolvedCheckin) {
+  constructor(plan: FloorPlan, scenario: Scenario, meta: Partial<SessionMeta> = {}, params: MissionParams = DEFAULT_MISSION_PARAMS, clocks: { wall?: () => string; real?: () => number } = {}, checkin?: ResolvedCheckin, wizardScript?: WizardScript) {
     this.plan = plan; this.scenario = scenario; this.params = params;
+    // block 9: the C09 mode exists only for its approved configuration (A/B mission, task T-A, fixed guiding, no collisions)
+    if (params.control) {
+      const why = wizardConfigProblem(scenario, params, wizardScript);
+      if (why) throw new Error(`C09 «Mago de Oz»: ${why}`);
+      this.script = wizardScript!;
+    }
     this.wallNow = clocks.wall ?? (() => new Date().toISOString());
     // the check-in configuration takes part ONLY when the scenario declares it (the A/B mission ignores it: no furniture
     // obstacles in its grids and no check-in hash in its identity) — block 6, defect found while hashing the config
@@ -180,8 +211,9 @@ export class MissionSim {
     this.meta = {
       sessionId: 'S-LOCAL', appVersion: APP_VERSION, scenarioId: scenario.id, floorplanId: plan.id, floorplanHash: plan.floorplanHash,
       sessionType: 'demo', participantCode: 'P-DEMO', condition: 'screen-only', seed: 0, simSpeed: 1, createdAt: clocks.wall ? clocks.wall() : new Date().toISOString(),
-      timeModel: TIME_MODEL, build: BUILD, config: configIdentity(plan, scenario, params, ck),
-      conditions: { following: params.following.mode, collisions: params.collisions.mode }, input: { singleKeyShortcuts: 'on' }, ...meta,
+      timeModel: TIME_MODEL, build: BUILD, config: configIdentity(plan, scenario, params, ck, wizardScript),
+      conditions: { following: params.following.mode, collisions: params.collisions.mode, control: params.control ? 'wizard' : 'scripted', channel: params.control ? params.control.channel : 'screen' },
+      input: { singleKeyShortcuts: 'on' }, automatedTest: false, ...meta,
     };
     this.shortcuts = this.meta.input.singleKeyShortcuts;
     this.attemptState = this.freshAttempt(1);
@@ -219,6 +251,7 @@ export class MissionSim {
     if (!this.destinations.some((d) => d.counterId === counterId)) throw new Error(`${counterId} is not a selectable destination`);
     const correct = counterId === this.attemptState.targetCounterId;
     this.attemptState = { ...this.attemptState, selectedCounterId: counterId };
+    this.wiz.selection = null; // C09: the participant chose on screen; a previous operator routing no longer applies
     this.log.push(this.tMs, 'participant', 'participant.destination_selected', { counterId, correct });
     this.setKiosk('confirm');
     return true;
@@ -231,7 +264,11 @@ export class MissionSim {
     this.log.push(this.tMs, 'participant', 'participant.guide_requested', { counterId });
     if (counterId !== this.attemptState.targetCounterId) {
       this.attemptState = { ...this.attemptState, errors: this.attemptState.errors + 1 };
-      this.log.push(this.tMs, 'participant', 'participant.error', { kind: 'wrong_destination_requested', counterId, targetCounterId: this.attemptState.targetCounterId });
+      // C09 (review of PR #19): the observed action is kept, with its provenance — the destination was chosen by the
+      // participant on screen, routed by the operator following the script, or routed by the operator against it
+      const sel = this.script ? this.wiz.selection : null;
+      const provenance = !this.script ? {} : { provenance: sel?.destination === counterId ? (sel.deviation ? 'operator_route_after_deviation' : 'operator_route') : 'participant_choice', operatorTurn: sel?.destination === counterId ? sel.turn : null };
+      this.log.push(this.tMs, 'participant', 'participant.error', { kind: 'wrong_destination_requested', counterId, targetCounterId: this.attemptState.targetCounterId, ...provenance });
     }
     if (!path) { this.log.push(this.tMs, 'robot', 'robot.no_route', { counterId }); return false; }
     this.attemptState = { ...this.attemptState, guideRequestedFor: counterId, guideRequestedAt: this.tMs };
@@ -303,9 +340,145 @@ export class MissionSim {
     this.resetFollowTimers();
     this.passenger.position = { ...this.plan.start.position }; this.passenger.heading = -Math.PI / 2; this.passenger.input = { forward: 0, strafe: 0, turn: 0 };
     this.robotPath = []; this.zone = null; this.zoneErrorLogged = false; this.unguidedLogged = false;
-    this.robotState = 'idle'; this.kiosk = 'welcome';
+    if (this.wiz.awaiting) this.log.push(this.tMs, 'robot', 'robot.presentation_unconfirmed', { turn: this.wiz.awaiting.turn, responseId: this.wiz.awaiting.responseId, reason: 'attempt_reset' });
+    this.robotState = 'idle'; this.kiosk = 'welcome'; this.wiz = freshWizard(); // C09: turns are numbered per attempt
     this.attemptState = this.freshAttempt(this.attemptState.attempt + 1);
     this.log.push(this.tMs, 'moderator', 'moderator.attempt_reset', { attempt: this.attemptState.attempt });
+  }
+
+  // ---------------------------------------------------------------- C09 «Mago de Oz» operator (block 9, D-033)
+  // The operator hears the participant's oral request (no speech recognition) and acts through closed steps. Each step is
+  // validated here, in the passenger's simulation, which owns the session; a refused step changes nothing. Turn
+  // boundaries are MARKED BY HAND by the operator: they are not speech times detected automatically.
+  /** Accepts a command id once: duplicates (a re-sent or double-clicked command) are refused. */
+  acceptCommandId(id: string): boolean { if (this.seenCommands.has(id)) return false; this.seenCommands.add(id); return true; }
+  /** Operator command refused: recorded with the operator's other data, never as a participant error. */
+  noteOperatorRejection(op: string, reason: string, data: Record<string, unknown> = {}): void { this.log.push(this.tMs, 'operator', 'operator.command_rejected', { op, reason, ...data }); }
+  private wizardGuard(turn?: number): string | null {
+    if (!this.script) return 'not_wizard_session';
+    if (this.attemptState.status !== 'open') return 'attempt_not_open';
+    if (turn !== undefined && turn !== this.wiz.turn) return 'stale_turn';
+    return null;
+  }
+  wizardTurnStart(): { ok: true; turn: number } | { ok: false; reason: string } {
+    const g = this.wizardGuard(); if (g) return { ok: false, reason: g };
+    if (this.wiz.open) return { ok: false, reason: 'turn_already_open' };
+    const w = this.wiz, real = this.log.realNow();
+    w.turn += 1; w.open = true; w.startedAt = this.tMs; w.startedAtReal = real; w.endedAt = null; w.endedAtReal = null; w.transcript = null; w.category = null; w.responded = false; w.expectedAtDecision = null;
+    this.log.push(this.tMs, 'operator', 'operator.turn_started', { turn: w.turn, boundary: 'manual' }, real);
+    return { ok: true, turn: w.turn };
+  }
+  wizardTurnEnd(turn: number): { ok: boolean; reason?: string } {
+    const g = this.wizardGuard(turn); if (g) return { ok: false, reason: g };
+    const w = this.wiz; if (!w.open) return { ok: false, reason: 'no_open_turn' };
+    const real = this.log.realNow();
+    w.open = false; w.endedAt = this.tMs; w.endedAtReal = real;
+    this.log.push(this.tMs, 'operator', 'operator.turn_ended', { turn, boundary: 'manual', durationMs: Math.round(this.tMs - w.startedAt), durationRealMs: Math.round(real - w.startedAtReal) }, real);
+    return { ok: true };
+  }
+  /** Manual transcription of what the operator heard (free text; NEVER shown to the participant). Each save is a revision. */
+  wizardTranscribe(turn: number, text: string): { ok: boolean; reason?: string } {
+    const g = this.wizardGuard(turn); if (g) return { ok: false, reason: g };
+    if (this.wiz.turn === 0) return { ok: false, reason: 'no_turn' };
+    const t = text.trim(); if (!t) return { ok: false, reason: 'empty_text' };
+    this.wiz.transcript = t; this.wiz.revisions += 1;
+    this.log.push(this.tMs, 'operator', 'operator.request_transcribed', { turn, text: t, origin: 'manual_transcription', revision: this.wiz.revisions });
+    return { ok: true };
+  }
+  wizardClassify(turn: number, category: RequestCategory): { ok: boolean; reason?: string } {
+    const g = this.wizardGuard(turn); if (g) return { ok: false, reason: g };
+    const w = this.wiz; if (w.turn === 0) return { ok: false, reason: 'no_turn' };
+    if (w.open) return { ok: false, reason: 'turn_not_ended' };
+    if (w.responded) return { ok: false, reason: 'already_responded' };
+    if (!this.script!.categories.some((c) => c.id === category)) return { ok: false, reason: 'unknown_category' };
+    const changed = w.category !== null && w.category !== category;
+    w.category = category;
+    const destination = this.script!.categories.find((c) => c.id === category)!.destination ?? null;
+    // every revision is kept (`reclassified`); the discrepancy with the task is decided by the FINAL classification of the
+    // turn, i.e. the one in force when the turn is answered (review of PR #19: a correction before answering is not a
+    // confirmed wrong request of the participant)
+    this.log.push(this.tMs, 'operator', 'operator.request_classified', { turn, category, destination, expectedResponseId: expectedResponse(this.script!, category, w.ambiguous), reclassified: changed });
+    return { ok: true };
+  }
+  /** Presents a response of the closed script. A response other than the one the script prescribes is presented (the
+   *  operator decides) but recorded as an operator error (`script_deviation`). Routing a destination shows the existing
+   *  confirmation: «Guíame» stays the participant's action. */
+  wizardRespond(turn: number, responseId: string): { ok: boolean; reason?: string } {
+    const g = this.wizardGuard(turn); if (g) return { ok: false, reason: g };
+    const w = this.wiz, script = this.script!;
+    if (w.turn === 0) return { ok: false, reason: 'no_turn' };
+    if (w.open) return { ok: false, reason: 'turn_not_ended' };
+    if (w.category === null) return { ok: false, reason: 'not_classified' };
+    if (w.responded) return { ok: false, reason: 'already_responded' };
+    if (this.attemptState.guideRequestedFor !== null) return { ok: false, reason: 'guidance_already_requested' };
+    const r = responseById(script, responseId); if (!r) return { ok: false, reason: 'not_in_script' };
+    const expected = expectedResponse(script, w.category, w.ambiguous), follows = responseId === expected;
+    const real = this.log.realNow();
+    w.responded = true; w.expectedAtDecision = expected;
+    // final classification of this turn: a clear request for a destination other than the task's is a discrepancy with
+    // the task, recorded (not corrected) once per answered turn
+    const finalDest = script.categories.find((c) => c.id === w.category)?.destination ?? null;
+    if (finalDest && finalDest !== this.attemptState.targetCounterId) this.log.push(this.tMs, 'system', 'system.request_target_discrepancy', { turn, requested: finalDest, target: this.attemptState.targetCounterId, basis: 'final_classification_of_turn' });
+    // a previous response not yet confirmed on screen: it stays unconfirmed (recorded), this one replaces it
+    if (w.awaiting) { this.log.push(this.tMs, 'robot', 'robot.presentation_unconfirmed', { turn: w.awaiting.turn, responseId: w.awaiting.responseId, reason: 'replaced' }); w.awaiting = null; }
+    if (this.robotState === 'idle') this.setRobotState('interact');
+    const screen = r.kind === 'route' ? 'confirm' : r.screen === 'choose' ? 'choose' : 'wizard_reply';
+    const decision = { turn, responseId, expectedResponseId: expected, followsScript: follows, category: w.category, kind: r.kind, destination: r.destination ?? null, text: r.text?.['es'] ?? null, screen, decisionLatencyFromTurnEndMs: Math.round(this.tMs - (w.endedAt ?? this.tMs)), decisionLatencyFromTurnEndRealMs: Math.round(real - (w.endedAtReal ?? real)) };
+    // DECISION of the operator and its application to the kiosk state (same instant, inside the simulation). The
+    // presentation on screen is confirmed separately by the passenger view (`confirmResponsePresented`).
+    this.log.push(this.tMs, 'operator', 'operator.response_selected', decision, real);
+    if (!follows) this.log.push(this.tMs, 'operator', 'operator.error', { turn, kind: 'script_deviation', expectedResponseId: expected, chosenResponseId: responseId, category: w.category });
+    if (w.category === 'ambiguous') w.ambiguous += 1;
+    if (r.kind === 'route') {
+      this.attemptState = { ...this.attemptState, selectedCounterId: r.destination! };
+      this.setKiosk('confirm');
+      w.selection = { destination: r.destination!, turn, deviation: !follows };
+      w.ambiguous = 0; // a destination was routed: the clarification cycle ends
+    } else {
+      this.setKiosk(screen);
+      this.wiz.reply = { responseId, text: r.text!['es'] ?? '', screen: r.screen ?? null };
+    }
+    w.awaiting = { turn, responseId, screen, decidedAt: this.tMs, decidedAtReal: real, turnEndedAt: w.endedAt ?? this.tMs, turnEndedAtReal: w.endedAtReal ?? real };
+    return { ok: true };
+  }
+  /** The passenger view confirms that the response of the turn is painted on the PASSENGER PANEL (the HTML robot screen;
+   *  not the 3D screen, which is not measured, and not that the participant read it). Once per response; a duplicate, a
+   *  confirmation for another response or one after the screen moved on is refused and recorded. */
+  confirmResponsePresented(attempt: number, turn: number, responseId: string, confirmedBy: 'passenger_panel' | 'test' = 'passenger_panel'): { ok: boolean; reason?: string } {
+    if (!this.script) return { ok: false, reason: 'not_wizard_session' };
+    const a = this.wiz.awaiting, key = `${attempt}/${turn}/${responseId}`;
+    const reject = (reason: string) => { this.log.push(this.tMs, 'robot', 'robot.presentation_confirmation_rejected', { attempt, turn, responseId, reason, confirmedBy }); return { ok: false, reason }; };
+    // review of 32121b4: the confirmation names its ATTEMPT; a late one from a previous attempt is refused even if the new
+    // attempt has the same turn number and response pending
+    if (attempt !== this.attemptState.attempt) return reject('other_attempt');
+    if (!a) return reject(this.wiz.confirmed.has(key) ? 'duplicate' : 'nothing_pending');
+    if (a.turn !== turn || a.responseId !== responseId) return reject('other_response');
+    if (this.kiosk !== a.screen) return reject('screen_changed');
+    const real = this.log.realNow();
+    this.wiz.awaiting = null; this.wiz.confirmed.add(key);
+    this.log.push(this.tMs, 'robot', 'robot.response_presented', {
+      turn, responseId, screen: a.screen, confirmedBy,
+      presentationLatencyFromDecisionMs: Math.round(this.tMs - a.decidedAt), presentationLatencyFromDecisionRealMs: Math.round(real - a.decidedAtReal),
+      presentationLatencyFromTurnEndMs: Math.round(this.tMs - a.turnEndedAt), presentationLatencyFromTurnEndRealMs: Math.round(real - a.turnEndedAtReal),
+    }, real);
+    return { ok: true };
+  }
+  /** A note is addressed to a turn (0 = before the first turn); a late note for an earlier turn is refused (review of PR #19). */
+  wizardNote(turn: number, text: string): { ok: boolean; reason?: string } {
+    if (!this.script) return { ok: false, reason: 'not_wizard_session' };
+    if (turn !== this.wiz.turn) return { ok: false, reason: 'stale_turn' };
+    const t = text.trim(); if (!t) return { ok: false, reason: 'empty_text' };
+    this.log.push(this.tMs, 'operator', 'operator.note', { turn, text: t });
+    return { ok: true };
+  }
+  /** The final explanation of C09 (debriefing): only once the attempt is closed. */
+  wizardDebrief(): { ok: boolean; reason?: string } {
+    if (!this.script) return { ok: false, reason: 'not_wizard_session' };
+    if (this.attemptState.status !== 'closed') return { ok: false, reason: 'attempt_not_closed' };
+    if (this.wiz.debrief) return { ok: false, reason: 'already_shown' };
+    this.wiz.debrief = true;
+    this.log.push(this.tMs, 'operator', 'operator.debrief_shown', { scriptId: this.script.id, textStatus: this.script.debrief.status });
+    return { ok: true };
   }
 
   // ---------------------------------------------------------------- simulation step
@@ -443,6 +616,14 @@ export class MissionSim {
       follow: { mode: this.params.following.mode, separationMs: Math.round(this.sepMs), recoveryMs: Math.round(this.recMs), recovered: this.recovered },
       collision: { mode: this.params.collisions.mode, blocked: this.robotState === 'blocked' },
       input: { singleKeyShortcuts: this.shortcuts },
+      control: { mode: this.params.control ? 'wizard' : 'scripted', channel: this.params.control ? this.params.control.channel : 'screen' },
+      wizard: this.script ? {
+        scriptId: this.script.id, turn: this.wiz.turn, turnOpen: this.wiz.open, transcript: this.wiz.transcript, category: this.wiz.category,
+        // once answered, the response the script prescribed AT THE DECISION (the ladder has moved on since)
+        expectedResponseId: this.wiz.responded ? this.wiz.expectedAtDecision : this.wiz.category ? expectedResponse(this.script, this.wiz.category, this.wiz.ambiguous) : null,
+        responded: this.wiz.responded, ambiguousSoFar: this.wiz.ambiguous, reply: this.wiz.reply, debrief: this.wiz.debrief,
+        awaitingPresentation: this.wiz.awaiting ? { attempt: this.attemptState.attempt, turn: this.wiz.awaiting.turn, responseId: this.wiz.awaiting.responseId, screen: this.wiz.awaiting.screen } : null,
+      } : null,
     };
   }
   exportSession(): ExportedSession {
@@ -477,7 +658,12 @@ export class MissionSim {
   private freshAttempt(n: number): AttemptState {
     return { attempt: n, status: 'not_started', taskId: null, targetCounterId: null, acceptedAt: null, closedAt: null, acceptedAtReal: null, closedAtReal: null, outcome: null, selectedCounterId: null, guideRequestedFor: null, guideRequestedAt: null, helps: 0, errors: 0 };
   }
-  private setKiosk(k: KioskScreen): void { if (k !== this.kiosk) { this.kiosk = k; this.log.push(this.tMs, 'robot', 'robot.screen_changed', { screen: k }); } }
+  private setKiosk(k: KioskScreen): void {
+    this.wiz.reply = null; // any change of screen ends a presented reply
+    if (k === this.kiosk) return;
+    if (this.wiz.awaiting && this.wiz.awaiting.screen === this.kiosk) { this.log.push(this.tMs, 'robot', 'robot.presentation_unconfirmed', { turn: this.wiz.awaiting.turn, responseId: this.wiz.awaiting.responseId, reason: 'screen_changed' }); this.wiz.awaiting = null; }
+    this.kiosk = k; this.log.push(this.tMs, 'robot', 'robot.screen_changed', { screen: k });
+  }
   private setRobotState(s: RobotState): void { if (s !== this.robotState) { const from = this.robotState; this.robotState = s; this.log.push(this.tMs, 'robot', 'robot.state_changed', { from, to: s }); } }
   /** Destination whose wait zone contains p. Several destinations may share one physical zone (two flights of the same
    *  block): the task target is preferred, then the last requested destination, then the first match. */
@@ -497,11 +683,40 @@ export class MissionSim {
 const round = (v: number): number => Math.round(v * 1000) / 1000;
 
 /** Identity of the effective configuration of a mission (block 6): what the simulation actually used. */
-export function configIdentity(plan: FloorPlan, scenario: Scenario, params: MissionParams, checkin?: ResolvedCheckin | null): ConfigIdentity {
+export function configIdentity(plan: FloorPlan, scenario: Scenario, params: MissionParams, checkin?: ResolvedCheckin | null, wizardScript?: WizardScript | null): ConfigIdentity {
   const scenarioHash = hashOf(scenario), paramsHash = hashOf(params), checkinHash = checkin ? hashOf(checkin.config) : null;
+  const wizardScriptHash = params.control && wizardScript ? hashOf(wizardScript) : null;
+  // scripted sessions keep exactly the effective hash of block 8; C09 sessions add the script
+  const parts = wizardScriptHash ? { scenarioHash, floorplanHash: plan.floorplanHash, checkinHash, paramsHash, wizardScriptHash } : { scenarioHash, floorplanHash: plan.floorplanHash, checkinHash, paramsHash };
   return {
     scenarioId: scenario.id, scenarioHash, floorplanId: plan.id, floorplanHash: plan.floorplanHash,
     checkinId: checkin ? checkin.config.id : null, checkinHash, paramsHash,
-    effectiveHash: hashOf({ scenarioHash, floorplanHash: plan.floorplanHash, checkinHash, paramsHash }),
+    wizardScriptId: wizardScriptHash ? wizardScript!.id : null, wizardScriptHash, effectiveHash: hashOf(parts),
   };
 }
+
+/** Operator state of one attempt (C09). */
+function freshWizard() {
+  return {
+    turn: 0, open: false, startedAt: 0, startedAtReal: 0, endedAt: null as number | null, endedAtReal: null as number | null,
+    transcript: null as string | null, category: null as RequestCategory | null, responded: false, expectedAtDecision: null as string | null, revisions: 0,
+    ambiguous: 0, reply: null as WizardSnapshot['reply'], debrief: false,
+    /** destination routed by the operator and still the current selection; `deviation` = routed against the script */
+    selection: null as { destination: string; turn: number; deviation: boolean } | null,
+    /** response applied to the kiosk and not yet confirmed as painted by the passenger view */
+    awaiting: null as { turn: number; responseId: string; screen: KioskScreen; decidedAt: number; decidedAtReal: number; turnEndedAt: number; turnEndedAtReal: number } | null,
+    confirmed: new Set<string>(),
+  };
+}
+/** Why a configuration cannot run in C09 mode (null = valid): A/B mission, task T-A, fixed guiding, no collisions (Work). */
+export function wizardConfigProblem(scenario: Scenario, params: MissionParams, script?: WizardScript): string | null {
+  if (!params.control) return null;
+  if (!script) return 'missing script';
+  if (params.control.scriptId !== script.id) return `script ${params.control.scriptId} not loaded`;
+  if (params.control.channel !== script.channel) return 'channel does not match the script';
+  if (scenario.id !== script.scenarioId) return `scenario ${scenario.id} is not ${script.scenarioId}`;
+  if (params.following.mode !== 'fixed') return 'requires fixed guiding';
+  if (params.collisions.mode !== 'off') return 'requires collisions off';
+  return null;
+}
+

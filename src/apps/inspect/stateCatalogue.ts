@@ -5,19 +5,22 @@
 // where a participant would be), so the inspected screen is the one a participant sees. Nothing here is a session:
 // the inspection view neither records participant data nor talks to the researcher view.
 import { MissionSim, DEFAULT_MISSION_PARAMS, type MissionParams, type RobotState, type KioskScreen, type AttemptStatus } from '../../sim/mission/mission.ts';
-import { PLAN, CHECKIN, SCENARIOS } from '../../data/mission.ts';
+import { PLAN, CHECKIN, SCENARIOS, C09_SCRIPT } from '../../data/mission.ts';
+import { WIZARD_CHANNEL } from '../../sim/wizard/script.ts';
 import type { KioskView } from '../shared/kioskModel.ts';
 
 export type ScenarioKey = 'ab' | 'facturacion';
 export interface CatalogueEntry {
   id: string;
   name: string;
-  group: 'Tarea' | 'Pantalla del robot' | 'Acompañamiento' | 'Seguimiento adaptativo' | 'Llegada y cierre' | 'Errores del participante' | 'Panel de facturación' | 'Sistema';
+  group: 'Tarea' | 'Pantalla del robot' | 'Acompañamiento' | 'Seguimiento adaptativo' | 'Llegada y cierre' | 'Errores del participante' | 'Panel de facturación' | 'Sistema' | 'Mago de Oz (C09)';
   scenario: ScenarioKey; following: 'fixed' | 'adaptive'; collisions: 'off' | 'on';
+  /** block 9: C09 «Mago de Oz» control (absent = scripted screen) */
+  control?: 'wizard';
   /** how a participant reaches it in a real session (Spanish, for the catalogue) */
   reach: string;
   /** extra passenger-view state: the readable check-in board open, or the second-window notice instead of the view */
-  ui?: { board?: boolean; gate?: 'busy' };
+  ui?: { board?: boolean; gate?: 'busy'; debrief?: boolean };
   /** declared result; null = not applicable (the second-window notice has no mission) */
   expect: { robot: RobotState | null; kiosk: KioskScreen | null; view: KioskView | null; attempt: AttemptStatus | null; recovered?: boolean; errors?: number; boardReadable?: boolean };
   /** registered participant error shown by the entry (events `participant.error`), if any */
@@ -50,6 +53,15 @@ const followToArrival = (sim: MissionSim, k: ScenarioKey, dest = TARGET[k]) => {
 const waitForPassenger = (sim: MissionSim) => { guide(sim, 'ab'); until(sim, () => state(sim) === 'waiting_passenger'); };
 
 const base = { following: 'fixed', collisions: 'off' } as const;
+/** C09 operator turns, as in the operator view: mark start and end, classify, present the response the script prescribes */
+const turns = (sim: MissionSim, categories: Array<'clear_A' | 'clear_B' | 'ambiguous' | 'out_of_catalogue' | 'off_task'>) => {
+  for (const c of categories) {
+    const t = sim.wizardTurnStart(); if (!t.ok) throw new Error(`turn_start: ${t.reason}`);
+    step(sim, 20); sim.wizardTurnEnd(t.turn); sim.wizardClassify(t.turn, c);
+    const r = sim.wizardRespond(t.turn, sim.snapshot().wizard!.expectedResponseId!); if (!r.ok) throw new Error(`respond: ${r.reason}`);
+    step(sim, 10);
+  }
+};
 export const CATALOGUE: CatalogueEntry[] = [
   { id: 'ST-01', name: 'Tarea sin empezar', group: 'Tarea', scenario: 'ab', ...base,
     reach: 'Al abrir la vista del pasajero o tras «Reiniciar intento». La tarjeta de la tarea tapa la escena hasta pulsar «Empezar».',
@@ -135,6 +147,35 @@ export const CATALOGUE: CatalogueEntry[] = [
   { id: 'ST-23', name: 'Segunda ventana de pasajero', group: 'Sistema', scenario: 'ab', ...base,
     reach: 'Abrir otra pestaña de pasajero con una sesión en curso: solo una ventana ejecuta la sesión.',
     ui: { gate: 'busy' }, expect: { robot: null, kiosk: null, view: null, attempt: null } },
+  // block 9: C09 «Mago de Oz» (A/B, T-A, fixed guiding, no collisions). The operator's steps are those of the operator view.
+  { id: 'ST-24', name: 'C09 · Bienvenida: petición oral', group: 'Mago de Oz (C09)', scenario: 'ab', ...base, control: 'wizard',
+    reach: 'Tras «Empezar» en modo C09: la pantalla saluda sin botones; el participante pide ayuda de viva voz.',
+    expect: { robot: 'idle', kiosk: 'welcome', view: 'welcome', attempt: 'open' }, build: (s) => accept(s, 'ab') },
+  { id: 'ST-25', name: 'C09 · Primera aclaración', group: 'Mago de Oz (C09)', scenario: 'ab', ...base, control: 'wizard',
+    reach: 'Petición ambigua: el operador presenta «¿A qué mostrador quieres ir?».',
+    expect: { robot: 'interact', kiosk: 'wizard_reply', view: 'wizard_reply', attempt: 'open' }, build: (s) => { accept(s, 'ab'); turns(s, ['ambiguous']); } },
+  { id: 'ST-26', name: 'C09 · Segunda aclaración', group: 'Mago de Oz (C09)', scenario: 'ab', ...base, control: 'wizard',
+    reach: 'Sigue ambigua: «Dime la letra de tu mostrador».',
+    expect: { robot: 'interact', kiosk: 'wizard_reply', view: 'wizard_reply', attempt: 'open' }, build: (s) => { accept(s, 'ab'); turns(s, ['ambiguous', 'ambiguous']); } },
+  { id: 'ST-27', name: 'C09 · Salida en pantalla (no es una aclaración)', group: 'Mago de Oz (C09)', scenario: 'ab', ...base, control: 'wizard',
+    reach: 'Tras dos aclaraciones sigue sin concretar: «Puedes elegir tu mostrador en la pantalla» y la lista de mostradores. Se registra aparte de las aclaraciones.',
+    expect: { robot: 'interact', kiosk: 'choose', view: 'choose', attempt: 'open' }, build: (s) => { accept(s, 'ab'); turns(s, ['ambiguous', 'ambiguous', 'ambiguous']); } },
+  { id: 'ST-28', name: 'C09 · Destino fuera del catálogo', group: 'Mago de Oz (C09)', scenario: 'ab', ...base, control: 'wizard',
+    reach: 'Pide un destino que no está en la prueba: «En esta prueba puedo acompañarte al mostrador A o al B. ¿A cuál quieres ir?».',
+    expect: { robot: 'interact', kiosk: 'wizard_reply', view: 'wizard_reply', attempt: 'open' }, build: (s) => { accept(s, 'ab'); turns(s, ['out_of_catalogue']); } },
+  { id: 'ST-29', name: 'C09 · Confirmación tramitada (mostrador A)', group: 'Mago de Oz (C09)', scenario: 'ab', ...base, control: 'wizard',
+    reach: 'Petición clara de A: el operador tramita A y aparece la confirmación existente; «Guíame» es del participante.',
+    expect: { robot: 'interact', kiosk: 'confirm', view: 'confirm', attempt: 'open' }, build: (s) => { accept(s, 'ab'); turns(s, ['clear_A']); } },
+  { id: 'ST-30', name: 'C09 · Petición clara de B (discrepancia registrada)', group: 'Mago de Oz (C09)', scenario: 'ab', ...base, control: 'wizard',
+    reach: 'Pide B con claridad: se tramita B sin corregirla hacia A; la discrepancia con la tarea queda en los datos.',
+    expect: { robot: 'interact', kiosk: 'confirm', view: 'confirm', attempt: 'open' }, build: (s) => { accept(s, 'ab'); turns(s, ['clear_B']); } },
+  { id: 'ST-31', name: 'C09 · Explicación final', group: 'Mago de Oz (C09)', scenario: 'ab', ...base, control: 'wizard',
+    reach: 'Cerrado el intento, el operador muestra la explicación final prevista en C09.',
+    ui: { debrief: true }, expect: { robot: 'arrived', kiosk: 'arrived', view: 'success', attempt: 'closed' },
+    build: (s) => { accept(s, 'ab'); turns(s, ['clear_A']); s.requestGuide(); until(s, () => state(s) === 'arrived', 4000, () => behind(s, 2)); s.passenger.position = zoneCentre('WZ-CK-A'); faceRobot(s); step(s, 70); s.wizardDebrief(); } },
+  { id: 'ST-32', name: 'C09 · Petición ajena a la tarea', group: 'Mago de Oz (C09)', scenario: 'ab', ...base, control: 'wizard',
+    reach: 'Pide algo que no es un mostrador: «Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?». No es un error del participante.',
+    expect: { robot: 'interact', kiosk: 'wizard_reply', view: 'wizard_reply', attempt: 'open' }, build: (s) => { accept(s, 'ab'); turns(s, ['off_task']); } },
 ];
 
 export const entryById = (id: string | null | undefined): CatalogueEntry | undefined => CATALOGUE.find((e) => e.id === id);
@@ -142,10 +183,11 @@ export const paramsFor = (e: CatalogueEntry): MissionParams => ({
   ...DEFAULT_MISSION_PARAMS,
   following: { ...DEFAULT_MISSION_PARAMS.following, mode: e.following },
   collisions: { ...DEFAULT_MISSION_PARAMS.collisions, mode: e.collisions },
+  ...(e.control === 'wizard' ? { control: { mode: 'wizard' as const, channel: WIZARD_CHANNEL, scriptId: C09_SCRIPT.id } } : {}),
 });
 /** Builds the mission of an entry. Fixed clocks: the inspection is deterministic and never a participant session. */
 export function buildEntry(e: CatalogueEntry): MissionSim {
-  const sim = new MissionSim(PLAN, SCENARIOS[e.scenario]!, { sessionId: `INSPECT-${e.id}`, participantCode: 'INSPECCION', sessionType: 'demo' }, paramsFor(e), { wall: () => '2026-01-01T00:00:00.000Z', real: () => 0 }, CHECKIN);
+  const sim = new MissionSim(PLAN, SCENARIOS[e.scenario]!, { sessionId: `INSPECT-${e.id}`, participantCode: 'INSPECCION', sessionType: 'demo' }, paramsFor(e), { wall: () => '2026-01-01T00:00:00.000Z', real: () => 0 }, CHECKIN, e.control === 'wizard' ? C09_SCRIPT : undefined);
   e.build?.(sim);
   return sim;
 }

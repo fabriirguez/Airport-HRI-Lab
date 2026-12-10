@@ -1,11 +1,12 @@
 // Passenger view: first-person 3D, robot screen (kiosk) and task card. No telemetry or moderator hints are shown here.
-import { useEffect, useMemo, useRef, useCallback, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useCallback, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { PLAN, CHECKIN, scenarioByKey } from '../../data/mission.ts';
+import { PLAN, CHECKIN, C09_SCRIPT, scenarioByKey } from '../../data/mission.ts';
 import { rangeLabel, type Flight } from '../../sim/world/checkin.ts';
 import type { Scenario } from '../../sim/world/scenario.ts';
-import { MissionSim, DEFAULT_MISSION_PARAMS, type SessionType } from '../../sim/mission/mission.ts';
+import { MissionSim, DEFAULT_MISSION_PARAMS, wizardConfigProblem, type SessionType, type MissionParams } from '../../sim/mission/mission.ts';
+import { WIZARD_CHANNEL } from '../../sim/wizard/script.ts';
 import { NO_INPUT } from '../../sim/passenger/passengerController.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
@@ -13,7 +14,7 @@ import { RenderInfoProbe } from '../../scene/RenderInfoProbe.tsx';
 import { StaticBatch } from '../../scene/StaticBatch.tsx';
 import { useMissionUi } from '../../state/missionStore.ts';
 import { openChannel, PASSENGER_LOCK, type ChannelMsg } from '../shared/channel.ts';
-import { applyCommand } from '../shared/session.ts';
+import { applyCommand, applyWizardCommand } from '../shared/session.ts';
 import { BUSY_NOTICE } from '../shared/kioskCopy.ts';
 import { kioskModel, kioskFocusKey, kioskAnnouncement, runKioskAction, type KioskButton, type KioskLine } from '../shared/kioskModel.ts';
 import { robotLookFor, IDLE_LOOK } from '../shared/robotLook.ts';
@@ -35,7 +36,26 @@ function readUrl() {
   const collisions = q.get('collisions') === 'on' ? 'on' : 'off';
   // block 8 (WCAG 2.1.4): single-key shortcuts on by default; `shortcuts=off` starts the session with them off
   const shortcuts = q.get('shortcuts') === 'off' ? 'off' : 'on';
-  return { speed, scenarioKey, scenario, taskId, following, collisions, shortcuts, participantCode: q.get('participant') ?? 'P-DEMO', sessionType: speed === 1 ? type : ('demo' as SessionType) } as const;
+  // block 9 (D-033): C09 «Mago de Oz» only on request (`mode=wizard`); `test=automated` marks sessions of automated tests
+  const wizard = q.get('mode') === 'wizard';
+  const automatedTest = q.get('test') === 'automated';
+  return { speed, scenarioKey, scenario, taskId, following, collisions, shortcuts, wizard, automatedTest, participantCode: q.get('participant') ?? 'P-DEMO', sessionType: speed === 1 && !automatedTest ? type : ('demo' as SessionType) } as const;
+}
+type PassengerConfig = ReturnType<typeof readUrl>;
+/** Parameters of a passenger session; the C09 control only when requested. */
+function paramsOf(cfg: PassengerConfig): MissionParams {
+  const base: MissionParams = { ...DEFAULT_MISSION_PARAMS, following: { ...DEFAULT_MISSION_PARAMS.following, mode: cfg.following }, collisions: { ...DEFAULT_MISSION_PARAMS.collisions, mode: cfg.collisions } };
+  return cfg.wizard ? { ...base, control: { mode: 'wizard', channel: WIZARD_CHANNEL, scriptId: C09_SCRIPT.id } } : base;
+}
+/** Why the requested C09 session cannot start (null when it can, or when C09 was not requested). */
+function wizardProblemOf(cfg: PassengerConfig): string | null {
+  if (!cfg.wizard) return null;
+  // the same checks as the simulation (wizardConfigProblem), worded for the person preparing the session
+  if (cfg.scenario.id !== C09_SCRIPT.scenarioId) return 'el escenario debe ser la misión A/B';
+  if (cfg.following !== 'fixed') return 'el guiado debe ser fijo';
+  if (cfg.collisions !== 'off') return 'las colisiones deben estar desactivadas';
+  if (cfg.taskId !== C09_SCRIPT.taskId) return `la tarea debe ser ${C09_SCRIPT.taskId}`;
+  return wizardConfigProblem(cfg.scenario, paramsOf(cfg), C09_SCRIPT);
 }
 
 const MAX_CATCHUP_S = 600; // longest real-time gap simulated in one update (e.g. laptop sleep); beyond it is logged as capped
@@ -198,6 +218,16 @@ function trapTab(e: React.KeyboardEvent<HTMLElement>) {
   items[next]!.focus();
 }
 
+/** C09 final explanation (debriefing), shown when the operator presents it after the attempt (block 9). */
+export function Debrief() {
+  return (
+    <div className="modal debrief" data-testid="debrief"><section className="card" role="dialog" aria-labelledby="debrief-title" aria-describedby="debrief-text">
+      <h1 id="debrief-title">{C09_SCRIPT.debrief.title['es']}</h1>
+      <p id="debrief-text">{C09_SCRIPT.debrief.text['es']}</p>
+    </section></div>
+  );
+}
+
 export function TaskCard({ sim, scenario, taskId, participant, act, trap = true }: { sim: MissionSim; scenario: Scenario; taskId: string; participant: string; act: (fn: () => unknown) => void; trap?: boolean }) {
   const snap = useMissionUi((s) => s.snap);
   const task = scenario.tasks.find((t) => t.id === taskId)!;
@@ -205,23 +235,32 @@ export function TaskCard({ sim, scenario, taskId, participant, act, trap = true 
   const airline = flight ? CHECKIN.airlineByCode(flight.airline) : undefined;
   if (!snap) return null;
   const keys = snap.input.singleKeyShortcuts === 'on';
+  // block 9 (C09): the instruction and the separate card come from the script (Work): «Mostrador A» is only on the card
+  const wizard = snap.control.mode === 'wizard';
+  const instruction = wizard ? C09_SCRIPT.instruction['es']! : task.instruction['es'];
+  const wizardCard = wizard ? <div className="wizard-card" data-testid="wizard-card"><b>{C09_SCRIPT.card['es']}</b></div> : null;
   // block 8 (review of 9266fc0): a real modal dialog — the focus stays inside (Tab and Shift+Tab cycle its controls) and
   // everything behind it is inert (see PassengerApp). Escape does not close it: the task starts only with «Empezar».
   if (snap.attempt.status === 'not_started') return (
     <div className="modal" role="dialog" aria-modal="true" aria-labelledby="task-eyebrow task-title" data-testid="task-dialog" onKeyDown={trap ? trapTab : undefined}><div className="card">
       <p className="eyebrow" id="task-eyebrow">Tarea · intento {snap.attempt.attempt}</p>
       {flight && <BoardingCard flight={flight} participant={participant} />}
-      <h1 id="task-title">{task.instruction['es']}</h1>
-      <p>{keys ? 'Muévete con W/S o ↑/↓ y gira con A/D o ←/→.' : 'Muévete con ↑/↓ y gira con ←/→ (Mayús + ←/→ para un paso lateral).'} Usa la pantalla del robot cuando estés cerca.{flight ? (keys ? ' Pulsa F junto al panel de facturación para leerlo.' : ' Abre el panel de facturación con su botón para leerlo.') : ''}</p>
+      <h1 id="task-title">{instruction}</h1>
+      {wizardCard}
+      <p>{keys ? 'Muévete con W/S o ↑/↓ y gira con A/D o ←/→.' : 'Muévete con ↑/↓ y gira con ←/→ (Mayús + ←/→ para un paso lateral).'} {wizard ? 'Acércate al robot y pídele ayuda de viva voz: te responderá por escrito en su pantalla.' : 'Usa la pantalla del robot cuando estés cerca.'}{flight ? (keys ? ' Pulsa F junto al panel de facturación para leerlo.' : ' Abre el panel de facturación con su botón para leerlo.') : ''}</p>
       <button className="primary" autoFocus onClick={() => act(() => sim.acceptTask(taskId))}>Empezar</button>
     </div></div>
   );
   // non-blocking end strip: the robot's confirmation stays visible (D-025)
-  if (snap.attempt.status === 'closed') return <div className="task-strip done" role="status"><b>Tarea finalizada</b> · Espera las indicaciones de la persona que modera la sesión.</div>;
+  if (snap.attempt.status === 'closed') return <>
+    <div className="task-strip done" role="status"><b>Tarea finalizada</b> · Espera las indicaciones de la persona que modera la sesión.</div>
+    {wizard && snap.wizard?.debrief && <Debrief />}
+  </>;
   return (
     <div className="task-strip" data-testid="task-strip">
       {flight && airline && <span className="bc-chip" style={{ background: airline.color }} data-testid="boarding-chip">{flight.airline} {flight.number} · {flight.destination.city['es']}</span>}
-      Tarea: {task.instruction['es']}
+      {wizard && <span className="bc-chip wizard-chip" data-testid="wizard-chip">{C09_SCRIPT.card['es']}</span>}
+      Tarea: {instruction}
     </div>
   );
 }
@@ -252,6 +291,13 @@ export function PassengerGate() {
     setState('checking'); tryAcquire(8);
     return () => { cancelled = true; release(); };
   }, [retry]);
+  const problem = useMemo(() => wizardProblemOf(readUrl()), []);
+  if (problem) return (
+    <div className="app blocked" data-testid="wizard-config-error"><div className="card">
+      <h1>Configuración no válida para el modo C09</h1>
+      <p>El modo C09 (Mago de Oz) solo funciona con la misión A/B, la tarea T-A, guiado fijo y colisiones desactivadas: {problem}. No se ha iniciado ninguna sesión.</p>
+    </div></div>
+  );
   if (state === 'owner') return <PassengerApp />;
   return (
     <div className="app blocked" data-testid="passenger-blocked" data-state={state}>
@@ -265,7 +311,7 @@ export function PassengerGate() {
 export function PassengerApp() {
   const cfg = useMemo(readUrl, []);
   const [board, setBoard] = useState(false); const boardRef = useRef(false);
-  const sim = useMemo(() => new MissionSim(PLAN, cfg.scenario, { sessionId: `S-${crypto.randomUUID().slice(0, 8)}`, participantCode: cfg.participantCode, sessionType: cfg.sessionType, simSpeed: cfg.speed, condition: 'screen-only', input: { singleKeyShortcuts: cfg.shortcuts } }, { ...DEFAULT_MISSION_PARAMS, following: { ...DEFAULT_MISSION_PARAMS.following, mode: cfg.following }, collisions: { ...DEFAULT_MISSION_PARAMS.collisions, mode: cfg.collisions } }, undefined, CHECKIN), [cfg]);
+  const sim = useMemo(() => new MissionSim(PLAN, cfg.scenario, { sessionId: `S-${crypto.randomUUID().slice(0, 8)}`, participantCode: cfg.participantCode, sessionType: cfg.sessionType, simSpeed: cfg.speed, condition: cfg.wizard ? 'wizard-oral-request-written-response' : 'screen-only', input: { singleKeyShortcuts: cfg.shortcuts }, automatedTest: cfg.automatedTest }, paramsOf(cfg), undefined, CHECKIN, cfg.wizard ? C09_SCRIPT : undefined), [cfg]);
   const sessionId = sim.meta.sessionId;
   const keys = useRef(new Set<string>());
   const shortcutsRef = useRef(cfg.shortcuts === 'on');
@@ -305,6 +351,12 @@ export function PassengerApp() {
         if (m.cmd === 'export') chan.current?.post({ kind: 'export', commandId: m.commandId, sessionId, session: sim.exportSession() });
         publish(true);
       }
+      if (m.kind === 'wizard' && sim.script) { // C09 operator (block 9): validated and recorded in this session
+        const r = applyWizardCommand(sim, m);
+        flushNow();
+        chan.current?.post({ kind: 'wizard_result', commandId: m.commandId, sessionId, status: r.status, reason: r.status === 'rejected' ? r.reason : undefined });
+        publish(true);
+      }
     });
     chan.current.post({ kind: 'events', sessionId, events: [...sim.events()] });
     publish(true);
@@ -333,6 +385,29 @@ export function PassengerApp() {
   const shortcutsOn = (snap?.input.singleKeyShortcuts ?? cfg.shortcuts) === 'on';
   const setShortcuts = (on: boolean) => { shortcutsRef.current = on; if (!on) for (const k of LETTER_KEYS) keys.current.delete(k); sim.setSingleKeyShortcuts(on); publish(true); };
   const taskOpen = snap?.attempt.status === 'not_started'; // the task card is a modal dialog: the rest is inert
+  // C09 (review of PR #19): the PASSENGER PANEL confirms that the operator's response is painted. After the DOM shows the
+  // expected screen (and the reply text), the confirmation is sent after the frame that paints it (double rAF). Once per
+  // response; the simulation refuses duplicates. It does not show that the participant read it; the 3D screen is not measured.
+  // The key and the confirmation carry the ATTEMPT (review of 32121b4): a callback scheduled for a response of a previous
+  // attempt is cancelled when the pending response changes, and the simulation refuses it anyway.
+  const confirming = useRef<{ key: string; raf: number } | null>(null);
+  useLayoutEffect(() => {
+    const aw = snap?.wizard?.awaitingPresentation;
+    const key = aw ? `${aw.attempt}/${aw.turn}/${aw.responseId}` : null;
+    if (confirming.current && confirming.current.key !== key) { cancelAnimationFrame(confirming.current.raf); confirming.current = null; } // obsolete callback
+    if (!aw || !key || confirming.current) return;
+    const el = document.querySelector('[data-testid="kiosk"]');
+    const reply = snap?.wizard?.reply;
+    if (!el || el.getAttribute('data-view') !== aw.screen || (reply && !(el.textContent ?? '').includes(reply.text))) return; // e.g. out of range: not painted yet
+    const entry = { key, raf: 0 };
+    confirming.current = entry;
+    entry.raf = requestAnimationFrame(() => { entry.raf = requestAnimationFrame(() => {
+      if (confirming.current !== entry) return; // cancelled meanwhile
+      const now = sim.snapshot().wizard?.awaitingPresentation;
+      if (!now || now.attempt !== aw.attempt || now.turn !== aw.turn || now.responseId !== aw.responseId) return;
+      sim.confirmResponsePresented(aw.attempt, aw.turn, aw.responseId, 'passenger_panel'); publish(true);
+    }); });
+  }, [snap, sim, publish]);
   const toggleCamera = () => { const next = camera === 'firstPerson' ? 'observeRobot' : 'firstPerson'; useMissionUi.getState().setCamera(next); sim.logCamera(next); publish(true); };
   const toggleBoard = useCallback(() => { const next = !boardRef.current; boardRef.current = next; setBoard(next); sim.noteBoard(next); publish(true); }, [sim, publish]);
   const nearBoard = snap ? Math.hypot(snap.passenger.position.x - CHECKIN.config.board.position.x, snap.passenger.position.y - CHECKIN.config.board.position.y) <= CHECKIN.config.board.readableWithin : false;

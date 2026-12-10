@@ -22,7 +22,7 @@ describe('state catalogue (block 8)', () => {
     expect(s.kiosk).toBe(x.kiosk);
     expect(v.panel!.view).toBe(x.view);
     expect(s.attempt.status).toBe(x.attempt);
-    expect(s.meta.conditions).toEqual({ following: v.entry.following, collisions: v.entry.collisions });
+    expect(s.meta.conditions).toEqual({ following: v.entry.following, collisions: v.entry.collisions, control: v.entry.control ?? 'scripted', channel: v.entry.control === 'wizard' ? 'oral_request_written_response' : 'screen' });
     if (x.recovered !== undefined) expect(s.follow.recovered).toBe(x.recovered);
     if (x.errors !== undefined) expect(s.attempt.errors).toBe(x.errors);
     if (x.boardReadable !== undefined) expect(v.boardReadable).toBe(x.boardReadable);
@@ -56,5 +56,5 @@ describe('state catalogue (block 8)', () => {
     const md = catalogueMarkdown();
     if (process.env['UPDATE_CATALOGUE'] === '1') writeFileSync(DOC, md);
     expect(readFileSync(DOC, 'utf8')).toBe(md);
-  });
+  }, 60_000); // 31 entries rebuilt with the real mission (block 9 added C09)
 });

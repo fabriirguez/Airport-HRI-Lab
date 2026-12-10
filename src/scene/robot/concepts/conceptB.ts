@@ -13,7 +13,10 @@ function labelTexture(text: string, bg: string, fg: string): THREE.CanvasTexture
   if (typeof document === 'undefined') return null;
   const c = document.createElement('canvas'); c.width = 512; c.height = 104; const x = c.getContext('2d')!;
   x.fillStyle = bg; x.fillRect(0, 0, 512, 104); x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.font = '800 62px system-ui, -apple-system, Helvetica, Arial, sans-serif'; x.fillText(text.toUpperCase(), 256, 56);
+  // the font shrinks so that a longer label («PIDE AYUDA HABLANDO», C09) fits the plate with a margin
+  let px = 62; const label = text.toUpperCase();
+  for (; px > 20; px -= 2) { x.font = `800 ${px}px system-ui, -apple-system, Helvetica, Arial, sans-serif`; if (x.measureText(label).width <= 480) break; }
+  x.fillText(label, 256, 56);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 
@@ -42,6 +45,7 @@ export function buildConceptB(): ConceptRobot {
   // printed label below the grip (above it the screen bezel would hide it): the front «Pedir ayuda» button (D-024 integration)
   const label = add('helpLabel', new THREE.PlaneGeometry(0.22, 0.045), new THREE.MeshBasicMaterial({ color: P.base, toneMapped: false }), [0, D.helpGrip - 0.058, D.depth / 2 + 0.001]);
   const labelTex = labelTexture('Pedir ayuda', P.base, '#ffffff'); if (labelTex) { (label.material as THREE.MeshBasicMaterial).map = labelTex; (label.material as THREE.MeshBasicMaterial).color.set('#ffffff'); }
+  g.userData['helpLabelText'] = 'Pedir ayuda';
   // rear screen
   add('rearDisplay', new THREE.PlaneGeometry(0.32, 0.21), new THREE.MeshBasicMaterial({ color: P.screenBg, toneMapped: false }), [0, D.rearScreenCentre, -D.depth / 2 + 0.008], [0, Math.PI, 0]);
   // pennant: pole from the rear top and a flag with the destination letter (identification in a crowd)
@@ -77,6 +81,13 @@ export function buildConceptB(): ConceptRobot {
   };
   const robot: ConceptRobot = { id: 'B', name: 'Compañero', group: g, state: 'idle', setState(state: ConceptState, dest = 'A', choices?: string[], detail?: LookDetail) {
     robot.state = state; g.userData['look'] = state;
+    // C09 (Work, review of PR #19): the printed label under the grip reads «Pide ayuda hablando» while the request is oral
+    const labelText = detail?.oral ? 'Pide ayuda hablando' : 'Pedir ayuda';
+    if (g.userData['helpLabelText'] !== labelText) {
+      const lm = named(g, 'helpLabel').material as THREE.MeshBasicMaterial, tex = labelTexture(labelText, P.base, '#ffffff');
+      if (tex) { lm.map?.dispose(); lm.map = tex; lm.needsUpdate = true; }
+      g.userData['helpLabelText'] = labelText;
+    }
     const front = named(g, 'frontScreen'), rear = named(g, 'rearDisplay');
     const base = { bg: P.screenBg, fg: P.ink, accent: P.accent, buttonBg: P.button };
     const ok = { ...base, accent: P.arrive };
@@ -113,7 +124,7 @@ export function buildConceptB(): ConceptRobot {
     // front screen (interaction)
     const counter = detail?.place ?? `Mostrador ${dest}`;
     const goingTo = counter.startsWith('Mostradores') ? `Vamos a los ${counter.charAt(0).toLowerCase()}${counter.slice(1)}` : `Vamos al ${counter}`;
-    if (state === 'idle') setScreen(front, { ...base, title: 'Hola. ¿Te acompaño?', buttons: ['Pedir ayuda'] });
+    if (state === 'idle') setScreen(front, detail?.oral ? { ...base, title: 'Hola. ¿Te acompaño?' } : { ...base, title: 'Hola. ¿Te acompaño?', buttons: ['Pedir ayuda'] });
     if (state === 'help') {
       const c = detail?.confirming;
       // confirming: the same question as the panel, with the selected letter large so it can be recognised at a glance

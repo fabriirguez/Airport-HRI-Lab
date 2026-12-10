@@ -16,7 +16,7 @@ import { expectNoAxeViolations, focusInfo } from './a11yHelpers.ts';
 test.use({ viewport: { width: 1280, height: 800 } });
 
 test('index: one keyboard-reachable link per catalogued state, no axe violations', async ({ page }) => {
-  expect(CATALOGUE.length).toBe(23);
+  expect(CATALOGUE.length).toBe(32);
   await page.goto('/?view=inspect');
   await expect(page.getByTestId('inspect-link')).toHaveCount(CATALOGUE.length);
   await expectNoAxeViolations(page, 'inspect-index');

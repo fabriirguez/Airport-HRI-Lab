@@ -49,9 +49,9 @@ describe('single-key shortcuts setting (WCAG 2.1.4)', () => {
 describe('version label (approved: 0.3.0-b8)', () => {
   it('changes the label only: schema and build identity stay', () => {
     const sim = new MissionSim(plan, ab, { sessionId: 'S-V' }, undefined, clocks);
-    expect(APP_VERSION).toBe('0.3.0-b8');
+    expect(APP_VERSION).toBe('0.4.0-b9');
     expect(SESSION_SCHEMA).toBe('airport-hri-lab/session@0.2');
-    expect(sim.meta.appVersion).toBe('0.3.0-b8');
+    expect(sim.meta.appVersion).toBe('0.4.0-b9');
     expect(Object.keys(sim.meta.build)).toEqual(expect.arrayContaining(['commit', 'builtAtUtc', 'treeClean']));
   });
 });

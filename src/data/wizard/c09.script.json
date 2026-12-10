@@ -1,0 +1,130 @@
+{
+  "$comment": "Guion cerrado del modo C09 (Mago de Oz), bloque 9. Textos de la consigna, la tarjeta, las ramas, las respuestas y la explicación final: los fija Work (2026-12-10; revisión de la PR #19 sobre 58df637). v2: la salida en pantalla deja de ser una aclaración (kind screen_choice), nueva categoría off_task con su respuesta de redirección, explicación final aprobada con la retirada de datos. Canal: petición oral escuchada por el operador, respuesta escrita en la pantalla del robot (interacción mixta). Sin reconocimiento de voz, LLM ni servicios externos (D-007, R12).",
+  "id": "c09-v2",
+  "version": 2,
+  "channel": "oral_request_written_response",
+  "scenarioId": "t4-p2-checkin-mission-ab",
+  "taskId": "T-A",
+  "instruction": {
+    "es": "Tienes que facturar. Pídele al robot de viva voz que te ayude a llegar a tu mostrador."
+  },
+  "card": {
+    "es": "Mostrador A"
+  },
+  "categories": [
+    {
+      "id": "clear_A",
+      "label": {
+        "es": "Petición clara del mostrador A"
+      },
+      "destination": "CK-A"
+    },
+    {
+      "id": "clear_B",
+      "label": {
+        "es": "Petición clara del mostrador B"
+      },
+      "destination": "CK-B"
+    },
+    {
+      "id": "ambiguous",
+      "label": {
+        "es": "Petición ambigua"
+      }
+    },
+    {
+      "id": "out_of_catalogue",
+      "label": {
+        "es": "Destino fuera del catálogo"
+      }
+    },
+    {
+      "id": "off_task",
+      "label": {
+        "es": "Petición ajena a la tarea (no pide un mostrador)"
+      }
+    }
+  ],
+  "responses": [
+    {
+      "id": "route_CK-A",
+      "kind": "route",
+      "destination": "CK-A",
+      "label": {
+        "es": "Tramitar el mostrador A (confirmación en pantalla)"
+      }
+    },
+    {
+      "id": "route_CK-B",
+      "kind": "route",
+      "destination": "CK-B",
+      "label": {
+        "es": "Tramitar el mostrador B (confirmación en pantalla)"
+      }
+    },
+    {
+      "id": "clarify_which",
+      "kind": "clarification",
+      "text": {
+        "es": "¿A qué mostrador quieres ir?"
+      }
+    },
+    {
+      "id": "clarify_letter",
+      "kind": "clarification",
+      "text": {
+        "es": "Dime la letra de tu mostrador"
+      }
+    },
+    {
+      "id": "offer_screen_choice",
+      "kind": "screen_choice",
+      "screen": "choose",
+      "text": {
+        "es": "Puedes elegir tu mostrador en la pantalla"
+      }
+    },
+    {
+      "id": "out_of_catalogue",
+      "kind": "information",
+      "text": {
+        "es": "En esta prueba puedo acompañarte al mostrador A o al B. ¿A cuál quieres ir?"
+      }
+    },
+    {
+      "id": "redirect_to_task",
+      "kind": "redirect",
+      "text": {
+        "es": "Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?"
+      }
+    }
+  ],
+  "branches": {
+    "clear_A": [
+      "route_CK-A"
+    ],
+    "clear_B": [
+      "route_CK-B"
+    ],
+    "ambiguous": [
+      "clarify_which",
+      "clarify_letter",
+      "offer_screen_choice"
+    ],
+    "out_of_catalogue": [
+      "out_of_catalogue"
+    ],
+    "off_task": [
+      "redirect_to_task"
+    ]
+  },
+  "debrief": {
+    "status": "aprobado por Work (2026-12-10)",
+    "title": {
+      "es": "Gracias por participar"
+    },
+    "text": {
+      "es": "En esta prueba, una persona del equipo escuchaba tus peticiones y seleccionaba las respuestas escritas y el destino del robot. El robot no reconocía tu voz automáticamente. Puedes hacer preguntas y, si prefieres que no utilicemos tus datos, comunicárselo ahora a quien modera."
+    }
+  }
+}

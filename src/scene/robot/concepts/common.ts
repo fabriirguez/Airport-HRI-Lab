@@ -19,7 +19,7 @@ export interface ConceptRobot {
 /** Extra detail while the passenger chooses again on 'help' (D-025 rectification):
  *  `confirming` = letter being confirmed on the FRONT screen (kiosk 'confirm'), null while choosing;
  *  `route` = the active route that the REAR screen, banner, band and floor arc keep showing until «Guíame» replaces it. */
-export interface LookDetail { confirming?: string | null; confirmingPlace?: string | null; place?: string; chooseTitle?: string; confirmTitle?: string; route?: { state: 'paused' | 'waiting' | 'follow_wait'; destination: string; place?: string } | null; recovered?: boolean }
+export interface LookDetail { /** block 9: C09 oral request — no button on the idle screen */ oral?: boolean; confirming?: string | null; confirmingPlace?: string | null; place?: string; chooseTitle?: string; confirmTitle?: string; route?: { state: 'paused' | 'waiting' | 'follow_wait'; destination: string; place?: string } | null; recovered?: boolean }
 /** `buttonBg`: fill of the on-screen buttons (white text); defaults to `accent`. Block 8: robot B uses a darker coral so that
  *  white button text reaches 4.5:1 (approved by Work). */
 export interface ScreenSpec { title: string; big?: string; sub?: string; buttons?: string[]; bg: string; fg: string; accent: string; buttonBg?: string; check?: boolean }
