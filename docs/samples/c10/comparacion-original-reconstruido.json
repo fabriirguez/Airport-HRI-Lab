@@ -4,7 +4,7 @@
   "momentos": [
     {
       "momento": "bienvenida",
-      "t_ms": 4350,
+      "t_ms": 6950,
       "pantalla": {
         "original": "welcome",
         "reconstruida": "welcome"
@@ -27,9 +27,9 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
+          "acceptedAt": 6950,
           "closedAt": null,
-          "acceptedAtReal": 4690,
+          "acceptedAtReal": 7283,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": null,
@@ -43,9 +43,9 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
+          "acceptedAt": 6950,
           "closedAt": null,
-          "acceptedAtReal": 4690,
+          "acceptedAtReal": 7283,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": null,
@@ -63,7 +63,7 @@
     },
     {
       "momento": "elegir",
-      "t_ms": 4800,
+      "t_ms": 7300,
       "pantalla": {
         "original": "choose",
         "reconstruida": "choose"
@@ -86,9 +86,9 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
+          "acceptedAt": 6950,
           "closedAt": null,
-          "acceptedAtReal": 4690,
+          "acceptedAtReal": 7283,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": null,
@@ -102,9 +102,9 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
+          "acceptedAt": 6950,
           "closedAt": null,
-          "acceptedAtReal": 4690,
+          "acceptedAtReal": 7283,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": null,
@@ -118,11 +118,11 @@
         "robot": 0,
         "pasajero": 0
       },
-      "fidelidad_poses": "exact"
+      "fidelidad_poses": "interpolated"
     },
     {
       "momento": "confirmar",
-      "t_ms": 5150,
+      "t_ms": 7600,
       "pantalla": {
         "original": "confirm",
         "reconstruida": "confirm"
@@ -145,9 +145,9 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
+          "acceptedAt": 6950,
           "closedAt": null,
-          "acceptedAtReal": 4690,
+          "acceptedAtReal": 7283,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
@@ -161,9 +161,9 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
+          "acceptedAt": 6950,
           "closedAt": null,
-          "acceptedAtReal": 4690,
+          "acceptedAtReal": 7283,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
@@ -177,11 +177,11 @@
         "robot": 0,
         "pasajero": 0
       },
-      "fidelidad_poses": "interpolated"
+      "fidelidad_poses": "exact"
     },
     {
       "momento": "guiando",
-      "t_ms": 6500,
+      "t_ms": 9100,
       "pantalla": {
         "original": "guiding",
         "reconstruida": "guiding"
@@ -204,14 +204,14 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
+          "acceptedAt": 6950,
           "closedAt": null,
-          "acceptedAtReal": 4690,
+          "acceptedAtReal": 7283,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 5700,
+          "guideRequestedAt": 8050,
           "helps": 0,
           "errors": 0
         },
@@ -220,27 +220,27 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
+          "acceptedAt": 6950,
           "closedAt": null,
-          "acceptedAtReal": 4690,
+          "acceptedAtReal": 7283,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 5700,
+          "guideRequestedAt": 8050,
           "helps": 0,
           "errors": 0
         }
       },
       "desviacion_m": {
-        "robot": 0.024,
+        "robot": 0.002,
         "pasajero": 0
       },
       "fidelidad_poses": "interpolated"
     },
     {
       "momento": "pausa",
-      "t_ms": 6900,
+      "t_ms": 9550,
       "pantalla": {
         "original": "paused",
         "reconstruida": "paused"
@@ -263,14 +263,14 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
+          "acceptedAt": 6950,
           "closedAt": null,
-          "acceptedAtReal": 4690,
+          "acceptedAtReal": 7283,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 5700,
+          "guideRequestedAt": 8050,
           "helps": 0,
           "errors": 0
         },
@@ -279,27 +279,27 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
+          "acceptedAt": 6950,
           "closedAt": null,
-          "acceptedAtReal": 4690,
+          "acceptedAtReal": 7283,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 5700,
+          "guideRequestedAt": 8050,
           "helps": 0,
           "errors": 0
         }
       },
       "desviacion_m": {
-        "robot": 0.01,
+        "robot": 0.007,
         "pasajero": 0
       },
       "fidelidad_poses": "interpolated"
     },
     {
       "momento": "robot en destino",
-      "t_ms": 45300,
+      "t_ms": 47350,
       "pantalla": {
         "original": "arrived",
         "reconstruida": "arrived"
@@ -322,14 +322,14 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
+          "acceptedAt": 6950,
           "closedAt": null,
-          "acceptedAtReal": 4690,
+          "acceptedAtReal": 7283,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 5700,
+          "guideRequestedAt": 8050,
           "helps": 0,
           "errors": 0
         },
@@ -338,14 +338,73 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
+          "acceptedAt": 6950,
           "closedAt": null,
-          "acceptedAtReal": 4690,
+          "acceptedAtReal": 7283,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 5700,
+          "guideRequestedAt": 8050,
+          "helps": 0,
+          "errors": 0
+        }
+      },
+      "desviacion_m": {
+        "robot": 0,
+        "pasajero": 0.001
+      },
+      "fidelidad_poses": "interpolated"
+    },
+    {
+      "momento": "en la zona",
+      "t_ms": 49400,
+      "pantalla": {
+        "original": "arrived",
+        "reconstruida": "arrived"
+      },
+      "vista": {
+        "original": "arrived",
+        "reconstruida": "arrived"
+      },
+      "titulo": {
+        "original": "Mostrador A · Te espero aquí",
+        "reconstruido": "Mostrador A · Te espero aquí"
+      },
+      "robot": {
+        "original": "arrived",
+        "reconstruido": "arrived"
+      },
+      "intento": {
+        "original": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 6950,
+          "closedAt": null,
+          "acceptedAtReal": 7283,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 8050,
+          "helps": 0,
+          "errors": 0
+        },
+        "reconstruido": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 6950,
+          "closedAt": null,
+          "acceptedAtReal": 7283,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 8050,
           "helps": 0,
           "errors": 0
         }
@@ -354,70 +413,11 @@
         "robot": 0,
         "pasajero": 0
       },
-      "fidelidad_poses": "interpolated"
-    },
-    {
-      "momento": "en la zona",
-      "t_ms": 46700,
-      "pantalla": {
-        "original": "arrived",
-        "reconstruida": "arrived"
-      },
-      "vista": {
-        "original": "arrived",
-        "reconstruida": "arrived"
-      },
-      "titulo": {
-        "original": "Mostrador A · Te espero aquí",
-        "reconstruido": "Mostrador A · Te espero aquí"
-      },
-      "robot": {
-        "original": "arrived",
-        "reconstruido": "arrived"
-      },
-      "intento": {
-        "original": {
-          "attempt": 1,
-          "status": "open",
-          "taskId": "T-A",
-          "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
-          "closedAt": null,
-          "acceptedAtReal": 4690,
-          "closedAtReal": null,
-          "outcome": null,
-          "selectedCounterId": "CK-A",
-          "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 5700,
-          "helps": 0,
-          "errors": 0
-        },
-        "reconstruido": {
-          "attempt": 1,
-          "status": "open",
-          "taskId": "T-A",
-          "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
-          "closedAt": null,
-          "acceptedAtReal": 4690,
-          "closedAtReal": null,
-          "outcome": null,
-          "selectedCounterId": "CK-A",
-          "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 5700,
-          "helps": 0,
-          "errors": 0
-        }
-      },
-      "desviacion_m": {
-        "robot": 0,
-        "pasajero": 0.07
-      },
-      "fidelidad_poses": "interpolated"
+      "fidelidad_poses": "exact"
     },
     {
       "momento": "éxito",
-      "t_ms": 50700,
+      "t_ms": 52300,
       "pantalla": {
         "original": "arrived",
         "reconstruida": "arrived"
@@ -440,14 +440,14 @@
           "status": "closed",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
-          "closedAt": 49650,
-          "acceptedAtReal": 4690,
-          "closedAtReal": 49949,
+          "acceptedAt": 6950,
+          "closedAt": 52200,
+          "acceptedAtReal": 7283,
+          "closedAtReal": 52536,
           "outcome": "success_independent",
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 5700,
+          "guideRequestedAt": 8050,
           "helps": 0,
           "errors": 0
         },
@@ -456,14 +456,14 @@
           "status": "closed",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 4350,
-          "closedAt": 49650,
-          "acceptedAtReal": 4690,
-          "closedAtReal": 49949,
+          "acceptedAt": 6950,
+          "closedAt": 52200,
+          "acceptedAtReal": 7283,
+          "closedAtReal": 52536,
           "outcome": "success_independent",
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 5700,
+          "guideRequestedAt": 8050,
           "helps": 0,
           "errors": 0
         }

@@ -79,7 +79,20 @@ En los ocho momentos coinciden pantalla, vista del panel, título, estado del ro
 - `DECISIONS.md`: D-033 con su fusión; D-034.
 
 ## 6. Validación
-<<RESULTS>>
+**Commit medido:** `b37fcab` (árbol limpio): tres commits separados sobre `8feea4f`: `16f146e` (reproductor), `bd60856` (acabado visual) y `b37fcab` (documentación). El commit posterior de resultados solo toca `docs/samples/`, `README.md` y este informe; el código es el mismo (`git diff b37fcab..HEAD -- src tests` vacío).
+
+| Comando | Resultado |
+|---|---|
+| `npm run typecheck` | Sin errores |
+| `npm test` | **246/246** (nuevas: 5 de `replay.test.ts`) |
+| `npm run e2e` completa | **122/122** sobre `b37fcab` (25,3 min; carga media 4,5 al empezar). Incluye las dos del reproductor, las dos sin red (`offline.spec.ts`), el presupuesto M-7 (`researcher-m7.spec.ts`) y el contraste renderizado de las pantallas del robot tras el acabado |
+| `tests/e2e/researcher-m7.spec.ts`, `robotScreen.spec.ts`, `concepts.spec.ts` tras el acabado visual | 11/11 (ejecución específica durante el desarrollo), repetidas dentro de la batería completa |
+
+**Pruebas específicas durante el desarrollo** (antes de la batería): `replay.spec.ts` se corrigió cuatro veces por fallos del propio test, no del reproductor: contraste de la lista de eventos (filas atenuadas con opacidad; ahora fondo blanco y borde), lectura del DOM del panel antes de que se redibujara con la instantánea (≤ 100 ms; ahora espera), lectura del instante antes de que React confirmara el salto (ahora `expect.poll`), y un salto «anterior» desde la primera marca, que no existe. Un fallo intermedio con `robot en destino` fue la misma carrera del DOM.
+
+**Sesiones de ejemplo:** `docs/samples/c10/sesion-ab-prueba-automatica.json` y su comparación, y `docs/samples/c09/`, regeneradas en la batería completa sobre `b37fcab` (`meta.build.commit = b37fcab…`, árbol limpio, `automatedTest = true`).
+
+**Ensayo de rendimiento de dos minutos:** <<BENCH>>
 
 ## 7. Pendientes (lista única)
 Ver `docs/LIMITATIONS.md`. Los que dependen de personas: la comprobación manual con VoiceOver (Fabricio, antes de la defensa), la auditoría final de Work y la aprobación de las decisiones que siguen como propuestas (D-026 a D-029 y D-034).
