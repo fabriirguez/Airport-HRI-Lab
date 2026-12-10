@@ -291,12 +291,13 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - La respuesta es **escrita** en la pantalla del robot.
   - Sin reconocimiento de voz, LLM ni servicios externos. La comprensión de la voz es **simulada** por el operador (R12).
   - Registrado como `meta.conditions.channel = oral_request_written_response`.
-- **Guion cerrado** (`src/data/wizard/c09.script.json`, `c09-v1`, validado con zod). Consigna, tarjeta, cuatro ramas y respuestas tal como las fija Work:
+- **Guion cerrado** (`src/data/wizard/c09.script.json`, `c09-v2` desde la revisión de la PR #19; `c09-v1` en `58df637`, validado con zod). Consigna, tarjeta, ramas y respuestas tal como las fija Work:
   - **Petición clara de A:** se tramita A sin aclaración.
   - **Petición clara de B:** se tramita B sin corregirla hacia A, y se registra la discrepancia con la tarea (`system.request_target_discrepancy`).
-  - **Petición ambigua:** «¿A qué mostrador quieres ir?»; si sigue ambigua, «Dime la letra de tu mostrador»; si no concreta, «Puedes elegir tu mostrador en la pantalla», con la lista de mostradores.
+  - **Petición ambigua:** «¿A qué mostrador quieres ir?»; si sigue ambigua, «Dime la letra de tu mostrador»; si no concreta, la **salida en pantalla** «Puedes elegir tu mostrador en la pantalla», con la lista de mostradores. La salida en pantalla **no cuenta como aclaración** (revisión de la PR #19).
+  - **Petición ajena a la tarea** (no pide un mostrador): «Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?», registrada aparte. No es un error del participante (Work, revisión de la PR #19).
   - **Destino fuera del catálogo:** «En esta prueba puedo acompañarte al mostrador A o al B. ¿A cuál quieres ir?»; después siguen las ramas.
-- **Supuesto de protocolo (escalera de aclaraciones):** la n-ésima petición ambigua del intento recibe la n-ésima aclaración, y la última a partir de ahí. Se cuenta hasta que se tramita un destino; una petición fuera del catálogo no la reinicia.
+- **Ciclo de aclaración** (Work, revisión de la PR #19): la n-ésima petición ambigua del ciclo recibe el n-ésimo peldaño de la rama ambigua: dos aclaraciones y después la salida en pantalla, que se mantiene. El contador se conserva aunque se intercalen peticiones fuera del catálogo o ajenas a la tarea, y vuelve a 0 al tramitar un destino.
 - **Vista del operador** (`?view=operator`, otra ventana; F3-1):
   - Marcas **manuales** de inicio y fin de turno, declaradas así en los datos: no son tiempos de habla detectados.
   - Transcripción y notas en texto libre, que nunca se muestran al participante.
@@ -323,10 +324,18 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - `meta.automatedTest` marca las sesiones de pruebas automáticas.
   - Campos aditivos: el esquema sigue siendo `session@0.2`.
   - CSV: columnas nuevas (`na` fuera de C09, `unknown` en archivos anteriores) y la tabla `…_turnos.csv`.
-- **Explicación final de C09:** la muestra el operador al terminar el intento. **Su texto es una propuesta pendiente de aprobación**, porque C09 prevé una «explicación posterior» sin fijar el texto.
+- **Explicación final de C09:** la muestra el operador al terminar el intento. Texto **aprobado por Work** (2026-12-10), que incluye la posibilidad de retirar los datos: «Gracias por participar. En esta prueba, una persona del equipo escuchaba tus peticiones y seleccionaba las respuestas escritas y el destino del robot. El robot no reconocía tu voz automáticamente. Puedes hacer preguntas y, si prefieres que no utilicemos tus datos, comunicárselo ahora a quien modera.»
 - **La etiqueta «voz simulada»** aparece en la vista del operador, la del investigador, los datos y la explicación final. No aparece en la vista del participante durante la tarea, porque R6 pide que no delate al operador.
 - **Alternativas descartadas:**
   - Que el operador pulse «Guíame»: excluido por Work.
   - Texto libre hacia el participante: excluido por R6 y por Work.
   - Reconocimiento de voz: fuera de alcance (R12).
+- **Revisión de Work sobre la PR #19** (`58df637`, 2026-12-10):
+  - **Nota con turno:** una nota se dirige a un turno (0 antes del primero); la orden atrasada para un turno anterior se rechaza con motivo `stale_turn`.
+  - **Discrepancia por turno y por clasificación final:** se registra una vez por turno respondido, al presentar la respuesta, a partir de la última clasificación. Todas las revisiones quedan en los eventos; una corrección antes de responder no cuenta como petición equivocada del participante.
+  - **Decisión y presentación separadas:** `operator.response_selected` es la decisión y su aplicación al estado de la pantalla (mismo instante en el simulador). `robot.response_presented` lo emite la **vista del pasajero** cuando su panel HTML está pintado con la respuesta, después del fotograma que la pinta; una vez por respuesta, con los duplicados rechazados y registrados. Dos latencias: hasta la decisión y hasta la confirmación de pintado. Límites: no se mide la pantalla 3D y no se demuestra que el participante haya leído la respuesta.
+  - **Procedencia del error del participante:** en C09, `participant.error` lleva `provenance` (`participant_choice`, `operator_route` u `operator_route_after_deviation`) y `operatorTurn`. La acción de confirmar se conserva; un error tras una desviación del operador no se interpreta como petición oral equivocada. La misión guionizada no añade estas claves.
+  - **Nombres y recuentos:** la salida en pantalla se cuenta aparte de las aclaraciones; «turnos posteriores a una aclaración» sustituye a «reformulaciones», que queda reservada a una codificación de lo dicho.
+  - **Bienvenida C09:** sin «Pedir ayuda» (aceptado). La etiqueta impresa del robot B dice «Pide ayuda hablando» solo en C09, y la tarjeta inicial no invita a tocar la pantalla antes de hablar.
+  - **Etiqueta de versión** `0.4.0-b9`, aprobada por Work; commit, hashes y compatibilidad de exportación sin cambios.
 

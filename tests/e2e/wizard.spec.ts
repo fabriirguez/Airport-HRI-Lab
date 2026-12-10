@@ -36,6 +36,8 @@ async function turn(op: Page, p: Page, category: string, heard: string, pick?: s
   else await op.locator('.operator-responses button.primary').click();
   await expect.poll(async () => (await wiz(p)).responded).toBe(true);
   await expect(op.getByTestId('op-result')).toHaveAttribute('data-status', 'applied');
+  // the passenger panel confirms the painting of this turn's response, exactly once
+  await expect.poll(async () => (await eventsOf(p)).filter((e) => e.type === 'robot.response_presented' && e.data['turn'] === before + 1).length, { timeout: 10_000 }).toBe(1);
 }
 const kioskTitle = (p: Page) => p.getByTestId('kiosk').locator('h2');
 
@@ -48,6 +50,8 @@ test('complete C09 session: out of catalogue, two clarifications, clear A, the p
   await expect(p.getByTestId('wizard-chip')).toHaveText('Mostrador A');
   await expect(p.getByTestId('kiosk').getByRole('button')).toHaveCount(0);
   await p.screenshot({ path: 'docs/screenshots/b9-pasajero-1-peticion-oral.png' });
+  await turn(op, p, 'off_task', '¿dónde está el baño?');
+  await expect(kioskTitle(p)).toHaveText('Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?');
   await turn(op, p, 'out_of_catalogue', 'quiero ir a la puerta de embarque');
   await expect(kioskTitle(p)).toHaveText('En esta prueba puedo acompañarte al mostrador A o al B. ¿A cuál quieres ir?');
   await turn(op, p, 'ambiguous', 'pues al mío');
@@ -69,7 +73,7 @@ test('complete C09 session: out of catalogue, two clarifications, clear A, the p
   // final explanation of C09
   await op.bringToFront(); await op.getByTestId('op-debrief').click();
   await expect(p.getByTestId('debrief')).toBeVisible();
-  await expect(p.getByTestId('debrief')).toContainText('una persona del equipo escuchaba lo que le decías al robot');
+  await expect(p.getByTestId('debrief')).toContainText('si prefieres que no utilicemos tus datos, comunicárselo ahora a quien modera');
   await p.bringToFront(); await p.screenshot({ path: 'docs/screenshots/b9-pasajero-4-explicacion-final.png' });
   await op.bringToFront(); await op.screenshot({ path: 'docs/screenshots/b9-operador-2-registro.png' });
   // researcher: condition shown; JSON and the four CSV downloaded → the sample session of this block
@@ -88,17 +92,25 @@ test('complete C09 session: out of catalogue, two clarifications, clear A, the p
   expect(json.meta.sessionType).toBe('demo');
   expect(json.meta.participantCode).toBe('PRUEBA-AUTOMATICA');
   expect(json.meta.conditions).toEqual({ following: 'fixed', collisions: 'off', control: 'wizard', channel: 'oral_request_written_response' });
-  expect(json.meta.config.wizardScriptId).toBe('c09-v1');
-  expect(json.params.control).toEqual({ mode: 'wizard', channel: 'oral_request_written_response', scriptId: 'c09-v1' });
+  expect(json.meta.config.wizardScriptId).toBe('c09-v2');
+  expect(json.meta.appVersion).toBe('0.4.0-b9');
+  expect(json.params.control).toEqual({ mode: 'wizard', channel: 'oral_request_written_response', scriptId: 'c09-v2' });
   expect(json.meta.build.commit).toBe(HEAD);
   const types = json.events.map((e) => e.type);
-  expect(types.filter((t) => t === 'robot.response_presented')).toHaveLength(4);
+  expect(types.filter((t) => t === 'operator.response_selected')).toHaveLength(5);
+  const presented = json.events.filter((e) => e.type === 'robot.response_presented');
+  expect(presented.map((e) => e.data['turn'])).toEqual([1, 2, 3, 4, 5]);
+  expect(presented.every((e) => e.data['confirmedBy'] === 'passenger_panel' && (e.data['presentationLatencyFromDecisionRealMs'] as number) >= 0)).toBe(true);
+  for (const e of presented) { const dec = json.events.find((d) => d.type === 'operator.response_selected' && d.data['turn'] === e.data['turn'])!; expect((e as unknown as { t_real: number }).t_real).toBeGreaterThan((dec as unknown as { t_real: number }).t_real); }
+  expect(types).not.toContain('robot.presentation_confirmation_rejected');
   expect(json.events.filter((e) => e.type === 'operator.turn_started').every((e) => e.data['boundary'] === 'manual')).toBe(true);
   expect(json.events.find((e) => e.type === 'participant.guide_requested')!.actor).toBe('participant');
   expect(json.events.find((e) => e.type === 'system.attempt_closed')!.data).toMatchObject({ outcome: 'success_independent', errors: 0 });
   expect(types).toContain('operator.debrief_shown');
-  expect(attempts).toContain('wizard'); expect(turns.trim().split('\r\n')).toHaveLength(5);
-  writeFileSync('docs/samples/c09/LEEME.md', `# Sesión de prueba C09 (Mago de Oz)\n\nGenerada por la prueba automática \`tests/e2e/wizard.spec.ts\` sobre el commit \`${HEAD}\`. **No son datos de participantes:** \`meta.automatedTest = true\`, \`sessionType = demo\` y participante \`PRUEBA-AUTOMATICA\`. Las transcripciones las escribe la prueba.\n\nRecorrido: destino fuera del catálogo → dos aclaraciones → petición clara de A → confirmación → «Guíame» del participante → éxito → explicación final. Formato: \`docs/DATA_DICTIONARY.md\` (§1, §2.5 y §5).\n`);
+  expect(attempts).toContain('wizard'); expect(turns.trim().split('\r\n')).toHaveLength(6);
+  const th = turns.split('\r\n')[0]!.split(','), tr = turns.split('\r\n')[1]!.split(',');
+  expect([tr[th.indexOf('applied_kind')], tr[th.indexOf('presented_confirmed')], tr[th.indexOf('presented_confirmed_by')]]).toEqual(['redirect', 'true', 'passenger_panel']);
+  writeFileSync('docs/samples/c09/LEEME.md', `# Sesión de prueba C09 (Mago de Oz)\n\nGenerada por la prueba automática \`tests/e2e/wizard.spec.ts\` sobre el commit \`${HEAD}\`. **No son datos de participantes:** \`meta.automatedTest = true\`, \`sessionType = demo\` y participante \`PRUEBA-AUTOMATICA\`. Las transcripciones las escribe la prueba.\n\nRecorrido: petición ajena a la tarea → destino fuera del catálogo → dos aclaraciones → petición clara de A → confirmación → «Guíame» del participante → éxito → explicación final. Cada respuesta lleva su decisión (\`operator.response_selected\`) y la confirmación de pintado del panel del pasajero (\`robot.response_presented\`). Formato: \`docs/DATA_DICTIONARY.md\` (§1, §2.5 y §5).\n`);
 });
 
 test('clear request for B: routed without correction; discrepancy recorded; «Guíame» towards B is the participant\'s error', async ({ context }) => {
@@ -123,9 +135,9 @@ test('still not concrete after two clarifications: «Puedes elegir tu mostrador 
 
 test('a response outside the branch needs a second click and is an OPERATOR error, not the participant\'s', async ({ context }) => {
   const { op, p } = await open(context);
-  await turn(op, p, 'ambiguous', 'eh…', 'clarify_screen');
+  await turn(op, p, 'ambiguous', 'eh…', 'offer_screen_choice');
   const ev = await eventsOf(p);
-  expect(ev.find((e) => e.type === 'operator.error')!.data).toMatchObject({ kind: 'script_deviation', expectedResponseId: 'clarify_which', chosenResponseId: 'clarify_screen' });
+  expect(ev.find((e) => e.type === 'operator.error')!.data).toMatchObject({ kind: 'script_deviation', expectedResponseId: 'clarify_which', chosenResponseId: 'offer_screen_choice' });
   expect((await snapshot(p)).attempt.errors).toBe(0);
 });
 
@@ -153,6 +165,48 @@ test('the participant\'s view shows no trace of the operator; transcripts and no
   await expect.poll(async () => (await eventsOf(p)).some((e) => e.type === 'operator.note')).toBe(true);
   const text = (await p.locator('body').innerText()).toLowerCase();
   for (const w of ['operador', 'mago de oz', 'voz simulada', 'transcripcion-secreta', 'nota-secreta', 'guion']) expect(text).not.toContain(w);
+});
+
+test('review of PR #19: a late note for an earlier turn is refused; the task card does not invite to touch the screen; presentation pending while out of reach', async ({ context }) => {
+  const op = await context.newPage(); await op.goto('/?view=operator');
+  const p = await context.newPage(); await p.goto(PASSENGER); await p.bringToFront(); await ready(p);
+  await expect(p.getByTestId('task-dialog')).toContainText('pídele ayuda de viva voz');
+  await expect(p.getByTestId('task-dialog')).not.toContainText('Usa la pantalla del robot');
+  await expect(op.getByTestId('operator-conn')).toContainText('Conectado', { timeout: 15_000 });
+  await p.getByRole('button', { name: 'Empezar' }).click();
+  await expect.poll(async () => (await snapshot(p)).attempt.status).toBe('open');
+  const s0 = await snapshot(p) as unknown as { meta: { sessionId: string } };
+  const raw = (msg: Record<string, unknown>) => op.evaluate((m) => { const c = new BroadcastChannel('airport-hri-lab/v2'); c.postMessage(m); c.close(); }, msg);
+  await turn(op, p, 'clear_A', 'a la A');
+  await op.getByTestId('op-turn-start').click(); await expect.poll(async () => (await wiz(p)).turn).toBe(2);
+  await raw({ kind: 'wizard', commandId: 'late-note', sessionId: s0.meta.sessionId, attempt: 1, turn: 1, op: 'note', text: 'nota atrasada' });
+  await expect.poll(async () => (await eventsOf(p)).filter((e) => e.type === 'operator.command_rejected').map((e) => [e.data['op'], e.data['reason']])).toEqual([['note', 'stale_turn']]);
+  expect((await eventsOf(p)).filter((e) => e.type === 'operator.note')).toEqual([]);
+  // the operator view sends notes for the current turn
+  await op.getByTestId('op-note').fill('nota del turno 2'); await op.getByTestId('op-note-add').click();
+  await expect.poll(async () => (await eventsOf(p)).filter((e) => e.type === 'operator.note').map((e) => e.data['turn'])).toEqual([2]);
+});
+
+test('review of PR #19: a response decided while the participant is out of reach is confirmed only when the panel paints it', async ({ context }) => {
+  const { op, p } = await open(context);
+  // walk away beyond 4 m: the panel shows «Acércate…» and the response cannot be painted
+  await p.bringToFront(); await p.keyboard.down('KeyS'); await p.waitForTimeout(3500); await p.keyboard.up('KeyS');
+  await expect.poll(async () => (await snapshot(p)).canUseKiosk).toBe(false);
+  await op.bringToFront();
+  await op.getByTestId('op-turn-start').click(); await expect.poll(async () => (await wiz(p)).turn).toBe(1);
+  await op.getByTestId('op-turn-end').click(); await op.getByTestId('op-cat-ambiguous').click(); await op.locator('.operator-responses button.primary').click();
+  await expect.poll(async () => (await wiz(p)).responded).toBe(true);
+  await expect(op.getByTestId('op-presentation')).toHaveAttribute('data-state', 'pending');
+  await p.waitForTimeout(1500);
+  expect((await eventsOf(p)).filter((e) => e.type === 'robot.response_presented')).toEqual([]);
+  // the participant comes back within reach: the panel paints the reply and the confirmation is sent once
+  await p.bringToFront(); await walkTowards(p, robotPos, (s) => s.canUseKiosk, 30_000, 2.5);
+  await expect.poll(async () => (await eventsOf(p)).filter((e) => e.type === 'robot.response_presented').length, { timeout: 10_000 }).toBe(1);
+  const dec = (await eventsOf(p)).find((e) => e.type === 'operator.response_selected')!, pres = (await eventsOf(p)).find((e) => e.type === 'robot.response_presented')!;
+  expect(pres.data['presentationLatencyFromDecisionRealMs'] as number).toBeGreaterThan(1000);
+  expect((pres as unknown as { t_real: number }).t_real - (dec as unknown as { t_real: number }).t_real).toBeGreaterThan(1000);
+  await expect(op.getByTestId('op-presentation')).toHaveAttribute('data-state', 'confirmed');
+  expect((await eventsOf(p)).filter((e) => e.type === 'robot.presentation_confirmation_rejected')).toEqual([]);
 });
 
 for (const [query, why] of [['&scenario=facturacion', 'escenario'], ['&following=adaptive', 'guiado fijo'], ['&collisions=on', 'colisiones'], ['&task=T-B', 'tarea']] as const) {

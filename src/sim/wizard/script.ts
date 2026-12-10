@@ -13,17 +13,19 @@ export const wizardScriptSchema = z.object({
   taskId: z.string(),
   instruction: text,
   card: text,
-  categories: z.array(z.object({ id: z.enum(['clear_A', 'clear_B', 'ambiguous', 'out_of_catalogue']), label: text, destination: z.string().optional() })),
+  categories: z.array(z.object({ id: z.enum(['clear_A', 'clear_B', 'ambiguous', 'out_of_catalogue', 'off_task']), label: text, destination: z.string().optional() })),
   responses: z.array(z.object({
     id: z.string(),
-    kind: z.enum(['route', 'clarification', 'information']),
+    /** route = destination routed (confirmation on screen); clarification = asks again; screen_choice = offers the list on
+     *  screen (NOT counted as a clarification, review of PR #19); information = out-of-catalogue; redirect = off-task request */
+    kind: z.enum(['route', 'clarification', 'screen_choice', 'information', 'redirect']),
     destination: z.string().optional(),
     /** 'choose' = the robot screen also shows the destination list (the participant can choose by touch) */
     screen: z.enum(['choose']).optional(),
     text: text.optional(),
     label: text.optional(),
   })),
-  branches: z.object({ clear_A: z.array(z.string()), clear_B: z.array(z.string()), ambiguous: z.array(z.string()), out_of_catalogue: z.array(z.string()) }),
+  branches: z.object({ clear_A: z.array(z.string()), clear_B: z.array(z.string()), ambiguous: z.array(z.string()), out_of_catalogue: z.array(z.string()), off_task: z.array(z.string()) }),
   debrief: z.object({ status: z.string(), title: text, text: text }),
 }).superRefine((s, ctx) => {
   const ids = new Set(s.responses.map((r) => r.id));
@@ -38,9 +40,10 @@ export type RequestCategory = WizardScript['categories'][number]['id'];
 export type WizardResponse = WizardScript['responses'][number];
 
 /**
- * Response the script prescribes for a classified request. Ambiguity ladder: the n-th ambiguous request of the attempt
- * (counted until a destination is presented; an out-of-catalogue request does not reset it) gets the n-th clarification,
- * and the last one from then on. SIMULATION/PROTOCOL CHOICE of block 9, documented in D-033.
+ * Response the script prescribes for a classified request. Clarification cycle (Work, review of PR #19): the n-th
+ * ambiguous request of the CURRENT CYCLE gets the n-th rung of the ambiguous branch (two clarifications, then the
+ * screen-choice offer, which stays from then on). The cycle keeps its count while out-of-catalogue or off-task requests
+ * are interleaved, and ends — the count goes back to 0 — when a destination is routed. Documented in D-033.
  */
 export function expectedResponse(script: WizardScript, category: RequestCategory, ambiguousSoFar: number): string {
   const list = script.branches[category];

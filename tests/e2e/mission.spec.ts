@@ -102,7 +102,7 @@ test('full route with normal controls at ×1: Empezar → guide to A → follow 
   expect(session.meta).toMatchObject({ sessionId, simSpeed: 1, sessionType: 'demo' });
   // the version shown in the researcher panel is the one written to the JSON, and it is the expected build identifier
   const shownVersion = (await researcher.getByTestId('app-version').textContent())?.trim();
-  expect(shownVersion).toBe('0.3.0-b8');
+  expect(shownVersion).toBe('0.4.0-b9');
   expect(session.meta.appVersion).toBe(shownVersion);
   expect(session.schema).toBe('airport-hri-lab/session@0.2'); // block 6: build and configuration identity added
   // block 6: the build shown in the panel is the one exported, and it is the commit checked out; same configuration hash

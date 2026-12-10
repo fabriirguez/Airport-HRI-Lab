@@ -66,7 +66,7 @@ test('default on; switching them off and on by keyboard during the session is re
   const [download] = await Promise.all([researcher.waitForEvent('download'), researcher.getByRole('button', { name: 'Exportar JSON' }).click()]);
   const s = JSON.parse(readFileSync((await download.path())!, 'utf8')) as { meta: { input: unknown; appVersion: string }; schema: string; events: Array<{ type: string; actor: string; data: Record<string, unknown> }> };
   expect(s.meta.input).toEqual({ singleKeyShortcuts: 'on' });
-  expect(s.meta.appVersion).toBe('0.3.0-b8');
+  expect(s.meta.appVersion).toBe('0.4.0-b9');
   expect(s.schema).toBe('airport-hri-lab/session@0.2');
   expect(s.events.filter((e) => e.type === 'participant.shortcuts_changed').map((e) => [e.actor, e.data['singleKeyShortcuts']])).toEqual([['participant', 'off'], ['participant', 'on']]);
 });

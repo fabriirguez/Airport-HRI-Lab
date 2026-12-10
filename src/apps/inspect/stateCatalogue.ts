@@ -54,7 +54,7 @@ const waitForPassenger = (sim: MissionSim) => { guide(sim, 'ab'); until(sim, () 
 
 const base = { following: 'fixed', collisions: 'off' } as const;
 /** C09 operator turns, as in the operator view: mark start and end, classify, present the response the script prescribes */
-const turns = (sim: MissionSim, categories: Array<'clear_A' | 'clear_B' | 'ambiguous' | 'out_of_catalogue'>) => {
+const turns = (sim: MissionSim, categories: Array<'clear_A' | 'clear_B' | 'ambiguous' | 'out_of_catalogue' | 'off_task'>) => {
   for (const c of categories) {
     const t = sim.wizardTurnStart(); if (!t.ok) throw new Error(`turn_start: ${t.reason}`);
     step(sim, 20); sim.wizardTurnEnd(t.turn); sim.wizardClassify(t.turn, c);
@@ -157,8 +157,8 @@ export const CATALOGUE: CatalogueEntry[] = [
   { id: 'ST-26', name: 'C09 · Segunda aclaración', group: 'Mago de Oz (C09)', scenario: 'ab', ...base, control: 'wizard',
     reach: 'Sigue ambigua: «Dime la letra de tu mostrador».',
     expect: { robot: 'interact', kiosk: 'wizard_reply', view: 'wizard_reply', attempt: 'open' }, build: (s) => { accept(s, 'ab'); turns(s, ['ambiguous', 'ambiguous']); } },
-  { id: 'ST-27', name: 'C09 · Elegir en la pantalla', group: 'Mago de Oz (C09)', scenario: 'ab', ...base, control: 'wizard',
-    reach: 'No concreta: «Puedes elegir tu mostrador en la pantalla» y la lista de mostradores.',
+  { id: 'ST-27', name: 'C09 · Salida en pantalla (no es una aclaración)', group: 'Mago de Oz (C09)', scenario: 'ab', ...base, control: 'wizard',
+    reach: 'Tras dos aclaraciones sigue sin concretar: «Puedes elegir tu mostrador en la pantalla» y la lista de mostradores. Se registra aparte de las aclaraciones.',
     expect: { robot: 'interact', kiosk: 'choose', view: 'choose', attempt: 'open' }, build: (s) => { accept(s, 'ab'); turns(s, ['ambiguous', 'ambiguous', 'ambiguous']); } },
   { id: 'ST-28', name: 'C09 · Destino fuera del catálogo', group: 'Mago de Oz (C09)', scenario: 'ab', ...base, control: 'wizard',
     reach: 'Pide un destino que no está en la prueba: «En esta prueba puedo acompañarte al mostrador A o al B. ¿A cuál quieres ir?».',
@@ -173,6 +173,9 @@ export const CATALOGUE: CatalogueEntry[] = [
     reach: 'Cerrado el intento, el operador muestra la explicación final prevista en C09.',
     ui: { debrief: true }, expect: { robot: 'arrived', kiosk: 'arrived', view: 'success', attempt: 'closed' },
     build: (s) => { accept(s, 'ab'); turns(s, ['clear_A']); s.requestGuide(); until(s, () => state(s) === 'arrived', 4000, () => behind(s, 2)); s.passenger.position = zoneCentre('WZ-CK-A'); faceRobot(s); step(s, 70); s.wizardDebrief(); } },
+  { id: 'ST-32', name: 'C09 · Petición ajena a la tarea', group: 'Mago de Oz (C09)', scenario: 'ab', ...base, control: 'wizard',
+    reach: 'Pide algo que no es un mostrador: «Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?». No es un error del participante.',
+    expect: { robot: 'interact', kiosk: 'wizard_reply', view: 'wizard_reply', attempt: 'open' }, build: (s) => { accept(s, 'ab'); turns(s, ['off_task']); } },
 ];
 
 export const entryById = (id: string | null | undefined): CatalogueEntry | undefined => CATALOGUE.find((e) => e.id === id);

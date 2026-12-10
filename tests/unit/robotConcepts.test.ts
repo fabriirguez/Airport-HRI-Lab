@@ -56,3 +56,14 @@ describe('identification height (design assumptions)', () => {
     expect(B_DIMENSIONS.pennantTop).toBeGreaterThan(1.6);
   });
 });
+
+describe('C09 printed label (block 9, review of PR #19)', () => {
+  it('robot B reads «Pide ayuda hablando» under the grip while the request is oral, «Pedir ayuda» otherwise', () => {
+    const r = buildConceptB();
+    expect(r.group.userData['helpLabelText']).toBe('Pedir ayuda');
+    r.setState('idle', 'A', [], { oral: true });
+    expect(r.group.userData['helpLabelText']).toBe('Pide ayuda hablando');
+    r.setState('idle', 'A', [], {});
+    expect(r.group.userData['helpLabelText']).toBe('Pedir ayuda');
+  });
+});

@@ -11,7 +11,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 | Estado del robot | Fichas |
 |---|---|
 | `idle` | ST-01, ST-02, ST-20, ST-21, ST-22, ST-24 |
-| `interact` | ST-03, ST-04, ST-05, ST-06, ST-25, ST-26, ST-27, ST-28, ST-29, ST-30 |
+| `interact` | ST-03, ST-04, ST-05, ST-06, ST-25, ST-26, ST-27, ST-28, ST-29, ST-30, ST-32 |
 | `guide` | ST-07, ST-08, ST-09, ST-18 |
 | `paused` | ST-10, ST-11 |
 | `arrived` | ST-16, ST-17, ST-19, ST-31 |
@@ -27,7 +27,7 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 | `paused` | ST-10 |
 | `arrived` | ST-16, ST-19 |
 | `follow_wait` | ST-14, ST-15 |
-| `wizard_reply` | ST-25, ST-26, ST-28 |
+| `wizard_reply` | ST-25, ST-26, ST-28, ST-32 |
 | `out_of_range` (no es pantalla de la máquina de estados) | ST-09, ST-13, ST-22 |
 | `success` (no es pantalla de la máquina de estados) | ST-17, ST-31 |
 | `standby` (no es pantalla de la máquina de estados) | ST-01, ST-20 |
@@ -62,11 +62,12 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 | ST-24 | C09 · Bienvenida: petición oral | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `idle` | `welcome` |
 | ST-25 | C09 · Primera aclaración | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `interact` | `wizard_reply` |
 | ST-26 | C09 · Segunda aclaración | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `interact` | `wizard_reply` |
-| ST-27 | C09 · Elegir en la pantalla | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `interact` | `choose` |
+| ST-27 | C09 · Salida en pantalla (no es una aclaración) | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `interact` | `choose` |
 | ST-28 | C09 · Destino fuera del catálogo | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `interact` | `wizard_reply` |
 | ST-29 | C09 · Confirmación tramitada (mostrador A) | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `interact` | `confirm` |
 | ST-30 | C09 · Petición clara de B (discrepancia registrada) | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `interact` | `confirm` |
 | ST-31 | C09 · Explicación final | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `arrived` | `success` |
+| ST-32 | C09 · Petición ajena a la tarea | Mago de Oz (C09) | A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita | `interact` | `wizard_reply` |
 
 ## Fichas
 
@@ -362,17 +363,17 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Pantalla trasera del robot:** Atendiendo · Un momento.
 - **Operador:** turno 2, última clasificación `ambiguous`, respuesta presentada `clarify_letter`. Solo lo ven el operador y el investigador.
 
-### ST-27 · C09 · Elegir en la pantalla
+### ST-27 · C09 · Salida en pantalla (no es una aclaración)
 
 - **Grupo:** Mago de Oz (C09). **Escenario y condiciones:** A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita.
-- **Cómo se llega:** No concreta: «Puedes elegir tu mostrador en la pantalla» y la lista de mostradores.
+- **Cómo se llega:** Tras dos aclaraciones sigue sin concretar: «Puedes elegir tu mostrador en la pantalla» y la lista de mostradores. Se registra aparte de las aclaraciones.
 - **Inspección:** `?view=inspect&state=ST-27`
 - **Robot:** estado `interact`; aspecto `help`. **Intento:** `open`, errores 0.
 - **Panel del pasajero** (`choose`): título «Puedes elegir tu mostrador en la pantalla»; botones: «Mostrador A», «Mostrador B».
 - **Anuncio para lectores de pantalla** (región de estado del panel): «Puedes elegir tu mostrador en la pantalla».
 - **Pantalla frontal del robot:** Puedes elegir tu mostrador en la pantalla · botones: «Mostrador A», «Mostrador B».
 - **Pantalla trasera del robot:** Atendiendo · Un momento.
-- **Operador:** turno 3, última clasificación `ambiguous`, respuesta presentada `clarify_screen`. Solo lo ven el operador y el investigador.
+- **Operador:** turno 3, última clasificación `ambiguous`, respuesta presentada `offer_screen_choice`. Solo lo ven el operador y el investigador.
 
 ### ST-28 · C09 · Destino fuera del catálogo
 
@@ -420,8 +421,20 @@ Cada estado se construye con la misión real (acciones públicas y pasos fijos d
 - **Anuncio para lectores de pantalla** (región de estado del panel): «Has llegado ✓ Mostrador A».
 - **Pantalla frontal del robot:** Has llegado ✓ · Mostrador A.
 - **Pantalla trasera del robot:** Has llegado ✓ · Mostrador A.
-- **Explicación final** (C09, propuesta pendiente de aprobación): «Gracias por tu participación». En esta prueba, una persona del equipo escuchaba lo que le decías al robot y elegía su respuesta entre frases preparadas de antemano. El robot no entendía la voz por sí mismo ni usaba inteligencia artificial. Si tienes alguna pregunta, puedes hacerla ahora.
+- **Explicación final** (C09, propuesta pendiente de aprobación): «Gracias por participar». En esta prueba, una persona del equipo escuchaba tus peticiones y seleccionaba las respuestas escritas y el destino del robot. El robot no reconocía tu voz automáticamente. Puedes hacer preguntas y, si prefieres que no utilicemos tus datos, comunicárselo ahora a quien modera.
 - **Operador:** turno 1, última clasificación `clear_A`. Solo lo ven el operador y el investigador.
+
+### ST-32 · C09 · Petición ajena a la tarea
+
+- **Grupo:** Mago de Oz (C09). **Escenario y condiciones:** A/B · seguimiento fijo · colisiones desactivadas · Mago de Oz (C09): petición oral, respuesta escrita.
+- **Cómo se llega:** Pide algo que no es un mostrador: «Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?». No es un error del participante.
+- **Inspección:** `?view=inspect&state=ST-32`
+- **Robot:** estado `interact`; aspecto `help`. **Intento:** `open`, errores 0.
+- **Panel del pasajero** (`wizard_reply`): título «Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?»; sin botones.
+- **Anuncio para lectores de pantalla** (región de estado del panel): «Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?».
+- **Pantalla frontal del robot:** Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?.
+- **Pantalla trasera del robot:** Atendiendo · Un momento.
+- **Operador:** turno 1, última clasificación `off_task`, respuesta presentada `redirect_to_task`. Solo lo ven el operador y el investigador.
 
 ## Estados del robot sin depender del color
 
@@ -430,7 +443,7 @@ Cada aspecto del robot se distingue por su texto, no solo por el color de la ban
 | Aspecto | Título frontal | Título trasero | Fichas |
 |---|---|---|---|
 | `idle` | Hola. ¿Te acompaño? | Asistente de guía | ST-01, ST-02, ST-20, ST-21, ST-22, ST-24 |
-| `help` | ¿A qué mostrador vas? | Atendiendo | ST-03, ST-04, ST-05, ST-06, ST-25, ST-26, ST-27, ST-28, ST-29, ST-30 |
+| `help` | ¿A qué mostrador vas? | Atendiendo | ST-03, ST-04, ST-05, ST-06, ST-25, ST-26, ST-27, ST-28, ST-29, ST-30, ST-32 |
 | `guiding` | Vamos al Mostrador A | Sígueme | ST-07, ST-08, ST-09, ST-18 |
 | `paused` | Me he detenido | Parado | ST-10 |
 | `help + ruta paused` | ¿A qué mostrador vas? | Parado | ST-11 |

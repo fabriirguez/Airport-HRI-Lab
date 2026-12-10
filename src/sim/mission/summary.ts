@@ -14,22 +14,32 @@ export interface AttemptSummary {
   wizard: WizardSummary | null;
 }
 export interface WizardSummary {
-  turns: number; clarifications: number;
-  /** turns that follow a clarification or the out-of-catalogue information (the participant reformulates) */ reformulations: number;
-  operatorErrors: number; requestDiscrepancies: number;
-  /** median over the responses of the attempt; null when there was none */ operatorLatencyMedianRealMs: number | null;
+  turns: number;
+  /** responses of kind `clarification` only (the screen-choice offer, the out-of-catalogue information and the off-task
+   *  redirect are counted apart; review of PR #19) */ clarifications: number;
+  screenChoiceOffers: number; outOfCatalogueInfos: number; offTaskRedirects: number;
+  /** turns opened after a response that was not a routing. It does NOT show that the participant reformulated: that
+   *  needs a coding of what was said (review of PR #19) */ turnsAfterClarification: number;
+  operatorErrors: number;
+  /** answered turns whose FINAL classification names a destination other than the task's */ requestDiscrepancies: number;
+  /** participant errors («Guíame» to a wrong destination) that followed an operator deviation (`provenance`) */ errorsAfterOperatorDeviation: number;
+  /** median over the answered turns, REAL clock, from the manual turn end to the operator's decision (= application to the
+   *  kiosk state inside the simulation); null when there was none */ decisionLatencyMedianRealMs: number | null;
+  /** median over the responses whose painting the passenger panel confirmed, REAL clock, from the manual turn end to that
+   *  confirmation; null when none was confirmed. It does not show that the participant read it */ presentationLatencyMedianRealMs: number | null;
+  /** responses applied / confirmed as painted */ responsesApplied: number; responsesPresented: number;
 }
 const median = (xs: number[]): number | null => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b), m = Math.floor(s.length / 2); return s.length % 2 ? s[m]! : Math.round((s[m - 1]! + s[m]!) / 2); };
 export function summarize(session: ExportedSession): AttemptSummary[] {
   const out: AttemptSummary[] = [];
   const wizardMode = (session.meta as Partial<ExportedSession['meta']>).conditions?.control === 'wizard';
-  let lastReplyKind: string | null = null; let latencies: number[] = [];
+  let lastReplyKind: string | null = null; let decisionLat: number[] = [], presentLat: number[] = [];
   let cur: AttemptSummary | null = null; let acceptedAt = 0, acceptedAtReal = 0;
   let waitFrom: number | null = null, blockFrom: number | null = null;
   for (const e of session.events) {
     if (e.type === 'participant.task_accepted') {
-      cur = { attempt: e.data['attempt'] as number, taskId: e.data['taskId'] as string, outcome: 'open', timeOnTaskMs: null, timeOnTaskRealMs: null, errors: 0, helps: 0, robotArrivedBeforeClose: false, reachedTargetUnguided: 0, lastGuideRequestedFor: null, followWaits: 0, followWaitMs: 0, blocks: 0, blockedMs: 0, wizard: wizardMode ? { turns: 0, clarifications: 0, reformulations: 0, operatorErrors: 0, requestDiscrepancies: 0, operatorLatencyMedianRealMs: null } : null };
-      lastReplyKind = null; latencies = [];
+      cur = { attempt: e.data['attempt'] as number, taskId: e.data['taskId'] as string, outcome: 'open', timeOnTaskMs: null, timeOnTaskRealMs: null, errors: 0, helps: 0, robotArrivedBeforeClose: false, reachedTargetUnguided: 0, lastGuideRequestedFor: null, followWaits: 0, followWaitMs: 0, blocks: 0, blockedMs: 0, wizard: wizardMode ? { turns: 0, clarifications: 0, screenChoiceOffers: 0, outOfCatalogueInfos: 0, offTaskRedirects: 0, turnsAfterClarification: 0, operatorErrors: 0, requestDiscrepancies: 0, errorsAfterOperatorDeviation: 0, decisionLatencyMedianRealMs: null, presentationLatencyMedianRealMs: null, responsesApplied: 0, responsesPresented: 0 } : null };
+      lastReplyKind = null; decisionLat = []; presentLat = [];
       acceptedAt = e.t_elapsed; acceptedAtReal = e.t_real; out.push(cur); waitFrom = null; blockFrom = null;
     }
     if (!cur || cur.outcome !== 'open' || e.attempt !== cur.attempt) continue;
@@ -42,10 +52,16 @@ export function summarize(session: ExportedSession): AttemptSummary[] {
     }
     if (cur.wizard) {
       const w = cur.wizard;
-      if (e.type === 'operator.turn_started') { w.turns++; if (lastReplyKind === 'clarification' || lastReplyKind === 'information') w.reformulations++; }
-      if (e.type === 'robot.response_presented') { lastReplyKind = e.data['kind'] as string; if (e.data['kind'] === 'clarification') w.clarifications++; latencies.push(e.data['latencyFromTurnEndRealMs'] as number); w.operatorLatencyMedianRealMs = median(latencies); }
+      if (e.type === 'operator.turn_started') { w.turns++; if (lastReplyKind !== null && lastReplyKind !== 'route') w.turnsAfterClarification++; }
+      if (e.type === 'operator.response_selected') {
+        const kind = e.data['kind'] as string; lastReplyKind = kind; w.responsesApplied++;
+        if (kind === 'clarification') w.clarifications++; if (kind === 'screen_choice') w.screenChoiceOffers++; if (kind === 'information') w.outOfCatalogueInfos++; if (kind === 'redirect') w.offTaskRedirects++;
+        decisionLat.push(e.data['decisionLatencyFromTurnEndRealMs'] as number); w.decisionLatencyMedianRealMs = median(decisionLat);
+      }
+      if (e.type === 'robot.response_presented') { w.responsesPresented++; presentLat.push(e.data['presentationLatencyFromTurnEndRealMs'] as number); w.presentationLatencyMedianRealMs = median(presentLat); }
       if (e.type === 'operator.error') w.operatorErrors++;
       if (e.type === 'system.request_target_discrepancy') w.requestDiscrepancies++;
+      if (e.type === 'participant.error' && e.data['provenance'] === 'operator_route_after_deviation') w.errorsAfterOperatorDeviation++;
     }
     if (e.type === 'participant.error') cur.errors++;
     if (e.type === 'moderator.help_given') cur.helps++;

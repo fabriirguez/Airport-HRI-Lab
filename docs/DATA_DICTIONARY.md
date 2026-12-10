@@ -38,7 +38,7 @@ Convenciones:
 | Campo | Tipo | Descripción |
 |---|---|---|
 | `meta.sessionId` | texto | Identificador único de la sesión (una vida de la pestaña del pasajero) |
-| `meta.appVersion` | texto | Etiqueta legible de la versión: `0.3.0-b8` desde el bloque 8 (antes `0.2.3-rehearsal.1`; la versión académica `8a91a40` exporta `0.2.2-b2`). **No identifica el código**: ver `meta.build` |
+| `meta.appVersion` | texto | Etiqueta legible de la versión: `0.4.0-b9` desde el bloque 9 (`0.3.0-b8` en el bloque 8; antes `0.2.3-rehearsal.1`; la versión académica `8a91a40` exporta `0.2.2-b2`). **No identifica el código**: ver `meta.build` |
 | `meta.scenarioId` | texto | Escenario usado (`t4-p2-checkin-mission-ab`, `t4-p2-facturacion`) |
 | `meta.floorplanId` | texto | Plano usado |
 | `meta.floorplanHash` | texto | SHA-256 del plano compilado (se conserva en la raíz de `meta` por compatibilidad con 0.1) |
@@ -72,7 +72,7 @@ Convenciones:
 | `meta.config.checkinId` | texto o nulo | Configuración de facturación usada; `null` si el escenario no la usa (misión A/B) |
 | `meta.config.checkinHash` | texto o nulo | SHA-256 del JSON canónico de la configuración de facturación; `null` si no se usa |
 | `meta.config.paramsHash` | texto | SHA-256 del JSON canónico de `params` |
-| `meta.config.wizardScriptId` | texto | Guion C09 usado (`c09-v1`); `null` fuera del modo Mago de Oz (bloque 9) |
+| `meta.config.wizardScriptId` | texto | Guion C09 usado (`c09-v2`; `c09-v1` en `58df637`, la entrega anterior); `null` fuera del modo Mago de Oz (bloque 9) |
 | `meta.config.wizardScriptHash` | texto | SHA-256 del JSON canónico del guion C09; `null` fuera del modo. Entra en `effectiveHash` **solo** en sesiones C09, así que el hash efectivo de las sesiones guionizadas no cambia |
 | `meta.config.effectiveHash` | texto | SHA-256 de `{scenarioHash, floorplanHash, checkinHash, paramsHash}`: dos sesiones con el mismo valor usaron la misma configuración efectiva |
 
@@ -101,7 +101,7 @@ Convenciones:
 | `params.collisions.releaseMargin` | m | Histéresis: una vez bloqueado, un paso solo vuelve a permitirse si mantiene al menos la distancia de bloqueo más este margen (0,2) |
 | `params.control.mode` | — | `wizard`. **El objeto `params.control` no existe** en las sesiones guionizadas (por defecto), de modo que su `paramsHash` no cambia (bloque 9, D-033) |
 | `params.control.channel` | — | `oral_request_written_response` |
-| `params.control.scriptId` | — | Identificador del guion C09 (`c09-v1`) |
+| `params.control.scriptId` | — | Identificador del guion C09 (`c09-v2`) |
 
 ### 1.5 `robotHome`
 | Campo | Unidad | Descripción |
@@ -162,7 +162,7 @@ Convenciones:
 | `participant.kiosk_destinations_opened` | — | «Pedir ayuda» o «Cambiar» |
 | `participant.destination_selected` | `counterId`, `correct` | Elección de un destino en la pantalla |
 | `participant.guide_requested` | `counterId` | «Guíame» |
-| `participant.error` | `kind` (`wrong_destination_requested` o `wrong_counter_reached`), `counterId`, `targetCounterId` | Destino incorrecto pedido, o 3 s en una zona que no es la objetivo |
+| `participant.error` | `kind` (`wrong_destination_requested` o `wrong_counter_reached`), `counterId`, `targetCounterId`; **solo en sesiones C09**, `provenance` y `operatorTurn` | Destino incorrecto pedido, o 3 s en una zona que no es la objetivo. En C09, `provenance` dice de dónde salió el destino confirmado con «Guíame»: `participant_choice` (lo eligió en la pantalla), `operator_route` (lo tramitó el operador siguiendo el guion, p. ej. petición clara de B) u `operator_route_after_deviation` (lo tramitó el operador **contra** el guion: la acción del participante se conserva, pero **no** debe leerse como si hubiera pedido ese destino de viva voz). `operatorTurn` es el turno de esa tramitación, o `null` |
 | `participant.robot_stop_requested` | — | «Detener» |
 | `participant.robot_resume_requested` | `after` (`manual_pause` o `follow_wait`) | «Reanudar», tras una pausa manual o tras una espera por distancia ya recuperada |
 | `participant.camera_changed` | `view` (`firstPerson` u `observeRobot`) | Tecla V o botón |
@@ -188,17 +188,19 @@ Convenciones:
 | `system.attempt_closed` | `attempt`, `outcome`, `taskId`, `lastGuideRequestedFor`, `timeOnTaskMs` (ms, simulación), `timeOnTaskRealMs` (ms, real), `errors`, `helps` | Cierre del intento |
 | `system.visibility_changed` | `hidden` | La pestaña del pasajero se oculta o vuelve |
 | `system.time_gap` | `realGapMs`, `simulatedMs`, `capped` | Hueco largo entre fotogramas (p. ej. reposo) |
-| `system.request_target_discrepancy` | `turn`, `requested`, `target`, `basis` | C09: el operador clasifica una petición clara de un destino distinto del de la tarea (p. ej. B con la tarea A). Se registra y **no se corrige** (`basis: operator_classification`) |
+| `system.request_target_discrepancy` | `turn`, `requested`, `target`, `basis` | C09: la **clasificación final** de un turno respondido es una petición clara de un destino distinto del de la tarea (p. ej. B con la tarea A). Se registra una vez por turno respondido, al presentar la respuesta, y **no se corrige** (`basis: final_classification_of_turn`). Una clasificación corregida antes de responder no cuenta; todas las revisiones quedan en `operator.request_classified` |
 | `operator.turn_started` | `turn`, `boundary` | C09: el operador marca el inicio de un turno del participante. `boundary: manual`: **marca manual, no un tiempo de habla detectado** |
 | `operator.turn_ended` | `turn`, `boundary`, `durationMs` (ms, simulación), `durationRealMs` (ms, real) | C09: marca manual del fin del turno |
 | `operator.request_transcribed` | `turn`, `text`, `origin`, `revision` | C09: transcripción manual de lo que el operador oyó (`origin: manual_transcription`). Cada guardado es una revisión. **Nunca se muestra al participante** |
 | `operator.request_classified` | `turn`, `category`, `destination`, `expectedResponseId`, `reclassified` | C09: clasificación de la petición (`clear_A`, `clear_B`, `ambiguous`, `out_of_catalogue`) y respuesta que prescribe el guion |
-| `operator.response_selected` | `turn`, `responseId`, `expectedResponseId`, `followsScript`, `category` | C09: **decisión del operador**. Solo respuestas del guion; `followsScript: false` si no es la prescrita |
+| `operator.response_selected` | `turn`, `responseId`, `expectedResponseId`, `followsScript`, `category`, `kind`, `text`, `destination`, `screen`, `decisionLatencyFromTurnEndMs` (ms, simulación), `decisionLatencyFromTurnEndRealMs` (ms, real) | C09: **decisión del operador y su aplicación** al estado de la pantalla, en el mismo instante dentro del simulador. Solo respuestas del guion; `followsScript: false` si no es la prescrita. `kind`: `route` (confirmación del destino), `clarification`, `screen_choice` (lista en pantalla), `information` (fuera del catálogo) o `redirect` (petición ajena a la tarea). La latencia va desde la marca manual del fin del turno hasta esta decisión; **no** hasta su aparición en pantalla |
 | `operator.error` | `turn`, `kind`, `expectedResponseId`, `chosenResponseId`, `category` | C09: equivocación del operador (`kind: script_deviation`). Separada de `participant.error` |
 | `operator.note` | `turn`, `text` | C09: nota libre del operador; no se muestra al participante |
 | `operator.command_rejected` | `op`, `reason`, `commandId`, `commandAttempt`, `commandTurn`, `currentAttempt`, `commandSessionId` | C09: orden del operador rechazada: `other_session`, `duplicate`, `other_attempt`, `stale_turn`, `turn_not_ended`, `not_classified`, `already_responded`, `guidance_already_requested`, etc. No cambia nada |
 | `operator.debrief_shown` | `scriptId`, `textStatus` | C09: el operador muestra la explicación final al participante, con el intento cerrado |
-| `robot.response_presented` | `turn`, `responseId`, `kind`, `text`, `destination`, `screen`, `latencyFromTurnEndMs` (ms, simulación), `latencyFromTurnEndRealMs` (ms, real) | C09: **respuesta efectivamente presentada** en la pantalla del robot. `kind: route` muestra la confirmación existente del destino; `clarification` o `information` muestran el texto. La latencia va desde la marca manual del fin del turno |
+| `robot.response_presented` | `turn`, `responseId`, `screen`, `confirmedBy`, `presentationLatencyFromDecisionMs` (ms, simulación), `presentationLatencyFromDecisionRealMs` (ms, real), `presentationLatencyFromTurnEndMs` (ms, simulación), `presentationLatencyFromTurnEndRealMs` (ms, real) | C09: **confirmación de que la respuesta está pintada** en el **panel del pasajero** (la pantalla HTML del robot, `confirmedBy: passenger_panel`; `test` en pruebas unitarias). La vista del pasajero la envía después del fotograma que pinta el panel con la pantalla y el texto esperados. **No demuestra que el participante la haya leído** y no mide la pantalla 3D del robot. Una por respuesta |
+| `robot.presentation_confirmation_rejected` | `turn`, `responseId`, `reason`, `confirmedBy` | C09: confirmación de pintado rechazada: `duplicate`, `nothing_pending`, `other_response` o `screen_changed`. No cambia nada |
+| `robot.presentation_unconfirmed` | `turn`, `responseId`, `reason` | C09: una respuesta aplicada quedó sin confirmación de pintado porque otra la sustituyó (`replaced`) o la pantalla cambió antes (`screen_changed`), p. ej. el participante pulsó un botón |
 
 ## 2. CSV
 Tres archivos por sesión (cuatro en sesiones C09: §2.5), separados por comas, codificación UTF-8, fin de línea CRLF (RFC 4180). Desde la vista del investigador: botones «CSV: eventos · poses · intentos». Para archivos JSON ya exportados, incluidos los `session@0.1`:
@@ -284,11 +286,18 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 | `blocks` | — | Bloqueos por proximidad del intento (transiciones a `blocked`) |
 | `blocked_ms` | ms (simulación) | Tiempo total bloqueado por proximidad; tampoco se descuenta del tiempo en tarea. Mismo tratamiento de los bloqueos abiertos que `follow_wait_ms` |
 | `wizard_turns` | — | C09: turnos marcados por el operador. `na` en sesiones guionizadas; `unknown` en archivos anteriores al bloque 9 (igual en las cinco columnas siguientes) |
-| `wizard_clarifications` | — | C09: aclaraciones presentadas (`robot.response_presented` con `kind: clarification`) |
-| `wizard_reformulations` | — | C09: turnos que siguen a una aclaración o a la información de fuera del catálogo (el participante reformula) |
+| `wizard_clarifications` | — | C09: respuestas aplicadas de tipo `clarification` (solo las dos aclaraciones del guion) |
+| `wizard_screen_choice_offers` | — | C09: veces que se ofreció elegir en la pantalla (`screen_choice`). **No es una aclaración** |
+| `wizard_out_of_catalogue_infos` | — | C09: respuestas `information` (destino fuera del catálogo) |
+| `wizard_off_task_redirects` | — | C09: respuestas `redirect` (petición ajena a la tarea). No son errores del participante |
+| `turns_after_clarification` | — | C09: turnos abiertos después de una respuesta que no fue una tramitación. **No demuestra que el participante reformulara** su petición: eso exige codificar lo dicho |
 | `operator_errors` | — | C09: `operator.error` del intento (equivocaciones del operador, separadas de `errors`, que son del participante) |
-| `request_discrepancies` | — | C09: peticiones claras de un destino distinto del de la tarea |
-| `operator_latency_median_real_ms` | ms (real) | C09: mediana de la latencia del operador, desde la marca manual del fin del turno hasta la respuesta presentada; vacío si no hubo respuestas |
+| `request_discrepancies` | — | C09: turnos respondidos cuya clasificación final es una petición clara de un destino distinto del de la tarea |
+| `errors_after_operator_deviation` | — | C09: de los `errors` del participante, los que siguieron a una tramitación del operador contra el guion (`provenance: operator_route_after_deviation`). No deben leerse como peticiones orales equivocadas |
+| `responses_applied` | — | C09: respuestas decididas y aplicadas al estado de la pantalla |
+| `responses_presented` | — | C09: de ellas, las que la vista del pasajero confirmó pintadas en su panel |
+| `decision_latency_median_real_ms` | ms (real) | C09: mediana, desde la marca manual del fin del turno hasta la **decisión/aplicación** del operador; vacío si no hubo respuestas |
+| `presentation_latency_median_real_ms` | ms (real) | C09: mediana, desde la marca manual del fin del turno hasta la **confirmación de pintado** en el panel del pasajero; vacío si ninguna se confirmó |
 
 ### 2.5 `…_turnos.csv` (una fila por turno C09; bloque 9)
 Solo en sesiones C09. Reconstruido de los eventos `operator.*` y `robot.response_presented`. Lleva las columnas comunes de §2.1.
@@ -301,15 +310,20 @@ Solo en sesiones C09. Reconstruido de los eventos `operator.*` y `robot.response
 | `turn_duration_real_ms` | ms (real) | Entre las dos marcas |
 | `transcript` | — | Última transcripción manual (`origin` del evento: `manual_transcription`) |
 | `transcript_revisions` | — | Veces que se guardó la transcripción |
-| `category` | — | Clasificación del operador |
+| `category` | — | Clasificación **final** del turno (la última; las anteriores están en los eventos) |
+| `classification_revisions` | — | Veces que el operador clasificó el turno |
 | `expected_response_id` | — | Respuesta que prescribe el guion |
 | `chosen_response_id` | — | Respuesta elegida por el operador |
 | `follows_script` | — | `true` si coinciden |
-| `presented_kind` | — | `route`, `clarification` o `information` |
-| `presented_text` | — | Texto presentado (vacío en `route`: se muestra la confirmación existente) |
-| `presented_destination` | — | Destino tramitado en `route` |
-| `presented_t_elapsed_ms` | ms (simulación) | Instante de la presentación |
-| `latency_from_turn_end_real_ms` | ms (real) | Latencia del operador |
+| `applied_kind` | — | `route`, `clarification`, `screen_choice`, `information` o `redirect` |
+| `applied_text` | — | Texto aplicado (vacío en `route`: se muestra la confirmación existente) |
+| `applied_destination` | — | Destino tramitado en `route` |
+| `decided_t_elapsed_ms` | ms (simulación) | Instante de la decisión/aplicación |
+| `decision_latency_from_turn_end_real_ms` | ms (real) | Desde la marca manual del fin del turno hasta la decisión |
+| `presented_confirmed` | — | `true` si la vista del pasajero confirmó el pintado |
+| `presented_confirmed_by` | — | `passenger_panel` (o `test`) |
+| `presented_t_elapsed_ms` | ms (simulación) | Instante de la confirmación de pintado |
+| `presentation_latency_from_turn_end_real_ms` | ms (real) | Desde la marca manual del fin del turno hasta la confirmación de pintado |
 
 ## 3. Compatibilidad con `session@0.1`
 | Aspecto | `session@0.1` | `session@0.2` |
@@ -358,9 +372,12 @@ La regla anterior de este bloque («intento del último evento con `t_elapsed` �
   - **Respuesta efectivamente presentada:** `robot.response_presented`.
   - Ninguno de los tres es un evento `participant.*`. Lo que el participante hace en la pantalla, como «Guíame», sigue siendo `participant.*`.
 - **Límites del turno:** los marca el operador a mano. Las duraciones y latencias se miden entre marcas manuales, **no** son tiempos de habla detectados.
-- **Latencia del operador:** reloj real, desde la marca de fin del turno hasta la presentación de la respuesta.
-- **Reformulación:** un turno que sigue a una aclaración o a la información de fuera del catálogo.
-- **Escalera de aclaraciones** (supuesto de protocolo, D-033): la n-ésima petición ambigua del intento recibe la n-ésima aclaración, y la última a partir de ahí. Se cuenta hasta que se tramita un destino; una petición fuera del catálogo no la reinicia.
+- **Dos tiempos distintos** (revisión de la PR #19):
+  - **Latencia de decisión:** desde la marca manual del fin del turno hasta que el operador decide y la respuesta se aplica al estado de la pantalla, dentro del simulador.
+  - **Latencia de presentación:** hasta que la **vista del pasajero confirma** que su panel (la pantalla HTML del robot) está pintado con esa respuesta, después del fotograma que lo pinta. Límites: no mide la pantalla 3D del robot y no demuestra que el participante la haya leído.
+- **Turnos posteriores a una aclaración:** turnos abiertos tras una respuesta que no fue una tramitación. Abrir un turno no demuestra una reformulación; «reformulación» queda reservada a una codificación de lo dicho.
+- **Ciclo de aclaración** (Work, 2026-12-10): la n-ésima petición ambigua del ciclo recibe el n-ésimo peldaño de la rama ambigua: dos aclaraciones y después la salida en pantalla, que se mantiene. El contador se conserva aunque se intercalen peticiones fuera del catálogo o ajenas a la tarea, y vuelve a 0 al tramitar un destino.
+- **Petición ajena a la tarea:** categoría `off_task` con la respuesta de redirección «Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?», registrada aparte. No es un error del participante.
 - **Errores del operador:** presentar una respuesta del guion distinta de la prescrita para su clasificación (`operator.error`, `script_deviation`). Se separan de los errores del participante.
 - **Órdenes rechazadas** (`operator.command_rejected`): las dirigidas a otra sesión, las repetidas (mismo identificador), las de otro intento o de un turno anterior, y las imposibles en ese momento.
 - **Datos de prueba:** las sesiones de pruebas automáticas llevan `meta.automatedTest = true` y `sessionType = demo`.

@@ -27,14 +27,17 @@ const script = wizardScriptSchema.parse(JSON.parse(readFileSync('src/data/wizard
 function wizardSession(): ExportedSession {
   const sim = new MissionSim(plan, ab, { sessionId: 'S-DICT-C09', condition: 'wizard-oral-request-written-response', automatedTest: true }, { ...DEFAULT_MISSION_PARAMS, control: { mode: 'wizard', channel: WIZARD_CHANNEL, scriptId: script.id } }, { wall: () => 'x', real: () => 0 }, undefined, script);
   sim.acceptTask('T-A');
-  const turn = (cat: 'clear_A' | 'clear_B' | 'ambiguous' | 'out_of_catalogue', response?: string) => {
+  const turn = (cat: 'clear_A' | 'clear_B' | 'ambiguous' | 'out_of_catalogue' | 'off_task', response?: string) => {
     const t = sim.wizardTurnStart(); if (!t.ok) throw new Error(t.reason);
     run(sim, 1); sim.wizardTurnEnd(t.turn); sim.wizardTranscribe(t.turn, `petición ${cat}`); sim.wizardClassify(t.turn, cat);
     sim.wizardRespond(t.turn, response ?? sim.snapshot().wizard!.expectedResponseId!); run(sim, 0.5);
   };
-  turn('out_of_catalogue'); turn('ambiguous'); turn('ambiguous', 'clarify_screen'); // a deviation from the script
-  sim.noteOperatorRejection('respond', 'duplicate', { commandId: 'c-1' }); sim.wizardNote('nota del operador');
-  turn('clear_B'); sim.openDestinations(); turn('clear_A');
+  turn('out_of_catalogue'); turn('off_task'); turn('ambiguous'); turn('ambiguous', 'offer_screen_choice'); // a deviation from the script
+  sim.noteOperatorRejection('respond', 'duplicate', { commandId: 'c-1' }); sim.wizardNote(sim.snapshot().wizard!.turn, 'nota del operador');
+  // presentation confirmed by the UI (here: the test), a duplicate confirmation, a response left unconfirmed
+  const aw = sim.snapshot().wizard!.awaitingPresentation!; sim.confirmResponsePresented(aw.turn, aw.responseId, 'test'); sim.confirmResponsePresented(aw.turn, aw.responseId, 'test');
+  turn('clear_B'); sim.openDestinations(); turn('clear_A', 'route_CK-B'); sim.requestGuide(); // error after an operator deviation
+  sim.resetAttempt(); sim.acceptTask('T-A'); turn('clear_A');
   sim.requestGuide(); for (let i = 0; i < 90 && sim.snapshot().robot.state !== 'arrived'; i++) run(sim, 1);
   const za = plan.waitZones.find((w) => w.counterId === 'CK-A')!.shape; if (za.kind !== 'circle') throw new Error();
   sim.passenger.position = { x: za.cx, y: za.cy }; run(sim, 3.5); sim.wizardDebrief();
@@ -75,7 +78,7 @@ function richSession(): ExportedSession {
   b7.stopRobot();
   const extra = b7.exportSession().events.filter((e) => /^robot\.(follow_|blocked|unblocked)/.test(e.type));
   const s = sim.exportSession();
-  const c09 = wizardSession().events.filter((e) => /^(operator\.|robot\.response_presented|system\.request_target_discrepancy)/.test(e.type));
+  const c09 = wizardSession().events.filter((e) => /^(operator\.|robot\.response_presented|robot\.presentation_|system\.request_target_discrepancy)/.test(e.type));
   return { ...s, events: [...s.events, ...blocked.exportSession().events.filter((e) => e.type === 'robot.no_route'), ...extra, ...c09] };
 }
 /** Leaf fields of the exported JSON (the dictionary documents leaves; `events[].data` is described per event type). */

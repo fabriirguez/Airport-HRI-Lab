@@ -82,6 +82,7 @@ export function OperatorApp() {
       {snap && w && <>
         <section className="operator-box" aria-labelledby="op-screen">
           <h2 id="op-screen">Lo que ve el participante en la pantalla del robot</h2>
+          {w.awaitingPresentation ? <p className="meta" data-testid="op-presentation" data-state="pending">Respuesta del turno {w.awaitingPresentation.turn} aplicada; la vista del pasajero aún no ha confirmado que esté en pantalla.</p> : w.responded ? <p className="meta" data-testid="op-presentation" data-state="confirmed">La vista del pasajero ha confirmado la respuesta del turno {w.turn} en su panel (no demuestra que la haya leído).</p> : null}
           <p data-testid="operator-sees"><b>{panel?.title || '—'}</b>{panel?.lines.length ? ` · ${panel.lines.map((l) => l.text).join(' · ')}` : ''}{panel?.buttons.length ? ` · botones: ${panel.buttons.map((b) => `«${b.label}»`).join(', ')}` : ''}</p>
         </section>
         <section className="operator-box" aria-labelledby="op-turn">

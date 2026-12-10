@@ -1,5 +1,5 @@
 // Passenger view: first-person 3D, robot screen (kiosk) and task card. No telemetry or moderator hints are shown here.
-import { useEffect, useMemo, useRef, useCallback, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useCallback, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { PLAN, CHECKIN, C09_SCRIPT, scenarioByKey } from '../../data/mission.ts';
@@ -247,7 +247,7 @@ export function TaskCard({ sim, scenario, taskId, participant, act, trap = true 
       {flight && <BoardingCard flight={flight} participant={participant} />}
       <h1 id="task-title">{instruction}</h1>
       {wizardCard}
-      <p>{keys ? 'Muévete con W/S o ↑/↓ y gira con A/D o ←/→.' : 'Muévete con ↑/↓ y gira con ←/→ (Mayús + ←/→ para un paso lateral).'} Usa la pantalla del robot cuando estés cerca.{flight ? (keys ? ' Pulsa F junto al panel de facturación para leerlo.' : ' Abre el panel de facturación con su botón para leerlo.') : ''}</p>
+      <p>{keys ? 'Muévete con W/S o ↑/↓ y gira con A/D o ←/→.' : 'Muévete con ↑/↓ y gira con ←/→ (Mayús + ←/→ para un paso lateral).'} {wizard ? 'Acércate al robot y pídele ayuda de viva voz: te responderá por escrito en su pantalla.' : 'Usa la pantalla del robot cuando estés cerca.'}{flight ? (keys ? ' Pulsa F junto al panel de facturación para leerlo.' : ' Abre el panel de facturación con su botón para leerlo.') : ''}</p>
       <button className="primary" autoFocus onClick={() => act(() => sim.acceptTask(taskId))}>Empezar</button>
     </div></div>
   );
@@ -385,6 +385,23 @@ export function PassengerApp() {
   const shortcutsOn = (snap?.input.singleKeyShortcuts ?? cfg.shortcuts) === 'on';
   const setShortcuts = (on: boolean) => { shortcutsRef.current = on; if (!on) for (const k of LETTER_KEYS) keys.current.delete(k); sim.setSingleKeyShortcuts(on); publish(true); };
   const taskOpen = snap?.attempt.status === 'not_started'; // the task card is a modal dialog: the rest is inert
+  // C09 (review of PR #19): the PASSENGER PANEL confirms that the operator's response is painted. After the DOM shows the
+  // expected screen (and the reply text), the confirmation is sent after the frame that paints it (double rAF). Once per
+  // response; the simulation refuses duplicates. It does not show that the participant read it; the 3D screen is not measured.
+  const confirming = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    const aw = snap?.wizard?.awaitingPresentation;
+    if (!aw) { confirming.current = null; return; }
+    const key = `${aw.turn}/${aw.responseId}`; if (confirming.current === key) return;
+    const el = document.querySelector('[data-testid="kiosk"]');
+    const reply = snap?.wizard?.reply;
+    if (!el || el.getAttribute('data-view') !== aw.screen || (reply && !(el.textContent ?? '').includes(reply.text))) return; // e.g. out of range: not painted yet
+    confirming.current = key;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (sim.snapshot().wizard?.awaitingPresentation?.responseId !== aw.responseId) return;
+      sim.confirmResponsePresented(aw.turn, aw.responseId, 'passenger_panel'); publish(true);
+    }));
+  }, [snap, sim, publish]);
   const toggleCamera = () => { const next = camera === 'firstPerson' ? 'observeRobot' : 'firstPerson'; useMissionUi.getState().setCamera(next); sim.logCamera(next); publish(true); };
   const toggleBoard = useCallback(() => { const next = !boardRef.current; boardRef.current = next; setBoard(next); sim.noteBoard(next); publish(true); }, [sim, publish]);
   const nearBoard = snap ? Math.hypot(snap.passenger.position.x - CHECKIN.config.board.position.x, snap.passenger.position.y - CHECKIN.config.board.position.y) <= CHECKIN.config.board.readableWithin : false;

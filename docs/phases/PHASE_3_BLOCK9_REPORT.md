@@ -1,12 +1,12 @@
 # Bloque 9 — Mago de Oz (C09; F3-1…F3-3; D-033)
 
-Fecha: 2026-12-10 · Estado: **entregado para auditoría de Work** · Rama `fase3/b9-mago-de-oz` desde `d25836e` (PR #18 fusionada) · PR independiente, abierta.
+Fecha: 2026-12-10 · Estado: **corregido tras la auditoría de Work sobre `58df637` (§9); entregado para nueva revisión** · Rama `fase3/b9-mago-de-oz` desde `d25836e` (PR #18 fusionada) · PR independiente, abierta.
 
 **Versiones.**
 - La referencia académica sigue siendo **`8a91a40`**.
 - La misión por defecto, guionizada por pantalla, no cambia: mismo comportamiento y mismos `params`, y por tanto mismos `paramsHash` y `effectiveHash` que antes del bloque.
 - El modo C09 solo existe si se pide con `?mode=wizard`.
-- `meta.appVersion` sigue siendo `0.3.0-b8`. El código se identifica por `meta.build.commit` (§7, pregunta 5).
+- `meta.appVersion` pasa a `0.4.0-b9` (aprobado por Work). El código se identifica por `meta.build.commit`.
 
 ## 1. Encargo y resultado
 | Punto (Work, 2026-12-10) | Resultado | Evidencia |
@@ -23,7 +23,7 @@ Fecha: 2026-12-10 · Estado: **entregado para auditoría de Work** · Rama `fase
 | Modo, canal y guion en la identidad de la configuración; JSON, CSV y diccionario actualizados con compatibilidad | Hecho | `params.control`, `meta.config.wizardScript*`, `meta.conditions.control/channel`; `…_turnos.csv`; `docs/DATA_DICTIONARY.md` §1, §2.5, §3 y §5 |
 | Comprobar las cuatro ramas, la confirmación, el aislamiento y las exportaciones | Hecho | §6 |
 | Capturas de las dos vistas, sesión de prueba exportada | Hecho | §5; `docs/samples/c09/` |
-| Explicación final al participante (C09) | Hecho, **texto propuesto** | La muestra el operador con el intento cerrado (§7, pregunta 1) |
+| Explicación final al participante (C09) | Hecho, texto aprobado por Work (§9) | La muestra el operador con el intento cerrado |
 | Datos de pruebas automáticas identificados como pruebas | Hecho | `?test=automated` → `meta.automatedTest = true`, `sessionType = demo`; participante `PRUEBA-AUTOMATICA` |
 
 ## 2. Guion y ramas
@@ -35,11 +35,12 @@ Fecha: 2026-12-10 · Estado: **entregado para auditoría de Work** · Rama `fase
 | Petición clara de B | Tramitar B, sin corregir hacia A | Confirmación de B. Se registra `system.request_target_discrepancy` (B pedido, A en la tarea). Si el participante pulsa «Guíame», el error de destino es suyo (`participant.error`), como en la misión por defecto |
 | Ambigua (1.ª) | «¿A qué mostrador quieres ir?» | Texto, sin botones |
 | Ambigua (2.ª) | «Dime la letra de tu mostrador» | Texto, sin botones |
-| Ambigua (3.ª y siguientes) | «Puedes elegir tu mostrador en la pantalla» | Texto y lista «Mostrador A» / «Mostrador B». El participante elige tocando: flujo existente |
+| Ambigua (3.ª y siguientes) | **Salida en pantalla** «Puedes elegir tu mostrador en la pantalla» | Texto y lista «Mostrador A» / «Mostrador B». El participante elige tocando: flujo existente. No cuenta como aclaración (§9.5) |
 | Fuera del catálogo | «En esta prueba puedo acompañarte al mostrador A o al B. ¿A cuál quieres ir?» | Texto; después siguen las ramas |
+| Ajena a la tarea (no pide un mostrador) | «Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?» | Texto, registrado aparte. No es un error del participante (§9) |
 
-- **Escalera de aclaraciones:** se cuenta por intento hasta que se tramita un destino. Una petición fuera del catálogo intercalada no la reinicia. Es un supuesto de protocolo (D-033, §7, pregunta 3).
-- **Bienvenida C09:** el título de siempre («Hola. Puedo acompañarte a tu mostrador.») **sin el botón «Pedir ayuda»**, porque la petición es oral. La pantalla 3D del robot tampoco lo muestra.
+- **Ciclo de aclaración** (Work): dos aclaraciones y después la salida en pantalla, que se mantiene. El contador se conserva aunque se intercalen peticiones fuera del catálogo o ajenas a la tarea, y vuelve a 0 al tramitar un destino.
+- **Bienvenida C09:** el título de siempre («Hola. Puedo acompañarte a tu mostrador.») **sin el botón «Pedir ayuda»**, porque la petición es oral. La pantalla 3D del robot tampoco lo muestra, y su etiqueta impresa dice «Pide ayuda hablando» solo en C09. La tarjeta inicial pide acercarse y hablar; no invita a tocar la pantalla.
 
 ## 3. Operador, registro y datos
 **Pasos en la vista del operador:**
@@ -56,22 +57,23 @@ La vista muestra también lo que ve el participante en la pantalla del robot y e
 |---|---|---|
 | Petición transcrita a mano | `operator.request_transcribed` (`origin: manual_transcription`, revisiones) | `operator` |
 | Decisión del operador | `operator.request_classified`, `operator.response_selected` (respuesta prescrita, elegida y si sigue el guion) | `operator` |
-| Respuesta efectivamente presentada | `robot.response_presented` (texto o destino, pantalla, latencia desde el fin del turno en reloj real y de simulación) | `robot` |
+| Decisión aplicada a la pantalla | `operator.response_selected` lleva también qué se aplica (`kind`, texto o destino, pantalla) y la latencia **hasta la decisión** | `operator` |
+| Respuesta confirmada en pantalla | `robot.response_presented`: la **vista del pasajero** confirma que su panel está pintado con la respuesta, con la latencia hasta esa confirmación (§9.3) | `robot` |
 | Turnos | `operator.turn_started` / `turn_ended` (`boundary: manual`) | `operator` |
 | Errores del operador | `operator.error` (`script_deviation`) | `operator` |
 | Órdenes rechazadas | `operator.command_rejected` | `operator` |
 | Notas y explicación final | `operator.note`, `operator.debrief_shown` | `operator` |
 | Acciones del participante en la pantalla | `participant.guide_requested`, `participant.destination_selected`… | `participant` |
 
-**Resumen por intento** (CSV de intentos): turnos, aclaraciones, reformulaciones (turnos que siguen a una aclaración o a la información de fuera del catálogo), errores del operador, discrepancias y mediana de la latencia del operador. Valen `na` en sesiones guionizadas y `unknown` en archivos anteriores.
+**Resumen por intento** (CSV de intentos): turnos, aclaraciones, salidas en pantalla, informaciones de fuera del catálogo, redirecciones de peticiones ajenas, turnos posteriores a una aclaración, errores del operador, discrepancias, errores del participante posteriores a una desviación del operador, respuestas aplicadas y confirmadas, y las medianas de las dos latencias. Valen `na` en sesiones guionizadas y `unknown` en archivos anteriores.
 
-**Tabla nueva `…_turnos.csv`:** una fila por turno con marcas, transcripción, clasificación, respuesta prescrita, elegida y presentada, y latencia.
+**Tabla nueva `…_turnos.csv`:** una fila por turno con marcas, transcripción, clasificación final y sus revisiones, respuesta prescrita y elegida, lo aplicado, si el pintado se confirmó y las dos latencias.
 
 ## 4. Aislamiento
 Cada orden lleva sesión, intento, turno e identificador único. La simulación del pasajero rechaza y registra:
 - la orden para **otra sesión**, también la de una pestaña de pasajero recargada;
 - el **identificador repetido**: la orden se aplica una sola vez;
-- la orden para **otro intento**, por ejemplo tras «Reiniciar intento», o para un **turno anterior**;
+- la orden para **otro intento**, por ejemplo tras «Reiniciar intento», o para un **turno anterior**, incluidas las notas (§9.1);
 - el **paso imposible** en ese momento: responder sin marcar el fin del turno o sin clasificar, responder dos veces, tramitar después de «Guíame» o mostrar la explicación con el intento abierto.
 
 La vista del operador se vincula a la sesión del pasajero con la misma regla que la del investigador.
@@ -91,7 +93,7 @@ La vista del operador se vincula a la sesión del pasajero con la misma regla qu
 
 **Catálogo:** fichas ST-24…ST-31, con capturas `st-24.png`…`st-31.png` en el modo de inspección.
 
-**Sesión de prueba** (`docs/samples/c09/`): JSON y los cuatro CSV de una sesión completa generada por la E2E. El recorrido es fuera del catálogo, dos aclaraciones, A, «Guíame», éxito y explicación final. Está marcada como prueba automática (`LEEME.md`).
+**Sesión de prueba** (`docs/samples/c09/`): JSON y los cuatro CSV de una sesión completa generada por la E2E. El recorrido es petición ajena a la tarea, fuera del catálogo, dos aclaraciones, A, «Guíame», éxito y explicación final. Está marcada como prueba automática (`LEEME.md`).
 
 ## 6. Pruebas
 **Commit medido:** `58df637` (árbol limpio).
@@ -125,17 +127,64 @@ La vista del operador se vincula a la sesión del pasajero con la misma regla qu
 - cierre `success_independent` sin errores; cuatro turnos en `…_turnos.csv`.
 
 ## 7. Preguntas para Work
-1. **Texto de la explicación final** (propuesto): «Gracias por tu participación. En esta prueba, una persona del equipo escuchaba lo que le decías al robot y elegía su respuesta entre frases preparadas de antemano. El robot no entendía la voz por sí mismo ni usaba inteligencia artificial. Si tienes alguna pregunta, puedes hacerla ahora.» ¿Se aprueba o se sustituye?
-2. **Bienvenida sin «Pedir ayuda» en C09:** ¿correcta? La pantalla conserva el saludo. La etiqueta impresa «PEDIR AYUDA» bajo el asidero del robot B sigue visible en la escena 3D, aunque no es interactiva.
-3. **Escalera de aclaraciones:** ¿se cuenta por intento sin reiniciar con una petición fuera del catálogo, como ahora, o se reinicia?
-4. **Peticiones que no encajan en ninguna categoría** (por ejemplo, una pregunta sobre otra cosa): el operador puede anotarlas y cerrar el turno sin respuesta, pero el guion no tiene una respuesta para ellas. ¿Se añade una?
-5. **Etiqueta de versión:** ¿se cambia `appVersion` (por ejemplo, a `0.4.0-b9`)?
+Las cinco de la entrega anterior quedaron resueltas en la auditoría (§9). No hay preguntas nuevas.
 
 ## 8. Límites
 - **La voz es simulada:** no hay audio, grabación ni reconocimiento. La transcripción es la del operador y puede contener sus errores.
 - **Los límites del turno los marca el operador a mano:** sus duraciones y la latencia dependen de su reacción, no son tiempos de habla.
-- La latencia se mide en reloj real desde la marca de fin del turno hasta que la respuesta se presenta. Incluye el tiempo que tarda la orden en llegar por el canal local, del orden de milisegundos.
+- Hay dos latencias en reloj real desde la marca de fin del turno: hasta la decisión del operador, que incluye el viaje de la orden por el canal local, y hasta la confirmación de pintado del panel del pasajero. Ninguna demuestra que el participante haya leído la respuesta, y la pantalla 3D del robot no se mide.
 - **El operador debe estar en la misma sala** y su ventana no debe verla el participante. El simulador no lo garantiza: es una condición del protocolo.
 - El modo C09 solo cubre la misión A/B con la tarea T-A. Facturación, seguimiento adaptativo y colisiones quedan fuera, como pidió Work.
 - La explicación final se muestra en la pantalla. La explicación oral del moderador queda fuera del simulador.
 - No hay reproducción de sesiones ni acabado visual final: corresponden al bloque siguiente.
+
+## 9. Correcciones tras la auditoría de Work sobre `58df637`
+Los cuatro fallos de datos se reprodujeron antes de corregirlos, en una prueba temporal sobre `58df637`:
+
+| Fallo | Reproducción |
+|---|---|
+| Nota atrasada | Turno 1 terminado, turno 2 abierto, nota dirigida al turno 1: aceptada y guardada en el turno 2 |
+| Dos peticiones claras de B | Una sola discrepancia |
+| B corregida a A antes de responder | Una discrepancia contada |
+| Decisión y presentación | Mismo `t_real` en `operator.response_selected` y `robot.response_presented` |
+| A pedida, B tramitada por error, «Guíame» | Error del operador y error del participante sin distinguir |
+
+### 9.1 Nota en el turno equivocado
+- La nota lleva su turno (0 antes del primero). La orden atrasada para un turno anterior se rechaza con `stale_turn` y queda en `operator.command_rejected`.
+- **Regresiones:** unitaria (la nota atrasada no se guarda y ninguna nota cambia de turno; nota antes del primer turno) y E2E con una orden atrasada enviada por el canal.
+
+### 9.2 Discrepancias por turno y por clasificación final
+- La discrepancia se decide al responder el turno, con la **clasificación final** (la última), y se registra una vez por turno respondido (`basis: final_classification_of_turn`).
+- Todas las revisiones quedan en `operator.request_classified` (`reclassified`), y la tabla de turnos lleva `classification_revisions`.
+- **Regresiones:** dos turnos B → dos discrepancias; B corregida a A → ninguna, con las dos revisiones en el historial; A corregida a B → una.
+
+### 9.3 Decisión y presentación separadas
+- `operator.response_selected` registra la **decisión y su aplicación** al estado de la pantalla, en el mismo instante dentro del simulador, con `decisionLatencyFromTurnEnd*`.
+- `robot.response_presented` lo emite ahora la **vista del pasajero**: cuando el DOM de su panel (`data-testid="kiosk"`, la pantalla HTML del robot) muestra la pantalla esperada y el texto de la respuesta, envía la confirmación después del fotograma que la pinta (doble `requestAnimationFrame`). Lleva `confirmedBy: passenger_panel` y las latencias desde la decisión y desde el fin del turno.
+- **Qué pantalla confirma:** el panel del pasajero. **Límites:** no se mide la pantalla 3D del robot, que se actualiza en el mismo fotograma pero no se comprueba; y la confirmación no demuestra que el participante haya leído la respuesta.
+- Una respuesta se confirma una sola vez. Los duplicados, las confirmaciones de otra respuesta y las posteriores a un cambio de pantalla se rechazan y registran (`robot.presentation_confirmation_rejected`). Una respuesta sustituida por otra, o cuya pantalla cambió antes de confirmarse, queda como `robot.presentation_unconfirmed`.
+- El resumen separa `decision_latency_median_real_ms` y `presentation_latency_median_real_ms`, y cuenta `responses_applied` y `responses_presented`.
+- **Regresiones:** unitarias con actualización retrasada (la confirmación llega 300 ms de simulación después y conserva su tiempo), duplicados y respuestas sin confirmar; E2E con el participante fuera de alcance: la respuesta se decide, queda pendiente y se confirma una sola vez cuando el participante vuelve y el panel la pinta, con más de un segundo de diferencia entre decisión y presentación.
+- En la sesión de muestra, las cinco respuestas llevan su decisión y su confirmación posterior, sin rechazos.
+
+### 9.4 Procedencia del error del participante
+- En C09, `participant.error` lleva `provenance`: `participant_choice`, `operator_route` u `operator_route_after_deviation`, y `operatorTurn`.
+- La acción de confirmar B se conserva como acción del participante. Con `operator_route_after_deviation` no se registra discrepancia, porque el participante no pidió B, y el resumen la cuenta en `errors_after_operator_deviation`.
+- La misión guionizada no añade estas claves.
+- **Regresiones:** los tres casos de procedencia y la forma de los datos de la misión guionizada.
+
+### 9.5 Nombres y recuentos
+- La salida en pantalla pasa a ser `kind: screen_choice` (`offer_screen_choice`) y se cuenta en `wizard_screen_choice_offers`, no como aclaración.
+- `turns_after_clarification` sustituye a «reformulaciones»: turnos abiertos tras una respuesta que no fue una tramitación. El diccionario advierte de que no demuestra una reformulación.
+- Se cuentan aparte las informaciones de fuera del catálogo y las redirecciones de peticiones ajenas.
+
+### 9.6 Decisiones de Work aplicadas
+- **Explicación final:** texto aprobado, con la retirada de datos. Guion `c09-v2`; el hash del guion cambia y con él la identidad de las sesiones C09.
+- **Bienvenida sin botón:** aceptada. Etiqueta impresa del robot B «Pide ayuda hablando» solo en C09 (prueba unitaria) y tarjeta inicial sin invitación a tocar la pantalla (prueba E2E).
+- **Ciclo de aclaración:** se conserva con peticiones fuera del catálogo o ajenas intercaladas y se reinicia al tramitar un destino. Documentado así en D-033 y en el diccionario.
+- **Peticiones ajenas a la tarea:** categoría `off_task` y respuesta `redirect_to_task`, registrada aparte; ni sin respuesta ni error del participante. Ficha ST-32 del catálogo.
+- **Versión:** `0.4.0-b9`.
+
+### 9.7 Pruebas de esta ronda
+<<R9>>
+

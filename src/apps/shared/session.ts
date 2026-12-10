@@ -61,7 +61,7 @@ export function applyWizardCommand(sim: MissionSim, m: WizardMsg): { status: 'ap
     : m.op === 'transcribe' ? sim.wizardTranscribe(t, m.text ?? '')
     : m.op === 'classify' ? sim.wizardClassify(t, m.category as never)
     : m.op === 'respond' ? sim.wizardRespond(t, m.responseId ?? '')
-    : m.op === 'note' ? sim.wizardNote(m.text ?? '')
+    : m.op === 'note' ? sim.wizardNote(t, m.text ?? '')
     : sim.wizardDebrief();
   return r.ok ? { status: 'applied' } : reject(r.reason ?? 'refused');
 }

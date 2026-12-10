@@ -19,7 +19,7 @@ import { RobotController, DEFAULT_ROBOT_MOTION, type RobotMotionParams } from '.
 import { PassengerController, DEFAULT_PASSENGER, type PassengerInput, type PassengerParams } from '../passenger/passengerController.ts';
 import { WIZARD_CHANNEL, expectedResponse, responseById, type WizardScript, type RequestCategory } from '../wizard/script.ts';
 
-export const APP_VERSION = '0.3.0-b8'; // human label only (approved by Work for block 8); the code is identified by meta.build (block 6)
+export const APP_VERSION = '0.4.0-b9'; // human label only (approved by Work for block 9); the code is identified by meta.build (block 6)
 export const SESSION_SCHEMA = 'airport-hri-lab/session@0.2' as const;
 export type SessionType = 'demo' | 'pilot' | 'study';
 export type AttemptStatus = 'not_started' | 'open' | 'closed';
@@ -134,6 +134,8 @@ export interface WizardSnapshot {
   scriptId: string; turn: number; turnOpen: boolean; transcript: string | null; category: RequestCategory | null;
   expectedResponseId: string | null; responded: boolean; ambiguousSoFar: number;
   reply: { responseId: string; text: string; screen: 'choose' | null } | null; debrief: boolean;
+  /** response applied to the kiosk state whose painting the passenger view has not confirmed yet */
+  awaitingPresentation: { turn: number; responseId: string; screen: KioskScreen } | null;
 }
 export interface ArrivalState {
   robotArrived: boolean;
@@ -249,6 +251,7 @@ export class MissionSim {
     if (!this.destinations.some((d) => d.counterId === counterId)) throw new Error(`${counterId} is not a selectable destination`);
     const correct = counterId === this.attemptState.targetCounterId;
     this.attemptState = { ...this.attemptState, selectedCounterId: counterId };
+    this.wiz.selection = null; // C09: the participant chose on screen; a previous operator routing no longer applies
     this.log.push(this.tMs, 'participant', 'participant.destination_selected', { counterId, correct });
     this.setKiosk('confirm');
     return true;
@@ -261,7 +264,11 @@ export class MissionSim {
     this.log.push(this.tMs, 'participant', 'participant.guide_requested', { counterId });
     if (counterId !== this.attemptState.targetCounterId) {
       this.attemptState = { ...this.attemptState, errors: this.attemptState.errors + 1 };
-      this.log.push(this.tMs, 'participant', 'participant.error', { kind: 'wrong_destination_requested', counterId, targetCounterId: this.attemptState.targetCounterId });
+      // C09 (review of PR #19): the observed action is kept, with its provenance — the destination was chosen by the
+      // participant on screen, routed by the operator following the script, or routed by the operator against it
+      const sel = this.script ? this.wiz.selection : null;
+      const provenance = !this.script ? {} : { provenance: sel?.destination === counterId ? (sel.deviation ? 'operator_route_after_deviation' : 'operator_route') : 'participant_choice', operatorTurn: sel?.destination === counterId ? sel.turn : null };
+      this.log.push(this.tMs, 'participant', 'participant.error', { kind: 'wrong_destination_requested', counterId, targetCounterId: this.attemptState.targetCounterId, ...provenance });
     }
     if (!path) { this.log.push(this.tMs, 'robot', 'robot.no_route', { counterId }); return false; }
     this.attemptState = { ...this.attemptState, guideRequestedFor: counterId, guideRequestedAt: this.tMs };
@@ -386,12 +393,10 @@ export class MissionSim {
     const changed = w.category !== null && w.category !== category;
     w.category = category;
     const destination = this.script!.categories.find((c) => c.id === category)!.destination ?? null;
+    // every revision is kept (`reclassified`); the discrepancy with the task is decided by the FINAL classification of the
+    // turn, i.e. the one in force when the turn is answered (review of PR #19: a correction before answering is not a
+    // confirmed wrong request of the participant)
     this.log.push(this.tMs, 'operator', 'operator.request_classified', { turn, category, destination, expectedResponseId: expectedResponse(this.script!, category, w.ambiguous), reclassified: changed });
-    // a clear request for a destination other than the task's: recorded as a discrepancy, NOT corrected (Work, C09 script)
-    if (destination && destination !== this.attemptState.targetCounterId && !w.discrepancyLogged) {
-      w.discrepancyLogged = true;
-      this.log.push(this.tMs, 'system', 'system.request_target_discrepancy', { turn, requested: destination, target: this.attemptState.targetCounterId, basis: 'operator_classification' });
-    }
     return { ok: true };
   }
   /** Presents a response of the closed script. A response other than the one the script prescribes is presented (the
@@ -409,28 +414,57 @@ export class MissionSim {
     const expected = expectedResponse(script, w.category, w.ambiguous), follows = responseId === expected;
     const real = this.log.realNow();
     w.responded = true; w.expectedAtDecision = expected;
-    this.log.push(this.tMs, 'operator', 'operator.response_selected', { turn, responseId, expectedResponseId: expected, followsScript: follows, category: w.category }, real);
+    // final classification of this turn: a clear request for a destination other than the task's is a discrepancy with
+    // the task, recorded (not corrected) once per answered turn
+    const finalDest = script.categories.find((c) => c.id === w.category)?.destination ?? null;
+    if (finalDest && finalDest !== this.attemptState.targetCounterId) this.log.push(this.tMs, 'system', 'system.request_target_discrepancy', { turn, requested: finalDest, target: this.attemptState.targetCounterId, basis: 'final_classification_of_turn' });
+    // a previous response not yet confirmed on screen: it stays unconfirmed (recorded), this one replaces it
+    if (w.awaiting) { this.log.push(this.tMs, 'robot', 'robot.presentation_unconfirmed', { turn: w.awaiting.turn, responseId: w.awaiting.responseId, reason: 'replaced' }); w.awaiting = null; }
+    if (this.robotState === 'idle') this.setRobotState('interact');
+    const screen = r.kind === 'route' ? 'confirm' : r.screen === 'choose' ? 'choose' : 'wizard_reply';
+    const decision = { turn, responseId, expectedResponseId: expected, followsScript: follows, category: w.category, kind: r.kind, destination: r.destination ?? null, text: r.text?.['es'] ?? null, screen, decisionLatencyFromTurnEndMs: Math.round(this.tMs - (w.endedAt ?? this.tMs)), decisionLatencyFromTurnEndRealMs: Math.round(real - (w.endedAtReal ?? real)) };
+    // DECISION of the operator and its application to the kiosk state (same instant, inside the simulation). The
+    // presentation on screen is confirmed separately by the passenger view (`confirmResponsePresented`).
+    this.log.push(this.tMs, 'operator', 'operator.response_selected', decision, real);
     if (!follows) this.log.push(this.tMs, 'operator', 'operator.error', { turn, kind: 'script_deviation', expectedResponseId: expected, chosenResponseId: responseId, category: w.category });
     if (w.category === 'ambiguous') w.ambiguous += 1;
-    if (this.robotState === 'idle') this.setRobotState('interact');
-    const latency = { latencyFromTurnEndMs: Math.round(this.tMs - (w.endedAt ?? this.tMs)), latencyFromTurnEndRealMs: Math.round(real - (w.endedAtReal ?? real)) };
     if (r.kind === 'route') {
       this.attemptState = { ...this.attemptState, selectedCounterId: r.destination! };
       this.setKiosk('confirm');
-      w.ambiguous = 0; // a destination was presented: a new request starts a new ladder
-      this.log.push(this.tMs, 'robot', 'robot.response_presented', { turn, responseId, kind: r.kind, destination: r.destination, screen: 'confirm', ...latency }, real);
+      w.selection = { destination: r.destination!, turn, deviation: !follows };
+      w.ambiguous = 0; // a destination was routed: the clarification cycle ends
     } else {
-      const text = r.text!['es'] ?? '';
-      this.setKiosk(r.screen === 'choose' ? 'choose' : 'wizard_reply');
-      this.wiz.reply = { responseId, text, screen: r.screen ?? null };
-      this.log.push(this.tMs, 'robot', 'robot.response_presented', { turn, responseId, kind: r.kind, text, screen: r.screen ?? 'reply', ...latency }, real);
+      this.setKiosk(screen);
+      this.wiz.reply = { responseId, text: r.text!['es'] ?? '', screen: r.screen ?? null };
     }
+    w.awaiting = { turn, responseId, screen, decidedAt: this.tMs, decidedAtReal: real, turnEndedAt: w.endedAt ?? this.tMs, turnEndedAtReal: w.endedAtReal ?? real };
     return { ok: true };
   }
-  wizardNote(text: string): { ok: boolean; reason?: string } {
+  /** The passenger view confirms that the response of the turn is painted on the PASSENGER PANEL (the HTML robot screen;
+   *  not the 3D screen, which is not measured, and not that the participant read it). Once per response; a duplicate, a
+   *  confirmation for another response or one after the screen moved on is refused and recorded. */
+  confirmResponsePresented(turn: number, responseId: string, confirmedBy: 'passenger_panel' | 'test' = 'passenger_panel'): { ok: boolean; reason?: string } {
     if (!this.script) return { ok: false, reason: 'not_wizard_session' };
+    const a = this.wiz.awaiting;
+    const reject = (reason: string) => { this.log.push(this.tMs, 'robot', 'robot.presentation_confirmation_rejected', { turn, responseId, reason, confirmedBy }); return { ok: false, reason }; };
+    if (!a) return reject(this.wiz.confirmed.has(`${turn}/${responseId}`) ? 'duplicate' : 'nothing_pending');
+    if (a.turn !== turn || a.responseId !== responseId) return reject('other_response');
+    if (this.kiosk !== a.screen) return reject('screen_changed');
+    const real = this.log.realNow();
+    this.wiz.awaiting = null; this.wiz.confirmed.add(`${turn}/${responseId}`);
+    this.log.push(this.tMs, 'robot', 'robot.response_presented', {
+      turn, responseId, screen: a.screen, confirmedBy,
+      presentationLatencyFromDecisionMs: Math.round(this.tMs - a.decidedAt), presentationLatencyFromDecisionRealMs: Math.round(real - a.decidedAtReal),
+      presentationLatencyFromTurnEndMs: Math.round(this.tMs - a.turnEndedAt), presentationLatencyFromTurnEndRealMs: Math.round(real - a.turnEndedAtReal),
+    }, real);
+    return { ok: true };
+  }
+  /** A note is addressed to a turn (0 = before the first turn); a late note for an earlier turn is refused (review of PR #19). */
+  wizardNote(turn: number, text: string): { ok: boolean; reason?: string } {
+    if (!this.script) return { ok: false, reason: 'not_wizard_session' };
+    if (turn !== this.wiz.turn) return { ok: false, reason: 'stale_turn' };
     const t = text.trim(); if (!t) return { ok: false, reason: 'empty_text' };
-    this.log.push(this.tMs, 'operator', 'operator.note', { turn: this.wiz.turn, text: t });
+    this.log.push(this.tMs, 'operator', 'operator.note', { turn, text: t });
     return { ok: true };
   }
   /** The final explanation of C09 (debriefing): only once the attempt is closed. */
@@ -584,6 +618,7 @@ export class MissionSim {
         // once answered, the response the script prescribed AT THE DECISION (the ladder has moved on since)
         expectedResponseId: this.wiz.responded ? this.wiz.expectedAtDecision : this.wiz.category ? expectedResponse(this.script, this.wiz.category, this.wiz.ambiguous) : null,
         responded: this.wiz.responded, ambiguousSoFar: this.wiz.ambiguous, reply: this.wiz.reply, debrief: this.wiz.debrief,
+        awaitingPresentation: this.wiz.awaiting ? { turn: this.wiz.awaiting.turn, responseId: this.wiz.awaiting.responseId, screen: this.wiz.awaiting.screen } : null,
       } : null,
     };
   }
@@ -619,7 +654,12 @@ export class MissionSim {
   private freshAttempt(n: number): AttemptState {
     return { attempt: n, status: 'not_started', taskId: null, targetCounterId: null, acceptedAt: null, closedAt: null, acceptedAtReal: null, closedAtReal: null, outcome: null, selectedCounterId: null, guideRequestedFor: null, guideRequestedAt: null, helps: 0, errors: 0 };
   }
-  private setKiosk(k: KioskScreen): void { this.wiz.reply = null; if (k !== this.kiosk) { this.kiosk = k; this.log.push(this.tMs, 'robot', 'robot.screen_changed', { screen: k }); } } // any change of screen ends a presented reply
+  private setKiosk(k: KioskScreen): void {
+    this.wiz.reply = null; // any change of screen ends a presented reply
+    if (k === this.kiosk) return;
+    if (this.wiz.awaiting && this.wiz.awaiting.screen === this.kiosk) { this.log.push(this.tMs, 'robot', 'robot.presentation_unconfirmed', { turn: this.wiz.awaiting.turn, responseId: this.wiz.awaiting.responseId, reason: 'screen_changed' }); this.wiz.awaiting = null; }
+    this.kiosk = k; this.log.push(this.tMs, 'robot', 'robot.screen_changed', { screen: k });
+  }
   private setRobotState(s: RobotState): void { if (s !== this.robotState) { const from = this.robotState; this.robotState = s; this.log.push(this.tMs, 'robot', 'robot.state_changed', { from, to: s }); } }
   /** Destination whose wait zone contains p. Several destinations may share one physical zone (two flights of the same
    *  block): the task target is preferred, then the last requested destination, then the first match. */
@@ -656,7 +696,12 @@ function freshWizard() {
   return {
     turn: 0, open: false, startedAt: 0, startedAtReal: 0, endedAt: null as number | null, endedAtReal: null as number | null,
     transcript: null as string | null, category: null as RequestCategory | null, responded: false, expectedAtDecision: null as string | null, revisions: 0,
-    ambiguous: 0, discrepancyLogged: false, reply: null as WizardSnapshot['reply'], debrief: false,
+    ambiguous: 0, reply: null as WizardSnapshot['reply'], debrief: false,
+    /** destination routed by the operator and still the current selection; `deviation` = routed against the script */
+    selection: null as { destination: string; turn: number; deviation: boolean } | null,
+    /** response applied to the kiosk and not yet confirmed as painted by the passenger view */
+    awaiting: null as { turn: number; responseId: string; screen: KioskScreen; decidedAt: number; decidedAtReal: number; turnEndedAt: number; turnEndedAtReal: number } | null,
+    confirmed: new Set<string>(),
   };
 }
 /** Why a configuration cannot run in C09 mode (null = valid): A/B mission, task T-A, fixed guiding, no collisions (Work). */
