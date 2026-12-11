@@ -4,7 +4,7 @@
   "momentos": [
     {
       "momento": "bienvenida",
-      "t_ms": 6950,
+      "t_ms": 13600,
       "pantalla": {
         "original": "welcome",
         "reconstruida": "welcome"
@@ -27,9 +27,9 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
+          "acceptedAt": 13300,
           "closedAt": null,
-          "acceptedAtReal": 7283,
+          "acceptedAtReal": 13696,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": null,
@@ -43,9 +43,9 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
+          "acceptedAt": 13300,
           "closedAt": null,
-          "acceptedAtReal": 7283,
+          "acceptedAtReal": 13696,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": null,
@@ -59,11 +59,11 @@
         "robot": 0,
         "pasajero": 0
       },
-      "fidelidad_poses": "interpolated"
+      "fidelidad_poses": "exact"
     },
     {
       "momento": "elegir",
-      "t_ms": 7300,
+      "t_ms": 13850,
       "pantalla": {
         "original": "choose",
         "reconstruida": "choose"
@@ -86,9 +86,9 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
+          "acceptedAt": 13300,
           "closedAt": null,
-          "acceptedAtReal": 7283,
+          "acceptedAtReal": 13696,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": null,
@@ -102,9 +102,9 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
+          "acceptedAt": 13300,
           "closedAt": null,
-          "acceptedAtReal": 7283,
+          "acceptedAtReal": 13696,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": null,
@@ -122,7 +122,7 @@
     },
     {
       "momento": "confirmar",
-      "t_ms": 7600,
+      "t_ms": 14200,
       "pantalla": {
         "original": "confirm",
         "reconstruida": "confirm"
@@ -145,9 +145,9 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
+          "acceptedAt": 13300,
           "closedAt": null,
-          "acceptedAtReal": 7283,
+          "acceptedAtReal": 13696,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
@@ -161,9 +161,9 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
+          "acceptedAt": 13300,
           "closedAt": null,
-          "acceptedAtReal": 7283,
+          "acceptedAtReal": 13696,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
@@ -181,7 +181,7 @@
     },
     {
       "momento": "guiando",
-      "t_ms": 9100,
+      "t_ms": 15800,
       "pantalla": {
         "original": "guiding",
         "reconstruida": "guiding"
@@ -204,14 +204,14 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
+          "acceptedAt": 13300,
           "closedAt": null,
-          "acceptedAtReal": 7283,
+          "acceptedAtReal": 13696,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 8050,
+          "guideRequestedAt": 14550,
           "helps": 0,
           "errors": 0
         },
@@ -220,27 +220,27 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
+          "acceptedAt": 13300,
           "closedAt": null,
-          "acceptedAtReal": 7283,
+          "acceptedAtReal": 13696,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 8050,
+          "guideRequestedAt": 14550,
           "helps": 0,
           "errors": 0
         }
       },
       "desviacion_m": {
-        "robot": 0.002,
+        "robot": 0,
         "pasajero": 0
       },
-      "fidelidad_poses": "interpolated"
+      "fidelidad_poses": "exact"
     },
     {
       "momento": "pausa",
-      "t_ms": 9550,
+      "t_ms": 16300,
       "pantalla": {
         "original": "paused",
         "reconstruida": "paused"
@@ -263,14 +263,14 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
+          "acceptedAt": 13300,
           "closedAt": null,
-          "acceptedAtReal": 7283,
+          "acceptedAtReal": 13696,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 8050,
+          "guideRequestedAt": 14550,
           "helps": 0,
           "errors": 0
         },
@@ -279,27 +279,27 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
+          "acceptedAt": 13300,
           "closedAt": null,
-          "acceptedAtReal": 7283,
+          "acceptedAtReal": 13696,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 8050,
+          "guideRequestedAt": 14550,
           "helps": 0,
           "errors": 0
         }
       },
       "desviacion_m": {
-        "robot": 0.007,
+        "robot": 0.014,
         "pasajero": 0
       },
       "fidelidad_poses": "interpolated"
     },
     {
       "momento": "robot en destino",
-      "t_ms": 47350,
+      "t_ms": 54000,
       "pantalla": {
         "original": "arrived",
         "reconstruida": "arrived"
@@ -322,14 +322,14 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
+          "acceptedAt": 13300,
           "closedAt": null,
-          "acceptedAtReal": 7283,
+          "acceptedAtReal": 13696,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 8050,
+          "guideRequestedAt": 14550,
           "helps": 0,
           "errors": 0
         },
@@ -338,27 +338,27 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
+          "acceptedAt": 13300,
           "closedAt": null,
-          "acceptedAtReal": 7283,
+          "acceptedAtReal": 13696,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 8050,
+          "guideRequestedAt": 14550,
           "helps": 0,
           "errors": 0
         }
       },
       "desviacion_m": {
         "robot": 0,
-        "pasajero": 0.001
+        "pasajero": 0
       },
-      "fidelidad_poses": "interpolated"
+      "fidelidad_poses": "exact"
     },
     {
       "momento": "en la zona",
-      "t_ms": 49400,
+      "t_ms": 56000,
       "pantalla": {
         "original": "arrived",
         "reconstruida": "arrived"
@@ -381,14 +381,14 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
+          "acceptedAt": 13300,
           "closedAt": null,
-          "acceptedAtReal": 7283,
+          "acceptedAtReal": 13696,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 8050,
+          "guideRequestedAt": 14550,
           "helps": 0,
           "errors": 0
         },
@@ -397,14 +397,14 @@
           "status": "open",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
+          "acceptedAt": 13300,
           "closedAt": null,
-          "acceptedAtReal": 7283,
+          "acceptedAtReal": 13696,
           "closedAtReal": null,
           "outcome": null,
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 8050,
+          "guideRequestedAt": 14550,
           "helps": 0,
           "errors": 0
         }
@@ -417,7 +417,7 @@
     },
     {
       "momento": "éxito",
-      "t_ms": 52300,
+      "t_ms": 59000,
       "pantalla": {
         "original": "arrived",
         "reconstruida": "arrived"
@@ -440,14 +440,14 @@
           "status": "closed",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
-          "closedAt": 52200,
-          "acceptedAtReal": 7283,
-          "closedAtReal": 52536,
+          "acceptedAt": 13300,
+          "closedAt": 58950,
+          "acceptedAtReal": 13696,
+          "closedAtReal": 59233,
           "outcome": "success_independent",
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 8050,
+          "guideRequestedAt": 14550,
           "helps": 0,
           "errors": 0
         },
@@ -456,14 +456,14 @@
           "status": "closed",
           "taskId": "T-A",
           "targetCounterId": "CK-A",
-          "acceptedAt": 6950,
-          "closedAt": 52200,
-          "acceptedAtReal": 7283,
-          "closedAtReal": 52536,
+          "acceptedAt": 13300,
+          "closedAt": 58950,
+          "acceptedAtReal": 13696,
+          "closedAtReal": 59233,
           "outcome": "success_independent",
           "selectedCounterId": "CK-A",
           "guideRequestedFor": "CK-A",
-          "guideRequestedAt": 8050,
+          "guideRequestedAt": 14550,
           "helps": 0,
           "errors": 0
         }
@@ -472,7 +472,7 @@
         "robot": 0,
         "pasajero": 0
       },
-      "fidelidad_poses": "interpolated"
+      "fidelidad_poses": "exact"
     }
   ]
 }

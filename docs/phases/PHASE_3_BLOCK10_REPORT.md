@@ -107,5 +107,17 @@ Ver `docs/LIMITATIONS.md`. Los que dependen de personas: la comprobación manual
 
 5. **Compatibilidad por hash (revisión de `e468fe5`).** Comparar `checkinId` no bastaba: Work reprodujo una sesión con el mismo identificador y otra configuración («ZM 2043 · Roma» en la sesión, «París» en el reproductor, mostrado como exacto). Ahora el reproductor compara `scenarioHash`, `checkinHash` (cuando el escenario usa facturación) y `wizardScriptHash` (cuando la sesión es C09) con los hashes de esta versión, calculados con el **mismo `hashOf`** que las exportaciones, además del plano. Si difieren, **rechaza** la reproducción con el motivo; si el archivo no los lleva (anterior al bloque 6), carga, **declara que no se ha podido verificar** y no da los textos por exactos. Los textos solo se dan por exactos con la versión de textos actual **y** la configuración verificada. **Regresiones:** unitarias con el mismo id y contenido distinto para facturación (Roma/París), escenario y guion C09; archivo sin hashes; archivo manipulado; E2E con un hash de escenario alterado (rechazo) y sin hashes (aviso).
 
-**Pruebas de esta ronda:** <<R10>>
+**Pruebas de esta ronda:** (`bee9bbb`, árbol limpio; `git diff b37fcab..bee9bbb -- src tests` solo toca el reproductor, sus pruebas y las regresiones)
+
+| Comando | Resultado |
+|---|---|
+| `npm run typecheck` | Sin errores |
+| `npm test` | **252/252** (nuevas: 6 regresiones de la revisión en `replay.test.ts`) |
+| `npm run e2e` completa | **122/122** sobre `bee9bbb` (23,6 min; 10:27–10:51, con corriente, carga media 4,6 al empezar) |
+
+**Ejecución fallida conservada:** una batería lanzada a las 00:37 en batería terminó a las 06:43 con 21 pruebas agotadas por tiempo a partir de la mitad (de 1 a 24 minutos cada una), el patrón de un equipo suspendido o saturado. Registro y trazas en `.local/e2e-traces/2026-12-11-b10-night/`. No se toma como resultado; la causa (suspensión, carga) no está aislada.
+
+**Sesiones de ejemplo:** regeneradas en la ejecución completa sobre `bee9bbb` (`meta.build.commit = bee9bbb…`, árbol limpio, `automatedTest = true`).
+
+**Ensayo de rendimiento (preliminar, no definitivo):** se ejecutó justo después de la batería, sobre la build de `bee9bbb` con el árbol **sucio solo en `docs/samples/`** (las sesiones de ejemplo que la batería acababa de regenerar), de modo que `meta.build.treeClean` es `false` aunque el código fuera el de `bee9bbb`; además el equipo pasó a batería durante el ensayo de facturación. Archivos `bench/results/2026-12-11-defense-rehearsal-m2-b10-prelim-*.json`. Valores: p95 17,6–17,8 ms en las 16 medidas; 29 / 30 llamadas en A/B y 38 / 49 en facturación; 16 sesiones `success_independent`; espera de 3 s mostrada en todas. **Se repite con el árbol limpio y corriente: <<BENCH2>>**
 
