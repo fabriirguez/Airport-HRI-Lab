@@ -94,7 +94,7 @@ En los ocho momentos coinciden pantalla, vista del panel, título, estado del ro
 
 **Sesiones de ejemplo:** `docs/samples/c10/sesion-ab-prueba-automatica.json` y su comparación, y `docs/samples/c09/`, regeneradas en la batería completa sobre `b37fcab` (`meta.build.commit = b37fcab…`, árbol limpio, `automatedTest = true`).
 
-**Ensayo de rendimiento de dos minutos:** <<BENCH>>
+**Ensayo de rendimiento de dos minutos:** el definitivo está en §8 («Pruebas de esta ronda»), sobre `4a850bf` con el árbol limpio y corriente; el código es el mismo que el de `bee9bbb`.
 
 ## 7. Pendientes (lista única)
 Ver `docs/LIMITATIONS.md`. Los que dependen de personas: la comprobación manual con VoiceOver (Fabricio, antes de la defensa), la auditoría final de Work y la aprobación de las decisiones que siguen como propuestas (D-026 a D-029 y D-034).
