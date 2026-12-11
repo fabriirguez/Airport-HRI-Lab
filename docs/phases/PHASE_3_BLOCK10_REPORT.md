@@ -119,5 +119,23 @@ Ver `docs/LIMITATIONS.md`. Los que dependen de personas: la comprobación manual
 
 **Sesiones de ejemplo:** regeneradas en la ejecución completa sobre `bee9bbb` (`meta.build.commit = bee9bbb…`, árbol limpio, `automatedTest = true`).
 
-**Ensayo de rendimiento (preliminar, no definitivo):** se ejecutó justo después de la batería, sobre la build de `bee9bbb` con el árbol **sucio solo en `docs/samples/`** (las sesiones de ejemplo que la batería acababa de regenerar), de modo que `meta.build.treeClean` es `false` aunque el código fuera el de `bee9bbb`; además el equipo pasó a batería durante el ensayo de facturación. Archivos `bench/results/2026-12-11-defense-rehearsal-m2-b10-prelim-*.json`. Valores: p95 17,6–17,8 ms en las 16 medidas; 29 / 30 llamadas en A/B y 38 / 49 en facturación; 16 sesiones `success_independent`; espera de 3 s mostrada en todas. **Se repite con el árbol limpio y corriente: <<BENCH2>>**
+**Ensayo de rendimiento (preliminar, no definitivo; sustituido por el definitivo de abajo):** se ejecutó justo después de la batería, sobre la build de `bee9bbb` con el árbol **sucio solo en `docs/samples/`** (las sesiones de ejemplo que la batería acababa de regenerar), de modo que `meta.build.treeClean` es `false` aunque el código fuera el de `bee9bbb`; además el equipo pasó a batería durante el ensayo de facturación. Archivos `bench/results/2026-12-11-defense-rehearsal-m2-b10-prelim-*.json`. Valores: p95 17,6–17,8 ms en las 16 medidas; 29 / 30 llamadas en A/B y 38 / 49 en facturación; 16 sesiones `success_independent`; espera de 3 s mostrada en todas. **Se repite con el árbol limpio y corriente: hecho el 2026-12-11 (13:26–13:43), con corriente durante todo el ensayo y carga media de 4,0 al empezar.**
+
+**Código medido:** `4a850bf`, árbol limpio. Respecto a `bee9bbb` (la batería E2E) solo cambian `docs/samples/`, `bench/results/` y este informe: `git diff bee9bbb..4a850bf -- src tests` está vacío. Las 16 sesiones exportadas durante el ensayo llevan `meta.build.commit = 4a850bf…`, `treeClean = true`, condiciones guiado fijo / colisiones desactivadas y cierre `success_independent`.
+
+| Escenario y condiciones | Configuración | Ejecución | Pasajero: FPS · p95 · máx. | Investigador: FPS · p95 · máx. | Llamadas |
+|---|---|---|---|---|---|
+| A/B · guiado fijo · colisiones desactivadas | 1920 × 1080 · DPR 1 | 1 | 59,8 · 17,6 ms · 350 ms | 59,7 · 17,6 ms · 384 ms | 29 / 30 |
+| A/B · guiado fijo · colisiones desactivadas | 1920 × 1080 · DPR 1 | 2 | 59,9 · 17,6 ms · 67 ms | 59,9 · 17,6 ms · 67 ms | 29 / 30 |
+| A/B · guiado fijo · colisiones desactivadas | Nativa · DPR 2 | 1 | 60 · 17,6 ms · 33 ms | 60 · 17,6 ms · 33 ms | 29 / 30 |
+| A/B · guiado fijo · colisiones desactivadas | Nativa · DPR 2 | 2 | 59,9 · 17,7 ms · 83 ms | 59,9 · 17,7 ms · 83 ms | 29 / 30 |
+| Facturación · guiado fijo · colisiones desactivadas | 1920 × 1080 · DPR 1 | 1 | 59,9 · 17,6 ms · 50 ms | 59,9 · 17,6 ms · 51 ms | 38 / 49 |
+| Facturación · guiado fijo · colisiones desactivadas | 1920 × 1080 · DPR 1 | 2 | 60 · 17,6 ms · 34 ms | 60 · 17,6 ms · 34 ms | 38 / 49 |
+| Facturación · guiado fijo · colisiones desactivadas | Nativa · DPR 2 | 1 | 60 · 17,7 ms · 33 ms | 60 · 17,7 ms · 51 ms | 38 / 49 |
+| Facturación · guiado fijo · colisiones desactivadas | Nativa · DPR 2 | 2 | 59,9 · 17,6 ms · 83 ms | 59,9 · 17,6 ms · 99 ms | 38 / 49 |
+
+- **M-9 se cumple** en las 16 medidas (p95 17,6–17,7 ms). **M-7 también:** 29 / 30 y 38 / 49 llamadas, frente al límite de 60. Tras el acabado visual hay una llamada más por vista que en el bloque 9 (28 / 29 y 36 / 47); sigue dentro del presupuesto.
+- Un pico aislado de 350–384 ms en la primera ejecución A/B, que no mueve el p95; causa sin aislar, como en ensayos anteriores.
+- **Espera de 3 s mostrada al investigador** en los 16 intentos, entre 22 y 105 ms tras entrar en la zona.
+- Archivos: `bench/results/2026-12-11-defense-rehearsal-m2-b10-final-ab.json` y `…-b10-final-checkin.json`. El ensayo preliminar (`…-b10-prelim-*.json`) queda solo como registro.**
 
