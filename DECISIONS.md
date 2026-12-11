@@ -167,7 +167,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - Guiando: «Pulsa «Detener» en la pantalla». Sustituye a «Toca el asa para parar».
   - En pausa: «Pulsa «Reanudar» para seguir». Sustituye a «Toca la pantalla para seguir».
 
-## D-026 · 2026-12-03 · propuesta (pendiente de revisión de Work) · Agrupación estática de la terminal en la vista del investigador (M-7)
+## D-026 · 2026-12-03 · **aceptada** (Work, 2026-12-11, cierre del bloque 10) · Agrupación estática de la terminal en la vista del investigador (M-7)
 - **Contexto:** la vista del investigador dibujaba 151 llamadas frente al presupuesto de 60 de M-7 (D-023). Cada pieza de la terminal era una malla propia, y cada rótulo, una textura propia.
 - **Decisión:** la vista del investigador envuelve `<Terminal>` en `<StaticBatch>`. Tras el montaje, fusiona las mallas estáticas:
   - Las que no tienen textura, una por grupo de parámetros de material, con el color en los vértices.
@@ -184,7 +184,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - Los rótulos del atlas van a media resolución.
   - Cualquier elemento dinámico que se añada a `<Terminal>` debe marcarse `userData.noBatch`.
 
-## D-027 · 2026-12-03 · propuesta (pendiente de revisión de Work) · Identificador de versión para el ensayo de la defensa
+## D-027 · 2026-12-03 · **aceptada** (Work, 2026-12-11, cierre del bloque 10) · Identificador de versión para el ensayo de la defensa
 - **Contexto:** la versión etiquetada para el ensayo (`defense-rehearsal-2026-12-03`, en `9a9b1ec`) exporta las sesiones con `meta.appVersion = "0.2.2-b2"`, un identificador que no distingue esa compilación de las anteriores.
 - **Decisión:** la siguiente compilación lleva `APP_VERSION = "0.2.3-rehearsal.1"` (propuesta de Fabricio). La introduce el commit **`39ad323`**. El esquema de exportación sigue siendo `airport-hri-lab/session@0.1`: solo cambia el valor de `meta.appVersion`.
 - **La etiqueta no se mueve.** `defense-rehearsal-2026-12-03` sigue en `9a9b1ec`, cuyo código es el medido en el ensayo (M-7 y M-9). Si se ensaya con la nueva versión, el código de la escena y la simulación es el mismo; cambia el identificador exportado y el panel del investigador lo muestra.
@@ -193,7 +193,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
 - **Comprobado en el ensayo del 2026-12-03 con ambas ventanas visibles** (`docs/phases/REHEARSAL_2026-12-03_DWELL_VERSION.md`): los ocho JSON exportados durante el ensayo llevan `0.2.3-rehearsal.1` y el esquema `session@0.1`, y el panel del investigador mostró la espera de 3 s en los ocho intentos, entre 3 y 107 ms después de la entrada en la zona.
 - **Registro de tiempos (mismo PR):** la ventana del investigador guarda cuándo recibe cada snapshot y cada evento de zona, y cuándo cambia el aviso en el DOM (`src/apps/shared/researcherTiming.ts`, `window.__hriResearcherTiming()`); cada snapshot lleva `sentAt`. Es de solo lectura y no cambia la simulación ni la exportación.
 
-## D-028 · 2026-12-03 · propuesta (pendiente de revisión de Work) · Facturación realista en T4-P2: una configuración, dos vuelos, bloque frente a mostrador
+## D-028 · 2026-12-03 · **aceptada** (Work, 2026-12-11, cierre del bloque 10; numeración didáctica y cotas estimadas, D-018) · Facturación realista en T4-P2: una configuración, dos vuelos, bloque frente a mostrador
 - **Contexto:** encargo de una primera versión jugable de facturación: tarjeta de vuelo simulada, panel de facturación, cartel elevado de la isla, números por puesto y Compañero guiando a la cola correcta. El escenario A/B de la defensa debe seguir reproducible.
 - **Numeración (decisión didáctica).** Aena publica la asignación de mostradores **por compañía** (T-17), por ejemplo Iberia 780-799, 810-829, 840-859 y 870-899; sus etiquetas de localización agrupan decenas. **No publica** qué números están en cada isla física (`docs/research/T4_CHECKIN_NUMBERING.md`). Los saltos entre decenas y la correspondencia rango–isla del sector son por tanto **decisiones didácticas** allí donde falta evidencia: 20 puestos por cara a 1,8 m (estimación), dos caras por isla, R2 = 720–769, R3 = 780–829, R4 = 840–889, R5 = 900–949 (etiquetas propias del plano v2; el sector no se atribuye a ninguna lámina pendiente), con saltos de decena entre caras leídos de las etiquetas de Aena. Los números crecen hacia el norte (lejos de AC-2).
 - **Una sola configuración** (`src/data/checkin/t4-p2.checkin.json`, validada por `src/sim/world/checkin.ts`) alimenta la tarjeta de embarque, el panel (3D y HTML), los carteles elevados de isla y de bloque, las tiras de números de los puestos, las pantallas de Compañero y su destino de navegación. Añadir vuelos, compañías o destinos es un cambio de configuración. Los vuelos y las compañías son **ficticios** (ZM «Aerovías Meridiano», ZK «Línea Cantábrica»).
@@ -208,7 +208,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - **Minimapa:** dibuja la zona real de cada destino de la sesión (cola del bloque o zona del puesto) con la zona de la tarea resaltada y la última pedida marcada, además de los obstáculos del mobiliario.
   - **Dos vuelos en una misma cola:** ZM 2043 (París) comparte el bloque CK-A con ZM 2041. Cuando varios destinos comparten una zona, la zona en la que está el pasajero se atribuye al objetivo de la tarea (si procede), después al último destino pedido y, si no, al primero; así ambas tareas se cierran correctamente y pedir el vuelo hermano sigue contando como destino equivocado.
 
-## D-029 · 2026-12-03 · propuesta (pendiente de revisión de Work) · Piloto visual T4: cubierta, árboles, luz, suelo y mobiliario
+## D-029 · 2026-12-03 · **aceptada** (Work, 2026-12-11, cierre del bloque 10; acabado procedural y estimado, no una reconstrucción medida) · Piloto visual T4: cubierta, árboles, luz, suelo y mobiliario
 - **Contexto:** el sector debe reconocerse como la T4 desde los ojos del pasajero. Referencias: textos de RSHP, Lamela, MOSO, Dezeen y Aena (T-19, T-21) y fotografías públicas listadas (T-22), no inspeccionadas en pantalla en esta fase.
 - **Cambios (procedurales, sobre el motor 3D actual):** lucernarios circulares en las crestas de cada onda y costillas de acero siguiendo la onda; «árboles» con tronco y cuatro ramas inclinadas (dos a lo largo del vestíbulo, dos a través) sobre base de hormigón; lamas de bambú de 100 mm con juntas; luz cálida rebotada de la cubierta y luz fría desde la fachada acristalada; suelo de losas de 1,5 m con tono variable; kioscos de autoservicio junto al pasillo de entrada. Todas las cotas son estimaciones (D-018).
 - **Vista piloto:** `docs/screenshots/pilot-ac2-antes.png` (commit `322beee`) y `pilot-ac2-despues.png`, tomadas con la **misma cámara** por `tools/pilot/capture-ac2.ts` (START-1, mirando al norte, ojos a 1,6 m). Como la escena es procedural, el acabado se aplica a todo el sector; la revisión de la pareja de imágenes decide si se mantiene, se ajusta o se retira.
@@ -339,7 +339,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - **Bienvenida C09:** sin «Pedir ayuda» (aceptado). La etiqueta impresa del robot B dice «Pide ayuda hablando» solo en C09, y la tarjeta inicial no invita a tocar la pantalla antes de hablar.
   - **Etiqueta de versión** `0.4.0-b9`, aprobada por Work; commit, hashes y compatibilidad de exportación sin cambios.
 
-## D-034 · 2026-12-11 · propuesta (bloque 10, pendiente de auditoría final de Work) · Reproductor de sesiones y acabado visual acotado
+## D-034 · 2026-12-11 · **aceptada** (Work, 2026-12-11, visto bueno técnico sobre `2b70b6c`; límites del reproductor y carácter estimado del acabado conservados) · Reproductor de sesiones y acabado visual acotado
 - **Contexto:** cierre del simulador (Work, 2026-12-10): bloque 10 agrupado con reproductor (C10; F3-4, F3-5; R8), acabado visual acotado, documentación para Claude Desktop y validación final. La misión predeterminada y la referencia académica `8a91a40` no cambian.
 - **Reproductor** (`?view=replay`, `src/sim/replay/replay.ts` puro y `src/apps/replay/ReplayApp.tsx`):
   - Carga un JSON exportado (`session@0.1` o `0.2`) en el navegador. Rechaza archivos de otro plano o que no sean sesiones.

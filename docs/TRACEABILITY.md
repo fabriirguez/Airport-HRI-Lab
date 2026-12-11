@@ -87,7 +87,7 @@ La columna «Estado» de las tablas anteriores conserva el valor con el que se p
 | C04 Entrevista | Fuera del simulador; el registro aporta el material |
 | C05 Cuestionarios | Fuera del simulador |
 | C06 Rendimiento | Misión A/B, métricas y resumen; latencias y equivocaciones del operador en C09 |
-| C07 Modalidad | **Parcial**: solo pantalla y oral/escrito (C09) |
-| C08 Pareja | **Pendiente** |
+| C07 Pensamiento en voz alta | **Parcial**: la misión por pantalla permite que el participante verbalice mientras la realiza, pero no existe la condición prevista (táctil/clic con voz de mando desactivada por configuración, F2-5) ni notas del observador con marca temporal (F2-4). Lo verbalizado se registra fuera del simulador |
+| C08 Co-descubrimiento | **Sin funciones específicas para parejas** (campo `controller`, hoja de pareja, F2-6). Puede realizarse con dos personas ante un dispositivo, una de ellas como controlador identificado por el moderador, y registro externo de la conversación; el simulador registra solo las acciones del controlador |
 | C09 Mago de Oz | Implementado (bloque 9) |
 | C10 Retrospectivo | Implementado (bloque 10): reproductor con pausa y salto a instante; comparación original/reconstruido documentada |

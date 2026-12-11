@@ -6,12 +6,10 @@ Lista única. Cada punto dice qué falta, por qué y dónde está documentado. L
 | Pendiente | Quién | Dónde |
 |---|---|---|
 | Comprobación manual con VoiceOver de los paneles y avisos (tarea, selección, confirmación, espera, recuperación, éxito; especialmente el anuncio de «Reanudar») | Fabricio, antes de la defensa | Protocolo de unos 10 minutos en `PHASE_2_BLOCK8_REPORT.md` §4.2 |
-| Auditoría final de Work sobre el bloque 10 y fusión de su PR | Work | PR del bloque 10 |
-| Aprobación de D-026 a D-029 y D-034, que siguen como propuestas | Work | `DECISIONS.md` |
 
 ## Alcance no construido (acordado o pospuesto)
-- **Sesión de pareja** (C08, F2-6) y **afluencia con figurantes** (F2-7): no se construyeron.
-- **Modalidad como condición independiente** (C07, F2-5): solo existen pantalla (por defecto) y petición oral con respuesta escrita (C09). No hay modalidad táctil con voz desactivada ni idioma como condición.
+- **Funciones específicas para parejas** (C08, F2-6: campo `controller`, hoja de pareja) y **afluencia con figurantes** (F2-7): no se construyeron. El co-descubrimiento sigue siendo posible con dos personas, un controlador identificado por el moderador y registro externo de la conversación.
+- **Condición de modalidad para el pensamiento en voz alta** (C07, F2-5): no existe la condición táctil/clic con voz de mando desactivada; solo pantalla (por defecto) y, en C09, petición oral con respuesta escrita. Tampoco idioma como condición.
 - **Notas del moderador con marca temporal y salto a una marca** (F2-4): el moderador tiene ayuda, abandono, reinicio y exportación.
 - **Patrulla y supervisión** (Fase 4): pospuestas por el maestro.
 - **Instrucciones de moderador y operador como documento propio** (F5-2): el README y las vistas llevan las instrucciones, pero no hay un manual separado.
