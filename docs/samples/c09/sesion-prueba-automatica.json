@@ -1,7 +1,7 @@
 {
   "schema": "airport-hri-lab/session@0.2",
   "meta": {
-    "sessionId": "S-ffbf5a35",
+    "sessionId": "S-951aa0dc",
     "appVersion": "0.4.0-b9",
     "scenarioId": "t4-p2-checkin-mission-ab",
     "floorplanId": "t4-p2-checkin",
@@ -11,11 +11,11 @@
     "condition": "wizard-oral-request-written-response",
     "seed": 0,
     "simSpeed": 1,
-    "createdAt": "2026-12-10T18:45:42.592Z",
+    "createdAt": "2026-12-11T09:48:54.194Z",
     "timeModel": "t_elapsed = simulation clock (ms; fixed 50 ms steps at simSpeed x real time; catches up after background throttling); t_real = real monotonic ms since session start; t_wall = ISO wall clock (informative)",
     "build": {
-      "commit": "1cad7be95a8d06019621dcf6afb4a507ab13eb79",
-      "builtAtUtc": "2026-12-10T18:24:30.765Z",
+      "commit": "bee9bbb5e05757939ad18fa8fa5da2343fc8fd65",
+      "builtAtUtc": "2026-12-11T09:27:31.946Z",
       "treeClean": true,
       "dirtyPaths": 0
     },
@@ -94,14 +94,14 @@
       "status": "closed",
       "taskId": "T-A",
       "targetCounterId": "CK-A",
-      "acceptedAt": 7350,
-      "closedAt": 67950,
-      "acceptedAtReal": 7826,
-      "closedAtReal": 68388,
+      "acceptedAt": 0,
+      "closedAt": 58950,
+      "acceptedAtReal": 348,
+      "closedAtReal": 59375,
       "outcome": "success_independent",
       "selectedCounterId": "CK-A",
       "guideRequestedFor": "CK-A",
-      "guideRequestedAt": 20550,
+      "guideRequestedAt": 15800,
       "helps": 0,
       "errors": 0
     }
@@ -111,12 +111,12 @@
       "seq": 1,
       "attempt": 1,
       "t_elapsed": 0,
-      "t_real": 367,
-      "t_wall": "2026-12-10T18:45:42.594Z",
+      "t_real": 264,
+      "t_wall": "2026-12-11T09:48:54.195Z",
       "actor": "system",
       "type": "system.session_created",
       "data": {
-        "sessionId": "S-ffbf5a35",
+        "sessionId": "S-951aa0dc",
         "appVersion": "0.4.0-b9",
         "scenarioId": "t4-p2-checkin-mission-ab",
         "floorplanId": "t4-p2-checkin",
@@ -126,11 +126,11 @@
         "condition": "wizard-oral-request-written-response",
         "seed": 0,
         "simSpeed": 1,
-        "createdAt": "2026-12-10T18:45:42.592Z",
+        "createdAt": "2026-12-11T09:48:54.194Z",
         "timeModel": "t_elapsed = simulation clock (ms; fixed 50 ms steps at simSpeed x real time; catches up after background throttling); t_real = real monotonic ms since session start; t_wall = ISO wall clock (informative)",
         "build": {
-          "commit": "1cad7be95a8d06019621dcf6afb4a507ab13eb79",
-          "builtAtUtc": "2026-12-10T18:24:30.765Z",
+          "commit": "bee9bbb5e05757939ad18fa8fa5da2343fc8fd65",
+          "builtAtUtc": "2026-12-11T09:27:31.946Z",
           "treeClean": true,
           "dirtyPaths": 0
         },
@@ -161,23 +161,9 @@
     {
       "seq": 2,
       "attempt": 1,
-      "t_elapsed": 700,
-      "t_real": 6899,
-      "t_wall": "2026-12-10T18:45:49.126Z",
-      "actor": "system",
-      "type": "system.time_gap",
-      "data": {
-        "realGapMs": 5813,
-        "simulatedMs": 5813,
-        "capped": false
-      }
-    },
-    {
-      "seq": 3,
-      "attempt": 1,
-      "t_elapsed": 7350,
-      "t_real": 7826,
-      "t_wall": "2026-12-10T18:45:50.054Z",
+      "t_elapsed": 0,
+      "t_real": 348,
+      "t_wall": "2026-12-11T09:48:54.280Z",
       "actor": "participant",
       "type": "participant.task_accepted",
       "data": {
@@ -187,11 +173,25 @@
       }
     },
     {
+      "seq": 3,
+      "attempt": 1,
+      "t_elapsed": 1150,
+      "t_real": 5842,
+      "t_wall": "2026-12-11T09:48:59.774Z",
+      "actor": "system",
+      "type": "system.time_gap",
+      "data": {
+        "realGapMs": 4415,
+        "simulatedMs": 4415,
+        "capped": false
+      }
+    },
+    {
       "seq": 4,
       "attempt": 1,
-      "t_elapsed": 8650,
-      "t_real": 9119,
-      "t_wall": "2026-12-10T18:45:51.346Z",
+      "t_elapsed": 6100,
+      "t_real": 6407,
+      "t_wall": "2026-12-11T09:49:00.339Z",
       "actor": "operator",
       "type": "operator.turn_started",
       "data": {
@@ -202,24 +202,24 @@
     {
       "seq": 5,
       "attempt": 1,
-      "t_elapsed": 9050,
-      "t_real": 9511,
-      "t_wall": "2026-12-10T18:45:51.739Z",
+      "t_elapsed": 6300,
+      "t_real": 6696,
+      "t_wall": "2026-12-11T09:49:00.628Z",
       "actor": "operator",
       "type": "operator.turn_ended",
       "data": {
         "turn": 1,
         "boundary": "manual",
-        "durationMs": 400,
-        "durationRealMs": 393
+        "durationMs": 200,
+        "durationRealMs": 289
       }
     },
     {
       "seq": 6,
       "attempt": 1,
-      "t_elapsed": 9050,
-      "t_real": 9592,
-      "t_wall": "2026-12-10T18:45:51.820Z",
+      "t_elapsed": 6300,
+      "t_real": 6736,
+      "t_wall": "2026-12-11T09:49:00.668Z",
       "actor": "operator",
       "type": "operator.request_transcribed",
       "data": {
@@ -232,9 +232,9 @@
     {
       "seq": 7,
       "attempt": 1,
-      "t_elapsed": 9500,
-      "t_real": 10092,
-      "t_wall": "2026-12-10T18:45:52.320Z",
+      "t_elapsed": 6650,
+      "t_real": 7079,
+      "t_wall": "2026-12-11T09:49:01.011Z",
       "actor": "operator",
       "type": "operator.request_classified",
       "data": {
@@ -248,9 +248,9 @@
     {
       "seq": 8,
       "attempt": 1,
-      "t_elapsed": 10250,
-      "t_real": 10772,
-      "t_wall": "2026-12-10T18:45:53.000Z",
+      "t_elapsed": 6650,
+      "t_real": 7118,
+      "t_wall": "2026-12-11T09:49:01.050Z",
       "actor": "robot",
       "type": "robot.state_changed",
       "data": {
@@ -261,9 +261,9 @@
     {
       "seq": 9,
       "attempt": 1,
-      "t_elapsed": 10250,
-      "t_real": 10772,
-      "t_wall": "2026-12-10T18:45:53.000Z",
+      "t_elapsed": 6650,
+      "t_real": 7118,
+      "t_wall": "2026-12-11T09:49:01.050Z",
       "actor": "operator",
       "type": "operator.response_selected",
       "data": {
@@ -276,16 +276,16 @@
         "destination": null,
         "text": "Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?",
         "screen": "wizard_reply",
-        "decisionLatencyFromTurnEndMs": 1200,
-        "decisionLatencyFromTurnEndRealMs": 1261
+        "decisionLatencyFromTurnEndMs": 350,
+        "decisionLatencyFromTurnEndRealMs": 422
       }
     },
     {
       "seq": 10,
       "attempt": 1,
-      "t_elapsed": 10250,
-      "t_real": 10773,
-      "t_wall": "2026-12-10T18:45:53.000Z",
+      "t_elapsed": 6650,
+      "t_real": 7118,
+      "t_wall": "2026-12-11T09:49:01.050Z",
       "actor": "robot",
       "type": "robot.screen_changed",
       "data": {
@@ -295,9 +295,9 @@
     {
       "seq": 11,
       "attempt": 1,
-      "t_elapsed": 10850,
-      "t_real": 11239,
-      "t_wall": "2026-12-10T18:45:53.467Z",
+      "t_elapsed": 7000,
+      "t_real": 7277,
+      "t_wall": "2026-12-11T09:49:01.209Z",
       "actor": "robot",
       "type": "robot.response_presented",
       "data": {
@@ -305,18 +305,18 @@
         "responseId": "redirect_to_task",
         "screen": "wizard_reply",
         "confirmedBy": "passenger_panel",
-        "presentationLatencyFromDecisionMs": 600,
-        "presentationLatencyFromDecisionRealMs": 467,
-        "presentationLatencyFromTurnEndMs": 1800,
-        "presentationLatencyFromTurnEndRealMs": 1728
+        "presentationLatencyFromDecisionMs": 350,
+        "presentationLatencyFromDecisionRealMs": 160,
+        "presentationLatencyFromTurnEndMs": 700,
+        "presentationLatencyFromTurnEndRealMs": 582
       }
     },
     {
       "seq": 12,
       "attempt": 1,
-      "t_elapsed": 11250,
-      "t_real": 11711,
-      "t_wall": "2026-12-10T18:45:53.939Z",
+      "t_elapsed": 7000,
+      "t_real": 7517,
+      "t_wall": "2026-12-11T09:49:01.449Z",
       "actor": "operator",
       "type": "operator.turn_started",
       "data": {
@@ -327,24 +327,24 @@
     {
       "seq": 13,
       "attempt": 1,
-      "t_elapsed": 11350,
-      "t_real": 11807,
-      "t_wall": "2026-12-10T18:45:54.035Z",
+      "t_elapsed": 7400,
+      "t_real": 7837,
+      "t_wall": "2026-12-11T09:49:01.769Z",
       "actor": "operator",
       "type": "operator.turn_ended",
       "data": {
         "turn": 2,
         "boundary": "manual",
-        "durationMs": 100,
-        "durationRealMs": 96
+        "durationMs": 400,
+        "durationRealMs": 319
       }
     },
     {
       "seq": 14,
       "attempt": 1,
-      "t_elapsed": 11750,
-      "t_real": 12243,
-      "t_wall": "2026-12-10T18:45:54.471Z",
+      "t_elapsed": 7700,
+      "t_real": 7975,
+      "t_wall": "2026-12-11T09:49:01.907Z",
       "actor": "operator",
       "type": "operator.request_transcribed",
       "data": {
@@ -357,9 +357,9 @@
     {
       "seq": 15,
       "attempt": 1,
-      "t_elapsed": 11900,
-      "t_real": 12390,
-      "t_wall": "2026-12-10T18:45:54.618Z",
+      "t_elapsed": 8100,
+      "t_real": 8450,
+      "t_wall": "2026-12-11T09:49:02.382Z",
       "actor": "operator",
       "type": "operator.request_classified",
       "data": {
@@ -373,9 +373,9 @@
     {
       "seq": 16,
       "attempt": 1,
-      "t_elapsed": 12250,
-      "t_real": 12705,
-      "t_wall": "2026-12-10T18:45:54.933Z",
+      "t_elapsed": 8300,
+      "t_real": 8736,
+      "t_wall": "2026-12-11T09:49:02.668Z",
       "actor": "operator",
       "type": "operator.response_selected",
       "data": {
@@ -389,15 +389,15 @@
         "text": "En esta prueba puedo acompañarte al mostrador A o al B. ¿A cuál quieres ir?",
         "screen": "wizard_reply",
         "decisionLatencyFromTurnEndMs": 900,
-        "decisionLatencyFromTurnEndRealMs": 898
+        "decisionLatencyFromTurnEndRealMs": 900
       }
     },
     {
       "seq": 17,
       "attempt": 1,
-      "t_elapsed": 12700,
-      "t_real": 13092,
-      "t_wall": "2026-12-10T18:45:55.320Z",
+      "t_elapsed": 8700,
+      "t_real": 8995,
+      "t_wall": "2026-12-11T09:49:02.926Z",
       "actor": "robot",
       "type": "robot.response_presented",
       "data": {
@@ -405,18 +405,18 @@
         "responseId": "out_of_catalogue",
         "screen": "wizard_reply",
         "confirmedBy": "passenger_panel",
-        "presentationLatencyFromDecisionMs": 450,
-        "presentationLatencyFromDecisionRealMs": 387,
-        "presentationLatencyFromTurnEndMs": 1350,
-        "presentationLatencyFromTurnEndRealMs": 1285
+        "presentationLatencyFromDecisionMs": 400,
+        "presentationLatencyFromDecisionRealMs": 258,
+        "presentationLatencyFromTurnEndMs": 1300,
+        "presentationLatencyFromTurnEndRealMs": 1158
       }
     },
     {
       "seq": 18,
       "attempt": 1,
-      "t_elapsed": 12700,
-      "t_real": 13174,
-      "t_wall": "2026-12-10T18:45:55.402Z",
+      "t_elapsed": 8700,
+      "t_real": 9265,
+      "t_wall": "2026-12-11T09:49:03.197Z",
       "actor": "operator",
       "type": "operator.turn_started",
       "data": {
@@ -427,24 +427,24 @@
     {
       "seq": 19,
       "attempt": 1,
-      "t_elapsed": 12850,
-      "t_real": 13308,
-      "t_wall": "2026-12-10T18:45:55.536Z",
+      "t_elapsed": 9150,
+      "t_real": 9584,
+      "t_wall": "2026-12-11T09:49:03.516Z",
       "actor": "operator",
       "type": "operator.turn_ended",
       "data": {
         "turn": 3,
         "boundary": "manual",
-        "durationMs": 150,
-        "durationRealMs": 134
+        "durationMs": 450,
+        "durationRealMs": 319
       }
     },
     {
       "seq": 20,
       "attempt": 1,
-      "t_elapsed": 13200,
-      "t_real": 13653,
-      "t_wall": "2026-12-10T18:45:55.881Z",
+      "t_elapsed": 9400,
+      "t_real": 9717,
+      "t_wall": "2026-12-11T09:49:03.649Z",
       "actor": "operator",
       "type": "operator.request_transcribed",
       "data": {
@@ -457,9 +457,9 @@
     {
       "seq": 21,
       "attempt": 1,
-      "t_elapsed": 13350,
-      "t_real": 13831,
-      "t_wall": "2026-12-10T18:45:56.059Z",
+      "t_elapsed": 9550,
+      "t_real": 10000,
+      "t_wall": "2026-12-11T09:49:03.932Z",
       "actor": "operator",
       "type": "operator.request_classified",
       "data": {
@@ -473,9 +473,9 @@
     {
       "seq": 22,
       "attempt": 1,
-      "t_elapsed": 13700,
-      "t_real": 14171,
-      "t_wall": "2026-12-10T18:45:56.398Z",
+      "t_elapsed": 9800,
+      "t_real": 10118,
+      "t_wall": "2026-12-11T09:49:04.050Z",
       "actor": "operator",
       "type": "operator.response_selected",
       "data": {
@@ -488,16 +488,16 @@
         "destination": null,
         "text": "¿A qué mostrador quieres ir?",
         "screen": "wizard_reply",
-        "decisionLatencyFromTurnEndMs": 850,
-        "decisionLatencyFromTurnEndRealMs": 862
+        "decisionLatencyFromTurnEndMs": 650,
+        "decisionLatencyFromTurnEndRealMs": 534
       }
     },
     {
       "seq": 23,
       "attempt": 1,
-      "t_elapsed": 14150,
-      "t_real": 14549,
-      "t_wall": "2026-12-10T18:45:56.777Z",
+      "t_elapsed": 10000,
+      "t_real": 10272,
+      "t_wall": "2026-12-11T09:49:04.204Z",
       "actor": "robot",
       "type": "robot.response_presented",
       "data": {
@@ -505,18 +505,18 @@
         "responseId": "clarify_which",
         "screen": "wizard_reply",
         "confirmedBy": "passenger_panel",
-        "presentationLatencyFromDecisionMs": 450,
-        "presentationLatencyFromDecisionRealMs": 378,
-        "presentationLatencyFromTurnEndMs": 1300,
-        "presentationLatencyFromTurnEndRealMs": 1241
+        "presentationLatencyFromDecisionMs": 200,
+        "presentationLatencyFromDecisionRealMs": 154,
+        "presentationLatencyFromTurnEndMs": 850,
+        "presentationLatencyFromTurnEndRealMs": 688
       }
     },
     {
       "seq": 24,
       "attempt": 1,
-      "t_elapsed": 15200,
-      "t_real": 15770,
-      "t_wall": "2026-12-10T18:45:57.998Z",
+      "t_elapsed": 11150,
+      "t_real": 11486,
+      "t_wall": "2026-12-11T09:49:05.418Z",
       "actor": "operator",
       "type": "operator.turn_started",
       "data": {
@@ -527,24 +527,24 @@
     {
       "seq": 25,
       "attempt": 1,
-      "t_elapsed": 15200,
-      "t_real": 15816,
-      "t_wall": "2026-12-10T18:45:58.044Z",
+      "t_elapsed": 11150,
+      "t_real": 11533,
+      "t_wall": "2026-12-11T09:49:05.465Z",
       "actor": "operator",
       "type": "operator.turn_ended",
       "data": {
         "turn": 4,
         "boundary": "manual",
         "durationMs": 0,
-        "durationRealMs": 46
+        "durationRealMs": 47
       }
     },
     {
       "seq": 26,
       "attempt": 1,
-      "t_elapsed": 15500,
-      "t_real": 16125,
-      "t_wall": "2026-12-10T18:45:58.353Z",
+      "t_elapsed": 11400,
+      "t_real": 11817,
+      "t_wall": "2026-12-11T09:49:05.749Z",
       "actor": "operator",
       "type": "operator.request_transcribed",
       "data": {
@@ -557,9 +557,9 @@
     {
       "seq": 27,
       "attempt": 1,
-      "t_elapsed": 16200,
-      "t_real": 16592,
-      "t_wall": "2026-12-10T18:45:58.820Z",
+      "t_elapsed": 11850,
+      "t_real": 12178,
+      "t_wall": "2026-12-11T09:49:06.110Z",
       "actor": "operator",
       "type": "operator.request_classified",
       "data": {
@@ -573,9 +573,9 @@
     {
       "seq": 28,
       "attempt": 1,
-      "t_elapsed": 16200,
-      "t_real": 16626,
-      "t_wall": "2026-12-10T18:45:58.854Z",
+      "t_elapsed": 11850,
+      "t_real": 12220,
+      "t_wall": "2026-12-11T09:49:06.152Z",
       "actor": "operator",
       "type": "operator.response_selected",
       "data": {
@@ -588,16 +588,16 @@
         "destination": null,
         "text": "Dime la letra de tu mostrador",
         "screen": "wizard_reply",
-        "decisionLatencyFromTurnEndMs": 1000,
-        "decisionLatencyFromTurnEndRealMs": 810
+        "decisionLatencyFromTurnEndMs": 700,
+        "decisionLatencyFromTurnEndRealMs": 687
       }
     },
     {
       "seq": 29,
       "attempt": 1,
-      "t_elapsed": 16400,
-      "t_real": 16814,
-      "t_wall": "2026-12-10T18:45:59.042Z",
+      "t_elapsed": 12250,
+      "t_real": 12543,
+      "t_wall": "2026-12-11T09:49:06.475Z",
       "actor": "robot",
       "type": "robot.response_presented",
       "data": {
@@ -605,18 +605,18 @@
         "responseId": "clarify_letter",
         "screen": "wizard_reply",
         "confirmedBy": "passenger_panel",
-        "presentationLatencyFromDecisionMs": 200,
-        "presentationLatencyFromDecisionRealMs": 189,
-        "presentationLatencyFromTurnEndMs": 1200,
-        "presentationLatencyFromTurnEndRealMs": 998
+        "presentationLatencyFromDecisionMs": 400,
+        "presentationLatencyFromDecisionRealMs": 323,
+        "presentationLatencyFromTurnEndMs": 1100,
+        "presentationLatencyFromTurnEndRealMs": 1010
       }
     },
     {
       "seq": 30,
       "attempt": 1,
-      "t_elapsed": 16800,
-      "t_real": 17392,
-      "t_wall": "2026-12-10T18:45:59.620Z",
+      "t_elapsed": 12250,
+      "t_real": 12633,
+      "t_wall": "2026-12-11T09:49:06.565Z",
       "actor": "operator",
       "type": "operator.turn_started",
       "data": {
@@ -627,24 +627,24 @@
     {
       "seq": 31,
       "attempt": 1,
-      "t_elapsed": 17100,
-      "t_real": 17488,
-      "t_wall": "2026-12-10T18:45:59.716Z",
+      "t_elapsed": 12650,
+      "t_real": 12985,
+      "t_wall": "2026-12-11T09:49:06.917Z",
       "actor": "operator",
       "type": "operator.turn_ended",
       "data": {
         "turn": 5,
         "boundary": "manual",
-        "durationMs": 300,
-        "durationRealMs": 96
+        "durationMs": 400,
+        "durationRealMs": 351
       }
     },
     {
       "seq": 32,
       "attempt": 1,
-      "t_elapsed": 17500,
-      "t_real": 17965,
-      "t_wall": "2026-12-10T18:46:00.193Z",
+      "t_elapsed": 12650,
+      "t_real": 13017,
+      "t_wall": "2026-12-11T09:49:06.949Z",
       "actor": "operator",
       "type": "operator.request_transcribed",
       "data": {
@@ -657,9 +657,9 @@
     {
       "seq": 33,
       "attempt": 1,
-      "t_elapsed": 18000,
-      "t_real": 18386,
-      "t_wall": "2026-12-10T18:46:00.613Z",
+      "t_elapsed": 13050,
+      "t_real": 13474,
+      "t_wall": "2026-12-11T09:49:07.406Z",
       "actor": "operator",
       "type": "operator.request_classified",
       "data": {
@@ -673,9 +673,9 @@
     {
       "seq": 34,
       "attempt": 1,
-      "t_elapsed": 18000,
-      "t_real": 18427,
-      "t_wall": "2026-12-10T18:46:00.655Z",
+      "t_elapsed": 13500,
+      "t_real": 13819,
+      "t_wall": "2026-12-11T09:49:07.751Z",
       "actor": "operator",
       "type": "operator.response_selected",
       "data": {
@@ -688,16 +688,16 @@
         "destination": "CK-A",
         "text": null,
         "screen": "confirm",
-        "decisionLatencyFromTurnEndMs": 900,
-        "decisionLatencyFromTurnEndRealMs": 939
+        "decisionLatencyFromTurnEndMs": 850,
+        "decisionLatencyFromTurnEndRealMs": 835
       }
     },
     {
       "seq": 35,
       "attempt": 1,
-      "t_elapsed": 18000,
-      "t_real": 18427,
-      "t_wall": "2026-12-10T18:46:00.655Z",
+      "t_elapsed": 13500,
+      "t_real": 13819,
+      "t_wall": "2026-12-11T09:49:07.751Z",
       "actor": "robot",
       "type": "robot.screen_changed",
       "data": {
@@ -707,9 +707,9 @@
     {
       "seq": 36,
       "attempt": 1,
-      "t_elapsed": 18200,
-      "t_real": 18613,
-      "t_wall": "2026-12-10T18:46:00.841Z",
+      "t_elapsed": 13850,
+      "t_real": 14130,
+      "t_wall": "2026-12-11T09:49:08.062Z",
       "actor": "robot",
       "type": "robot.response_presented",
       "data": {
@@ -717,18 +717,18 @@
         "responseId": "route_CK-A",
         "screen": "confirm",
         "confirmedBy": "passenger_panel",
-        "presentationLatencyFromDecisionMs": 200,
-        "presentationLatencyFromDecisionRealMs": 186,
-        "presentationLatencyFromTurnEndMs": 1100,
-        "presentationLatencyFromTurnEndRealMs": 1124
+        "presentationLatencyFromDecisionMs": 350,
+        "presentationLatencyFromDecisionRealMs": 311,
+        "presentationLatencyFromTurnEndMs": 1200,
+        "presentationLatencyFromTurnEndRealMs": 1146
       }
     },
     {
       "seq": 37,
       "attempt": 1,
-      "t_elapsed": 20550,
-      "t_real": 20944,
-      "t_wall": "2026-12-10T18:46:03.171Z",
+      "t_elapsed": 15800,
+      "t_real": 16111,
+      "t_wall": "2026-12-11T09:49:10.043Z",
       "actor": "participant",
       "type": "participant.guide_requested",
       "data": {
@@ -738,9 +738,9 @@
     {
       "seq": 38,
       "attempt": 1,
-      "t_elapsed": 20550,
-      "t_real": 20944,
-      "t_wall": "2026-12-10T18:46:03.172Z",
+      "t_elapsed": 15800,
+      "t_real": 16111,
+      "t_wall": "2026-12-11T09:49:10.043Z",
       "actor": "robot",
       "type": "robot.state_changed",
       "data": {
@@ -751,9 +751,9 @@
     {
       "seq": 39,
       "attempt": 1,
-      "t_elapsed": 20550,
-      "t_real": 20944,
-      "t_wall": "2026-12-10T18:46:03.172Z",
+      "t_elapsed": 15800,
+      "t_real": 16111,
+      "t_wall": "2026-12-11T09:49:10.043Z",
       "actor": "robot",
       "type": "robot.screen_changed",
       "data": {
@@ -763,9 +763,9 @@
     {
       "seq": 40,
       "attempt": 1,
-      "t_elapsed": 20550,
-      "t_real": 20944,
-      "t_wall": "2026-12-10T18:46:03.172Z",
+      "t_elapsed": 15800,
+      "t_real": 16111,
+      "t_wall": "2026-12-11T09:49:10.043Z",
       "actor": "robot",
       "type": "robot.guide_started",
       "data": {
@@ -777,9 +777,9 @@
     {
       "seq": 41,
       "attempt": 1,
-      "t_elapsed": 59100,
-      "t_real": 59515,
-      "t_wall": "2026-12-10T18:46:41.744Z",
+      "t_elapsed": 54350,
+      "t_real": 54642,
+      "t_wall": "2026-12-11T09:49:48.574Z",
       "actor": "robot",
       "type": "robot.state_changed",
       "data": {
@@ -790,9 +790,9 @@
     {
       "seq": 42,
       "attempt": 1,
-      "t_elapsed": 59100,
-      "t_real": 59520,
-      "t_wall": "2026-12-10T18:46:41.748Z",
+      "t_elapsed": 54350,
+      "t_real": 54642,
+      "t_wall": "2026-12-11T09:49:48.574Z",
       "actor": "robot",
       "type": "robot.screen_changed",
       "data": {
@@ -802,37 +802,23 @@
     {
       "seq": 43,
       "attempt": 1,
-      "t_elapsed": 59100,
-      "t_real": 59522,
-      "t_wall": "2026-12-10T18:46:41.750Z",
+      "t_elapsed": 54350,
+      "t_real": 54642,
+      "t_wall": "2026-12-11T09:49:48.574Z",
       "actor": "robot",
       "type": "robot.arrived",
       "data": {
         "counterId": "CK-A",
-        "robotToPassenger": 2.072,
+        "robotToPassenger": 2.155,
         "passengerInTargetZone": false
       }
     },
     {
       "seq": 44,
       "attempt": 1,
-      "t_elapsed": 59550,
-      "t_real": 62035,
-      "t_wall": "2026-12-10T18:46:44.264Z",
-      "actor": "system",
-      "type": "system.time_gap",
-      "data": {
-        "realGapMs": 2115,
-        "simulatedMs": 2115,
-        "capped": false
-      }
-    },
-    {
-      "seq": 45,
-      "attempt": 1,
-      "t_elapsed": 64950,
-      "t_real": 65371,
-      "t_wall": "2026-12-10T18:46:47.599Z",
+      "t_elapsed": 55950,
+      "t_real": 56229,
+      "t_wall": "2026-12-11T09:49:50.161Z",
       "actor": "participant",
       "type": "participant.entered_wait_zone",
       "data": {
@@ -840,11 +826,11 @@
       }
     },
     {
-      "seq": 46,
+      "seq": 45,
       "attempt": 1,
-      "t_elapsed": 67950,
-      "t_real": 68388,
-      "t_wall": "2026-12-10T18:46:50.616Z",
+      "t_elapsed": 58950,
+      "t_real": 59375,
+      "t_wall": "2026-12-11T09:49:53.307Z",
       "actor": "system",
       "type": "system.attempt_closed",
       "data": {
@@ -852,18 +838,18 @@
         "outcome": "success_independent",
         "taskId": "T-A",
         "lastGuideRequestedFor": "CK-A",
-        "timeOnTaskMs": 60600,
-        "timeOnTaskRealMs": 60562,
+        "timeOnTaskMs": 58950,
+        "timeOnTaskRealMs": 59027,
         "errors": 0,
         "helps": 0
       }
     },
     {
-      "seq": 47,
+      "seq": 46,
       "attempt": 1,
-      "t_elapsed": 70600,
-      "t_real": 71018,
-      "t_wall": "2026-12-10T18:46:53.246Z",
+      "t_elapsed": 60600,
+      "t_real": 60910,
+      "t_wall": "2026-12-11T09:49:54.842Z",
       "actor": "operator",
       "type": "operator.debrief_shown",
       "data": {
@@ -1997,13 +1983,13 @@
       "t": 16000,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.009,
+        "y": 51.509,
+        "h": 1.257
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 53.72,
         "h": -1.571
       }
     },
@@ -2011,13 +1997,13 @@
       "t": 16200,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.032,
+        "y": 51.532,
+        "h": 0.942
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 53.44,
         "h": -1.571
       }
     },
@@ -2025,13 +2011,13 @@
       "t": 16400,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.069,
+        "y": 51.569,
+        "h": 0.785
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 53.16,
         "h": -1.571
       }
     },
@@ -2039,13 +2025,13 @@
       "t": 16600,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.12,
+        "y": 51.62,
+        "h": 0.785
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 53.09,
         "h": -1.571
       }
     },
@@ -2053,13 +2039,13 @@
       "t": 16800,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.124,
+        "y": 51.576,
+        "h": 0.55
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 53.09,
         "h": -1.571
       }
     },
@@ -2067,13 +2053,13 @@
       "t": 17000,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.122,
+        "y": 51.535,
+        "h": 0.236
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 53.09,
         "h": -1.571
       }
     },
@@ -2081,13 +2067,13 @@
       "t": 17200,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.121,
+        "y": 51.495,
+        "h": -0.079
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 53.09,
         "h": -1.571
       }
     },
@@ -2095,13 +2081,13 @@
       "t": 17400,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.12,
+        "y": 51.453,
+        "h": -0.393
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 53.09,
         "h": -1.571
       }
     },
@@ -2109,13 +2095,13 @@
       "t": 17600,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.119,
+        "y": 51.395,
+        "h": -0.707
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 53.09,
         "h": -1.571
       }
     },
@@ -2123,13 +2109,13 @@
       "t": 17800,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.116,
+        "y": 51.316,
+        "h": -1.021
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 53.09,
         "h": -1.571
       }
     },
@@ -2137,13 +2123,13 @@
       "t": 18000,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.114,
+        "y": 51.217,
+        "h": -1.335
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 53.09,
         "h": -1.571
       }
     },
@@ -2151,13 +2137,13 @@
       "t": 18200,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.11,
+        "y": 51.099,
+        "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 53.09,
         "h": -1.571
       }
     },
@@ -2165,13 +2151,13 @@
       "t": 18400,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.106,
+        "y": 50.96,
+        "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 53.09,
         "h": -1.571
       }
     },
@@ -2179,13 +2165,13 @@
       "t": 18600,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.102,
+        "y": 50.801,
+        "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 52.95,
         "h": -1.571
       }
     },
@@ -2193,13 +2179,13 @@
       "t": 18800,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.097,
+        "y": 50.623,
+        "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 52.88,
         "h": -1.571
       }
     },
@@ -2207,13 +2193,13 @@
       "t": 19000,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.091,
+        "y": 50.426,
+        "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 52.6,
         "h": -1.571
       }
     },
@@ -2221,13 +2207,13 @@
       "t": 19200,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.086,
+        "y": 50.226,
+        "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 52.39,
         "h": -1.571
       }
     },
@@ -2235,13 +2221,13 @@
       "t": 19400,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.08,
+        "y": 50.026,
+        "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 52.32,
         "h": -1.571
       }
     },
@@ -2249,13 +2235,13 @@
       "t": 19600,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.074,
+        "y": 49.826,
+        "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 52.04,
         "h": -1.571
       }
     },
@@ -2263,13 +2249,13 @@
       "t": 19800,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
+        "x": 44.069,
+        "y": 49.626,
+        "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 54,
+        "y": 51.97,
         "h": -1.571
       }
     },
@@ -2277,330 +2263,8 @@
       "t": 20000,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
-      },
-      "passenger": {
-        "x": 44,
-        "y": 54,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 20200,
-      "attempt": 1,
-      "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
-      },
-      "passenger": {
-        "x": 44,
-        "y": 54,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 20400,
-      "attempt": 1,
-      "robot": {
-        "x": 44,
-        "y": 51.5,
-        "h": 1.571
-      },
-      "passenger": {
-        "x": 44,
-        "y": 54,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 20600,
-      "attempt": 1,
-      "robot": {
-        "x": 44.001,
-        "y": 51.501,
-        "h": 1.492
-      },
-      "passenger": {
-        "x": 44,
-        "y": 53.93,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 20800,
-      "attempt": 1,
-      "robot": {
-        "x": 44.013,
-        "y": 51.513,
-        "h": 1.178
-      },
-      "passenger": {
-        "x": 44,
-        "y": 53.65,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 21000,
-      "attempt": 1,
-      "robot": {
-        "x": 44.04,
-        "y": 51.54,
-        "h": 0.864
-      },
-      "passenger": {
-        "x": 44,
-        "y": 53.51,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 21200,
-      "attempt": 1,
-      "robot": {
-        "x": 44.08,
-        "y": 51.58,
-        "h": 0.785
-      },
-      "passenger": {
-        "x": 44,
-        "y": 53.51,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 21400,
-      "attempt": 1,
-      "robot": {
-        "x": 44.125,
-        "y": 51.625,
-        "h": 0.785
-      },
-      "passenger": {
-        "x": 44,
-        "y": 53.51,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 21600,
-      "attempt": 1,
-      "robot": {
-        "x": 44.123,
-        "y": 51.565,
-        "h": 0.471
-      },
-      "passenger": {
-        "x": 44,
-        "y": 53.51,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 21800,
-      "attempt": 1,
-      "robot": {
-        "x": 44.122,
-        "y": 51.525,
-        "h": 0.157
-      },
-      "passenger": {
-        "x": 44,
-        "y": 53.51,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 22000,
-      "attempt": 1,
-      "robot": {
-        "x": 44.121,
-        "y": 51.485,
-        "h": -0.157
-      },
-      "passenger": {
-        "x": 44,
-        "y": 53.51,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 22200,
-      "attempt": 1,
-      "robot": {
-        "x": 44.12,
-        "y": 51.44,
-        "h": -0.471
-      },
-      "passenger": {
-        "x": 44,
-        "y": 53.51,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 22400,
-      "attempt": 1,
-      "robot": {
-        "x": 44.118,
-        "y": 51.377,
-        "h": -0.785
-      },
-      "passenger": {
-        "x": 44,
-        "y": 53.51,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 22600,
-      "attempt": 1,
-      "robot": {
-        "x": 44.116,
-        "y": 51.293,
-        "h": -1.1
-      },
-      "passenger": {
-        "x": 44,
-        "y": 53.51,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 22800,
-      "attempt": 1,
-      "robot": {
-        "x": 44.113,
-        "y": 51.189,
-        "h": -1.414
-      },
-      "passenger": {
-        "x": 44,
-        "y": 53.3,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 23000,
-      "attempt": 1,
-      "robot": {
-        "x": 44.109,
-        "y": 51.066,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 53.02,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 23200,
-      "attempt": 1,
-      "robot": {
-        "x": 44.105,
-        "y": 50.922,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 52.95,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 23400,
-      "attempt": 1,
-      "robot": {
-        "x": 44.101,
-        "y": 50.759,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 52.95,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 23600,
-      "attempt": 1,
-      "robot": {
-        "x": 44.095,
-        "y": 50.575,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 52.81,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 23800,
-      "attempt": 1,
-      "robot": {
-        "x": 44.09,
-        "y": 50.376,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 52.67,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 24000,
-      "attempt": 1,
-      "robot": {
-        "x": 44.084,
-        "y": 50.176,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 52.46,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 24200,
-      "attempt": 1,
-      "robot": {
-        "x": 44.079,
-        "y": 49.976,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 52.18,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 24400,
-      "attempt": 1,
-      "robot": {
-        "x": 44.073,
-        "y": 49.776,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 52.11,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 24600,
-      "attempt": 1,
-      "robot": {
-        "x": 44.067,
-        "y": 49.576,
+        "x": 44.063,
+        "y": 49.426,
         "h": -1.599
       },
       "passenger": {
@@ -2610,95 +2274,81 @@
       }
     },
     {
-      "t": 24800,
+      "t": 20200,
       "attempt": 1,
       "robot": {
-        "x": 44.062,
-        "y": 49.376,
+        "x": 44.057,
+        "y": 49.226,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 51.62,
+        "y": 51.69,
         "h": -1.571
       }
     },
     {
-      "t": 25000,
+      "t": 20400,
       "attempt": 1,
       "robot": {
-        "x": 44.056,
-        "y": 49.176,
+        "x": 44.052,
+        "y": 49.026,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 51.41,
+        "y": 51.55,
         "h": -1.571
       }
     },
     {
-      "t": 25200,
+      "t": 20600,
       "attempt": 1,
       "robot": {
-        "x": 44.05,
-        "y": 48.976,
+        "x": 44.046,
+        "y": 48.827,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 51.13,
+        "y": 51.27,
         "h": -1.571
       }
     },
     {
-      "t": 25400,
+      "t": 20800,
       "attempt": 1,
       "robot": {
-        "x": 44.045,
-        "y": 48.777,
+        "x": 44.041,
+        "y": 48.627,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 50.99,
+        "y": 51.06,
         "h": -1.571
       }
     },
     {
-      "t": 25600,
+      "t": 21000,
       "attempt": 1,
       "robot": {
-        "x": 44.039,
-        "y": 48.577,
+        "x": 44.035,
+        "y": 48.427,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 50.71,
+        "y": 50.78,
         "h": -1.571
       }
     },
     {
-      "t": 25800,
+      "t": 21200,
       "attempt": 1,
       "robot": {
-        "x": 44.033,
-        "y": 48.377,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 50.5,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 26000,
-      "attempt": 1,
-      "robot": {
-        "x": 44.028,
-        "y": 48.177,
+        "x": 44.029,
+        "y": 48.227,
         "h": -1.599
       },
       "passenger": {
@@ -2708,25 +2358,11 @@
       }
     },
     {
-      "t": 26200,
+      "t": 21400,
       "attempt": 1,
       "robot": {
-        "x": 44.022,
-        "y": 47.977,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 50.5,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 26400,
-      "attempt": 1,
-      "robot": {
-        "x": 44.017,
-        "y": 47.777,
+        "x": 44.024,
+        "y": 48.027,
         "h": -1.599
       },
       "passenger": {
@@ -2736,53 +2372,81 @@
       }
     },
     {
-      "t": 26600,
+      "t": 21600,
       "attempt": 1,
       "robot": {
-        "x": 44.011,
-        "y": 47.577,
+        "x": 44.018,
+        "y": 47.827,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 49.94,
+        "y": 50.01,
         "h": -1.571
       }
     },
     {
-      "t": 26800,
+      "t": 21800,
       "attempt": 1,
       "robot": {
-        "x": 44.005,
-        "y": 47.377,
+        "x": 44.012,
+        "y": 47.627,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 49.66,
+        "y": 49.87,
         "h": -1.571
       }
     },
     {
-      "t": 27000,
+      "t": 22000,
       "attempt": 1,
       "robot": {
-        "x": 44,
-        "y": 47.177,
+        "x": 44.007,
+        "y": 47.427,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 49.38,
+        "y": 49.59,
         "h": -1.571
       }
     },
     {
-      "t": 27200,
+      "t": 22200,
       "attempt": 1,
       "robot": {
-        "x": 43.994,
-        "y": 46.977,
+        "x": 44.001,
+        "y": 47.227,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 44,
+        "y": 49.52,
+        "h": -1.571
+      }
+    },
+    {
+      "t": 22400,
+      "attempt": 1,
+      "robot": {
+        "x": 43.995,
+        "y": 47.027,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 44,
+        "y": 49.24,
+        "h": -1.571
+      }
+    },
+    {
+      "t": 22600,
+      "attempt": 1,
+      "robot": {
+        "x": 43.99,
+        "y": 46.827,
         "h": -1.599
       },
       "passenger": {
@@ -2792,11 +2456,11 @@
       }
     },
     {
-      "t": 27400,
+      "t": 22800,
       "attempt": 1,
       "robot": {
-        "x": 43.988,
-        "y": 46.777,
+        "x": 43.984,
+        "y": 46.627,
         "h": -1.599
       },
       "passenger": {
@@ -2806,109 +2470,67 @@
       }
     },
     {
-      "t": 27600,
+      "t": 23000,
       "attempt": 1,
       "robot": {
-        "x": 43.983,
-        "y": 46.577,
+        "x": 43.979,
+        "y": 46.428,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 48.82,
+        "y": 48.68,
         "h": -1.571
       }
     },
     {
-      "t": 27800,
+      "t": 23200,
       "attempt": 1,
       "robot": {
-        "x": 43.977,
-        "y": 46.378,
+        "x": 43.973,
+        "y": 46.228,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 48.54,
+        "y": 48.47,
         "h": -1.571
       }
     },
     {
-      "t": 28000,
+      "t": 23400,
       "attempt": 1,
       "robot": {
-        "x": 43.972,
-        "y": 46.178,
+        "x": 43.967,
+        "y": 46.028,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 48.54,
+        "y": 48.26,
         "h": -1.571
       }
     },
     {
-      "t": 28200,
+      "t": 23600,
       "attempt": 1,
       "robot": {
-        "x": 43.966,
-        "y": 45.978,
+        "x": 43.962,
+        "y": 45.828,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 48.54,
+        "y": 47.98,
         "h": -1.571
       }
     },
     {
-      "t": 28400,
+      "t": 23800,
       "attempt": 1,
       "robot": {
-        "x": 43.96,
-        "y": 45.778,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 48.4,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 28600,
-      "attempt": 1,
-      "robot": {
-        "x": 43.955,
-        "y": 45.578,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 48.12,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 28800,
-      "attempt": 1,
-      "robot": {
-        "x": 43.949,
-        "y": 45.378,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 48.05,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 29000,
-      "attempt": 1,
-      "robot": {
-        "x": 43.943,
-        "y": 45.178,
+        "x": 43.956,
+        "y": 45.628,
         "h": -1.599
       },
       "passenger": {
@@ -2918,11 +2540,25 @@
       }
     },
     {
-      "t": 29200,
+      "t": 24000,
       "attempt": 1,
       "robot": {
-        "x": 43.938,
-        "y": 44.978,
+        "x": 43.95,
+        "y": 45.428,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 44,
+        "y": 47.77,
+        "h": -1.571
+      }
+    },
+    {
+      "t": 24200,
+      "attempt": 1,
+      "robot": {
+        "x": 43.945,
+        "y": 45.228,
         "h": -1.599
       },
       "passenger": {
@@ -2932,11 +2568,11 @@
       }
     },
     {
-      "t": 29400,
+      "t": 24400,
       "attempt": 1,
       "robot": {
-        "x": 43.932,
-        "y": 44.778,
+        "x": 43.939,
+        "y": 45.028,
         "h": -1.599
       },
       "passenger": {
@@ -2946,11 +2582,11 @@
       }
     },
     {
-      "t": 29600,
+      "t": 24600,
       "attempt": 1,
       "robot": {
-        "x": 43.926,
-        "y": 44.578,
+        "x": 43.934,
+        "y": 44.828,
         "h": -1.599
       },
       "passenger": {
@@ -2960,11 +2596,25 @@
       }
     },
     {
-      "t": 29800,
+      "t": 24800,
       "attempt": 1,
       "robot": {
-        "x": 43.921,
-        "y": 44.378,
+        "x": 43.928,
+        "y": 44.628,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 44,
+        "y": 46.93,
+        "h": -1.571
+      }
+    },
+    {
+      "t": 25000,
+      "attempt": 1,
+      "robot": {
+        "x": 43.922,
+        "y": 44.428,
         "h": -1.599
       },
       "passenger": {
@@ -2974,11 +2624,25 @@
       }
     },
     {
-      "t": 30000,
+      "t": 25200,
       "attempt": 1,
       "robot": {
-        "x": 43.915,
-        "y": 44.178,
+        "x": 43.917,
+        "y": 44.228,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 44,
+        "y": 46.51,
+        "h": -1.571
+      }
+    },
+    {
+      "t": 25400,
+      "attempt": 1,
+      "robot": {
+        "x": 43.911,
+        "y": 44.028,
         "h": -1.599
       },
       "passenger": {
@@ -2988,39 +2652,25 @@
       }
     },
     {
-      "t": 30200,
+      "t": 25600,
       "attempt": 1,
       "robot": {
-        "x": 43.91,
-        "y": 43.978,
+        "x": 43.905,
+        "y": 43.829,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 46.3,
+        "y": 46.09,
         "h": -1.571
       }
     },
     {
-      "t": 30400,
+      "t": 25800,
       "attempt": 1,
       "robot": {
-        "x": 43.904,
-        "y": 43.779,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 46.02,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 30600,
-      "attempt": 1,
-      "robot": {
-        "x": 43.898,
-        "y": 43.579,
+        "x": 43.9,
+        "y": 43.629,
         "h": -1.599
       },
       "passenger": {
@@ -3030,165 +2680,179 @@
       }
     },
     {
-      "t": 30800,
+      "t": 26000,
       "attempt": 1,
       "robot": {
-        "x": 43.893,
-        "y": 43.379,
+        "x": 43.894,
+        "y": 43.429,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 45.81,
+        "y": 45.74,
         "h": -1.571
       }
     },
     {
-      "t": 31000,
+      "t": 26200,
       "attempt": 1,
       "robot": {
-        "x": 43.887,
-        "y": 43.179,
+        "x": 43.888,
+        "y": 43.229,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 45.53,
+        "y": 45.6,
         "h": -1.571
       }
     },
     {
-      "t": 31200,
+      "t": 26400,
       "attempt": 1,
       "robot": {
-        "x": 43.881,
-        "y": 42.979,
+        "x": 43.883,
+        "y": 43.029,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 45.25,
+        "y": 45.32,
         "h": -1.571
       }
     },
     {
-      "t": 31400,
+      "t": 26600,
       "attempt": 1,
       "robot": {
-        "x": 43.876,
-        "y": 42.779,
+        "x": 43.877,
+        "y": 42.829,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 45.18,
+        "y": 45.04,
         "h": -1.571
       }
     },
     {
-      "t": 31600,
+      "t": 26800,
       "attempt": 1,
       "robot": {
-        "x": 43.87,
-        "y": 42.579,
+        "x": 43.872,
+        "y": 42.629,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 44.9,
+        "y": 44.76,
         "h": -1.571
       }
     },
     {
-      "t": 31800,
+      "t": 27000,
       "attempt": 1,
       "robot": {
-        "x": 43.865,
-        "y": 42.379,
+        "x": 43.866,
+        "y": 42.429,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 44.62,
+        "y": 44.69,
         "h": -1.571
       }
     },
     {
-      "t": 32000,
+      "t": 27200,
       "attempt": 1,
       "robot": {
-        "x": 43.859,
-        "y": 42.179,
+        "x": 43.86,
+        "y": 42.229,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 44.34,
+        "y": 44.41,
         "h": -1.571
       }
     },
     {
-      "t": 32200,
+      "t": 27400,
       "attempt": 1,
       "robot": {
-        "x": 43.853,
-        "y": 41.979,
+        "x": 43.855,
+        "y": 42.029,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 44.06,
+        "y": 44.27,
         "h": -1.571
       }
     },
     {
-      "t": 32400,
+      "t": 27600,
       "attempt": 1,
       "robot": {
-        "x": 43.848,
-        "y": 41.779,
+        "x": 43.849,
+        "y": 41.829,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 44.06,
+        "y": 43.99,
         "h": -1.571
       }
     },
     {
-      "t": 32600,
+      "t": 27800,
       "attempt": 1,
       "robot": {
-        "x": 43.842,
-        "y": 41.579,
+        "x": 43.843,
+        "y": 41.629,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 43.78,
+        "y": 43.92,
         "h": -1.571
       }
     },
     {
-      "t": 32800,
+      "t": 28000,
       "attempt": 1,
       "robot": {
-        "x": 43.836,
-        "y": 41.38,
+        "x": 43.838,
+        "y": 41.429,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 43.71,
+        "y": 43.85,
         "h": -1.571
       }
     },
     {
-      "t": 33000,
+      "t": 28200,
       "attempt": 1,
       "robot": {
-        "x": 43.831,
-        "y": 41.18,
+        "x": 43.832,
+        "y": 41.23,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 44,
+        "y": 43.85,
+        "h": -1.571
+      }
+    },
+    {
+      "t": 28400,
+      "attempt": 1,
+      "robot": {
+        "x": 43.827,
+        "y": 41.03,
         "h": -1.599
       },
       "passenger": {
@@ -3198,11 +2862,11 @@
       }
     },
     {
-      "t": 33200,
+      "t": 28600,
       "attempt": 1,
       "robot": {
-        "x": 43.825,
-        "y": 40.98,
+        "x": 43.821,
+        "y": 40.83,
         "h": -1.599
       },
       "passenger": {
@@ -3212,11 +2876,11 @@
       }
     },
     {
-      "t": 33400,
+      "t": 28800,
       "attempt": 1,
       "robot": {
-        "x": 43.819,
-        "y": 40.78,
+        "x": 43.815,
+        "y": 40.63,
         "h": -1.599
       },
       "passenger": {
@@ -3226,11 +2890,11 @@
       }
     },
     {
-      "t": 33600,
+      "t": 29000,
       "attempt": 1,
       "robot": {
-        "x": 43.814,
-        "y": 40.58,
+        "x": 43.81,
+        "y": 40.43,
         "h": -1.599
       },
       "passenger": {
@@ -3240,81 +2904,67 @@
       }
     },
     {
-      "t": 33800,
+      "t": 29200,
       "attempt": 1,
       "robot": {
-        "x": 43.808,
-        "y": 40.38,
+        "x": 43.804,
+        "y": 40.23,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 42.59,
+        "y": 42.52,
         "h": -1.571
       }
     },
     {
-      "t": 34000,
+      "t": 29400,
       "attempt": 1,
       "robot": {
-        "x": 43.803,
-        "y": 40.18,
+        "x": 43.798,
+        "y": 40.03,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 42.38,
+        "y": 42.24,
         "h": -1.571
       }
     },
     {
-      "t": 34200,
+      "t": 29600,
       "attempt": 1,
       "robot": {
-        "x": 43.797,
-        "y": 39.98,
+        "x": 43.793,
+        "y": 39.83,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 42.38,
+        "y": 41.96,
         "h": -1.571
       }
     },
     {
-      "t": 34400,
+      "t": 29800,
       "attempt": 1,
       "robot": {
-        "x": 43.791,
-        "y": 39.78,
+        "x": 43.787,
+        "y": 39.63,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 42.17,
+        "y": 41.82,
         "h": -1.571
       }
     },
     {
-      "t": 34600,
+      "t": 30000,
       "attempt": 1,
       "robot": {
-        "x": 43.786,
-        "y": 39.58,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 41.89,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 34800,
-      "attempt": 1,
-      "robot": {
-        "x": 43.78,
-        "y": 39.38,
+        "x": 43.781,
+        "y": 39.43,
         "h": -1.599
       },
       "passenger": {
@@ -3324,11 +2974,11 @@
       }
     },
     {
-      "t": 35000,
+      "t": 30200,
       "attempt": 1,
       "robot": {
-        "x": 43.774,
-        "y": 39.18,
+        "x": 43.776,
+        "y": 39.23,
         "h": -1.599
       },
       "passenger": {
@@ -3338,25 +2988,11 @@
       }
     },
     {
-      "t": 35200,
+      "t": 30400,
       "attempt": 1,
       "robot": {
-        "x": 43.769,
-        "y": 38.98,
-        "h": -1.599
-      },
-      "passenger": {
-        "x": 44,
-        "y": 41.4,
-        "h": -1.571
-      }
-    },
-    {
-      "t": 35400,
-      "attempt": 1,
-      "robot": {
-        "x": 43.763,
-        "y": 38.781,
+        "x": 43.77,
+        "y": 39.03,
         "h": -1.599
       },
       "passenger": {
@@ -3366,58 +3002,408 @@
       }
     },
     {
-      "t": 35600,
+      "t": 30600,
       "attempt": 1,
       "robot": {
-        "x": 43.758,
-        "y": 38.581,
+        "x": 43.765,
+        "y": 38.831,
         "h": -1.599
       },
       "passenger": {
         "x": 44,
-        "y": 40.84,
+        "y": 40.98,
         "h": -1.571
+      }
+    },
+    {
+      "t": 30800,
+      "attempt": 1,
+      "robot": {
+        "x": 43.759,
+        "y": 38.631,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 44,
+        "y": 40.91,
+        "h": -1.571
+      }
+    },
+    {
+      "t": 31000,
+      "attempt": 1,
+      "robot": {
+        "x": 43.753,
+        "y": 38.431,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 44,
+        "y": 40.7,
+        "h": -1.571
+      }
+    },
+    {
+      "t": 31200,
+      "attempt": 1,
+      "robot": {
+        "x": 43.748,
+        "y": 38.231,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 44,
+        "y": 40.42,
+        "h": -1.571
+      }
+    },
+    {
+      "t": 31400,
+      "attempt": 1,
+      "robot": {
+        "x": 43.742,
+        "y": 38.031,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 44,
+        "y": 40.28,
+        "h": -1.571
+      }
+    },
+    {
+      "t": 31600,
+      "attempt": 1,
+      "robot": {
+        "x": 43.736,
+        "y": 37.831,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 44,
+        "y": 40.07,
+        "h": -1.571
+      }
+    },
+    {
+      "t": 31800,
+      "attempt": 1,
+      "robot": {
+        "x": 43.731,
+        "y": 37.631,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.983,
+        "y": 39.791,
+        "h": -1.731
+      }
+    },
+    {
+      "t": 32000,
+      "attempt": 1,
+      "robot": {
+        "x": 43.725,
+        "y": 37.431,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.885,
+        "y": 39.53,
+        "h": -2.051
+      }
+    },
+    {
+      "t": 32200,
+      "attempt": 1,
+      "robot": {
+        "x": 43.72,
+        "y": 37.231,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.858,
+        "y": 39.466,
+        "h": -1.891
+      }
+    },
+    {
+      "t": 32400,
+      "attempt": 1,
+      "robot": {
+        "x": 43.714,
+        "y": 37.031,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.835,
+        "y": 39.257,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 32600,
+      "attempt": 1,
+      "robot": {
+        "x": 43.708,
+        "y": 36.831,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.824,
+        "y": 39.117,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 32800,
+      "attempt": 1,
+      "robot": {
+        "x": 43.703,
+        "y": 36.631,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.824,
+        "y": 39.117,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 33000,
+      "attempt": 1,
+      "robot": {
+        "x": 43.697,
+        "y": 36.431,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.802,
+        "y": 38.838,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 33200,
+      "attempt": 1,
+      "robot": {
+        "x": 43.691,
+        "y": 36.232,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.779,
+        "y": 38.559,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 33400,
+      "attempt": 1,
+      "robot": {
+        "x": 43.686,
+        "y": 36.032,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.757,
+        "y": 38.28,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 33600,
+      "attempt": 1,
+      "robot": {
+        "x": 43.68,
+        "y": 35.832,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.735,
+        "y": 38.001,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 33800,
+      "attempt": 1,
+      "robot": {
+        "x": 43.674,
+        "y": 35.632,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.718,
+        "y": 37.792,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 34000,
+      "attempt": 1,
+      "robot": {
+        "x": 43.669,
+        "y": 35.432,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.707,
+        "y": 37.652,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 34200,
+      "attempt": 1,
+      "robot": {
+        "x": 43.663,
+        "y": 35.232,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.684,
+        "y": 37.373,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 34400,
+      "attempt": 1,
+      "robot": {
+        "x": 43.658,
+        "y": 35.032,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.673,
+        "y": 37.233,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 34600,
+      "attempt": 1,
+      "robot": {
+        "x": 43.652,
+        "y": 34.832,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.656,
+        "y": 37.024,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 34800,
+      "attempt": 1,
+      "robot": {
+        "x": 43.646,
+        "y": 34.632,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.64,
+        "y": 36.815,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 35000,
+      "attempt": 1,
+      "robot": {
+        "x": 43.641,
+        "y": 34.432,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.64,
+        "y": 36.815,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 35200,
+      "attempt": 1,
+      "robot": {
+        "x": 43.635,
+        "y": 34.232,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.628,
+        "y": 36.675,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 35400,
+      "attempt": 1,
+      "robot": {
+        "x": 43.629,
+        "y": 34.032,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.606,
+        "y": 36.396,
+        "h": -1.651
+      }
+    },
+    {
+      "t": 35600,
+      "attempt": 1,
+      "robot": {
+        "x": 43.624,
+        "y": 33.833,
+        "h": -1.599
+      },
+      "passenger": {
+        "x": 43.584,
+        "y": 36.117,
+        "h": -1.651
       }
     },
     {
       "t": 35800,
       "attempt": 1,
       "robot": {
-        "x": 43.752,
-        "y": 38.381,
+        "x": 43.618,
+        "y": 33.633,
         "h": -1.599
       },
       "passenger": {
-        "x": 44,
-        "y": 40.56,
-        "h": -1.571
+        "x": 43.561,
+        "y": 35.838,
+        "h": -1.651
       }
     },
     {
       "t": 36000,
       "attempt": 1,
       "robot": {
-        "x": 43.746,
-        "y": 38.181,
+        "x": 43.613,
+        "y": 33.433,
         "h": -1.599
       },
       "passenger": {
-        "x": 44,
-        "y": 40.28,
-        "h": -1.571
+        "x": 43.55,
+        "y": 35.698,
+        "h": -1.651
       }
     },
     {
       "t": 36200,
       "attempt": 1,
       "robot": {
-        "x": 43.741,
-        "y": 37.981,
+        "x": 43.607,
+        "y": 33.233,
         "h": -1.599
       },
       "passenger": {
-        "x": 44,
-        "y": 40.28,
+        "x": 43.528,
+        "y": 35.419,
         "h": -1.651
       }
     },
@@ -3425,13 +3411,13 @@
       "t": 36400,
       "attempt": 1,
       "robot": {
-        "x": 43.735,
-        "y": 37.781,
+        "x": 43.601,
+        "y": 33.033,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.983,
-        "y": 40.071,
+        "x": 43.522,
+        "y": 35.35,
         "h": -1.651
       }
     },
@@ -3439,13 +3425,13 @@
       "t": 36600,
       "attempt": 1,
       "robot": {
-        "x": 43.729,
-        "y": 37.581,
+        "x": 43.596,
+        "y": 32.833,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.966,
-        "y": 39.861,
+        "x": 43.511,
+        "y": 35.21,
         "h": -1.651
       }
     },
@@ -3453,13 +3439,13 @@
       "t": 36800,
       "attempt": 1,
       "robot": {
-        "x": 43.724,
-        "y": 37.381,
+        "x": 43.59,
+        "y": 32.633,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.955,
-        "y": 39.722,
+        "x": 43.489,
+        "y": 34.931,
         "h": -1.651
       }
     },
@@ -3467,657 +3453,657 @@
       "t": 37000,
       "attempt": 1,
       "robot": {
-        "x": 43.718,
-        "y": 37.181,
+        "x": 43.584,
+        "y": 32.433,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.933,
-        "y": 39.443,
-        "h": -1.651
+        "x": 43.489,
+        "y": 34.651,
+        "h": -1.571
       }
     },
     {
       "t": 37200,
       "attempt": 1,
       "robot": {
-        "x": 43.713,
-        "y": 36.981,
+        "x": 43.579,
+        "y": 32.233,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.91,
-        "y": 39.164,
-        "h": -1.651
+        "x": 43.489,
+        "y": 34.371,
+        "h": -1.571
       }
     },
     {
       "t": 37400,
       "attempt": 1,
       "robot": {
-        "x": 43.707,
-        "y": 36.781,
+        "x": 43.573,
+        "y": 32.033,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.899,
-        "y": 39.024,
-        "h": -1.651
+        "x": 43.489,
+        "y": 34.231,
+        "h": -1.571
       }
     },
     {
       "t": 37600,
       "attempt": 1,
       "robot": {
-        "x": 43.701,
-        "y": 36.581,
+        "x": 43.567,
+        "y": 31.833,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.877,
-        "y": 38.745,
-        "h": -1.651
+        "x": 43.489,
+        "y": 34.021,
+        "h": -1.571
       }
     },
     {
       "t": 37800,
       "attempt": 1,
       "robot": {
-        "x": 43.696,
-        "y": 36.381,
+        "x": 43.562,
+        "y": 31.633,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.866,
-        "y": 38.605,
-        "h": -1.651
+        "x": 43.489,
+        "y": 33.881,
+        "h": -1.571
       }
     },
     {
       "t": 38000,
       "attempt": 1,
       "robot": {
-        "x": 43.69,
-        "y": 36.182,
+        "x": 43.556,
+        "y": 31.433,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.855,
-        "y": 38.466,
-        "h": -1.651
+        "x": 43.489,
+        "y": 33.601,
+        "h": -1.571
       }
     },
     {
       "t": 38200,
       "attempt": 1,
       "robot": {
-        "x": 43.684,
-        "y": 35.982,
+        "x": 43.551,
+        "y": 31.234,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.832,
-        "y": 38.187,
-        "h": -1.651
+        "x": 43.489,
+        "y": 33.321,
+        "h": -1.571
       }
     },
     {
       "t": 38400,
       "attempt": 1,
       "robot": {
-        "x": 43.679,
-        "y": 35.782,
+        "x": 43.545,
+        "y": 31.034,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.827,
-        "y": 38.117,
-        "h": -1.651
+        "x": 43.489,
+        "y": 33.251,
+        "h": -1.571
       }
     },
     {
       "t": 38600,
       "attempt": 1,
       "robot": {
-        "x": 43.673,
-        "y": 35.582,
+        "x": 43.539,
+        "y": 30.834,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.827,
-        "y": 38.117,
-        "h": -1.651
+        "x": 43.489,
+        "y": 33.111,
+        "h": -1.571
       }
     },
     {
       "t": 38800,
       "attempt": 1,
       "robot": {
-        "x": 43.667,
-        "y": 35.382,
+        "x": 43.534,
+        "y": 30.634,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.804,
-        "y": 37.838,
-        "h": -1.651
+        "x": 43.489,
+        "y": 32.831,
+        "h": -1.571
       }
     },
     {
       "t": 39000,
       "attempt": 1,
       "robot": {
-        "x": 43.662,
-        "y": 35.182,
+        "x": 43.528,
+        "y": 30.434,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.793,
-        "y": 37.698,
-        "h": -1.651
+        "x": 43.489,
+        "y": 32.691,
+        "h": -1.571
       }
     },
     {
       "t": 39200,
       "attempt": 1,
       "robot": {
-        "x": 43.656,
-        "y": 34.982,
+        "x": 43.522,
+        "y": 30.234,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.771,
-        "y": 37.419,
-        "h": -1.651
+        "x": 43.489,
+        "y": 32.551,
+        "h": -1.571
       }
     },
     {
       "t": 39400,
       "attempt": 1,
       "robot": {
-        "x": 43.651,
-        "y": 34.782,
+        "x": 43.517,
+        "y": 30.034,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.765,
-        "y": 37.349,
-        "h": -1.651
+        "x": 43.489,
+        "y": 32.271,
+        "h": -1.571
       }
     },
     {
       "t": 39600,
       "attempt": 1,
       "robot": {
-        "x": 43.645,
-        "y": 34.582,
+        "x": 43.511,
+        "y": 29.834,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.748,
-        "y": 37.14,
-        "h": -1.651
+        "x": 43.489,
+        "y": 31.991,
+        "h": -1.571
       }
     },
     {
       "t": 39800,
       "attempt": 1,
       "robot": {
-        "x": 43.639,
-        "y": 34.382,
+        "x": 43.506,
+        "y": 29.634,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.726,
-        "y": 36.861,
-        "h": -1.651
+        "x": 43.489,
+        "y": 31.851,
+        "h": -1.571
       }
     },
     {
       "t": 40000,
       "attempt": 1,
       "robot": {
-        "x": 43.634,
-        "y": 34.182,
+        "x": 43.5,
+        "y": 29.434,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.704,
-        "y": 36.582,
-        "h": -1.651
+        "x": 43.489,
+        "y": 31.641,
+        "h": -1.571
       }
     },
     {
       "t": 40200,
       "attempt": 1,
       "robot": {
-        "x": 43.628,
-        "y": 33.982,
+        "x": 43.494,
+        "y": 29.234,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.681,
-        "y": 36.303,
-        "h": -1.651
+        "x": 43.489,
+        "y": 31.501,
+        "h": -1.571
       }
     },
     {
       "t": 40400,
       "attempt": 1,
       "robot": {
-        "x": 43.622,
-        "y": 33.783,
+        "x": 43.489,
+        "y": 29.034,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.664,
-        "y": 36.093,
-        "h": -1.651
+        "x": 43.489,
+        "y": 31.361,
+        "h": -1.571
       }
     },
     {
       "t": 40600,
       "attempt": 1,
       "robot": {
-        "x": 43.617,
-        "y": 33.583,
+        "x": 43.483,
+        "y": 28.834,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.642,
-        "y": 35.814,
-        "h": -1.651
+        "x": 43.489,
+        "y": 31.081,
+        "h": -1.571
       }
     },
     {
       "t": 40800,
       "attempt": 1,
       "robot": {
-        "x": 43.611,
-        "y": 33.383,
+        "x": 43.477,
+        "y": 28.635,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.631,
-        "y": 35.675,
-        "h": -1.651
+        "x": 43.489,
+        "y": 30.801,
+        "h": -1.571
       }
     },
     {
       "t": 41000,
       "attempt": 1,
       "robot": {
-        "x": 43.606,
-        "y": 33.183,
+        "x": 43.472,
+        "y": 28.435,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.614,
-        "y": 35.465,
-        "h": -1.651
+        "x": 43.489,
+        "y": 30.591,
+        "h": -1.571
       }
     },
     {
       "t": 41200,
       "attempt": 1,
       "robot": {
-        "x": 43.6,
-        "y": 32.983,
+        "x": 43.466,
+        "y": 28.235,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 35.186,
-        "h": -1.651
+        "x": 43.489,
+        "y": 30.381,
+        "h": -1.571
       }
     },
     {
       "t": 41400,
       "attempt": 1,
       "robot": {
-        "x": 43.594,
-        "y": 32.783,
+        "x": 43.46,
+        "y": 28.035,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.58,
-        "y": 35.047,
-        "h": -1.651
+        "x": 43.489,
+        "y": 30.241,
+        "h": -1.571
       }
     },
     {
       "t": 41600,
       "attempt": 1,
       "robot": {
-        "x": 43.589,
-        "y": 32.583,
+        "x": 43.455,
+        "y": 27.835,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.564,
-        "y": 34.837,
-        "h": -1.651
+        "x": 43.489,
+        "y": 30.031,
+        "h": -1.571
       }
     },
     {
       "t": 41800,
       "attempt": 1,
       "robot": {
-        "x": 43.583,
-        "y": 32.383,
+        "x": 43.449,
+        "y": 27.635,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.552,
-        "y": 34.698,
-        "h": -1.651
+        "x": 43.489,
+        "y": 29.751,
+        "h": -1.571
       }
     },
     {
       "t": 42000,
       "attempt": 1,
       "robot": {
-        "x": 43.577,
-        "y": 32.183,
+        "x": 43.444,
+        "y": 27.435,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.53,
-        "y": 34.419,
-        "h": -1.651
+        "x": 43.489,
+        "y": 29.681,
+        "h": -1.571
       }
     },
     {
       "t": 42200,
       "attempt": 1,
       "robot": {
-        "x": 43.572,
-        "y": 31.983,
+        "x": 43.438,
+        "y": 27.235,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.508,
-        "y": 34.14,
-        "h": -1.651
+        "x": 43.489,
+        "y": 29.471,
+        "h": -1.571
       }
     },
     {
       "t": 42400,
       "attempt": 1,
       "robot": {
-        "x": 43.566,
-        "y": 31.783,
+        "x": 43.432,
+        "y": 27.035,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.508,
-        "y": 34.14,
-        "h": -1.651
+        "x": 43.489,
+        "y": 29.191,
+        "h": -1.571
       }
     },
     {
       "t": 42600,
       "attempt": 1,
       "robot": {
-        "x": 43.56,
-        "y": 31.583,
+        "x": 43.427,
+        "y": 26.835,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.491,
-        "y": 33.93,
-        "h": -1.651
+        "x": 43.489,
+        "y": 28.981,
+        "h": -1.571
       }
     },
     {
       "t": 42800,
       "attempt": 1,
       "robot": {
-        "x": 43.555,
-        "y": 31.383,
+        "x": 43.421,
+        "y": 26.635,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.485,
-        "y": 33.861,
-        "h": -1.651
+        "x": 43.489,
+        "y": 28.911,
+        "h": -1.571
       }
     },
     {
       "t": 43000,
       "attempt": 1,
       "robot": {
-        "x": 43.549,
-        "y": 31.184,
+        "x": 43.415,
+        "y": 26.435,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.485,
-        "y": 33.861,
-        "h": -1.651
+        "x": 43.489,
+        "y": 28.631,
+        "h": -1.571
       }
     },
     {
       "t": 43200,
       "attempt": 1,
       "robot": {
-        "x": 43.544,
-        "y": 30.984,
+        "x": 43.41,
+        "y": 26.236,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.474,
-        "y": 33.721,
-        "h": -1.651
+        "x": 43.489,
+        "y": 28.631,
+        "h": -1.571
       }
     },
     {
       "t": 43400,
       "attempt": 1,
       "robot": {
-        "x": 43.538,
-        "y": 30.784,
+        "x": 43.404,
+        "y": 26.036,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.457,
-        "y": 33.512,
-        "h": -1.651
+        "x": 43.489,
+        "y": 28.561,
+        "h": -1.571
       }
     },
     {
       "t": 43600,
       "attempt": 1,
       "robot": {
-        "x": 43.532,
-        "y": 30.584,
+        "x": 43.399,
+        "y": 25.836,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.446,
-        "y": 33.372,
-        "h": -1.651
+        "x": 43.489,
+        "y": 28.281,
+        "h": -1.571
       }
     },
     {
       "t": 43800,
       "attempt": 1,
       "robot": {
-        "x": 43.527,
-        "y": 30.384,
+        "x": 43.393,
+        "y": 25.636,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.424,
-        "y": 33.093,
-        "h": -1.651
+        "x": 43.489,
+        "y": 28.001,
+        "h": -1.571
       }
     },
     {
       "t": 44000,
       "attempt": 1,
       "robot": {
-        "x": 43.521,
-        "y": 30.184,
+        "x": 43.387,
+        "y": 25.436,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.401,
-        "y": 32.814,
-        "h": -1.651
+        "x": 43.489,
+        "y": 27.721,
+        "h": -1.571
       }
     },
     {
       "t": 44200,
       "attempt": 1,
       "robot": {
-        "x": 43.515,
-        "y": 29.984,
+        "x": 43.382,
+        "y": 25.236,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.407,
-        "y": 32.535,
-        "h": -1.491
+        "x": 43.489,
+        "y": 27.441,
+        "h": -1.571
       }
     },
     {
       "t": 44400,
       "attempt": 1,
       "robot": {
-        "x": 43.51,
-        "y": 29.784,
+        "x": 43.376,
+        "y": 25.036,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.429,
-        "y": 32.256,
-        "h": -1.491
+        "x": 43.489,
+        "y": 27.231,
+        "h": -1.571
       }
     },
     {
       "t": 44600,
       "attempt": 1,
       "robot": {
-        "x": 43.504,
-        "y": 29.584,
+        "x": 43.37,
+        "y": 24.836,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.441,
-        "y": 32.116,
-        "h": -1.491
+        "x": 43.489,
+        "y": 26.951,
+        "h": -1.571
       }
     },
     {
       "t": 44800,
       "attempt": 1,
       "robot": {
-        "x": 43.499,
-        "y": 29.384,
+        "x": 43.365,
+        "y": 24.636,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.452,
-        "y": 31.976,
-        "h": -1.491
+        "x": 43.489,
+        "y": 26.881,
+        "h": -1.571
       }
     },
     {
       "t": 45000,
       "attempt": 1,
       "robot": {
-        "x": 43.493,
-        "y": 29.184,
+        "x": 43.359,
+        "y": 24.436,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.474,
-        "y": 31.697,
-        "h": -1.491
+        "x": 43.489,
+        "y": 26.671,
+        "h": -1.571
       }
     },
     {
       "t": 45200,
       "attempt": 1,
       "robot": {
-        "x": 43.487,
-        "y": 28.984,
+        "x": 43.353,
+        "y": 24.236,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.497,
-        "y": 31.418,
-        "h": -1.491
+        "x": 43.489,
+        "y": 26.391,
+        "h": -1.571
       }
     },
     {
       "t": 45400,
       "attempt": 1,
       "robot": {
-        "x": 43.482,
-        "y": 28.785,
+        "x": 43.348,
+        "y": 24.036,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.519,
-        "y": 31.139,
-        "h": -1.491
+        "x": 43.489,
+        "y": 26.251,
+        "h": -1.571
       }
     },
     {
       "t": 45600,
       "attempt": 1,
       "robot": {
-        "x": 43.476,
-        "y": 28.585,
+        "x": 43.342,
+        "y": 23.836,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.541,
-        "y": 30.86,
-        "h": -1.491
+        "x": 43.489,
+        "y": 26.111,
+        "h": -1.571
       }
     },
     {
       "t": 45800,
       "attempt": 1,
       "robot": {
-        "x": 43.47,
-        "y": 28.385,
+        "x": 43.337,
+        "y": 23.637,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.564,
-        "y": 30.581,
-        "h": -1.491
+        "x": 43.489,
+        "y": 25.831,
+        "h": -1.571
       }
     },
     {
       "t": 46000,
       "attempt": 1,
       "robot": {
-        "x": 43.465,
-        "y": 28.185,
+        "x": 43.331,
+        "y": 23.437,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.586,
-        "y": 30.302,
-        "h": -1.491
+        "x": 43.489,
+        "y": 25.551,
+        "h": -1.571
       }
     },
     {
       "t": 46200,
       "attempt": 1,
       "robot": {
-        "x": 43.459,
-        "y": 27.985,
+        "x": 43.325,
+        "y": 23.237,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 30.232,
+        "x": 43.489,
+        "y": 25.411,
         "h": -1.571
       }
     },
@@ -4125,13 +4111,13 @@
       "t": 46400,
       "attempt": 1,
       "robot": {
-        "x": 43.453,
-        "y": 27.785,
+        "x": 43.32,
+        "y": 23.037,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 30.092,
+        "x": 43.489,
+        "y": 25.271,
         "h": -1.571
       }
     },
@@ -4139,13 +4125,13 @@
       "t": 46600,
       "attempt": 1,
       "robot": {
-        "x": 43.448,
-        "y": 27.585,
+        "x": 43.314,
+        "y": 22.837,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 29.952,
+        "x": 43.489,
+        "y": 25.271,
         "h": -1.571
       }
     },
@@ -4153,13 +4139,13 @@
       "t": 46800,
       "attempt": 1,
       "robot": {
-        "x": 43.442,
-        "y": 27.385,
+        "x": 43.308,
+        "y": 22.637,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 29.672,
+        "x": 43.489,
+        "y": 25.131,
         "h": -1.571
       }
     },
@@ -4167,13 +4153,13 @@
       "t": 47000,
       "attempt": 1,
       "robot": {
-        "x": 43.437,
-        "y": 27.185,
+        "x": 43.303,
+        "y": 22.437,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 29.392,
+        "x": 43.489,
+        "y": 24.851,
         "h": -1.571
       }
     },
@@ -4181,13 +4167,13 @@
       "t": 47200,
       "attempt": 1,
       "robot": {
-        "x": 43.431,
-        "y": 26.985,
+        "x": 43.297,
+        "y": 22.237,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 29.252,
+        "x": 43.489,
+        "y": 24.571,
         "h": -1.571
       }
     },
@@ -4195,13 +4181,13 @@
       "t": 47400,
       "attempt": 1,
       "robot": {
-        "x": 43.425,
-        "y": 26.785,
+        "x": 43.292,
+        "y": 22.037,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 29.182,
+        "x": 43.489,
+        "y": 24.291,
         "h": -1.571
       }
     },
@@ -4209,13 +4195,13 @@
       "t": 47600,
       "attempt": 1,
       "robot": {
-        "x": 43.42,
-        "y": 26.585,
+        "x": 43.286,
+        "y": 21.837,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 29.042,
+        "x": 43.489,
+        "y": 24.011,
         "h": -1.571
       }
     },
@@ -4223,13 +4209,13 @@
       "t": 47800,
       "attempt": 1,
       "robot": {
-        "x": 43.414,
-        "y": 26.385,
+        "x": 43.28,
+        "y": 21.637,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 28.762,
+        "x": 43.489,
+        "y": 23.871,
         "h": -1.571
       }
     },
@@ -4237,13 +4223,13 @@
       "t": 48000,
       "attempt": 1,
       "robot": {
-        "x": 43.408,
-        "y": 26.186,
+        "x": 43.275,
+        "y": 21.437,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 28.482,
+        "x": 43.489,
+        "y": 23.591,
         "h": -1.571
       }
     },
@@ -4251,13 +4237,13 @@
       "t": 48200,
       "attempt": 1,
       "robot": {
-        "x": 43.403,
-        "y": 25.986,
+        "x": 43.269,
+        "y": 21.237,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 28.342,
+        "x": 43.489,
+        "y": 23.451,
         "h": -1.571
       }
     },
@@ -4265,13 +4251,13 @@
       "t": 48400,
       "attempt": 1,
       "robot": {
-        "x": 43.397,
-        "y": 25.786,
+        "x": 43.263,
+        "y": 21.038,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 28.202,
+        "x": 43.489,
+        "y": 23.241,
         "h": -1.571
       }
     },
@@ -4279,13 +4265,13 @@
       "t": 48600,
       "attempt": 1,
       "robot": {
-        "x": 43.392,
-        "y": 25.586,
+        "x": 43.258,
+        "y": 20.838,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 28.132,
+        "x": 43.489,
+        "y": 23.171,
         "h": -1.571
       }
     },
@@ -4293,13 +4279,13 @@
       "t": 48800,
       "attempt": 1,
       "robot": {
-        "x": 43.386,
-        "y": 25.386,
+        "x": 43.252,
+        "y": 20.638,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 27.852,
+        "x": 43.489,
+        "y": 23.101,
         "h": -1.571
       }
     },
@@ -4307,13 +4293,13 @@
       "t": 49000,
       "attempt": 1,
       "robot": {
-        "x": 43.38,
-        "y": 25.186,
+        "x": 43.246,
+        "y": 20.438,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 27.572,
+        "x": 43.489,
+        "y": 22.891,
         "h": -1.571
       }
     },
@@ -4321,13 +4307,13 @@
       "t": 49200,
       "attempt": 1,
       "robot": {
-        "x": 43.375,
-        "y": 24.986,
+        "x": 43.241,
+        "y": 20.238,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 27.292,
+        "x": 43.489,
+        "y": 22.611,
         "h": -1.571
       }
     },
@@ -4335,13 +4321,13 @@
       "t": 49400,
       "attempt": 1,
       "robot": {
-        "x": 43.369,
-        "y": 24.786,
+        "x": 43.235,
+        "y": 20.038,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 27.012,
+        "x": 43.489,
+        "y": 22.331,
         "h": -1.571
       }
     },
@@ -4349,13 +4335,13 @@
       "t": 49600,
       "attempt": 1,
       "robot": {
-        "x": 43.363,
-        "y": 24.586,
+        "x": 43.23,
+        "y": 19.838,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 26.802,
+        "x": 43.489,
+        "y": 22.121,
         "h": -1.571
       }
     },
@@ -4363,13 +4349,13 @@
       "t": 49800,
       "attempt": 1,
       "robot": {
-        "x": 43.358,
-        "y": 24.386,
+        "x": 43.224,
+        "y": 19.638,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 26.592,
+        "x": 43.489,
+        "y": 21.981,
         "h": -1.571
       }
     },
@@ -4377,13 +4363,13 @@
       "t": 50000,
       "attempt": 1,
       "robot": {
-        "x": 43.352,
-        "y": 24.186,
+        "x": 43.218,
+        "y": 19.438,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 26.382,
+        "x": 43.489,
+        "y": 21.911,
         "h": -1.571
       }
     },
@@ -4391,13 +4377,13 @@
       "t": 50200,
       "attempt": 1,
       "robot": {
-        "x": 43.346,
-        "y": 23.986,
+        "x": 43.213,
+        "y": 19.238,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 26.242,
+        "x": 43.489,
+        "y": 21.631,
         "h": -1.571
       }
     },
@@ -4405,13 +4391,13 @@
       "t": 50400,
       "attempt": 1,
       "robot": {
-        "x": 43.341,
-        "y": 23.786,
+        "x": 43.207,
+        "y": 19.038,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 26.242,
+        "x": 43.489,
+        "y": 21.421,
         "h": -1.571
       }
     },
@@ -4419,13 +4405,13 @@
       "t": 50600,
       "attempt": 1,
       "robot": {
-        "x": 43.335,
-        "y": 23.587,
+        "x": 43.201,
+        "y": 18.838,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 26.172,
+        "x": 43.489,
+        "y": 21.421,
         "h": -1.571
       }
     },
@@ -4433,13 +4419,13 @@
       "t": 50800,
       "attempt": 1,
       "robot": {
-        "x": 43.33,
-        "y": 23.387,
+        "x": 43.196,
+        "y": 18.639,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 25.892,
+        "x": 43.489,
+        "y": 21.141,
         "h": -1.571
       }
     },
@@ -4447,111 +4433,111 @@
       "t": 51000,
       "attempt": 1,
       "robot": {
-        "x": 43.324,
-        "y": 23.187,
+        "x": 43.19,
+        "y": 18.439,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 25.752,
-        "h": -1.571
+        "x": 43.483,
+        "y": 20.861,
+        "h": -1.651
       }
     },
     {
       "t": 51200,
       "attempt": 1,
       "robot": {
-        "x": 43.318,
-        "y": 22.987,
+        "x": 43.185,
+        "y": 18.239,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 25.472,
-        "h": -1.571
+        "x": 43.438,
+        "y": 20.585,
+        "h": -1.731
       }
     },
     {
       "t": 51400,
       "attempt": 1,
       "robot": {
-        "x": 43.313,
-        "y": 22.787,
+        "x": 43.179,
+        "y": 18.039,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 25.332,
-        "h": -1.571
+        "x": 43.416,
+        "y": 20.446,
+        "h": -1.731
       }
     },
     {
       "t": 51600,
       "attempt": 1,
       "robot": {
-        "x": 43.307,
-        "y": 22.587,
+        "x": 43.173,
+        "y": 17.839,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 25.052,
-        "h": -1.571
+        "x": 43.371,
+        "y": 20.17,
+        "h": -1.731
       }
     },
     {
       "t": 51800,
       "attempt": 1,
       "robot": {
-        "x": 43.301,
-        "y": 22.387,
+        "x": 43.168,
+        "y": 17.639,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 24.772,
-        "h": -1.571
+        "x": 43.327,
+        "y": 19.894,
+        "h": -1.731
       }
     },
     {
       "t": 52000,
       "attempt": 1,
       "robot": {
-        "x": 43.296,
-        "y": 22.187,
+        "x": 43.162,
+        "y": 17.439,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.592,
-        "y": 24.702,
-        "h": -1.571
+        "x": 43.282,
+        "y": 19.617,
+        "h": -1.731
       }
     },
     {
       "t": 52200,
       "attempt": 1,
       "robot": {
-        "x": 43.29,
-        "y": 21.987,
+        "x": 43.156,
+        "y": 17.239,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.586,
-        "y": 24.422,
-        "h": -1.651
+        "x": 43.26,
+        "y": 19.479,
+        "h": -1.731
       }
     },
     {
       "t": 52400,
       "attempt": 1,
       "robot": {
-        "x": 43.285,
-        "y": 21.787,
+        "x": 43.151,
+        "y": 17.039,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.564,
-        "y": 24.143,
+        "x": 43.232,
+        "y": 19.271,
         "h": -1.651
       }
     },
@@ -4559,13 +4545,13 @@
       "t": 52600,
       "attempt": 1,
       "robot": {
-        "x": 43.279,
-        "y": 21.587,
+        "x": 43.145,
+        "y": 16.848,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.541,
-        "y": 23.864,
+        "x": 43.21,
+        "y": 18.992,
         "h": -1.651
       }
     },
@@ -4573,13 +4559,13 @@
       "t": 52800,
       "attempt": 1,
       "robot": {
-        "x": 43.273,
-        "y": 21.387,
+        "x": 43.141,
+        "y": 16.677,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.519,
-        "y": 23.585,
+        "x": 43.193,
+        "y": 18.783,
         "h": -1.651
       }
     },
@@ -4587,13 +4573,13 @@
       "t": 53000,
       "attempt": 1,
       "robot": {
-        "x": 43.268,
-        "y": 21.188,
+        "x": 43.136,
+        "y": 16.526,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.508,
-        "y": 23.445,
+        "x": 43.193,
+        "y": 18.783,
         "h": -1.651
       }
     },
@@ -4601,13 +4587,13 @@
       "t": 53200,
       "attempt": 1,
       "robot": {
-        "x": 43.262,
-        "y": 20.988,
+        "x": 43.133,
+        "y": 16.395,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.485,
-        "y": 23.166,
+        "x": 43.182,
+        "y": 18.643,
         "h": -1.651
       }
     },
@@ -4615,13 +4601,13 @@
       "t": 53400,
       "attempt": 1,
       "robot": {
-        "x": 43.256,
-        "y": 20.788,
+        "x": 43.13,
+        "y": 16.285,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.469,
-        "y": 22.957,
+        "x": 43.182,
+        "y": 18.643,
         "h": -1.651
       }
     },
@@ -4629,13 +4615,13 @@
       "t": 53600,
       "attempt": 1,
       "robot": {
-        "x": 43.251,
-        "y": 20.588,
+        "x": 43.127,
+        "y": 16.195,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.469,
-        "y": 22.957,
+        "x": 43.159,
+        "y": 18.364,
         "h": -1.651
       }
     },
@@ -4643,13 +4629,13 @@
       "t": 53800,
       "attempt": 1,
       "robot": {
-        "x": 43.245,
-        "y": 20.388,
+        "x": 43.125,
+        "y": 16.126,
         "h": -1.599
       },
       "passenger": {
-        "x": 43.457,
-        "y": 22.817,
+        "x": 43.154,
+        "y": 18.294,
         "h": -1.651
       }
     },
@@ -4657,13 +4643,13 @@
       "t": 54000,
       "attempt": 1,
       "robot": {
-        "x": 43.239,
-        "y": 20.188,
-        "h": -1.599
+        "x": 43.098,
+        "y": 16.098,
+        "h": -1.835
       },
       "passenger": {
-        "x": 43.435,
-        "y": 22.538,
+        "x": 43.154,
+        "y": 18.294,
         "h": -1.651
       }
     },
@@ -4671,13 +4657,13 @@
       "t": 54200,
       "attempt": 1,
       "robot": {
-        "x": 43.234,
-        "y": 19.988,
-        "h": -1.599
+        "x": 43.076,
+        "y": 16.076,
+        "h": -2.149
       },
       "passenger": {
-        "x": 43.413,
-        "y": 22.259,
+        "x": 43.154,
+        "y": 18.294,
         "h": -1.651
       }
     },
@@ -4685,336 +4671,336 @@
       "t": 54400,
       "attempt": 1,
       "robot": {
-        "x": 43.228,
-        "y": 19.788,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -2.278
       },
       "passenger": {
-        "x": 43.401,
-        "y": 22.12,
-        "h": -1.651
+        "x": 43.148,
+        "y": 18.224,
+        "h": -1.571
       }
     },
     {
       "t": 54600,
       "attempt": 1,
       "robot": {
-        "x": 43.223,
-        "y": 19.588,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -1.963
       },
       "passenger": {
-        "x": 43.401,
-        "y": 22.12,
-        "h": -1.651
+        "x": 43.148,
+        "y": 18.224,
+        "h": -1.251
       }
     },
     {
       "t": 54800,
       "attempt": 1,
       "robot": {
-        "x": 43.217,
-        "y": 19.388,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -1.649
       },
       "passenger": {
-        "x": 43.385,
-        "y": 21.91,
-        "h": -1.651
+        "x": 43.148,
+        "y": 18.224,
+        "h": -0.931
       }
     },
     {
       "t": 55000,
       "attempt": 1,
       "robot": {
-        "x": 43.211,
-        "y": 19.188,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -1.335
       },
       "passenger": {
-        "x": 43.362,
-        "y": 21.631,
-        "h": -1.651
+        "x": 43.198,
+        "y": 18.176,
+        "h": -0.771
       }
     },
     {
       "t": 55200,
       "attempt": 1,
       "robot": {
-        "x": 43.206,
-        "y": 18.988,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -1.021
       },
       "passenger": {
-        "x": 43.34,
-        "y": 21.352,
-        "h": -1.651
+        "x": 43.356,
+        "y": 17.945,
+        "h": -1.091
       }
     },
     {
       "t": 55400,
       "attempt": 1,
       "robot": {
-        "x": 43.2,
-        "y": 18.788,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.707
       },
       "passenger": {
-        "x": 43.318,
-        "y": 21.073,
-        "h": -1.651
+        "x": 43.527,
+        "y": 17.725,
+        "h": -0.851
       }
     },
     {
       "t": 55600,
       "attempt": 1,
       "robot": {
-        "x": 43.194,
-        "y": 18.589,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.393
       },
       "passenger": {
-        "x": 43.295,
-        "y": 20.794,
-        "h": -1.651
+        "x": 43.712,
+        "y": 17.514,
+        "h": -0.851
       }
     },
     {
       "t": 55800,
       "attempt": 1,
       "robot": {
-        "x": 43.189,
-        "y": 18.389,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.079
       },
       "passenger": {
-        "x": 43.284,
-        "y": 20.654,
-        "h": -1.651
+        "x": 43.896,
+        "y": 17.304,
+        "h": -0.851
       }
     },
     {
       "t": 56000,
       "attempt": 1,
       "robot": {
-        "x": 43.183,
-        "y": 18.189,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.262,
-        "y": 20.375,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
       "t": 56200,
       "attempt": 1,
       "robot": {
-        "x": 43.178,
-        "y": 17.989,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.239,
-        "y": 20.096,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
       "t": 56400,
       "attempt": 1,
       "robot": {
-        "x": 43.172,
-        "y": 17.789,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.228,
-        "y": 19.957,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
       "t": 56600,
       "attempt": 1,
       "robot": {
-        "x": 43.166,
-        "y": 17.589,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.222,
-        "y": 19.887,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
       "t": 56800,
       "attempt": 1,
       "robot": {
-        "x": 43.161,
-        "y": 17.389,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.2,
-        "y": 19.608,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
       "t": 57000,
       "attempt": 1,
       "robot": {
-        "x": 43.155,
-        "y": 17.189,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.178,
-        "y": 19.329,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
       "t": 57200,
       "attempt": 1,
       "robot": {
-        "x": 43.149,
-        "y": 16.989,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.161,
-        "y": 19.119,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
       "t": 57400,
       "attempt": 1,
       "robot": {
-        "x": 43.144,
-        "y": 16.803,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.155,
-        "y": 19.049,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
       "t": 57600,
       "attempt": 1,
       "robot": {
-        "x": 43.139,
-        "y": 16.637,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.139,
-        "y": 18.84,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
       "t": 57800,
       "attempt": 1,
       "robot": {
-        "x": 43.135,
-        "y": 16.491,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.133,
-        "y": 18.77,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
       "t": 58000,
       "attempt": 1,
       "robot": {
-        "x": 43.132,
-        "y": 16.366,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.122,
-        "y": 18.631,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
       "t": 58200,
       "attempt": 1,
       "robot": {
-        "x": 43.129,
-        "y": 16.261,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.111,
-        "y": 18.491,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
       "t": 58400,
       "attempt": 1,
       "robot": {
-        "x": 43.126,
-        "y": 16.176,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.094,
-        "y": 18.282,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
       "t": 58600,
       "attempt": 1,
       "robot": {
-        "x": 43.125,
-        "y": 16.125,
-        "h": -1.599
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.094,
-        "y": 18.282,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
       "t": 58800,
       "attempt": 1,
       "robot": {
-        "x": 43.091,
-        "y": 16.091,
-        "h": -1.913
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.094,
-        "y": 18.282,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
       "t": 59000,
       "attempt": 1,
       "robot": {
-        "x": 43.073,
-        "y": 16.073,
-        "h": -2.227
+        "x": 43.07,
+        "y": 16.07,
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.083,
-        "y": 18.142,
-        "h": -1.651
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5023,12 +5009,12 @@
       "robot": {
         "x": 43.07,
         "y": 16.07,
-        "h": -2.199
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.083,
-        "y": 18.142,
-        "h": -1.491
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5037,12 +5023,12 @@
       "robot": {
         "x": 43.07,
         "y": 16.07,
-        "h": -1.885
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.083,
-        "y": 18.142,
-        "h": -1.171
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5051,11 +5037,11 @@
       "robot": {
         "x": 43.07,
         "y": 16.07,
-        "h": -1.571
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.208,
-        "y": 17.974,
+        "x": 44.035,
+        "y": 17.146,
         "h": -0.851
       }
     },
@@ -5065,12 +5051,12 @@
       "robot": {
         "x": 43.07,
         "y": 16.07,
-        "h": -1.257
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.43,
-        "y": 17.805,
-        "h": -0.531
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5079,12 +5065,12 @@
       "robot": {
         "x": 43.07,
         "y": 16.07,
-        "h": -0.942
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.693,
-        "y": 17.715,
-        "h": -0.211
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5093,12 +5079,12 @@
       "robot": {
         "x": 43.07,
         "y": 16.07,
-        "h": -0.628
+        "h": -0.036
       },
       "passenger": {
-        "x": 43.972,
-        "y": 17.712,
-        "h": 0.109
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5107,12 +5093,12 @@
       "robot": {
         "x": 43.07,
         "y": 16.07,
-        "h": -0.314
+        "h": -0.036
       },
       "passenger": {
-        "x": 44.238,
-        "y": 17.797,
-        "h": 0.429
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5124,9 +5110,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.463,
-        "y": 17.961,
-        "h": 0.749
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5138,9 +5124,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.626,
-        "y": 18.187,
-        "h": 1.069
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5152,9 +5138,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.709,
-        "y": 18.454,
-        "h": 1.389
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5166,9 +5152,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.703,
-        "y": 18.733,
-        "h": 1.709
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5180,9 +5166,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.611,
-        "y": 18.996,
-        "h": 2.029
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5194,9 +5180,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.44,
-        "y": 19.216,
-        "h": 2.349
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5208,9 +5194,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.387,
-        "y": 19.262,
-        "h": 2.669
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5222,9 +5208,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.387,
-        "y": 19.262,
-        "h": 2.989
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5236,9 +5222,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.387,
-        "y": 19.262,
-        "h": -2.974
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5250,9 +5236,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.387,
-        "y": 19.262,
-        "h": -2.654
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5264,9 +5250,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.387,
-        "y": 19.262,
-        "h": -2.334
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5278,9 +5264,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.387,
-        "y": 19.262,
-        "h": -2.014
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5292,9 +5278,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.387,
-        "y": 19.262,
-        "h": -1.694
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5306,9 +5292,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.358,
-        "y": 18.984,
-        "h": -1.614
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5320,9 +5306,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.402,
-        "y": 18.708,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5334,9 +5320,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.479,
-        "y": 18.439,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5348,9 +5334,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.555,
-        "y": 18.17,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5362,9 +5348,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.632,
-        "y": 17.9,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5376,9 +5362,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.67,
-        "y": 17.766,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5390,9 +5376,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.67,
-        "y": 17.766,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5404,9 +5390,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.67,
-        "y": 17.766,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5418,9 +5404,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.708,
-        "y": 17.631,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5432,9 +5418,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5446,9 +5432,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5460,9 +5446,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5474,9 +5460,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5488,9 +5474,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5502,9 +5488,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5516,9 +5502,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5530,9 +5516,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5544,9 +5530,9 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     },
     {
@@ -5558,883 +5544,15 @@
         "h": -0.036
       },
       "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 67000,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 67200,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 67400,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 67600,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 67800,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 68000,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 68200,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 68400,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 68600,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 68800,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 69000,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 69200,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 69400,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 69600,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 69800,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 70000,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 70200,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 70400,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 70600,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 70800,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 71000,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 71200,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 71400,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 71600,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 71800,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 72000,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 72200,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 72400,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 72600,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 72800,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 73000,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 73200,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 73400,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 73600,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 73800,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 74000,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 74200,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 74400,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 74600,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 74800,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 75000,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 75200,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 75400,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 75600,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 75800,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 76000,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 76200,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 76400,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 76600,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 76800,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 77000,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 77200,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 77400,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 77600,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 77800,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 78000,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 78200,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 78400,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 78600,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 78800,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 79000,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
-      }
-    },
-    {
-      "t": 79200,
-      "attempt": 1,
-      "robot": {
-        "x": 43.07,
-        "y": 16.07,
-        "h": -0.036
-      },
-      "passenger": {
-        "x": 44.785,
-        "y": 17.361,
-        "h": -1.294
+        "x": 44.035,
+        "y": 17.146,
+        "h": -0.851
       }
     }
   ],
   "exportedAt": {
-    "t_elapsed": 79350,
-    "t_real": 79784,
-    "t_wall": "2026-12-10T18:47:02.012Z"
+    "t_elapsed": 66950,
+    "t_real": 67250,
+    "t_wall": "2026-12-11T09:50:01.182Z"
   }
 }

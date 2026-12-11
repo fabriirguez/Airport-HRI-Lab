@@ -27,8 +27,9 @@ export function buildConceptB(): ConceptRobot {
   const add = (name: string, geo: THREE.BufferGeometry, mat: THREE.Material, pos: [number, number, number], rot?: [number, number, number]) => {
     const m = new THREE.Mesh(geo, mat); m.name = name; m.position.set(...pos); if (rot) m.rotation.set(...rot); g.add(m); return m;
   };
-  add('plinth', new RoundedBoxGeometry(0.44, 0.14, 0.38, 4, 0.07), std(P.base, 0.8), [0, 0.07, 0]);
-  add('body', new RoundedBoxGeometry(D.width - 0.02, 1.1, D.depth - 0.02, 6, 0.12), std(P.body), [0, 0.12 + 0.55, 0]);
+  // block 10 visual pass: glossier shell and a satin dark plinth (finish only; the design and its dimensions do not change, D-024/D-025)
+  add('plinth', new RoundedBoxGeometry(0.44, 0.14, 0.38, 4, 0.07), std(P.base, 0.55, 0.2), [0, 0.07, 0]);
+  add('body', new RoundedBoxGeometry(D.width - 0.02, 1.1, D.depth - 0.02, 6, 0.12), std(P.body, 0.28, 0.04), [0, 0.12 + 0.55, 0]);
   // 360° light band: a rounded-rectangle ring extruded 5 cm (RoundedBoxGeometry would clamp the corner radius to 2.5 cm)
   const rr = (w: number, d: number, r: number) => { const sh = new THREE.Shape(); const x = w / 2, z = d / 2;
     sh.moveTo(-x + r, -z); sh.lineTo(x - r, -z); sh.quadraticCurveTo(x, -z, x, -z + r); sh.lineTo(x, z - r); sh.quadraticCurveTo(x, z, x - r, z);
@@ -39,7 +40,7 @@ export function buildConceptB(): ConceptRobot {
   // front: landscape screen inset, slightly tilted, with a help grip below
   // vertical screen proud of the flat front face (the body face is at z = 0.20), kept inside the circular footprint
   const panel = new THREE.Group(); panel.position.set(0, D.screenCentre, 0.216); g.add(panel);
-  const bezel = new THREE.Mesh(new RoundedBoxGeometry(0.31, 0.24, 0.03, 3, 0.012), std(P.base, 0.6)); bezel.name = 'bezel'; panel.add(bezel);
+  const bezel = new THREE.Mesh(new RoundedBoxGeometry(0.31, 0.24, 0.03, 3, 0.012), std(P.base, 0.35, 0.15)); bezel.name = 'bezel'; panel.add(bezel);
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.2), new THREE.MeshBasicMaterial({ color: P.screenBg, toneMapped: false })); screen.name = 'frontScreen'; screen.position.z = 0.0165; panel.add(screen); // displays show their own colours: no tone mapping (block 8, measured contrast)
   add('helpGrip', new RoundedBoxGeometry(0.24, 0.05, 0.05, 3, 0.02), glow(P.accent), [0, D.helpGrip, D.depth / 2 + 0.005]);
   // printed label below the grip (above it the screen bezel would hide it): the front «Pedir ayuda» button (D-024 integration)

@@ -57,3 +57,37 @@ Regla (Contexto §1): **cada función del simulador debe servir a una técnica c
 | F27 Triebel et al. | B-03 | El Excel da 2016 (capítulo Springer); el repo decía FSR 2015: corregido a "FSR 2015 / Springer 2016". |
 | F16 Godspeed · F17 RoSAS · F15 SUS · F18 NASA-TLX · F07 Steinfeld · F08 Riek · F05 Bartneck 2024 | B-04 · B-05 · B-06 · B-07 · B-09 · B-10 · B-11 | Para la memoria se usa siempre el ID del Excel; el ID B-* es solo interno. |
 Las fuentes T-* (T4), A-* (assets) y el resto de S-* no tienen equivalente académico y no se citan en la memoria salvo T-02/T-12 como referencia del escenario.
+
+## 4. Estado al cierre (bloque 10, 2026-12-11)
+La columna «Estado» de las tablas anteriores conserva el valor con el que se propuso cada fila. Este es el estado real al cierre del simulador:
+
+| Req. | Estado | Evidencia |
+|---|---|---|
+| R1 | Implementado | Tareas y destinos en JSON (A/B y facturación); éxito por D-019 |
+| R2 | Parcial | Condiciones declaradas al empezar: seguimiento, colisiones, control (guionizado o Mago de Oz) y canal. **Sin** idioma ni afluencia como condiciones |
+| R3 | Implementado | Eventos con tres relojes y actor; `docs/DATA_DICTIONARY.md` |
+| R4 | Implementado | `summarize()` desde la exportación; reproductor que no vuelve a simular |
+| R5 | Implementado | JSON y CSV (eventos, poses, intentos, turnos) con diccionario y prueba de cobertura |
+| R6 | Implementado (D-033) | Vista de operador separada, respuestas cerradas, marcas de turno, equivocaciones y latencias del operador |
+| R7 | Implementado (D-030) | `meta.build`, `meta.config` (hashes), semilla fija |
+| R8 | Implementado (D-034) | Reproductor con pausa y salto a instante; fidelidad declarada por dato |
+| R9 | Implementado | Actor `moderator` separado del participante |
+| R10 | Implementado (D-032) | Catálogo de 32 estados y modo de inspección |
+| R11 | Implementado | Sin red (E2E con acceso externo bloqueado), sin audio ni vídeo |
+| R12 | Implementado (D-033) | Voz simulada declarada en la vista del operador, la del investigador, los datos y la explicación final |
+| R13 | Implementado | `sessionType` demo/piloto/estudio; pruebas automáticas marcadas (`meta.automatedTest`) |
+| R14 | Implementado | Poses a 5 Hz y estados de espera |
+| R15 | Implementado | Arranque estático sin red |
+
+| Caso | Estado al cierre |
+|---|---|
+| C01 Heurística | Catálogo de estados e inspección (bloque 8) |
+| C02 Recorrido cognitivo | Kiosco en español, teclado y ratón (bloques 1–8) |
+| C03 Inspección de estándares | Revisión de accesibilidad acotada (bloque 8); VoiceOver pendiente de Fabricio |
+| C04 Entrevista | Fuera del simulador; el registro aporta el material |
+| C05 Cuestionarios | Fuera del simulador |
+| C06 Rendimiento | Misión A/B, métricas y resumen; latencias y equivocaciones del operador en C09 |
+| C07 Pensamiento en voz alta | **Parcial**: la misión por pantalla permite que el participante verbalice mientras la realiza, pero no existe la condición prevista (táctil/clic con voz de mando desactivada por configuración, F2-5) ni notas del observador con marca temporal (F2-4). Lo verbalizado se registra fuera del simulador |
+| C08 Co-descubrimiento | **Sin funciones específicas para parejas** (campo `controller`, hoja de pareja, F2-6). Puede realizarse con dos personas ante un dispositivo, una de ellas como controlador identificado por el moderador, y registro externo de la conversación; el simulador registra solo las acciones del controlador |
+| C09 Mago de Oz | Implementado (bloque 9) |
+| C10 Retrospectivo | Implementado (bloque 10): reproductor con pausa y salto a instante; comparación original/reconstruido documentada |

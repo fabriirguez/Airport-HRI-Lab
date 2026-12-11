@@ -1,0 +1,478 @@
+{
+  "archivo": "docs/samples/c10/sesion-ab-prueba-automatica.json",
+  "nota": "Momentos capturados en la sesión en vivo (×1) y el mismo instante reconstruido por el reproductor desde el JSON exportado. Las poses del archivo van a 5 Hz: entre muestras se interpolan, de ahí la desviación tolerada de 0,3 m.",
+  "momentos": [
+    {
+      "momento": "bienvenida",
+      "t_ms": 13600,
+      "pantalla": {
+        "original": "welcome",
+        "reconstruida": "welcome"
+      },
+      "vista": {
+        "original": "welcome",
+        "reconstruida": "welcome"
+      },
+      "titulo": {
+        "original": "Hola. Puedo acompañarte a tu mostrador.",
+        "reconstruido": "Hola. Puedo acompañarte a tu mostrador."
+      },
+      "robot": {
+        "original": "idle",
+        "reconstruido": "idle"
+      },
+      "intento": {
+        "original": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": null,
+          "acceptedAtReal": 13696,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": null,
+          "guideRequestedFor": null,
+          "guideRequestedAt": null,
+          "helps": 0,
+          "errors": 0
+        },
+        "reconstruido": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": null,
+          "acceptedAtReal": 13696,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": null,
+          "guideRequestedFor": null,
+          "guideRequestedAt": null,
+          "helps": 0,
+          "errors": 0
+        }
+      },
+      "desviacion_m": {
+        "robot": 0,
+        "pasajero": 0
+      },
+      "fidelidad_poses": "exact"
+    },
+    {
+      "momento": "elegir",
+      "t_ms": 13850,
+      "pantalla": {
+        "original": "choose",
+        "reconstruida": "choose"
+      },
+      "vista": {
+        "original": "choose",
+        "reconstruida": "choose"
+      },
+      "titulo": {
+        "original": "¿A qué mostrador vas?",
+        "reconstruido": "¿A qué mostrador vas?"
+      },
+      "robot": {
+        "original": "interact",
+        "reconstruido": "interact"
+      },
+      "intento": {
+        "original": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": null,
+          "acceptedAtReal": 13696,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": null,
+          "guideRequestedFor": null,
+          "guideRequestedAt": null,
+          "helps": 0,
+          "errors": 0
+        },
+        "reconstruido": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": null,
+          "acceptedAtReal": 13696,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": null,
+          "guideRequestedFor": null,
+          "guideRequestedAt": null,
+          "helps": 0,
+          "errors": 0
+        }
+      },
+      "desviacion_m": {
+        "robot": 0,
+        "pasajero": 0
+      },
+      "fidelidad_poses": "interpolated"
+    },
+    {
+      "momento": "confirmar",
+      "t_ms": 14200,
+      "pantalla": {
+        "original": "confirm",
+        "reconstruida": "confirm"
+      },
+      "vista": {
+        "original": "confirm",
+        "reconstruida": "confirm"
+      },
+      "titulo": {
+        "original": "¿Te acompaño a este mostrador?",
+        "reconstruido": "¿Te acompaño a este mostrador?"
+      },
+      "robot": {
+        "original": "interact",
+        "reconstruido": "interact"
+      },
+      "intento": {
+        "original": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": null,
+          "acceptedAtReal": 13696,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": null,
+          "guideRequestedAt": null,
+          "helps": 0,
+          "errors": 0
+        },
+        "reconstruido": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": null,
+          "acceptedAtReal": 13696,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": null,
+          "guideRequestedAt": null,
+          "helps": 0,
+          "errors": 0
+        }
+      },
+      "desviacion_m": {
+        "robot": 0,
+        "pasajero": 0
+      },
+      "fidelidad_poses": "exact"
+    },
+    {
+      "momento": "guiando",
+      "t_ms": 15800,
+      "pantalla": {
+        "original": "guiding",
+        "reconstruida": "guiding"
+      },
+      "vista": {
+        "original": "guiding",
+        "reconstruida": "guiding"
+      },
+      "titulo": {
+        "original": "Sígueme.",
+        "reconstruido": "Sígueme."
+      },
+      "robot": {
+        "original": "guide",
+        "reconstruido": "guide"
+      },
+      "intento": {
+        "original": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": null,
+          "acceptedAtReal": 13696,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 14550,
+          "helps": 0,
+          "errors": 0
+        },
+        "reconstruido": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": null,
+          "acceptedAtReal": 13696,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 14550,
+          "helps": 0,
+          "errors": 0
+        }
+      },
+      "desviacion_m": {
+        "robot": 0,
+        "pasajero": 0
+      },
+      "fidelidad_poses": "exact"
+    },
+    {
+      "momento": "pausa",
+      "t_ms": 16300,
+      "pantalla": {
+        "original": "paused",
+        "reconstruida": "paused"
+      },
+      "vista": {
+        "original": "paused",
+        "reconstruida": "paused"
+      },
+      "titulo": {
+        "original": "Me he detenido.",
+        "reconstruido": "Me he detenido."
+      },
+      "robot": {
+        "original": "paused",
+        "reconstruido": "paused"
+      },
+      "intento": {
+        "original": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": null,
+          "acceptedAtReal": 13696,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 14550,
+          "helps": 0,
+          "errors": 0
+        },
+        "reconstruido": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": null,
+          "acceptedAtReal": 13696,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 14550,
+          "helps": 0,
+          "errors": 0
+        }
+      },
+      "desviacion_m": {
+        "robot": 0.014,
+        "pasajero": 0
+      },
+      "fidelidad_poses": "interpolated"
+    },
+    {
+      "momento": "robot en destino",
+      "t_ms": 54000,
+      "pantalla": {
+        "original": "arrived",
+        "reconstruida": "arrived"
+      },
+      "vista": {
+        "original": "arrived",
+        "reconstruida": "arrived"
+      },
+      "titulo": {
+        "original": "Mostrador A · Te espero aquí",
+        "reconstruido": "Mostrador A · Te espero aquí"
+      },
+      "robot": {
+        "original": "arrived",
+        "reconstruido": "arrived"
+      },
+      "intento": {
+        "original": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": null,
+          "acceptedAtReal": 13696,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 14550,
+          "helps": 0,
+          "errors": 0
+        },
+        "reconstruido": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": null,
+          "acceptedAtReal": 13696,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 14550,
+          "helps": 0,
+          "errors": 0
+        }
+      },
+      "desviacion_m": {
+        "robot": 0,
+        "pasajero": 0
+      },
+      "fidelidad_poses": "exact"
+    },
+    {
+      "momento": "en la zona",
+      "t_ms": 56000,
+      "pantalla": {
+        "original": "arrived",
+        "reconstruida": "arrived"
+      },
+      "vista": {
+        "original": "arrived",
+        "reconstruida": "arrived"
+      },
+      "titulo": {
+        "original": "Mostrador A · Te espero aquí",
+        "reconstruido": "Mostrador A · Te espero aquí"
+      },
+      "robot": {
+        "original": "arrived",
+        "reconstruido": "arrived"
+      },
+      "intento": {
+        "original": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": null,
+          "acceptedAtReal": 13696,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 14550,
+          "helps": 0,
+          "errors": 0
+        },
+        "reconstruido": {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": null,
+          "acceptedAtReal": 13696,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 14550,
+          "helps": 0,
+          "errors": 0
+        }
+      },
+      "desviacion_m": {
+        "robot": 0,
+        "pasajero": 0
+      },
+      "fidelidad_poses": "exact"
+    },
+    {
+      "momento": "éxito",
+      "t_ms": 59000,
+      "pantalla": {
+        "original": "arrived",
+        "reconstruida": "arrived"
+      },
+      "vista": {
+        "original": "success",
+        "reconstruida": "success"
+      },
+      "titulo": {
+        "original": "Has llegado ✓",
+        "reconstruido": "Has llegado ✓"
+      },
+      "robot": {
+        "original": "arrived",
+        "reconstruido": "arrived"
+      },
+      "intento": {
+        "original": {
+          "attempt": 1,
+          "status": "closed",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": 58950,
+          "acceptedAtReal": 13696,
+          "closedAtReal": 59233,
+          "outcome": "success_independent",
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 14550,
+          "helps": 0,
+          "errors": 0
+        },
+        "reconstruido": {
+          "attempt": 1,
+          "status": "closed",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 13300,
+          "closedAt": 58950,
+          "acceptedAtReal": 13696,
+          "closedAtReal": 59233,
+          "outcome": "success_independent",
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 14550,
+          "helps": 0,
+          "errors": 0
+        }
+      },
+      "desviacion_m": {
+        "robot": 0,
+        "pasajero": 0
+      },
+      "fidelidad_poses": "exact"
+    }
+  ]
+}

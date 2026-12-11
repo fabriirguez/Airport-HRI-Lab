@@ -39,8 +39,10 @@ export function floorTexture(): THREE.CanvasTexture {
   // one tile = 2 × 2 stone slabs of 1.5 m with a subtle per-slab tint and narrow joints (estimate, D-029)
   const c = document.createElement('canvas'); c.width = 512; c.height = 512;
   const g = c.getContext('2d')!;
-  g.fillStyle = '#bfbbb3'; g.fillRect(0, 0, 512, 512);
-  [[0, 0, '#dad7d0'], [256, 0, '#d4d1ca'], [0, 256, '#d7d4cd'], [256, 256, '#dcd9d2']].forEach(([x, y, col]) => { g.fillStyle = col as string; g.fillRect((x as number) + 2, (y as number) + 2, 252, 252); });
-  g.fillStyle = 'rgba(255,255,255,.06)'; for (let i = 0; i < 40; i++) g.fillRect((i * 97) % 512, (i * 193) % 512, 60, 3);
+  // block 10 visual pass: cooler light-grey stone, a 3 px darker joint and a faint veining so the slabs read at eye height
+  g.fillStyle = '#a9a8a4'; g.fillRect(0, 0, 512, 512);
+  [[0, 0, '#d6d6d3'], [256, 0, '#d1d1ce'], [0, 256, '#d3d3d0'], [256, 256, '#d8d8d5']].forEach(([x, y, col]) => { g.fillStyle = col as string; g.fillRect((x as number) + 3, (y as number) + 3, 250, 250); });
+  for (let i = 0; i < 90; i++) { const t = (i * 7919) % 97; g.fillStyle = `rgba(${120 + (t % 30)},${118 + (t % 30)},${114 + (t % 30)},.12)`; g.fillRect((i * 97) % 512, (i * 193) % 512, 40 + (t % 50), 2); }
+  g.fillStyle = 'rgba(255,255,255,.08)'; for (let i = 0; i < 40; i++) g.fillRect((i * 131) % 512, (i * 211) % 512, 70, 2);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
 }

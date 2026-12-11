@@ -23,7 +23,7 @@ import { robotLookFor } from '../shared/robotLook.ts';
 const BATCH = new URLSearchParams(location.search).get('batch') !== 'off';
 const fmt = (ms: number | null) => (ms === null ? '—' : `${Math.floor(ms / 60000)}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, '0')}.${String(Math.floor(ms % 1000)).padStart(3, '0')}`);
 
-function MiniMap({ snap, checkin }: { snap: Snapshot | null; checkin?: typeof CHECKIN }) {
+export function MiniMap({ snap, checkin }: { snap: Snapshot | null; checkin?: typeof CHECKIN }) {
   const S = 4;
   const target = snap?.attempt.targetCounterId ?? null, requested = snap?.attempt.guideRequestedFor ?? null;
   return (

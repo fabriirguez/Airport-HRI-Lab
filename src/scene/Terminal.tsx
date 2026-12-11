@@ -32,7 +32,7 @@ function Floor({ plan }: { plan: FloorPlan }) {
   const tex = useMemo(() => { const t = floorTexture(); t.repeat.set(plan.width / 3, plan.height / 3); return t; }, [plan]);
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[plan.width / 2, 0, plan.height / 2]} name="floor">
-      <planeGeometry args={[plan.width, plan.height]} /><meshStandardMaterial map={tex} roughness={0.35} metalness={0.05} />
+      <planeGeometry args={[plan.width, plan.height]} /><meshStandardMaterial map={tex} roughness={0.5} metalness={0.02} />
     </mesh>
   );
 }
@@ -115,9 +115,9 @@ function Island({ el, index, range }: { el: PlanElement; index: number; range?: 
   const signW = range ? 4.8 : 3.4, signH = range ? 1.4 : 1.0, signY = range ? 4.4 : 3.6;
   return (
     <group name={el.id}>
-      <mesh position={[cx, 0.55, cz]}><boxGeometry args={[s.w, 1.1, s.h]} /><meshStandardMaterial color="#eef0f2" roughness={0.5} /></mesh>
-      <mesh position={[cx, 1.11, cz]}><boxGeometry args={[s.w + 0.05, 0.04, s.h + 0.05]} /><meshStandardMaterial color="#5e6872" roughness={0.4} /></mesh>
-      <mesh position={[cx, 1.4, cz]}><boxGeometry args={[0.5, 2.8, s.h - 1]} /><meshStandardMaterial color="#c9ced4" roughness={0.6} /></mesh>
+      <mesh position={[cx, 0.55, cz]}><boxGeometry args={[s.w, 1.1, s.h]} /><meshStandardMaterial color="#f3f4f5" roughness={0.35} metalness={0.05} /></mesh>
+      <mesh position={[cx, 1.11, cz]}><boxGeometry args={[s.w + 0.05, 0.04, s.h + 0.05]} /><meshStandardMaterial color="#3f4852" roughness={0.3} metalness={0.4} /></mesh>
+      <mesh position={[cx, 1.4, cz]}><boxGeometry args={[0.5, 2.8, s.h - 1]} /><meshStandardMaterial color="#d7dbe0" roughness={0.45} /></mesh>
       <Sign lines={lines} position={[cx, signY, s.y + s.h + 0.05]} width={signW} height={signH} />
       <Sign lines={lines} position={[cx, signY, s.y - 0.05]} width={signW} height={signH} />
     </group>
@@ -256,10 +256,13 @@ export function Terminal({ plan, showRoof = true, showZones = true, checkin }: {
   const zoneLabel = (w: FloorPlan['waitZones'][number]) => { const b = checkin?.blocks.find((x) => x.queueZone.id === w.id); return b ? `Mostradores ${rangeLabel(b.range.first, b.range.last)}` : `Mostrador ${w.counterId.replace('CK-', '')}`; };
   return (
     <group name="terminal">
-      <hemisphereLight args={['#fff1d6', '#9a9388', 1.5]} />
-      <directionalLight position={[60, 40, 90]} intensity={1.3} color="#fff7ea" />
-      <directionalLight position={[plan.width / 2, 18, plan.height + 60]} intensity={0.55} color="#dfe9ff" />
-      <ambientLight intensity={0.3} />
+      {/* block 10 visual pass: less flat ambient, a stronger warm key from the roof side and a cool fill from the glazed facade
+          (south, plan y+). Intensities are estimates (D-029); no shadow maps, to keep the draw-call budget (M-7). */}
+      <hemisphereLight args={['#fff3dc', '#8d8a84', 1.15]} />
+      <directionalLight position={[60, 40, 90]} intensity={1.7} color="#fff6e6" />
+      <directionalLight position={[plan.width / 2, 18, plan.height + 60]} intensity={0.75} color="#d9e6ff" />
+      <directionalLight position={[-40, 30, -60]} intensity={0.35} color="#ffffff" />
+      <ambientLight intensity={0.12} />
       {checkin && checkin.kiosks.length > 0 && <SelfServiceKiosks spots={checkin.kiosks} />}
       <Floor plan={plan} />
       <Roof plan={plan} visible={showRoof} />

@@ -59,3 +59,22 @@ Puntos de control: (a) núcleo `sim/` + floorplan + tests; (b) escena + misión 
 | F5-1 | Suite E2E de la secuencia de defensa; build estático; ensayo completo en el portátil | CI local |
 | F5-2 | Materiales para la memoria (Contexto §10): arquitectura en lenguaje llano, diccionario de datos, catálogo de estados, lista de supuestos con valores, instrucciones de moderador y operador, limitaciones, capturas por modo | revisión |
 | F5-3 | Revisión Codex y cierre de hallazgos | informe |
+
+## Estado al cierre (bloque 10, 2026-12-11)
+| Criterio | Estado | Evidencia |
+|---|---|---|
+| F1-1 … F1-15 (Fase 1) | Implementados | Bloques 1–5; ensayo F1-14 repetido en cada bloque (`bench/results/`) |
+| F2-1 Estados `follow_lost`, `recovered` y espera | Implementado (D-031) | `tests/unit/following*.test.ts`, `tests/e2e/following.spec.ts` |
+| F2-2 Modo de inspección | Implementado (D-032) | `?view=inspect`, `tests/e2e/inspect.spec.ts` |
+| F2-3 Catálogo de estados generado | Implementado (D-032) | `docs/STATE_CATALOGUE.md`, `tests/unit/stateCatalogue.test.ts` |
+| F2-4 Controles del moderador | Parcial | Ayuda, abandono, reinicio y exportación; **faltan** notas con marca temporal y salto a una marca |
+| F2-5 Condición de modalidad | Parcial | Pantalla (por defecto) y C09 oral/escrito registrados como `channel`; **no hay** modalidad táctil/clic con voz desactivada como condición independiente |
+| F2-6 Sesión de pareja | **Pendiente** | — |
+| F2-7 Afluencia | **Pendiente** | — |
+| F2-8 Accesibilidad | Implementado, revisión acotada (D-032) | `tests/e2e/keyboard.spec.ts`, informe del bloque 8 §4; VoiceOver pendiente de comprobación manual |
+| F3-1, F3-2, F3-3 Mago de Oz | Implementados (D-033) | `tests/unit/wizard.test.ts`, `tests/e2e/wizard.spec.ts` |
+| F3-4 Reproducción local | Implementado (D-034) | `?view=replay`, `tests/unit/replay.test.ts`, `tests/e2e/replay.spec.ts` |
+| F3-5 Comparación original / reconstruido | Implementado (D-034) | `docs/samples/c10/comparacion-original-reconstruido.json`; informe del bloque 10 |
+| F4-1, F4-2 Patrulla y supervisión | Pospuestos (maestro) | — |
+| F5-1 Suite E2E, build estático, ensayo | Implementado | `npm run e2e`, `npm run build`, `tools/bench/defense-rehearsal.ts` |
+| F5-2 Materiales para la memoria | Parcial | Arquitectura, diccionario, catálogo, supuestos (DECISIONS), limitaciones (`docs/LIMITATIONS.md`), capturas por modo; **faltan** instrucciones de moderador y operador como documento propio |

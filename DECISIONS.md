@@ -167,7 +167,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - Guiando: «Pulsa «Detener» en la pantalla». Sustituye a «Toca el asa para parar».
   - En pausa: «Pulsa «Reanudar» para seguir». Sustituye a «Toca la pantalla para seguir».
 
-## D-026 · 2026-12-03 · propuesta (pendiente de revisión de Work) · Agrupación estática de la terminal en la vista del investigador (M-7)
+## D-026 · 2026-12-03 · **aceptada** (Work, 2026-12-11, cierre del bloque 10) · Agrupación estática de la terminal en la vista del investigador (M-7)
 - **Contexto:** la vista del investigador dibujaba 151 llamadas frente al presupuesto de 60 de M-7 (D-023). Cada pieza de la terminal era una malla propia, y cada rótulo, una textura propia.
 - **Decisión:** la vista del investigador envuelve `<Terminal>` en `<StaticBatch>`. Tras el montaje, fusiona las mallas estáticas:
   - Las que no tienen textura, una por grupo de parámetros de material, con el color en los vértices.
@@ -184,7 +184,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - Los rótulos del atlas van a media resolución.
   - Cualquier elemento dinámico que se añada a `<Terminal>` debe marcarse `userData.noBatch`.
 
-## D-027 · 2026-12-03 · propuesta (pendiente de revisión de Work) · Identificador de versión para el ensayo de la defensa
+## D-027 · 2026-12-03 · **aceptada** (Work, 2026-12-11, cierre del bloque 10) · Identificador de versión para el ensayo de la defensa
 - **Contexto:** la versión etiquetada para el ensayo (`defense-rehearsal-2026-12-03`, en `9a9b1ec`) exporta las sesiones con `meta.appVersion = "0.2.2-b2"`, un identificador que no distingue esa compilación de las anteriores.
 - **Decisión:** la siguiente compilación lleva `APP_VERSION = "0.2.3-rehearsal.1"` (propuesta de Fabricio). La introduce el commit **`39ad323`**. El esquema de exportación sigue siendo `airport-hri-lab/session@0.1`: solo cambia el valor de `meta.appVersion`.
 - **La etiqueta no se mueve.** `defense-rehearsal-2026-12-03` sigue en `9a9b1ec`, cuyo código es el medido en el ensayo (M-7 y M-9). Si se ensaya con la nueva versión, el código de la escena y la simulación es el mismo; cambia el identificador exportado y el panel del investigador lo muestra.
@@ -193,7 +193,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
 - **Comprobado en el ensayo del 2026-12-03 con ambas ventanas visibles** (`docs/phases/REHEARSAL_2026-12-03_DWELL_VERSION.md`): los ocho JSON exportados durante el ensayo llevan `0.2.3-rehearsal.1` y el esquema `session@0.1`, y el panel del investigador mostró la espera de 3 s en los ocho intentos, entre 3 y 107 ms después de la entrada en la zona.
 - **Registro de tiempos (mismo PR):** la ventana del investigador guarda cuándo recibe cada snapshot y cada evento de zona, y cuándo cambia el aviso en el DOM (`src/apps/shared/researcherTiming.ts`, `window.__hriResearcherTiming()`); cada snapshot lleva `sentAt`. Es de solo lectura y no cambia la simulación ni la exportación.
 
-## D-028 · 2026-12-03 · propuesta (pendiente de revisión de Work) · Facturación realista en T4-P2: una configuración, dos vuelos, bloque frente a mostrador
+## D-028 · 2026-12-03 · **aceptada** (Work, 2026-12-11, cierre del bloque 10; numeración didáctica y cotas estimadas, D-018) · Facturación realista en T4-P2: una configuración, dos vuelos, bloque frente a mostrador
 - **Contexto:** encargo de una primera versión jugable de facturación: tarjeta de vuelo simulada, panel de facturación, cartel elevado de la isla, números por puesto y Compañero guiando a la cola correcta. El escenario A/B de la defensa debe seguir reproducible.
 - **Numeración (decisión didáctica).** Aena publica la asignación de mostradores **por compañía** (T-17), por ejemplo Iberia 780-799, 810-829, 840-859 y 870-899; sus etiquetas de localización agrupan decenas. **No publica** qué números están en cada isla física (`docs/research/T4_CHECKIN_NUMBERING.md`). Los saltos entre decenas y la correspondencia rango–isla del sector son por tanto **decisiones didácticas** allí donde falta evidencia: 20 puestos por cara a 1,8 m (estimación), dos caras por isla, R2 = 720–769, R3 = 780–829, R4 = 840–889, R5 = 900–949 (etiquetas propias del plano v2; el sector no se atribuye a ninguna lámina pendiente), con saltos de decena entre caras leídos de las etiquetas de Aena. Los números crecen hacia el norte (lejos de AC-2).
 - **Una sola configuración** (`src/data/checkin/t4-p2.checkin.json`, validada por `src/sim/world/checkin.ts`) alimenta la tarjeta de embarque, el panel (3D y HTML), los carteles elevados de isla y de bloque, las tiras de números de los puestos, las pantallas de Compañero y su destino de navegación. Añadir vuelos, compañías o destinos es un cambio de configuración. Los vuelos y las compañías son **ficticios** (ZM «Aerovías Meridiano», ZK «Línea Cantábrica»).
@@ -208,7 +208,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - **Minimapa:** dibuja la zona real de cada destino de la sesión (cola del bloque o zona del puesto) con la zona de la tarea resaltada y la última pedida marcada, además de los obstáculos del mobiliario.
   - **Dos vuelos en una misma cola:** ZM 2043 (París) comparte el bloque CK-A con ZM 2041. Cuando varios destinos comparten una zona, la zona en la que está el pasajero se atribuye al objetivo de la tarea (si procede), después al último destino pedido y, si no, al primero; así ambas tareas se cierran correctamente y pedir el vuelo hermano sigue contando como destino equivocado.
 
-## D-029 · 2026-12-03 · propuesta (pendiente de revisión de Work) · Piloto visual T4: cubierta, árboles, luz, suelo y mobiliario
+## D-029 · 2026-12-03 · **aceptada** (Work, 2026-12-11, cierre del bloque 10; acabado procedural y estimado, no una reconstrucción medida) · Piloto visual T4: cubierta, árboles, luz, suelo y mobiliario
 - **Contexto:** el sector debe reconocerse como la T4 desde los ojos del pasajero. Referencias: textos de RSHP, Lamela, MOSO, Dezeen y Aena (T-19, T-21) y fotografías públicas listadas (T-22), no inspeccionadas en pantalla en esta fase.
 - **Cambios (procedurales, sobre el motor 3D actual):** lucernarios circulares en las crestas de cada onda y costillas de acero siguiendo la onda; «árboles» con tronco y cuatro ramas inclinadas (dos a lo largo del vestíbulo, dos a través) sobre base de hormigón; lamas de bambú de 100 mm con juntas; luz cálida rebotada de la cubierta y luz fría desde la fachada acristalada; suelo de losas de 1,5 m con tono variable; kioscos de autoservicio junto al pasillo de entrada. Todas las cotas son estimaciones (D-018).
 - **Vista piloto:** `docs/screenshots/pilot-ac2-antes.png` (commit `322beee`) y `pilot-ac2-despues.png`, tomadas con la **misma cámara** por `tools/pilot/capture-ac2.ts` (START-1, mirando al norte, ojos a 1,6 m). Como la escena es procedural, el acabado se aplica a todo el sector; la revisión de la pareja de imágenes decide si se mantiene, se ajusta o se retira.
@@ -283,7 +283,7 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - **Corrección:** los controles terminan antes del panel del robot y crecen hacia arriba. A 1280 × 720 en facturación, el panel tapaba la casilla de atajos. Prueba de visibilidad completa entre 641 y 1920 px.
   - **VoiceOver:** pendiente de una comprobación manual de Fabricio antes de la defensa. Se distingue «región de estado actualizada y verificada automáticamente» de «mensaje escuchado con VoiceOver», y no se declara conformidad de accesibilidad.
 
-## D-033 · 2026-12-10 · **aceptada** (Work, 2026-12-10; visto bueno técnico sobre `262ef0f`, PR #19) · Modo C09 «Mago de Oz»: operador en otra ventana, guion cerrado e interacción mixta
+## D-033 · 2026-12-10 · **aceptada** (Work, 2026-12-10; PR #19 fusionada en `8feea4f`, cabeza `cdbe5e5`) · Modo C09 «Mago de Oz»: operador en otra ventana, guion cerrado e interacción mixta
 - **Contexto:** autorización de Work del 2026-12-10 para el bloque 9 (C09; F3-1…F3-3; R6, R12; D-007). La versión académica `8a91a40` y la misión por defecto no cambian.
 - **Alcance:** el modo C09 es opcional (`?mode=wizard`) y solo existe para la misión A/B, tarea T-A, guiado fijo y colisiones desactivadas. Cualquier otra combinación se rechaza **antes** de crear la sesión: aviso en la vista del pasajero y error en la simulación.
 - **Canal fijado por Work: interacción mixta.**
@@ -338,4 +338,27 @@ Actualización 2026-12-02 (revisión de Work sobre 671eed7):
   - **Nombres y recuentos:** la salida en pantalla se cuenta aparte de las aclaraciones; «turnos posteriores a una aclaración» sustituye a «reformulaciones», que queda reservada a una codificación de lo dicho.
   - **Bienvenida C09:** sin «Pedir ayuda» (aceptado). La etiqueta impresa del robot B dice «Pide ayuda hablando» solo en C09, y la tarjeta inicial no invita a tocar la pantalla antes de hablar.
   - **Etiqueta de versión** `0.4.0-b9`, aprobada por Work; commit, hashes y compatibilidad de exportación sin cambios.
+
+## D-034 · 2026-12-11 · **aceptada** (Work, 2026-12-11, visto bueno técnico sobre `2b70b6c`; límites del reproductor y carácter estimado del acabado conservados) · Reproductor de sesiones y acabado visual acotado
+- **Contexto:** cierre del simulador (Work, 2026-12-10): bloque 10 agrupado con reproductor (C10; F3-4, F3-5; R8), acabado visual acotado, documentación para Claude Desktop y validación final. La misión predeterminada y la referencia académica `8a91a40` no cambian.
+- **Reproductor** (`?view=replay`, `src/sim/replay/replay.ts` puro y `src/apps/replay/ReplayApp.tsx`):
+  - Carga un JSON exportado (`session@0.1` o `0.2`) en el navegador. Rechaza archivos de otro plano o que no sean sesiones.
+  - **No vuelve a simular:** reconstruye cada instante plegando los eventos hasta ese instante y leyendo las poses a 5 Hz.
+  - **Fidelidad declarada por dato:** `exacto` (eventos y muestras de pose), `interpolado` (poses entre dos muestras del mismo intento, lineal), `mantenido` (última muestra), `estimado` (distancia restante: línea recta hasta la parada del destino pedido) y `no registrado` (ruta planificada, temporizador de espera de 3 s, cámara del participante, pulsaciones).
+  - Tras un reinicio, robot y pasajero se sitúan en sus posiciones de salida: exacto en el instante del reinicio y «mantenido» hasta la primera muestra del intento nuevo (revisión de la PR #20). En archivos sin `poses[].attempt` el intento de cada muestra se reconstruye desde los reinicios; la muestra tomada en el instante de un reinicio es ambigua y no se usa; nunca se interpola entre intentos.
+  - La zona del pasajero sigue la regla de la simulación para colas compartidas: objetivo de la tarea, último destino pedido y después otro destino coincidente (revisión de la PR #20).
+  - **Compatibilidad declarada:** los textos del panel y de las pantallas del robot solo son los que vio el participante en archivos de `0.3.0-b8` y `0.4.0-b9` (mismo código de textos). Con archivos anteriores, incluida la referencia `8a91a40` (mismo plano, otra interfaz), el reproductor carga la sesión, reconstruye pantallas, estados y posiciones del archivo y **advierte** de que los textos mostrados son los actuales y no evidencia histórica. La configuración del archivo se compara **por hash** con la de esta versión (plano, escenario, facturación cuando se usa y guion C09 cuando la sesión es C09), con el mismo `hashOf` de las exportaciones: una diferencia se rechaza aunque el identificador coincida; un hash ausente se declara no verificado y los textos dejan de darse por exactos (revisión de `e468fe5`).
+  - El panel del pasajero y las pantallas del robot B se reconstruyen con el **mismo código** que la vista en vivo (`kioskModel`, `robotLookFor`) a partir del estado reconstruido: mismo título, mensaje y botones.
+  - Reproducción en reloj real por una velocidad (×0,5 a ×4), pausa, barra de instante, salto al evento anterior o siguiente y lista de eventos.
+  - **Comparación original / reconstruido** (F3-5): una E2E captura momentos de una sesión en vivo a ×1, exporta el JSON y compara los mismos instantes en el reproductor; el resultado se guarda en `docs/samples/c10/comparacion-original-reconstruido.json`. Las unitarias comparan todos los pasos de 50 ms de cuatro sesiones.
+- **Acabado visual acotado** (sin cambios de geometría, navegación ni presupuesto de llamadas; sin mapas de sombras):
+  - Suelo: piedra gris más fría con junta y veteado leves (textura procedural), rugosidad 0,5.
+  - Luz: menos luz ambiente plana, luz cálida principal más intensa y relleno frío desde la fachada acristalada; una luz de contra tenue. Intensidades estimadas (D-029).
+  - Islas: remate superior oscuro satinado y cuerpo más claro.
+  - Compañero: carcasa más brillante y plinto satinado. **Solo acabado:** el diseño y las cotas de D-024/D-025 no cambian.
+  - Referencias: textos de D-029 y las fotografías de prensa del robot de Incheon (`assets/reference-private`, no publicadas), solo como pista de acabado general (robot blanco brillante, suelo pulido); **no se reproduce la forma** del robot real (D-024).
+  - Capturas comparables con la misma cámara: `docs/screenshots/visual-before/` y `visual-after/`.
+- **Alternativas descartadas:**
+  - Volver a simular desde los eventos para reproducir: daría posiciones distintas de las registradas y ocultaría qué está en el archivo.
+  - Mapas de sombras: duplicarían las llamadas de dibujo y pondrían en riesgo M-7.
 
