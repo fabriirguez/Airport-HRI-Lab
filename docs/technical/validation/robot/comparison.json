@@ -807,6 +807,90 @@
       "value": "0 errores · 0 avisos",
       "threshold": "0 errores · 0 avisos",
       "ok": true
+    },
+    {
+      "check": "nombres de malla únicos companero_arrived.glb",
+      "value": "únicos",
+      "threshold": "sin duplicados ni mallas sin nombre",
+      "ok": true
+    },
+    {
+      "check": "nombres de malla únicos companero_blocked.glb",
+      "value": "únicos",
+      "threshold": "sin duplicados ni mallas sin nombre",
+      "ok": true
+    },
+    {
+      "check": "nombres de malla únicos companero_follow_wait.glb",
+      "value": "únicos",
+      "threshold": "sin duplicados ni mallas sin nombre",
+      "ok": true
+    },
+    {
+      "check": "nombres de malla únicos companero_geometry.glb",
+      "value": "únicos",
+      "threshold": "sin duplicados ni mallas sin nombre",
+      "ok": true
+    },
+    {
+      "check": "nombres de malla únicos companero_guiding.glb",
+      "value": "únicos",
+      "threshold": "sin duplicados ni mallas sin nombre",
+      "ok": true
+    },
+    {
+      "check": "nombres de malla únicos companero_help-confirm.glb",
+      "value": "únicos",
+      "threshold": "sin duplicados ni mallas sin nombre",
+      "ok": true
+    },
+    {
+      "check": "nombres de malla únicos companero_help.glb",
+      "value": "únicos",
+      "threshold": "sin duplicados ni mallas sin nombre",
+      "ok": true
+    },
+    {
+      "check": "nombres de malla únicos companero_idle-oral.glb",
+      "value": "únicos",
+      "threshold": "sin duplicados ni mallas sin nombre",
+      "ok": true
+    },
+    {
+      "check": "nombres de malla únicos companero_idle.glb",
+      "value": "únicos",
+      "threshold": "sin duplicados ni mallas sin nombre",
+      "ok": true
+    },
+    {
+      "check": "nombres de malla únicos companero_paused.glb",
+      "value": "únicos",
+      "threshold": "sin duplicados ni mallas sin nombre",
+      "ok": true
+    },
+    {
+      "check": "nombres de malla únicos companero_waiting.glb",
+      "value": "únicos",
+      "threshold": "sin duplicados ni mallas sin nombre",
+      "ok": true
+    },
+    {
+      "check": "nombres de malla únicos faro_geometry.glb",
+      "value": "únicos",
+      "threshold": "sin duplicados ni mallas sin nombre",
+      "ok": true
+    },
+    {
+      "check": "nombres de malla únicos provisional_8a91a40.glb",
+      "value": "únicos",
+      "threshold": "sin duplicados ni mallas sin nombre",
+      "ok": true
+    },
+    {
+      "check": "Blender: piezas sin renombrar por duplicado (.NNN)",
+      "value": "ninguna",
+      "threshold": "ninguna",
+      "ok": true
     }
   ],
   "passed": true

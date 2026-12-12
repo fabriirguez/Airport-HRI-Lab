@@ -1,0 +1,228 @@
+{
+  "test": "Cada caso ejecuta t4-compare.ts sobre una copia modificada de sus entradas y exige código de salida no satisfactorio y un resultado estructurado que nombre el elemento afectado; con las entradas publicadas, código 0 e identificadores únicos",
+  "cases": [
+    {
+      "case": "identificador duplicado en un GLB",
+      "change": "A/B: el grupo I2 se renombra «I1» (dos grupos de nivel superior con el mismo nombre)",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "I1",
+          "section": "identity",
+          "reported": "identificador duplicado en 2 grupos de nivel superior",
+          "othersStillOk": []
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "nombre que coincide con la convención Node_<índice>",
+      "change": "A/B: el grupo I3 se renombra «Node_198», el identificador estable de un grupo sin nombre",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "Node_198",
+          "section": "identity",
+          "reported": "nombre con la forma Node_<índice>, reservada a los nodos sin nombre: emparejamiento ambiguo con Blender",
+          "othersStillOk": []
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "dos objetos de Blender con el mismo identificador normalizado",
+      "change": "cajas de Blender A/B: se añade un objeto «I1.001» que se normaliza a I1",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "I1",
+          "section": "identity",
+          "reported": "2 objetos de Blender con el mismo identificador normalizado",
+          "othersStillOk": []
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "vidrio ausente",
+      "change": "A/B: se quita el grupo S-3 (vidrio) del grafo de escena",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "S-3",
+          "section": "plan",
+          "reported": "grupo ausente en el GLB",
+          "othersStillOk": []
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "paño ausente",
+      "change": "A/B: se quita el paño de S-3; quedan sus montantes",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "S-3",
+          "section": "plan",
+          "reported": "paño ausente (el grupo solo tiene 12 malla(s) más estrechas que el rectángulo)",
+          "othersStillOk": []
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "fila de cintas ausente",
+      "change": "facturación: se desplazan 1000 m los 516 vértices de la fila QB-CK-A-1 (y = 18.45)",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "QB-CK-A-1",
+          "section": "plan",
+          "reported": "fila ausente (ningún vértice en su y)",
+          "othersStillOk": [
+            {
+              "id": "QB-CK-A-0",
+              "ok": true
+            },
+            {
+              "id": "QB-CK-B-0",
+              "ok": true
+            },
+            {
+              "id": "QB-CK-B-1",
+              "ok": true
+            }
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "poste ausente (extremo de la fila, junto al final de la cinta)",
+      "change": "facturación: se desplazan 1000 m los 44 vértices del poste extremo x0 = 80.60 de QB-CK-B-0 (la base y la cinta se conservan)",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "QB-CK-B-0",
+          "section": "plan",
+          "reported": "falta(n) el/los poste(s) en x = 80.60 m",
+          "othersStillOk": [
+            {
+              "id": "QB-CK-B-1",
+              "ok": true
+            }
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "quiosco ausente",
+      "change": "facturación: se desplazan 1000 m los 24 vértices del cuerpo de KIOSK-2",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "KIOSK-2",
+          "section": "plan",
+          "reported": "cuerpo ausente en su hueco",
+          "othersStillOk": [
+            {
+              "id": "KIOSK-1",
+              "ok": true
+            },
+            {
+              "id": "KIOSK-3",
+              "ok": true
+            }
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "desaparición completa de la malla fusionada de cintas",
+      "change": "facturación: desaparece la malla fusionada de cintas del bloque CK-A",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "QB-CK-A-0",
+          "section": "plan",
+          "reported": "malla fusionada de cintas del bloque CK-A ausente",
+          "othersStillOk": []
+        },
+        {
+          "id": "QB-CK-A-1",
+          "section": "plan",
+          "reported": "malla fusionada de cintas del bloque CK-A ausente",
+          "othersStillOk": [
+            {
+              "id": "QB-CK-B-0",
+              "ok": true
+            },
+            {
+              "id": "QB-CK-B-1",
+              "ok": true
+            }
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "desaparición completa de la malla fusionada de quioscos",
+      "change": "facturación: desaparece el grupo «kiosks» con sus mallas fusionadas",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "KIOSK-1",
+          "section": "plan",
+          "reported": "malla fusionada de cuerpos de quiosco ausente",
+          "othersStillOk": []
+        },
+        {
+          "id": "KIOSK-2",
+          "section": "plan",
+          "reported": "malla fusionada de cuerpos de quiosco ausente",
+          "othersStillOk": []
+        },
+        {
+          "id": "KIOSK-3",
+          "section": "plan",
+          "reported": "malla fusionada de cuerpos de quiosco ausente",
+          "othersStillOk": []
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "positive": {
+    "exit": 0,
+    "identityProblems": 0
+  },
+  "sharedUtilityRobot": {
+    "duplicatedName": "plinth",
+    "reported": [
+      {
+        "id": "plinth",
+        "problem": "nombre de malla duplicado en 2 nodos",
+        "nodes": [
+          1,
+          2
+        ]
+      }
+    ],
+    "publishedIssues": []
+  },
+  "passed": true
+}

@@ -9,7 +9,7 @@ import { abs } from '../lib/env.ts';
 import { record } from '../lib/manifest.ts';
 import { VIEWS, type Pt } from '../lib/hlr.ts';
 import { view } from '../robot/common.ts';
-import { glbBoxes, validateGlb } from './glb.ts';
+import { glbBoxes, glbMeshNameIssues, validateGlb } from './glb.ts';
 import { readMask, type Img } from '../lib/raster.ts';
 import { readdirSync } from 'node:fs';
 
@@ -82,6 +82,10 @@ for (const [v, r] of Object.entries(views) as Array<[string, { iouWebglBlender: 
   checks.push({ check: `${v} · contorno renderizado dibujado`, value: r.renderedOutlineDrawn, threshold: `≥ ${TH.renderedOutlineDrawn}`, ok: r.renderedOutlineDrawn >= TH.renderedOutlineDrawn });
 }
 for (const [f, r] of Object.entries(conf) as Array<[string, { errors: number; warnings: number }]>) checks.push({ check: `glTF ${f}`, value: `${r.errors} errores · ${r.warnings} avisos`, threshold: '0 errores · 0 avisos', ok: r.errors === 0 && r.warnings === 0 });
+// D.1 · identifiers: the boxes are matched BY NAME, so duplicated names in a GLB, or a Blender object renamed with a
+// .NNN suffix (Blender's answer to a duplicated name), would make the match ambiguous
+for (const f of readdirSync(abs('docs/technical/models/robot')).filter((x) => x.endsWith('.glb'))) { const iss = glbMeshNameIssues(`docs/technical/models/robot/${f}`); checks.push({ check: `nombres de malla únicos ${f}`, value: iss.length ? iss.map((p) => `${p.id}: ${p.problem}`).join('; ') : 'únicos', threshold: 'sin duplicados ni mallas sin nombre', ok: iss.length === 0 }); }
+{ const renamed = Object.keys(bl.objects).filter((k) => /\.\d{3}$/.test(k)); checks.push({ check: 'Blender: piezas sin renombrar por duplicado (.NNN)', value: renamed.length ? renamed.join(', ') : 'ninguna', threshold: 'ninguna', ok: renamed.length === 0 }); }
 result['checks'] = checks; result['passed'] = checks.every((c) => c.ok);
 
 const OUT = `${VAL}/comparison.json`;

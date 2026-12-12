@@ -29,7 +29,7 @@ import { OBSTACLE_TYPES, type PlanElement } from '../../../src/sim/world/floorpl
 
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : undefined; };
 const VAL = 'docs/technical/validation/t4', OUT = arg('--out') ?? `${VAL}/comparison.json`, BBOXES = arg('--blender-bboxes') ?? `${VAL}/blender_bboxes.json`;
-const GLB = { ab: 'docs/technical/models/t4/terminal_ab_geometry.glb', facturacion: 'docs/technical/models/t4/terminal_facturacion_geometry.glb' } as const;
+const GLB = { ab: arg('--glb-ab') ?? 'docs/technical/models/t4/terminal_ab_geometry.glb', facturacion: arg('--glb-facturacion') ?? 'docs/technical/models/t4/terminal_facturacion_geometry.glb' } as const;
 const AVATAR = 'docs/technical/models/t4/passenger_avatar.glb';
 const TOL = 0.001; // m: float32 at coordinates up to 144 m is ≈ 1e-5 m; 1 mm leaves room for the exporters' rounding
 type Key = keyof typeof GLB;
@@ -45,18 +45,26 @@ const subBox = (m: SceneMesh, pred: (v: THREE.Vector3) => boolean) => { const p 
 const gltf: Record<string, GltfReport> = {};
 for (const p of [GLB.ab, GLB.facturacion, AVATAR]) gltf[p] = await validateGlb(p);
 
-// 2 ─ plan JSON ↔ scene geometry, element by element (main mesh of each element, scene-graph order of Terminal.tsx)
-type PlanRow = { id: string; type: string; scenario: Key; check: string; deviation: number; ok: boolean };
+// 2 ─ plan JSON ↔ scene geometry, element by element (main mesh of each element, scene-graph order of Terminal.tsx).
+// D.1: an absent element, pane, merged mesh or post yields a structured row (id, ok: false, problem), never an exception.
+type PlanRow = { id: string; type: string; scenario: Key; check: string; deviation: number | null; ok: boolean; problem?: string };
 const planRows: PlanRow[] = [];
-const cmp = (id: string, type: string, sc: Key, check: string, pairs: Array<[number, number]>, extraOk = true) => { const d = Math.max(...pairs.map(([a, b]) => Math.abs(a - b))); planRows.push({ id, type, scenario: sc, check, deviation: r4(d), ok: d <= TOL && extraOk }); };
+const cmp = (id: string, type: string, sc: Key, check: string, pairs: Array<[number, number]>, extra: string | null = null) => { const d = Math.max(...pairs.map(([a, b]) => Math.abs(a - b))); const ok = d <= TOL && !extra; planRows.push({ id, type, scenario: sc, check, deviation: Number.isFinite(d) ? r4(d) : null, ok, ...(ok ? {} : { problem: extra ?? `desviación ${Number.isFinite(d) ? r4(d) + ' m' : 'no medible'} > ${TOL} m` }) }); };
+const absent = (id: string, type: string, sc: Key, check: string, problem: string) => planRows.push({ id, type, scenario: sc, check, deviation: null, ok: false, problem });
 for (const sc of ['ab', 'facturacion'] as const) for (const e of plan.elements) {
   const s = e.shape, ms = meshes(sc, e.id);
   if (e.type === 'counter' && sc === 'facturacion') continue; // replaced by the block signage when a check-in configuration is mounted
   if (['footprint', 'start', 'waitZone'].includes(e.type) || (e.type === 'poi' && e.attrs['kind'] !== 'info')) continue;
-  if (!ms.length) { planRows.push({ id: e.id, type: e.type, scenario: sc, check: 'malla presente', deviation: NaN, ok: false }); continue; }
+  if (!ms.length) { absent(e.id, e.type, sc, 'grupo del elemento presente en la escena', 'grupo ausente en el GLB'); continue; }
+  if (s.kind === 'rect' && e.type === 'glass') {
+    // the pane is the mesh that spans the whole rectangle in x (the mullions are 0.08 m wide)
+    const pane = ms.map(box).find((b) => b.max.x - b.min.x >= 0.9 * s.w);
+    if (!pane) { absent(e.id, e.type, sc, 'paño propio: x = rectángulo, eje y = centro del rectángulo', `paño ausente (el grupo solo tiene ${ms.length} malla(s) más estrechas que el rectángulo)`); continue; }
+    cmp(e.id, e.type, sc, 'paño propio: x = rectángulo, eje y = centro del rectángulo', [[pane.min.x, s.x], [pane.max.x, s.x + s.w], [(pane.min.z + pane.max.z) / 2, s.y + s.h / 2]]);
+    continue;
+  }
   const b = box(ms[0]!);
   if (s.kind === 'rect' && ['island', 'blocked', 'wall'].includes(e.type)) cmp(e.id, e.type, sc, 'caja de la malla principal = rectángulo (x, y)', [[b.min.x, s.x], [b.max.x, s.x + s.w], [b.min.z, s.y], [b.max.z, s.y + s.h]]);
-  else if (s.kind === 'rect' && e.type === 'glass') cmp(e.id, e.type, sc, 'paño propio: x = rectángulo, eje y = centro del rectángulo', [[b.min.x, s.x], [b.max.x, s.x + s.w], [(b.min.z + b.max.z) / 2, s.y + s.h / 2]]);
   else if (s.kind === 'rect' && e.type === 'counter') cmp(e.id, e.type, sc, 'panel del marcador: y = rectángulo', [[b.min.z, s.y], [b.max.z, s.y + s.h]]);
   else if (s.kind === 'circle') cmp(e.id, e.type, sc, 'malla de base: centro y radio = círculo', [[(b.min.x + b.max.x) / 2, s.cx], [(b.min.z + b.max.z) / 2, s.cy], [(b.max.x - b.min.x) / 2, s.r]]);
 }
@@ -64,42 +72,68 @@ for (const sc of ['ab', 'facturacion'] as const) for (const e of plan.elements) 
 for (const sc of ['ab', 'facturacion'] as const) for (const w of plan.waitZones) {
   if (w.shape.kind !== 'circle') continue; const c = w.shape;
   const ring = scenes[sc].filter((m) => m.path === '(sin nombre)').map(box).find((b) => Math.abs((b.min.x + b.max.x) / 2 - c.cx) < 0.01 && Math.abs((b.min.z + b.max.z) / 2 - c.cy) < 0.01 && Math.abs((b.max.x - b.min.x) / 2 - c.r) < 0.01);
-  planRows.push({ id: w.id, type: 'waitZone', scenario: sc, check: 'anillo de radio r centrado en la zona', deviation: ring ? r4(Math.max(Math.abs((ring.min.x + ring.max.x) / 2 - c.cx), Math.abs((ring.min.z + ring.max.z) / 2 - c.cy), Math.abs((ring.max.x - ring.min.x) / 2 - c.r))) : NaN, ok: !!ring });
+  if (!ring) absent(w.id, 'waitZone', sc, 'anillo de radio r centrado en la zona', 'anillo ausente');
+  else planRows.push({ id: w.id, type: 'waitZone', scenario: sc, check: 'anillo de radio r centrado en la zona', deviation: r4(Math.max(Math.abs((ring.min.x + ring.max.x) / 2 - c.cx), Math.abs((ring.min.z + ring.max.z) / 2 - c.cy), Math.abs((ring.max.x - ring.min.x) / 2 - c.r))), ok: true });
 }
-// check-in furniture (facturación), ONE ROW PER ELEMENT: each kiosk body and each queue-barrier row with its posts
+// check-in furniture (facturación), ONE ROW PER ELEMENT: each kiosk body and each queue-barrier row with its three posts.
+// The merged meshes are identified by their geometry (not by their position in the group), and their absence is a row.
 {
-  const bodies = meshes('facturacion', 'kiosks')[0]!;
+  const kioskCheck = 'cuerpo propio: 0,55 × 0,55 m centrado en su hueco, 1,35 m de alto';
+  const bodiesCands = meshes('facturacion', 'kiosks').filter((m) => { const b = box(m); return Math.abs(b.min.y) < 0.01 && Math.abs(b.max.y - 1.35) < 0.01; });
   checkin.kiosks.forEach((k, i) => {
-    const { b, n } = subBox(bodies, (v) => Math.abs(v.x - k.x) < 0.4 && Math.abs(v.z - k.y) < 0.4);
-    cmp(`KIOSK-${i + 1}`, 'furniture', 'facturacion', 'cuerpo propio: 0,55 × 0,55 m centrado en su hueco, 1,35 m de alto', [[b.min.x, k.x - 0.275], [b.max.x, k.x + 0.275], [b.min.z, k.y - 0.275], [b.max.z, k.y + 0.275], [b.min.y, 0], [b.max.y, 1.35]], n > 0);
+    const id = `KIOSK-${i + 1}`;
+    if (bodiesCands.length !== 1) { absent(id, 'furniture', 'facturacion', kioskCheck, bodiesCands.length ? `malla fusionada de cuerpos de quiosco ambigua (${bodiesCands.length})` : 'malla fusionada de cuerpos de quiosco ausente'); return; }
+    const { b, n } = subBox(bodiesCands[0]!, (v) => Math.abs(v.x - k.x) < 0.4 && Math.abs(v.z - k.y) < 0.4);
+    if (!n) { absent(id, 'furniture', 'facturacion', kioskCheck, 'cuerpo ausente en su hueco'); return; }
+    cmp(id, 'furniture', 'facturacion', kioskCheck, [[b.min.x, k.x - 0.275], [b.max.x, k.x + 0.275], [b.min.z, k.y - 0.275], [b.max.z, k.y + 0.275], [b.min.y, 0], [b.max.y, 1.35]]);
   });
-  for (const bl of checkin.blocks) {
-    const merged = meshes('facturacion', `checkin/block-${bl.id}`).at(-1)!;
-    bl.barriers.forEach((row, i) => {
+  const rowCheck = 'fila propia: postes en x0, centro y x1 (bases Ø0,34), fila en y';
+  for (const blk of checkin.blocks) {
+    // barrier mesh = the only mesh of the block group lower than 1 m (sign planes, frame and poles are above 3.5 m)
+    const cands = meshes('facturacion', `checkin/block-${blk.id}`).filter((m) => box(m).max.y < 1);
+    blk.barriers.forEach((row, i) => {
+      const id = `QB-${blk.id}-${i}`;
+      if (cands.length !== 1) { absent(id, 'furniture', 'facturacion', rowCheck, cands.length ? `malla fusionada de cintas del bloque ${blk.id} ambigua (${cands.length})` : `malla fusionada de cintas del bloque ${blk.id} ausente`); return; }
+      const merged = cands[0]!;
       const { b, n } = subBox(merged, (v) => Math.abs(v.z - row.y) < 0.25);
+      if (!n) { absent(id, 'furniture', 'facturacion', rowCheck, 'fila ausente (ningún vértice en su y)'); return; }
+      // a post is a vertical cylinder Ø0.06 up to 0.95 m; the belt ends (x0, x1) reach only 0.925 m, hence y > 0.94
       const posts = [0, 1, 2].map((j) => row.x0 + ((row.x1 - row.x0) * j) / 2);
-      const postsOk = posts.every((px) => subBox(merged, (v) => Math.abs(v.x - px) < 0.031 && Math.abs(v.z - row.y) < 0.031 && v.y > 0.9).n > 0);
-      cmp(`QB-${bl.id}-${i}`, 'furniture', 'facturacion', 'fila propia: postes en x0, centro y x1 (bases Ø0,34), fila en y', [[b.min.x, row.x0 - 0.17], [b.max.x, row.x1 + 0.17], [b.min.z, row.y - 0.17], [b.max.z, row.y + 0.17]], n > 0 && postsOk);
+      const missing = posts.filter((px) => subBox(merged, (v) => Math.abs(v.x - px) < 0.031 && Math.abs(v.z - row.y) < 0.031 && v.y > 0.94).n === 0);
+      cmp(id, 'furniture', 'facturacion', rowCheck, [[b.min.x, row.x0 - 0.17], [b.max.x, row.x1 + 0.17], [b.min.z, row.y - 0.17], [b.max.z, row.y + 0.17]], missing.length ? `falta(n) el/los poste(s) en x = ${missing.map((x) => x.toFixed(2)).join(', ')} m` : null);
     });
   }
 }
 // declared differences (not errors): the floor covers the whole 144 × 80 plan rectangle, not only the SECTOR polygon
-const floorB = box(meshes('ab', 'floor')[0]!);
-const declared = [{ element: 'floor', note: `El suelo cubre el rectángulo ${floorB.max.x - floorB.min.x} × ${floorB.max.z - floorB.min.z} m del plano completo, no solo el polígono SECTOR (Floor, Terminal.tsx).` }];
+const floorMesh = meshes('ab', 'floor')[0];
+const declared = floorMesh ? [{ element: 'floor', note: (() => { const f = box(floorMesh); return `El suelo cubre el rectángulo ${f.max.x - f.min.x} × ${f.max.z - f.min.z} m del plano completo, no solo el polígono SECTOR (Floor, Terminal.tsx).`; })() }] : [];
+if (!floorMesh) absent('floor', 'floor', 'ab', 'suelo presente', 'malla del suelo ausente');
 
-// 3 ─ scene ↔ Blender import: complete, by stable group id
-const bl = JSON.parse(readFileSync(abs(BBOXES), 'utf8')) as { blender: string; groups: Record<Key, Record<string, { min: number[]; max: number[] }>> };
-type BRow = { scenario: Key; group: string; named: boolean; deviation: number | null; ok: boolean; problem?: string };
+// 3 ─ identifiers and scene ↔ Blender import: complete, one to one, by stable group id (D.1)
+// GLB: identifiers are the node name or Node_<glTF index>; duplicates, names that collide with Node_<index> and a missing
+// root are identity problems. Blender: one record per top-level object with its RAW name; two objects whose names
+// normalise to the same identifier (suffix .NNN removed) are an identity problem, never merged.
+type BlenderJson = { blender: string; topObjects?: Record<Key, Array<{ name: string; base: string; min: number[] | null; max: number[] | null; meshes: number }>> };
+const bl = JSON.parse(readFileSync(abs(BBOXES), 'utf8')) as BlenderJson;
+type IdRow = { scenario: Key; source: 'GLB' | 'Blender'; id: string; problem: string; detail?: string };
+const identity: IdRow[] = [];
+type BRow = { scenario: Key; group: string; named: boolean; deviation: number | null; ok: boolean; problem?: string; blenderName?: string };
 const blenderRows: BRow[] = [];
 for (const sc of ['ab', 'facturacion'] as const) {
-  const expected = glbTopGroups(GLB[sc]), got = bl.groups[sc] ?? {};
+  const { groups: expected, problems } = glbTopGroups(GLB[sc]);
+  for (const p of problems) identity.push({ scenario: sc, source: 'GLB', id: p.id, problem: p.problem, ...(p.nodes ? { detail: `nodos ${p.nodes.join(', ')}` } : {}) });
+  const tops = bl.topObjects?.[sc];
+  if (!tops) { identity.push({ scenario: sc, source: 'Blender', id: '(archivo)', problem: 'el archivo de cajas de Blender no tiene topObjects: no se puede comprobar la unicidad' }); continue; }
+  const byBase = new Map<string, typeof tops>(); for (const t of tops) byBase.set(t.base, [...(byBase.get(t.base) ?? []), t]);
+  for (const [id, list] of byBase) if (list.length > 1) identity.push({ scenario: sc, source: 'Blender', id, problem: `${list.length} objetos de Blender con el mismo identificador normalizado`, detail: list.map((t) => t.name).join(', ') });
+  const got = new Map([...byBase].filter(([, l]) => l.length === 1).map(([id, l]) => [id, l[0]!]));
   for (const [id, g] of Object.entries(expected)) {
-    const b = got[id];
-    if (!b) { blenderRows.push({ scenario: sc, group: id, named: g.named, deviation: null, ok: false, problem: 'falta en la importación de Blender' }); continue; }
-    const d = Math.max(...[0, 1, 2].flatMap((i) => [Math.abs(b.min[i]! - g.min[i]!), Math.abs(b.max[i]! - g.max[i]!)]));
-    blenderRows.push({ scenario: sc, group: id, named: g.named, deviation: r4(d), ok: d <= TOL, ...(d > TOL ? { problem: 'caja distinta' } : {}) });
+    const b = got.get(id);
+    if (!b || !b.min || !b.max) { blenderRows.push({ scenario: sc, group: id, named: g.named, deviation: null, ok: false, problem: byBase.has(id) ? 'emparejamiento ambiguo en Blender' : 'falta en la importación de Blender' }); continue; }
+    const d = Math.max(...[0, 1, 2].flatMap((i) => [Math.abs(b.min![i]! - g.min[i]!), Math.abs(b.max![i]! - g.max[i]!)]));
+    blenderRows.push({ scenario: sc, group: id, named: g.named, deviation: r4(d), ok: d <= TOL, blenderName: b.name, ...(d > TOL ? { problem: 'caja distinta' } : {}) });
   }
-  for (const id of Object.keys(got)) if (!expected[id]) blenderRows.push({ scenario: sc, group: id, named: !id.startsWith('Node_'), deviation: null, ok: false, problem: 'sobra en Blender (no existe en el GLB)' });
+  for (const id of byBase.keys()) if (!expected[id] && !problems.some((p) => p.id === id)) blenderRows.push({ scenario: sc, group: id, named: !id.startsWith('Node_'), deviation: null, ok: false, problem: 'sobra en Blender (no existe en el GLB)' });
 }
 
 // 4 / 5 ─ silhouettes at 0.1 m/px without roof and floor (top view, image up = north)
@@ -130,6 +164,7 @@ const navigation = {
 
 const checks = {
   gltfCompleteNoErrors: Object.values(gltf).every((g) => g.errors === 0 && g.truncated === false),
+  uniqueIdentifiers: identity.length === 0,
   planInScene: planRows.every((r) => r.ok),
   sceneVsBlenderComplete: blenderRows.length > 0 && blenderRows.every((r) => r.ok),
   iouWebglBlender: Object.values(sil).every((s) => s.iouWebglBlender >= 0.98),
@@ -143,7 +178,8 @@ const result = {
   method: 'Ver cabecera de tools/docs/validation/t4-compare.ts. Tolerancia de cajas 1 mm; IoU de siluetas ≥ 0,98 (mismo umbral que el robot); cobertura de los obstáculos MACIZOS del plano ≥ 0,99, que no es una cobertura total (excluye vidrios y cintas, comprobados uno a uno por cajas).',
   checks, passed, tolerances: { boxMm: TOL * 1000, iou: 0.98, solidObstaclesCovered: 0.99, routeM: 0.01 },
   gltf,
-  plan: { rows: planRows, elements: planRows.length, maxDeviation: r4(Math.max(...planRows.filter((r) => Number.isFinite(r.deviation)).map((r) => r.deviation))), declared },
+  identity,
+  plan: { rows: planRows, elements: planRows.length, failing: planRows.filter((r) => !r.ok).map((r) => ({ scenario: r.scenario, id: r.id, problem: r.problem })), maxDeviation: r4(Math.max(0, ...planRows.filter((r) => r.deviation !== null).map((r) => r.deviation!))), declared },
   blender: { version: bl.blender, bboxesFile: BBOXES, summary: { ab: bCount('ab'), facturacion: bCount('facturacion') }, rows: blenderRows, maxDeviation: r4(Math.max(0, ...blenderRows.filter((r) => r.deviation !== null).map((r) => r.deviation!))) },
   silhouettes: sil,
   coverageHistory: 'Primera formulación (fase C, antes del cambio): todos los obstáculos del plano, umbral 0,99 → 0,9895 (A/B) y 0,9894 (facturación), por debajo del umbral. Después de ver ese resultado se excluyeron los elementos más finos que un píxel de 0,1 m (vidrios S-1…S-5 y filas de cintas QB-*), que se comprueban uno a uno en plan.rows. La cifra con exclusiones (solidObstacles) no es una cobertura total; la cifra con todos los obstáculos (allObstacles) se conserva.',
@@ -152,7 +188,8 @@ const result = {
 writeFileSync(abs(OUT), JSON.stringify(result, null, 2) + '\n');
 if (OUT.startsWith('docs/')) record(OUT, { format: 'json', reproducibility: 'visual', command: 'node --no-warnings tools/docs/validation/t4-compare.ts', sources: [GLB.ab, GLB.facturacion, AVATAR, PATHS.plan, PATHS.checkin, BBOXES, `${VAL}/webgl_ab_top_mask.png`, `${VAL}/webgl_facturacion_top_mask.png`, `${VAL}/blender_ab_top_mask.png`, `${VAL}/blender_facturacion_top_mask.png`, 'docs/technical/t4/data/navigation.json', 'docs/technical/validation/audit-verification.json', 'tools/docs/validation/t4-compare.ts', 'tools/docs/validation/glb.ts'], tools: { 'gltf-validator': Object.values(gltf)[0]!.validatorVersion } });
 for (const [p, g] of Object.entries(gltf)) console.log(`glTF ${p.split('/').at(-1)}: informe completo · ${g.errors} errores, ${g.warnings} avisos, ${g.infos} informativos`);
-console.log(`plano ↔ escena: ${planRows.filter((r) => r.ok).length}/${planRows.length} elementos, uno a uno, desviación máx. ${result.plan.maxDeviation} m${planRows.some((r) => !r.ok) ? ' · FALLAN: ' + planRows.filter((r) => !r.ok).map((r) => `${r.scenario}:${r.id}`).join(', ') : ''}`);
+console.log(`identificadores: ${identity.length ? identity.map((p) => `${p.scenario}/${p.source} «${p.id}»: ${p.problem}${p.detail ? ` (${p.detail})` : ''}`).join(' · ') : 'únicos en los GLB y en Blender, emparejamiento uno a uno'}`);
+console.log(`plano ↔ escena: ${planRows.filter((r) => r.ok).length}/${planRows.length} elementos, uno a uno, desviación máx. ${result.plan.maxDeviation} m${planRows.some((r) => !r.ok) ? ' · FALLAN: ' + planRows.filter((r) => !r.ok).map((r) => `${r.scenario}:${r.id} (${r.problem})`).join(', ') : ''}`);
 for (const sc of ['ab', 'facturacion'] as const) { const s = result.blender.summary[sc]; console.log(`escena ↔ Blender ${sc}: ${s.matched}/${s.expected} grupos esperados emparejados (${s.named} con nombre, ${s.unnamed} sin nombre por Node_<índice>)${s.missing.length ? ` · FALTAN: ${s.missing.join(', ')}` : ''}${s.extra.length ? ` · SOBRAN: ${s.extra.join(', ')}` : ''}${s.boxMismatch.length ? ` · CAJA DISTINTA: ${s.boxMismatch.join(', ')}` : ''}`); }
 for (const [k, s] of Object.entries(sil)) console.log(`siluetas ${k}: IoU WebGL/Blender ${s.iouWebglBlender} · obstáculos macizos cubiertos ${s.solidObstacles.coveredByWebgl} (${s.solidObstacles.uncoveredPx} de ${s.solidObstacles.px} px sin cubrir) · todos los obstáculos ${s.allObstacles.coveredByWebgl} · excluidos: ${Object.entries(s.excludedThinElements).map(([id, e]) => `${id} ${e.coveredByWebgl}`).join(', ')}`);
 console.log(`rejillas: ${JSON.stringify(navigation.blockedAB)} ${JSON.stringify(navigation.blockedFacturacion)} · rutas: ${navigation.routes.map((r) => `${r.id} ${r.robotM}/${r.robotRef} ${r.passengerM}/${r.passengerRef}`).join(' · ')}`);

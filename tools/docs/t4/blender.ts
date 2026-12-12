@@ -1,6 +1,8 @@
 // C · Runs Blender (external, /Applications/Blender.app) on the TEXTURED T4 GLBs exported from the real <Terminal>
 // (release staging, tools/docs/.cache/release): .blend, per-element bounding boxes, plan silhouettes without the roof
-// and Cycles renders. Usage: node --no-warnings tools/docs/t4/blender.ts [--samples 64]
+// and Cycles renders. Usage: node --no-warnings tools/docs/t4/blender.ts [--samples 64] [--bboxes-only]
+// --bboxes-only (D.1): only rewrites validation/t4/blender_bboxes.json; the .blend, the silhouettes and the renders of
+// the private release are not regenerated.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { abs, REPO } from '../lib/env.ts';
@@ -10,7 +12,7 @@ import { T4_RELEASE } from './release.ts';
 export const BLENDER = process.env['BLENDER'] ?? '/Applications/Blender.app/Contents/MacOS/Blender';
 if (!existsSync(BLENDER)) { console.error(`Blender no encontrado en ${BLENDER} (brew install --cask blender, o variable BLENDER).`); process.exit(2); }
 const version = execFileSync(BLENDER, ['--version'], { encoding: 'utf8' }).split('\n')[0]!.trim();
-const samples = Number(process.argv[process.argv.indexOf('--samples') + 1]) || 64;
+const samples = Number(process.argv[process.argv.indexOf('--samples') + 1]) || 64, bboxesOnly = process.argv.includes('--bboxes-only');
 const cfg = {
   repo: REPO,
   glbs: { ab: `${T4_RELEASE.dir}/terminal_ab_textured.glb`, facturacion: `${T4_RELEASE.dir}/terminal_facturacion_textured.glb` },
@@ -22,7 +24,7 @@ const cfg = {
     ['t4_facturacion_ck-a_cycles', 'facturacion', [44, 1.6, 30], [45, 1.45, 16], 70, true, [1600, 1000]],
   ],
   bboxOut: 'docs/technical/validation/t4/blender_bboxes.json', valDir: 'docs/technical/validation/t4', cyclesDir: 'docs/technical/renders/cycles',
-  blendOut: `${T4_RELEASE.dir}/terminal_t4.blend`,
+  blendOut: `${T4_RELEASE.dir}/terminal_t4.blend`, bboxesOnly,
 };
 for (const g of Object.values(cfg.glbs)) if (!existsSync(abs(g))) { console.error(`Falta ${g}: ejecuta antes node --no-warnings tools/docs/t4/browser.ts (o descarga la release ${T4_RELEASE.tag}).`); process.exit(2); }
 for (const d of [cfg.valDir, cfg.cyclesDir]) mkdirSync(abs(d), { recursive: true });
@@ -33,6 +35,11 @@ if (!log.includes('BLEND_DONE')) { console.error(log.slice(-4000)); process.exit
 console.log(`${version} · ${(Date.now() - t0) / 1000} s`);
 const tools = { blender: version, importer: 'glTF-Blender-IO (bundled with Blender)' };
 const src = ['tools/docs/blender/build_t4_blend.py', 'tools/docs/t4/blender.ts', ...Object.values(cfg.glbs).map((p) => ({ path: p, sha256: T4_RELEASE.sha256(p) }))];
+if (bboxesOnly) {
+  record(cfg.bboxOut, { format: 'json', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/t4/blender.ts --bboxes-only', sources: src, tools, units: 'm', axes: 'glTF' });
+  console.log(`solo cajas: ${cfg.bboxOut}`);
+  process.exit(0);
+}
 for (const f of readdirSync(abs(cfg.cyclesDir)).filter((x) => x.startsWith('t4_') && x.endsWith('.png'))) {
   const png = `${cfg.cyclesDir}/${f}`, jpg = png.replace(/\.png$/, '.jpg');
   execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '90', abs(png), '--out', abs(jpg)], { stdio: 'ignore' }); rmSync(abs(png));

@@ -72,7 +72,33 @@ for key, ol in objs.items():
                 acc[t][0][i] = min(acc[t][0][i], g[i]); acc[t][1][i] = max(acc[t][1][i], g[i])
         ev.to_mesh_clear()
     bb[key] = {k: {'min': v[0], 'max': v[1]} for k, v in sorted(acc.items())}
-json.dump({'blender': bpy.app.version_string, 'importer': 'io_import_scene_gltf2 (bundled)', 'axes': 'glTF (x este, y arriba, z = y del plano hacia el sur), metros; convertido desde Blender Z-up', 'groups': bb}, open(P(cfg['bboxOut']), 'w'), indent=2)
+# D.1 · one record per top-level OBJECT (child of this import's 'terminal' root) with its RAW Blender name: the
+# normalised name (suffix .001 removed) is kept apart, so that two objects with the same normalised name are visible
+# as such and cannot be merged into one group by the normalisation.
+def top_object(o):
+    p = o
+    while p.parent is not None and base(p.parent.name) != 'terminal': p = p.parent
+    return p if p.parent is not None else None
+tops = {}
+for key, ol in objs.items():
+    acc = {}
+    for o in ol:
+        if o.type != 'MESH': continue
+        t = top_object(o)
+        if t is None: continue
+        ev = o.evaluated_get(dg); me = ev.to_mesh()
+        rec = acc.setdefault(t.name, {'name': t.name, 'base': base(t.name), 'meshes': 0, 'min': None, 'max': None})
+        rec['meshes'] += 1
+        for v in me.vertices:
+            w = o.matrix_world @ v.co; g = (w.x, w.z, -w.y)
+            if rec['min'] is None: rec['min'] = list(g); rec['max'] = list(g)
+            for i in range(3): rec['min'][i] = min(rec['min'][i], g[i]); rec['max'][i] = max(rec['max'][i], g[i])
+        ev.to_mesh_clear()
+    tops[key] = sorted(acc.values(), key=lambda r: r['name'])
+json.dump({'blender': bpy.app.version_string, 'importer': 'io_import_scene_gltf2 (bundled)', 'axes': 'glTF (x este, y arriba, z = y del plano hacia el sur), metros; convertido desde Blender Z-up', 'note': 'topObjects: un registro por objeto de nivel superior con su nombre original de Blender (name) y el normalizado sin sufijo .NNN (base); groups: cajas agrupadas por nombre normalizado (solo lectura, no se usan para emparejar)', 'topObjects': tops, 'groups': bb}, open(P(cfg['bboxOut']), 'w'), indent=2)
+if cfg.get('bboxesOnly'):
+    print('BLEND_DONE', bpy.app.version_string, 'bboxes-only')
+    raise SystemExit(0)
 
 c_studio = new_collection('Estudio · cámaras y luces (no forman parte del modelo)')
 def camera(name, loc_gltf, look_gltf, fov_deg=40, ortho=None):

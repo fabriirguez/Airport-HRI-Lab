@@ -48,20 +48,25 @@ export function glbBoxes(path: string): Record<string, { min: number[]; max: num
   return out;
 }
 
-/** C8 · World AABB of every top-level group below the root node `rootName` (one entry per child of the root that holds
- *  at least one mesh in its subtree), keyed by a STABLE identifier: the node name, or `Node_<glTF index>` for unnamed
- *  nodes, which is the name Blender's glTF importer gives them. Read from the GLB's own vertex data (metres, glTF axes). */
-export function glbTopGroups(path: string, rootName = 'terminal'): Record<string, { min: number[]; max: number[]; meshes: number; named: boolean }> {
+/** C8/D.1 · World AABB of every top-level group below the root node `rootName` (one entry per child of the root that
+ *  holds at least one mesh in its subtree), keyed by a STABLE identifier: the node name, or `Node_<glTF index>` for
+ *  unnamed nodes, which is the name Blender's glTF importer gives them. Read from the GLB's own vertex data.
+ *  D.1: identifiers are never merged or overwritten. Duplicated identifiers, named nodes that collide with the
+ *  `Node_<index>` convention and a missing root are returned as structured `problems` (the caller fails on them). */
+export interface TopGroup { min: number[]; max: number[]; meshes: number; named: boolean; node: number }
+export interface IdProblem { id: string; problem: string; nodes?: number[] }
+export function glbTopGroups(path: string, rootName = 'terminal'): { groups: Record<string, TopGroup>; problems: IdProblem[] } {
   const b = readFileSync(abs(path));
   const jsonLen = b.readUInt32LE(12); const json = JSON.parse(b.subarray(20, 20 + jsonLen).toString('utf8')) as Gltf;
   const bin = b.subarray(20 + jsonLen + 8);
   const local = (n: Gltf['nodes'][number]) => { const m = new THREE.Matrix4(); if (n.matrix) m.fromArray(n.matrix); else m.compose(new THREE.Vector3(...(n.translation ?? [0, 0, 0])), new THREE.Quaternion(...(n.rotation ?? [0, 0, 0, 1])), new THREE.Vector3(...(n.scale ?? [1, 1, 1]))); return m; };
-  const rootIdx = json.nodes.findIndex((n) => n.name === rootName); if (rootIdx < 0) throw new Error(`${path}: no node «${rootName}»`);
-  // world matrix of the root (its ancestors)
+  const roots = json.nodes.map((n, i) => (n.name === rootName ? i : -1)).filter((i) => i >= 0);
+  if (roots.length !== 1) return { groups: {}, problems: [{ id: rootName, problem: roots.length ? `raíz «${rootName}» repetida (${roots.length} nodos)` : `raíz «${rootName}» ausente`, nodes: roots }] };
+  const rootIdx = roots[0]!;
   const parentOf = new Map<number, number>(); json.nodes.forEach((n, i) => (n.children ?? []).forEach((c) => parentOf.set(c, i)));
   const chain: number[] = []; for (let i: number | undefined = rootIdx; i !== undefined; i = parentOf.get(i)) chain.unshift(i);
   const rootW = chain.reduce((m, i) => m.multiply(local(json.nodes[i]!)), new THREE.Matrix4());
-  const out: Record<string, { min: number[]; max: number[]; meshes: number; named: boolean }> = {};
+  const groups: Record<string, TopGroup> = {}, problems: IdProblem[] = [], seen = new Map<string, number[]>();
   for (const top of json.nodes[rootIdx]!.children ?? []) {
     const box = new THREE.Box3(); let meshes = 0;
     const walk = (i: number, parent: THREE.Matrix4) => {
@@ -75,8 +80,21 @@ export function glbTopGroups(path: string, rootName = 'terminal'): Record<string
       for (const c of n.children ?? []) walk(c, w);
     };
     walk(top, rootW);
-    const name = json.nodes[top]!.name;
-    if (meshes) out[name ?? `Node_${top}`] = { min: box.min.toArray(), max: box.max.toArray(), meshes, named: !!name };
+    if (!meshes) continue;
+    const name = json.nodes[top]!.name, id = name ?? `Node_${top}`;
+    if (name && /^Node_\d+$/.test(name)) problems.push({ id, problem: 'nombre con la forma Node_<índice>, reservada a los nodos sin nombre: emparejamiento ambiguo con Blender', nodes: [top] });
+    seen.set(id, [...(seen.get(id) ?? []), top]);
+    if (!groups[id]) groups[id] = { min: box.min.toArray(), max: box.max.toArray(), meshes, named: !!name, node: top };
   }
+  for (const [id, nodes] of seen) if (nodes.length > 1) { problems.push({ id, problem: `identificador duplicado en ${nodes.length} grupos de nivel superior`, nodes }); delete groups[id]; }
+  return { groups, problems };
+}
+
+/** D.1 · Names of the mesh nodes of a GLB (robot): duplicated names would make name-keyed lookups ambiguous. */
+export function glbMeshNameIssues(path: string): IdProblem[] {
+  const b = readFileSync(abs(path)); const jsonLen = b.readUInt32LE(12); const json = JSON.parse(b.subarray(20, 20 + jsonLen).toString('utf8')) as Gltf;
+  const seen = new Map<string, number[]>(); const out: IdProblem[] = [];
+  json.nodes.forEach((n, i) => { if (n.mesh === undefined) return; if (!n.name) { out.push({ id: `node${i}`, problem: 'malla sin nombre', nodes: [i] }); return; } seen.set(n.name, [...(seen.get(n.name) ?? []), i]); });
+  for (const [id, nodes] of seen) if (nodes.length > 1) out.push({ id, problem: `nombre de malla duplicado en ${nodes.length} nodos`, nodes });
   return out;
 }
