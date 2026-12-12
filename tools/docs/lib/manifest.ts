@@ -20,6 +20,8 @@ export interface ManifestEntry {
   units?: string; axes?: string; variant?: string;
   params?: Record<string, unknown>;
   limitations?: string[];
+  /** heavy file published as an asset of a PRIVATE repository release instead of Git (Work, review of 6f84474) */
+  release?: { tag: string; asset: string };
   generatedAt: string;
 }
 interface Manifest { schema: 'airport-hri-lab/docs-manifest@1'; note: string; entries: Record<string, ManifestEntry> }
@@ -41,7 +43,7 @@ export function record(path: string, o: RecordOptions): ManifestEntry {
     sourceTag: SOURCE_TAG, sourceCommit: sourceCommit(), toolsCommit: headCommit(), toolsTreeClean: treeClean(),
     command: o.command, tools: toolVersions(o.tools ?? {}),
     ...(o.units ? { units: o.units } : {}), ...(o.axes ? { axes: o.axes } : {}), ...(o.variant ? { variant: o.variant } : {}),
-    ...(o.params ? { params: o.params } : {}), ...(o.limitations ? { limitations: o.limitations } : {}),
+    ...(o.params ? { params: o.params } : {}), ...(o.limitations ? { limitations: o.limitations } : {}), ...(o.release ? { release: o.release } : {}),
     generatedAt: new Date().toISOString(),
   };
   m.entries[p] = entry;
