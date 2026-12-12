@@ -12509,14 +12509,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "9a9955794bbba8c39a6211573b2871e65cdee8f6",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/references.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:58:17.861Z"
+      "generatedAt": "2026-12-12T21:05:12.596Z"
     },
     "docs/technical/validation/robot/VAL-ROB-001.pdf": {
       "path": "docs/technical/validation/robot/VAL-ROB-001.pdf",
