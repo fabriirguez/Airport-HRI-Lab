@@ -45,5 +45,5 @@ Classes:
 - **Pillars.** The model has a single row of 5 Y-shaped trees every 36 m, as they are **drawn** in T-12 (D-021). T-13 describes a structural grid of 9 × 18 m and struts every 18 m in the longitudinal direction; the model does not claim the real number of supports.
 - **Roof.** The surface varies only with x (wave of 1.40 m around 13.00 m, period 18 m). T-13 describes gull-wing roof beams with a 72 m span every 9 m. The model is a procedural finish (D-029), not a reconstruction of the roof.
 - **Facade.** Mullions every ≈ 3 m (`Math.round(w / 3)` per pane); T-13 gives a facade module of 9 m. The height of each pane is that of the roof at its west end − 1 m (T4-OBS-2).
-- **Pillar colour.** It changes from yellow to orange with x within the sector (`COLUMN_FROM` → `COLUMN_TO`); it is a visual device of the model, not a measurement of the real gradient.
+- **Pillar color.** It changes from yellow to orange with x within the sector (`COLUMN_FROM` → `COLUMN_TO`); it is a visual device of the model, not a measurement of the real gradient.
 - **Clearances.** The island width (14.00) and the south clearance (9.50) fall outside the range by scales and inside the range with reading: the width was rounded and the south clearance was adjusted so that the depth adds up to 57 m (D-021). Full comparison in sheet [T4-010](sheets/T4-010.pdf).

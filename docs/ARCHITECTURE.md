@@ -37,7 +37,7 @@ Everything shown here has been checked against the code with `tools/docs/diagram
 
 ## 2. Overall architecture
 
-The application is compiled with `vite build` into static files and has no server. Each view opens in its own tab, and [src/main.tsx:12](../src/main.tsx#L12) chooses which one to show according to the `?view=` parameter.
+The application is compiled with `vite build` into static files and has no backend: a local server serves those files (`npm run preview`, or `npm run dev` while developing). Each view opens in its own tab or window, and [src/main.tsx:12](../src/main.tsx#L12) chooses which one to show according to the `?view=` parameter.
 
 Only the passenger tab runs the mission. To ensure a single passenger tab, access is controlled with a Web Lock. The other views receive the state through a local `BroadcastChannel`, without any network. Two views are not part of any session:
 - inspection, which builds each state of the catalog by running the real mission (its public actions and 0.05 s steps with [`step`](../src/apps/inspect/stateCatalogue.ts#L32), in `stateCatalogue.ts`). Afterwards, the view does not advance time, does not use the channel and is not a session;
@@ -47,10 +47,10 @@ Only the passenger tab runs the mission. To ensure a single passenger tab, acces
 ```mermaid
 %% ARQ-01 · General architecture · effective version 7976663 (final-2026-12-11). Derived from src/main.tsx and from the views in src/apps.
 flowchart TB
-  subgraph NAV["Browser · static files from vite build · no server, no network and no storage (R11)"]
+  subgraph NAV["Browser · static files from vite build, served locally · no backend, no network and no storage (R11)"]
     direction TB
     URL["src/main.tsx · chooses the view by ?view="]
-    subgraph VIS["Views (each in its own tab)"]
+    subgraph VIS["Views (each in its own tab or window)"]
       direction LR
       PAS["Passenger (no ?view)<br/>PassengerGate → PassengerApp<br/>sole owner of the simulation"]
       INV["?view=researcher<br/>ResearcherApp"]
@@ -160,7 +160,7 @@ flowchart TB
   KB["Keyboard: W/S, A/D, Q/E, arrows"] -->|"setPassengerInput()"| MS
   BT["Panel buttons"] -->|"runKioskAction()"| MS
   CLK["makeStepper()<br/>real-time accumulator × speed<br/>useFrame and a 100 ms timer"] -->|"step(0.05 s)"| MS
-  MS -->|"snapshot() at least every 100 ms"| ST["useMissionUi (zustand)"]
+  MS -->|"snapshot() at most once every 100 ms, or forced after an action"| ST["useMissionUi (zustand)"]
   ST --> UI["React: Kiosk · TaskCard · FidsPanel"]
   ST -->|"robotLookFor()"| R3F["R3F: RobotActor · PassengerAvatar · CameraRig"]
   MS -->|"position and heading read every frame"| R3F
@@ -215,7 +215,7 @@ sequenceDiagram
   C->>P: «hello»
   P->>C: «events» with the whole log and «snapshot»
   loop while the session lives
-    P->>C: «snapshot» (sessionId, snap, sentAt) at least every 100 ms
+    P->>C: «snapshot» (sessionId, snap, sentAt) at most once every 100 ms, or forced after an action
     P->>C: «events» in 100 ms batches
   end
   Note over C,O: bindingReducer() binds each view to ONE session<br/>and switches if it sends «bye» or is silent for more than STALE_MS = 3000 ms

@@ -43,7 +43,7 @@ All under `https://www.aena.es/es/madrid-barajas-adolfo-suarez/aerolineas/<slug>
 | El Al (`el-al`) | «mostradores 986-989.» | «970-979 y 980-989» |
 | Air China (`air-china`) | **T1**, floor 1: 319-324 (control: not T4) | — |
 
-- Taken together, Aena publishes **ranges per airline**: for example, for Iberia 780-799, 810-829, 840-859 and **870-899** (plus 904-909), and for other airlines ranges such as 720-729, 730-736, 763-765, 900-903, 910-919, 930-949, 960-969 or 986-989. The location tags group tens («730-739 y 750-759»); reading them suggests that the tens 740, 770, 800, 830, 860, 890, 920 and 950 are missing, but **Aena does not state those jumps**: it is a reading of the tags. The pages do not mention 990-993 (Puente Aéreo).
+- Taken together, Aena publishes **ranges per airline**: for example, for Iberia 780-799, 810-829, 840-859 and **870-899** (plus 904-909), and for other airlines ranges such as 720-729, 730-736, 763-765, 900-903, 910-919, 930-949, 960-969 or 986-989. The location tags group tens («730-739 y 750-759»); from reading them one infers that the tens 740, 770, 800, 830, 860, 890, 920 and 950 are missing, but **Aena does not state those jumps**: it is a reading of the tags. The pages do not mention 990-993 (Puente Aéreo).
 - Aena does not state: any T4S number; any number ↔ island ↔ position correspondence; any north/south orientation of the blocks. The pages are dynamic: the values are those in force as of 2026-12-03.
 
 ### 1.5 «Información y puntos de encuentro»
@@ -60,7 +60,7 @@ All under `https://www.aena.es/es/madrid-barajas-adolfo-suarez/aerolineas/<slug>
 ## 2. Secondary sources
 ### 2.1 Iberia.com — «Madrid Airport: arrivals and departures»
 - URL: https://www.iberia.com/es/fly-with-iberia/madrid-airport/arrivals-and-departures/
-- States (literal, English version): «There are 174 check-in counters, two for special-baggage check-in (766 and 936)»; «The check-in counters are divided into 10 islands, with 20 simultaneous check-in positions on each side»; «The central counters are the ones set aside for Iberia (780-910)»; Business «780-799»; machines «between desks 850 and 859»; Puente Aéreo counters on the same floor 2; structure «colored in tones that range from bright blue to red, marking the cardinal points North (blue) and South (red). The central part is yellow».
+- States (literal, English version): «There are 174 check-in counters, two for special-baggage check-in (766 and 936)»; «The check-in counters are divided into 10 islands, with 20 simultaneous check-in positions on each side»; «The central counters are the ones set aside for Iberia (780-910)»; Business «780-799»; machines «between desks 850 and 859»; Puente Aéreo counters on the same floor 2; structure «coloured in tones that range from bright blue to red, marking the cardinal points North (blue) and South (red). The central part is yellow».
 - Does not state: which numbers are on each island or the orientation of the numbering. «10 islands × 20 positions per side» does not match «174 counters»: the sentence is ambiguous.
 
 ### 2.2 Iberia.com — FAQ «Iberia at Madrid airport»
@@ -78,9 +78,9 @@ All under `https://www.aena.es/es/madrid-barajas-adolfo-suarez/aerolineas/<slug>
 - es: https://es.wikipedia.org/wiki/Aeropuerto_Adolfo_Suárez_Madrid-Barajas — T4 «cuenta con 6 plantas». Does not state numbering.
 
 ### 2.5 Architecture sources (form and materials)
-- RSHP: https://rshp.com/projects/transport/terminal-4-barajas-airport/ — «wave-shaped roof, supported on central 'trees' and punctuated by rooflights»; «the heavily insulated roof is clad in laminated strips of Chinese bamboo, the repeating bands accentuating the smooth, seamless nature of the roof's undulating form»; «from the tree trunks where four inclined branches prop a pair of double-S modules»; «finely graduated color spectrum»; «light-filled 'canyons'»; «An 18-by-9-metre structural grid».
+- RSHP: https://rshp.com/projects/transport/terminal-4-barajas-airport/ — «wave-shaped roof, supported on central 'trees' and punctuated by rooflights»; «the heavily insulated roof is clad in laminated strips of Chinese bamboo, the repeating bands accentuating the smooth, seamless nature of the roof's undulating form»; «from the tree trunks where four inclined branches prop a pair of double-S modules»; «finely graduated colour spectrum»; «light-filled 'canyons'»; «An 18-by-9-metre structural grid».
 - Estudio Lamela: https://www.lamela.com/projects/t4-terminal-madrid-barajas-airport/ — «174 check-in counters»; «three lineal modules (Check-in spine, Processing spine, Pier)».
-- MOSO (bamboo ceiling): https://www.moso-bamboo.com/bamboo-inspiration/madrid-international-airport/ — «100 mm wide planks of multi-layer MOSO Bamboo veneer», «curved wave design» over «variously colored steel 'tree trunks'».
+- MOSO (bamboo ceiling): https://www.moso-bamboo.com/bamboo-inspiration/madrid-international-airport/ — «100 mm wide planks of multi-layer MOSO Bamboo veneer», «curved wave design» over «variously coloured steel 'tree trunks'».
 - Dezeen (2025-01-12): https://www.dezeen.com/2025/01/12/rshp-estudio-lamela-madrid-barajas-airport-21st-century-architecture/ — «forking steel columns with concrete bases below»; «blue for north, red for south and yellow for the central section».
 - El Español: https://elespanol.com/madrid/sociedad/sabias-puedes-orientar-colores-t4-aeropuerto-madrid-adolfo-suarez-barajas/713179000_0.html — blue columns to the north, yellow in the center, red to the south.
 

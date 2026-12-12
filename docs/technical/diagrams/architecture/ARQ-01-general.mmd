@@ -1,9 +1,9 @@
 %% ARQ-01 · General architecture · effective version 7976663 (final-2026-12-11). Derived from src/main.tsx and from the views in src/apps.
 flowchart TB
-  subgraph NAV["Browser · static files from vite build · no server, no network and no storage (R11)"]
+  subgraph NAV["Browser · static files from vite build, served locally · no backend, no network and no storage (R11)"]
     direction TB
     URL["src/main.tsx · chooses the view by ?view="]
-    subgraph VIS["Views (each in its own tab)"]
+    subgraph VIS["Views (each in its own tab or window)"]
       direction LR
       PAS["Passenger (no ?view)<br/>PassengerGate → PassengerApp<br/>sole owner of the simulation"]
       INV["?view=researcher<br/>ResearcherApp"]

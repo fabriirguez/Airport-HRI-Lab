@@ -42,7 +42,7 @@ If the academic report takes values from the initial specification, they do not 
 | acceleration and deceleration of 0.5 m/s² | **this is correct for the arrival**: the robot brakes at 0.5 m/s². The value of 1.0 m/s² is only a cap, which is reached when stopping with «Detener» ("Stop"), when waiting for the passenger or in a sharp turn. *This row previously said "brakes at 1.0 m/s²", which was incorrect* |
 | footprint of 0.35 m | radius of 0.275 m + 0.15 m of clearance |
 | social distance of 1.2 m | it is not implemented |
-| vertical screen, **in the sense of portrait format** (taller than wide) | **landscape** front screen (wider than tall), 280 × 200 mm, at 1.03 m; what is pressed is the HTML panel. *If the academic report says "vertical" in the sense of "not tilted", that is correct: see §6* |
+| vertical screen, **in the sense of portrait format** (taller than wide) | **landscape** front screen (wider than tall), 280 × 200 mm, at 1.03 m; what can be pressed is the HTML panel. *If the academic report says "vertical" in the sense of "not tilted", that is correct: see §6* |
 | states approach, patrol, return, error | states idle, interact, guide, paused, arrived, waiting_passenger, blocked |
 | patrol mode | it is not implemented |
 | ES and EN languages | the interface is only in Spanish |
@@ -66,7 +66,7 @@ The robot's perception is an oracle of exact distances on the plane. The full li
   - The `sim.*` namespace that some Phase 0 documents cite does not exist.
   - The poses go in `poses[]`, with `origin = sim` in the CSV.
   - Loss of following is the event `robot.follow_lost`.
-- **Clocks:** `t_elapsed` is the **simulation** clock; the real monotonic clock is `t_real`. If the academic report calls `t_elapsed` "monotonic", it should be corrected. The ROADMAP said so and now carries a note.
+- **Clocks:** `t_elapsed` is the **simulation** clock; the real monotonic clock is `t_real`. If the academic report calls `t_elapsed` "monotonic", it should be corrected. The ROADMAP also called it monotonic and now carries a note.
 - **Condition (`meta.condition`):** its value is `screen-only` in the screen mission and `wizard-oral-request-written-response` in C09.
 
 ## 5. C09 "Wizard of Oz"

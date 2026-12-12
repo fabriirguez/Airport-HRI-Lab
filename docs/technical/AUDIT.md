@@ -41,7 +41,7 @@ These corrections belong to phases D and E. Status changes in `DECISIONS.md` are
 | `floorplans/t4-p2-checkin.svg` | Sole geometric source (D-013). Semantic SVG; 1 unit = 1 m | Own |
 | `src/data/floorplans/t4-p2-checkin.json` | 144 × 80 m, 0.25 m cell, **32 elements**: 5 bands, 5 pillars, 3 counter markers, 1 outline, 5 glass elements, 4 islands, 2 points of interest, 1 exit, 3 wait zones, 3 walls. `floorplanHash` `1c6707e1db…` reproduced as the SHA-256 of the JSON body | Own |
 | `src/data/checkin/t4-p2.checkin.json` + `src/sim/world/checkin.ts` | 160 counters (1.8 m pitch), blocks 796–799 and 840–843, fictitious flights ZM2041, ZM2043 and ZK1187, 10 m board at a height of 2.5 m, 3 kiosks | Own; didactic decision (D-028) |
-| `src/scene/Terminal.tsx`, `Checkin.tsx`, `textures.ts` | Heights and 3D pieces. Roof `13 + 1,4·cos(2π(x − 6)/18)` m; Y-shaped trees; islands; signs; glass; lights | Simulation assumptions (D-018, D-029) |
+| `src/scene/Terminal.tsx`, `Checkin.tsx`, `textures.ts` | Heights and 3D pieces. Roof `13 + 1.4·cos(2π(x − 6)/18)` m; Y-shaped trees; islands; signs; glass; lights | Simulation assumptions (D-018, D-029) |
 | `docs/floorplans/comparison/t12-p14-measurements.json`, `t4-p2-scale.json` | Own pixel readings and estimated scale | Own |
 
 **External references and permissions:**
@@ -77,13 +77,13 @@ Both grids are implemented and will be documented as such in phase C.
   - mission: `ROBOT_STATES` = idle, interact, guide, paused, arrived, waiting_passenger, blocked;
   - panel screens: `KIOSK_SCREENS` = welcome, choose, confirm, guiding, paused, arrived, follow_wait, wizard_reply.
 - **Kinematics** (`robotController.ts`, `mission.ts`): 1.0 m/s, 0.5 m/s² (braking at double; *corrected in D6: on arrival it brakes at 0.5 m/s²; the double, 1.0 m/s², is only the cap on speed reduction, which is reached when stopping or in a sharp turn*), π/2 rad/s, arrival tolerance 0.2 m, panel range 4 m center to center. Following: 6 m / 2 s and 3 m / 1 s. Collisions: 0.3 m margin and release at 0.2 m.
-- **Not modeled:** no sensor (lidar, camera, microphone, ultrasound), nor wheels, motors, battery, chassis or internal structure. Distances are computed between centers (oracle). The C09 voice is simulated by a human operator. The 3D screens display information; what is pressed is the HTML panel.
+- **Not modeled:** no sensor (lidar, camera, microphone, ultrasound), nor wheels, motors, battery, chassis or internal structure. Distances are computed between centers (oracle). The C09 voice is simulated by a human operator. The 3D screens display information; what can be pressed is the HTML panel.
 
 **Verified technical observations** (documented without correction; the delivered version does not change):
 
 | ID | Observation | Measurement |
 |---|---|---|
-| OBS-1 | Gap between the mast and the housing | The body ends at y = 1.220 m and the mast starts at y = 1.240 m. The actual gap over the rounded corner is measured by raycast in phase B |
+| OBS-1 | Gap between the mast and the shell | The body ends at y = 1.220 m and the mast starts at y = 1.240 m. The actual gap over the rounded corner is measured by raycast in phase B |
 | OBS-2 | The arrival arc lies **behind** the robot | z from −0.560 to −0.204 m; the code and the documentation say "in front" |
 | OBS-3 | The front panel is vertical | Rotation (0, 0, 0); the comment on line 40 says «slightly tilted» |
 

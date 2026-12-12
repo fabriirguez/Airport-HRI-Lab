@@ -1,0 +1,20 @@
+{
+  "note": "Spanish originals in docs/history/es/ compared byte by byte with b98294b; the text added in phase E to an original is kept in its addendum (checked against the archive of 5d02ab8).",
+  "base": "b98294b",
+  "originals": 74,
+  "identical": 74,
+  "translated": 74,
+  "withoutTranslation": [],
+  "different": [],
+  "addenda": [
+    {
+      "original": "docs/phases/DOCS_PHASE_D_REPORT.md",
+      "addendum": "docs/history/es/docs/phases/DOCS_PHASE_D_REPORT.addendum-E.md",
+      "linesAddedInE": 14,
+      "nonBlank": 10,
+      "keptInOrder": true,
+      "baseConsumed": true
+    }
+  ],
+  "passed": true
+}

@@ -18,7 +18,7 @@ Objective: a complete task reproducible on the defense laptop, without network: 
 | F1-7 | Passenger view, following view without moving the passenger, researcher view, isometric view (M-8) | E2E |
 | F1-8 | Session: `appVersion`, `scenarioId`, `floorplanHash`, `sessionType` (demo/pilot/study), `participantCode`, `condition`, `taskId`, `destinationId`, `attempt`, `seed`, `robotParams` (R2, R7, R11, R13) | Schema Vitest |
 | F1-9 | Log: `seq`, `t_elapsed` (monotonic clock), `t_wall`, `actor` (participant/robot/moderator/system), `type`, `data`; passenger and robot poses at a declared interval; help, intervention, abandonment and closing events (R3, R9, R14) | Vitest |
-| F1-10 | **Outcomes**: independent arrival, assisted arrival, wrong destination, abandonment; destination correction without erasing the error; **decisive test M-12**; summary (success, time, errors, help requests) recomputed from the exported JSON and matching (R4) | Vitest + E2E |
+| F1-10 | **Outcomes**: independent arrival, assisted arrival, wrong destination, abandonment; destination correction without erasing the error; **decisive test M-12**; summary (success, time, errors, help given by the moderator) recomputed from the exported JSON and matching (R4) | Vitest + E2E |
 | F1-11 | JSON export (and flat CSV) + `docs/DATA_DICTIONARY.md` (R5) | test that every exported field is in the dictionary |
 | F1-12 | Reproducibility: same configuration and seed ⇒ same robot trajectory | Vitest |
 | F1-13 | Cold start without network (local fonts, models and scripts); two consecutive runs with reset to the initial state (R15) | E2E with network blocked |

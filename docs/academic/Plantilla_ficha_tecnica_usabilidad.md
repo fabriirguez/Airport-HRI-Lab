@@ -47,7 +47,7 @@ All technique sheets use these same options, so that the fields can be compared 
 | Field | Accepted values |
 | --- | --- |
 | Category | Inspection (experts evaluate the product) · Inquiry (experts ask or observe users) · Test (users perform tasks with the product) |
-| UCD stages | The four activities of ISO 9241-210: understanding and specifying the context of use · specifying the user requirements · producing design solutions · evaluating the designs. If the class slides use other names, these are replaced by those. |
+| UCD stages | The four activities of ISO 9241-210: understanding and specifying the context of use · specifying the user requirements · producing design solutions · evaluating the designs. If the class slides use other names, the ISO names are replaced by the slides' names. |
 | Usefulness per stage | High · Medium · Low · Not applicable |
 | Type of information | Qualitative · Quantitative · Both |
 | Number of users | "N evaluators", "N participants" and "N moderators", always with the unit |

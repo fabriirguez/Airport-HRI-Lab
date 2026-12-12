@@ -1,0 +1,210 @@
+{
+  "note": "Negative regression of the tool findings C-1, C-2 and C-4 of the Codex review of phase E (E2). «before» records how the logic of 5d02ab8 treated the same defective input: «passes» means the defect was not caught then.",
+  "cases": [
+    {
+      "finding": "C-1",
+      "id": "vitest-valid",
+      "what": "exit 0, fresh report, 252 of 252 passed (positive control)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": [],
+      "ok": true
+    },
+    {
+      "finding": "C-1",
+      "id": "vitest-failed-run",
+      "what": "exit 1 and a report with 2 failures",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "vitest exited with 1",
+        "the report says success = false",
+        "2 tests failed",
+        "250 of 252 tests passed"
+      ],
+      "before": {
+        "logic": "facts.ts at 5d02ab8: report read if present",
+        "result": "passes"
+      },
+      "ok": true
+    },
+    {
+      "finding": "C-1",
+      "id": "vitest-cached-report",
+      "what": "exit 0 but the report predates the run (the cache of an earlier run)",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "the report is older than this run (a cached report)"
+      ],
+      "before": {
+        "logic": "facts.ts at 5d02ab8: report read if present",
+        "result": "passes"
+      },
+      "ok": true
+    },
+    {
+      "finding": "C-1",
+      "id": "vitest-no-report",
+      "what": "exit 0 but no report written",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "no report was written by this run"
+      ],
+      "ok": true
+    },
+    {
+      "finding": "C-1",
+      "id": "vitest-success-false",
+      "what": "exit 0, fresh report that says success = false",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "the report says success = false"
+      ],
+      "before": {
+        "logic": "facts.ts at 5d02ab8: report read if present",
+        "result": "passes"
+      },
+      "ok": true
+    },
+    {
+      "finding": "C-1",
+      "id": "vitest-skipped",
+      "what": "exit 0, fresh report, 251 passed and 1 skipped",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "251 of 252 tests passed"
+      ],
+      "before": {
+        "logic": "facts.ts at 5d02ab8: report read if present",
+        "result": "passes"
+      },
+      "ok": true
+    },
+    {
+      "finding": "C-1",
+      "id": "vitest-real-missing-file",
+      "what": "real Vitest run on a test file that does not exist (exit 1)",
+      "expected": "detected",
+      "result": "detected",
+      "detail": "unit tests are not valid evidence: vitest exited with 1; the report says success = false; 0 of 0 tests passed",
+      "ok": true
+    },
+    {
+      "finding": "C-1",
+      "id": "vitest-real-suite",
+      "what": "real Vitest run of the whole unit suite (positive control)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": "252/252 passed in 22 files",
+      "ok": true
+    },
+    {
+      "finding": "C-2",
+      "id": "list-old-command",
+      "what": "the listing of 5d02ab8 (`playwright test --list`, reporters of the configuration) over an existing report",
+      "expected": "detected",
+      "result": "detected",
+      "detail": "listing the e2e tests changed test-results/e2e-report.json (before {\"exists\":true,\"sha256\":\"936ad2af961155f01deffe92459e85aae117be4c6035552707799c53ef918d0c\",\"bytes\":53,\"mtimeMs\":1797112536388}, after {\"exists\":true,\"sha256\":\"300c5249aa29578110b54184d0d2468fa8907102f43f0a66d4f49b2c2ee70165\",\"bytes\":81574,\"mtimeMs\":1797116138080.0554})",
+      "before": {
+        "logic": "facts.ts at 5d02ab8: no check of the report",
+        "result": "passes"
+      },
+      "ok": true
+    },
+    {
+      "finding": "C-2",
+      "id": "list-corrected",
+      "what": "the corrected listing (list reporter only) over an existing report",
+      "expected": "passes",
+      "result": "passes",
+      "detail": {
+        "total": 122,
+        "files": 16,
+        "unchanged": {
+          "exists": true,
+          "sha256": "936ad2af961155f01deffe92459e85aae117be4c6035552707799c53ef918d0c",
+          "bytes": 53,
+          "mtimeMs": 1797112538095
+        }
+      },
+      "ok": true
+    },
+    {
+      "finding": "C-2",
+      "id": "list-repository",
+      "what": "the corrected listing in the repository: test-results/e2e-report.json unchanged",
+      "expected": "passes",
+      "result": "passes",
+      "detail": {
+        "total": 122,
+        "report": {
+          "exists": true,
+          "sha256": "de6d7f2246c0de64299e7275e995927c53f05befa912d82abd87480ecf08798f",
+          "bytes": 81176,
+          "mtimeMs": 1797113639980.4883
+        }
+      },
+      "ok": true
+    },
+    {
+      "finding": "C-4",
+      "id": "retext-control:scene-ab.inventory.json",
+      "what": "docs/technical/t4/data/scene-ab.inventory.json: the committed file against b98294b (positive control)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "finding": "C-4",
+      "id": "retext-control:scene-facturacion.inventory.json",
+      "what": "docs/technical/t4/data/scene-facturacion.inventory.json: the committed file against b98294b (positive control)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "finding": "C-4",
+      "id": "retext-control:index.json",
+      "what": "docs/technical/robot/textures/index.json: the committed file against b98294b (positive control)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "finding": "C-4",
+      "id": "retext-floor-width-999",
+      "what": "docs/technical/t4/data/scene-ab.inventory.json: meshes[0].bbox max x changed in memory from 144 to 999",
+      "expected": "detected",
+      "result": "detected",
+      "detail": {
+        "mesh": 0
+      },
+      "before": {
+        "logic": "retext-json.ts at 5d02ab8: compared with a copy of itself",
+        "result": "passes"
+      },
+      "ok": true
+    },
+    {
+      "finding": "C-4",
+      "id": "retext-top-level-field",
+      "what": "docs/technical/t4/data/scene-ab.inventory.json: the top-level field «scenario» changed in memory",
+      "expected": "detected",
+      "result": "detected",
+      "detail": null,
+      "before": {
+        "logic": "retext-json.ts at 5d02ab8: compared with a copy of itself",
+        "result": "passes"
+      },
+      "ok": true
+    }
+  ],
+  "result": "REGRESSION OK"
+}

@@ -11,7 +11,7 @@ Date: 2026-12-02 · Measured commit: `b4a65fc` (`main` after PR #5) plus a read-
   - Both visible (`visibilityState: visible`).
 - **Configurations:**
   - **1920 × 1080 at DPR 1**: passenger buffer of 1920 × 1080 px.
-  - **Native at DPR 2**: 1440 × 932 CSS px, buffer of 2880 × 1864 px, the panel's resolution.
+  - **Native at DPR 2**: 1440 × 932 CSS px, buffer of 2880 × 1864 px, the native resolution of the display.
 - **Fixed 120 s script at ×1:** «Empezar» ("Start") → «Elegir mostrador» ("Choose counter") → «Mostrador A» ("Counter A") → «Guíame» ("Guide me"). The passenger follows the robot with the normal keyboard controls up to A's zone. In the researcher view, «Exportar JSON» ("Export JSON") (real download) and «Reiniciar intento» ("Restart attempt"); this repeats until the 2 minutes run out. Each run closed two attempts with success (at about 44 and 88 s) and left the third in progress.
 - **Measurement:** intervals between `requestAnimationFrame` calls in both windows during the 120 s, after 3 s of warm-up.
   - Mean FPS = frames / duration.
@@ -62,7 +62,7 @@ GPU: ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)
 
 Actions: export at 44.0 and 87.8 s, restart at 44.3 and 88.3 s. **No frame exceeded 17.8 ms**, neither in the passenger nor in the researcher view.
 
-**The cause of the spikes remains unisolated.** This run did not reproduce them, but a single clean run is not enough to rule out any cause, including the moderator actions (export and restart), which also occurred in the runs with spikes. The main runs did not record the time of the spikes, so they cannot be related after the fact to actions or to system events. Possible explanations, not verified: background processes, garbage collection, battery charging and the moderator actions themselves. Isolating it would require several runs with time logging enabled.
+**The cause of the spikes remains unisolated.** This run did not reproduce them, but a single clean run is not enough to rule out any cause, including the moderator actions (export and restart), which also occurred in the runs with spikes. The main runs did not record the time of the spikes, so they cannot be related after the fact to actions or to system events. Possible explanations, not verified: background processes, garbage collection, the battery charge (its level or its charging) and the moderator actions themselves. Isolating it would require several runs with time logging enabled.
 
 ## 4. Reading
 - **M-9 meets the rehearsal's smoothness threshold (p95 ≤ 33 ms) in all 5 runs.** The passenger's p95 was 17.6 ms in all of them. The researcher's was 17.6 ms in four and 32.9 ms in one (1080p, run 2, the one with the most spikes).

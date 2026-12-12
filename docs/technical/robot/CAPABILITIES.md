@@ -92,7 +92,7 @@ Source: [`ROBOT_SPECIFICATION.md`](../../../ROBOT_SPECIFICATION.md) §1–§2. T
 | 19 units (9 in T1, 10 in T2) | S-03 |
 | Voice conversation based on generative AI (LLM); 4 service languages | S-02, S-03 |
 | Patrol mode with real-time video to the control center; private 5G network; digital twin | S-02, S-03 |
-| **Not published:** manufacturer, model, dimensions, mass, speed, sensors, autonomy, traction, screen | §2 |
+| **Not published:** manufacturer, model, dimensions, mass, speed, sensors, battery life, drive type, screen | §2 |
 
 Compañero is an **in-house design** (D-024). The Incheon robot is the **functional reference**: functions are taken from it, not its shape, interface or specifications.
 

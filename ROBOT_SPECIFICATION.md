@@ -3,7 +3,7 @@
 Version 0.2 (2026-12-02, D-024). Sources: IDs from `SOURCE_REGISTER.md`. Decisions: IDs from `DECISIONS.md`.
 
 ## 0. Scope after D-024
-- **Functional reference:** the Incheon guide and patrol robot (§1–§2). What the study simulates is taken from its **functions**, not from its form or its interface.
+- **Functional reference:** the Incheon guide and patrol robot (§1–§2). The **functions** that the study simulates are taken from it, not its form or its interface.
 - **Simulator robot:** **own** industrial design and interface (§3–§4). Proposal **B · «Compañero»** was chosen (D-024); proposal A is kept as a record (`docs/design/ROBOT_CONCEPTS.md`).
 - No trade name, logos or visual identity of Incheon or of any manufacturer are used.
 
@@ -101,7 +101,7 @@ Checked in the code of the tagged version. The diagrams and the automatic verifi
 | Acceleration / deceleration | 0.5 m/s² | Accelerates at 0.5 m/s². On arrival it brakes with the profile `√(2 · 0,5 · d)`, that is, also at **0.5 m/s²**. Speed drops by at most 1.0 m/s² (`2 × accel`): this is a cap, reached when stopping with «Detener» ("Stop") or when waiting for the passenger, and in a tight turn. With collisions on, a rejected displacement leaves the speed at 0 in that step. *Corrected in D6: the previous version said it braked at 1.0 m/s²* | `src/sim/robot/robotController.ts` (measured in `validation/architecture-verification.json`) | D-005 |
 | Navigation footprint | 0.35 m | Radius of 0.275 m plus 0.15 m of clearance. The grid is inflated by 0.602 m because it adds half the diagonal of the 0.25 m cell | `DEFAULT_NAV_PARAMS` in `src/sim/nav/grid.ts` | D-005, D-010 |
 | Social approach distance | 1.2 m (configurable) | **Not implemented**: the robot does not approach the passenger. The distances that do exist are: panel reach, 4 m; optional adaptive following, 6 m and 3 m; blocking distance with optional collisions, 0.825 m | `DEFAULT_MISSION_PARAMS` in `src/sim/mission/mission.ts` | D-018, D-031 |
-| Screen | Front, vertical, large | **Landscape** front screen of 280 × 200 mm, centered at 1.03 m, and rear screen centered at 1.0 m. Both are informative: what is pressed is the HTML panel «Pantalla del robot» ("Robot screen") | `conceptB.ts`; `src/apps/shared/kioskModel.ts` | D-024, D-025 |
+| Screen | Front, vertical, large | **Landscape** front screen of 280 × 200 mm, centered at 1.03 m, and rear screen centered at 1.0 m. Both are informative: what can be pressed is the HTML panel «Pantalla del robot» ("Robot screen") | `conceptB.ts`; `src/apps/shared/kioskModel.ts` | D-024, D-025 |
 | States | idle, approach, interact, guide, patrol, return, error | idle, interact, guide, paused, arrived, waiting_passenger, blocked. approach, patrol, return and error do not exist | `ROBOT_STATES` in `src/sim/mission/mission.ts`; [ARCHITECTURE.md §6](docs/ARCHITECTURE.md#6-robot-state-machine) | D-006 (initial); D-031 (`paused`, `waiting_passenger`, `blocked`). *Corrected in D6: it previously cited D-019, which deals with guided success and does not define states* |
 | Guide → patrol transition | Triggered by an «emergencia» ("emergency") event | **Not implemented.** There is no patrol mode and no control room | — | [TRACEABILITY §3](docs/TRACEABILITY.md#3-functions-planned-in-phase-0-that-the-maestro-postpones) |
 | Simulated languages | ES and EN as the base | The interface is only in Spanish. The JSON files carry English texts that the interface does not use | `src/apps/shared/kioskCopy.ts` | D-009 |

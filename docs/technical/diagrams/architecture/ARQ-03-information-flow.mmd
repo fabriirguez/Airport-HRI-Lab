@@ -5,7 +5,7 @@ flowchart TB
   KB["Keyboard: W/S, A/D, Q/E, arrows"] -->|"setPassengerInput()"| MS
   BT["Panel buttons"] -->|"runKioskAction()"| MS
   CLK["makeStepper()<br/>real-time accumulator × speed<br/>useFrame and a 100 ms timer"] -->|"step(0.05 s)"| MS
-  MS -->|"snapshot() at least every 100 ms"| ST["useMissionUi (zustand)"]
+  MS -->|"snapshot() at most once every 100 ms, or forced after an action"| ST["useMissionUi (zustand)"]
   ST --> UI["React: Kiosk · TaskCard · FidsPanel"]
   ST -->|"robotLookFor()"| R3F["R3F: RobotActor · PassengerAvatar · CameraRig"]
   MS -->|"position and heading read every frame"| R3F

@@ -6,7 +6,7 @@ Date: 2026-12-08 · Status: **corrected after Work's review of `4b041ce` (§8); 
 | Item (Work's authorization, 2026-12-08) | Result | Evidence |
 |---|---|---|
 | Optional adaptive following: more than 6 m for 2 s continuously → the robot stops and shows «Te espero aquí» ("I'll wait for you here") | Done | `following.test.ts` («stops and waits exactly when…»); E2E of the cycle (§4) |
-| Recovery to 3 m or less for 1 s continuously → allows «Reanudar» ("Resume") | Done | `following.test.ts` (continuous recovery, earlier rejection); E2E |
+| Recovery to 3 m or less for 1 s continuously → allows «Reanudar» ("Resume") | Done | `following.test.ts` (continuous recovery, rejection before recovery); E2E |
 | Waits in place, without going back to look for the passenger | Done | The robot's position does not change during the wait (unit and E2E) |
 | No automatic resumption; a manual pause is not removed when the distance is recovered | Done | `following.test.ts` (5 s after recovering it is still waiting; manual pause with the passenger far away and then near) |
 | Center-to-center distance in the plane and the timers' clock documented as configurable assumptions | Done | D-031; `docs/DATA_DICTIONARY.md` §1.4 and §4 |

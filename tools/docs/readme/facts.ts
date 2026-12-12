@@ -2,11 +2,13 @@
 // written with its source to docs/assets/readme/facts.json. The badges (identity.ts) are drawn from this file and the
 // README checker (check-readme.ts) requires each figure written in the READMEs to be one of these values. Nothing here
 // is typed by hand except the pointer to where a figure was measured (commit, report); each pointer is checked.
-// Usage: node --no-warnings tools/docs/readme/facts.ts [--skip-tests]   (--skip-tests: reuse the last unit-test run)
-import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { abs, git, REPO, SOURCE_TAG, sourceCommit } from '../lib/env.ts';
+// E2 (Codex review of E): the unit tests are always run now and must pass (C-1: no cached or failed run is evidence), and
+// listing the end-to-end tests must leave test-results/e2e-report.json as it was (C-2); both guards are in evidence.ts.
+// Usage: node --no-warnings tools/docs/readme/facts.ts
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { abs, git, SOURCE_TAG, sourceCommit } from '../lib/env.ts';
 import { record } from '../lib/manifest.ts';
+import { listE2E, runVitest } from './evidence.ts';
 
 const OUT = 'docs/assets/readme/facts.json', CACHE = 'tools/docs/.cache/vitest.json';
 const read = (p: string) => readFileSync(abs(p), 'utf8'), json = <T>(p: string) => JSON.parse(read(p)) as T;
@@ -19,17 +21,13 @@ need(commit.startsWith('7976663'), `${SOURCE_TAG} does not point to 7976663`);
 const tagDate = git('log', '-1', '--format=%cs', SOURCE_TAG);
 
 // ---- unit tests: run now on the working tree, whose src/ and tests/ equal the tag (invariants)
-if (!process.argv.includes('--skip-tests') || !existsSync(abs(CACHE))) {
-  mkdirSync(abs('tools/docs/.cache'), { recursive: true });
-  spawnSync('npx', ['vitest', 'run', '--reporter=json', `--outputFile=${CACHE}`], { cwd: REPO, encoding: 'utf8', stdio: 'ignore' });
-}
-const vt = json<{ numTotalTests: number; numPassedTests: number; numFailedTests: number; testResults: unknown[] }>(CACHE);
+const vt = runVitest(CACHE); // throws unless this run exited 0, wrote a fresh report and passed every test
 need(git('diff', '--stat', SOURCE_TAG, '--', 'src', 'tests') === '', 'src/ or tests/ differ from the tag');
 
 // ---- end-to-end: the full suite was last run on bee9bbb (block 10 report); bee9bbb has the code of the tag
 const B10 = 'docs/phases/PHASE_3_BLOCK10_REPORT.md', E2E_COMMIT = 'bee9bbb';
 const e2eLine = /\*\*(\d+)\/(\d+)\*\* on `bee9bbb`/.exec(read(B10));
-const listed = Number(/Total: (\d+) tests/.exec(execFileSync('npx', ['playwright', 'test', '--list'], { cwd: REPO, encoding: 'utf8', maxBuffer: 1 << 26 }))?.[1] ?? NaN);
+const listed = listE2E().total; // list reporter only; throws if test-results/e2e-report.json changed
 need(!!e2eLine && Number(e2eLine[1]) === Number(e2eLine[2]) && Number(e2eLine[2]) === listed, 'E2E figures of the block 10 report do not match the listed tests');
 need(git('diff', '--stat', E2E_COMMIT, SOURCE_TAG, '--', 'src', 'tests', 'package.json', 'package-lock.json', 'vite.config.ts', 'index.html', 'playwright.config.ts') === '', `${E2E_COMMIT} differs from the tag in code or tests`);
 
@@ -68,7 +66,7 @@ const facts = {
   version: { tag: SOURCE_TAG, commit: commit.slice(0, 7), date: tagDate, source: 'git' },
   unitTests: { passed: vt.numPassedTests, total: vt.numTotalTests, files: vt.testResults.length, ranOn: `working tree = ${SOURCE_TAG} for src/ and tests/`, source: 'npx vitest run (this tool)' },
   e2e: { passed: Number(e2eLine?.[1]), total: Number(e2eLine?.[2]), commit: E2E_COMMIT, listedNow: listed, source: B10 },
-  performance: { p95MinMs: r1(Math.min(...p95)), p95MaxMs: r1(Math.max(...p95)), p95BudgetMs: 33, callsMax: Math.max(...calls), callsBudget: 60, measurements: runs.length * 2, machine: 'MacBook Air M2 · 8 GB', commit: BENCH_COMMIT, source: BENCH },
+  performance: { p95MinMs: r1(Math.min(...p95)), p95MaxMs: r1(Math.max(...p95)), p95BudgetMs: 33, callsMax: Math.max(...calls), callsReading: 'renderer.info.render.calls read once per run and view, on the last frame (tools/bench/defense-rehearsal.ts, RenderInfoProbe): callsMax is the largest of those readings, not the peak over the two minutes (E2, C-5)', callsBudget: 60, measurements: runs.length * 2, machine: 'MacBook Air M2 · 8 GB', commit: BENCH_COMMIT, source: BENCH },
   coverage: { covered: cov.rows.filter((r) => r.status === 'covered').length, total: cov.rows.length, meaning: 'visible elements of the simulator with a drawing, an exported model (when applicable) and evidence', source: 'docs/technical/validation/coverage.json' },
   architecture: { passed: arch.passed, total: arch.checks.length, diagrams, eventTypes: arch.eventTypes, source: 'docs/technical/validation/architecture-verification.json' },
   audit: { passed: audit.checks.length - audit.failed, total: audit.checks.length, source: 'docs/technical/validation/audit-verification.json' },
@@ -86,4 +84,4 @@ if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 mkdirSync(abs('docs/assets/readme'), { recursive: true });
 writeFileSync(abs(OUT), JSON.stringify(facts, null, 2) + '\n');
 record(OUT, { format: 'json', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/readme/facts.ts', sources: ['tools/docs/readme/facts.ts', B10, ...BENCH, 'docs/technical/validation/coverage.json', 'docs/technical/validation/architecture-verification.json', 'docs/technical/validation/audit-verification.json', 'docs/technical/validation/t4/comparison.json', 'docs/technical/validation/robot/comparison.json', 'docs/technical/validation/references.json', 'docs/TRACEABILITY.md', 'DECISIONS.md', 'SOURCE_REGISTER.md'] });
-console.log(`unit ${facts.unitTests.passed}/${facts.unitTests.total} · e2e ${facts.e2e.passed}/${facts.e2e.total} (${E2E_COMMIT}) · p95 ${facts.performance.p95MinMs}–${facts.performance.p95MaxMs} ms · calls ≤ ${facts.performance.callsMax} · coverage ${facts.coverage.covered}/${facts.coverage.total} · architecture ${facts.architecture.passed}/${facts.architecture.total} · sheets ${facts.sheets.total} · decisions ${facts.decisions.count} · cases ${cases.map((c) => `${c.id}:${c.status}`).join(' ')}`);
+console.log(`unit ${facts.unitTests.passed}/${facts.unitTests.total} · e2e ${facts.e2e.passed}/${facts.e2e.total} (${E2E_COMMIT}) · p95 ${facts.performance.p95MinMs}–${facts.performance.p95MaxMs} ms · calls ≤ ${facts.performance.callsMax} (last frame of each run) · coverage ${facts.coverage.covered}/${facts.coverage.total} · architecture ${facts.architecture.passed}/${facts.architecture.total} · sheets ${facts.sheets.total} · decisions ${facts.decisions.count} · cases ${cases.map((c) => `${c.id}:${c.status}`).join(' ')}`);

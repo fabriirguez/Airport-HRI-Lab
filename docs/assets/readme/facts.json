@@ -25,6 +25,7 @@
     "p95MaxMs": 17.7,
     "p95BudgetMs": 33,
     "callsMax": 49,
+    "callsReading": "renderer.info.render.calls read once per run and view, on the last frame (tools/bench/defense-rehearsal.ts, RenderInfoProbe): callsMax is the largest of those readings, not the peak over the two minutes (E2, C-5)",
     "callsBudget": 60,
     "measurements": 16,
     "machine": "MacBook Air M2 · 8 GB",
@@ -65,8 +66,8 @@
     "source": "docs/technical/validation/robot/comparison.json"
   },
   "links": {
-    "files": 82,
-    "links": 1277,
+    "files": 83,
+    "links": 1308,
     "broken": 0,
     "source": "docs/technical/validation/references.json"
   },

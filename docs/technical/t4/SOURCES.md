@@ -14,7 +14,7 @@ What is taken from each source for the terminal documentation, and with what per
 
 ## Simulation assumptions
 
-The heights (islands, spines, walls, façade), the roof (13 ± 1.4 m), the Y-shaped trees, the color of the pillars, the check-in furniture, the counter numbering, the airlines and the flights **do not come from any source**: they are simulation assumptions recorded in D-018, D-028 and D-029. [DIMENSIONS.md](DIMENSIONS.md) marks them with the class «supuesto» ("assumption").
+The heights (islands, spines, walls, façade), the roof (13 ± 1.4 m), the Y-shaped trees, the color of the pillars, the check-in furniture, the counter numbering, the airlines and the flights **do not come from any source**: they are simulation assumptions recorded in D-018, D-028 and D-029. [DIMENSIONS.md](DIMENSIONS.md) marks them with the class "assumption".
 
 ## Images
 

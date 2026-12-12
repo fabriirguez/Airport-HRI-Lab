@@ -112,7 +112,7 @@ axe-core only covers the automatable part: a scan without violations **does not 
 | Boarding-pass card header (white at 85% on `#0d7c86`) | 4.03:1 | 4.95:1 (opaque white) |
 | `system` events in the researcher view (`#2e9d57` on white) | 3.46:1 | 5.35:1 (`#1f7a43`) |
 | «Velocidad de simulación» ("Simulation speed") notice (white on `#e0663a`) | 3.43:1 | 5.55:1 (`#b4441c`) |
-| Buttons on robot B's 3D screens (white on coral, measured on screen) | 2.83:1 by design; 3.75:1 rendered with `#c23f25` before removing tone mapping | 5.17:1 rendered (`#c23f25`, approved by Work; §9.4) |
+| Buttons on robot B's 3D screens (white on coral, measured on screen) | 2.83:1 with the design colors; 3.75:1 rendered with `#c23f25` before removing tone mapping | 5.17:1 rendered (`#c23f25`, approved by Work; §9.4) |
 
 **Contrasts checked without change** (worst case in the scene):
 
@@ -213,7 +213,7 @@ The first row does not imply the second: the fact that the region changes and is
 **Limits of 3D orientation for people who use a screen reader:**
 - The 3D scene (the terminal, the robot, one's own position, the signs, the queue) **has no text alternative**.
 - With a screen reader, the participant cannot know where they are, which way they are facing or where the robot is. They only receive what the panel says: the destination, that it is out of reach, that it is waiting, that someone is in front.
-- Following the robot and finding the wait zone requires seeing the scene. The orientation task **is not accessible without vision** in this version, and this review does not claim it is.
+- Following the robot and finding the wait zone requires seeing the scene. The orientation task **is not accessible without vision** in this version, and this review does not aim to make it so.
 - An alternative (description of the position, distance and direction cues, or spatial audio) would change the task and is a methodological decision.
 
 ## 5. State catalog and inspection mode

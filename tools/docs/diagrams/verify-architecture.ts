@@ -153,7 +153,10 @@ const FACTS: Array<[string, string, boolean]> = [
   ['ARQ-06', `more than ${en(P.kioskRange)} m`, true],
   ['ARQ-04', `${acquire + 1} attempts (${acquire} retries every 250 ms)`, has(PA, /if \(left > 0\) window\.setTimeout\(\(\) => tryAcquire\(left - 1\), 250\)/)],
   ['ARQ-04', `STALE_MS = ${STALE_MS} ms`, true], ['ARQ-04', CHANNEL_NAME, true], ['ARQ-04', PASSENGER_LOCK.split('/')[1]!, true],
-  ['ARQ-04', 'at least every 100 ms', has(PA, /now - lastPub\.current < 100\)/)], ['ARQ-03', 'at least every 100 ms', has(PA, /now - lastPub\.current < 100\)/)],
+  // E2 (Codex review of E, C-3): publish() drops an unforced snapshot less than 100 ms after the previous one (a minimum
+  // interval, so at most one every 100 ms) and act() forces one after each action; the reversed bound («at least every
+  // 100 ms», a guaranteed rate the code does not have) fails the check wherever it appears in the diagram
+  ...(['ARQ-04', 'ARQ-03'] as const).map((k): [string, string, boolean] => [k, 'at most once every 100 ms, or forced after an action', has(PA, /if \(!force && now - lastPub\.current < 100\) return;/) && has(PA, /\(fn: \(\) => unknown\) => \{ fn\(\); publish\(true\); \}/) && !/at least (once )?every 100 ms/i.test(body(k))]),
   ['ARQ-04', 'in 100 ms batches', has(PA, /setTimeout\(flushNow, 100\)/)], ['ARQ-03', 'in 100 ms batches', has(PA, /setTimeout\(flushNow, 100\)/)],
   ['ARQ-03', 'a 100 ms timer', has(PA, /\}, 100\);\n\s*return \(\) => window\.clearInterval\(iv\)/)],
   ['ARQ-09', 'remains 3 s', plan.waitZones.every((w) => w.dwellSeconds === 3) && has('src/sim/mission/mission.ts', /dwellSeconds \?\? 3\) \* 1000/)],

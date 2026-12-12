@@ -123,7 +123,7 @@
         "docs/technical/validation/robot/comparison.json"
       ],
       "status": "covered",
-      "limitation": "Informative; what is pressed is the HTML panel."
+      "limitation": "Informative; what can be pressed is the HTML panel."
     },
     {
       "id": "ROB-B.helpGrip",
@@ -1362,7 +1362,7 @@
     },
     {
       "id": "CK.desks.R2-west",
-      "element": "Front of 20 counters, portal and number strip (island R2-west)",
+      "element": "Front of 20 counters, gantry and number strip (island R2-west)",
       "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
@@ -1383,7 +1383,7 @@
     },
     {
       "id": "CK.desks.R2-east",
-      "element": "Front of 20 counters, portal and number strip (island R2-east)",
+      "element": "Front of 20 counters, gantry and number strip (island R2-east)",
       "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
@@ -1404,7 +1404,7 @@
     },
     {
       "id": "CK.desks.R3-west",
-      "element": "Front of 20 counters, portal and number strip (island R3-west)",
+      "element": "Front of 20 counters, gantry and number strip (island R3-west)",
       "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
@@ -1427,7 +1427,7 @@
     },
     {
       "id": "CK.desks.R3-east",
-      "element": "Front of 20 counters, portal and number strip (island R3-east)",
+      "element": "Front of 20 counters, gantry and number strip (island R3-east)",
       "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
@@ -1448,7 +1448,7 @@
     },
     {
       "id": "CK.desks.R4-west",
-      "element": "Front of 20 counters, portal and number strip (island R4-west)",
+      "element": "Front of 20 counters, gantry and number strip (island R4-west)",
       "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
@@ -1469,7 +1469,7 @@
     },
     {
       "id": "CK.desks.R4-east",
-      "element": "Front of 20 counters, portal and number strip (island R4-east)",
+      "element": "Front of 20 counters, gantry and number strip (island R4-east)",
       "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
@@ -1490,7 +1490,7 @@
     },
     {
       "id": "CK.desks.R5-west",
-      "element": "Front of 20 counters, portal and number strip (island R5-west)",
+      "element": "Front of 20 counters, gantry and number strip (island R5-west)",
       "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
@@ -1511,7 +1511,7 @@
     },
     {
       "id": "CK.desks.R5-east",
-      "element": "Front of 20 counters, portal and number strip (island R5-east)",
+      "element": "Front of 20 counters, gantry and number strip (island R5-east)",
       "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
@@ -1971,7 +1971,7 @@
     },
     {
       "id": "UI.kiosk",
-      "element": "HTML panel of the robot screen (what is pressed)",
+      "element": "HTML panel of the robot screen (what can be pressed)",
       "layer": "html-interface",
       "scenario": "both",
       "source": "src/apps/passenger/PassengerApp.tsx:131",
@@ -2030,7 +2030,7 @@
     },
     {
       "id": "UI.controls",
-      "element": "Controls help, «Observar al robot» (Watch the robot), single-key shortcuts",
+      "element": "Controls help, «Observar al robot» (\"Observe the robot\"), single-key shortcuts",
       "layer": "html-interface",
       "scenario": "both",
       "source": "src/apps/passenger/PassengerApp.tsx:433",

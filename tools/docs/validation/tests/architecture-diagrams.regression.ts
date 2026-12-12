@@ -12,6 +12,9 @@
 // Nothing under docs/ is modified: the temporary documents are removed afterwards.
 // E (D-035): the current diagrams are English, so the edits of the cases are English; the `before` edits stay Spanish
 // because they are applied to the diagrams of 8b4ef35, which are Spanish.
+// E2 (Codex review of E, C-3): the translation of phase E reversed the bound of the snapshot rate («at least every 100 ms»)
+// and the verifier of 5d02ab8 required that wording; two cases require the reversed bound to fail F-1, both when it
+// replaces the correct text and when it is added next to it.
 // Usage: node --no-warnings tools/docs/validation/tests/architecture-diagrams.regression.ts
 import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -66,6 +69,9 @@ const CASES: Case[] = [
   { id: 'old-deceleration', finding: 'H01', what: 'ARQ-08: «brakes at 1.0 m/s²» instead of the arrival profile of 0.5 m/s²', edits: [{ file: 'ARQ-08-kinematics-following.mmd', from: 'accelerates at 0.5 m/s² · on arrival it brakes with the brake profile: 0.5 m/s²', to: 'accelerates at 0.5 m/s² and brakes at 1.0 m/s²' }], expect: ['F-1'], before: { asIs: true } },
   { id: 'old-web-lock', finding: 'H06', what: 'ARQ-04: «8 attempts of 250 ms» (there are 9 attempts, 8 retries)', edits: [{ file: 'ARQ-04-windows.mmd', from: '9 attempts (8 retries every 250 ms)', to: '8 attempts of 250 ms' }], expect: ['F-1'], before: { asIs: true } },
   { id: 'old-replay-schema', finding: 'H07', what: 'ARQ-12: the replay «requires session@0.1 or @0.2» (it only requires the prefix)', edits: [{ file: 'ARQ-12-c10-replay.mmd', from: 'requires schema to start with airport-hri-lab/session@', to: 'requires session@0.1 or @0.2' }], expect: ['F-1'], before: { asIs: true } },
+  // ---- E2 cases
+  { id: 'reversed-snapshot-bound', finding: 'C-3', what: 'ARQ-03: «snapshot() at least every 100 ms» (a guaranteed rate; the code only sets a minimum interval)', edits: [{ file: 'ARQ-03-information-flow.mmd', from: 'snapshot() at most once every 100 ms, or forced after an action', to: 'snapshot() at least every 100 ms' }], expect: ['F-1'] },
+  { id: 'reversed-snapshot-bound-added', finding: 'C-3', what: 'ARQ-04: the correct bound kept, the reversed one added next to it', edits: [{ file: 'ARQ-04-windows.mmd', from: 'at most once every 100 ms, or forced after an action', to: 'at most once every 100 ms, or forced after an action (at least every 100 ms)' }], expect: ['F-1'] },
   { id: 'operator-receives-export', finding: 'H08', what: 'ARQ-03: «export» and «bye» reach a node «ResearcherApp · OperatorApp» (the operator does not handle «export»)', edits: [{ file: 'ARQ-03-information-flow.mmd', from: '  EX -->|"«export» · «bye»"| RV', to: '  EX -->|"«export» · «bye»"| RVO["ResearcherApp · OperatorApp"]' }], expect: ['P-5'], before: { asIs: true } },
 ];
 

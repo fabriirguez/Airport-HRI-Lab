@@ -31,12 +31,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -47,7 +47,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:38.991Z"
+      "generatedAt": "2026-12-12T23:23:54.082Z"
     },
     "docs/assets/readme/badges/doc-coverage.svg": {
       "path": "docs/assets/readme/badges/doc-coverage.svg",
@@ -78,12 +78,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -94,7 +94,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:38.884Z"
+      "generatedAt": "2026-12-12T23:23:53.987Z"
     },
     "docs/assets/readme/badges/e2e-tests.svg": {
       "path": "docs/assets/readme/badges/e2e-tests.svg",
@@ -125,12 +125,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -141,7 +141,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:38.634Z"
+      "generatedAt": "2026-12-12T23:23:53.799Z"
     },
     "docs/assets/readme/badges/es/architecture.svg": {
       "path": "docs/assets/readme/badges/es/architecture.svg",
@@ -172,12 +172,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -188,7 +188,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:39.046Z"
+      "generatedAt": "2026-12-12T23:23:54.129Z"
     },
     "docs/assets/readme/badges/es/doc-coverage.svg": {
       "path": "docs/assets/readme/badges/es/doc-coverage.svg",
@@ -219,12 +219,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -235,7 +235,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:38.934Z"
+      "generatedAt": "2026-12-12T23:23:54.034Z"
     },
     "docs/assets/readme/badges/es/e2e-tests.svg": {
       "path": "docs/assets/readme/badges/es/e2e-tests.svg",
@@ -266,12 +266,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -282,7 +282,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:38.691Z"
+      "generatedAt": "2026-12-12T23:23:53.847Z"
     },
     "docs/assets/readme/badges/es/license.svg": {
       "path": "docs/assets/readme/badges/es/license.svg",
@@ -313,12 +313,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -329,7 +329,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:39.556Z"
+      "generatedAt": "2026-12-12T23:23:54.419Z"
     },
     "docs/assets/readme/badges/es/participants.svg": {
       "path": "docs/assets/readme/badges/es/participants.svg",
@@ -360,12 +360,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -376,7 +376,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:39.305Z"
+      "generatedAt": "2026-12-12T23:23:54.317Z"
     },
     "docs/assets/readme/badges/es/performance.svg": {
       "path": "docs/assets/readme/badges/es/performance.svg",
@@ -407,12 +407,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -423,7 +423,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:38.823Z"
+      "generatedAt": "2026-12-12T23:23:53.940Z"
     },
     "docs/assets/readme/badges/es/sheets.svg": {
       "path": "docs/assets/readme/badges/es/sheets.svg",
@@ -454,12 +454,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -470,7 +470,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:39.159Z"
+      "generatedAt": "2026-12-12T23:23:54.225Z"
     },
     "docs/assets/readme/badges/es/unit-tests.svg": {
       "path": "docs/assets/readme/badges/es/unit-tests.svg",
@@ -501,12 +501,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -517,7 +517,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:38.560Z"
+      "generatedAt": "2026-12-12T23:23:53.753Z"
     },
     "docs/assets/readme/badges/es/version.svg": {
       "path": "docs/assets/readme/badges/es/version.svg",
@@ -548,12 +548,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -564,7 +564,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:38.414Z"
+      "generatedAt": "2026-12-12T23:23:53.655Z"
     },
     "docs/assets/readme/badges/license.svg": {
       "path": "docs/assets/readme/badges/license.svg",
@@ -595,12 +595,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -611,7 +611,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:39.427Z"
+      "generatedAt": "2026-12-12T23:23:54.366Z"
     },
     "docs/assets/readme/badges/participants.svg": {
       "path": "docs/assets/readme/badges/participants.svg",
@@ -642,12 +642,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -658,7 +658,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:39.224Z"
+      "generatedAt": "2026-12-12T23:23:54.271Z"
     },
     "docs/assets/readme/badges/performance.svg": {
       "path": "docs/assets/readme/badges/performance.svg",
@@ -689,12 +689,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -705,7 +705,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:38.758Z"
+      "generatedAt": "2026-12-12T23:23:53.893Z"
     },
     "docs/assets/readme/badges/sheets.svg": {
       "path": "docs/assets/readme/badges/sheets.svg",
@@ -736,12 +736,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -752,7 +752,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:39.103Z"
+      "generatedAt": "2026-12-12T23:23:54.179Z"
     },
     "docs/assets/readme/badges/unit-tests.svg": {
       "path": "docs/assets/readme/badges/unit-tests.svg",
@@ -783,12 +783,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -799,7 +799,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:38.482Z"
+      "generatedAt": "2026-12-12T23:23:53.704Z"
     },
     "docs/assets/readme/badges/version.svg": {
       "path": "docs/assets/readme/badges/version.svg",
@@ -830,12 +830,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -846,18 +846,18 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:38.340Z"
+      "generatedAt": "2026-12-12T23:23:53.610Z"
     },
     "docs/assets/readme/facts.json": {
       "path": "docs/assets/readme/facts.json",
       "format": "json",
-      "bytes": 3683,
-      "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270",
+      "bytes": 3919,
+      "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741",
       "reproducibility": "geometric",
       "sources": [
         {
           "path": "tools/docs/readme/facts.ts",
-          "sha256": "09d29ec193a327f505bc7ce7429c70a86fffc0e67c7777c72c7b7652bb2f0f93"
+          "sha256": "0f728f7d7a9f497a87a06a2dc809a13edcf8ed4c65fe2bb6d7224ff9f19996e7"
         },
         {
           "path": "docs/phases/PHASE_3_BLOCK10_REPORT.md",
@@ -873,11 +873,11 @@
         },
         {
           "path": "docs/technical/validation/coverage.json",
-          "sha256": "48edd2c7936b7e5d36da0063b0e6c3564fa3587de003bd755c77b973327dd2e6"
+          "sha256": "98220a78d5cfd7ee513455e9d7067e4d67965684b12daa61f87cfaaadfffa078"
         },
         {
           "path": "docs/technical/validation/architecture-verification.json",
-          "sha256": "a8c72905a0013a9778636d3d87610d9544da576d3acd8e16670a9fc9d7e91d15"
+          "sha256": "7caeb0c49f40f5f363f0f7347da9d1cce0b916be443b42b94dbf8576cfca51bc"
         },
         {
           "path": "docs/technical/validation/audit-verification.json",
@@ -893,15 +893,15 @@
         },
         {
           "path": "docs/technical/validation/references.json",
-          "sha256": "98ff00500ab09c9b78e4e265f6afb4fe1795311e87f0bb0f89020005ce4d6d6d"
+          "sha256": "d6f53ffad1b62bd766b34338a76f81f34704d9c5451f4d834170c427d040a534"
         },
         {
           "path": "docs/TRACEABILITY.md",
-          "sha256": "cd94b8126b27c90a6d560759200fefdd94020bbae82074e91434d1512fbaa797"
+          "sha256": "70e93b1983e4b18597dc8d96d96f2a9984a34b46c1c734f9cca1563efd7a3ed8"
         },
         {
           "path": "DECISIONS.md",
-          "sha256": "a9c891b66b31bbecafadc885447f9821bb4ae43e3087e2c68d9bd74685d38e1d"
+          "sha256": "6190c5830a4ec965ef35cc34ff4504b731180a191f0215177b681b868c1d165e"
         },
         {
           "path": "SOURCE_REGISTER.md",
@@ -910,14 +910,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/facts.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:49:37.823Z"
+      "generatedAt": "2026-12-12T23:23:53.190Z"
     },
     "docs/assets/readme/logo-dark.es.svg": {
       "path": "docs/assets/readme/logo-dark.es.svg",
@@ -949,7 +949,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -960,7 +960,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:38.257Z"
+      "generatedAt": "2026-12-12T23:23:53.559Z"
     },
     "docs/assets/readme/logo-dark.svg": {
       "path": "docs/assets/readme/logo-dark.svg",
@@ -992,7 +992,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1003,7 +1003,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:38.130Z"
+      "generatedAt": "2026-12-12T23:23:53.460Z"
     },
     "docs/assets/readme/logo-light.es.svg": {
       "path": "docs/assets/readme/logo-light.es.svg",
@@ -1035,7 +1035,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1046,7 +1046,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:38.194Z"
+      "generatedAt": "2026-12-12T23:23:53.508Z"
     },
     "docs/assets/readme/logo-light.svg": {
       "path": "docs/assets/readme/logo-light.svg",
@@ -1078,7 +1078,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1089,7 +1089,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:38.077Z"
+      "generatedAt": "2026-12-12T23:23:53.412Z"
     },
     "docs/assets/readme/mark.svg": {
       "path": "docs/assets/readme/mark.svg",
@@ -1121,7 +1121,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1132,7 +1132,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:37.999Z"
+      "generatedAt": "2026-12-12T23:23:53.364Z"
     },
     "docs/assets/readme/palette.svg": {
       "path": "docs/assets/readme/palette.svg",
@@ -1164,7 +1164,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1175,7 +1175,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-12T20:49:39.627Z"
+      "generatedAt": "2026-12-12T23:23:54.466Z"
     },
     "docs/floorplans/comparison/t4-p2-comparison.png": {
       "path": "docs/floorplans/comparison/t4-p2-comparison.png",
@@ -1285,13 +1285,13 @@
     "docs/technical/diagrams/architecture/ARQ-01-general.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-01-general.svg",
       "format": "svg",
-      "bytes": 56249,
-      "sha256": "afdaa61bb0dbf2f59169b560cccd8341a72f34f52f289c322e2c6e3914487859",
+      "bytes": 56444,
+      "sha256": "808be8b8eda02763257556071b1187dd8bfbf0d69c91820b34301871a98272b5",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/architecture/ARQ-01-general.mmd",
-          "sha256": "fc72ac6000314c4cd83d9b9776dedf7254d6ce61fb5223b92b680bdf57e4147a"
+          "sha256": "316bddef208e76f3e0fcd3a594ab199b2b73903356acbfee6c94e32ea0f226b8"
         },
         {
           "path": "tools/docs/web/main.ts",
@@ -1300,7 +1300,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "b98294b4cdf9a4e4c8d864b903a1baaa8e8a9973",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-01-general.mmd",
       "tools": {
@@ -1311,7 +1311,7 @@
       "limitations": [
         "The text metrics depend on the fonts of the browser."
       ],
-      "generatedAt": "2026-12-12T19:45:03.822Z"
+      "generatedAt": "2026-12-12T22:53:25.712Z"
     },
     "docs/technical/diagrams/architecture/ARQ-02-layers.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-02-layers.svg",
@@ -1347,13 +1347,13 @@
     "docs/technical/diagrams/architecture/ARQ-03-information-flow.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-03-information-flow.svg",
       "format": "svg",
-      "bytes": 51761,
-      "sha256": "11fcb28641cf1b8bc1e6ab15de1f57d0b743a4eb8e13c63e0ade6a91c351c7d0",
+      "bytes": 52397,
+      "sha256": "3c1356dcbb034489901b06263d1eee74923a71c899aab1611703df8c7a5aa9f2",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/architecture/ARQ-03-information-flow.mmd",
-          "sha256": "f0d329d8b0329f16043e499d0ff319b490a736547f5826af2b030abfeb653a33"
+          "sha256": "06bb37a1fd5af07a58d3c76cc089dfed587d000059f85e32af0fafbaa877c891"
         },
         {
           "path": "tools/docs/web/main.ts",
@@ -1362,7 +1362,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "b98294b4cdf9a4e4c8d864b903a1baaa8e8a9973",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-03-information-flow.mmd",
       "tools": {
@@ -1373,18 +1373,18 @@
       "limitations": [
         "The text metrics depend on the fonts of the browser."
       ],
-      "generatedAt": "2026-12-12T19:45:04.204Z"
+      "generatedAt": "2026-12-12T22:53:25.853Z"
     },
     "docs/technical/diagrams/architecture/ARQ-04-windows.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-04-windows.svg",
       "format": "svg",
-      "bytes": 43360,
-      "sha256": "39d77c99d34a43a6cc703f982959ef7cfaf685ec03e9dca43925d2aa4b1d92ab",
+      "bytes": 43521,
+      "sha256": "d279f225dd7cac676b01ae07929c32fb23a950e2f0a9179c52b40809ea300be5",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/architecture/ARQ-04-windows.mmd",
-          "sha256": "854ca266d03567d372b87e7e79e3f4ecbc9852822b3cde17ba45a5bc09281e0f"
+          "sha256": "09ebd386cafb143e4df7e2caa273d75be44bd155a8655e1e2e28915df4876aa0"
         },
         {
           "path": "tools/docs/web/main.ts",
@@ -1393,7 +1393,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "b98294b4cdf9a4e4c8d864b903a1baaa8e8a9973",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-04-windows.mmd",
       "tools": {
@@ -1404,7 +1404,7 @@
       "limitations": [
         "The text metrics depend on the fonts of the browser."
       ],
-      "generatedAt": "2026-12-12T19:45:04.376Z"
+      "generatedAt": "2026-12-12T22:53:26.006Z"
     },
     "docs/technical/diagrams/architecture/ARQ-05-robot-fsm.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-05-robot-fsm.svg",
@@ -1688,13 +1688,13 @@
     "docs/technical/diagrams/robot-functional-architecture.svg": {
       "path": "docs/technical/diagrams/robot-functional-architecture.svg",
       "format": "svg",
-      "bytes": 65528,
-      "sha256": "d9b1080d01f9a4aa5633e8dc8cbb151f87af9ac7228dbbe97760c3a38569ab64",
+      "bytes": 65840,
+      "sha256": "e1d56fa1f45cae7828ba46f2cc869c47253a4ec17b1e2df33dc1f3845c713e93",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/robot-functional-architecture.mmd",
-          "sha256": "b9dbb130fa2729c20f6817f97ee4266ffed1e7f94edb32299d4f47a59224365c"
+          "sha256": "339856c884f3d84bbc40b416810d0bbfe3dee0461e3448c0202a2b2b378f7e4a"
         },
         {
           "path": "tools/docs/web/main.ts",
@@ -1703,7 +1703,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "b98294b4cdf9a4e4c8d864b903a1baaa8e8a9973",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/robot-functional-architecture.mmd",
       "tools": {
@@ -1714,7 +1714,7 @@
       "limitations": [
         "The text metrics depend on the fonts of the browser."
       ],
-      "generatedAt": "2026-12-12T19:45:05.592Z"
+      "generatedAt": "2026-12-12T22:54:19.750Z"
     },
     "docs/technical/interfaces/captures/ui_controls_board_overlay.jpg": {
       "path": "docs/technical/interfaces/captures/ui_controls_board_overlay.jpg",
@@ -2443,7 +2443,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/export-glb.ts",
       "tools": {
@@ -2456,7 +2456,7 @@
       "limitations": [
         "No canvas textures (screens, label and pennant in their base color): see the per-state variants exported in the browser."
       ],
-      "generatedAt": "2026-12-12T20:50:15.338Z"
+      "generatedAt": "2026-12-12T23:15:01.441Z"
     },
     "docs/technical/models/robot/companero_guiding.glb": {
       "path": "docs/technical/models/robot/companero_guiding.glb",
@@ -2791,7 +2791,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/export-glb.ts",
       "tools": {
@@ -2804,7 +2804,7 @@
       "limitations": [
         "No canvas textures (screens, label and pennant in their base color): see the per-state variants exported in the browser."
       ],
-      "generatedAt": "2026-12-12T20:50:15.464Z"
+      "generatedAt": "2026-12-12T23:15:01.579Z"
     },
     "docs/technical/models/robot/provisional_8a91a40.glb": {
       "path": "docs/technical/models/robot/provisional_8a91a40.glb",
@@ -2828,7 +2828,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/export-glb.ts",
       "tools": {
@@ -2842,7 +2842,7 @@
         "No canvas textures (screens, label and pennant in their base color): see the per-state variants exported in the browser.",
         "The 8a91a40 screen texture was drawn in the React component Actors.tsx and is not part of the builder: it is not exported."
       ],
-      "generatedAt": "2026-12-12T20:50:15.394Z"
+      "generatedAt": "2026-12-12T23:15:01.502Z"
     },
     "docs/technical/models/t4/passenger_avatar.glb": {
       "path": "docs/technical/models/t4/passenger_avatar.glb",
@@ -5493,14 +5493,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/docs-md.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:50:16.752Z"
+      "generatedAt": "2026-12-12T23:15:03.217Z"
     },
     "docs/technical/robot/DIMENSIONS.md": {
       "path": "docs/technical/robot/DIMENSIONS.md",
@@ -5520,14 +5520,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/docs-md.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:50:16.933Z"
+      "generatedAt": "2026-12-12T23:15:03.358Z"
     },
     "docs/technical/robot/STATES.md": {
       "path": "docs/technical/robot/STATES.md",
@@ -5547,14 +5547,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/docs-md.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:50:16.852Z"
+      "generatedAt": "2026-12-12T23:15:03.277Z"
     },
     "docs/technical/robot/data/companero.dimensions.json": {
       "path": "docs/technical/robot/data/companero.dimensions.json",
@@ -5578,7 +5578,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/docs-md.ts",
       "tools": {
@@ -5586,7 +5586,7 @@
         "three": "0.187.0"
       },
       "units": "mm",
-      "generatedAt": "2026-12-12T20:50:16.671Z"
+      "generatedAt": "2026-12-12T23:15:03.161Z"
     },
     "docs/technical/robot/data/companero.exploded.json": {
       "path": "docs/technical/robot/data/companero.exploded.json",
@@ -5602,7 +5602,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts ROB-003",
       "tools": {
@@ -5610,7 +5610,7 @@
         "three": "0.187.0"
       },
       "units": "m",
-      "generatedAt": "2026-12-12T20:50:23.581Z"
+      "generatedAt": "2026-12-12T23:15:09.024Z"
     },
     "docs/technical/robot/data/companero.geometry.json": {
       "path": "docs/technical/robot/data/companero.geometry.json",
@@ -5634,7 +5634,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/extract.ts",
       "tools": {
@@ -5644,7 +5644,7 @@
       "units": "mm",
       "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint center",
       "variant": "companero",
-      "generatedAt": "2026-12-12T20:50:15.088Z"
+      "generatedAt": "2026-12-12T23:15:01.155Z"
     },
     "docs/technical/robot/data/companero.states.json": {
       "path": "docs/technical/robot/data/companero.states.json",
@@ -5668,14 +5668,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/extract.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:50:15.143Z"
+      "generatedAt": "2026-12-12T23:15:01.220Z"
     },
     "docs/technical/robot/data/faro.geometry.json": {
       "path": "docs/technical/robot/data/faro.geometry.json",
@@ -5695,7 +5695,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/extract.ts",
       "tools": {
@@ -5705,7 +5705,7 @@
       "units": "mm",
       "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint center",
       "variant": "faro",
-      "generatedAt": "2026-12-12T20:50:14.990Z"
+      "generatedAt": "2026-12-12T23:15:01.033Z"
     },
     "docs/technical/robot/data/proto.geometry.json": {
       "path": "docs/technical/robot/data/proto.geometry.json",
@@ -5729,7 +5729,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/extract.ts",
       "tools": {
@@ -5739,7 +5739,7 @@
       "units": "mm",
       "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint center",
       "variant": "proto",
-      "generatedAt": "2026-12-12T20:50:14.830Z"
+      "generatedAt": "2026-12-12T23:15:00.817Z"
     },
     "docs/technical/robot/data/provisional.geometry.json": {
       "path": "docs/technical/robot/data/provisional.geometry.json",
@@ -5763,7 +5763,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/extract.ts",
       "tools": {
@@ -5773,7 +5773,7 @@
       "units": "mm",
       "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint center",
       "variant": "provisional",
-      "generatedAt": "2026-12-12T20:50:14.906Z"
+      "generatedAt": "2026-12-12T23:15:00.906Z"
     },
     "docs/technical/robot/sheets/ROB-001.pdf": {
       "path": "docs/technical/robot/sheets/ROB-001.pdf",
@@ -5861,7 +5861,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -5877,7 +5877,7 @@
       "limitations": [
         "Preview; does not replace the SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T20:50:22.595Z"
+      "generatedAt": "2026-12-12T23:15:08.124Z"
     },
     "docs/technical/robot/sheets/ROB-001.svg": {
       "path": "docs/technical/robot/sheets/ROB-001.svg",
@@ -5913,7 +5913,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -5926,7 +5926,7 @@
         "scale": "1:10",
         "projection": "first-angle"
       },
-      "generatedAt": "2026-12-12T20:50:22.448Z"
+      "generatedAt": "2026-12-12T23:15:08.009Z"
     },
     "docs/technical/robot/sheets/ROB-002.dxf": {
       "path": "docs/technical/robot/sheets/ROB-002.dxf",
@@ -5950,7 +5950,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/dxf.ts",
       "tools": {
@@ -5962,7 +5962,7 @@
       "limitations": [
         "Evaluation: lines only (no associative dimensions). R12 does not declare units in the header: the drawing text states mm."
       ],
-      "generatedAt": "2026-12-12T20:50:16.399Z"
+      "generatedAt": "2026-12-12T23:15:02.940Z"
     },
     "docs/technical/robot/sheets/ROB-002.pdf": {
       "path": "docs/technical/robot/sheets/ROB-002.pdf",
@@ -6050,7 +6050,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -6066,7 +6066,7 @@
       "limitations": [
         "Preview; does not replace the SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T20:50:23.525Z"
+      "generatedAt": "2026-12-12T23:15:08.907Z"
     },
     "docs/technical/robot/sheets/ROB-002.svg": {
       "path": "docs/technical/robot/sheets/ROB-002.svg",
@@ -6102,7 +6102,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -6115,7 +6115,7 @@
         "scale": "1:20",
         "projection": "first-angle"
       },
-      "generatedAt": "2026-12-12T20:50:23.388Z"
+      "generatedAt": "2026-12-12T23:15:08.749Z"
     },
     "docs/technical/robot/sheets/ROB-003.pdf": {
       "path": "docs/technical/robot/sheets/ROB-003.pdf",
@@ -6273,7 +6273,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -6351,7 +6351,7 @@
       "limitations": [
         "Preview; does not replace the SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T20:50:24.532Z"
+      "generatedAt": "2026-12-12T23:15:09.780Z"
     },
     "docs/technical/robot/sheets/ROB-003.svg": {
       "path": "docs/technical/robot/sheets/ROB-003.svg",
@@ -6391,7 +6391,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -6466,7 +6466,7 @@
           ]
         }
       },
-      "generatedAt": "2026-12-12T20:50:24.416Z"
+      "generatedAt": "2026-12-12T23:15:09.665Z"
     },
     "docs/technical/robot/sheets/ROB-004.pdf": {
       "path": "docs/technical/robot/sheets/ROB-004.pdf",
@@ -6742,7 +6742,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -6758,7 +6758,7 @@
       "limitations": [
         "Preview; does not replace the SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T20:50:25.114Z"
+      "generatedAt": "2026-12-12T23:15:10.333Z"
     },
     "docs/technical/robot/sheets/ROB-005.svg": {
       "path": "docs/technical/robot/sheets/ROB-005.svg",
@@ -6798,7 +6798,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -6811,7 +6811,7 @@
         "scale": "1:10 (elevation 1:20, detail 1:1)",
         "projection": "first-angle"
       },
-      "generatedAt": "2026-12-12T20:50:25.006Z"
+      "generatedAt": "2026-12-12T23:15:10.196Z"
     },
     "docs/technical/robot/sheets/ROB-006.pdf": {
       "path": "docs/technical/robot/sheets/ROB-006.pdf",
@@ -7164,17 +7164,17 @@
     "docs/technical/robot/sheets/ROB-008.pdf": {
       "path": "docs/technical/robot/sheets/ROB-008.pdf",
       "format": "pdf",
-      "bytes": 287637,
-      "sha256": "4e91add9bd6b69be009f78d1278e7a89516ce186c11051091895ebca31267240",
+      "bytes": 287656,
+      "sha256": "340a15f19d56a993fb277461f82134bd82596fb499429921e893fe465645b27a",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/robot-functional-architecture.mmd",
-          "sha256": "b9dbb130fa2729c20f6817f97ee4266ffed1e7f94edb32299d4f47a59224365c"
+          "sha256": "339856c884f3d84bbc40b416810d0bbfe3dee0461e3448c0202a2b2b378f7e4a"
         },
         {
           "path": "ROBOT_SPECIFICATION.md",
-          "sha256": "de52c0da018f0ec4513dc44c4173bbe2e790346c52f71816989240ad2b7bd268"
+          "sha256": "0915dc550bb34d8501d743ea8dcd2e0b1579d4c768616127f519953fbce8daca"
         },
         {
           "path": "tools/docs/robot/sheets.ts",
@@ -7195,7 +7195,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -7211,22 +7211,22 @@
       "limitations": [
         "PDF with embedded system fonts: the binary varies between machines; the vector geometry does not."
       ],
-      "generatedAt": "2026-12-12T20:50:25.774Z"
+      "generatedAt": "2026-12-12T23:15:11.025Z"
     },
     "docs/technical/robot/sheets/ROB-008.png": {
       "path": "docs/technical/robot/sheets/ROB-008.png",
       "format": "png",
-      "bytes": 218480,
-      "sha256": "0ae8f1967889b5a9761b8a6e57d3ac091a47613c3a6f2990fc728877055b697c",
+      "bytes": 219067,
+      "sha256": "903a108581cc5bd850b5694ada1c33ec1f59a4de521616beb67f3008e6f4c933",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/robot-functional-architecture.mmd",
-          "sha256": "b9dbb130fa2729c20f6817f97ee4266ffed1e7f94edb32299d4f47a59224365c"
+          "sha256": "339856c884f3d84bbc40b416810d0bbfe3dee0461e3448c0202a2b2b378f7e4a"
         },
         {
           "path": "ROBOT_SPECIFICATION.md",
-          "sha256": "de52c0da018f0ec4513dc44c4173bbe2e790346c52f71816989240ad2b7bd268"
+          "sha256": "0915dc550bb34d8501d743ea8dcd2e0b1579d4c768616127f519953fbce8daca"
         },
         {
           "path": "tools/docs/robot/sheets.ts",
@@ -7247,7 +7247,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -7263,22 +7263,22 @@
       "limitations": [
         "Preview; does not replace the SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T20:50:25.829Z"
+      "generatedAt": "2026-12-12T23:15:11.085Z"
     },
     "docs/technical/robot/sheets/ROB-008.svg": {
       "path": "docs/technical/robot/sheets/ROB-008.svg",
       "format": "svg",
-      "bytes": 73062,
-      "sha256": "9d0ef41bbc890efc78b866baa319f74fcd4f284b10c659adb60e4782af89505d",
+      "bytes": 73374,
+      "sha256": "de54f2575165687c166a3becac5ef75a7060f6e2d9afaf9f5000f5c68ba8a7aa",
       "reproducibility": "geometric",
       "sources": [
         {
           "path": "docs/technical/diagrams/robot-functional-architecture.mmd",
-          "sha256": "b9dbb130fa2729c20f6817f97ee4266ffed1e7f94edb32299d4f47a59224365c"
+          "sha256": "339856c884f3d84bbc40b416810d0bbfe3dee0461e3448c0202a2b2b378f7e4a"
         },
         {
           "path": "ROBOT_SPECIFICATION.md",
-          "sha256": "de52c0da018f0ec4513dc44c4173bbe2e790346c52f71816989240ad2b7bd268"
+          "sha256": "0915dc550bb34d8501d743ea8dcd2e0b1579d4c768616127f519953fbce8daca"
         },
         {
           "path": "tools/docs/robot/sheets.ts",
@@ -7299,7 +7299,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -7312,7 +7312,7 @@
         "scale": "not to scale",
         "projection": null
       },
-      "generatedAt": "2026-12-12T20:50:25.715Z"
+      "generatedAt": "2026-12-12T23:15:10.965Z"
     },
     "docs/technical/robot/sheets/ROB-009.pdf": {
       "path": "docs/technical/robot/sheets/ROB-009.pdf",
@@ -7430,7 +7430,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -7444,7 +7444,7 @@
         "projection": "first-angle",
         "provisionalCommit": "8a91a40"
       },
-      "generatedAt": "2026-12-12T20:50:26.494Z"
+      "generatedAt": "2026-12-12T23:15:12.123Z"
     },
     "docs/technical/robot/sheets/ROB-010.pdf": {
       "path": "docs/technical/robot/sheets/ROB-010.pdf",
@@ -7608,7 +7608,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -7621,7 +7621,7 @@
         "scale": "1:20",
         "projection": null
       },
-      "generatedAt": "2026-12-12T20:50:27.402Z"
+      "generatedAt": "2026-12-12T23:15:13.238Z"
     },
     "docs/technical/robot/textures/flagFront_arrived.png": {
       "path": "docs/technical/robot/textures/flagFront_arrived.png",
@@ -8270,12 +8270,12 @@
         },
         {
           "path": "tools/docs/i18n/retext-json.ts",
-          "sha256": "842370592c929b6b1de8d10d6851fb1b96da5ad4cd969e1123ec135254546085"
+          "sha256": "55c37f768968fc7326df1b18aa35456fcf2c85d45bcdfd8e28691f158752a606"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/i18n/retext-json.ts",
       "tools": {
@@ -8283,9 +8283,9 @@
         "three": "0.187.0"
       },
       "limitations": [
-        "Descriptive fields (note) rewritten in English with the text of the current tools/docs/robot/browser.ts; every other field is the one that generator wrote at b98294b (checked equal)."
+        "Descriptive fields (note) rewritten in English with the text of the current tools/docs/robot/browser.ts; every other field is the one that generator wrote at b98294b (compared with git show b98294b:docs/technical/robot/textures/index.json)."
       ],
-      "generatedAt": "2026-12-12T20:32:15.748Z"
+      "generatedAt": "2026-12-12T22:49:18.963Z"
     },
     "docs/technical/robot/textures/rearDisplay_follow_wait.png": {
       "path": "docs/technical/robot/textures/rearDisplay_follow_wait.png",
@@ -8500,8 +8500,8 @@
     "docs/technical/t4/DIMENSIONS.md": {
       "path": "docs/technical/t4/DIMENSIONS.md",
       "format": "markdown",
-      "bytes": 8690,
-      "sha256": "5b82154a1ad47819b940c89ca0a7a921ff955fe1e69501be82eee4eb1de6df55",
+      "bytes": 8689,
+      "sha256": "15acc301d76183e0ef1590dd462a59461f035df248f4b8160a886f80f89bf7e3",
       "reproducibility": "geometric",
       "sources": [
         {
@@ -8510,25 +8510,25 @@
         },
         {
           "path": "tools/docs/t4/docs-md.ts",
-          "sha256": "71a6d949eb00d76c93fd4a25a91ec83eb0413053560ef244fa94a4ceca435999"
+          "sha256": "2c9c97f4f83d1edf69ed8d5ff8f7c34bd1b0a7b328761825aeb310a8288f6b0d"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/docs-md.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:50:44.400Z"
+      "generatedAt": "2026-12-12T23:15:28.221Z"
     },
     "docs/technical/t4/NAVIGATION.md": {
       "path": "docs/technical/t4/NAVIGATION.md",
       "format": "markdown",
-      "bytes": 3236,
-      "sha256": "285b935287c9ce56fbeb41f84d1c0c15fec886934d6c71e6b98c93d802584a5f",
+      "bytes": 3235,
+      "sha256": "af822b931fcb664fd742a2712d6150e0879081a0d429343abc4ba9d23dc986ff",
       "reproducibility": "geometric",
       "sources": [
         {
@@ -8537,25 +8537,25 @@
         },
         {
           "path": "tools/docs/t4/docs-md.ts",
-          "sha256": "71a6d949eb00d76c93fd4a25a91ec83eb0413053560ef244fa94a4ceca435999"
+          "sha256": "2c9c97f4f83d1edf69ed8d5ff8f7c34bd1b0a7b328761825aeb310a8288f6b0d"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/docs-md.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:50:44.460Z"
+      "generatedAt": "2026-12-12T23:15:28.282Z"
     },
     "docs/technical/t4/OBSERVATIONS.md": {
       "path": "docs/technical/t4/OBSERVATIONS.md",
       "format": "markdown",
       "bytes": 2863,
-      "sha256": "69d0ba2ce35d9d054c685ab3ef184198679b07dde7bf77e79419be7ef2d55076",
+      "sha256": "49c4b309c23c77365ee26eb46e003dd8899806bed851f3c11e4000bb46acfd5d",
       "reproducibility": "geometric",
       "sources": [
         {
@@ -8584,19 +8584,19 @@
         },
         {
           "path": "tools/docs/t4/docs-md.ts",
-          "sha256": "71a6d949eb00d76c93fd4a25a91ec83eb0413053560ef244fa94a4ceca435999"
+          "sha256": "2c9c97f4f83d1edf69ed8d5ff8f7c34bd1b0a7b328761825aeb310a8288f6b0d"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/docs-md.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:50:44.519Z"
+      "generatedAt": "2026-12-12T23:15:28.335Z"
     },
     "docs/technical/t4/data/navigation.json": {
       "path": "docs/technical/t4/data/navigation.json",
@@ -8652,7 +8652,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/data.ts",
       "tools": {
@@ -8661,7 +8661,7 @@
       },
       "units": "m",
       "axes": "plan: x east, y south",
-      "generatedAt": "2026-12-12T20:50:30.910Z"
+      "generatedAt": "2026-12-12T23:15:16.546Z"
     },
     "docs/technical/t4/data/scene-ab.inventory.json": {
       "path": "docs/technical/t4/data/scene-ab.inventory.json",
@@ -8680,12 +8680,12 @@
         },
         {
           "path": "tools/docs/i18n/retext-json.ts",
-          "sha256": "842370592c929b6b1de8d10d6851fb1b96da5ad4cd969e1123ec135254546085"
+          "sha256": "55c37f768968fc7326df1b18aa35456fcf2c85d45bcdfd8e28691f158752a606"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/i18n/retext-json.ts",
       "tools": {
@@ -8693,9 +8693,9 @@
         "three": "0.187.0"
       },
       "limitations": [
-        "Descriptive fields (axes, note) rewritten in English with the text of the current tools/docs/t4/browser.ts; every other field is the one that generator wrote at b98294b (checked equal)."
+        "Descriptive fields (axes, note) rewritten in English with the text of the current tools/docs/t4/browser.ts; every other field is the one that generator wrote at b98294b (compared with git show b98294b:docs/technical/t4/data/scene-ab.inventory.json)."
       ],
-      "generatedAt": "2026-12-12T20:32:15.593Z"
+      "generatedAt": "2026-12-12T22:49:18.809Z"
     },
     "docs/technical/t4/data/scene-facturacion.inventory.json": {
       "path": "docs/technical/t4/data/scene-facturacion.inventory.json",
@@ -8714,12 +8714,12 @@
         },
         {
           "path": "tools/docs/i18n/retext-json.ts",
-          "sha256": "842370592c929b6b1de8d10d6851fb1b96da5ad4cd969e1123ec135254546085"
+          "sha256": "55c37f768968fc7326df1b18aa35456fcf2c85d45bcdfd8e28691f158752a606"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/i18n/retext-json.ts",
       "tools": {
@@ -8727,9 +8727,9 @@
         "three": "0.187.0"
       },
       "limitations": [
-        "Descriptive fields (axes, note) rewritten in English with the text of the current tools/docs/t4/browser.ts; every other field is the one that generator wrote at b98294b (checked equal)."
+        "Descriptive fields (axes, note) rewritten in English with the text of the current tools/docs/t4/browser.ts; every other field is the one that generator wrote at b98294b (compared with git show b98294b:docs/technical/t4/data/scene-facturacion.inventory.json)."
       ],
-      "generatedAt": "2026-12-12T20:32:15.677Z"
+      "generatedAt": "2026-12-12T22:49:18.886Z"
     },
     "docs/technical/t4/data/t12-schematic.json": {
       "path": "docs/technical/t4/data/t12-schematic.json",
@@ -8753,7 +8753,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/data.ts",
       "tools": {
@@ -8762,7 +8762,7 @@
       },
       "units": "m",
       "axes": "hall: x east from the west wall, y south from the north wall",
-      "generatedAt": "2026-12-12T20:50:30.963Z"
+      "generatedAt": "2026-12-12T23:15:16.604Z"
     },
     "docs/technical/t4/data/t4.dimensions.json": {
       "path": "docs/technical/t4/data/t4.dimensions.json",
@@ -8797,12 +8797,12 @@
         },
         {
           "path": "tools/docs/t4/docs-md.ts",
-          "sha256": "71a6d949eb00d76c93fd4a25a91ec83eb0413053560ef244fa94a4ceca435999"
+          "sha256": "2c9c97f4f83d1edf69ed8d5ff8f7c34bd1b0a7b328761825aeb310a8288f6b0d"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/docs-md.ts",
       "tools": {
@@ -8810,7 +8810,7 @@
         "three": "0.187.0"
       },
       "units": "m",
-      "generatedAt": "2026-12-12T20:50:44.345Z"
+      "generatedAt": "2026-12-12T23:15:28.169Z"
     },
     "docs/technical/t4/sheets/T4-001.pdf": {
       "path": "docs/technical/t4/sheets/T4-001.pdf",
@@ -8986,7 +8986,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -8999,7 +8999,7 @@
         "scale": "1:1000",
         "mPerPx": 0.2716
       },
-      "generatedAt": "2026-12-12T20:50:32.959Z"
+      "generatedAt": "2026-12-12T23:15:18.270Z"
     },
     "docs/technical/t4/sheets/T4-002.pdf": {
       "path": "docs/technical/t4/sheets/T4-002.pdf",
@@ -9128,7 +9128,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9145,7 +9145,7 @@
       "limitations": [
         "Preview; does not replace the SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T20:50:33.794Z"
+      "generatedAt": "2026-12-12T23:15:19.030Z"
     },
     "docs/technical/t4/sheets/T4-002.svg": {
       "path": "docs/technical/t4/sheets/T4-002.svg",
@@ -9201,7 +9201,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9215,7 +9215,7 @@
         "cutHeight": 1.5,
         "hlrRes": 0.05
       },
-      "generatedAt": "2026-12-12T20:50:33.673Z"
+      "generatedAt": "2026-12-12T23:15:18.912Z"
     },
     "docs/technical/t4/sheets/T4-003.pdf": {
       "path": "docs/technical/t4/sheets/T4-003.pdf",
@@ -9335,7 +9335,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9351,7 +9351,7 @@
       "limitations": [
         "Preview; does not replace the SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T20:50:34.709Z"
+      "generatedAt": "2026-12-12T23:15:19.809Z"
     },
     "docs/technical/t4/sheets/T4-003.svg": {
       "path": "docs/technical/t4/sheets/T4-003.svg",
@@ -9403,7 +9403,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9416,7 +9416,7 @@
         "scale": "1:1000 · 1:500 · 1:200",
         "hlrRes": 0.05
       },
-      "generatedAt": "2026-12-12T20:50:34.596Z"
+      "generatedAt": "2026-12-12T23:15:19.707Z"
     },
     "docs/technical/t4/sheets/T4-004.pdf": {
       "path": "docs/technical/t4/sheets/T4-004.pdf",
@@ -9628,7 +9628,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9641,7 +9641,7 @@
         "scale": "1:500",
         "cutHeight": 1.5
       },
-      "generatedAt": "2026-12-12T20:50:35.226Z"
+      "generatedAt": "2026-12-12T23:15:20.331Z"
     },
     "docs/technical/t4/sheets/T4-005.pdf": {
       "path": "docs/technical/t4/sheets/T4-005.pdf",
@@ -9769,7 +9769,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9785,7 +9785,7 @@
       "limitations": [
         "Preview; does not replace the SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T20:50:36.611Z"
+      "generatedAt": "2026-12-12T23:15:21.527Z"
     },
     "docs/technical/t4/sheets/T4-005.svg": {
       "path": "docs/technical/t4/sheets/T4-005.svg",
@@ -9841,7 +9841,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9854,7 +9854,7 @@
         "scale": "1:500 · 1:200",
         "hlrRes": 0.05
       },
-      "generatedAt": "2026-12-12T20:50:36.490Z"
+      "generatedAt": "2026-12-12T23:15:21.409Z"
     },
     "docs/technical/t4/sheets/T4-006.pdf": {
       "path": "docs/technical/t4/sheets/T4-006.pdf",
@@ -10070,7 +10070,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -10091,7 +10091,7 @@
           }
         }
       },
-      "generatedAt": "2026-12-12T20:50:37.263Z"
+      "generatedAt": "2026-12-12T23:15:22.043Z"
     },
     "docs/technical/t4/sheets/T4-007.pdf": {
       "path": "docs/technical/t4/sheets/T4-007.pdf",
@@ -10255,7 +10255,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -10275,7 +10275,7 @@
       "limitations": [
         "Preview; does not replace the SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T20:50:38.928Z"
+      "generatedAt": "2026-12-12T23:15:23.488Z"
     },
     "docs/technical/t4/sheets/T4-007.svg": {
       "path": "docs/technical/t4/sheets/T4-007.svg",
@@ -10347,7 +10347,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -10367,7 +10367,7 @@
       "limitations": [
         "Embeds raster images (occupancy grids or renders): visual reproducibility; the vector lines are geometric."
       ],
-      "generatedAt": "2026-12-12T20:50:38.795Z"
+      "generatedAt": "2026-12-12T23:15:23.366Z"
     },
     "docs/technical/t4/sheets/T4-008.pdf": {
       "path": "docs/technical/t4/sheets/T4-008.pdf",
@@ -10534,7 +10534,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -10549,7 +10549,7 @@
       "limitations": [
         "Preview; does not replace the SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T20:50:40.845Z"
+      "generatedAt": "2026-12-12T23:15:25.135Z"
     },
     "docs/technical/t4/sheets/T4-008.svg": {
       "path": "docs/technical/t4/sheets/T4-008.svg",
@@ -10625,7 +10625,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -10640,7 +10640,7 @@
       "limitations": [
         "Embeds raster images (occupancy grids or renders): visual reproducibility; the vector lines are geometric."
       ],
-      "generatedAt": "2026-12-12T20:50:40.737Z"
+      "generatedAt": "2026-12-12T23:15:25.031Z"
     },
     "docs/technical/t4/sheets/T4-009.pdf": {
       "path": "docs/technical/t4/sheets/T4-009.pdf",
@@ -10922,7 +10922,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -10943,7 +10943,7 @@
       "limitations": [
         "Embeds raster images (occupancy grids or renders): visual reproducibility; the vector lines are geometric."
       ],
-      "generatedAt": "2026-12-12T20:50:41.566Z"
+      "generatedAt": "2026-12-12T23:15:25.750Z"
     },
     "docs/technical/t4/sheets/T4-010.pdf": {
       "path": "docs/technical/t4/sheets/T4-010.pdf",
@@ -11141,7 +11141,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -11153,7 +11153,7 @@
       "params": {
         "scale": "1:1000"
       },
-      "generatedAt": "2026-12-12T20:50:42.152Z"
+      "generatedAt": "2026-12-12T23:15:26.158Z"
     },
     "docs/technical/t4/sheets/T4-011.pdf": {
       "path": "docs/technical/t4/sheets/T4-011.pdf",
@@ -11377,7 +11377,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -11390,18 +11390,18 @@
         "scale": "1:100 · 1:50",
         "hlrRes": 0.01
       },
-      "generatedAt": "2026-12-12T20:50:43.500Z"
+      "generatedAt": "2026-12-12T23:15:27.355Z"
     },
     "docs/technical/validation/COVERAGE.md": {
       "path": "docs/technical/validation/COVERAGE.md",
       "format": "md",
-      "bytes": 61576,
-      "sha256": "47c69e4363b0e95e328b88131d90bfa9f8bbace8233030dc4b12f2a43861def0",
+      "bytes": 61588,
+      "sha256": "602c7e92d85ff4e2ef9e75e6f1b1acbeb668415eb3b47cc70d114fe871796fca",
       "reproducibility": "geometric",
       "sources": [
         {
           "path": "tools/docs/traceability/inventory.ts",
-          "sha256": "1ad7bdce3cb2251b61c58d6fd2d4297ced48145a1b683a850113d49dc342967e"
+          "sha256": "5cc36788b4000a6692d9a0e3095a5ec5c90d3aaab6aad5abcd179b5c5782748e"
         },
         {
           "path": "tools/docs/traceability/build-coverage.ts",
@@ -11409,19 +11409,19 @@
         },
         {
           "path": "tools/docs/traceability/links.json",
-          "sha256": "f53d82507b95976e7754cbf4813c3411a68f0fc7a3bad947fad523bb69509c37"
+          "sha256": "ecf396706b40bb93e8e087052a0e9429618c30cc490b1a48be8f6ccc493363b6"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/traceability/build-coverage.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:50:44.910Z"
+      "generatedAt": "2026-12-12T23:15:28.678Z"
     },
     "docs/technical/validation/TPL-000-plantilla.pdf": {
       "path": "docs/technical/validation/TPL-000-plantilla.pdf",
@@ -11501,7 +11501,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/sheet/template.ts",
       "tools": {
@@ -11509,7 +11509,7 @@
         "three": "0.187.0"
       },
       "units": "mm",
-      "generatedAt": "2026-12-12T20:50:29.731Z"
+      "generatedAt": "2026-12-12T23:15:15.395Z"
     },
     "docs/technical/validation/TPL-000-scale-check.json": {
       "path": "docs/technical/validation/TPL-000-scale-check.json",
@@ -11529,7 +11529,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/sheet/template.ts",
       "tools": {
@@ -11538,22 +11538,22 @@
         "sips": "macOS sips"
       },
       "units": "mm",
-      "generatedAt": "2026-12-12T20:50:30.230Z"
+      "generatedAt": "2026-12-12T23:15:15.868Z"
     },
     "docs/technical/validation/architecture-regression.json": {
       "path": "docs/technical/validation/architecture-regression.json",
       "format": "json",
-      "bytes": 13299,
-      "sha256": "e29a51442521294cd7807a178d10b1b79cc354edb0531f43f29f1cc49c0a7ca4",
+      "bytes": 13897,
+      "sha256": "cc7a5e8197a067790fedf08f5973b02489c1eb3d40dac4dedad929c30b4e5cb2",
       "reproducibility": "geometric",
       "sources": [
         {
           "path": "tools/docs/validation/tests/architecture-diagrams.regression.ts",
-          "sha256": "fea0c90e3ba8deb85408526d547412f912d9d306c065328d2486f39073d5b571"
+          "sha256": "df6d592f38d7bcb8453674513739900232167abbb91a883336ce643ed83566fc"
         },
         {
           "path": "tools/docs/diagrams/verify-architecture.ts",
-          "sha256": "bb29f704ac6c0e78c51473054bc184c038795e0a0ec1158e2c5532c2cbab5278"
+          "sha256": "d3a512e030a82418b67312b311e7c12cab875ebd25cff363e0d0ac568ba17a23"
         },
         {
           "path": "tools/docs/diagrams/explore-mission.ts",
@@ -11565,7 +11565,7 @@
         },
         {
           "path": "docs/ARCHITECTURE.md",
-          "sha256": "1de2ed01bc4ed241d5e10d2ae798324448b8d4c4148f6583396b81eba08005a6"
+          "sha256": "ac12b18f30757e33d26b2e11703cecd7daf87862362c6bef4065fa2d55eb0e9e"
         },
         {
           "path": "tools/docs/diagrams/verify-architecture.ts",
@@ -11578,29 +11578,29 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/architecture-diagrams.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:58:17.206Z"
+      "generatedAt": "2026-12-12T23:23:09.708Z"
     },
     "docs/technical/validation/architecture-verification.json": {
       "path": "docs/technical/validation/architecture-verification.json",
       "format": "json",
-      "bytes": 125169,
-      "sha256": "a8c72905a0013a9778636d3d87610d9544da576d3acd8e16670a9fc9d7e91d15",
+      "bytes": 125293,
+      "sha256": "7caeb0c49f40f5f363f0f7347da9d1cce0b916be443b42b94dbf8576cfca51bc",
       "reproducibility": "geometric",
       "sources": [
         {
           "path": "docs/ARCHITECTURE.md",
-          "sha256": "1de2ed01bc4ed241d5e10d2ae798324448b8d4c4148f6583396b81eba08005a6"
+          "sha256": "ac12b18f30757e33d26b2e11703cecd7daf87862362c6bef4065fa2d55eb0e9e"
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-01-general.mmd",
-          "sha256": "fc72ac6000314c4cd83d9b9776dedf7254d6ce61fb5223b92b680bdf57e4147a"
+          "sha256": "316bddef208e76f3e0fcd3a594ab199b2b73903356acbfee6c94e32ea0f226b8"
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-02-layers.mmd",
@@ -11608,11 +11608,11 @@
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-03-information-flow.mmd",
-          "sha256": "f0d329d8b0329f16043e499d0ff319b490a736547f5826af2b030abfeb653a33"
+          "sha256": "06bb37a1fd5af07a58d3c76cc089dfed587d000059f85e32af0fafbaa877c891"
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-04-windows.mmd",
-          "sha256": "854ca266d03567d372b87e7e79e3f4ecbc9852822b3cde17ba45a5bc09281e0f"
+          "sha256": "09ebd386cafb143e4df7e2caa273d75be44bd155a8655e1e2e28915df4876aa0"
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-05-robot-fsm.mmd",
@@ -11652,7 +11652,7 @@
         },
         {
           "path": "tools/docs/diagrams/verify-architecture.ts",
-          "sha256": "bb29f704ac6c0e78c51473054bc184c038795e0a0ec1158e2c5532c2cbab5278"
+          "sha256": "d3a512e030a82418b67312b311e7c12cab875ebd25cff363e0d0ac568ba17a23"
         },
         {
           "path": "tools/docs/diagrams/explore-mission.ts",
@@ -11660,27 +11660,27 @@
         },
         {
           "path": "docs/TRACEABILITY.md",
-          "sha256": "cd94b8126b27c90a6d560759200fefdd94020bbae82074e91434d1512fbaa797"
+          "sha256": "70e93b1983e4b18597dc8d96d96f2a9984a34b46c1c734f9cca1563efd7a3ed8"
         },
         {
           "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
         },
         {
           "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/verify-architecture.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:50:56.640Z"
+      "generatedAt": "2026-12-12T23:15:38.206Z"
     },
     "docs/technical/validation/audit-verification.json": {
       "path": "docs/technical/validation/audit-verification.json",
@@ -11716,7 +11716,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/audit/verify-audit.ts",
       "tools": {
@@ -11724,18 +11724,18 @@
         "three": "0.187.0"
       },
       "units": "m",
-      "generatedAt": "2026-12-12T20:50:14.641Z"
+      "generatedAt": "2026-12-12T23:15:00.629Z"
     },
     "docs/technical/validation/coverage.csv": {
       "path": "docs/technical/validation/coverage.csv",
       "format": "csv",
-      "bytes": 39283,
-      "sha256": "1037460f308aa612f666a270e61ee60b456717b7113b3ec8eb73515c22794480",
+      "bytes": 39297,
+      "sha256": "a81581c756426dfd4104f213149ae2cfb8d5e9c953f2a1c15f33364dafab1a73",
       "reproducibility": "geometric",
       "sources": [
         {
           "path": "tools/docs/traceability/inventory.ts",
-          "sha256": "1ad7bdce3cb2251b61c58d6fd2d4297ced48145a1b683a850113d49dc342967e"
+          "sha256": "5cc36788b4000a6692d9a0e3095a5ec5c90d3aaab6aad5abcd179b5c5782748e"
         },
         {
           "path": "tools/docs/traceability/build-coverage.ts",
@@ -11743,30 +11743,30 @@
         },
         {
           "path": "tools/docs/traceability/links.json",
-          "sha256": "f53d82507b95976e7754cbf4813c3411a68f0fc7a3bad947fad523bb69509c37"
+          "sha256": "ecf396706b40bb93e8e087052a0e9429618c30cc490b1a48be8f6ccc493363b6"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/traceability/build-coverage.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:50:44.855Z"
+      "generatedAt": "2026-12-12T23:15:28.630Z"
     },
     "docs/technical/validation/coverage.json": {
       "path": "docs/technical/validation/coverage.json",
       "format": "json",
-      "bytes": 71023,
-      "sha256": "48edd2c7936b7e5d36da0063b0e6c3564fa3587de003bd755c77b973327dd2e6",
+      "bytes": 71037,
+      "sha256": "98220a78d5cfd7ee513455e9d7067e4d67965684b12daa61f87cfaaadfffa078",
       "reproducibility": "geometric",
       "sources": [
         {
           "path": "tools/docs/traceability/inventory.ts",
-          "sha256": "1ad7bdce3cb2251b61c58d6fd2d4297ced48145a1b683a850113d49dc342967e"
+          "sha256": "5cc36788b4000a6692d9a0e3095a5ec5c90d3aaab6aad5abcd179b5c5782748e"
         },
         {
           "path": "tools/docs/traceability/build-coverage.ts",
@@ -11774,25 +11774,25 @@
         },
         {
           "path": "tools/docs/traceability/links.json",
-          "sha256": "f53d82507b95976e7754cbf4813c3411a68f0fc7a3bad947fad523bb69509c37"
+          "sha256": "ecf396706b40bb93e8e087052a0e9429618c30cc490b1a48be8f6ccc493363b6"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/traceability/build-coverage.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:50:44.802Z"
+      "generatedAt": "2026-12-12T23:15:28.582Z"
     },
     "docs/technical/validation/determinism.json": {
       "path": "docs/technical/validation/determinism.json",
       "format": "json",
       "bytes": 24805,
-      "sha256": "12caffefb1b25d73d1e59bc942df0157c33a84b025e2e2d3085ce0fcdfbeb6b6",
+      "sha256": "39a33a4dcbc518e4641a5ca2b57ed1ead9037835afec2f6ab7b97edb64933389",
       "reproducibility": "documentary",
       "sources": [
         {
@@ -11802,14 +11802,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/determinism.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:58:18.045Z"
+      "generatedAt": "2026-12-12T23:23:10.355Z"
     },
     "docs/technical/validation/floorplan-previews.json": {
       "path": "docs/technical/validation/floorplan-previews.json",
@@ -11928,64 +11928,138 @@
       },
       "generatedAt": "2026-12-12T20:41:03.201Z"
     },
-    "docs/technical/validation/readme-check.json": {
-      "path": "docs/technical/validation/readme-check.json",
+    "docs/technical/validation/originals-integrity.json": {
+      "path": "docs/technical/validation/originals-integrity.json",
       "format": "json",
-      "bytes": 10531,
-      "sha256": "148daac6782917ac950f07a7544574e0e9b5fe60bb50f578b69387f108531690",
-      "reproducibility": "geometric",
+      "bytes": 615,
+      "sha256": "1ceee2eaa3a5e1efd2e777d64ed7704a79d1be114cb0dc7375c8ee2fa1077c64",
+      "reproducibility": "documentary",
       "sources": [
         {
-          "path": "tools/docs/readme/check-readme.ts",
-          "sha256": "f97fc27d5585767b857db4d0903d58885bdf2d361e2623ca5bc6e73439badb90"
+          "path": "tools/docs/i18n/check-originals.ts",
+          "sha256": "3b892b355dd5695b63ae9cfb85db3a7ecec370d6136fb31cee8d74fff441c8c6"
         },
         {
-          "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
-        },
-        {
-          "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
-        },
-        {
-          "path": "docs/assets/readme/facts.json",
-          "sha256": "c6bd1be8a46b2c888efd1783835b74fe187585193b71ef7d4ed2214c95c62270"
+          "path": "docs/history/es/docs/phases/DOCS_PHASE_D_REPORT.addendum-E.md",
+          "sha256": "1c41131db81d628babed6a4f9c5ef85a3773c3578c0aea100189099220a3ebe3"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
+      "toolsTreeClean": false,
+      "command": "node --no-warnings tools/docs/i18n/check-originals.ts",
+      "tools": {
+        "node": "v23.7.0",
+        "three": "0.187.0"
+      },
+      "generatedAt": "2026-12-12T23:24:35.491Z"
+    },
+    "docs/technical/validation/readme-check.json": {
+      "path": "docs/technical/validation/readme-check.json",
+      "format": "json",
+      "bytes": 12335,
+      "sha256": "f8677a794cca585738eb3c901aa2fde42c743d9b3235219f225c17baff7fb36c",
+      "reproducibility": "geometric",
+      "sources": [
+        {
+          "path": "tools/docs/readme/check-readme.ts",
+          "sha256": "d3602bbf2dfa52ccc77b32bbecb592478eeff4d0c35700376e808b14695bb188"
+        },
+        {
+          "path": "README.md",
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
+        },
+        {
+          "path": "README.es.md",
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
+        },
+        {
+          "path": "docs/assets/readme/facts.json",
+          "sha256": "18de71f55ec629777a169feeaf08bb0896925a1755f35477a59c61dd54a20741"
+        },
+        {
+          "path": "CITATION.cff",
+          "sha256": "750aa6b500c71af31ae9c147021135861ad13f76b610431caad2dda9e0745329"
+        }
+      ],
+      "sourceTag": "final-2026-12-11",
+      "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/check-readme.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:49:39.834Z"
+      "generatedAt": "2026-12-12T23:23:54.648Z"
     },
-    "docs/technical/validation/readme-preview.json": {
-      "path": "docs/technical/validation/readme-preview.json",
+    "docs/technical/validation/readme-evidence-regression.json": {
+      "path": "docs/technical/validation/readme-evidence-regression.json",
       "format": "json",
-      "bytes": 3793,
-      "sha256": "99d3fe5067bf0f1d0937a3b8d03c21b32e89a3a75ad566f3e41f4a945774a2da",
-      "reproducibility": "visual",
+      "bytes": 6629,
+      "sha256": "38dda599a78007d84861927e671157a0ac0167466154919dd2f9f54385c046e8",
+      "reproducibility": "documentary",
       "sources": [
         {
-          "path": "tools/docs/readme/preview.ts",
-          "sha256": "62200376365b000f28a8758052e04920191135a54285ac6dbb13a1938b299e7f"
+          "path": "tools/docs/validation/tests/readme-evidence.regression.ts",
+          "sha256": "e129d1f45326c20f8a4ce8cf48217209bf11bcde63368fab8bad681ce1de7421"
         },
         {
-          "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
+          "path": "tools/docs/readme/evidence.ts",
+          "sha256": "6e2bbd80231642772bf4f5f793f11c99407de6d4bd312b490e156656bf6799b1"
         },
         {
-          "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
+          "path": "tools/docs/i18n/retext-json.ts",
+          "sha256": "55c37f768968fc7326df1b18aa35456fcf2c85d45bcdfd8e28691f158752a606"
+        },
+        {
+          "path": "docs/technical/t4/data/scene-ab.inventory.json",
+          "ref": "b98294b"
+        },
+        {
+          "path": "docs/technical/t4/data/scene-facturacion.inventory.json",
+          "ref": "b98294b"
+        },
+        {
+          "path": "docs/technical/robot/textures/index.json",
+          "ref": "b98294b"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
+      "toolsTreeClean": false,
+      "command": "node --no-warnings tools/docs/validation/tests/readme-evidence.regression.ts",
+      "tools": {
+        "node": "v23.7.0",
+        "three": "0.187.0"
+      },
+      "generatedAt": "2026-12-12T22:55:39.742Z"
+    },
+    "docs/technical/validation/readme-preview.json": {
+      "path": "docs/technical/validation/readme-preview.json",
+      "format": "json",
+      "bytes": 3797,
+      "sha256": "a2f71db0ba47a19c8b71efa1f38ec9fee19546faa67abd9958cb9b3a654b2490",
+      "reproducibility": "visual",
+      "sources": [
+        {
+          "path": "tools/docs/readme/preview.ts",
+          "sha256": "5692fc4ff5160a7c66d17158f2a7001d4f62cd61265395be122e884a6cbdbf07"
+        },
+        {
+          "path": "README.md",
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
+        },
+        {
+          "path": "README.es.md",
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
+        }
+      ],
+      "sourceTag": "final-2026-12-11",
+      "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -11995,7 +12069,7 @@
         "github-markdown-css": "5.8.1",
         "mermaid": "12.4.1"
       },
-      "generatedAt": "2026-12-12T21:00:12.254Z"
+      "generatedAt": "2026-12-12T22:55:33.065Z"
     },
     "docs/technical/validation/readme-preview/en-desktop-dark-top.jpg": {
       "path": "docs/technical/validation/readme-preview/en-desktop-dark-top.jpg",
@@ -12006,20 +12080,20 @@
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "62200376365b000f28a8758052e04920191135a54285ac6dbb13a1938b299e7f"
+          "sha256": "5692fc4ff5160a7c66d17158f2a7001d4f62cd61265395be122e884a6cbdbf07"
         },
         {
           "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
         },
         {
           "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -12033,31 +12107,31 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-12T21:00:12.430Z"
+      "generatedAt": "2026-12-12T22:55:33.321Z"
     },
     "docs/technical/validation/readme-preview/en-desktop-light-full.jpg": {
       "path": "docs/technical/validation/readme-preview/en-desktop-light-full.jpg",
       "format": "jpeg",
-      "bytes": 424663,
-      "sha256": "08222c343f9bd1f89816b9682766248659ee7ed1fe64ef01526efd892e55b22c",
+      "bytes": 514739,
+      "sha256": "6e3c055cb682614df91d087b97335b4c406e86b31e345c5eb2d3de5da0874d26",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "62200376365b000f28a8758052e04920191135a54285ac6dbb13a1938b299e7f"
+          "sha256": "5692fc4ff5160a7c66d17158f2a7001d4f62cd61265395be122e884a6cbdbf07"
         },
         {
           "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
         },
         {
           "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -12071,7 +12145,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-12T21:00:12.372Z"
+      "generatedAt": "2026-12-12T22:55:33.214Z"
     },
     "docs/technical/validation/readme-preview/en-desktop-light-top.jpg": {
       "path": "docs/technical/validation/readme-preview/en-desktop-light-top.jpg",
@@ -12082,20 +12156,20 @@
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "62200376365b000f28a8758052e04920191135a54285ac6dbb13a1938b299e7f"
+          "sha256": "5692fc4ff5160a7c66d17158f2a7001d4f62cd61265395be122e884a6cbdbf07"
         },
         {
           "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
         },
         {
           "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -12109,7 +12183,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-12T21:00:12.319Z"
+      "generatedAt": "2026-12-12T22:55:33.140Z"
     },
     "docs/technical/validation/readme-preview/en-mobile-dark-top.jpg": {
       "path": "docs/technical/validation/readme-preview/en-mobile-dark-top.jpg",
@@ -12120,20 +12194,20 @@
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "62200376365b000f28a8758052e04920191135a54285ac6dbb13a1938b299e7f"
+          "sha256": "5692fc4ff5160a7c66d17158f2a7001d4f62cd61265395be122e884a6cbdbf07"
         },
         {
           "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
         },
         {
           "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -12147,31 +12221,31 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-12T21:00:12.642Z"
+      "generatedAt": "2026-12-12T22:55:33.569Z"
     },
     "docs/technical/validation/readme-preview/en-mobile-light-results.jpg": {
       "path": "docs/technical/validation/readme-preview/en-mobile-light-results.jpg",
       "format": "jpeg",
-      "bytes": 107346,
-      "sha256": "d1cf562a3c28fdce9a61581c333d5d08fe46db0812b4c6d68b30b53ded359954",
+      "bytes": 109834,
+      "sha256": "8886bd63c56b2dbe8f7c3fadbcdb4af11af1e72555dd656defb91c7433040d46",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "62200376365b000f28a8758052e04920191135a54285ac6dbb13a1938b299e7f"
+          "sha256": "5692fc4ff5160a7c66d17158f2a7001d4f62cd61265395be122e884a6cbdbf07"
         },
         {
           "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
         },
         {
           "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -12185,31 +12259,31 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-12T21:00:12.587Z"
+      "generatedAt": "2026-12-12T22:55:33.512Z"
     },
     "docs/technical/validation/readme-preview/en-mobile-light-simulation.jpg": {
       "path": "docs/technical/validation/readme-preview/en-mobile-light-simulation.jpg",
       "format": "jpeg",
-      "bytes": 93264,
-      "sha256": "1c916b1eb35164f78ed3e324a75dd38709aa2dd27ec0257bfddccb1b20b33fa0",
+      "bytes": 92786,
+      "sha256": "02543fa9330beed10ec3c50df413402cd0270d692476cbfac9e617989148ead9",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "62200376365b000f28a8758052e04920191135a54285ac6dbb13a1938b299e7f"
+          "sha256": "5692fc4ff5160a7c66d17158f2a7001d4f62cd61265395be122e884a6cbdbf07"
         },
         {
           "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
         },
         {
           "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -12223,7 +12297,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-12T21:00:12.534Z"
+      "generatedAt": "2026-12-12T22:55:33.452Z"
     },
     "docs/technical/validation/readme-preview/en-mobile-light-top.jpg": {
       "path": "docs/technical/validation/readme-preview/en-mobile-light-top.jpg",
@@ -12234,20 +12308,20 @@
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "62200376365b000f28a8758052e04920191135a54285ac6dbb13a1938b299e7f"
+          "sha256": "5692fc4ff5160a7c66d17158f2a7001d4f62cd61265395be122e884a6cbdbf07"
         },
         {
           "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
         },
         {
           "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -12261,7 +12335,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-12T21:00:12.484Z"
+      "generatedAt": "2026-12-12T22:55:33.392Z"
     },
     "docs/technical/validation/readme-preview/es-desktop-dark-top.jpg": {
       "path": "docs/technical/validation/readme-preview/es-desktop-dark-top.jpg",
@@ -12272,20 +12346,20 @@
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "62200376365b000f28a8758052e04920191135a54285ac6dbb13a1938b299e7f"
+          "sha256": "5692fc4ff5160a7c66d17158f2a7001d4f62cd61265395be122e884a6cbdbf07"
         },
         {
           "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
         },
         {
           "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -12299,7 +12373,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-12T21:00:12.759Z"
+      "generatedAt": "2026-12-12T22:55:33.699Z"
     },
     "docs/technical/validation/readme-preview/es-desktop-light-top.jpg": {
       "path": "docs/technical/validation/readme-preview/es-desktop-light-top.jpg",
@@ -12310,20 +12384,20 @@
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "62200376365b000f28a8758052e04920191135a54285ac6dbb13a1938b299e7f"
+          "sha256": "5692fc4ff5160a7c66d17158f2a7001d4f62cd61265395be122e884a6cbdbf07"
         },
         {
           "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
         },
         {
           "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -12337,31 +12411,31 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-12T21:00:12.704Z"
+      "generatedAt": "2026-12-12T22:55:33.636Z"
     },
     "docs/technical/validation/readme-preview/es-mobile-dark-results.jpg": {
       "path": "docs/technical/validation/readme-preview/es-mobile-dark-results.jpg",
       "format": "jpeg",
-      "bytes": 118492,
-      "sha256": "7558999f33f9e3b74a0d4bae05d8e594de2f7df4dde10dd1c3399e33ba0329f6",
+      "bytes": 122200,
+      "sha256": "f1f386bf2e6c16d59e8ab5bfd8f72c7804ec0a7510d46aaf3bf90fe5849190d0",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "62200376365b000f28a8758052e04920191135a54285ac6dbb13a1938b299e7f"
+          "sha256": "5692fc4ff5160a7c66d17158f2a7001d4f62cd61265395be122e884a6cbdbf07"
         },
         {
           "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
         },
         {
           "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -12375,31 +12449,31 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-12T21:00:12.986Z"
+      "generatedAt": "2026-12-12T22:55:33.930Z"
     },
     "docs/technical/validation/readme-preview/es-mobile-dark-simulation.jpg": {
       "path": "docs/technical/validation/readme-preview/es-mobile-dark-simulation.jpg",
       "format": "jpeg",
-      "bytes": 99103,
-      "sha256": "1326648188998b83a53fcdc6903ddbce9c7b33e8f3fd8db0d21a7867838d1616",
+      "bytes": 101352,
+      "sha256": "675c8a4bf7f7cbd0e897c33452a35b77f36bfbbc45b864e8b3f2e4e7137516d9",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "62200376365b000f28a8758052e04920191135a54285ac6dbb13a1938b299e7f"
+          "sha256": "5692fc4ff5160a7c66d17158f2a7001d4f62cd61265395be122e884a6cbdbf07"
         },
         {
           "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
         },
         {
           "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -12413,7 +12487,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-12T21:00:12.932Z"
+      "generatedAt": "2026-12-12T22:55:33.872Z"
     },
     "docs/technical/validation/readme-preview/es-mobile-dark-top.jpg": {
       "path": "docs/technical/validation/readme-preview/es-mobile-dark-top.jpg",
@@ -12424,20 +12498,20 @@
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "62200376365b000f28a8758052e04920191135a54285ac6dbb13a1938b299e7f"
+          "sha256": "5692fc4ff5160a7c66d17158f2a7001d4f62cd61265395be122e884a6cbdbf07"
         },
         {
           "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
         },
         {
           "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -12451,7 +12525,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-12T21:00:12.878Z"
+      "generatedAt": "2026-12-12T22:55:33.813Z"
     },
     "docs/technical/validation/readme-preview/es-mobile-light-top.jpg": {
       "path": "docs/technical/validation/readme-preview/es-mobile-light-top.jpg",
@@ -12462,20 +12536,20 @@
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "62200376365b000f28a8758052e04920191135a54285ac6dbb13a1938b299e7f"
+          "sha256": "5692fc4ff5160a7c66d17158f2a7001d4f62cd61265395be122e884a6cbdbf07"
         },
         {
           "path": "README.md",
-          "sha256": "192851eae60ffc6e423a60abb7509ff6534cdb64919b8347ebf0a70c7fbac95a"
+          "sha256": "b98765a90d93fa171e7633e33f149ed885769eea683744a5cd9668734b3c27ef"
         },
         {
           "path": "README.es.md",
-          "sha256": "81497e84fb31d2b0aa44e341afefe9c1b1a6ce3a9ea2d05fa9a48a26442af461"
+          "sha256": "5ec8badc39848d007548dbd6ad98e4624807761ce23bc1a3a2fcf11ec8c19a63"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -12489,13 +12563,13 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-12T21:00:12.814Z"
+      "generatedAt": "2026-12-12T22:55:33.754Z"
     },
     "docs/technical/validation/references.json": {
       "path": "docs/technical/validation/references.json",
       "format": "json",
       "bytes": 213,
-      "sha256": "98ff00500ab09c9b78e4e265f6afb4fe1795311e87f0bb0f89020005ce4d6d6d",
+      "sha256": "d6f53ffad1b62bd766b34338a76f81f34704d9c5451f4d834170c427d040a534",
       "reproducibility": "geometric",
       "sources": [
         {
@@ -12509,14 +12583,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "9a9955794bbba8c39a6211573b2871e65cdee8f6",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/references.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T21:05:12.596Z"
+      "generatedAt": "2026-12-12T23:24:32.780Z"
     },
     "docs/technical/validation/robot/VAL-ROB-001.pdf": {
       "path": "docs/technical/validation/robot/VAL-ROB-001.pdf",
@@ -13491,7 +13565,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts T4-008",
       "tools": {
@@ -13506,7 +13580,7 @@
         "blocked": 92692,
         "inflation": 0.4268
       },
-      "generatedAt": "2026-12-12T20:50:39.589Z"
+      "generatedAt": "2026-12-12T23:15:24.107Z"
     },
     "docs/technical/validation/t4/grid_passenger_facturacion.png": {
       "path": "docs/technical/validation/t4/grid_passenger_facturacion.png",
@@ -13558,7 +13632,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts T4-008",
       "tools": {
@@ -13573,7 +13647,7 @@
         "blocked": 92926,
         "inflation": 0.4268
       },
-      "generatedAt": "2026-12-12T20:50:39.874Z"
+      "generatedAt": "2026-12-12T23:15:24.371Z"
     },
     "docs/technical/validation/t4/grid_robot_ab.png": {
       "path": "docs/technical/validation/t4/grid_robot_ab.png",
@@ -13625,7 +13699,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts T4-008",
       "tools": {
@@ -13640,7 +13714,7 @@
         "blocked": 94308,
         "inflation": 0.6018
       },
-      "generatedAt": "2026-12-12T20:50:39.033Z"
+      "generatedAt": "2026-12-12T23:15:23.576Z"
     },
     "docs/technical/validation/t4/grid_robot_facturacion.png": {
       "path": "docs/technical/validation/t4/grid_robot_facturacion.png",
@@ -13692,7 +13766,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5d02ab8cedb96e9f9e76da7324f2c3f30b81ba59",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts T4-008",
       "tools": {
@@ -13707,7 +13781,7 @@
         "blocked": 94644,
         "inflation": 0.6018
       },
-      "generatedAt": "2026-12-12T20:50:39.301Z"
+      "generatedAt": "2026-12-12T23:15:23.872Z"
     },
     "docs/technical/validation/t4/integrity-regression.json": {
       "path": "docs/technical/validation/t4/integrity-regression.json",

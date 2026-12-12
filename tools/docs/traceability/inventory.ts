@@ -59,7 +59,7 @@ export function planItems(): InventoryItem[] {
 export function checkinItems(): InventoryItem[] {
   const ck = loadCheckin(); const out: InventoryItem[] = [];
   const faces = new Map<string, number>(); for (const d of ck.desks) faces.set(`${d.islandRef}-${d.face}`, (faces.get(`${d.islandRef}-${d.face}`) ?? 0) + 1);
-  for (const [k, n] of faces) out.push({ id: `CK.desks.${k}`, element: `Front of ${n} counters, portal and number strip (island ${k})`, layer: 'furniture', scenario: 'facturacion', file: PATHS.checkinScene, needle: 'function DeskFace', phase: 'C' });
+  for (const [k, n] of faces) out.push({ id: `CK.desks.${k}`, element: `Front of ${n} counters, gantry and number strip (island ${k})`, layer: 'furniture', scenario: 'facturacion', file: PATHS.checkinScene, needle: 'function DeskFace', phase: 'C' });
   for (const b of ck.blocks) out.push({ id: `CK.block.${b.id}`, element: `Raised sign and belts of block ${b.range.first}–${b.range.last}`, layer: 'furniture', scenario: 'facturacion', file: PATHS.checkinScene, needle: 'function BlockSignage', phase: 'C' });
   out.push({ id: 'CK.board', element: 'Departures / check-in board (FIDS) at the mouth of AC-2', layer: 'furniture', scenario: 'facturacion', file: PATHS.checkinScene, needle: 'function Board', phase: 'C' });
   out.push({ id: 'CK.kiosks', element: `Self check-in kiosks (${ck.kiosks.length})`, layer: 'furniture', scenario: 'facturacion', file: PATHS.terminal, needle: 'function SelfServiceKiosks', phase: 'C' });
@@ -87,10 +87,10 @@ export function sceneItems(): InventoryItem[] {
     i('T4.scene.fallbackSign', 'Sign «Facturación · Check-in · Mostradores A · B · C» (Check-in · Counters A · B · C)', "'Mostradores A · B · C'", 'ab'),
     i('T4.scene.lights', 'Lighting: hemispheric, three directional and ambient (no shadows)', '<hemisphereLight', 'both', 'light'),
     i('PAX.avatar', 'Passenger avatar (capsule, head, nose) in the observation and researcher views', 'export function PassengerAvatar', 'both', 'passenger', PATHS.actors),
-    i('UI.kiosk', 'HTML panel of the robot screen (what is pressed)', 'function Kiosk', 'both', 'html-interface', 'src/apps/passenger/PassengerApp.tsx'),
+    i('UI.kiosk', 'HTML panel of the robot screen (what can be pressed)', 'function Kiosk', 'both', 'html-interface', 'src/apps/passenger/PassengerApp.tsx'),
     i('UI.taskCard', 'Task card / boarding pass (modal dialog)', 'function TaskCard', 'both', 'html-interface', 'src/apps/passenger/PassengerApp.tsx'),
     i('UI.disclaimer', 'Strip «Prototipo académico · escenario hipotético…» (Academic prototype · hypothetical scenario…)', 'Prototipo académico', 'both', 'html-interface', 'src/apps/passenger/PassengerApp.tsx'),
-    i('UI.controls', 'Controls help, «Observar al robot» (Watch the robot), single-key shortcuts', 'controls-help', 'both', 'html-interface', 'src/apps/passenger/PassengerApp.tsx'),
+    i('UI.controls', 'Controls help, «Observar al robot» ("Observe the robot"), single-key shortcuts', 'controls-help', 'both', 'html-interface', 'src/apps/passenger/PassengerApp.tsx'),
     i('UI.researcher', 'Researcher view (isometric, 2D map, state, events, export)', 'export function ResearcherApp', 'both', 'html-interface', 'src/apps/researcher/ResearcherApp.tsx'),
     i('UI.operator', 'C09 operator view (Wizard of Oz)', 'export function OperatorApp', 'ab', 'html-interface', 'src/apps/operator/OperatorApp.tsx'), // D6: C09 only runs on the A/B mission (wizardConfigProblem)
     i('UI.replay', 'Session replayer', 'export function ReplayApp', 'both', 'html-interface', 'src/apps/replay/ReplayApp.tsx'),

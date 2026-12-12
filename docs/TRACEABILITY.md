@@ -19,7 +19,7 @@ Rule (Context §1): **every function of the simulator must serve a specific tech
 | C03 · 04 | Standards inspection | Keyboard path and visible focus in selection, confirmation and recovery; icons with text; states not dependent on color | R10 | F2-8 (keyboard operation of the kiosk already in F1-4) | 2 |
 | C04 · 07 | Interview | Separate researcher view; open the timestamp that prompts the question; JSON export | R3, R5, R9 | M-11, F1-9, F2-4 | **1** (export) / 2 (jump to mark) |
 | C05 · 09 | Questionnaires (SUS) | Session/participant ID and condition to link an external questionnaire | R2, R11, R13 | F1-8 | **1** |
-| C06 · 11 | Performance test | **Phase 1:** complete A/B mission; time on task, errors and help requests; four outcomes; summary recomputable from the export. **Phase 3:** operator latency and mistakes, only once the Wizard of Oz mode exists | R1–R5, R7, R14 | Phase 1: M-11, M-12, M-13, F1-9, F1-10 · Phase 3: F3-2 | **1** (measures) / 3 (operator latency) |
+| C06 · 11 | Performance test | **Phase 1:** complete A/B mission; time on task, errors and help given (marked by the moderator); four outcomes; summary recomputable from the export. **Phase 3:** operator latency and mistakes, only once the Wizard of Oz mode exists | R1–R5, R7, R14 | Phase 1: M-11, M-12, M-13, F1-9, F1-10 · Phase 3: F3-2 | **1** (measures) / 3 (operator latency) |
 | C07 · 12 | Think-aloud | Touch/click mission with voice command disabled by configuration; timestamped observer notes | R2, R9 | F2-5 | 2 |
 | C08 · 13 | Co-discovery | One device; "identified controller" field in the session; pause and resume of guiding | R2, R9 | F2-6 | 2 |
 | C09 · 14 | Wizard of Oz | Separate operator view; closed responses; start/end-of-turn mark; log of input, decision and presented response; "simulated voice" label | R6, R12 | F3-1…F3-3 | 3 |
@@ -51,7 +51,7 @@ Rule (Context §1): **every function of the simulator must serve a specific tech
 | Robot patrol mode | "can wait" | Remains in the state catalog as a documented state (S-01, S-10) but is not implemented until Phase 4. *Note D (2026-12-12): the catalog of the final version (`docs/STATE_CATALOGUE.md`, 32 states) does not include patrol, and the code does not have that state. Patrol appears only as a function of the real robot, in the sources this row cites* |
 | Speech recognition / LLM | out of scope (R12) | Not implemented; voice = WoZ operator (C09) |
 | Dynamic crowd | "can wait" | Static extras per crowding level (R2) in Phase 2; separate load test |
-| Second floor | "can wait" | No |
+| An additional floor | "can wait" | No |
 
 ## 4. Academic sources ↔ technical sources (same work, two registers)
 | Academic ID (Excel) | Technical ID (SOURCE_REGISTER) | Note |

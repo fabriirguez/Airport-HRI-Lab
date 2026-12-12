@@ -84,7 +84,7 @@ ${dimTable}
 - **Pillars.** The model has a single row of 5 Y-shaped trees every 36 m, as they are **drawn** in T-12 (D-021). T-13 describes a structural grid of 9 × 18 m and struts every 18 m in the longitudinal direction; the model does not claim the real number of supports.
 - **Roof.** The surface varies only with x (wave of ${m2(ROOF_AMPLITUDE)} m around ${m2(ROOF_BASE)} m, period 18 m). T-13 describes gull-wing roof beams with a 72 m span every 9 m. The model is a procedural finish (D-029), not a reconstruction of the roof.
 - **Facade.** Mullions every ≈ 3 m (\`Math.round(w / 3)\` per pane); T-13 gives a facade module of 9 m. The height of each pane is that of the roof at its west end − 1 m (T4-OBS-2).
-- **Pillar colour.** It changes from yellow to orange with x within the sector (\`COLUMN_FROM\` → \`COLUMN_TO\`); it is a visual device of the model, not a measurement of the real gradient.
+- **Pillar color.** It changes from yellow to orange with x within the sector (\`COLUMN_FROM\` → \`COLUMN_TO\`); it is a visual device of the model, not a measurement of the real gradient.
 - **Clearances.** The island width (14.00) and the south clearance (9.50) fall outside the range by scales and inside the range with reading: the width was rounded and the south clearance was adjusted so that the depth adds up to 57 m (D-021). Full comparison in sheet [T4-010](sheets/T4-010.pdf).
 `);
 record(`${D}/DIMENSIONS.md`, { format: 'markdown', reproducibility: 'geometric', command: cmd, sources: [JSONOUT, 'tools/docs/t4/docs-md.ts'] });
@@ -106,7 +106,7 @@ The mission uses the check-in furniture as an obstacle **only if the scenario de
 
 ## Grids
 
-Cell of ${m2(nav.params.cellSize)} m, ${sc('ab').robotGrid.cols} × ${sc('ab').robotGrid.rows} = ${nf(sc('ab').robotGrid.cells)} cells. A cell is blocked if its centre lies closer than the **inflation** to an obstacle or to the sector edge; inflation = footprint + clearance + half cell diagonal (${m3(sc('ab').robotGrid.discretisationMargin)} m).
+Cell of ${m2(nav.params.cellSize)} m, ${sc('ab').robotGrid.cols} × ${sc('ab').robotGrid.rows} = ${nf(sc('ab').robotGrid.cells)} cells. A cell is blocked if its center lies closer than the **inflation** to an obstacle or to the sector edge; inflation = footprint + clearance + half cell diagonal (${m3(sc('ab').robotGrid.discretisationMargin)} m).
 
 | Grid | Footprint + clearance (m) | Inflation (m) | Blocked A/B | Blocked check-in | Difference |
 |---|---|---|---|---|---|
@@ -117,7 +117,7 @@ The robot counts match the phase A audit (N-4 in [../validation/audit-verificati
 
 ## A* routes
 
-Robot: from its rest position (${m2(sc('ab').robotHome.x)}; ${m2(sc('ab').robotHome.y)}) to the stop of the wait zone of each destination. Passenger: from START-1 (${m2(sc('ab').start.x)}; ${m2(sc('ab').start.y)}) to the centre of the wait zone; it is a **reference route**, because in the session the passenger is moved by the participant. 8-neighbour A* with line-of-sight smoothing (\`findPath\`).
+Robot: from its rest position (${m2(sc('ab').robotHome.x)}; ${m2(sc('ab').robotHome.y)}) to the stop of the wait zone of each destination. Passenger: from START-1 (${m2(sc('ab').start.x)}; ${m2(sc('ab').start.y)}) to the center of the wait zone; it is a **reference route**, because in the session the passenger is moved by the participant. 8-neighbor A* with line-of-sight smoothing (\`findPath\`).
 
 | Scenario | Destination (screen) | Type | Place it guides to | Robot stop | Robot (m) | Passenger (m) | Expanded nodes |
 |---|---|---|---|---|---|---|---|
@@ -146,11 +146,11 @@ The delivered version (\`final-2026-12-11\`, \`7976663\`) **is not modified**. T
 | T4-OBS-1 | The arms of the end pillars **extend outside the sector**: they are computed at ±3.6 m from the axis although PY-1 and PY-5 are 0.6 m from the sector boundaries (x = 0 and x = 144) | PY-1 reaches x = ${m2(py1.min.x)} m and PY-5 x = ${m2(py5.max.x)} m (sector 0–144). The east arm of PY-5 ends at a height of ${m2(armE5.max.y)} m, outside the roof | ${code(T, 'const arms = useMemo')} | In the exterior overview the end of the PY-5 arm sticks out next to the roof edge ([render](../renders/webgl/t4_ab_overview.jpg)); it is not noticeable inside | Limit the arms to the sector, or crop the sector with the end pillars outside it |
 | T4-OBS-2 | Each facade pane has a **constant height** (roof at its west end − 1 m) while the roof undulates above it | Distance from the top edge of the glass to the roof: ${glassGaps.map((g) => `${g.id} ${m2(g.min)} to ${m2(g.max)} m`).join('; ')} (negative: the glass rises above the roof surface) | ${code(T, "case 'glass': return <Glass")} | Gaps and overlaps between glass and roof in the south elevation ([T4-005](sheets/T4-005.pdf)) | Trim the top edge of each pane with the roof function |
 | T4-OBS-3 | The raised block sign appears **blank**: its two textured faces lie inside the frame box | ${signs.map((s) => `${s.id}: faces at z = ${m3(s.plane.min.z)} and ${m3(s.twin.min.z)}; frame from z ${m3(s.frame.min.z)} to ${m3(s.frame.max.z)}`).join('; ')} | ${code(CK, 'boxGeometry args={[w + 0.08, h + 0.08, 0.04]}')} | Only the dark frame is visible, in WebGL and in Cycles ([T4-007](sheets/T4-007.pdf)). The destination signage is still present on the departures board and on the number strips | Move the faces ±0.021 m away from the frame plane, or reduce the frame thickness |
-| T4-OBS-4 | The passenger avatar **does not touch the floor**: the capsule (radius 0.22, length 1.10) is centred at 0.85 m | Lowest point of the capsule at ${m3(av[0]!.min.y)} m; head up to ${m3(av[1]!.max.y)} m | ${code('src/scene/Actors.tsx', 'capsuleGeometry args={[0.22, 1.1, 6, 12]}')} | Only in the observation and researcher views (the passenger view is first-person) | Centre the capsule at 0.77 m |
+| T4-OBS-4 | The passenger avatar **does not touch the floor**: the capsule (radius 0.22, length 1.10) is centered at 0.85 m | Lowest point of the capsule at ${m3(av[0]!.min.y)} m; head up to ${m3(av[1]!.max.y)} m | ${code('src/scene/Actors.tsx', 'capsuleGeometry args={[0.22, 1.1, 6, 12]}')} | Only in the observation and researcher views (the passenger view is first-person) | Center the capsule at 0.77 m |
 
 Note on T4-OBS-3 for the academic report, the presentation and the check-in captures: [T4-OBS-3_NOTA.md](T4-OBS-3_NOTA.md).
 
-Other modelling differences, which are not defects, are in [DIMENSIONS.md](DIMENSIONS.md) §"Known differences".
+Other modeling differences, which are not defects, are in [DIMENSIONS.md](DIMENSIONS.md) §"Known differences".
 `);
 record(`${D}/OBSERVATIONS.md`, { format: 'markdown', reproducibility: 'geometric', command: cmd, sources: ['docs/technical/models/t4/terminal_ab_geometry.glb', 'docs/technical/models/t4/terminal_facturacion_geometry.glb', 'docs/technical/models/t4/passenger_avatar.glb', T, CK, 'src/scene/Actors.tsx', 'tools/docs/t4/docs-md.ts'] });
 console.log(`DIMENSIONS.md (${dims.length} dimensions) · NAVIGATION.md · OBSERVATIONS.md`);

@@ -24,7 +24,7 @@ The `appVersion` label is readable but **does not identify the code**: each expo
 | Researcher view: status, positions, events, help, abandonment, restart, JSON and CSV export | `/?view=researcher` in another window | R3–R5, R9 |
 | Optional conditions: adaptive following (the robot waits if the passenger falls behind) and collisions (D-031) | `&following=adaptive`, `&collisions=on` | R2, R14 |
 | Build and configuration identity in each export; data dictionary (D-030) | automatic | R7, R5 |
-| Full keyboard walkthrough, shortcuts that can be disabled, scoped accessibility review (D-032) | automatic; `&shortcuts=off` | C03 |
+| Complete keyboard path, shortcuts that can be disabled, scoped accessibility review (D-032) | automatic; `&shortcuts=off` | C03 |
 | Catalogue of 32 states and inspection mode (D-032) | `/?view=inspect`, `&state=ST-07` | C01, R10 |
 | Wizard of Oz (C09): operator view in another window, closed script, mixed interaction (oral request, written response), separate operator record (D-033) | `/?mode=wizard` + `/?view=operator` | C09; R6, R12 |
 | Session player: loads an exported JSON, plays, pauses, jumps to an instant; fidelity declared per data item (D-034) | `/?view=replay` | C10; R8 |

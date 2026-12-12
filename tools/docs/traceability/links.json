@@ -76,7 +76,7 @@
       "docs/technical/robot/COMPONENTS.md",
       "docs/technical/validation/robot/comparison.json"
     ],
-    "limitation": "Informative; what is pressed is the HTML panel."
+    "limitation": "Informative; what can be pressed is the HTML panel."
   },
   "ROB-B.helpGrip": {
     "sheets": [

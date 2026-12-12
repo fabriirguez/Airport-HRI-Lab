@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-12.
 
-**Status:** submitted for review. Phase F (independent audit by Work and Fabricio) has not started, and neither has phase G (improved Blender models in the simulator).
+**Status:** submitted for review, then corrected in **E2** (§11), as Fabricio authorized after the Codex review of phase E. Phase F (independent audit by Work and Fabricio) has not started, and neither has phase G (improved Blender models in the simulator).
 
 **Branch and PR:** `docs/presentacion-ingenieria`, PR #21 as a draft, not merged. The repository stays private.
 
@@ -15,7 +15,7 @@
 | E.1 | Original identity: vector logo, palette, typography, cover with the real Compañero in T4, local badges, one style, light and dark themes; study of awesome-readme, readme-ai, readme.so and shields.io without a generic template | met | §2.2; [docs/assets/readme/](../assets/readme/README.md) |
 | E.2 | Best real images of phases B–D, traceable, without fictitious images, altered geometry or hidden defects | met | §2.3 (table of the selected resources) |
 | E.3 | `README.md` in English and `README.es.md` complete in Spanish, language selector, the 12 sections, metrics of documentation separated from HRI results, no invented capabilities | met | [README.md](../../README.md) · [README.es.md](../../README.es.md); §2.3 |
-| E.4 | Navigation to sheets, models, release, diagrams, interfaces, cases, validation, sources, decisions and limitations; `CITATION.cff` without an open license; visibility unchanged; reproduction restrictions respected | met; CFF validation by `cffconvert` not run (§6) | §2.4 |
+| E.4 | Navigation to sheets, models, release, diagrams, interfaces, cases, validation, sources, decisions and limitations; `CITATION.cff` without an open license; visibility unchanged; reproduction restrictions respected | met; `CITATION.cff` validated in E2 with cffconvert 2.0.0 against schema 1.2.0 (§11) | §2.4 |
 | E.5 | GitHub rendering, desktop and mobile, light and dark, links, correspondence of languages, images and captions, sizes, duplicates, figures, manifest | met (local rendering through the GitHub Markdown API; §6 states what was not seen on github.com) | §3; [readme-check.json](../technical/validation/readme-check.json), [readme-preview.json](../technical/validation/readme-preview.json) |
 | E.6 | Report with commits, resources, design decisions, verifications and screenshots; stop before F | met | this report; §9 |
 | E-lang | Repository in English except what is frozen; Spanish originals kept; Spanish README kept; sheets regenerated in English (Fabricio, 2026-12-12) | met | §2.1; D-035 |
@@ -26,17 +26,17 @@
 
 Fabricio asked, during the phase, for the whole repository to be in English. The scope Fabricio approved was everything except what is frozen, with the originals kept and the sheets regenerated; `README.es.md` stays as the Spanish entry point.
 
-- **Originals kept:** the 74 Markdown documents written in Spanish were copied verbatim to [`docs/history/es/`](../history/README.md) before being translated (`tools/docs/i18n/preserve-es.ts`). The copies are not edited and the link check skips them.
+- **Originals kept:** the 74 Markdown documents written in Spanish were copied verbatim to [`docs/history/es/`](../history/README.md) before being translated (`tools/docs/i18n/preserve-es.ts`). The copies are not edited and the link check skips them. *E2 (C-7):* the copy of the phase D report carried 14 lines written in Spanish during phase E; it is now the exact text of `b98294b`, those lines are kept in an addendum, and `tools/docs/i18n/check-originals.ts` checks the 74 copies against `b98294b`.
 - **Translation:** the documents were translated in place by parallel agents with a common brief (`tools/docs/i18n/TRANSLATION_BRIEF.md`: structure, links, inline code, IDs and figures unchanged; UI strings of the simulator kept in «…» with an English gloss; a fixed glossary). `tools/docs/i18n/check-translation.ts` compares every translation with its original: headings per level, table rows, list items, code blocks, link and image targets, inline code, numbers and Spanish residue. Result: **74/74 without structural failures**. Nine deliberate differences, of six kinds, are listed with their reason in the checker (`EXCEPTIONS`): the convention line of `CLAUDE.md`, the ARQ-02 labels quoted by `ARCHITECTURE.md`, the reference strings kept verbatim in the source register export, the Spanish screen texts of `robot/STATES.md`, the sections appended in phase E (D-035, validation outputs) and the three documents rewritten in phase E (README, README assets, results).
 - **Anchors:** the slugs of the translated headings changed, so 39 links were remapped by pairing each heading of the original with the heading at the same position of its translation (`tools/docs/i18n/remap-anchors.ts`; 0 stale, 0 unresolved).
 - **Diagrams:** the 13 architecture diagrams and the robot's functional diagram were translated, and the architecture verifier, the audit verifier and the regressions were updated to the English wording in the same step. Their verdicts did not change: the same checks pass (186/186 before the two README checks of §2.3, 188/188 after) and the regressions fail on the same checks. In ARQ-08 the phrase «1,0 m/s² por segundo» became «1.0 m/s in each second (1.0 m/s²)», which corrects the unit.
-- **Tools:** the user-facing text of `tools/docs` (sheet title blocks and notes, generated documents, validation messages and JSON notes, manifest descriptions) is English, with decimal points. Spelling is American (a pass over prose, comments and string literals; identifiers such as `discretisationMargin` and data keys such as `centre` and `metres` are unchanged).
+- **Tools:** the user-facing text of `tools/docs` (sheet title blocks and notes, generated documents, validation messages and JSON notes, manifest descriptions) is English, with decimal points. Spelling is American (a pass over prose, comments and string literals; identifiers such as `discretisationMargin` and data keys such as `centre` and `metres` are unchanged). *E2:* the pass had missed the multi-line template literals of `tools/docs/t4/docs-md.ts` and had changed three literal quotations of English sources; both are corrected (T-08, T-09 of the [E2 matrix](DOCS_PHASE_E2_FINDINGS.md)).
 - **Regenerated in English:** the robot sheets ROB-001…ROB-010 and VAL-ROB-001, the terminal sheets T4-001…T4-011, the template TPL-000, the ROB-002 DXF, the 14 Mermaid SVGs, the generated documents of robot and T4, the coverage matrix, the validation JSON, and the floor-plan figures (plan, routes, comparison). Their PNG previews are now rasterized from the SVG by a recorded step (`floorplan-previews.ts --write`); until now they came from an unrecorded step outside the repository. Geometry and every number of the floor-plan figures were checked to be identical to the Spanish versions.
 - **What stays in Spanish, and why** (D-035):
   - the frozen simulator and what it produces: user interface, data labels, `docs/STATE_CATALOGUE.md`, `docs/samples/`, `bench/results/`, screenshots;
   - the Excel source register, titles of works and literal quotations;
   - internal names in binary models that were not rebuilt: the collections, cameras and lights of `companero.blend` and of the T4 `.blend` of the private release. The Blender scripts keep those names, so each script still matches its file;
-  - three JSON outputs of the browser generators had Spanish descriptive fields. Those generators also rewrite GLBs, renders and the release staging, and open a visible Chrome window, so they were not re-run. `tools/docs/i18n/retext-json.ts` rewrote only those fields with the generator's current English text, and checked that every other field is unchanged;
+  - three JSON outputs of the browser generators had Spanish descriptive fields. Those generators also rewrite GLBs, renders and the release staging, and open a visible Chrome window, so they were not re-run. `tools/docs/i18n/retext-json.ts` rewrote only those fields with the generator's current English text, and checked that every other field is unchanged. *E2 (C-4):* that check compared the fields with a copy of themselves; it now compares them with `git show b98294b:<path>`, and they are equal;
   - `tools/floorplan/compile.ts`, `tools/bench` and `tools/catalogue`, which write frozen data or simulator outputs;
   - the **proposal C** figure and its compiled JSON (D-021, 2026-12-02): regenerating them would change their routes, not only their language (§6, finding E-F1).
 - **Sheets:** they keep their revision letter and date, because the translation changes language, not content. The Spanish sheets are those of `b98294b`. This was checked on the 23 sheets against `b98294b`, removing the `<text>` elements and comparing the rest:
@@ -58,10 +58,10 @@ All generated by `tools/docs/readme/identity.ts`; nothing drawn by hand and noth
 
 ### 2.3 READMEs (E.2, E.3)
 
-`README.md` (English) and `README.es.md` (Spanish) have the same 12 parts: hero (logo, language selector, badges, cover), overview, live simulation, architectural engineering, robot engineering, software architecture, HRI methodology, experimental results, getting started, technical documentation, limitations, citation and references. The detailed run instructions of the previous README moved to [docs/USAGE.md](../USAGE.md), translated, with the current test count.
+`README.md` (English) and `README.es.md` (Spanish) have the same 12 parts: hero (logo, language selector, badges, cover), overview, live simulation, architectural engineering, robot engineering, software architecture, HRI methodology, verification results («experimental results» until E2), getting started, technical documentation, limitations, citation and references. The detailed run instructions of the previous README moved to [docs/USAGE.md](../USAGE.md), translated, with the current test count.
 
 - **No invented capabilities:** each sentence comes from a document of the repository (source register, robot specification, traceability, limitations, validation reports). The Incheon robot is described only by its documented functions, with S-02 and S-03.
-- **Results separated:** «Experimental results» opens with an alert stating that no study with human participants is reported, and that `docs/samples/` holds automated sessions. Then come the engineering checks, each with what it measures and what it does not. The filtered figures (robot lines without flat parts seen edge-on, solid obstacles of the floor plan) are named as filtered, with the unfiltered figure next to them. The end-to-end tests are called automated tests, not users.
+- **Results separated:** «Verification results» («Experimental results» until E2) opens with an alert stating that no study with human participants is reported, and that `docs/samples/` holds automated sessions. Then come the engineering checks, each with what it measures and what it does not. The filtered figures (robot lines without flat parts seen edge-on, solid obstacles of the floor plan) are named as filtered, with the unfiltered figure next to them; since E2 they also say that the criterion was reformulated in phase C after the first results, which were below the threshold. The end-to-end tests are called automated tests, not users.
 - **Software architecture:** the README embeds ARQ-01 as Mermaid code, so GitHub draws it in the reader's theme. `embed-architecture.ts` fills it from the `.mmd`, and the verifier checks it byte for byte (new check M-6, one per README: 188 checks).
 
 Resources selected (all real, reused at their original path, no copies):
@@ -77,13 +77,13 @@ Resources selected (all real, reused at their original path, no copies):
 ### 2.4 Navigation and citation (E.4)
 
 - **Documentation table** in both READMEs: rules and scope; robot facts against assumptions; robot sheets, models and renders; the 11 terminal sheets, floor plans and the private release `docs-t4-models-c1`; architecture, diagrams and interfaces; data; cases C01–C10 and requirements; validation and coverage; sources and decisions; phase reports; limitations; identity; Spanish originals. All the links are relative except the release.
-- **`CITATION.cff`** (CFF 1.2.0): author Fabricio Andree Rodriguez Laura, affiliation «UCJC · Ingeniería en Robótica e IA», version `final-2026-12-11`, commit and date of the tag, course «Robótica de Servicio» in the abstract. There is no `license` field: CFF only accepts SPDX identifiers, and there is no open license. The message says «All rights reserved». The README gives the same citation.
+- **`CITATION.cff`** (CFF 1.2.0): author Fabricio Andree Rodriguez Laura, affiliation «UCJC · Ingeniería en Robótica e IA», version `final-2026-12-11`, commit and date of the tag, course «Robótica de Servicio» in the abstract. There is no `license` field: CFF only accepts SPDX identifiers, and there is no open license. The message says «All rights reserved». The README gives the same citation; since E2 it is built from the file's metadata, ends with its `repository-code`, and `check-readme.ts` checks it (C-1).
 - **Restrictions:** the README states that the Aena drawings and the press photographs are private references (`assets/reference-private/` is not published) and that the drawings are own work. T-12 is cited only as the source of measured proportions.
 - **Results page:** the phase A placeholder [docs/technical/results/README.md](../technical/results/README.md) is now the citable summary of results, with commit, environment and protocol.
 
 ## 3. Tests run
 
-All run on the final state of the branch (`9a99557` plus this report), in dependency order: generators first, then determinism, then the checks.
+All run on the final state of the branch at the end of phase E (`9a99557` plus this report), in dependency order: generators first, then determinism, then the checks. The run of E2 is in §11.3.
 
 | Check | Command | Result |
 |---|---|---|
@@ -123,7 +123,7 @@ The proposals of phase D on D-001…D-012, D-015, D-030, D-032, D-033 and R9 rem
 ## 6. Findings and what was not verified
 
 - **E-F1 · Proposal C (for phase F):** `docs/floorplans/comparison/t4-p2-proposal-C.compiled.json` (2026-12-02) records robot routes of 35.51 m to A and 35.6 m to B. The final code gives 35.87 m and 35.95 m for the same `ckbTop` = 43 (passenger: 38.01 → 38.37 m and 38.08 → 38.43 m). The file was produced by an earlier navigation and was kept as recorded; its figure stays in Spanish.
-- **CITATION.cff not validated by a tool:** installing `cffconvert` in a temporary environment was not allowed in this session. The file was checked by hand against CFF 1.2.0 (required keys `cff-version`, `message`, `title`, `authors`; date format; no SPDX license). GitHub's own parser, which shows «Cite this repository», is the next check.
+- **CITATION.cff not validated by a tool** *(resolved in E2: cffconvert 2.0.0 in an isolated environment, «Citation metadata are valid according to schema version 1.2.0»)*: installing `cffconvert` in a temporary environment was not allowed in this session. The file was checked by hand against CFF 1.2.0 (required keys `cff-version`, `message`, `title`, `authors`; date format; no SPDX license). GitHub's own parser, which shows «Cite this repository», is the next check.
 - **GitHub rendering:** the READMEs were rendered with GitHub's Markdown API and github-markdown-css 5.8.1 in Chrome, in light and dark, at 1280 and 390 px. Mermaid was drawn locally with mermaid 12.4.1, because GitHub draws it in its own viewer. After the push, GitHub's own server rendering of both files on the branch was fetched (`gh api repos/fabriirguez/Airport-HRI-Lab/readme?ref=docs/presentacion-ingenieria` and `…/contents/README.es.md?ref=…`, `Accept: application/vnd.github.html`). Both have 22 images, the `<source>` of the dark logo, the «Important» alert, the Mermaid block and 6 tables. All 11 entries of each table of contents point to an existing heading anchor, including the accented Spanish ones. What was not seen is the page of github.com in a browser with a session: the Mermaid viewer, «Cite this repository» and the mobile app.
 - **From phase D, for phase F:** Codex could not run the full T4 comparison (`t4-compare.ts`) in its read-only sandbox; an independent run is part of F (DOCS_PHASE_D_REPORT §8.5).
 - **The private release** is unchanged: its notes on GitHub are still in Spanish, as instructed in D6 (the release is not modified without need).
@@ -165,14 +165,14 @@ Rendered by `tools/docs/readme/preview.ts` (all in [docs/technical/validation/re
   <tr>
     <td width="25%"><img src="../technical/validation/readme-preview/en-mobile-light-top.jpg" alt="README.md on a phone, light theme, first screen" width="100%"><br><sub>EN · mobile · light</sub></td>
     <td width="25%"><img src="../technical/validation/readme-preview/en-mobile-light-simulation.jpg" alt="README.md on a phone, light theme, live simulation section" width="100%"><br><sub>EN · mobile · simulation</sub></td>
-    <td width="25%"><img src="../technical/validation/readme-preview/en-mobile-light-results.jpg" alt="README.md on a phone, light theme, experimental results section" width="100%"><br><sub>EN · mobile · results</sub></td>
+    <td width="25%"><img src="../technical/validation/readme-preview/en-mobile-light-results.jpg" alt="README.md on a phone, light theme, verification results section" width="100%"><br><sub>EN · mobile · results</sub></td>
     <td width="25%"><img src="../technical/validation/readme-preview/en-mobile-dark-top.jpg" alt="README.md on a phone, dark theme, first screen" width="100%"><br><sub>EN · mobile · dark</sub></td>
   </tr>
   <tr>
     <td><img src="../technical/validation/readme-preview/es-mobile-light-top.jpg" alt="README.es.md on a phone, light theme, first screen" width="100%"><br><sub>ES · mobile · light</sub></td>
     <td><img src="../technical/validation/readme-preview/es-mobile-dark-top.jpg" alt="README.es.md on a phone, dark theme, first screen" width="100%"><br><sub>ES · mobile · dark</sub></td>
     <td><img src="../technical/validation/readme-preview/es-mobile-dark-simulation.jpg" alt="README.es.md on a phone, dark theme, live simulation section" width="100%"><br><sub>ES · mobile · simulation</sub></td>
-    <td><img src="../technical/validation/readme-preview/es-mobile-dark-results.jpg" alt="README.es.md on a phone, dark theme, experimental results section" width="100%"><br><sub>ES · mobile · results</sub></td>
+    <td><img src="../technical/validation/readme-preview/es-mobile-dark-results.jpg" alt="README.es.md on a phone, dark theme, verification results section" width="100%"><br><sub>ES · mobile · results</sub></td>
   </tr>
 </table>
 
@@ -180,10 +180,92 @@ Whole page (README.md, desktop, light, reduced): [en-desktop-light-full.jpg](../
 
 ## 10. Next steps
 
-- **Phase F:** the independent audit by Work and Fabricio. It includes an independent run of `t4-compare.ts`, finding E-F1, the check of «Cite this repository» on GitHub, and the review of the translation of the approved documents.
+- **Phase F:** the independent audit by Work and Fabricio. It includes the items reserved in E2 (§11.4): an independent run of `t4-compare.ts`, finding E-F1, the T4-011 and ROB-005 layout defects, the historical header of the proposal C inventory, the real view of the repository on GitHub (including «Cite this repository»), and the visual and architectural audit of models, Blender files, sheets and renders.
 - **Phase G** (improved Blender models in the simulator) is not started and needs its own authorization.
+
+## 11. Correction E2
+
+**Authorization.** Fabricio authorized the correction after reviewing the findings of the Codex review of phase E (base of the review `b98294b`; base of the correction `5d02ab8`): block A (translations), block B (READMEs) and block C (validation tools), and reserved for phase F the items of §11.4. Every finding is in the [E2 matrix](DOCS_PHASE_E2_FINDINGS.md) with its verdict after checking it against the code or the Spanish original, the correction, the files and the evidence.
+
+### 11.1 What changed
+
+- **Codex (7 findings, all confirmed):**
+  - C-1: `facts.ts` always runs Vitest and accepts its figures only from a run that exited 0, wrote a fresh report and passed every test; `--skip-tests` is gone;
+  - C-2: the listing of the end-to-end tests uses the list reporter only, and `test-results/e2e-report.json` must keep its state. The earlier overwrite is documented in the matrix (a listing without results written on 2026-12-12 at 23:13:59); the report of the last full run is not recoverable locally and was not reconstructed;
+  - C-3: ARQ-03 and ARQ-04 say that snapshots are published at most once every 100 ms, or forced after an action; the verifier checks it in the code and rejects the reversed bound;
+  - C-4: `retext-json.ts` compares with `b98294b`, and the data were already equal;
+  - C-5, C-6: the README says how the draw calls were read, and that the form of the Incheon robot is visible in official photographs;
+  - C-7: the archived Spanish phase D report is again the text of `b98294b`; the 14 lines added in phase E are kept, with their origin and date, in `docs/history/es/docs/phases/DOCS_PHASE_D_REPORT.addendum-E.md`.
+- **Translations:**
+  - «ayudas» now means the help given and marked by the moderator (C06, F1-10);
+  - the six medium findings are corrected;
+  - three literal quotations are restored as the sources spell them;
+  - the T4 generator is in American spelling (identifiers unchanged), and «lee» is translated;
+  - the 29 minor findings were checked one by one: 28 hold and are corrected, and 1 is kept (the sentence of `robot/STATES.md`, which is accurate and follows D-035).
+- **READMEs (both languages):**
+  - R-1 to R-7, C-5 and C-6 are corrected;
+  - the filtered figures now say that the criterion was reformulated in phase C after the first results, which were below 0.99, and keep the unfiltered figures and the excluded elements;
+  - 10 of the 11 minor points hold and are corrected; the eleventh (language asymmetries) is not an error;
+  - for coherence with R-6, the ARQ-01 label and §1 of `ARCHITECTURE.md` say «no backend» and «own tab or window».
+- **Sheets:**
+  - only ROB-008 changes, in two labels of the embedded functional diagram («what can be pressed», «drive type (§2)»). Everything outside the diagram is identical, and in the diagram the boxes, paths and positions are identical;
+  - the determinism run rewrites the PDF and PNG of the other sheets from the same SVG with different bytes (a visual class, compared by tolerance). Those 26 files and their manifest entries were put back to `5d02ab8`, so that the commit carries no binary without a change.
+- **New tools:**
+  - `tools/docs/readme/evidence.ts` (C-1, C-2);
+  - `tools/docs/i18n/check-originals.ts` (originals against `b98294b`);
+  - `tools/docs/validation/tests/readme-evidence.regression.ts` (C-1, C-2, C-4);
+  - two C-3 cases in the architecture regression;
+  - two checks per language in `check-readme.ts`: C-1, the citation from `CITATION.cff`, and F-5, no corrected claim comes back.
+
+### 11.2 What did not change
+
+- `src/`, `tests/`, the build and test configuration, `floorplans/`, the tag `final-2026-12-11` (`7976663`), the private release and the visibility of the repository. PR #21 stays a draft.
+- The Spanish originals in `docs/history/es/`, except the restoration of the phase D report to `b98294b` (C-7).
+- The historical values of proposal C, and the proposals of §5 (decisions and R9), still pending approval.
+- `CITATION.cff`: no open license was added.
+
+### 11.3 Checks run (E2)
+
+Run on the final state of the correction, generators first:
+
+| Check | Command | Result |
+|---|---|---|
+| Frozen version | `tools/docs/lib/invariants.ts` | tag → `7976663`; diff of `src`, `tests` and the frozen configuration empty; no private reference tracked |
+| Typecheck | `npm run typecheck` | no errors (it covers `tools/docs`) |
+| Unit tests | `npm test` · and inside `facts.ts` | **252/252** in 22 files, in both runs |
+| End-to-end tests | not run (the simulator does not change) | listing: 122 tests in 16 files; `test-results/e2e-report.json` unchanged (SHA-256 `de6d7f22…` before and after) |
+| Translation | `i18n/check-translation.ts` | **74/74** without structural failures |
+| Originals | `i18n/check-originals.ts` | **74/74** byte-identical to `b98294b`; the addendum keeps the 14 lines in order |
+| Architecture | `verify-architecture.ts` · `tests/architecture-diagrams.regression.ts` | **188/188** · REGRESSION OK (34 cases, with the two of C-3, and H26) |
+| Tools | `tests/readme-evidence.regression.ts` | REGRESSION OK, 16 cases: 9 defects detected, 7 valid cases pass; the logic of `5d02ab8` let through the 7 defects that can be expressed with it |
+| READMEs | `readme/check-readme.ts` · `readme/preview.ts` | **25/25** · 8/8 (2 languages × light/dark × 1280/390 px, 22 images, no overflow) |
+| Coverage | `traceability/build-coverage.ts` | **94/94** |
+| Links | `validation/references.ts` | 83 Markdown files, 1,308 links, **0 broken** (`docs/history/` excluded) |
+| Sheets | ROB-008 against `5d02ab8` | outside the diagram identical; in the diagram 32 boxes, 21 paths and 50 positions identical; only the two labels change; checked on the PNG |
+| Citation | `cffconvert` 2.0.0 (isolated environment, outside the repository) | «Citation metadata are valid according to schema version 1.2.0» |
+| Determinism | `validation/determinism.ts` | **43/43** geometric resources regenerated identical; 35 not regenerated (browser and Blender outputs, regressions, the README check). Two earlier runs gave 42/43, both on `references.json` and both because that output was stale against its inputs when the run started: in the first, documents were being written during the run; the second started from a link check written before the links of this section |
+| Manifest | `validation/manifest-check.ts` | 287 outputs, 1,458 inputs with a hash, 131 by git reference, **0 discrepancies** |
+
+### 11.4 Reserved for phase F (not modified)
+
+- T4-011: «Ø0.44» over the labels of the scale bar.
+- ROB-005: the «OBS-1» label runs out of its box.
+- The historical header of the proposal C inventory.
+- E-F1: the historical route distances of proposal C against the final ones.
+- Independent run of the full T4 comparison.
+- The real view of the repository on GitHub, including «Cite this repository».
+- The visual and architectural audit of the models, Blender files, sheets and renders, with any other layout defect.
+
+### 11.5 Size
+
+| Measure | Value |
+|---|---|
+| Tree | **+0.17 MiB** (about 71.7 MiB) |
+| Files | 80 changed or new, of which 7 new (the matrix, the addendum, three tools, two validation outputs) |
+| History (new blobs) | 3.31 MiB raw, about 1.65 MiB compressed: mostly the manifest, the five README captures that show the changed sections, and ROB-008 (SVG, PDF, PNG); 7 binary files in all |
 
 ## Commits
 
 - `9a99557` · docs(E): repository in English (D-035), visual identity, bilingual README and citation. An intermediate commit `fe56462` (E1, the translation) was folded into it before the push, so that the history keeps only the final version of each regenerated sheet.
-- The commit that adds this report, with the link check and manifest entries that include it.
+- `5d02ab8` · docs(E): phase E report, with the link check and manifest entries that include it.
+- The E2 commit: the corrections of §11, with this updated report.

@@ -50,7 +50,7 @@ src/
     control-room/     2D/3D map of the robot state, alerts, guide/patrol mode
   scene/
     terminal/         FloorPlan.tsx, Columns.tsx, CheckInIsland.tsx, Signage.tsx
-    robot/            ProceduralRobot.tsx (lee RobotParams)
+    robot/            ProceduralRobot.tsx (reads RobotParams)
     cameras/          OrbitResearch, FollowRobot, FirstPersonPassenger
     overlays/         PathLine, SocialZone, Labels
   state/

@@ -514,6 +514,32 @@
       }
     },
     {
+      "id": "reversed-snapshot-bound",
+      "finding": "C-3",
+      "what": "ARQ-03: «snapshot() at least every 100 ms» (a guaranteed rate; the code only sets a minimum interval)",
+      "expected": [
+        "F-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "F-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "reversed-snapshot-bound-added",
+      "finding": "C-3",
+      "what": "ARQ-04: the correct bound kept, the reversed one added next to it",
+      "expected": [
+        "F-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "F-1"
+      ],
+      "ok": true
+    },
+    {
       "id": "operator-receives-export",
       "finding": "H08",
       "what": "ARQ-03: «export» and «bye» reach a node «ResearcherApp · OperatorApp» (the operator does not handle «export»)",

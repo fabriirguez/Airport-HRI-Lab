@@ -3835,10 +3835,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-04",
-      "claim": "«at least every 100 ms» appears and matches the code",
+      "claim": "«at most once every 100 ms, or forced after an action» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "at least every 100 ms",
+        "text": "at most once every 100 ms, or forced after an action",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3846,10 +3846,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-03",
-      "claim": "«at least every 100 ms» appears and matches the code",
+      "claim": "«at most once every 100 ms, or forced after an action» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "at least every 100 ms",
+        "text": "at most once every 100 ms, or forced after an action",
         "codeCondition": true,
         "inDiagram": true
       }

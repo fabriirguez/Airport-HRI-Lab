@@ -116,7 +116,7 @@ The `dataDictionary.test.ts` test is still green.
 
 - **Indexes:** `technical/README.md` (phase table and annotated documentation), `TOOLS.md`, `validation/README.md`, `diagrams/README.md` and `tools/docs/README.md`.
 - **New tool:** `validation/references.ts`, which checks the links of all the Markdown.
-- **Determinism:** `validation/determinism.ts` now includes the architecture verification, its regression and the references regression.
+- **Determinism:** `validation/determinism.ts` now includes the architecture verification, its regression and the reference (link) check.
 - **Size.** Phase D (D1–D5) adds **3.46 MiB** to the versioned tree: 15 JPEG screenshots (2.2 MiB), 13 diagram SVGs (0.9 MiB) and validation JSON.
   - On top of the final tag, the total goes from 28.5 MiB (phases A–C, size accepted by Work in C8) to **31.9 MiB**.
   - *D6: these figures were previously published with the unit "MB", but they were MiB (H14). The definitive value after D6 is in §8.*
@@ -314,7 +314,9 @@ The D5 results are kept (§3). Changes in the figures:
 
 **E2E.** The battery is not repeated: the simulator does not change.
 
-### 8.5 Closure of phase D
+### 8.5 Closure of phase D (added in phase E, 2026-12-12)
+
+This subsection and the «Recorded limitation» paragraph below were written in phase E, after the approval of `b98294b`. They are not part of the report as approved; their Spanish text is kept apart in [DOCS_PHASE_D_REPORT.addendum-E.md](../history/es/docs/phases/DOCS_PHASE_D_REPORT.addendum-E.md).
 
 **Approval.** Fabricio formally approved the closure of phase D, including D6, in commit `b98294b` (2026-12-12).
 - He accepts the **32.13 MiB** of accumulated documentation.

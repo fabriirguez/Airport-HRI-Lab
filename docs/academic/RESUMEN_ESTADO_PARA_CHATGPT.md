@@ -14,7 +14,7 @@ Handover summary for ChatGPT. Date: 1 December 2026. Prepared by Claude Chat, wh
 
 - Part 1: technique sheets for usability techniques with 12 fields, classified as Inspection, Inquiry or Test, with bibliographic references that include pages.
 - Part 2: ten techniques applied to the evaluation of a robot, justifying each choice by the information it is expected to yield.
-- The professor warns against the misuse of AI and recommends Rubin and Chisnell (2008).
+- The professor warns against the excessive use of AI and recommends Rubin and Chisnell (2008).
 
 ## Decisions already made
 

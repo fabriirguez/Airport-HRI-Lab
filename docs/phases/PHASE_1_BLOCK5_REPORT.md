@@ -59,7 +59,7 @@ In the passenger view: «Empezar» ("Start") shows the card; **F** opens the boa
 | Wrong flight | 1 error; after stopping and correcting, route to the correct block; the attempt closes only with 3 s in the queue | Same in E2E |
 | Arrival | — | Full walkthrough at ×1 with the keyboard up to A's queue: success with «Mostradores 796–799 · Isla R3» |
 
-In addition: unique numbering within the faces, tens omitted by Aena absent, blocks on their queue zones, desk zones outside the islands and inside the sector, the A/B scenario resolves without the configuration.
+In addition: unique numbering, all of it within the faces, tens omitted by Aena absent, blocks on their queue zones, desk zones outside the islands and inside the sector, the A/B scenario resolves without the configuration.
 
 ## 7. Visual pilot: before and after from the same camera
 | Before (`322beee`) | After (this PR) |
@@ -102,7 +102,7 @@ Files: `bench/results/2026-12-03-defense-rehearsal-m2-checkin.json` and `...-che
 | `npm test` | **111/111**: 15 from `tests/unit/checkin.test.ts` (configuration, numbering, blocks, zones, routes of the flights and of the desk, wrong flight, two flights in the same queue, furniture obstacles and approved routes unchanged, A/B scenario intact) |
 | `npm run e2e` | **28/28** in a full run with 3.4 GiB free on disk (8.6 min): the previous 20 and 8 from `tests/e2e/checkin.spec.ts` (card and board, confirmation, routes of the two flights and of the desk, wrong flight, arrival, A/B isolation with a researcher screenshot, task of desk 785 with the minimap and a researcher screenshot) |
 
-History of this delivery: in the previous full run two tests failed (the passenger scene not ready within 5 s with the software rasterizer, and the turn screenshot, which is timing-sensitive); the probe wait was extended to 20 s along with the distance tolerance of the screenshot, and the full suite was repeated in its entirety: 28/28. The first delivery had 3 failures due to a full disk (ENOSPC), repeated and passed after freeing space. The approved screenshots of previous blocks (`b3-*`, `b4-*`, `m7-*`) were restored. The parity test of the researcher view (D-026) passes with the signage.
+History of this delivery: in the previous full run two tests failed (the passenger scene not ready within 5 s with the software rasterizer, and the turn screenshot, which is timing-sensitive); the probe wait was extended to 20 s and the distance tolerance of the screenshot was widened, and the full suite was repeated in its entirety: 28/28. The first delivery had 3 failures due to a full disk (ENOSPC), repeated and passed after freeing space. The approved screenshots of previous blocks (`b3-*`, `b4-*`, `m7-*`) were restored. The parity test of the researcher view (D-026) passes with the signage.
 
 ## 10. Limitations and risks
 - Didactic numbering: it does not claim where the real ranges are. If Aena provides the floor 2 drawing, it is enough to change `faces` and the blocks in the configuration.

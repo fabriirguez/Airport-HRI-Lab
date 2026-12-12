@@ -314,20 +314,6 @@ Se conservan los resultados de D5 (§3). Cambios en las cifras:
 
 **E2E.** No se repite la batería: el simulador no cambia.
 
-### 8.5 Cierre de la fase D
-
-**Aprobación.** Fabricio aprobó formalmente el cierre de la fase D, incluido D6, en el commit `b98294b` (2026-12-12).
-- Acepta los **32,13 MiB** de documentación acumulada.
-- Se mantienen las decisiones sobre calidad visual, release privada y ausencia de LFS.
-
-**Revisión de Codex sobre D6.** Resultado: «No actionable regressions found». Ejecutó con éxito:
-- el `typecheck`;
-- el explorador de la misión;
-- el verificador de arquitectura (186/186);
-- la comprobación del manifiesto.
-
-**Limitación registrada.** Codex **no pudo ejecutar de forma independiente la comparación T4 completa** (`t4-compare.ts`), porque su entorno de solo lectura no permitía crear los archivos temporales de las máscaras. Esa comparación solo la ha ejecutado Claude Code (APROBADO 8/8). **Se incorporará a la auditoría final de la fase F.**
-
 ## Commits
 
 | Commit | Contenido |

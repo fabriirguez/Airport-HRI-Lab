@@ -311,8 +311,8 @@
       "path": "docs/assets/readme/facts.json",
       "generator": "tools/docs/readme/facts.ts",
       "regenerated": false,
-      "before": "c6bd1be8a46b2c88",
-      "after": "c6bd1be8a46b2c88",
+      "before": "bcf0477619b72443",
+      "after": "bcf0477619b72443",
       "identical": true
     },
     {
@@ -535,8 +535,8 @@
       "path": "docs/technical/robot/sheets/ROB-008.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "9d0ef41bbc890efc",
-      "after": "9d0ef41bbc890efc",
+      "before": "de54f2575165687c",
+      "after": "de54f2575165687c",
       "identical": true
     },
     {
@@ -559,24 +559,24 @@
       "path": "docs/technical/t4/DIMENSIONS.md",
       "generator": "tools/docs/t4/docs-md.ts",
       "regenerated": true,
-      "before": "5b82154a1ad47819",
-      "after": "5b82154a1ad47819",
+      "before": "15acc301d76183e0",
+      "after": "15acc301d76183e0",
       "identical": true
     },
     {
       "path": "docs/technical/t4/NAVIGATION.md",
       "generator": "tools/docs/t4/docs-md.ts",
       "regenerated": true,
-      "before": "285b935287c9ce56",
-      "after": "285b935287c9ce56",
+      "before": "af822b931fcb664f",
+      "after": "af822b931fcb664f",
       "identical": true
     },
     {
       "path": "docs/technical/t4/OBSERVATIONS.md",
       "generator": "tools/docs/t4/docs-md.ts",
       "regenerated": true,
-      "before": "69d0ba2ce35d9d05",
-      "after": "69d0ba2ce35d9d05",
+      "before": "49c4b309c23c7736",
+      "after": "49c4b309c23c7736",
       "identical": true
     },
     {
@@ -687,8 +687,8 @@
       "path": "docs/technical/validation/COVERAGE.md",
       "generator": "tools/docs/traceability/build-coverage.ts",
       "regenerated": true,
-      "before": "47c69e4363b0e95e",
-      "after": "47c69e4363b0e95e",
+      "before": "602c7e92d85ff4e2",
+      "after": "602c7e92d85ff4e2",
       "identical": true
     },
     {
@@ -703,16 +703,16 @@
       "path": "docs/technical/validation/architecture-regression.json",
       "generator": "tools/docs/validation/tests/architecture-diagrams.regression.ts",
       "regenerated": true,
-      "before": "e29a51442521294c",
-      "after": "e29a51442521294c",
+      "before": "cc7a5e8197a06779",
+      "after": "cc7a5e8197a06779",
       "identical": true
     },
     {
       "path": "docs/technical/validation/architecture-verification.json",
       "generator": "tools/docs/diagrams/verify-architecture.ts",
       "regenerated": true,
-      "before": "a8c72905a0013a97",
-      "after": "a8c72905a0013a97",
+      "before": "7caeb0c49f40f5f3",
+      "after": "7caeb0c49f40f5f3",
       "identical": true
     },
     {
@@ -727,16 +727,16 @@
       "path": "docs/technical/validation/coverage.csv",
       "generator": "tools/docs/traceability/build-coverage.ts",
       "regenerated": true,
-      "before": "1037460f308aa612",
-      "after": "1037460f308aa612",
+      "before": "a81581c756426dfd",
+      "after": "a81581c756426dfd",
       "identical": true
     },
     {
       "path": "docs/technical/validation/coverage.json",
       "generator": "tools/docs/traceability/build-coverage.ts",
       "regenerated": true,
-      "before": "48edd2c7936b7e5d",
-      "after": "48edd2c7936b7e5d",
+      "before": "98220a78d5cfd7ee",
+      "after": "98220a78d5cfd7ee",
       "identical": true
     },
     {
@@ -759,16 +759,16 @@
       "path": "docs/technical/validation/readme-check.json",
       "generator": "tools/docs/readme/check-readme.ts",
       "regenerated": false,
-      "before": "148daac6782917ac",
-      "after": "148daac6782917ac",
+      "before": "f8677a794cca5857",
+      "after": "f8677a794cca5857",
       "identical": true
     },
     {
       "path": "docs/technical/validation/references.json",
       "generator": "tools/docs/validation/references.ts",
       "regenerated": true,
-      "before": "98ff00500ab09c9b",
-      "after": "98ff00500ab09c9b",
+      "before": "d6f53ffad1b62bd7",
+      "after": "d6f53ffad1b62bd7",
       "identical": true
     },
     {

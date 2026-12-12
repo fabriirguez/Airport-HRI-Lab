@@ -5,7 +5,7 @@ flowchart LR
     KIN["Kinematics · RobotController<br/>1.0 m/s · 0.5 m/s² (arrival at 0.5; braking cap 1.0) · π/2 rad/s<br/>arrival at 0.2 m · fixed 50 ms step"]
     NAV["Navigation · 0.25 m A* grid<br/>footprint r 0.275 m + clearance 0.15 m"]
     ORA["Perception by oracle<br/>exact distances between centers on the floor plan<br/>panel range 4 m<br/>optional adaptive following 6 m / 3 m"]
-    HRI["HRI interface<br/>HTML panel (what is pressed)<br/>3D front and rear screens (informative)"]
+    HRI["HRI interface<br/>HTML panel (what can be pressed)<br/>3D front and rear screens (informative)"]
     SIG["Visual signals of the body<br/>360° ring · grip · pennant · floor arc"]
     WOZ["C09 Wizard of Oz<br/>a human operator listens and chooses<br/>the written response of the script"]
     GEO["Visual geometry · buildConceptB<br/>12 meshes · 480 × 450 × 1950 mm"]
@@ -28,7 +28,7 @@ flowchart LR
     D1["Guidance and patrol · IIAC · May 2026<br/>19 units (S-02, S-03)"]
     D2["Voice conversation with generative AI<br/>4 service languages (S-02)"]
     D3["Patrol mode: real-time video<br/>to the control center · 5G (S-02)"]
-    D4["Not published: manufacturer, dimensions,<br/>sensors, speed, traction (§2)"]
+    D4["Not published: manufacturer, dimensions,<br/>sensors, speed, drive type (§2)"]
   end
   subgraph FUT["FUTURE PROPOSALS · no specification · not implemented"]
     direction TB

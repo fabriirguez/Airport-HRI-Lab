@@ -27,15 +27,22 @@ const numbers = (t: string, lang: 'es' | 'en') => {
 const SPANISH = /\b(el|los|las|del|para|con|una|que|por|está|son|también|según|cuando|sobre|desde|hasta|como|pero|sin|entre|cada|esta|este|estos|estas|puede|tiene|hay|más)\b/gi;
 const residue = (t: string) => (strip(t).replace(/`[^`\n]*`/g, '').replace(/«[^»]*»/g, '').replace(/\]\([^)]*\)/g, ']').replace(/<[^>]+>/g, '').match(SPANISH) ?? []).length;
 /** Deliberate differences from a one-to-one translation, each with its reason (reported in DOCS_PHASE_E_REPORT.md). A file
- *  marked `rewritten` is a new document of phase E (its Spanish original is kept in docs/history/es/), not a translation. */
-export const EXCEPTIONS: Record<string, { inlineCode?: string[]; residue?: number; rewritten?: true; appendedFrom?: string; reason: string }> = {
+ *  marked `rewritten` is a new document of phase E (its Spanish original is kept in docs/history/es/), not a translation.
+ *  E2: `links` lists allowed link differences (as `inlineCode`), and `addedSpan` [start, end) is a span of the English text
+ *  that is not in the original (written after it) and is left out of the comparison. */
+export const EXCEPTIONS: Record<string, { inlineCode?: string[]; links?: string[]; residue?: number; rewritten?: true; appendedFrom?: string; addedSpan?: [string, string]; reason: string }> = {
   'docs/technical/validation/README.md': { appendedFrom: '## Phase E (README)', reason: 'the outputs of phase E are listed in a section appended after the translation' },
   'DECISIONS.md': { appendedFrom: '## D-035', reason: 'D-035 (repository language) is a new decision of phase E, appended after the translation' },
   'CLAUDE.md': { inlineCode: ['+README.es.md', '+docs/STATE_CATALOGUE.md', '+docs/history/es/'], reason: 'the convention line now records the language change (D-035): new content, not translation' },
-  'docs/ARCHITECTURE.md': { inlineCode: ['−tipo', '−valor', '+type', '+value'], reason: 'the ARQ-02 edge labels the text quotes are English since D-035' },
+  'docs/ARCHITECTURE.md': { inlineCode: ['−tipo', '−valor', '+type', '+value', '+npm run preview', '+npm run dev'], reason: 'the ARQ-02 edge labels the text quotes are English since D-035; E2 (R-6): §1 says that a local server serves the static files (no backend), with its two commands' },
   'docs/academic/Registro_de_fuentes_export.md': { residue: 5, reason: 'titles of works (F02, F03) and the team descriptions of the Korean items (R01, R04) are kept verbatim as reference strings' },
   'docs/technical/robot/STATES.md': { residue: 8, reason: 'the screen texts and labels are the Spanish UI strings read from the simulator (src/)' },
   'README.md': { rewritten: true, reason: 'new English README of phase E; the Spanish entry point is README.es.md' },
+  'docs/technical/AUDIT.md': { inlineCode: ['−13 + 1,4·cos(2π(x − 6)/18)', '+13 + 1.4·cos(2π(x − 6)/18)'], reason: 'E2: the roof formula is written with a decimal point in English (it is a formula, not code)' },
+  'docs/academic/Airport_HRI_Lab_Maestro_v1.md': { links: ['+../history/es/docs/academic/Airport_HRI_Lab_Maestro_v1.md'], reason: 'E2 (R-7): a note at the top identifies the English text as a translation of the approved Spanish original and links it' },
+  'docs/floorplans/t4-p2-checkin-inventory.md': { inlineCode: ['+compile.ts', '+data-label-es', '+data-label-en', '+docs/history/es/'], reason: 'E2: a note says that the «Label» column gives the Spanish labels of the floor plan in English (only Counter A/B/C are labels of the data)' },
+  'docs/floorplans/comparison/t4-p2-proposal-C-inventory.md': { inlineCode: ['+compile.ts', '+data-label-es', '+data-label-en', '+docs/history/es/'], reason: 'E2: the same note as the active inventory' },
+  'docs/phases/DOCS_PHASE_D_REPORT.md': { addedSpan: ['### 8.5 Closure of phase D', '## Commits'], reason: 'E2 (C-7): §8.5 and the «Recorded limitation» paragraph were written in phase E, after b98294b; the archived original is the text of b98294b and their Spanish text is in DOCS_PHASE_D_REPORT.addendum-E.md' },
   'docs/technical/results/README.md': { rewritten: true, reason: 'the phase A placeholder «pending: phase E», completed in phase E as the citable summary of results' },
   'docs/assets/readme/README.md': { rewritten: true, reason: 'rewritten in phase E as the description of the README assets' },
 };
@@ -44,11 +51,15 @@ const multiset = (a: string[], b: string[]) => { const m = new Map<string, numbe
 export interface Fidelity { file: string; hard: string[]; numbers: string[]; residue: number; words: { es: number; en: number } }
 export function checkFile(f: string): Fidelity {
   const cut = EXCEPTIONS[f]?.appendedFrom, full = readFileSync(abs(f), 'utf8');
-  const es = readFileSync(abs(`${HISTORY}/${f}`), 'utf8'), en = cut && full.includes(`\n${cut}`) ? full.slice(0, full.indexOf(`\n${cut}`) + 1) : full, hard: string[] = [];
+  const es = readFileSync(abs(`${HISTORY}/${f}`), 'utf8'), hard: string[] = [];
+  let en = cut && full.includes(`\n${cut}`) ? full.slice(0, full.indexOf(`\n${cut}`) + 1) : full;
+  const span = EXCEPTIONS[f]?.addedSpan;
+  if (span) { const i = en.indexOf(`\n${span[0]}`), j = en.indexOf(`\n${span[1]}`, i + 1); if (i < 0 || j < 0) hard.push(`added span «${span[0]}» … «${span[1]}» not found`); else en = en.slice(0, i + 1) + en.slice(j + 1); }
   const he = headings(es), hn = headings(en); if (he.join() !== hn.join()) hard.push(`headings per level ${he.join('/')} → ${hn.join('/')}`);
   for (const [name, re] of [['table rows', /^\|.*\|\s*$/gm], ['list items', /^\s*(?:[-*]|\d+\.)\s/gm]] as const) { const a = count(es, re), b = count(en, re); if (a !== b) hard.push(`${name} ${a} → ${b}`); }
   const ce = (es.match(/^```/gm) ?? []).length, cn = (en.match(/^```/gm) ?? []).length; if (ce !== cn) hard.push(`code blocks ${ce / 2} → ${cn / 2}`);
-  const dl = multiset(links(es), links(en)); if (dl.length) hard.push(`links: ${dl.slice(0, 6).join(' ')}`);
+  const allowedLinks = new Set(EXCEPTIONS[f]?.links ?? []);
+  const dl = multiset(links(es), links(en)).filter((d) => !allowedLinks.has(d)); if (dl.length) hard.push(`links: ${dl.slice(0, 6).join(' ')}`);
   const di = multiset(images(es), images(en)); if (di.length) hard.push(`images: ${di.slice(0, 6).join(' ')}`);
   const allowed = new Set(EXCEPTIONS[f]?.inlineCode ?? []);
   const ds = multiset(spans(es), spans(en)).filter((d) => !allowed.has(d)); if (ds.length) hard.push(`inline code: ${ds.slice(0, 6).join(' ')}`);

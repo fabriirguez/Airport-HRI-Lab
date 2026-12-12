@@ -18,7 +18,7 @@ sequenceDiagram
   C->>P: «hello»
   P->>C: «events» with the whole log and «snapshot»
   loop while the session lives
-    P->>C: «snapshot» (sessionId, snap, sentAt) at least every 100 ms
+    P->>C: «snapshot» (sessionId, snap, sentAt) at most once every 100 ms, or forced after an action
     P->>C: «events» in 100 ms batches
   end
   Note over C,O: bindingReducer() binds each view to ONE session<br/>and switches if it sends «bye» or is silent for more than STALE_MS = 3000 ms

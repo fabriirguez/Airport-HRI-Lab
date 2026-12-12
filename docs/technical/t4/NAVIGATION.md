@@ -10,7 +10,7 @@ The mission uses the check-in furniture as an obstacle **only if the scenario de
 
 ## Grids
 
-Cell of 0.25 m, 576 × 320 = 184,320 cells. A cell is blocked if its centre lies closer than the **inflation** to an obstacle or to the sector edge; inflation = footprint + clearance + half cell diagonal (0.177 m).
+Cell of 0.25 m, 576 × 320 = 184,320 cells. A cell is blocked if its center lies closer than the **inflation** to an obstacle or to the sector edge; inflation = footprint + clearance + half cell diagonal (0.177 m).
 
 | Grid | Footprint + clearance (m) | Inflation (m) | Blocked A/B | Blocked check-in | Difference |
 |---|---|---|---|---|---|
@@ -21,7 +21,7 @@ The robot counts match the phase A audit (N-4 in [../validation/audit-verificati
 
 ## A* routes
 
-Robot: from its rest position (44.00; 51.50) to the stop of the wait zone of each destination. Passenger: from START-1 (44.00; 54.00) to the centre of the wait zone; it is a **reference route**, because in the session the passenger is moved by the participant. 8-neighbour A* with line-of-sight smoothing (`findPath`).
+Robot: from its rest position (44.00; 51.50) to the stop of the wait zone of each destination. Passenger: from START-1 (44.00; 54.00) to the center of the wait zone; it is a **reference route**, because in the session the passenger is moved by the participant. 8-neighbor A* with line-of-sight smoothing (`findPath`).
 
 | Scenario | Destination (screen) | Type | Place it guides to | Robot stop | Robot (m) | Passenger (m) | Expanded nodes |
 |---|---|---|---|---|---|---|---|

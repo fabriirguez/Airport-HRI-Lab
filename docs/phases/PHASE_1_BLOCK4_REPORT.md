@@ -81,7 +81,7 @@ Protocol of `docs/phases/PERF_M2_DEFENSE_REHEARSAL.md`, with the script updated 
 | Researcher triangles | 7,374 | 7,716 | 150,000 |
 
 - **M-7 is still not met in the researcher view**: 151 versus 60. B adds 2 calls compared with the provisional robot in the last measured frame, with the robot guiding (11 meshes versus 9).
-- With the robot waiting or arriving, B has 12 meshes, so the count would be 152. That value is derived from the model's count; it was not measured in the rehearsal.
+- With the robot in the waiting or arrival look, B has 12 meshes, so the count would be 152. That value is derived from the model's count; it was not measured in the rehearsal.
 - The excess comes from the terminal, not from the robot. The reduction (instancing pillars, signs and railings, and merging static geometry) remains pending and is not applied in this block.
 
 Files: `bench/results/2026-12-02-defense-rehearsal-m2-robot-b.json` (includes the voided run) and `bench/results/2026-12-02-defense-rehearsal-m2-robot-b-1080p-repeat.json`.

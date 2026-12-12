@@ -63,7 +63,7 @@ try {
       if (lang === 'en' && vp === 'desktop' && scheme === 'light') { const full = `${OUT_DIR}/${name}-full.png`; await p.screenshot({ path: abs(full), fullPage: true }); shots.push(full); }
       // mobile: two sections with tables and image grids, where narrow screens are hardest
       if ((lang === 'en' && vp === 'mobile' && scheme === 'light') || (lang === 'es' && vp === 'mobile' && scheme === 'dark')) {
-        for (const [tag, id] of lang === 'en' ? [['simulation', 'live-simulation'], ['results', 'experimental-results']] : [['simulation', 'simulación-en-vivo'], ['results', 'resultados-experimentales']]) {
+        for (const [tag, id] of lang === 'en' ? [['simulation', 'live-simulation'], ['results', 'verification-results']] : [['simulation', 'simulación-en-vivo'], ['results', 'resultados-de-verificación']]) {
           await p.evaluate((i) => document.getElementById(i)?.scrollIntoView(), id!); await p.waitForTimeout(150);
           const s = `${OUT_DIR}/${name}-${tag}.png`; await p.screenshot({ path: abs(s) }); shots.push(s);
         }
