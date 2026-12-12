@@ -1,0 +1,591 @@
+{
+  "schema": "airport-hri-lab/audit-verification@1",
+  "sourceTag": "final-2026-12-11",
+  "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
+  "checks": [
+    {
+      "id": "V-1",
+      "claim": "La etiqueta final-2026-12-11 apunta a 7976663",
+      "measured": "79766630b437dded764d1add1495de146f78c172",
+      "ok": true,
+      "source": "git"
+    },
+    {
+      "id": "V-inv",
+      "claim": "tag final-2026-12-11 → 7976663",
+      "measured": "79766630b437dded764d1add1495de146f78c172",
+      "ok": true,
+      "source": "git"
+    },
+    {
+      "id": "V-inv",
+      "claim": "git diff final-2026-12-11 -- src tests package.json package-lock.json vite.config.ts index.html tsconfig.json playwright.config.ts vitest.config.ts floorplans",
+      "measured": "vacío",
+      "ok": true,
+      "source": "git"
+    },
+    {
+      "id": "V-inv",
+      "claim": "assets/reference-private sin archivos versionados",
+      "measured": "ninguno",
+      "ok": true,
+      "source": "git"
+    },
+    {
+      "id": "T-1",
+      "claim": "Plano 144 × 80 m, celda 0,25 m, 1 unidad SVG = 1 m",
+      "measured": {
+        "width": 144,
+        "height": 80,
+        "cellSize": 0.25,
+        "svgUnitsPerMetre": 1
+      },
+      "ok": true,
+      "source": "src/data/floorplans/t4-p2-checkin.json"
+    },
+    {
+      "id": "T-2",
+      "claim": "El plano tiene 32 elementos",
+      "measured": {
+        "total": 32,
+        "byType": {
+          "blocked": 5,
+          "column": 5,
+          "counter": 3,
+          "footprint": 1,
+          "glass": 5,
+          "island": 4,
+          "poi": 2,
+          "start": 1,
+          "waitZone": 3,
+          "wall": 3
+        }
+      },
+      "ok": true,
+      "source": "src/data/floorplans/t4-p2-checkin.json"
+    },
+    {
+      "id": "T-3",
+      "claim": "floorplanHash 1c6707e1db… (D-022) y reproducible como SHA-256 del cuerpo JSON",
+      "measured": {
+        "stored": "1c6707e1dba851d7ce690c01951356f78517b5d5d8f4dc7c6a8543eeefe525fa",
+        "recomputed": "1c6707e1dba851d7ce690c01951356f78517b5d5d8f4dc7c6a8543eeefe525fa"
+      },
+      "ok": true,
+      "source": "src/data/floorplans/t4-p2-checkin.json · tools/floorplan/compile.ts"
+    },
+    {
+      "id": "T-4",
+      "claim": "Islas I1–I4 de 14 × 36,5 m",
+      "measured": [
+        {
+          "id": "I1",
+          "ref": "R2",
+          "shape": {
+            "kind": "rect",
+            "x": 11,
+            "y": 11,
+            "w": 14,
+            "h": 36.5
+          }
+        },
+        {
+          "id": "I2",
+          "ref": "R3",
+          "shape": {
+            "kind": "rect",
+            "x": 47,
+            "y": 11,
+            "w": 14,
+            "h": 36.5
+          }
+        },
+        {
+          "id": "I3",
+          "ref": "R4",
+          "shape": {
+            "kind": "rect",
+            "x": 83,
+            "y": 11,
+            "w": 14,
+            "h": 36.5
+          }
+        },
+        {
+          "id": "I4",
+          "ref": "R5",
+          "shape": {
+            "kind": "rect",
+            "x": 119,
+            "y": 11,
+            "w": 14,
+            "h": 36.5
+          }
+        }
+      ],
+      "ok": true,
+      "source": "src/data/floorplans/t4-p2-checkin.json"
+    },
+    {
+      "id": "T-5",
+      "claim": "Cinco pilares r 0,6 m en y = 29, paso 36 m",
+      "measured": [
+        {
+          "kind": "circle",
+          "cx": 0.6,
+          "cy": 29,
+          "r": 0.6
+        },
+        {
+          "kind": "circle",
+          "cx": 36,
+          "cy": 29,
+          "r": 0.6
+        },
+        {
+          "kind": "circle",
+          "cx": 72,
+          "cy": 29,
+          "r": 0.6
+        },
+        {
+          "kind": "circle",
+          "cx": 108,
+          "cy": 29,
+          "r": 0.6
+        },
+        {
+          "kind": "circle",
+          "cx": 143.4,
+          "cy": 29,
+          "r": 0.6
+        }
+      ],
+      "ok": true,
+      "source": "src/data/floorplans/t4-p2-checkin.json"
+    },
+    {
+      "id": "T-6",
+      "claim": "START-1 en (44, 54), r 1",
+      "measured": {
+        "id": "START-1",
+        "position": {
+          "x": 44,
+          "y": 54
+        },
+        "radius": 1
+      },
+      "ok": true,
+      "source": "src/data/floorplans/t4-p2-checkin.json"
+    },
+    {
+      "id": "T-7",
+      "claim": "Zonas de espera r 1,5 m, permanencia 3 s",
+      "measured": [
+        {
+          "id": "WZ-CK-A",
+          "shape": {
+            "kind": "circle",
+            "cx": 45,
+            "cy": 16,
+            "r": 1.5
+          },
+          "robotStop": {
+            "x": 43,
+            "y": 16
+          },
+          "dwellSeconds": 3
+        },
+        {
+          "id": "WZ-CK-B",
+          "shape": {
+            "kind": "circle",
+            "cx": 81,
+            "cy": 45,
+            "r": 1.5
+          },
+          "robotStop": {
+            "x": 79,
+            "y": 45
+          },
+          "dwellSeconds": 3
+        },
+        {
+          "id": "WZ-CK-C",
+          "shape": {
+            "kind": "circle",
+            "cx": 117,
+            "cy": 27,
+            "r": 1.5
+          },
+          "robotStop": {
+            "x": 115,
+            "y": 27
+          },
+          "dwellSeconds": 3
+        }
+      ],
+      "ok": true,
+      "source": "src/data/floorplans/t4-p2-checkin.json"
+    },
+    {
+      "id": "N-1",
+      "claim": "Rejilla del robot 576 × 320 celdas de 0,25 m",
+      "measured": {
+        "cols": 576,
+        "rows": 320,
+        "cellSize": 0.25
+      },
+      "ok": true,
+      "source": "src/sim/nav/grid.ts"
+    },
+    {
+      "id": "N-2",
+      "claim": "Inflado ≈ 0,602 m = 0,275 + 0,15 + ½ diagonal de celda",
+      "measured": {
+        "inflation": 0.6017766952966369,
+        "guaranteedClearance": 0.42500000000000004,
+        "discretisationMargin": 0.1767766952966369
+      },
+      "ok": true,
+      "source": "src/sim/nav/grid.ts (buildGrid)"
+    },
+    {
+      "id": "N-3",
+      "claim": "Parámetros de navegación del robot 0,275 / 0,15 m y del pasajero 0,25 / 0",
+      "measured": {
+        "robot": {
+          "footprintRadius": 0.275,
+          "clearance": 0.15
+        },
+        "passenger": {
+          "footprintRadius": 0.25,
+          "clearance": 0
+        }
+      },
+      "ok": true,
+      "source": "src/sim/nav/grid.ts · src/sim/mission/mission.ts"
+    },
+    {
+      "id": "N-4",
+      "claim": "La misión A/B navega SIN mobiliario; la de facturación navega CON las cintas y quioscos de la configuración (ambas rejillas son las que usa el simulador)",
+      "measured": {
+        "abCheckinId": null,
+        "facturacionCheckinId": "t4-p2-checkin-config",
+        "blockedCellsAB": 94308,
+        "blockedCellsFacturacion": 94644,
+        "furnitureObstacles": 7
+      },
+      "ok": true,
+      "source": "src/sim/mission/mission.ts L196",
+      "note": "Corrige el diagnóstico: el mapa con mobiliario NO es solo analítico; es el implementado en el escenario de facturación."
+    },
+    {
+      "id": "C-1",
+      "claim": "160 mostradores numerados, paso 1,8 m",
+      "measured": {
+        "desks": 160,
+        "pitch": 1.8
+      },
+      "ok": true,
+      "source": "src/data/checkin/t4-p2.checkin.json"
+    },
+    {
+      "id": "C-2",
+      "claim": "Bloques 796–799 y 840–843",
+      "measured": [
+        {
+          "id": "CK-A",
+          "range": {
+            "first": 796,
+            "last": 799
+          },
+          "island": "R3",
+          "face": "west"
+        },
+        {
+          "id": "CK-B",
+          "range": {
+            "first": 840,
+            "last": 843
+          },
+          "island": "R4",
+          "face": "west"
+        }
+      ],
+      "ok": true,
+      "source": "src/data/checkin/t4-p2.checkin.json"
+    },
+    {
+      "id": "C-3",
+      "claim": "Vuelos ficticios ZM2041, ZM2043, ZK1187; panel de 10 m; quioscos",
+      "measured": {
+        "flights": [
+          "ZM2041",
+          "ZM2043",
+          "ZK1187"
+        ],
+        "board": {
+          "position": {
+            "x": 41.5,
+            "y": 42.5
+          },
+          "height": 2.5,
+          "width": 10,
+          "readableWithin": 14
+        },
+        "kiosks": 3
+      },
+      "ok": true,
+      "source": "src/data/checkin/t4-p2.checkin.json"
+    },
+    {
+      "id": "S-1",
+      "claim": "Cubierta 13 ± 1,4 m, periodo 18 m (supuestos)",
+      "measured": {
+        "ROOF_BASE": 13,
+        "ROOF_AMPLITUDE": 1.4,
+        "phase": 6,
+        "period": 18
+      },
+      "ok": true,
+      "source": "src/scene/Terminal.tsx L16"
+    },
+    {
+      "id": "R-1",
+      "claim": "Compañero tiene 12 mallas",
+      "measured": [
+        {
+          "name": "plinth",
+          "parent": "ConceptB-Companero",
+          "type": "RoundedBoxGeometry"
+        },
+        {
+          "name": "body",
+          "parent": "ConceptB-Companero",
+          "type": "RoundedBoxGeometry"
+        },
+        {
+          "name": "band",
+          "parent": "ConceptB-Companero",
+          "type": "ExtrudeGeometry"
+        },
+        {
+          "name": "bezel",
+          "parent": "(grupo sin nombre)",
+          "type": "RoundedBoxGeometry"
+        },
+        {
+          "name": "frontScreen",
+          "parent": "(grupo sin nombre)",
+          "type": "PlaneGeometry"
+        },
+        {
+          "name": "helpGrip",
+          "parent": "ConceptB-Companero",
+          "type": "RoundedBoxGeometry"
+        },
+        {
+          "name": "helpLabel",
+          "parent": "ConceptB-Companero",
+          "type": "PlaneGeometry"
+        },
+        {
+          "name": "rearDisplay",
+          "parent": "ConceptB-Companero",
+          "type": "PlaneGeometry"
+        },
+        {
+          "name": "pole",
+          "parent": "ConceptB-Companero",
+          "type": "CylinderGeometry"
+        },
+        {
+          "name": "flagBack",
+          "parent": "flag",
+          "type": "ShapeGeometry"
+        },
+        {
+          "name": "flagFront",
+          "parent": "flag",
+          "type": "ShapeGeometry"
+        },
+        {
+          "name": "arrivalArc",
+          "parent": "ConceptB-Companero",
+          "type": "RingGeometry"
+        }
+      ],
+      "ok": true,
+      "source": "src/scene/robot/concepts/conceptB.ts"
+    },
+    {
+      "id": "R-2",
+      "claim": "Envolvente efectiva (todas las piezas visibles, sin arco): ancho 0,48 · alto 1,95 m",
+      "measured": {
+        "withoutArc": {
+          "min": [
+            -0.23999999463558197,
+            -2.98023217215615e-10,
+            -0.20999999344348907
+          ],
+          "max": [
+            0.23999999463558197,
+            1.95,
+            0.24000000037252903
+          ]
+        },
+        "withArc": {
+          "min": [
+            -0.4989636540412903,
+            -2.98023217215615e-10,
+            -0.5600000023841858
+          ],
+          "max": [
+            0.4989636540412903,
+            1.95,
+            0.24000000037252903
+          ]
+        },
+        "declared": {
+          "width": 0.48,
+          "depth": 0.42,
+          "bodyTop": 1.24,
+          "screenCentre": 1.03,
+          "helpGrip": 0.86,
+          "band": 0.68,
+          "pennantTop": 1.95,
+          "rearScreenCentre": 1
+        }
+      },
+      "ok": true,
+      "source": "src/scene/robot/concepts/conceptB.ts",
+      "note": "Cotas definitivas: fase B (extracción por pieza)."
+    },
+    {
+      "id": "R-3",
+      "claim": "Estados visuales del robot (MISSION_LOOKS) y estados de misión (ROBOT_STATES) / pantallas (KIOSK_SCREENS)",
+      "measured": {
+        "MISSION_LOOKS": [
+          "idle",
+          "help",
+          "guiding",
+          "paused",
+          "follow_wait",
+          "blocked",
+          "waiting",
+          "arrived"
+        ],
+        "ROBOT_STATES": [
+          "idle",
+          "interact",
+          "guide",
+          "paused",
+          "arrived",
+          "waiting_passenger",
+          "blocked"
+        ],
+        "KIOSK_SCREENS": [
+          "welcome",
+          "choose",
+          "confirm",
+          "guiding",
+          "paused",
+          "arrived",
+          "follow_wait",
+          "wizard_reply"
+        ]
+      },
+      "ok": true,
+      "source": "src/scene/robot/concepts/common.ts · src/sim/mission/mission.ts"
+    },
+    {
+      "id": "R-4",
+      "claim": "Cinemática: 1,0 m/s, 0,5 m/s², π/2 rad/s, tolerancia 0,2 m; alcance del panel 4 m",
+      "measured": {
+        "motion": {
+          "cruiseSpeed": 1,
+          "accel": 0.5,
+          "turnRate": 1.5707963267948966,
+          "arriveTolerance": 0.2
+        },
+        "kioskRange": 4,
+        "following": {
+          "mode": "fixed",
+          "lostDistance": 6,
+          "lostSeconds": 2,
+          "recoverDistance": 3,
+          "recoverSeconds": 1
+        },
+        "collisions": {
+          "mode": "off",
+          "frontMargin": 0.3,
+          "releaseMargin": 0.2
+        }
+      },
+      "ok": true,
+      "source": "src/sim/robot/robotController.ts · src/sim/mission/mission.ts"
+    },
+    {
+      "id": "R-5",
+      "claim": "Observación: el cuerpo acaba en 1,22 m y el mástil empieza en 1,24 m",
+      "measured": {
+        "bodyTop": 1.2200000119209289,
+        "poleBottom": 1.240000010728836
+      },
+      "ok": true,
+      "source": "src/scene/robot/concepts/conceptB.ts",
+      "note": "Hueco exacto sobre la superficie redondeada: se mide por raycast en la fase B."
+    },
+    {
+      "id": "R-6",
+      "claim": "Observación: el arco de llegada queda detrás del robot (z < 0)",
+      "measured": {
+        "zMin": -0.5600000023841858,
+        "zMax": -0.20429572463035583
+      },
+      "ok": true,
+      "source": "src/scene/robot/concepts/conceptB.ts"
+    },
+    {
+      "id": "R-7",
+      "claim": "Observación: el panel frontal no tiene rotación (el comentario dice «slightly tilted»)",
+      "measured": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "comment": "L40"
+      },
+      "ok": true,
+      "source": "src/scene/robot/concepts/conceptB.ts"
+    },
+    {
+      "id": "D-1",
+      "claim": "ROBOT_SPECIFICATION.md §5 desactualizado (huella 0,35 m; estados approach/patrol/return)",
+      "measured": {
+        "footprintLine": 73,
+        "statesLine": 76
+      },
+      "ok": true,
+      "source": "ROBOT_SPECIFICATION.md",
+      "note": "Se corrige con notas trazables en la fase D (sin borrar)."
+    },
+    {
+      "id": "D-2",
+      "claim": "Estado documental de partida",
+      "measured": {
+        "screenshots": 123,
+        "benchResults": 19,
+        "readmeLines": 55,
+        "mermaidBlocks": 0,
+        "license": false,
+        "citation": false
+      },
+      "ok": true,
+      "source": "docs/, bench/, raíz"
+    }
+  ],
+  "failed": 0
+}

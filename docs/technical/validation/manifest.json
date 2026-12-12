@@ -1,0 +1,260 @@
+{
+  "schema": "airport-hri-lab/docs-manifest@1",
+  "note": "Generated resources of the engineering documentation. sha256 = output file; sources = inputs with their own sha256 (or a git ref for history files). reproducibility: geometric = byte-identical on regeneration; visual = tolerance-checked (GPU/Cycles/fonts); documentary = hand-written index or report.",
+  "entries": {
+    "docs/technical/validation/COVERAGE.md": {
+      "path": "docs/technical/validation/COVERAGE.md",
+      "format": "md",
+      "bytes": 19518,
+      "sha256": "41ded296d01dc66c183837b3e5fdd2def0125bbdba0e75cf619f4cfb02258ac9",
+      "reproducibility": "geometric",
+      "sources": [
+        {
+          "path": "tools/docs/traceability/inventory.ts",
+          "sha256": "bf9aa3a67241ca426a84fbd0551a92970e66cfa539b24c0be75db4f288b60537"
+        },
+        {
+          "path": "tools/docs/traceability/build-coverage.ts",
+          "sha256": "2a54681f0a536efd0a1f3966306f2a959b497ee765a19da6bda75044c1ca7d5f"
+        },
+        {
+          "path": "tools/docs/traceability/links.json",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        }
+      ],
+      "sourceTag": "final-2026-12-11",
+      "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
+      "toolsCommit": "0aca0f83208ae3fe7dd5cc2c4c6623e15c39dbff",
+      "toolsTreeClean": false,
+      "command": "node --no-warnings tools/docs/traceability/build-coverage.ts",
+      "tools": {
+        "node": "v23.7.0",
+        "three": "0.187.0"
+      },
+      "generatedAt": "2026-12-12T09:59:39.547Z"
+    },
+    "docs/technical/validation/TPL-000-plantilla.pdf": {
+      "path": "docs/technical/validation/TPL-000-plantilla.pdf",
+      "format": "pdf",
+      "bytes": 119583,
+      "sha256": "178ff630abbc72a1d1cef730c95db5246e6d46b5b118c214e4813335d1c3b8e9",
+      "reproducibility": "visual",
+      "sources": [
+        {
+          "path": "tools/docs/sheet/sheet.ts",
+          "sha256": "087b643596567a7a5af926726f7740a406c858a0e92b40d4b849b4b305ab84b9"
+        },
+        {
+          "path": "tools/docs/sheet/template.ts",
+          "sha256": "4cae5b2eebc73a323713a1bf35094c2956ec852066f7338bc99a2df6d65a0259"
+        }
+      ],
+      "sourceTag": "final-2026-12-11",
+      "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
+      "toolsCommit": "0aca0f83208ae3fe7dd5cc2c4c6623e15c39dbff",
+      "toolsTreeClean": false,
+      "command": "node --no-warnings tools/docs/sheet/template.ts",
+      "tools": {
+        "node": "v23.7.0",
+        "three": "0.187.0",
+        "chrome": "Playwright channel chrome"
+      },
+      "units": "mm",
+      "limitations": [
+        "El PDF incrusta fuentes del sistema: el binario puede variar entre equipos; la geometría vectorial no."
+      ],
+      "generatedAt": "2026-12-12T09:59:43.326Z"
+    },
+    "docs/technical/validation/TPL-000-plantilla.png": {
+      "path": "docs/technical/validation/TPL-000-plantilla.png",
+      "format": "png",
+      "bytes": 132947,
+      "sha256": "a1a7e706f6210460c0a211d61b91dd8b94b10842160dcecc8912c196c8a03e02",
+      "reproducibility": "visual",
+      "sources": [
+        {
+          "path": "tools/docs/sheet/sheet.ts",
+          "sha256": "087b643596567a7a5af926726f7740a406c858a0e92b40d4b849b4b305ab84b9"
+        },
+        {
+          "path": "tools/docs/sheet/template.ts",
+          "sha256": "4cae5b2eebc73a323713a1bf35094c2956ec852066f7338bc99a2df6d65a0259"
+        }
+      ],
+      "sourceTag": "final-2026-12-11",
+      "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
+      "toolsCommit": "0aca0f83208ae3fe7dd5cc2c4c6623e15c39dbff",
+      "toolsTreeClean": false,
+      "command": "node --no-warnings tools/docs/sheet/template.ts",
+      "tools": {
+        "node": "v23.7.0",
+        "three": "0.187.0"
+      },
+      "units": "mm",
+      "generatedAt": "2026-12-12T09:59:43.365Z"
+    },
+    "docs/technical/validation/TPL-000-plantilla.svg": {
+      "path": "docs/technical/validation/TPL-000-plantilla.svg",
+      "format": "svg",
+      "bytes": 11036,
+      "sha256": "ae5099b9210e7d49c40f6ce035c210e36cc193329a04d3bb5ce045b2f53de7d6",
+      "reproducibility": "geometric",
+      "sources": [
+        {
+          "path": "tools/docs/sheet/sheet.ts",
+          "sha256": "087b643596567a7a5af926726f7740a406c858a0e92b40d4b849b4b305ab84b9"
+        },
+        {
+          "path": "tools/docs/sheet/template.ts",
+          "sha256": "4cae5b2eebc73a323713a1bf35094c2956ec852066f7338bc99a2df6d65a0259"
+        }
+      ],
+      "sourceTag": "final-2026-12-11",
+      "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
+      "toolsCommit": "0aca0f83208ae3fe7dd5cc2c4c6623e15c39dbff",
+      "toolsTreeClean": false,
+      "command": "node --no-warnings tools/docs/sheet/template.ts",
+      "tools": {
+        "node": "v23.7.0",
+        "three": "0.187.0"
+      },
+      "units": "mm",
+      "generatedAt": "2026-12-12T09:59:43.286Z"
+    },
+    "docs/technical/validation/TPL-000-scale-check.json": {
+      "path": "docs/technical/validation/TPL-000-scale-check.json",
+      "format": "json",
+      "bytes": 327,
+      "sha256": "c2509e532726c300aecd69e0db4bc0932f7cc5f3541f20686cc760cc8e9a4edf",
+      "reproducibility": "visual",
+      "sources": [
+        {
+          "path": "tools/docs/sheet/sheet.ts",
+          "sha256": "087b643596567a7a5af926726f7740a406c858a0e92b40d4b849b4b305ab84b9"
+        },
+        {
+          "path": "tools/docs/sheet/template.ts",
+          "sha256": "4cae5b2eebc73a323713a1bf35094c2956ec852066f7338bc99a2df6d65a0259"
+        }
+      ],
+      "sourceTag": "final-2026-12-11",
+      "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
+      "toolsCommit": "0aca0f83208ae3fe7dd5cc2c4c6623e15c39dbff",
+      "toolsTreeClean": false,
+      "command": "node --no-warnings tools/docs/sheet/template.ts",
+      "tools": {
+        "node": "v23.7.0",
+        "three": "0.187.0",
+        "sips": "macOS sips"
+      },
+      "units": "mm",
+      "generatedAt": "2026-12-12T09:59:43.893Z"
+    },
+    "docs/technical/validation/audit-verification.json": {
+      "path": "docs/technical/validation/audit-verification.json",
+      "format": "json",
+      "bytes": 14737,
+      "sha256": "215a0896c8332f749beb6ed9d8a14004b6d9cc1a8087ac1e4c2dbd548252b72d",
+      "reproducibility": "geometric",
+      "sources": [
+        {
+          "path": "src/data/floorplans/t4-p2-checkin.json",
+          "sha256": "ee9da38f0e7473aa20ac6f24ba556d574e3290cf82e5224a3872ae259cc3fe52"
+        },
+        {
+          "path": "src/data/checkin/t4-p2.checkin.json",
+          "sha256": "28b21e3fb724985f9c7e34108a15a6aaef7115db9af3b2f43943d1dad8d68085"
+        },
+        {
+          "path": "src/scene/robot/concepts/conceptB.ts",
+          "sha256": "5e80dea7517f1e94df84e9363fb3a8b1680f47f2301d50b47753413f0edc235b"
+        },
+        {
+          "path": "src/sim/nav/grid.ts",
+          "sha256": "a1615a4b1f4ea0774d3ed590576c2e4c465f003934d0b59303885f1e3a3af990"
+        },
+        {
+          "path": "src/sim/mission/mission.ts",
+          "sha256": "73a644593287daca0dfb1e269e93c404a6505867c0ca9d963a1124b8a97ce884"
+        },
+        {
+          "path": "tools/docs/audit/verify-audit.ts",
+          "sha256": "5b9b8d00466f9e3afc4cde4a1071f511c64b36bf3e743f227813f0cf5f1b777c"
+        }
+      ],
+      "sourceTag": "final-2026-12-11",
+      "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
+      "toolsCommit": "0aca0f83208ae3fe7dd5cc2c4c6623e15c39dbff",
+      "toolsTreeClean": false,
+      "command": "node --no-warnings tools/docs/audit/verify-audit.ts",
+      "tools": {
+        "node": "v23.7.0",
+        "three": "0.187.0"
+      },
+      "units": "m",
+      "generatedAt": "2026-12-12T09:59:40.075Z"
+    },
+    "docs/technical/validation/coverage.csv": {
+      "path": "docs/technical/validation/coverage.csv",
+      "format": "csv",
+      "bytes": 12675,
+      "sha256": "b8d0be3ce72bdce465aa6110593a05fa0bba52fbbe3f8e6d637610ceae710505",
+      "reproducibility": "geometric",
+      "sources": [
+        {
+          "path": "tools/docs/traceability/inventory.ts",
+          "sha256": "bf9aa3a67241ca426a84fbd0551a92970e66cfa539b24c0be75db4f288b60537"
+        },
+        {
+          "path": "tools/docs/traceability/build-coverage.ts",
+          "sha256": "2a54681f0a536efd0a1f3966306f2a959b497ee765a19da6bda75044c1ca7d5f"
+        },
+        {
+          "path": "tools/docs/traceability/links.json",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        }
+      ],
+      "sourceTag": "final-2026-12-11",
+      "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
+      "toolsCommit": "0aca0f83208ae3fe7dd5cc2c4c6623e15c39dbff",
+      "toolsTreeClean": false,
+      "command": "node --no-warnings tools/docs/traceability/build-coverage.ts",
+      "tools": {
+        "node": "v23.7.0",
+        "three": "0.187.0"
+      },
+      "generatedAt": "2026-12-12T09:59:39.509Z"
+    },
+    "docs/technical/validation/coverage.json": {
+      "path": "docs/technical/validation/coverage.json",
+      "format": "json",
+      "bytes": 33809,
+      "sha256": "8cc59420a9fb882840b5e3ae181d8d3dcd2f7270dd1d4c43665a1c84cf02f971",
+      "reproducibility": "geometric",
+      "sources": [
+        {
+          "path": "tools/docs/traceability/inventory.ts",
+          "sha256": "bf9aa3a67241ca426a84fbd0551a92970e66cfa539b24c0be75db4f288b60537"
+        },
+        {
+          "path": "tools/docs/traceability/build-coverage.ts",
+          "sha256": "2a54681f0a536efd0a1f3966306f2a959b497ee765a19da6bda75044c1ca7d5f"
+        },
+        {
+          "path": "tools/docs/traceability/links.json",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        }
+      ],
+      "sourceTag": "final-2026-12-11",
+      "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
+      "toolsCommit": "0aca0f83208ae3fe7dd5cc2c4c6623e15c39dbff",
+      "toolsTreeClean": false,
+      "command": "node --no-warnings tools/docs/traceability/build-coverage.ts",
+      "tools": {
+        "node": "v23.7.0",
+        "three": "0.187.0"
+      },
+      "generatedAt": "2026-12-12T09:59:39.470Z"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "pdf": "docs/technical/validation/TPL-000-plantilla.pdf",
+  "mediaBoxPt": [
+    0,
+    0,
+    1191.12,
+    841.91998
+  ],
+  "pageWidthMm": 420.201,
+  "nominalA3Mm": [
+    420,
+    297
+  ],
+  "rasterPxPerMm": 11.806,
+  "calibrationNominalMm": 100,
+  "calibrationMeasuredMm": 100.032,
+  "resolutionMm": 0.085,
+  "ok": true
+}
