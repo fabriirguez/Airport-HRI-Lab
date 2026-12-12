@@ -2,6 +2,8 @@
 # editable .blend with separate collections, measures per-object bounding boxes, renders orthographic silhouettes
 # (Workbench) for the geometric comparison and presentation renders (Cycles). Geometry is never modified: studio
 # cameras/lights, exploded offsets and state line-ups live in their own collections (linked duplicates / instances).
+# E (D-035): the names of collections, objects, cameras, lights and materials stay in Spanish: they are identifiers inside
+# the published .blend files, which are not rebuilt for the language change; comments and messages are English.
 # Usage: Blender -b --factory-startup -P tools/docs/blender/build_robot_blend.py -- <config.json>
 import bpy, json, math, sys
 from mathutils import Vector
@@ -97,13 +99,13 @@ def camera(name, loc_gltf, look_gltf, fov_deg=30, ortho=None):
     o.location = g2b(loc_gltf); o.rotation_euler = (g2b(look_gltf) - o.location).to_track_quat('-Z', 'Y').to_euler()
     return o
 
-# ------------------------------------------------------------------ bounding boxes (glTF axes, metres)
+# ------------------------------------------------------------------ bounding boxes (glTF axes, meters)
 bb = {}
 for o in meshes:
     mn, mx = world_bbox(o)
     # Blender (x, y, z) -> glTF (x, z, -y)
     bb[o.name] = {'min': [mn.x, mn.z, -mx.y], 'max': [mx.x, mx.z, -mn.y]}
-json.dump({'blender': bpy.app.version_string, 'importer': 'io_import_scene_gltf2 (bundled)', 'axes': 'glTF (x, y up, z forward), metres; converted from Blender Z-up', 'objects': bb}, open(P(cfg['bboxOut']), 'w'), indent=2)
+json.dump({'blender': bpy.app.version_string, 'importer': 'io_import_scene_gltf2 (bundled)', 'axes': 'glTF (x, y up, z forward), meters; converted from Blender Z-up', 'objects': bb}, open(P(cfg['bboxOut']), 'w'), indent=2)
 
 def layer(coll):
     def find(lc):

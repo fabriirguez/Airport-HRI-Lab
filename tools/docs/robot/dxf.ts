@@ -11,8 +11,8 @@ import { view } from './common.ts';
 const OUT = 'docs/technical/robot/sheets/ROB-002.dxf';
 // view origins in model mm (first angle: top below the front view, bottom above, left view on the right…)
 const LAYOUT: Array<[keyof typeof VIEWS, number, number, string]> = [
-  ['front', 0, 0, 'A ALZADO'], ['rightSide', -1300, 0, 'C LATERAL DERECHA (observador en +X)'], ['leftSide', 1300, 0, 'D LATERAL IZQUIERDA (observador en -X)'],
-  ['rear', 2600, 0, 'E POSTERIOR'], ['top', 0, -900, 'B SUPERIOR'], ['bottom', 0, 2700, 'F INFERIOR'],
+  ['front', 0, 0, 'A ELEVATION'], ['rightSide', -1300, 0, 'C RIGHT SIDE (observer at +X)'], ['leftSide', 1300, 0, 'D LEFT SIDE (observer at -X)'],
+  ['rear', 2600, 0, 'E REAR'], ['top', 0, -900, 'B TOP'], ['bottom', 0, 2700, 'F BOTTOM'],
 ];
 const g = (code: number, v: string | number) => `${code}\n${v}\n`;
 let ents = '';
@@ -24,8 +24,8 @@ for (const [v, ox, oy, label] of LAYOUT) {
   for (const [layer, lines] of [['VISIBLE', r.visible], ['OCULTA', r.hidden], ['FANTASMA', r.phantom]] as const) for (const l of lines) for (let i = 1; i < l.length; i++) { ents += lineEnt(layer, l[i - 1]!, l[i]!, ox, oy); count++; }
   ents += textEnt(label, ox - 400, oy + (v === 'top' ? -700 : v === 'bottom' ? -650 : -150), 35);
 }
-ents += textEnt('Airport HRI Lab · Compañero · ROB-002 (DXF de evaluación) · unidades: mm · escala 1:1 del modelo · commit 7976663', -1300, -1800, 40);
-ents += textEnt('Generado desde las mallas de buildConceptB (tools/docs/robot/dxf.ts). No es un plano de fabricación.', -1300, -1870, 30);
+ents += textEnt('Airport HRI Lab · Compañero · ROB-002 (evaluation DXF) · units: mm · model scale 1:1 · commit 7976663', -1300, -1800, 40);
+ents += textEnt('Generated from the buildConceptB meshes (tools/docs/robot/dxf.ts). This is not a manufacturing drawing.', -1300, -1870, 30);
 const ltype = (name: string, desc: string, pattern: number[]) => g(0, 'LTYPE') + g(2, name) + g(70, 0) + g(3, desc) + g(72, 65) + g(73, pattern.length) + g(40, pattern.reduce((s, x) => s + Math.abs(x), 0)) + pattern.map((p) => g(49, p)).join('');
 const layerT = (name: string, color: number, lt: string) => g(0, 'LAYER') + g(2, name) + g(70, 0) + g(62, color) + g(6, lt);
 const dxf = g(0, 'SECTION') + g(2, 'HEADER') + g(9, '$ACADVER') + g(1, 'AC1009') + g(9, '$INSBASE') + g(10, 0) + g(20, 0) + g(30, 0) + g(9, '$LUNITS') + g(70, 2) + g(9, '$LTSCALE') + g(40, 10) + g(0, 'ENDSEC')
@@ -34,5 +34,5 @@ const dxf = g(0, 'SECTION') + g(2, 'HEADER') + g(9, '$ACADVER') + g(1, 'AC1009')
   + g(0, 'TABLE') + g(2, 'LAYER') + g(70, 4) + layerT('VISIBLE', 7, 'CONTINUOUS') + layerT('OCULTA', 8, 'DASHED') + layerT('FANTASMA', 1, 'PHANTOM') + layerT('TEXTO', 7, 'CONTINUOUS') + g(0, 'ENDTAB')
   + g(0, 'ENDSEC') + g(0, 'SECTION') + g(2, 'ENTITIES') + ents + g(0, 'ENDSEC') + g(0, 'EOF');
 writeFileSync(abs(OUT), dxf);
-record(OUT, { format: 'dxf (R12/AC1009)', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/robot/dxf.ts', units: 'mm', axes: 'vistas en el plano XY del DXF, Y hacia arriba', sources: ['src/scene/robot/concepts/conceptB.ts', 'tools/docs/robot/dxf.ts', 'tools/docs/lib/hlr.ts'], limitations: ['Evaluación: solo líneas (sin cotas asociativas). R12 no declara unidades en la cabecera: el texto del dibujo indica mm.'] });
-console.log(`${OUT} · ${count} líneas`);
+record(OUT, { format: 'dxf (R12/AC1009)', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/robot/dxf.ts', units: 'mm', axes: 'views in the XY plane of the DXF, Y up', sources: ['src/scene/robot/concepts/conceptB.ts', 'tools/docs/robot/dxf.ts', 'tools/docs/lib/hlr.ts'], limitations: ['Evaluation: lines only (no associative dimensions). R12 does not declare units in the header: the drawing text states mm.'] });
+console.log(`${OUT} · ${count} lines`);

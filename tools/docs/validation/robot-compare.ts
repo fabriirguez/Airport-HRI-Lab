@@ -61,9 +61,9 @@ for (const v of Object.keys(EXTENT) as V[]) {
   let s2 = 0, s2ok = 0; for (let y = 0; y < wm.h; y++) for (let x = 0; x < wm.w; x++) { if (!wm.on(x, y)) continue; const edge = !wm.on(x - 1, y) || !wm.on(x + 1, y) || !wm.on(x, y - 1) || !wm.on(x, y + 1); if (!edge) continue; s2++; if (near(all, wm.w, wm.h, x, y, 2)) s2ok++; }
   const wb = bboxOf(wm), bb = bboxOf(bm);
   views[v] = { iouWebglBlender: inter / uni, webglBboxPx: wb, blenderBboxPx: bb, drawnLinesOnGeometryAll: s1ok / s1, drawnLinesOnGeometry: s1ok / (s1 - s1flat), renderedOutlineDrawn: s2ok / s2, samples: { drawn: s1, offSilhouette: s1 - s1ok, edgeOnFlatParts: s1flat, unexplainedOff: unexplained, outline: s2 }, flatPartsInView: flat.map((f) => f.name), edgeOnSamplesByPart: byPart };
-  console.log(`${v.padEnd(8)} IoU ${(inter / uni).toFixed(4)} · líneas del plano sobre la geometría: todas ${(100 * s1ok / s1).toFixed(2)} % · sin piezas planas de canto ${(100 * s1ok / (s1 - s1flat)).toFixed(2)} % (${Object.entries(byPart).map(([k, n]) => `${k} ${n}`).join(', ') || 'ninguna'}; sin explicar ${unexplained}) · contorno dibujado ${(100 * s2ok / s2).toFixed(2)} %`);
+  console.log(`${v.padEnd(8)} IoU ${(inter / uni).toFixed(4)} · drawing lines on the geometry: all ${(100 * s1ok / s1).toFixed(2)} % · without flat parts seen edge-on ${(100 * s1ok / (s1 - s1flat)).toFixed(2)} % (${Object.entries(byPart).map(([k, n]) => `${k} ${n}`).join(', ') || 'none'}; unexplained ${unexplained}) · outline drawn ${(100 * s2ok / s2).toFixed(2)} %`);
 }
-result['silhouettes'] = { thresholds: { iou: 0.98, drawnLinesOnGeometry: 0.99, renderedOutlineDrawn: 0.98 }, note: 'drawnLinesOnGeometryAll = todas las líneas visibles (cifra original). drawnLinesOnGeometry = excluidas las muestras de piezas planas vistas exactamente de canto (edgeOnSamplesByPart), que WebGL no rasteriza: es una cifra filtrada, no una cobertura total. Criterio cambiado en la fase C después de ver 93,14 % / 98,96 % tras corregir el encadenado de lib/hlr.ts; en B la cifra era 100 % porque el error perdía precisamente esas aristas.', views };
+result['silhouettes'] = { thresholds: { iou: 0.98, drawnLinesOnGeometry: 0.99, renderedOutlineDrawn: 0.98 }, note: 'drawnLinesOnGeometryAll = every visible line (original figure). drawnLinesOnGeometry = excluding the samples of flat parts seen exactly edge-on (edgeOnSamplesByPart), which WebGL does not rasterize: it is a filtered figure, not a total coverage. Criterion changed in phase C after seeing 93.14 % / 98.96 % once the chaining of lib/hlr.ts was fixed; in B the figure was 100 % because the bug lost precisely those edges.', views };
 
 // 4. GLB conformance
 const conf: Record<string, unknown> = {};
@@ -74,25 +74,25 @@ result['gltfValidator'] = conf;
 const TH = { iou: 0.98, drawnLinesOnGeometry: 0.99, renderedOutlineDrawn: 0.98 } as const;
 const checks: Array<{ check: string; value: number | string; threshold: string; ok: boolean }> = [];
 const bb = result['boundingBoxes'] as { maxGlbDiff: number; maxBlenderDiff: number; parts: Array<{ inGlb: boolean; inBlender: boolean }> };
-checks.push({ check: 'envolventes GLB (máx. mm)', value: bb.maxGlbDiff, threshold: `≤ ${TOL_BOX}`, ok: bb.maxGlbDiff <= TOL_BOX && bb.parts.every((p) => p.inGlb) });
-checks.push({ check: 'envolventes Blender (máx. mm)', value: bb.maxBlenderDiff, threshold: `≤ ${TOL_BOX}`, ok: bb.maxBlenderDiff <= TOL_BOX && bb.parts.every((p) => p.inBlender) });
+checks.push({ check: 'GLB bounding boxes (max mm)', value: bb.maxGlbDiff, threshold: `≤ ${TOL_BOX}`, ok: bb.maxGlbDiff <= TOL_BOX && bb.parts.every((p) => p.inGlb) });
+checks.push({ check: 'Blender bounding boxes (max mm)', value: bb.maxBlenderDiff, threshold: `≤ ${TOL_BOX}`, ok: bb.maxBlenderDiff <= TOL_BOX && bb.parts.every((p) => p.inBlender) });
 for (const [v, r] of Object.entries(views) as Array<[string, { iouWebglBlender: number; drawnLinesOnGeometry: number; renderedOutlineDrawn: number }]>) {
   checks.push({ check: `${v} · IoU WebGL/Blender`, value: r.iouWebglBlender, threshold: `≥ ${TH.iou}`, ok: r.iouWebglBlender >= TH.iou });
-  checks.push({ check: `${v} · líneas del plano sobre la geometría (excluidas las piezas planas de canto)`, value: r.drawnLinesOnGeometry, threshold: `≥ ${TH.drawnLinesOnGeometry}`, ok: r.drawnLinesOnGeometry >= TH.drawnLinesOnGeometry });
+  checks.push({ check: `${v} · drawing lines on the geometry (excluding flat parts seen edge-on)`, value: r.drawnLinesOnGeometry, threshold: `≥ ${TH.drawnLinesOnGeometry}`, ok: r.drawnLinesOnGeometry >= TH.drawnLinesOnGeometry });
   checks.push({ check: `${v} · contorno renderizado dibujado`, value: r.renderedOutlineDrawn, threshold: `≥ ${TH.renderedOutlineDrawn}`, ok: r.renderedOutlineDrawn >= TH.renderedOutlineDrawn });
 }
-for (const [f, r] of Object.entries(conf) as Array<[string, { errors: number; warnings: number }]>) checks.push({ check: `glTF ${f}`, value: `${r.errors} errores · ${r.warnings} avisos`, threshold: '0 errores · 0 avisos', ok: r.errors === 0 && r.warnings === 0 });
+for (const [f, r] of Object.entries(conf) as Array<[string, { errors: number; warnings: number }]>) checks.push({ check: `glTF ${f}`, value: `${r.errors} errors · ${r.warnings} warnings`, threshold: '0 errors · 0 warnings', ok: r.errors === 0 && r.warnings === 0 });
 // D.1 · identifiers: the boxes are matched BY NAME, so duplicated names in a GLB, or a Blender object renamed with a
 // .NNN suffix (Blender's answer to a duplicated name), would make the match ambiguous
-for (const f of readdirSync(abs('docs/technical/models/robot')).filter((x) => x.endsWith('.glb'))) { const iss = glbMeshNameIssues(`docs/technical/models/robot/${f}`); checks.push({ check: `nombres de malla únicos ${f}`, value: iss.length ? iss.map((p) => `${p.id}: ${p.problem}`).join('; ') : 'únicos', threshold: 'sin duplicados ni mallas sin nombre', ok: iss.length === 0 }); }
-{ const renamed = Object.keys(bl.objects).filter((k) => /\.\d{3}$/.test(k)); checks.push({ check: 'Blender: piezas sin renombrar por duplicado (.NNN)', value: renamed.length ? renamed.join(', ') : 'ninguna', threshold: 'ninguna', ok: renamed.length === 0 }); }
+for (const f of readdirSync(abs('docs/technical/models/robot')).filter((x) => x.endsWith('.glb'))) { const iss = glbMeshNameIssues(`docs/technical/models/robot/${f}`); checks.push({ check: `unique mesh names ${f}`, value: iss.length ? iss.map((p) => `${p.id}: ${p.problem}`).join('; ') : 'unique', threshold: 'no duplicates and no unnamed meshes', ok: iss.length === 0 }); }
+{ const renamed = Object.keys(bl.objects).filter((k) => /\.\d{3}$/.test(k)); checks.push({ check: 'Blender: no part renamed as a duplicate (.NNN)', value: renamed.length ? renamed.join(', ') : 'none', threshold: 'none', ok: renamed.length === 0 }); }
 result['checks'] = checks; result['passed'] = checks.every((c) => c.ok);
 
 const OUT = `${VAL}/comparison.json`;
 writeFileSync(abs(OUT), JSON.stringify(result, null, 2) + '\n');
 record(OUT, { format: 'json', reproducibility: 'visual', command: 'node --no-warnings tools/docs/validation/robot-compare.ts', sources: ['tools/docs/validation/robot-compare.ts', 'tools/docs/validation/glb.ts', 'docs/technical/robot/data/companero.geometry.json', 'docs/technical/models/robot/companero_geometry.glb', `${VAL}/blender_bboxes.json`], tools: { 'gltf-validator': '2.0.0-dev.3.10' } });
 const bbx = result['boundingBoxes'] as { maxGlbDiff: number; maxBlenderDiff: number };
-console.log(`envolventes: GLB máx. ${bbx.maxGlbDiff.toFixed(3)} mm · Blender máx. ${bbx.maxBlenderDiff.toFixed(3)} mm (tolerancia ${TOL_BOX} mm)`);
-for (const c of checks.filter((x) => !x.ok)) console.error(`FALLA ${c.check}: ${c.value} (umbral ${c.threshold})`);
-console.log(`${checks.filter((c) => c.ok).length}/${checks.length} comprobaciones dentro de umbral`);
+console.log(`bounding boxes: GLB max ${bbx.maxGlbDiff.toFixed(3)} mm · Blender max ${bbx.maxBlenderDiff.toFixed(3)} mm (tolerance ${TOL_BOX} mm)`);
+for (const c of checks.filter((x) => !x.ok)) console.error(`FAIL ${c.check}: ${c.value} (threshold ${c.threshold})`);
+console.log(`${checks.filter((c) => c.ok).length}/${checks.length} checks within threshold`);
 if (!result['passed']) process.exitCode = 1;

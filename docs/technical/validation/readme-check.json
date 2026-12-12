@@ -1,0 +1,441 @@
+{
+  "note": "Checks of README.md and README.es.md (tools/docs/readme/check-readme.ts). Figures come from docs/assets/readme/facts.json.",
+  "images": [
+    {
+      "src": "docs/assets/readme/logo-light.svg",
+      "bytes": 2698
+    },
+    {
+      "src": "docs/assets/readme/badges/version.svg",
+      "bytes": 760
+    },
+    {
+      "src": "docs/assets/readme/badges/unit-tests.svg",
+      "bytes": 710
+    },
+    {
+      "src": "docs/assets/readme/badges/e2e-tests.svg",
+      "bytes": 764
+    },
+    {
+      "src": "docs/assets/readme/badges/performance.svg",
+      "bytes": 743
+    },
+    {
+      "src": "docs/assets/readme/badges/doc-coverage.svg",
+      "bytes": 776
+    },
+    {
+      "src": "docs/assets/readme/badges/architecture.svg",
+      "bytes": 719
+    },
+    {
+      "src": "docs/assets/readme/badges/sheets.svg",
+      "bytes": 731
+    },
+    {
+      "src": "docs/assets/readme/badges/participants.svg",
+      "bytes": 762
+    },
+    {
+      "src": "docs/assets/readme/badges/license.svg",
+      "bytes": 717
+    },
+    {
+      "src": "docs/technical/renders/app/app_passenger_facturacion_start.jpg",
+      "bytes": 323658
+    },
+    {
+      "src": "docs/technical/interfaces/captures/ui_kiosk_confirm.jpg",
+      "bytes": 180129
+    },
+    {
+      "src": "docs/technical/interfaces/captures/ui_researcher_attempt_closed.jpg",
+      "bytes": 126975
+    },
+    {
+      "src": "docs/technical/interfaces/captures/ui_operator_c09.jpg",
+      "bytes": 113778
+    },
+    {
+      "src": "docs/technical/interfaces/captures/ui_replay_isometric.jpg",
+      "bytes": 169644
+    },
+    {
+      "src": "docs/technical/interfaces/captures/ui_inspect_st29.jpg",
+      "bytes": 165505
+    },
+    {
+      "src": "docs/technical/renders/app/app_passenger_ab_start.jpg",
+      "bytes": 266843
+    },
+    {
+      "src": "docs/technical/t4/sheets/T4-001.png",
+      "bytes": 210407
+    },
+    {
+      "src": "docs/technical/t4/sheets/T4-007.png",
+      "bytes": 836282
+    },
+    {
+      "src": "docs/technical/renders/cycles/companero_states_lineup_cycles.jpg",
+      "bytes": 192159
+    },
+    {
+      "src": "docs/technical/robot/sheets/ROB-001.png",
+      "bytes": 140752
+    },
+    {
+      "src": "docs/technical/robot/sheets/ROB-010.png",
+      "bytes": 106042
+    },
+    {
+      "src": "docs/assets/readme/logo-light.es.svg",
+      "bytes": 2737
+    },
+    {
+      "src": "docs/assets/readme/badges/es/version.svg",
+      "bytes": 763
+    },
+    {
+      "src": "docs/assets/readme/badges/es/unit-tests.svg",
+      "bytes": 744
+    },
+    {
+      "src": "docs/assets/readme/badges/es/e2e-tests.svg",
+      "bytes": 812
+    },
+    {
+      "src": "docs/assets/readme/badges/es/performance.svg",
+      "bytes": 753
+    },
+    {
+      "src": "docs/assets/readme/badges/es/doc-coverage.svg",
+      "bytes": 776
+    },
+    {
+      "src": "docs/assets/readme/badges/es/architecture.svg",
+      "bytes": 753
+    },
+    {
+      "src": "docs/assets/readme/badges/es/sheets.svg",
+      "bytes": 729
+    },
+    {
+      "src": "docs/assets/readme/badges/es/participants.svg",
+      "bytes": 765
+    },
+    {
+      "src": "docs/assets/readme/badges/es/license.svg",
+      "bytes": 751
+    }
+  ],
+  "imageBytes": 2851137,
+  "assets": [
+    {
+      "path": "docs/assets/readme/README.md",
+      "bytes": 6678
+    },
+    {
+      "path": "docs/assets/readme/badges/architecture.svg",
+      "bytes": 719
+    },
+    {
+      "path": "docs/assets/readme/badges/doc-coverage.svg",
+      "bytes": 776
+    },
+    {
+      "path": "docs/assets/readme/badges/e2e-tests.svg",
+      "bytes": 764
+    },
+    {
+      "path": "docs/assets/readme/badges/es/architecture.svg",
+      "bytes": 753
+    },
+    {
+      "path": "docs/assets/readme/badges/es/doc-coverage.svg",
+      "bytes": 776
+    },
+    {
+      "path": "docs/assets/readme/badges/es/e2e-tests.svg",
+      "bytes": 812
+    },
+    {
+      "path": "docs/assets/readme/badges/es/license.svg",
+      "bytes": 751
+    },
+    {
+      "path": "docs/assets/readme/badges/es/participants.svg",
+      "bytes": 765
+    },
+    {
+      "path": "docs/assets/readme/badges/es/performance.svg",
+      "bytes": 753
+    },
+    {
+      "path": "docs/assets/readme/badges/es/sheets.svg",
+      "bytes": 729
+    },
+    {
+      "path": "docs/assets/readme/badges/es/unit-tests.svg",
+      "bytes": 744
+    },
+    {
+      "path": "docs/assets/readme/badges/es/version.svg",
+      "bytes": 763
+    },
+    {
+      "path": "docs/assets/readme/badges/license.svg",
+      "bytes": 717
+    },
+    {
+      "path": "docs/assets/readme/badges/participants.svg",
+      "bytes": 762
+    },
+    {
+      "path": "docs/assets/readme/badges/performance.svg",
+      "bytes": 743
+    },
+    {
+      "path": "docs/assets/readme/badges/sheets.svg",
+      "bytes": 731
+    },
+    {
+      "path": "docs/assets/readme/badges/unit-tests.svg",
+      "bytes": 710
+    },
+    {
+      "path": "docs/assets/readme/badges/version.svg",
+      "bytes": 760
+    },
+    {
+      "path": "docs/assets/readme/facts.json",
+      "bytes": 3683
+    },
+    {
+      "path": "docs/assets/readme/logo-dark.es.svg",
+      "bytes": 2807
+    },
+    {
+      "path": "docs/assets/readme/logo-dark.svg",
+      "bytes": 2768
+    },
+    {
+      "path": "docs/assets/readme/logo-light.es.svg",
+      "bytes": 2737
+    },
+    {
+      "path": "docs/assets/readme/logo-light.svg",
+      "bytes": 2698
+    },
+    {
+      "path": "docs/assets/readme/mark.svg",
+      "bytes": 2166
+    },
+    {
+      "path": "docs/assets/readme/palette.svg",
+      "bytes": 4696
+    }
+  ],
+  "checks": [
+    {
+      "id": "B-1",
+      "claim": "the two READMEs have the same shape (sections, tables, lists, code blocks, diagrams, callouts)",
+      "ok": true,
+      "detail": {
+        "en": {
+          "h2": 11,
+          "h3": 0,
+          "tableRows": 34,
+          "codeBlocks": 2,
+          "mermaid": [
+            "ARQ-01"
+          ],
+          "callouts": 1,
+          "listItems": 33
+        },
+        "es": {
+          "h2": 11,
+          "h3": 0,
+          "tableRows": 34,
+          "codeBlocks": 2,
+          "mermaid": [
+            "ARQ-01"
+          ],
+          "callouts": 1,
+          "listItems": 33
+        }
+      }
+    },
+    {
+      "id": "B-2",
+      "claim": "the two READMEs link the same set of targets (except the link to each other)",
+      "ok": true,
+      "detail": {
+        "onlyEn": [],
+        "onlyEs": []
+      }
+    },
+    {
+      "id": "B-3",
+      "claim": "the two READMEs show the same images in the same order (Spanish logo and badges allowed)",
+      "ok": true,
+      "detail": {
+        "en": 23,
+        "es": 23
+      }
+    },
+    {
+      "id": "F-1",
+      "claim": "README.md: every fraction a/b is a value of facts.json",
+      "ok": true,
+      "detail": {
+        "found": [
+          "252/252",
+          "122/122",
+          "94/94",
+          "188/188",
+          "38/38",
+          "64/64"
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "id": "F-2",
+      "claim": "README.md: the figures with a label are the values of facts.json",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "F-3",
+      "claim": "README.md: the status of each case C01–C10 is that of TRACEABILITY §5",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "F-4",
+      "claim": "README.md: no figure of an earlier state (246 unit tests, 186 checks)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "F-1",
+      "claim": "README.es.md: every fraction a/b is a value of facts.json",
+      "ok": true,
+      "detail": {
+        "found": [
+          "252/252",
+          "122/122",
+          "94/94",
+          "188/188",
+          "38/38",
+          "64/64"
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "id": "F-2",
+      "claim": "README.es.md: the figures with a label are the values of facts.json",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "F-3",
+      "claim": "README.es.md: the status of each case C01–C10 is that of TRACEABILITY §5",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "F-4",
+      "claim": "README.es.md: no figure of an earlier state (246 unit tests, 186 checks)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "I-1",
+      "claim": "README.md: every image is local, exists, has an alt text and appears once; badge alt = badge title",
+      "ok": true,
+      "detail": {
+        "problems": [],
+        "twice": []
+      }
+    },
+    {
+      "id": "I-2",
+      "claim": "README.md: every caption that names a sheet is next to the image of that sheet",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "I-1",
+      "claim": "README.es.md: every image is local, exists, has an alt text and appears once; badge alt = badge title",
+      "ok": true,
+      "detail": {
+        "problems": [],
+        "twice": []
+      }
+    },
+    {
+      "id": "I-2",
+      "claim": "README.es.md: every caption that names a sheet is next to the image of that sheet",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "L-1",
+      "claim": "README.md: relative links, anchors and HTML references resolve",
+      "ok": true,
+      "detail": {
+        "markdownLinks": 66,
+        "problems": [],
+        "html": 28,
+        "badHtml": []
+      }
+    },
+    {
+      "id": "L-2",
+      "claim": "README.md: the only external links are the private release of this repository",
+      "ok": true,
+      "detail": [
+        "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1",
+        "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1"
+      ]
+    },
+    {
+      "id": "L-1",
+      "claim": "README.es.md: relative links, anchors and HTML references resolve",
+      "ok": true,
+      "detail": {
+        "markdownLinks": 67,
+        "problems": [],
+        "html": 28,
+        "badHtml": []
+      }
+    },
+    {
+      "id": "L-2",
+      "claim": "README.es.md: the only external links are the private release of this repository",
+      "ok": true,
+      "detail": [
+        "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1",
+        "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1"
+      ]
+    },
+    {
+      "id": "S-1",
+      "claim": "no image shown is larger than 1 MiB",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "D-1",
+      "claim": "no README asset is a copy of another file of the repository",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "passed": 21,
+  "failed": 0
+}

@@ -5,7 +5,7 @@
   "checks": [
     {
       "id": "V-1",
-      "claim": "La etiqueta final-2026-12-11 apunta a 7976663",
+      "claim": "The tag final-2026-12-11 points to 7976663",
       "measured": "79766630b437dded764d1add1495de146f78c172",
       "ok": true,
       "source": "git"
@@ -20,20 +20,20 @@
     {
       "id": "V-inv",
       "claim": "git diff final-2026-12-11 -- src tests package.json package-lock.json vite.config.ts index.html tsconfig.json playwright.config.ts vitest.config.ts floorplans",
-      "measured": "vacío",
+      "measured": "empty",
       "ok": true,
       "source": "git"
     },
     {
       "id": "V-inv",
-      "claim": "assets/reference-private sin archivos versionados",
-      "measured": "ninguno",
+      "claim": "assets/reference-private without tracked files",
+      "measured": "none",
       "ok": true,
       "source": "git"
     },
     {
       "id": "T-1",
-      "claim": "Plano 144 × 80 m, celda 0,25 m, 1 unidad SVG = 1 m",
+      "claim": "Floor plan 144 × 80 m, cell 0.25 m, 1 SVG unit = 1 m",
       "measured": {
         "width": 144,
         "height": 80,
@@ -45,7 +45,7 @@
     },
     {
       "id": "T-2",
-      "claim": "El plano tiene 32 elementos",
+      "claim": "The floor plan has 32 elements",
       "measured": {
         "total": 32,
         "byType": {
@@ -66,7 +66,7 @@
     },
     {
       "id": "T-3",
-      "claim": "floorplanHash 1c6707e1db… (D-022) y reproducible como SHA-256 del cuerpo JSON",
+      "claim": "floorplanHash 1c6707e1db… (D-022) and reproducible as the SHA-256 of the JSON body",
       "measured": {
         "stored": "1c6707e1dba851d7ce690c01951356f78517b5d5d8f4dc7c6a8543eeefe525fa",
         "recomputed": "1c6707e1dba851d7ce690c01951356f78517b5d5d8f4dc7c6a8543eeefe525fa"
@@ -76,7 +76,7 @@
     },
     {
       "id": "T-4",
-      "claim": "Islas I1–I4 de 14 × 36,5 m",
+      "claim": "Islands I1–I4 of 14 × 36.5 m",
       "measured": [
         {
           "id": "I1",
@@ -128,7 +128,7 @@
     },
     {
       "id": "T-5",
-      "claim": "Cinco pilares r 0,6 m en y = 29, paso 36 m",
+      "claim": "Five pillars r 0.6 m at y = 29, spacing 36 m",
       "measured": [
         {
           "kind": "circle",
@@ -166,7 +166,7 @@
     },
     {
       "id": "T-6",
-      "claim": "START-1 en (44, 54), r 1",
+      "claim": "START-1 at (44, 54), r 1",
       "measured": {
         "id": "START-1",
         "position": {
@@ -180,7 +180,7 @@
     },
     {
       "id": "T-7",
-      "claim": "Zonas de espera r 1,5 m, permanencia 3 s",
+      "claim": "Wait zones r 1.5 m, dwell 3 s",
       "measured": [
         {
           "id": "WZ-CK-A",
@@ -230,7 +230,7 @@
     },
     {
       "id": "N-1",
-      "claim": "Rejilla del robot 576 × 320 celdas de 0,25 m",
+      "claim": "Robot grid 576 × 320 cells of 0.25 m",
       "measured": {
         "cols": 576,
         "rows": 320,
@@ -241,7 +241,7 @@
     },
     {
       "id": "N-2",
-      "claim": "Inflado ≈ 0,602 m = 0,275 + 0,15 + ½ diagonal de celda",
+      "claim": "Inflation ≈ 0.602 m = 0.275 + 0.15 + ½ cell diagonal",
       "measured": {
         "inflation": 0.6017766952966369,
         "guaranteedClearance": 0.42500000000000004,
@@ -252,7 +252,7 @@
     },
     {
       "id": "N-3",
-      "claim": "Parámetros de navegación del robot 0,275 / 0,15 m y del pasajero 0,25 / 0",
+      "claim": "Navigation parameters of the robot 0.275 / 0.15 m and of the passenger 0.25 / 0",
       "measured": {
         "robot": {
           "footprintRadius": 0.275,
@@ -268,7 +268,7 @@
     },
     {
       "id": "N-4",
-      "claim": "La misión A/B navega SIN mobiliario; la de facturación navega CON las cintas y quioscos de la configuración (ambas rejillas son las que usa el simulador)",
+      "claim": "The A/B mission navigates WITHOUT furniture; the check-in mission navigates WITH the belts and kiosks of the configuration (both grids are the ones the simulator uses)",
       "measured": {
         "abCheckinId": null,
         "facturacionCheckinId": "t4-p2-checkin-config",
@@ -278,11 +278,11 @@
       },
       "ok": true,
       "source": "src/sim/mission/mission.ts L196",
-      "note": "Corrige el diagnóstico: el mapa con mobiliario NO es solo analítico; es el implementado en el escenario de facturación."
+      "note": "Corrects the diagnosis: the map with furniture is NOT only analytical; it is the one implemented in the check-in scenario."
     },
     {
       "id": "C-1",
-      "claim": "160 mostradores numerados, paso 1,8 m",
+      "claim": "160 numbered counters, spacing 1.8 m",
       "measured": {
         "desks": 160,
         "pitch": 1.8
@@ -292,7 +292,7 @@
     },
     {
       "id": "C-2",
-      "claim": "Bloques 796–799 y 840–843",
+      "claim": "Blocks 796–799 and 840–843",
       "measured": [
         {
           "id": "CK-A",
@@ -318,7 +318,7 @@
     },
     {
       "id": "C-3",
-      "claim": "Vuelos ficticios ZM2041, ZM2043, ZK1187; panel de 10 m; quioscos",
+      "claim": "Fictitious flights ZM2041, ZM2043, ZK1187; 10 m board; kiosks",
       "measured": {
         "flights": [
           "ZM2041",
@@ -341,7 +341,7 @@
     },
     {
       "id": "S-1",
-      "claim": "Cubierta 13 ± 1,4 m, periodo 18 m (supuestos)",
+      "claim": "Roof 13 ± 1.4 m, period 18 m (assumptions)",
       "measured": {
         "ROOF_BASE": 13,
         "ROOF_AMPLITUDE": 1.4,
@@ -353,7 +353,7 @@
     },
     {
       "id": "R-1",
-      "claim": "Compañero tiene 12 mallas",
+      "claim": "Compañero has 12 meshes",
       "measured": [
         {
           "name": "plinth",
@@ -372,12 +372,12 @@
         },
         {
           "name": "bezel",
-          "parent": "(grupo sin nombre)",
+          "parent": "(unnamed group)",
           "type": "RoundedBoxGeometry"
         },
         {
           "name": "frontScreen",
-          "parent": "(grupo sin nombre)",
+          "parent": "(unnamed group)",
           "type": "PlaneGeometry"
         },
         {
@@ -421,7 +421,7 @@
     },
     {
       "id": "R-2",
-      "claim": "Envolvente efectiva (todas las piezas visibles, sin arco): ancho 0,48 · alto 1,95 m",
+      "claim": "Effective envelope (every part visible, without the arc): width 0.48 · height 1.95 m",
       "measured": {
         "withoutArc": {
           "min": [
@@ -460,11 +460,11 @@
       },
       "ok": true,
       "source": "src/scene/robot/concepts/conceptB.ts",
-      "note": "Cotas definitivas: fase B (extracción por pieza)."
+      "note": "Final dimensions: phase B (per-part extraction)."
     },
     {
       "id": "R-3",
-      "claim": "Estados visuales del robot (MISSION_LOOKS) y estados de misión (ROBOT_STATES) / pantallas (KIOSK_SCREENS)",
+      "claim": "Visual states of the robot (MISSION_LOOKS) and mission states (ROBOT_STATES) / screens (KIOSK_SCREENS)",
       "measured": {
         "MISSION_LOOKS": [
           "idle",
@@ -501,7 +501,7 @@
     },
     {
       "id": "R-4",
-      "claim": "Cinemática: 1,0 m/s, 0,5 m/s², π/2 rad/s, tolerancia 0,2 m; alcance del panel 4 m",
+      "claim": "Kinematics: 1.0 m/s, 0.5 m/s², π/2 rad/s, tolerance 0.2 m; panel range 4 m",
       "measured": {
         "motion": {
           "cruiseSpeed": 1,
@@ -528,18 +528,18 @@
     },
     {
       "id": "R-5",
-      "claim": "Observación: el cuerpo acaba en 1,22 m y el mástil empieza en 1,24 m",
+      "claim": "Observation: the body ends at 1.22 m and the mast starts at 1.24 m",
       "measured": {
         "bodyTop": 1.2200000119209289,
         "poleBottom": 1.240000010728836
       },
       "ok": true,
       "source": "src/scene/robot/concepts/conceptB.ts",
-      "note": "Hueco exacto sobre la superficie redondeada: se mide por raycast en la fase B."
+      "note": "Exact gap over the rounded surface: measured by raycast in phase B."
     },
     {
       "id": "R-6",
-      "claim": "Observación: el arco de llegada queda detrás del robot (z < 0)",
+      "claim": "Observation: the arrival arc lies behind the robot (z < 0)",
       "measured": {
         "zMin": -0.5600000023841858,
         "zMax": -0.20429572463035583
@@ -549,7 +549,7 @@
     },
     {
       "id": "R-7",
-      "claim": "Observación: el panel frontal no tiene rotación (el comentario dice «slightly tilted»)",
+      "claim": "Observation: the front panel has no rotation (the comment says «slightly tilted»)",
       "measured": {
         "rotation": [
           0,
@@ -563,21 +563,21 @@
     },
     {
       "id": "D-1",
-      "claim": "ROBOT_SPECIFICATION.md §5 desactualizado (huella 0,35 m; estados approach/patrol/return)",
+      "claim": "ROBOT_SPECIFICATION.md §5 out of date (footprint 0.35 m; states approach/patrol/return)",
       "measured": {
         "footprintLine": 84,
         "statesLine": 87,
-        "historicalSection": "§5.1 (conservada)",
+        "historicalSection": "§5.1 (kept)",
         "correctedInPhaseD": true,
         "effectiveLine": 92
       },
       "ok": true,
       "source": "ROBOT_SPECIFICATION.md",
-      "note": "Corregido en la fase D sin borrar: los valores iniciales quedan en §5.1 como registro y §5.2 da los efectivos (huella 0,275 + 0,15 m; siete estados reales)."
+      "note": "Corrected in phase D without deleting: the initial values stay in §5.1 as a record and §5.2 gives the effective ones (footprint 0.275 + 0.15 m; seven real states)."
     },
     {
       "id": "D-2",
-      "claim": "Estado documental de partida",
+      "claim": "Documentary starting state (at the tag)",
       "measured": {
         "screenshots": 123,
         "benchResults": 19,
@@ -587,7 +587,7 @@
         "citation": false
       },
       "ok": true,
-      "source": "docs/, bench/, raíz"
+      "source": "final-2026-12-11: docs/, bench/, root"
     }
   ],
   "failed": 0

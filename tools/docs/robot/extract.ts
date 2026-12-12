@@ -9,15 +9,15 @@ import { record } from '../lib/manifest.ts';
 import { buildModel, modelInfo, MODEL_IDS, type ModelId } from './models.ts';
 
 export const OUT_DIR = 'docs/technical/robot/data';
-const mm = (v: number) => Math.round(v * 1e4) / 10; // metres → millimetres, 0.1 mm resolution in the JSON
+const mm = (v: number) => Math.round(v * 1e4) / 10; // meters → millimetres, 0.1 mm resolution in the JSON
 const r6 = (v: number) => Math.round(v * 1e6) / 1e6;
 
 /** State variants documented for Compañero: every MISSION_LOOKS state plus the C09 oral variant and the confirm step. */
 export const STATE_VARIANTS: Array<{ id: string; state: ConceptState; choices?: string[]; detail?: LookDetail; label: string }> = [
-  { id: 'idle', state: 'idle', label: 'En espera (pantalla con «Pedir ayuda»)' },
-  { id: 'idle-oral', state: 'idle', detail: { oral: true }, label: 'En espera · C09 petición oral' },
-  { id: 'help', state: 'help', choices: ['Mostrador A', 'Mostrador B'], label: 'Pedir ayuda · elegir destino' },
-  { id: 'help-confirm', state: 'help', choices: ['Mostrador A', 'Mostrador B'], detail: { confirming: 'A' }, label: 'Pedir ayuda · confirmar destino' },
+  { id: 'idle', state: 'idle', label: 'Idle (screen with «Pedir ayuda» ("Ask for help"))' },
+  { id: 'idle-oral', state: 'idle', detail: { oral: true }, label: 'Idle · C09 oral request' },
+  { id: 'help', state: 'help', choices: ['Mostrador A', 'Mostrador B'], label: 'Ask for help · choose destination' },
+  { id: 'help-confirm', state: 'help', choices: ['Mostrador A', 'Mostrador B'], detail: { confirming: 'A' }, label: 'Ask for help · confirm destination' },
   ...MISSION_LOOKS.filter((s) => s !== 'idle' && s !== 'help').map((s) => ({ id: s, state: s, label: s })),
 ];
 
@@ -58,7 +58,7 @@ export function meshRecords(group: THREE.Group, sourceOf: (name: string) => stri
   const out: MeshRecord[] = [];
   group.traverse((o) => {
     const m = o as THREE.Mesh; if (!m.isMesh) return;
-    const path: string[] = []; for (let p: THREE.Object3D | null = m; p && p !== group; p = p.parent) path.unshift(p.name || '(sin nombre)');
+    const path: string[] = []; for (let p: THREE.Object3D | null = m; p && p !== group; p = p.parent) path.unshift(p.name || '(unnamed)');
     const b = new THREE.Box3().setFromObject(m), size = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
     const geo = m.geometry, tris = (geo.index ? geo.index.count : geo.attributes['position']!.count) / 3;
     out.push({
@@ -87,7 +87,7 @@ export async function extractModel(id: ModelId) {
   const withoutState = new THREE.Box3(); group.traverse((o) => { if ((o as THREE.Mesh).isMesh && o.name !== 'arrivalArc') withoutState.expandByObject(o); });
   const tri = meshes.reduce((s, m) => s + m.triangles, 0);
   return {
-    schema: 'airport-hri-lab/robot-geometry@1', model: modelInfo(id), units: 'mm (bbox) · m (local transforms, three.js)', axes: 'three.js: +Y up, +Z forward, pivot on the floor at the footprint centre',
+    schema: 'airport-hri-lab/robot-geometry@1', model: modelInfo(id), units: 'mm (bbox) · m (local transforms, three.js)', axes: 'three.js: +Y up, +Z forward, pivot on the floor at the footprint center',
     meshCount: meshes.length, triangles: tri,
     envelopeMm: { all: { min: all.min.toArray().map(mm), max: all.max.toArray().map(mm) }, ...(id === 'companero' ? { withoutArrivalArc: { min: withoutState.min.toArray().map(mm), max: withoutState.max.toArray().map(mm) } } : {}) },
     meshes,
@@ -122,11 +122,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     writeFileSync(abs(out), JSON.stringify(data, null, 2) + '\n');
     record(out, { format: 'json', reproducibility: 'geometric', command: cmd, units: 'mm', axes: data.axes, variant: id,
       sources: id === 'provisional' ? [{ path: 'src/scene/robot/buildRobot.ts', ref: '8a91a40' }, { path: 'src/data/robot/robot-params.json', ref: '8a91a40' }, 'tools/docs/robot/extract.ts'] : [...modelInfo(id).files, 'tools/docs/robot/extract.ts'] });
-    console.log(`${id}: ${data.meshCount} mallas, ${data.triangles} triángulos, envolvente ${JSON.stringify(data.envelopeMm.all)}`);
+    console.log(`${id}: ${data.meshCount} meshes, ${data.triangles} triangles, envelope ${JSON.stringify(data.envelopeMm.all)}`);
   }
   const states = await extractStates();
   const sOut = `${OUT_DIR}/companero.states.json`;
   writeFileSync(abs(sOut), JSON.stringify({ schema: 'airport-hri-lab/robot-states@1', source: 'src/scene/robot/concepts/conceptB.ts setState()', mapping: 'src/apps/shared/robotLook.ts robotLookFor()', states }, null, 2) + '\n');
   record(sOut, { format: 'json', reproducibility: 'geometric', command: cmd, sources: ['src/scene/robot/concepts/conceptB.ts', 'src/scene/robot/concepts/common.ts', 'tools/docs/robot/extract.ts'] });
-  console.log(`estados: ${states.length} variantes`);
+  console.log(`states: ${states.length} variants`);
 }

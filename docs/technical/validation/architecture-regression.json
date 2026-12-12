@@ -1,16 +1,16 @@
 {
-  "note": "Regresión negativa del verificador de arquitectura: cada caso introduce un único error en una copia de los diagramas (o del documento, con los diagramas incrustados) y exige salida 1 y exactamente las comprobaciones esperadas; el control sin cambios exige salida 0. Los casos D6 se ejecutan además con el verificador de 8b4ef35 (final de D5) sobre los diagramas de esa versión con el mismo defecto: «before.passed» registra que el defecto pasaba.",
+  "note": "Negative regression of the architecture verifier: each case introduces a single error in a copy of the diagrams (or of the document, with the diagrams embedded) and requires exit 1 and exactly the expected checks; the unchanged control requires exit 0. The D6 cases also run with the verifier of 8b4ef35 (end of D5) on the diagrams of that version with the same defect: «before.passed» records that the defect passed.",
   "cases": [
     {
       "id": "control",
-      "what": "copia sin cambios (control positivo)",
+      "what": "unchanged copy (positive control)",
       "expected": [],
       "exit": 0,
       "failed": [],
       "ok": true,
       "before": {
-        "tool": "verify-architecture.ts en 8b4ef35",
-        "diagrams": "los de 8b4ef35 con el mismo defecto",
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35 with the same defect",
         "exit": 0,
         "failed": [],
         "passed": true,
@@ -19,7 +19,7 @@
     },
     {
       "id": "fsm-invented-edge",
-      "what": "ARQ-05: transición idle → guide que no existe",
+      "what": "ARQ-05: an idle → guide transition that does not exist",
       "expected": [
         "R-2"
       ],
@@ -31,7 +31,7 @@
     },
     {
       "id": "fsm-missing-edge",
-      "what": "ARQ-05: falta blocked → paused",
+      "what": "ARQ-05: blocked → paused is missing",
       "expected": [
         "R-2",
         "R-6"
@@ -45,7 +45,7 @@
     },
     {
       "id": "fsm-invented-state",
-      "what": "ARQ-05: estado patrol que no existe",
+      "what": "ARQ-05: a patrol state that does not exist",
       "expected": [
         "R-1"
       ],
@@ -57,7 +57,7 @@
     },
     {
       "id": "fsm-wrong-method",
-      "what": "ARQ-05: arrived → guide atribuida a resumeRobot()",
+      "what": "ARQ-05: arrived → guide attributed to resumeRobot()",
       "expected": [
         "R-3",
         "R-6"
@@ -71,7 +71,7 @@
     },
     {
       "id": "panel-api-only-edge",
-      "what": "ARQ-06: choose → guiding por resumeRobot() (solo la API la admite)",
+      "what": "ARQ-06: choose → guiding by resumeRobot() (only the API accepts it)",
       "expected": [
         "K-2"
       ],
@@ -83,7 +83,7 @@
     },
     {
       "id": "attempt-invented-edge",
-      "what": "ARQ-09: closed → open que no existe",
+      "what": "ARQ-09: a closed → open edge that does not exist",
       "expected": [
         "A-2"
       ],
@@ -95,7 +95,7 @@
     },
     {
       "id": "unknown-event",
-      "what": "ARQ-06: robot.follow_lost cambiado por robot.follow_started",
+      "what": "ARQ-06: robot.follow_lost replaced by robot.follow_started",
       "expected": [
         "N-1",
         "K-3"
@@ -109,7 +109,7 @@
     },
     {
       "id": "unknown-message",
-      "what": "ARQ-04: «hello» cambiado por «ping»",
+      "what": "ARQ-04: «hello» replaced by «ping»",
       "expected": [
         "N-2",
         "P-1",
@@ -125,7 +125,7 @@
     },
     {
       "id": "unknown-op",
-      "what": "ARQ-11: op=debrief cambiado por op=finish",
+      "what": "ARQ-11: op=debrief replaced by op=finish",
       "expected": [
         "N-3",
         "P-3"
@@ -139,7 +139,7 @@
     },
     {
       "id": "unknown-view",
-      "what": "ARQ-13: vista ?view=patrol",
+      "what": "ARQ-13: a ?view=patrol view",
       "expected": [
         "N-4"
       ],
@@ -151,7 +151,7 @@
     },
     {
       "id": "invented-call",
-      "what": "ARQ-01: llamada startPatrol() inexistente",
+      "what": "ARQ-01: a call to startPatrol(), which does not exist",
       "expected": [
         "N-5"
       ],
@@ -163,7 +163,7 @@
     },
     {
       "id": "wrong-figure",
-      "what": "ARQ-08: umbral de pérdida 5 m en vez de 6 m",
+      "what": "ARQ-08: loss threshold 5 m instead of 6 m",
       "expected": [
         "F-1"
       ],
@@ -175,7 +175,7 @@
     },
     {
       "id": "wrong-import-count",
-      "what": "ARQ-02: apps → scene con 16 imports de valor",
+      "what": "ARQ-02: apps → scene with 16 value imports",
       "expected": [
         "L-1"
       ],
@@ -187,7 +187,7 @@
     },
     {
       "id": "wrong-case-status",
-      "what": "ARQ-13: C07 marcado como Implementado",
+      "what": "ARQ-13: C07 marked as Implemented",
       "expected": [
         "C-1"
       ],
@@ -199,7 +199,7 @@
     },
     {
       "id": "wrong-version-claim",
-      "what": "ARQ-13: C04 «no en 8a91a40» hacia ?view=researcher, que ya existe en 8a91a40",
+      "what": "ARQ-13: C04 «not in 8a91a40» towards ?view=researcher, which already exists in 8a91a40",
       "expected": [
         "C-2"
       ],
@@ -211,7 +211,7 @@
     },
     {
       "id": "broken-code-line",
-      "what": "ARCHITECTURE.md: requestGuide() enlazado a una línea que no lo contiene",
+      "what": "ARCHITECTURE.md: requestGuide() linked to a line that does not contain it",
       "expected": [
         "M-3"
       ],
@@ -224,7 +224,7 @@
     {
       "id": "event-other-path-arrival",
       "finding": "H25",
-      "what": "ARQ-05: guide → arrived etiquetada con system.attempt_closed (lo emite updateZones, no la llegada)",
+      "what": "ARQ-05: guide → arrived labeled with system.attempt_closed (emitted by updateZones, not by the arrival)",
       "expected": [
         "R-3"
       ],
@@ -234,8 +234,8 @@
       ],
       "ok": true,
       "before": {
-        "tool": "verify-architecture.ts en 8b4ef35",
-        "diagrams": "los de 8b4ef35 con el mismo defecto",
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35 with the same defect",
         "exit": 0,
         "failed": [],
         "passed": true,
@@ -245,7 +245,7 @@
     {
       "id": "event-other-path-unblock",
       "finding": "H25",
-      "what": "ARQ-05: blocked → guide etiquetada con robot.follow_lost (lo emite updateFollowing)",
+      "what": "ARQ-05: blocked → guide labeled with robot.follow_lost (emitted by updateFollowing)",
       "expected": [
         "R-3"
       ],
@@ -255,8 +255,8 @@
       ],
       "ok": true,
       "before": {
-        "tool": "verify-architecture.ts en 8b4ef35",
-        "diagrams": "los de 8b4ef35 con el mismo defecto",
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35 with the same defect",
         "exit": 0,
         "failed": [],
         "passed": true,
@@ -266,7 +266,7 @@
     {
       "id": "swapped-c09-qualifiers",
       "finding": "H25",
-      "what": "ARQ-06: route y screen_choice intercambiados en las respuestas C09 desde welcome",
+      "what": "ARQ-06: route and screen_choice swapped in the C09 responses from welcome",
       "expected": [
         "K-3"
       ],
@@ -276,8 +276,8 @@
       ],
       "ok": true,
       "before": {
-        "tool": "verify-architecture.ts en 8b4ef35",
-        "diagrams": "los de 8b4ef35 con el mismo defecto",
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35 with the same defect",
         "exit": 0,
         "failed": [],
         "passed": true,
@@ -287,7 +287,7 @@
     {
       "id": "swapped-outcomes",
       "finding": "H25",
-      "what": "ARQ-09: desenlaces intercambiados entre el cierre automático y el abandono",
+      "what": "ARQ-09: outcomes swapped between the automatic closing and the abandonment",
       "expected": [
         "A-3"
       ],
@@ -297,8 +297,8 @@
       ],
       "ok": true,
       "before": {
-        "tool": "verify-architecture.ts en 8b4ef35",
-        "diagrams": "los de 8b4ef35 con el mismo defecto",
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35 with the same defect",
         "exit": 0,
         "failed": [],
         "passed": true,
@@ -308,7 +308,7 @@
     {
       "id": "automatic-not-marked",
       "finding": "H25",
-      "what": "ARQ-05: guide → blocked (la hace step()) sin la marca «automática»",
+      "what": "ARQ-05: guide → blocked (made by step()) without the «automatic» mark",
       "expected": [
         "R-3"
       ],
@@ -319,13 +319,13 @@
       "ok": true,
       "before": {
         "applicable": false,
-        "note": "requisito nuevo de D6: no existía en la versión anterior"
+        "note": "new D6 requirement: it did not exist in the previous version"
       }
     },
     {
       "id": "api-only-rows-missing",
       "finding": "H27",
-      "what": "ARQ-OBS-1 sin las dos transiciones de C09 (openDestinations() sin botón)",
+      "what": "ARQ-OBS-1 without the two C09 transitions (openDestinations() without a button)",
       "expected": [
         "X-1"
       ],
@@ -335,8 +335,8 @@
       ],
       "ok": true,
       "before": {
-        "tool": "verify-architecture.ts en 8b4ef35",
-        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
         "exit": 0,
         "failed": [],
         "passed": true,
@@ -346,7 +346,7 @@
     {
       "id": "api-only-wrong-row",
       "finding": "H27",
-      "what": "ARQ-OBS-1: el método de una transición escrito en la fila de otra",
+      "what": "ARQ-OBS-1: the method of one transition written in the row of another",
       "expected": [
         "X-1"
       ],
@@ -356,8 +356,8 @@
       ],
       "ok": true,
       "before": {
-        "tool": "verify-architecture.ts en 8b4ef35",
-        "diagrams": "los de 8b4ef35 con el mismo defecto",
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35 with the same defect",
         "exit": 0,
         "failed": [],
         "passed": true,
@@ -367,7 +367,7 @@
     {
       "id": "bare-name-missing",
       "finding": "H28",
-      "what": "ARQ-01: componente PatrolPanel (sin paréntesis) que no existe",
+      "what": "ARQ-01: a PatrolPanel component (without parentheses) that does not exist",
       "expected": [
         "N-7"
       ],
@@ -377,8 +377,8 @@
       ],
       "ok": true,
       "before": {
-        "tool": "verify-architecture.ts en 8b4ef35",
-        "diagrams": "los de 8b4ef35 con el mismo defecto",
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35 with the same defect",
         "exit": 0,
         "failed": [],
         "passed": true,
@@ -388,7 +388,7 @@
     {
       "id": "glob-path-no-match",
       "finding": "H28",
-      "what": "ARQ-03: «src/data/*.json», que no corresponde a ningún archivo (los JSON están en subcarpetas)",
+      "what": "ARQ-03: «src/data/*.json», which matches no file (the JSON files are in subfolders)",
       "expected": [
         "N-6"
       ],
@@ -398,8 +398,8 @@
       ],
       "ok": true,
       "before": {
-        "tool": "verify-architecture.ts en 8b4ef35",
-        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
         "exit": 0,
         "failed": [],
         "passed": true,
@@ -409,7 +409,7 @@
     {
       "id": "wrong-block",
       "finding": "H04",
-      "what": "ARQ-13: la inspección (C01) atribuida al bloque 9",
+      "what": "ARQ-13: the inspection (C01) attributed to block 9",
       "expected": [
         "C-2"
       ],
@@ -419,8 +419,8 @@
       ],
       "ok": true,
       "before": {
-        "tool": "verify-architecture.ts en 8b4ef35",
-        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
         "exit": 0,
         "failed": [],
         "passed": true,
@@ -430,7 +430,7 @@
     {
       "id": "solo-7976663",
       "finding": "H04",
-      "what": "ARQ-13: vuelve la afirmación «solo 7976663» para C09",
+      "what": "ARQ-13: the claim «only 7976663» comes back for C09",
       "expected": [
         "C-3",
         "C-4"
@@ -442,8 +442,8 @@
       ],
       "ok": true,
       "before": {
-        "tool": "verify-architecture.ts en 8b4ef35",
-        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
         "exit": 0,
         "failed": [],
         "passed": true,
@@ -453,7 +453,7 @@
     {
       "id": "old-deceleration",
       "finding": "H01",
-      "what": "ARQ-08: «frena a 1,0 m/s²» en lugar del perfil de llegada de 0,5 m/s²",
+      "what": "ARQ-08: «brakes at 1.0 m/s²» instead of the arrival profile of 0.5 m/s²",
       "expected": [
         "F-1"
       ],
@@ -463,8 +463,8 @@
       ],
       "ok": true,
       "before": {
-        "tool": "verify-architecture.ts en 8b4ef35",
-        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
         "exit": 0,
         "failed": [],
         "passed": true,
@@ -474,7 +474,7 @@
     {
       "id": "old-web-lock",
       "finding": "H06",
-      "what": "ARQ-04: «8 intentos de 250 ms» (son 9 intentos, 8 reintentos)",
+      "what": "ARQ-04: «8 attempts of 250 ms» (there are 9 attempts, 8 retries)",
       "expected": [
         "F-1"
       ],
@@ -484,8 +484,8 @@
       ],
       "ok": true,
       "before": {
-        "tool": "verify-architecture.ts en 8b4ef35",
-        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
         "exit": 0,
         "failed": [],
         "passed": true,
@@ -495,7 +495,7 @@
     {
       "id": "old-replay-schema",
       "finding": "H07",
-      "what": "ARQ-12: la reproducción «exige session@0.1 o @0.2» (solo exige el prefijo)",
+      "what": "ARQ-12: the replay «requires session@0.1 or @0.2» (it only requires the prefix)",
       "expected": [
         "F-1"
       ],
@@ -505,8 +505,8 @@
       ],
       "ok": true,
       "before": {
-        "tool": "verify-architecture.ts en 8b4ef35",
-        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
         "exit": 0,
         "failed": [],
         "passed": true,
@@ -516,7 +516,7 @@
     {
       "id": "operator-receives-export",
       "finding": "H08",
-      "what": "ARQ-03: «export» y «bye» llegan a un nodo «ResearcherApp · OperatorApp» (el operador no atiende «export»)",
+      "what": "ARQ-03: «export» and «bye» reach a node «ResearcherApp · OperatorApp» (the operator does not handle «export»)",
       "expected": [
         "P-5"
       ],
@@ -526,8 +526,8 @@
       ],
       "ok": true,
       "before": {
-        "tool": "verify-architecture.ts en 8b4ef35",
-        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
         "exit": 0,
         "failed": [],
         "passed": true,
@@ -538,9 +538,9 @@
   "explorer": {
     "finding": "H26",
     "before": {
-      "tool": "explore-mission.ts en 8b4ef35",
+      "tool": "explore-mission.ts at 8b4ef35",
       "line": "not_started → open  [acceptTask]  ×1  ev=participant.task_accepted",
-      "note": "arista añadida sin observarla: «×1» con independencia de lo ejecutado"
+      "note": "edge added without observing it: «×1» regardless of what was run"
     },
     "now": {
       "methods": {
@@ -550,12 +550,12 @@
           ],
           "qualifiers": [],
           "configs": [
-            "ab · C09 Mago de Oz",
-            "ab · adaptativo · colisiones off",
-            "ab · adaptativo · colisiones on",
-            "ab · guiado fijo · colisiones off",
-            "ab · guiado fijo · colisiones on",
-            "facturación · adaptativo · colisiones on"
+            "ab · C09 Wizard of Oz",
+            "ab · adaptive · collisions off",
+            "ab · adaptive · collisions on",
+            "ab · fixed guiding · collisions off",
+            "ab · fixed guiding · collisions on",
+            "check-in · adaptive · collisions on"
           ],
           "count": 1492
         }
@@ -564,5 +564,5 @@
     },
     "ok": true
   },
-  "result": "REGRESIÓN OK"
+  "result": "REGRESSION OK"
 }

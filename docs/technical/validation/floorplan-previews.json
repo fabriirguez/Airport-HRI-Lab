@@ -1,44 +1,44 @@
 {
-  "note": "Vistas previas PNG de docs/floorplans/ rasterizadas fuera del repositorio antes de la documentación de ingeniería (paso no registrado). Se comparan, sin regenerarlas, con su SVG rasterizado aquí en Chrome al tamaño del PNG: diferencia media de gris (0–255), fracción de píxeles con diferencia > 48 e IoU de la tinta (gris < 200). El SVG es la fuente y lo escribe el generador indicado.",
+  "note": "PNG previews of docs/floorplans/ compared with their SVG rasterized here in Chrome at the size of the PNG: mean gray difference (0–255), fraction of pixels differing by more than 48 and IoU of the ink (gray < 200). The SVG is the source and the indicated generator writes it. Until phase E every PNG had been rasterized outside the repository (unrecorded step); in phase E the previews of the SVGs regenerated in English were rewritten with --write (recorded in the manifest), and the proposal C figure keeps its earlier PNG.",
   "rows": [
     {
       "png": "docs/floorplans/t4-p2-checkin-plan.png",
       "svg": "docs/floorplans/t4-p2-checkin-plan.svg",
       "generator": "tools/floorplan/render.ts",
-      "lastCommit": "8a91a40 2026-12-02",
+      "lastCommit": "fe56462 2026-12-12",
       "width": 2498,
       "height": 1338,
       "svgAspect": 1.8673,
       "pngAspect": 1.867,
-      "meanAbsDiff": 0.14,
-      "pixelsDifferingOver48": 0.0003,
-      "inkIoU": 0.9989
+      "meanAbsDiff": 0,
+      "pixelsDifferingOver48": 0,
+      "inkIoU": 1
     },
     {
       "png": "docs/floorplans/t4-p2-checkin-routes.png",
       "svg": "docs/floorplans/t4-p2-checkin-routes.svg",
       "generator": "tools/floorplan/figure.ts",
-      "lastCommit": "8a91a40 2026-12-02",
+      "lastCommit": "fe56462 2026-12-12",
       "width": 2499,
       "height": 1290,
       "svgAspect": 1.9372,
       "pngAspect": 1.9372,
-      "meanAbsDiff": 0.04,
+      "meanAbsDiff": 0,
       "pixelsDifferingOver48": 0,
-      "inkIoU": 0.9823
+      "inkIoU": 1
     },
     {
       "png": "docs/floorplans/comparison/t4-p2-comparison.png",
       "svg": "docs/floorplans/comparison/t4-p2-comparison.svg",
       "generator": "tools/floorplan/compare.ts",
-      "lastCommit": "33b6186 2026-12-02",
+      "lastCommit": "fe56462 2026-12-12",
       "width": 2360,
       "height": 1644,
       "svgAspect": 1.4355,
       "pngAspect": 1.4355,
-      "meanAbsDiff": 0.02,
+      "meanAbsDiff": 0,
       "pixelsDifferingOver48": 0,
-      "inkIoU": 0.9976
+      "inkIoU": 1
     },
     {
       "png": "docs/floorplans/comparison/t4-p2-proposal-C-figure.png",

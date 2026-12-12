@@ -1,6 +1,6 @@
 {
   "schema": "airport-hri-lab/t4-navigation@1",
-  "note": "Calculado con el código del simulador (buildGrid, findPath, resolveDestinations, planWithFurniture) sin modificarlo. Coordenadas de plano en metros: x hacia el este, y hacia el sur. Rutas A* suavizadas por línea de visión (findPath, smooth = true), como en la misión.",
+  "note": "Computed with the simulator code (buildGrid, findPath, resolveDestinations, planWithFurniture) without modifying it. Plan coordinates in meters: x towards the east, y towards the south. A* routes smoothed by line of sight (findPath, smooth = true), as in the mission.",
   "params": {
     "robotNav": {
       "footprintRadius": 0.275,

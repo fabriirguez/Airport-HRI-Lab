@@ -1,58 +1,58 @@
-# ARCHITECTURE — Arquitectura del simulador
+# ARCHITECTURE — Simulator architecture
 
-**Versión 1.1 · 2026-12-12 · describe la versión efectiva `7976663`** (etiqueta `final-2026-12-11`).
+**Version 1.1 · 2026-12-12 · describes the effective version `7976663`** (tag `final-2026-12-11`).
 
-> **Correcciones de la v1.1 (D6).** Una revisión independiente de la fase D encontró errores en la v1.0, que se corrigen aquí:
-> - la inspección sí ejecuta pasos de simulación;
-> - tras un bloqueo, el robot sí reanuda solo;
-> - el frenado de llegada es de 0,5 m/s² (1,0 m/s² es solo el tope);
-> - el Web Lock hace 9 intentos;
-> - la reproducción acepta cualquier versión del esquema;
-> - el operador no exporta;
-> - las vistas C01, C09 y C10 son de los bloques 8–10, no exclusivas de `7976663`;
-> - faltaban dos transiciones en ARQ-OBS-1.
+> **Corrections in v1.1 (D6).** An independent review of phase D found errors in v1.0, which are corrected here:
+> - inspection does run simulation steps;
+> - after a blockage, the robot does resume on its own;
+> - arrival braking is 0.5 m/s² (1.0 m/s² is only the cap);
+> - the Web Lock makes 9 attempts;
+> - replay accepts any schema version;
+> - the operator does not export;
+> - the C01, C09 and C10 views come from blocks 8–10 and are not exclusive to `7976663`;
+> - two transitions were missing from ARQ-OBS-1.
 >
-> El detalle está en la matriz D6 de `docs/phases/DOCS_PHASE_D_REPORT.md`; la v1.0 queda en el historial de Git (`8b4ef35`).
+> The details are in the D6 matrix of `docs/phases/DOCS_PHASE_D_REPORT.md`; v1.0 remains in the Git history (`8b4ef35`).
 
-Este documento sustituye a la propuesta v0.1 de la Fase 0. Esa propuesta se conserva sin cambios en [technical/history/ARCHITECTURE_v0.1.md](technical/history/ARCHITECTURE_v0.1.md).
+This document replaces the v0.1 proposal from Phase 0. That proposal is preserved unchanged in [technical/history/ARCHITECTURE_v0.1.md](technical/history/ARCHITECTURE_v0.1.md).
 
-Todo lo que aparece aquí se ha comprobado contra el código con `tools/docs/diagrams/verify-architecture.ts` (§17). Los trece diagramas son Mermaid, que GitHub dibuja directamente; cada uno tiene además su SVG en [technical/diagrams/architecture/](technical/diagrams/architecture/).
+Everything shown here has been checked against the code with `tools/docs/diagrams/verify-architecture.ts` (§17). The thirteen diagrams are Mermaid, which GitHub renders directly; each one also has its SVG in [technical/diagrams/architecture/](technical/diagrams/architecture/).
 
-> **Alcance.** Este documento cubre la arquitectura de software del prototipo. No describe el robot real de Incheon ([ROBOT_SPECIFICATION.md](../ROBOT_SPECIFICATION.md)) ni la terminal T4 ([technical/t4/](technical/t4/README.md)). El robot del simulador no tiene sensores, ruedas, motores ni reconocimiento de voz: su percepción es un oráculo de distancias exactas entre centros del plano.
+> **Scope.** This document covers the software architecture of the prototype. It does not describe the real Incheon robot ([ROBOT_SPECIFICATION.md](../ROBOT_SPECIFICATION.md)) or Terminal T4 ([technical/t4/](technical/t4/README.md)). The simulator's robot has no sensors, wheels, motors or speech recognition: its perception is an oracle of exact distances between centers on the floor plan.
 
-## 1. Cambios respecto a la propuesta v0.1
+## 1. Changes from the v0.1 proposal
 
-| Propuesta v0.1 (Fase 0) | Implementación efectiva en `7976663` |
+| v0.1 proposal (Phase 0) | Effective implementation in `7976663` |
 |---|---|
-| Capas `apps` · `scene` · `state` · `sim` · `data` | Se mantienen. Dos matices: `scene` importa una utilidad de `apps` (§3) y no hay ESLint que imponga las reglas de dependencia; las comprueba el verificador (§17) |
-| Almacenes `sessionStore`, `simStore`, `uiStore`, `experimentStore` | Hay un solo almacén, `useMissionUi`, con la última instantánea, los eventos recientes y la cámara. La simulación no vive en él: vive en la pestaña del pasajero |
-| `sim/clock` con `SimClock` pausable y con semilla | No existe. El paso fijo de 0,05 s lo marca `makeStepper()` en la vista del pasajero. La simulación no usa aleatoriedad (`meta.seed` vale siempre 0) y no se puede pausar |
-| `sim/robot/robotFsm.ts` y `locomotion` | La máquina de estados está dentro de `MissionSim`, con siete estados (§6). La cinemática está en `RobotController` (§9) |
-| Estados `approach`, `patrol`, `return`, `error` | No existen. Los estados reales se describen en §6 |
-| `sim/dialogue`, `data/dialogues`, `i18n` en español e inglés | No existen. Los textos del panel, solo en español, están en `src/apps/shared/kioskCopy.ts`. En C09 hay un guion cerrado (`src/data/wizard/c09.script.json`) |
-| `control-room` (sala de control) | No existe; está pospuesta ([TRACEABILITY.md §3](TRACEABILITY.md#3-funciones-previstas-en-fase-0-que-el-maestro-pospone)) |
-| Eventos `sim.*`, `participant.*` y `researcher.*` con campo `source` | Los actores son `participant`, `robot`, `moderator`, `operator` y `system`, y el tipo empieza por el actor. No existe el espacio `sim.*`. En los CSV, las poses llevan `origin = sim` (§11) |
-| `RobotParams` con `socialDistance` y `screenHeight` | No existen como parámetros: los parámetros reales están en `DEFAULT_MISSION_PARAMS` (§9) |
-| Velocidad ×1/×2 y pausa desde la vista del investigador | La velocidad solo se elige en la URL (`?speed=`, de 1 a 16). Una sesión que no va a ×1 se registra como `demo`. No hay pausa |
+| Layers `apps` · `scene` · `state` · `sim` · `data` | Kept. Two nuances: `scene` imports a utility from `apps` (§3), and no ESLint configuration enforces the dependency rules; the verifier checks them (§17) |
+| Stores `sessionStore`, `simStore`, `uiStore`, `experimentStore` | There is a single store, `useMissionUi`, holding the latest snapshot, the recent events and the camera. The simulation does not live in it: it lives in the passenger tab |
+| `sim/clock` with a pausable, seeded `SimClock` | Does not exist. The fixed 0.05 s step is set by `makeStepper()` in the passenger view. The simulation uses no randomness (`meta.seed` is always 0) and cannot be paused |
+| `sim/robot/robotFsm.ts` and `locomotion` | The state machine is inside `MissionSim`, with seven states (§6). The kinematics are in `RobotController` (§9) |
+| States `approach`, `patrol`, `return`, `error` | Do not exist. The actual states are described in §6 |
+| `sim/dialogue`, `data/dialogues`, `i18n` in Spanish and English | Do not exist. The panel texts, in Spanish only, are in `src/apps/shared/kioskCopy.ts`. C09 has a closed script (`src/data/wizard/c09.script.json`) |
+| `control-room` (control room) | Does not exist; it is postponed ([TRACEABILITY.md §3](TRACEABILITY.md#3-functions-planned-in-phase-0-that-the-maestro-postpones)) |
+| `sim.*`, `participant.*` and `researcher.*` events with a `source` field | The actors are `participant`, `robot`, `moderator`, `operator` and `system`, and the type starts with the actor. The `sim.*` namespace does not exist. In the CSV files, poses carry `origin = sim` (§11) |
+| `RobotParams` with `socialDistance` and `screenHeight` | They do not exist as parameters: the actual parameters are in `DEFAULT_MISSION_PARAMS` (§9) |
+| ×1/×2 speed and pause from the researcher view | Speed is chosen only in the URL (`?speed=`, from 1 to 16). A session that does not run at ×1 is recorded as `demo`. There is no pause |
 
-## 2. Arquitectura general
+## 2. Overall architecture
 
-La aplicación se compila con `vite build` a archivos estáticos y no tiene servidor. Cada vista se abre en su propia pestaña, y [src/main.tsx:12](../src/main.tsx#L12) elige cuál mostrar según el parámetro `?view=`.
+The application is compiled with `vite build` into static files and has no server. Each view opens in its own tab, and [src/main.tsx:12](../src/main.tsx#L12) chooses which one to show according to the `?view=` parameter.
 
-Solo la pestaña del pasajero ejecuta la misión. Para que haya una única pestaña de pasajero, el acceso se controla con un Web Lock. Las demás vistas reciben el estado por un `BroadcastChannel` local, sin red. Hay dos vistas que no forman parte de ninguna sesión:
-- la inspección, que construye cada estado del catálogo ejecutando la misión real (sus acciones públicas y pasos de 0,05 s con [`step`](../src/apps/inspect/stateCatalogue.ts#L32), en `stateCatalogue.ts`). La vista no hace avanzar el tiempo después, no usa el canal y no es una sesión;
-- la reproducción, que lee un archivo exportado.
+Only the passenger tab runs the mission. To ensure a single passenger tab, access is controlled with a Web Lock. The other views receive the state through a local `BroadcastChannel`, without any network. Two views are not part of any session:
+- inspection, which builds each state of the catalog by running the real mission (its public actions and 0.05 s steps with [`step`](../src/apps/inspect/stateCatalogue.ts#L32), in `stateCatalogue.ts`). Afterwards, the view does not advance time, does not use the channel and is not a session;
+- replay, which reads an exported file.
 
 <!-- ARQ-01 -->
 ```mermaid
-%% ARQ-01 · Arquitectura general · versión efectiva 7976663 (final-2026-12-11). Derivado de src/main.tsx y de las vistas en src/apps.
+%% ARQ-01 · General architecture · effective version 7976663 (final-2026-12-11). Derived from src/main.tsx and from the views in src/apps.
 flowchart TB
-  subgraph NAV["Navegador · archivos estáticos de vite build · sin servidor, sin red y sin almacenamiento (R11)"]
+  subgraph NAV["Browser · static files from vite build · no server, no network and no storage (R11)"]
     direction TB
-    URL["src/main.tsx · elige la vista por ?view="]
-    subgraph VIS["Vistas (cada una en su pestaña)"]
+    URL["src/main.tsx · chooses the view by ?view="]
+    subgraph VIS["Views (each in its own tab)"]
       direction LR
-      PAS["Pasajero (sin ?view)<br/>PassengerGate → PassengerApp<br/>única dueña de la simulación"]
+      PAS["Passenger (no ?view)<br/>PassengerGate → PassengerApp<br/>sole owner of the simulation"]
       INV["?view=researcher<br/>ResearcherApp"]
       OPE["?view=operator<br/>OperatorApp · C09"]
       REP["?view=replay<br/>ReplayApp · C10"]
@@ -62,43 +62,43 @@ flowchart TB
     URL --> PAS & INV & OPE & REP & INS & CON
     BC[("BroadcastChannel<br/>airport-hri-lab/v2")]
     LOCK[("Web Lock<br/>airport-hri-lab/passenger-session")]
-    PAS -->|"una sola pestaña de pasajero"| LOCK
-    PAS <-->|"publica el estado, aplica órdenes"| BC
-    INV <-->|"observa, ordena, exporta"| BC
-    OPE <-->|"órdenes C09"| BC
+    PAS -->|"a single passenger tab"| LOCK
+    PAS <-->|"publishes the state, applies commands"| BC
+    INV <-->|"observes, commands, exports"| BC
+    OPE <-->|"C09 commands"| BC
   end
-  DATA["src/data · JSON validados con zod<br/>plano · escenarios A/B y facturación · facturación · guion C09"]
-  SIM["src/sim · TypeScript puro<br/>MissionSim · RobotController · PassengerController<br/>buildGrid() · findPath() · EventLog · SessionReplay"]
+  DATA["src/data · JSON validated with zod<br/>floor plan · A/B and check-in scenarios · check-in · C09 script"]
+  SIM["src/sim · pure TypeScript<br/>MissionSim · RobotController · PassengerController<br/>buildGrid() · findPath() · EventLog · SessionReplay"]
   SCN["src/scene · Three.js + React Three Fiber<br/>Terminal · CheckinFurniture · RobotActor · PassengerAvatar"]
-  FIL["Archivos que descarga el investigador<br/>JSON de sesión · CSV"]
+  FIL["Files downloaded by the researcher<br/>session JSON · CSV"]
   DATA --> SIM
-  PAS -->|"step() · acciones del panel"| SIM
-  INS -->|"recetas del catálogo: acciones y step()"| SIM
+  PAS -->|"step() · panel actions"| SIM
+  INS -->|"catalogue recipes: actions and step()"| SIM
   REP -->|"at(t)"| SIM
-  VIS -->|"todas las vistas salvo OperatorApp"| SCN
+  VIS -->|"every view except OperatorApp"| SCN
   INV --> FIL
-  FIL -->|"carga local"| REP
+  FIL -->|"local load"| REP
 ```
 
 [SVG](technical/diagrams/architecture/ARQ-01-general.svg)
 
-| Vista | Componente | Ejecuta `MissionSim` | Usa el canal | Casos |
+| View | Component | Runs `MissionSim` | Uses the channel | Cases |
 |---|---|---|---|---|
-| Pasajero (sin `?view`) | [`PassengerGate`](../src/apps/passenger/PassengerApp.tsx#L279) → `PassengerApp` | sí, es la dueña de la sesión | emite el estado y aplica las órdenes | C02, C06, C07 |
-| `?view=researcher` | [`ResearcherApp`](../src/apps/researcher/ResearcherApp.tsx#L55) | no | recibe el estado, envía órdenes y exporta | C04, C05, C06 |
-| `?view=operator` | [`OperatorApp`](../src/apps/operator/OperatorApp.tsx#L24) | no | envía órdenes C09 | C09 |
-| `?view=replay` | [`ReplayApp`](../src/apps/replay/ReplayApp.tsx#L35) | no (usa `SessionReplay`) | no | C10 |
-| `?view=inspect` | [`InspectApp`](../src/apps/inspect/InspectApp.tsx#L88) | sí, solo para construir cada estado | no | C01, C03 |
-| `?view=robot-concepts` | `RobotConceptsApp` | no | no | propuestas de robot (D-024) |
+| Passenger (no `?view`) | [`PassengerGate`](../src/apps/passenger/PassengerApp.tsx#L279) → `PassengerApp` | yes, it owns the session | emits the state and applies the commands | C02, C06, C07 |
+| `?view=researcher` | [`ResearcherApp`](../src/apps/researcher/ResearcherApp.tsx#L55) | no | receives the state, sends commands and exports | C04, C05, C06 |
+| `?view=operator` | [`OperatorApp`](../src/apps/operator/OperatorApp.tsx#L24) | no | sends C09 commands | C09 |
+| `?view=replay` | [`ReplayApp`](../src/apps/replay/ReplayApp.tsx#L35) | no (uses `SessionReplay`) | no | C10 |
+| `?view=inspect` | [`InspectApp`](../src/apps/inspect/InspectApp.tsx#L88) | yes, only to build each state | no | C01, C03 |
+| `?view=robot-concepts` | `RobotConceptsApp` | no | no | robot proposals (D-024) |
 
-## 3. Capas y dependencias
+## 3. Layers and dependencies
 
-Las cifras de las aristas son sentencias `import` reales entre carpetas de `src/` (`valor` = importa código, `tipo` = `import type`). El verificador las recalcula en cada ejecución.
+The figures on the edges are actual `import` statements between folders of `src/` (`value` = imports code, `type` = `import type`). The verifier recalculates them on every run.
 
 <!-- ARQ-02 -->
 ```mermaid
-%% ARQ-02 · Capas y dependencias reales entre carpetas de src/ (sentencias import de 7976663; «tipo» = import type).
-%% Las aristas internas de cada capa no se dibujan. La verificación recalcula estas cifras con tools/docs/diagrams/verify-architecture.ts.
+%% ARQ-02 · Layers and real dependencies between the folders of src/ (import statements of 7976663; «type» = import type).
+%% The edges inside each layer are not drawn. The verification recomputes these figures with tools/docs/diagrams/verify-architecture.ts.
 %% ext X_react = react
 %% ext X_dom = react-dom
 %% ext X_three = three
@@ -107,21 +107,21 @@ Las cifras de las aristas son sentencias `import` reales entre carpetas de `src/
 %% ext X_zustand = zustand
 %% ext X_zod = zod
 flowchart TB
-  main["main.tsx<br/>encaminado por ?view="]
+  main["main.tsx<br/>routed by ?view="]
   apps["src/apps<br/>passenger · researcher · operator · replay · inspect · concepts · shared"]
   scene["src/scene<br/>Terminal · Checkin · Actors · StaticBatch · robot/concepts"]
   state["src/state<br/>missionStore (useMissionUi)"]
   data["src/data<br/>mission.ts + JSON"]
   sim["src/sim<br/>mission · robot · passenger · nav · world · events · export · replay · wizard · build"]
-  main -->|"6 valor · 0 tipo"| apps
-  apps -->|"17 valor · 1 tipo"| scene
-  apps -->|"3 valor · 0 tipo"| state
-  apps -->|"6 valor · 0 tipo"| data
-  apps -->|"9 valor · 18 tipo"| sim
-  scene -->|"2 valor · 5 tipo"| sim
-  scene -->|"1 valor · 0 tipo"| apps
-  state -->|"0 valor · 2 tipo"| sim
-  data -->|"4 valor · 0 tipo"| sim
+  main -->|"6 value · 0 type"| apps
+  apps -->|"17 value · 1 type"| scene
+  apps -->|"3 value · 0 type"| state
+  apps -->|"6 value · 0 type"| data
+  apps -->|"9 value · 18 type"| sim
+  scene -->|"2 value · 5 type"| sim
+  scene -->|"1 value · 0 type"| apps
+  state -->|"0 value · 2 type"| sim
+  data -->|"4 value · 0 type"| sim
   X_react(["react"])
   X_dom(["react-dom"])
   X_three(["three"])
@@ -144,27 +144,27 @@ flowchart TB
 
 [SVG](technical/diagrams/architecture/ARQ-02-layers.svg)
 
-- **`src/sim` es TypeScript puro.** Solo depende de `zod`: no importa React, Three.js ni ninguna otra capa. Por eso las pruebas unitarias y las herramientas de documentación lo ejecutan en Node.
-- **`src/state` solo importa tipos de `sim`.** El almacén guarda instantáneas; no conoce la simulación.
-- **`src/data` valida los JSON con los esquemas de `sim`** al cargarlos ([`PLAN`](../src/data/mission.ts#L12)).
-- **Inversión documentada.** `src/scene/Actors.tsx` importa [`lookKey`](../src/scene/Actors.tsx#L6) y el tipo `RobotLook` de `src/apps/shared/robotLook.ts`. Es la única dependencia de `scene` hacia `apps`. Se describe tal cual, sin corregirla, porque `src/` está congelado.
+- **`src/sim` is pure TypeScript.** It depends only on `zod`: it does not import React, Three.js or any other layer. That is why the unit tests and the documentation tools run it in Node.
+- **`src/state` imports only types from `sim`.** The store keeps snapshots; it knows nothing about the simulation.
+- **`src/data` validates the JSON files with the `sim` schemas** when loading them ([`PLAN`](../src/data/mission.ts#L12)).
+- **Documented inversion.** `src/scene/Actors.tsx` imports [`lookKey`](../src/scene/Actors.tsx#L6) and the `RobotLook` type from `src/apps/shared/robotLook.ts`. It is the only dependency from `scene` on `apps`. It is described as is, without correcting it, because `src/` is frozen.
 
-## 4. Flujo de información
+## 4. Information flow
 
 <!-- ARQ-03 -->
 ```mermaid
-%% ARQ-03 · Flujo de información en una sesión (7976663). Derivado de src/data/mission.ts, src/apps/passenger/PassengerApp.tsx y src/apps/researcher/ResearcherApp.tsx.
+%% ARQ-03 · Information flow in a session (7976663). Derived from src/data/mission.ts, src/apps/passenger/PassengerApp.tsx and src/apps/researcher/ResearcherApp.tsx.
 flowchart TB
   J["src/data/**/*.json"] -->|"zod parse()"| D["src/data/mission.ts<br/>PLAN · CHECKIN · SCENARIOS · C09_SCRIPT"]
-  D --> MS["MissionSim (pestaña del pasajero)<br/>buildGrid() ×2 · resolveDestinations() · configIdentity()"]
-  KB["Teclado: W/S, A/D, Q/E, flechas"] -->|"setPassengerInput()"| MS
-  BT["Botones del panel"] -->|"runKioskAction()"| MS
-  CLK["makeStepper()<br/>acumulador de tiempo real × velocidad<br/>useFrame y temporizador de 100 ms"] -->|"step(0,05 s)"| MS
-  MS -->|"snapshot() cada 100 ms como mínimo"| ST["useMissionUi (zustand)"]
+  D --> MS["MissionSim (passenger tab)<br/>buildGrid() ×2 · resolveDestinations() · configIdentity()"]
+  KB["Keyboard: W/S, A/D, Q/E, arrows"] -->|"setPassengerInput()"| MS
+  BT["Panel buttons"] -->|"runKioskAction()"| MS
+  CLK["makeStepper()<br/>real-time accumulator × speed<br/>useFrame and a 100 ms timer"] -->|"step(0.05 s)"| MS
+  MS -->|"snapshot() at least every 100 ms"| ST["useMissionUi (zustand)"]
   ST --> UI["React: Kiosk · TaskCard · FidsPanel"]
   ST -->|"robotLookFor()"| R3F["R3F: RobotActor · PassengerAvatar · CameraRig"]
-  MS -->|"posición y rumbo leídos en cada fotograma"| R3F
-  MS -->|"«snapshot» · «events» en lotes de 100 ms"| BC[("BroadcastChannel")]
+  MS -->|"position and heading read every frame"| R3F
+  MS -->|"«snapshot» · «events» in 100 ms batches"| BC[("BroadcastChannel")]
   BC --> RV["ResearcherApp"]
   BC --> OV["OperatorApp · C09"]
   RV -->|"«command»"| BC
@@ -178,270 +178,270 @@ flowchart TB
 
 [SVG](technical/diagrams/architecture/ARQ-03-information-flow.svg)
 
-**Modelo de tiempo** ([`TIME_MODEL`](../src/sim/mission/mission.ts#L99)). La simulación avanza en pasos fijos de [`DT`](../src/apps/passenger/PassengerApp.tsx#L23) = 0,05 s.
+**Time model** ([`TIME_MODEL`](../src/sim/mission/mission.ts#L99)). The simulation advances in fixed steps of [`DT`](../src/apps/passenger/PassengerApp.tsx#L23) = 0.05 s.
 
-[`makeStepper()`](../src/apps/passenger/PassengerApp.tsx#L70) acumula el tiempo real multiplicado por la velocidad y lo convierte en pasos. Se llama desde cada fotograma y, como respaldo, desde un temporizador de 100 ms, porque el navegador detiene `requestAnimationFrame` en las pestañas ocultas. Así, el tiempo simulado sigue al real:
-- un hueco de más de 1,5 s se registra como `system.time_gap`;
-- de un hueco de más de 600 s solo se simulan 600 s, y el resto se marca como recortado.
+[`makeStepper()`](../src/apps/passenger/PassengerApp.tsx#L70) accumulates real time multiplied by the speed and converts it into steps. It is called from every frame and, as a fallback, from a 100 ms timer, because the browser stops `requestAnimationFrame` in hidden tabs. In this way, simulated time follows real time:
+- a gap of more than 1.5 s is recorded as `system.time_gap`;
+- of a gap of more than 600 s, only 600 s are simulated, and the rest is marked as capped.
 
-Cada evento lleva tres relojes:
-- `t_elapsed`: reloj de la simulación;
-- `t_real`: tiempo real monótono desde que empezó la sesión;
-- `t_wall`: hora del sistema, solo informativa.
+Each event carries three clocks:
+- `t_elapsed`: the simulation clock;
+- `t_real`: monotonic real time since the session started;
+- `t_wall`: system time, informational only.
 
-[`publish()`](../src/apps/passenger/PassengerApp.tsx#L325) envía una instantánea como mucho cada 100 ms, salvo que se fuerce tras una acción. La escena 3D no espera a las instantáneas: lee la pose del robot y del pasajero en cada fotograma.
+[`publish()`](../src/apps/passenger/PassengerApp.tsx#L325) sends a snapshot at most every 100 ms, unless one is forced after an action. The 3D scene does not wait for snapshots: it reads the robot and passenger poses on every frame.
 
-## 5. Comunicación entre ventanas
+## 5. Communication between windows
 
 <!-- ARQ-04 -->
 ```mermaid
-%% ARQ-04 · Comunicación entre ventanas (7976663). Derivado de src/apps/shared/channel.ts, src/apps/shared/session.ts y de las vistas.
-%% Entre «» van los nueve tipos de mensaje de ChannelMsg. No hay red: BroadcastChannel solo une pestañas del mismo origen y perfil.
+%% ARQ-04 · Communication between windows (7976663). Derived from src/apps/shared/channel.ts, src/apps/shared/session.ts and the views.
+%% The nine ChannelMsg message kinds go between «». There is no network: BroadcastChannel only joins tabs of the same origin and profile.
 sequenceDiagram
   autonumber
-  participant P as Pasajero · PassengerApp
+  participant P as Passenger · PassengerApp
   participant L as Web Lock
   participant C as BroadcastChannel airport-hri-lab/v2
-  participant I as Investigador · ResearcherApp
-  participant O as Operador · OperatorApp
+  participant I as Researcher · ResearcherApp
+  participant O as Operator · OperatorApp
   P->>L: navigator.locks.request(passenger-session, ifAvailable)
-  alt cerrojo concedido
-    L-->>P: crea MissionSim con un sessionId nuevo
-  else ocupado tras 9 intentos (8 reintentos cada 250 ms)
-    L-->>P: BusyNotice · esta pestaña ni simula ni emite
+  alt lock granted
+    L-->>P: creates MissionSim with a new sessionId
+  else busy after 9 attempts (8 retries every 250 ms)
+    L-->>P: BusyNotice · this tab neither simulates nor emits
   end
-  P->>C: «events» con todo el registro y «snapshot»
-  I->>C: «hello» (también OperatorApp al abrirse)
+  P->>C: «events» with the whole log and «snapshot»
+  I->>C: «hello» (OperatorApp too, when it opens)
   C->>P: «hello»
-  P->>C: «events» con todo el registro y «snapshot»
-  loop mientras la sesión vive
-    P->>C: «snapshot» (sessionId, snap, sentAt) cada 100 ms como mínimo
-    P->>C: «events» en lotes de 100 ms
+  P->>C: «events» with the whole log and «snapshot»
+  loop while the session lives
+    P->>C: «snapshot» (sessionId, snap, sentAt) at least every 100 ms
+    P->>C: «events» in 100 ms batches
   end
-  Note over C,O: bindingReducer() vincula cada vista a UNA sesión<br/>y cambia si esta envía «bye» o calla más de STALE_MS = 3000 ms
-  I->>C: «command» (cmd help, abandon, reset o export · sessionId · attempt)
+  Note over C,O: bindingReducer() binds each view to ONE session<br/>and switches if it sends «bye» or is silent for more than STALE_MS = 3000 ms
+  I->>C: «command» (cmd help, abandon, reset or export · sessionId · attempt)
   C->>P: «command»
-  P->>P: applyCommand() comprueba sesión e intento
-  P->>C: «command_result» (applied o rejected con reason)
+  P->>P: applyCommand() checks session and attempt
+  P->>C: «command_result» (applied or rejected with a reason)
   opt cmd export
-    P->>C: «export» con exportSession()
-    C->>I: «export» → descarga JSON o un CSV
+    P->>C: «export» with exportSession()
+    C->>I: «export» → downloads the JSON or a CSV
   end
   O->>C: «wizard» (op, sessionId, attempt, turn, commandId)
-  C->>P: «wizard» (solo una sesión C09 lo atiende)
-  P->>P: applyWizardCommand() comprueba sesión, id repetido, intento y turno
-  P->>C: «wizard_result» (applied o rejected con reason)
-  P->>C: «bye» en pagehide (cierre o recarga) con exportSession()
-  C->>I: «bye» → la sesión queda archivada y descargable
+  C->>P: «wizard» (only one C09 session handles it)
+  P->>P: applyWizardCommand() checks session, repeated id, attempt and turn
+  P->>C: «wizard_result» (applied or rejected with a reason)
+  P->>C: «bye» on pagehide (close or reload) with exportSession()
+  C->>I: «bye» → the session is archived and can be downloaded
 ```
 
 [SVG](technical/diagrams/architecture/ARQ-04-windows.svg)
 
-Los mensajes están definidos en [`ChannelMsg`](../src/apps/shared/channel.ts#L6) y viajan por el canal [`CHANNEL_NAME`](../src/apps/shared/channel.ts#L18). La pestaña del pasajero se protege con el cerrojo [`PASSENGER_LOCK`](../src/apps/shared/channel.ts#L19).
+The messages are defined in [`ChannelMsg`](../src/apps/shared/channel.ts#L6) and travel over the [`CHANNEL_NAME`](../src/apps/shared/channel.ts#L18) channel. The passenger tab is protected by the [`PASSENGER_LOCK`](../src/apps/shared/channel.ts#L19) lock.
 
-| Mensaje | Lo envía | Lo atiende | Contenido |
+| Message | Sent by | Handled by | Content |
 |---|---|---|---|
-| `hello` | investigador, operador | pasajero | pide el registro completo y una instantánea |
-| `snapshot` | pasajero | investigador, operador | `sessionId`, `Snapshot`, `sentAt` |
-| `events` | pasajero | investigador, operador | lote de eventos (sin duplicados por `seq`) |
-| `bye` | pasajero, al cerrar o recargar | investigador, operador | `ExportedSession` completa |
-| `command` | investigador | pasajero, [`applyCommand()`](../src/apps/shared/session.ts#L32) | `help`, `abandon`, `reset` o `export`, con sesión e intento |
-| `command_result` | pasajero | investigador | `applied` o `rejected` con el motivo |
-| `export` | pasajero | investigador | `ExportedSession` |
-| `wizard` | operador | pasajero, [`applyWizardCommand()`](../src/apps/shared/session.ts#L51) | operación C09, con sesión, intento, turno e identificador de orden |
-| `wizard_result` | pasajero | operador | `applied` o `rejected` con el motivo |
+| `hello` | researcher, operator | passenger | requests the full log and a snapshot |
+| `snapshot` | passenger | researcher, operator | `sessionId`, `Snapshot`, `sentAt` |
+| `events` | passenger | researcher, operator | batch of events (no duplicates, by `seq`) |
+| `bye` | passenger, on close or reload | researcher, operator | full `ExportedSession` |
+| `command` | researcher | passenger, [`applyCommand()`](../src/apps/shared/session.ts#L32) | `help`, `abandon`, `reset` or `export`, with session and attempt |
+| `command_result` | passenger | researcher | `applied` or `rejected` with the reason |
+| `export` | passenger | researcher | `ExportedSession` |
+| `wizard` | operator | passenger, [`applyWizardCommand()`](../src/apps/shared/session.ts#L51) | C09 operation, with session, attempt, turn and command identifier |
+| `wizard_result` | passenger | operator | `applied` or `rejected` with the reason |
 
-Cada vista de control se vincula a una sola sesión mediante [`bindingReducer()`](../src/apps/shared/session.ts#L15). La vista cambia de sesión cuando la vinculada envía `bye` o lleva callada más de [`STALE_MS`](../src/apps/shared/session.ts#L10) (3000 ms). Una orden solo se aplica a su sesión y al intento que se veía al pulsarla. Las órdenes rechazadas se registran como datos del moderador o del operador, nunca como datos del participante.
+Each control view binds to a single session through [`bindingReducer()`](../src/apps/shared/session.ts#L15). The view switches session when the bound one sends `bye` or has been silent for more than [`STALE_MS`](../src/apps/shared/session.ts#L10) (3000 ms). A command is applied only to its own session and to the attempt that was visible when it was pressed. Rejected commands are recorded as moderator or operator data, never as participant data.
 
-## 6. Máquina de estados del robot
+## 6. Robot state machine
 
-Los estados están en [`ROBOT_STATES`](../src/sim/mission/mission.ts#L31). Las aristas se han **observado ejecutando la misión real**, pulsando solo los botones que ofrece el panel (§17), y coinciden con las del diagrama.
+The states are in [`ROBOT_STATES`](../src/sim/mission/mission.ts#L31). The edges have been **observed by running the real mission**, pressing only the buttons the panel offers (§17), and they match those of the diagram.
 
-**Tipos de transición** (columna «Tipo» de las tablas):
-- **interfaz:** la produce una acción disponible en la aplicación: un botón del panel o de la tarjeta de tarea, una orden del moderador desde la vista del investigador o una orden del operador C09;
-- **automática:** la hace el motor por sí mismo dentro de `step()`, sin que nadie actúe;
-- **solo API:** la acepta `MissionSim` si se le llama directamente, pero ninguna vista la ofrece (ARQ-OBS-1, §7).
+**Transition types** ("Type" column of the tables):
+- **interface:** produced by an action available in the application: a button on the panel or on the task card, a moderator command from the researcher view, or a C09 operator command;
+- **automatic:** performed by the engine on its own within `step()`, without anyone acting;
+- **API only:** `MissionSim` accepts it if called directly, but no view offers it (ARQ-OBS-1, §7).
 
 <!-- ARQ-05 -->
 ```mermaid
-%% ARQ-05 · Máquina de estados del robot (MissionSim, ROBOT_STATES). Aristas observadas al ejecutar la misión real con los botones
-%% del panel (tools/docs/diagrams/explore-mission.ts) y comprobadas contra este archivo por verify-architecture.ts.
-%% «automática» = la hace el motor en step(), sin acción de nadie; el resto, una acción de la interfaz (panel, moderador u operador).
+%% ARQ-05 · Robot state machine (MissionSim, ROBOT_STATES). Edges observed by running the real mission with the buttons
+%% of the panel (tools/docs/diagrams/explore-mission.ts) and checked against this file by verify-architecture.ts.
+%% «automatic» = done by the engine in step(), without anyone's action; the rest, an action of the interface (panel, moderator or operator).
 stateDiagram-v2
   direction TB
   [*] --> idle : MissionSim() · system.session_created
-  idle --> interact : openDestinations() «Pedir ayuda» · C09 wizardRespond()
-  interact --> guide : requestGuide() «Guíame» · robot.guide_started
-  guide --> paused : stopRobot() «Detener»
-  paused --> guide : resumeRobot() «Reanudar» · requestGuide() tras «Cambiar destino»
-  guide --> waiting_passenger : automática · step() · robot.follow_lost
-  waiting_passenger --> guide : resumeRobot() «Reanudar» · robot.follow_resumed · requestGuide() tras «Cambiar destino»
-  guide --> blocked : automática · step() · robot.blocked
-  blocked --> guide : automática · step() · robot.unblocked
+  idle --> interact : openDestinations() «Pedir ayuda» (Ask for help) · C09 wizardRespond()
+  interact --> guide : requestGuide() «Guíame» (Guide me) · robot.guide_started
+  guide --> paused : stopRobot() «Detener» (Stop)
+  paused --> guide : resumeRobot() «Reanudar» (Resume) · requestGuide() after «Cambiar destino» (Change destination)
+  guide --> waiting_passenger : automatic · step() · robot.follow_lost
+  waiting_passenger --> guide : resumeRobot() «Reanudar» · robot.follow_resumed · requestGuide() after «Cambiar destino»
+  guide --> blocked : automatic · step() · robot.blocked
+  blocked --> guide : automatic · step() · robot.unblocked
   blocked --> paused : stopRobot() «Detener» · robot.unblocked
-  guide --> arrived : automática · step() · robot.arrived
-  arrived --> guide : requestGuide() tras «Elegir otro mostrador»
-  note right of waiting_passenger : Solo con seguimiento adaptativo. «Reanudar» aparece tras robot.follow_recovered (3 m durante 1 s)
-  note right of blocked : Solo con colisiones activadas. Se reanuda sola cuando el paso queda libre. Sin replanificación
-  note left of idle : resetAttempt() devuelve cualquier estado a idle sin robot.state_changed
+  guide --> arrived : automatic · step() · robot.arrived
+  arrived --> guide : requestGuide() after «Elegir otro mostrador» (Choose another counter)
+  note right of waiting_passenger : Adaptive following only. «Reanudar» appears after robot.follow_recovered (3 m for 1 s)
+  note right of blocked : Collisions on only. It resumes by itself when the way is clear. No replanning
+  note left of idle : resetAttempt() returns any state to idle without robot.state_changed
 ```
 
 [SVG](technical/diagrams/architecture/ARQ-05-robot-fsm.svg)
 
-| Transición | La produce | Tipo | Condición |
+| Transition | Produced by | Type | Condition |
 |---|---|---|---|
-| `idle` → `interact` | [`openDestinations()`](../src/sim/mission/mission.ts#L242) | interfaz (en C09, solo API) | intento abierto y pasajero a 4 m o menos |
-| `idle` → `interact` | [`wizardRespond()`](../src/sim/mission/mission.ts#L406) (C09) | interfaz (operador) | intento abierto, turno cerrado y clasificado, y ningún «Guíame» previo en el intento |
-| `interact`, `paused`, `waiting_passenger`, `arrived` → `guide` | [`requestGuide()`](../src/sim/mission/mission.ts#L259) | interfaz | intento abierto, pasajero a 4 m o menos, pantalla `confirm` con un destino y ruta A* encontrada |
-| `paused` → `guide` | [`resumeRobot()`](../src/sim/mission/mission.ts#L293) | interfaz | pausa manual |
-| `waiting_passenger` → `guide` | `resumeRobot()` | interfaz | solo tras `robot.follow_recovered` |
-| `guide`, `blocked` → `paused` | [`stopRobot()`](../src/sim/mission/mission.ts#L284) | interfaz | «Detener»; si estaba bloqueado registra `robot.unblocked` con motivo `manual_pause` |
-| `guide` → `waiting_passenger` | [`updateFollowing()`](../src/sim/mission/mission.ts#L511) dentro de `step()` | automática | seguimiento adaptativo; separación mayor que 6 m durante 2 s |
-| `guide` → `blocked` | [`updateCollisionAfterStep()`](../src/sim/mission/mission.ts#L545) dentro de `step()` | automática | colisiones activadas y desplazamiento rechazado por `canMove` |
-| `blocked` → `guide` | `updateCollisionAfterStep()` dentro de `step()` | **automática** | el paso vuelve a quedar libre, con histéresis de 0,2 m: el robot **reanuda solo** (`robot.unblocked`, motivo `passenger_clear`) |
-| `guide` → `arrived` | [`step()`](../src/sim/mission/mission.ts#L485) | automática | `RobotController` llega al último punto de la ruta (`robot.arrived`) |
-| cualquiera → `idle` | [`resetAttempt()`](../src/sim/mission/mission.ts#L335) | interfaz (moderador) | reinicio, por asignación directa y sin `robot.state_changed` |
+| `idle` → `interact` | [`openDestinations()`](../src/sim/mission/mission.ts#L242) | interface (in C09, API only) | attempt open and passenger within 4 m |
+| `idle` → `interact` | [`wizardRespond()`](../src/sim/mission/mission.ts#L406) (C09) | interface (operator) | attempt open, turn closed and classified, and no previous «Guíame» ("Guide me") in the attempt |
+| `interact`, `paused`, `waiting_passenger`, `arrived` → `guide` | [`requestGuide()`](../src/sim/mission/mission.ts#L259) | interface | attempt open, passenger within 4 m, `confirm` screen with a destination, and an A* route found |
+| `paused` → `guide` | [`resumeRobot()`](../src/sim/mission/mission.ts#L293) | interface | manual pause |
+| `waiting_passenger` → `guide` | `resumeRobot()` | interface | only after `robot.follow_recovered` |
+| `guide`, `blocked` → `paused` | [`stopRobot()`](../src/sim/mission/mission.ts#L284) | interface | «Detener» ("Stop"); if the robot was blocked, it records `robot.unblocked` with reason `manual_pause` |
+| `guide` → `waiting_passenger` | [`updateFollowing()`](../src/sim/mission/mission.ts#L511) within `step()` | automatic | adaptive following; separation greater than 6 m for 2 s |
+| `guide` → `blocked` | [`updateCollisionAfterStep()`](../src/sim/mission/mission.ts#L545) within `step()` | automatic | collisions on and movement rejected by `canMove` |
+| `blocked` → `guide` | `updateCollisionAfterStep()` within `step()` | **automatic** | the path is clear again, with a hysteresis of 0.2 m: the robot **resumes on its own** (`robot.unblocked`, reason `passenger_clear`) |
+| `guide` → `arrived` | [`step()`](../src/sim/mission/mission.ts#L485) | automatic | `RobotController` reaches the last point of the route (`robot.arrived`) |
+| any → `idle` | [`resetAttempt()`](../src/sim/mission/mission.ts#L335) | interface (moderator) | reset, by direct assignment and without `robot.state_changed` |
 
-**Lo que no existe:**
-- la salida automática de `arrived`;
-- la reanudación automática tras una **espera por distancia**: tras `robot.follow_recovered` hay que pulsar «Reanudar». En cambio, tras un **bloqueo** el robot sí reanuda solo cuando el paso queda libre;
-- la replanificación ante un bloqueo: el robot espera y sigue la misma ruta;
-- los estados de patrulla, retorno o error.
+**What does not exist:**
+- automatic exit from `arrived`;
+- automatic resumption after a **distance wait**: after `robot.follow_recovered`, «Reanudar» ("Resume") must be pressed. In contrast, after a **blockage** the robot does resume on its own when the path is clear;
+- replanning in response to a blockage: the robot waits and follows the same route;
+- patrol, return or error states.
 
-Cerrar el intento no detiene al robot: si estaba guiando, sigue hasta llegar.
+Closing the attempt does not stop the robot: if it was guiding, it continues until it arrives.
 
-## 7. Panel del pasajero
+## 7. Passenger panel
 
-Las pantallas están en [`KIOSK_SCREENS`](../src/sim/mission/mission.ts#L28). Lo que ve el participante lo decide [`kioskModel()`](../src/apps/shared/kioskModel.ts#L16), que aplica esta precedencia ([`success`](../src/apps/shared/kioskModel.ts#L28)):
-1. intento cerrado con éxito;
-2. intento no abierto (en espera);
-3. pasajero a más de 4 m del robot (fuera de alcance);
-4. la pantalla de la misión.
+The screens are in [`KIOSK_SCREENS`](../src/sim/mission/mission.ts#L28). What the participant sees is decided by [`kioskModel()`](../src/apps/shared/kioskModel.ts#L16), which applies this precedence ([`success`](../src/apps/shared/kioskModel.ts#L28)):
+1. attempt closed with success;
+2. attempt not open (standby);
+3. passenger more than 4 m from the robot (out of range);
+4. the mission screen.
 
-Los botones solo ejecutan [`runKioskAction()`](../src/apps/shared/kioskModel.ts#L70).
+The buttons only execute [`runKioskAction()`](../src/apps/shared/kioskModel.ts#L70).
 
 <!-- ARQ-06 -->
 ```mermaid
-%% ARQ-06 · Pantallas del panel del pasajero (MissionSim, KIOSK_SCREENS) con los botones que muestra kioskModel.
-%% Aristas observadas con los botones reales del panel y las órdenes del operador C09; comprobadas por verify-architecture.ts.
-%% «automática» = la hace el motor en step(); route, screen_choice, clarification, information y redirect = tipo de respuesta C09.
+%% ARQ-06 · Screens of the passenger panel (MissionSim, KIOSK_SCREENS) with the buttons that kioskModel shows.
+%% Edges observed with the real buttons of the panel and the commands of the C09 operator; checked by verify-architecture.ts.
+%% «automatic» = done by the engine in step(); route, screen_choice, clarification, information and redirect = C09 response kind.
 stateDiagram-v2
   direction TB
   [*] --> welcome
-  welcome --> choose : openDestinations() «Pedir ayuda»
+  welcome --> choose : openDestinations() «Pedir ayuda» (Ask for help)
   choose --> confirm : selectDestination()
-  confirm --> choose : openDestinations() «Cambiar»
-  confirm --> guiding : requestGuide() «Guíame»
-  guiding --> paused : stopRobot() «Detener»
-  paused --> guiding : resumeRobot() «Reanudar»
-  paused --> choose : openDestinations() «Cambiar destino»
-  guiding --> follow_wait : automática · step() · robot.follow_lost
+  confirm --> choose : openDestinations() «Cambiar» (Change)
+  confirm --> guiding : requestGuide() «Guíame» (Guide me)
+  guiding --> paused : stopRobot() «Detener» (Stop)
+  paused --> guiding : resumeRobot() «Reanudar» (Resume)
+  paused --> choose : openDestinations() «Cambiar destino» (Change destination)
+  guiding --> follow_wait : automatic · step() · robot.follow_lost
   follow_wait --> guiding : resumeRobot() «Reanudar» · robot.follow_resumed
   follow_wait --> choose : openDestinations() «Cambiar destino»
-  guiding --> arrived : automática · step() · robot.arrived
-  arrived --> choose : openDestinations() «Elegir otro mostrador»
+  guiding --> arrived : automatic · step() · robot.arrived
+  arrived --> choose : openDestinations() «Elegir otro mostrador» (Choose another counter)
   welcome --> confirm : C09 wizardRespond() route
-  welcome --> wizard_reply : C09 wizardRespond() clarification, information o redirect
+  welcome --> wizard_reply : C09 wizardRespond() clarification, information or redirect
   welcome --> choose : C09 wizardRespond() screen_choice
   choose --> confirm : C09 wizardRespond() route
-  choose --> wizard_reply : C09 wizardRespond() clarification, information o redirect
+  choose --> wizard_reply : C09 wizardRespond() clarification, information or redirect
   confirm --> choose : C09 wizardRespond() screen_choice
-  confirm --> wizard_reply : C09 wizardRespond() clarification, information o redirect
+  confirm --> wizard_reply : C09 wizardRespond() clarification, information or redirect
   wizard_reply --> confirm : C09 wizardRespond() route
   wizard_reply --> choose : C09 wizardRespond() screen_choice
-  note right of welcome : En C09 la bienvenida no tiene botón. resetAttempt() vuelve a welcome sin robot.screen_changed
-  note right of guiding : Vista del panel (kioskModel) por precedencia success, standby, out_of_range (más de 4 m), pantalla
+  note right of welcome : In C09 the welcome screen has no button. resetAttempt() returns to welcome without robot.screen_changed
+  note right of guiding : Panel view (kioskModel) by precedence success, standby, out_of_range (more than 4 m), screen
 ```
 
 [SVG](technical/diagrams/architecture/ARQ-06-panel-fsm.svg)
 
-| Pantalla | Botones (acción) |
+| Screen | Buttons (action) |
 |---|---|
-| `welcome` | «Pedir ayuda» (`openDestinations`). En C09 no hay botón: la petición es oral |
-| `choose` | un botón por destino (`selectDestination`) |
-| `confirm` | «Guíame» (`requestGuide`) · «Cambiar» (`openDestinations`) |
-| `guiding` | «Detener» (`stopRobot`). Si el robot está bloqueado se lee «Hay alguien delante…» |
-| `paused` | «Reanudar» (`resumeRobot`) · «Cambiar destino» (`openDestinations`) |
-| `follow_wait` | «Cambiar destino»; «Reanudar» solo cuando se ha recuperado la distancia |
-| `arrived` | «Elegir otro mostrador» (`openDestinations`) |
-| `wizard_reply` | ninguno: muestra el texto de la respuesta del operador (C09) |
+| `welcome` | «Pedir ayuda» ("Ask for help") (`openDestinations`). In C09 there is no button: the request is oral |
+| `choose` | one button per destination (`selectDestination`) |
+| `confirm` | «Guíame» (`requestGuide`) · «Cambiar» ("Change") (`openDestinations`) |
+| `guiding` | «Detener» (`stopRobot`). If the robot is blocked, the screen reads «Hay alguien delante…» ("Someone is in front…") |
+| `paused` | «Reanudar» (`resumeRobot`) · «Cambiar destino» ("Change destination") (`openDestinations`) |
+| `follow_wait` | «Cambiar destino»; «Reanudar» only once the distance has been recovered |
+| `arrived` | «Elegir otro mostrador» ("Choose another counter") (`openDestinations`) |
+| `wizard_reply` | none: shows the text of the operator's response (C09) |
 
-**ARQ-OBS-1 · Transiciones que admite la API pero no la interfaz.** Se obtienen comparando, **configuración por configuración**, las transiciones que acepta `MissionSim` con llamadas directas (modo `api` del explorador, §17) con las que se producen pulsando solo lo que muestra la interfaz (modo `ui`). Las configuraciones en que se observó cada una están en `validation/architecture-verification.json`.
+**ARQ-OBS-1 · Transitions that the API accepts but the interface does not.** They are obtained by comparing, **configuration by configuration**, the transitions that `MissionSim` accepts with direct calls (`api` mode of the explorer, §17) with those produced by pressing only what the interface shows (`ui` mode). The configurations in which each one was observed are in `validation/architecture-verification.json`.
 
-| Transición | Método | Condición en el código | ¿Por qué no desde la interfaz? |
+| Transition | Method | Condition in the code | Why not from the interface? |
 |---|---|---|---|
-| `choose` → `guiding` | `resumeRobot()` | robot en pausa, o esperando con la distancia recuperada, con el panel en `choose` | la pantalla `choose` no ofrece «Reanudar» |
-| `confirm` → `guiding` | `resumeRobot()` | lo mismo, con el panel en `confirm` | la pantalla `confirm` solo ofrece «Guíame» y «Cambiar» |
-| `welcome` → `choose` (C09) | `openDestinations()` | sesión C09 con el panel en `welcome`: `openDestinations()` no comprueba el modo de control | en C09 la bienvenida no muestra «Pedir ayuda»: la petición es oral |
-| `idle` → `interact` (C09) | `openDestinations()` | la misma llamada, con el robot en `idle` | ídem |
+| `choose` → `guiding` | `resumeRobot()` | robot paused, or waiting with the distance recovered, with the panel on `choose` | the `choose` screen does not offer «Reanudar» |
+| `confirm` → `guiding` | `resumeRobot()` | the same, with the panel on `confirm` | the `confirm` screen only offers «Guíame» and «Cambiar» |
+| `welcome` → `choose` (C09) | `openDestinations()` | C09 session with the panel on `welcome`: `openDestinations()` does not check the control mode | in C09 the welcome screen does not show «Pedir ayuda»: the request is oral |
+| `idle` → `interact` (C09) | `openDestinations()` | the same call, with the robot in `idle` | idem |
 
-Se documentan tal cual y no se corrigen, porque `src/` está congelado. Ni el participante ni el operador pueden producir estas transiciones. Solo podría hacerlo un código que llamara a `MissionSim` directamente, y ninguna vista lo hace.
+They are documented as is and not corrected, because `src/` is frozen. Neither the participant nor the operator can produce these transitions. Only code that called `MissionSim` directly could do so, and no view does.
 
-## 8. Navegación A* y representación del entorno
+## 8. A* navigation and environment representation
 
 <!-- ARQ-07 -->
 ```mermaid
-%% ARQ-07 · Representación del entorno y navegación A* (src/sim/nav/grid.ts, src/sim/nav/astar.ts, src/sim/world/checkin.ts).
-%% Las rejillas se construyen una vez, en el constructor de MissionSim; la ruta se calcula solo en requestGuide().
+%% ARQ-07 · Representation of the environment and A* navigation (src/sim/nav/grid.ts, src/sim/nav/astar.ts, src/sim/world/checkin.ts).
+%% The grids are built once, in the MissionSim constructor; the path is computed only in requestGuide().
 flowchart TB
-  P["Plano src/data/floorplans/t4-p2-checkin.json<br/>144 × 80 m · 32 elementos · celda 0,25 m"]
-  Q{"¿el escenario declara checkinId?"}
+  P["Floor plan src/data/floorplans/t4-p2-checkin.json<br/>144 × 80 m · 32 elements · cell 0.25 m"]
+  Q{"does the scenario declare checkinId?"}
   P --> Q
-  Q -->|"sí · facturación"| PF["planWithFurniture()<br/>cintas y quioscos pasan a ser obstáculos"]
-  Q -->|"no · misión A/B"| G
-  PF --> G["buildGrid() · 576 × 320 celdas<br/>celda bloqueada fuera de la huella del sector<br/>o con su centro a menos de inflation de un obstáculo"]
-  G --> GR["Rejilla del robot · inflation 0,602 m<br/>huella 0,275 + holgura 0,15 + media diagonal 0,177"]
-  G --> GP["Rejilla del pasajero · inflation 0,427 m<br/>huella 0,25 + holgura 0 + media diagonal 0,177"]
-  GR --> RQ["requestGuide() con la pantalla en confirm"]
-  RQ --> FP["findPath() desde la posición del robot<br/>hasta robotStop de la zona de espera del destino"]
-  FP --> AS["findPathCells() · A* de 8 vecinos<br/>coste 1 o √2 · heurística octil<br/>sin cortar esquinas · desempate por índice de celda"]
-  AS -->|"camino de celdas"| SM["smoothPath() con lineOfSight()<br/>solo tramos con visibilidad completa: conservan la holgura"]
-  SM --> EP["extremos exactos: posición del robot y robotStop"]
+  Q -->|"yes · check-in"| PF["planWithFurniture()<br/>belts and kiosks become obstacles"]
+  Q -->|"no · A/B mission"| G
+  PF --> G["buildGrid() · 576 × 320 cells<br/>a cell is blocked outside the footprint of the sector<br/>or with its center closer than inflation to an obstacle"]
+  G --> GR["Robot grid · inflation 0.602 m<br/>footprint 0.275 + clearance 0.15 + half diagonal 0.177"]
+  G --> GP["Passenger grid · inflation 0.427 m<br/>footprint 0.25 + clearance 0 + half diagonal 0.177"]
+  GR --> RQ["requestGuide() with the screen in confirm"]
+  RQ --> FP["findPath() from the position of the robot<br/>to robotStop of the wait zone of the destination"]
+  FP --> AS["findPathCells() · 8-neighbor A*<br/>cost 1 or √2 · octile heuristic<br/>no corner cutting · ties broken by cell index"]
+  AS -->|"path of cells"| SM["smoothPath() with lineOfSight()<br/>only segments with full visibility: they keep the clearance"]
+  SM --> EP["exact endpoints: position of the robot and robotStop"]
   EP --> RC["RobotController.setPath()<br/>robot.guide_started"]
-  AS -->|"sin camino"| NR["robot.no_route · la pantalla sigue en confirm"]
-  GP --> PC["PassengerController.step()<br/>avanza si la celda de destino está libre<br/>o se desliza por un eje"]
+  AS -->|"no path"| NR["robot.no_route · the screen stays in confirm"]
+  GP --> PC["PassengerController.step()<br/>moves if the target cell is free<br/>or slides along one axis"]
 ```
 
 [SVG](technical/diagrams/architecture/ARQ-07-navigation.svg)
 
-- [`buildGrid()`](../src/sim/nav/grid.ts#L26) se llama dos veces, en el constructor de `MissionSim`: una rejilla para el robot y otra para el pasajero.
-  - Una celda libre garantiza la holgura en todos sus puntos, no solo en el centro: se infla con la huella más la holgura más la media diagonal de la celda.
-  - En el escenario de facturación, las cintas y los quioscos son obstáculos de las dos rejillas.
-- [`findPathCells()`](../src/sim/nav/astar.ts#L13) es determinista: a igual coste desempata por índice de celda ([`less`](../src/sim/nav/astar.ts#L124)).
-  - [`smoothPath()`](../src/sim/nav/astar.ts#L76) solo une puntos con visibilidad completa ([`lineOfSight()`](../src/sim/nav/astar.ts#L56)), así que conserva la holgura.
-  - [`findPath()`](../src/sim/nav/astar.ts#L88) termina la ruta en el origen y el destino exactos.
-- **Lo que no existe:** la planificación fuera de `requestGuide()`, la replanificación, los obstáculos dinámicos en la rejilla y otros agentes o multitud. El pasajero solo bloquea al robot mediante `canMove`, con las colisiones activadas.
-- Datos y rutas de los dos escenarios: [technical/t4/NAVIGATION.md](technical/t4/NAVIGATION.md).
+- [`buildGrid()`](../src/sim/nav/grid.ts#L26) is called twice, in the `MissionSim` constructor: one grid for the robot and another for the passenger.
+  - A free cell guarantees the clearance at every one of its points, not only at its center: it is inflated by the footprint plus the clearance plus half the cell diagonal.
+  - In the check-in scenario, the queue belts and the kiosks are obstacles in both grids.
+- [`findPathCells()`](../src/sim/nav/astar.ts#L13) is deterministic: at equal cost, it breaks ties by cell index ([`less`](../src/sim/nav/astar.ts#L124)).
+  - [`smoothPath()`](../src/sim/nav/astar.ts#L76) only joins points with full visibility ([`lineOfSight()`](../src/sim/nav/astar.ts#L56)), so it preserves the clearance.
+  - [`findPath()`](../src/sim/nav/astar.ts#L88) ends the route at the exact origin and destination.
+- **What does not exist:** planning outside `requestGuide()`, replanning, dynamic obstacles in the grid, and other agents or crowds. The passenger only blocks the robot through `canMove`, with collisions on.
+- Data and routes of the two scenarios: [technical/t4/NAVIGATION.md](technical/t4/NAVIGATION.md).
 
-## 9. Cinemática y seguimiento adaptativo
+## 9. Kinematics and adaptive following
 
 <!-- ARQ-08 -->
 ```mermaid
-%% ARQ-08 · Paso de simulación, cinemática del robot y seguimiento adaptativo (src/sim/mission/mission.ts, src/sim/robot/robotController.ts).
-%% Valores por defecto de DEFAULT_MISSION_PARAMS; todos son supuestos de simulación (D-005, D-018, D-031).
+%% ARQ-08 · Simulation step, robot kinematics and adaptive following (src/sim/mission/mission.ts, src/sim/robot/robotController.ts).
+%% Default values of DEFAULT_MISSION_PARAMS; all of them are simulation assumptions (D-005, D-018, D-031).
 flowchart TB
-  subgraph STEP["MissionSim.step(0,05 s) · orden fijo de cada paso"]
+  subgraph STEP["MissionSim.step(0.05 s) · fixed order of each step"]
     direction TB
-    S1["1 · PassengerController.step()<br/>1,4 m/s · giro 1,6 rad/s"] --> S2["2 · updateFollowing()<br/>solo seguimiento adaptativo"]
-    S2 --> S3["3 · RobotController.step()"] --> S4["4 · updateCollisionAfterStep()<br/>solo colisiones activadas"]
-    S4 --> S5["5 · llegada: arrived · robot.arrived<br/>el robot gira hacia la zona de espera"] --> S6["6 · updateZones()<br/>zonas de espera, permanencia, cierre del intento"]
-    S6 --> S7["7 · samplePose() cada 200 ms"]
+    S1["1 · PassengerController.step()<br/>1.4 m/s · turn 1.6 rad/s"] --> S2["2 · updateFollowing()<br/>adaptive following only"]
+    S2 --> S3["3 · RobotController.step()"] --> S4["4 · updateCollisionAfterStep()<br/>collisions on only"]
+    S4 --> S5["5 · arrival: arrived · robot.arrived<br/>the robot turns towards the wait zone"] --> S6["6 · updateZones()<br/>wait zones, dwell, closing of the attempt"]
+    S6 --> S7["7 · samplePose() every 200 ms"]
   end
-  subgraph KIN["RobotController.step() · modelo cinemático, sin dinámica ni ruedas"]
+  subgraph KIN["RobotController.step() · kinematic model, without dynamics or wheels"]
     direction TB
-    K1["gira hacia el siguiente waypoint · como máximo π/2 rad/s"]
-    K2["velocidad objetivo = mínimo de 1,0 m/s × turnFactor y brake<br/>turnFactor = cos(min(abs(err), π/2)), nunca menor que 0,2<br/>brake = raíz de 2 × 0,5 × (distancia restante − 0,1)"]
-    K3["acelera a 0,5 m/s² · al llegar frena con el perfil brake: 0,5 m/s²<br/>la velocidad baja como mucho 1,0 m/s² por segundo:<br/>tope que se alcanza al detenerse (pausa o espera) o en un giro cerrado"]
-    K4["canMove() antes de cada desplazamiento, solo con colisiones:<br/>no se acerca al pasajero a menos de 0,825 m<br/>o de 1,025 m si ya está bloqueado<br/>si lo rechaza, la velocidad pasa a 0 en ese paso"]
-    K5["avanza en línea recta hacia el waypoint<br/>llega al alcanzar el último o a 0,2 m por debajo de 0,05 m/s"]
+    K1["turns towards the next waypoint · at most π/2 rad/s"]
+    K2["target speed = minimum of 1.0 m/s × turnFactor and brake<br/>turnFactor = cos(min(abs(err), π/2)), never less than 0.2<br/>brake = square root of 2 × 0.5 × (remaining distance − 0.1)"]
+    K3["accelerates at 0.5 m/s² · on arrival it brakes with the brake profile: 0.5 m/s²<br/>the speed drops by at most 1.0 m/s in each second (1.0 m/s²):<br/>a cap reached when stopping (pause or wait) or in a sharp turn"]
+    K4["canMove() before each displacement, collisions on only:<br/>it does not come closer to the passenger than 0.825 m<br/>or than 1.025 m if it is already blocked<br/>if the move is refused, the speed becomes 0 in that step"]
+    K5["moves in a straight line towards the waypoint<br/>arrives on reaching the last one, or within 0.2 m below 0.05 m/s"]
     K1 --> K2 --> K3 --> K4 --> K5
   end
   subgraph FOL["updateFollowing() · ?following=adaptive"]
     direction TB
-    F1["guide: separación mayor que 6 m durante 2 s<br/>→ waiting_passenger · robot.follow_lost"]
-    F2["waiting_passenger: 3 m o menos durante 1 s<br/>→ robot.follow_recovered · aparece «Reanudar»"]
-    F3["se aleja de nuevo de 3 m<br/>→ robot.follow_recovery_revoked"]
-    F4["la reanudación es siempre manual: resumeRobot()"]
+    F1["guide: separation greater than 6 m for 2 s<br/>→ waiting_passenger · robot.follow_lost"]
+    F2["waiting_passenger: 3 m or less for 1 s<br/>→ robot.follow_recovered · «Reanudar» (Resume) appears"]
+    F3["moves beyond 3 m again<br/>→ robot.follow_recovery_revoked"]
+    F4["resuming is always manual: resumeRobot()"]
     F1 --> F2 --> F4
     F2 --> F3 --> F2
   end
@@ -451,313 +451,313 @@ flowchart TB
 
 [SVG](technical/diagrams/architecture/ARQ-08-kinematics-following.svg)
 
-Los parámetros están en [`DEFAULT_MISSION_PARAMS`](../src/sim/mission/mission.ts#L65), [`DEFAULT_ROBOT_MOTION`](../src/sim/robot/robotController.ts#L10), [`DEFAULT_PASSENGER`](../src/sim/passenger/passengerController.ts#L10) y [`DEFAULT_NAV_PARAMS`](../src/sim/nav/grid.ts#L7). Todos son **supuestos de simulación** (D-005, D-018, D-031); ninguno es una especificación del robot real.
+The parameters are in [`DEFAULT_MISSION_PARAMS`](../src/sim/mission/mission.ts#L65), [`DEFAULT_ROBOT_MOTION`](../src/sim/robot/robotController.ts#L10), [`DEFAULT_PASSENGER`](../src/sim/passenger/passengerController.ts#L10) and [`DEFAULT_NAV_PARAMS`](../src/sim/nav/grid.ts#L7). All of them are **simulation assumptions** (D-005, D-018, D-031); none is a specification of the real robot.
 
-El modelo es cinemático ([`RobotController.step()`](../src/sim/robot/robotController.ts#L43)):
-- avanza en línea recta hacia el siguiente punto de la ruta mientras gira;
-- reduce la velocidad en los giros cerrados;
-- frena para llegar siguiendo el perfil `brake = √(2 · 0,5 · d)`, es decir, a **0,5 m/s²**;
-- la velocidad baja **como mucho 1,0 m/s²** (`2 × accel`). Ese tope se alcanza al detenerse con «Detener» o al esperar al pasajero, y cuando un giro cerrado baja de golpe la velocidad objetivo;
-- con colisiones activadas, si `canMove` rechaza el desplazamiento, la velocidad pasa a 0 en ese paso.
+The model is kinematic ([`RobotController.step()`](../src/sim/robot/robotController.ts#L43)):
+- it advances in a straight line toward the next point of the route while turning;
+- it reduces speed in sharp turns;
+- it brakes to arrive following the profile `brake = √(2 · 0,5 · d)`, that is, at **0.5 m/s²**;
+- speed decreases **by at most 1.0 m/s²** (`2 × accel`). That cap is reached when stopping with «Detener» or when waiting for the passenger, and when a sharp turn abruptly lowers the target speed;
+- with collisions on, if `canMove` rejects the movement, the speed drops to 0 in that step.
 
-No modela masa, ruedas ni fricción. La velocidad no se adapta a la distancia del pasajero. El seguimiento adaptativo solo detiene al robot y lo deja esperando, y la reanudación es siempre manual.
+It does not model mass, wheels or friction. Speed does not adapt to the passenger's distance. Adaptive following only stops the robot and leaves it waiting, and resumption is always manual.
 
-## 10. Ciclo de vida de la sesión experimental
+## 10. Lifecycle of the experimental session
 
 <!-- ARQ-09 -->
 ```mermaid
-%% ARQ-09 · Ciclo de vida de la sesión experimental y de cada intento (PassengerApp.tsx, mission.ts, session.ts).
-%% Estados del intento: AttemptStatus not_started · open · closed. Aristas observadas y comprobadas por verify-architecture.ts.
-%% «automática» = el motor cierra el intento en step(); el resto, acciones de la interfaz (tarjeta de tarea, moderador).
+%% ARQ-09 · Life cycle of the experimental session and of each attempt (PassengerApp.tsx, mission.ts, session.ts).
+%% States of the attempt: AttemptStatus not_started · open · closed. Edges observed and checked by verify-architecture.ts.
+%% «automatic» = the engine closes the attempt in step(); the rest, actions of the interface (task card, moderator).
 stateDiagram-v2
   direction TB
   state "PassengerGate" as gate
-  state "Aviso de segunda ventana" as busy
-  state "Configuración C09 no válida" as cfgerr
+  state "Second-window notice" as busy
+  state "Invalid C09 configuration" as cfgerr
   [*] --> gate
-  gate --> cfgerr : mode=wizard fuera de A/B, T-A, guiado fijo y colisiones off
-  gate --> busy : Web Lock ocupado
-  gate --> not_started : Web Lock concedido · MissionSim() · system.session_created
-  not_started --> open : acceptTask() «Empezar» · participant.task_accepted
-  open --> closed : automática · step() · success_independent o success_assisted · system.attempt_closed
-  open --> closed : abandon() «Marcar abandono» · resetAttempt() con el intento abierto · abandoned · moderator.abandon_marked · system.attempt_closed
-  closed --> not_started : resetAttempt() «Reiniciar intento» · moderator.attempt_reset
+  gate --> cfgerr : mode=wizard outside A/B, T-A, fixed guiding and collisions off
+  gate --> busy : Web Lock busy
+  gate --> not_started : Web Lock granted · MissionSim() · system.session_created
+  not_started --> open : acceptTask() «Empezar» (Start) · participant.task_accepted
+  open --> closed : automatic · step() · success_independent or success_assisted · system.attempt_closed
+  open --> closed : abandon() «Marcar abandono» (Mark abandonment) · resetAttempt() with the attempt open · abandoned · moderator.abandon_marked · system.attempt_closed
+  closed --> not_started : resetAttempt() «Reiniciar intento» (Restart attempt) · moderator.attempt_reset
   not_started --> not_started : resetAttempt() · moderator.attempt_reset
-  note right of open : Éxito si el pasajero permanece 3 s en la zona de la tarea y el último «Guíame» pidió ese destino. success_assisted si hubo markHelp()
-  note right of closed : El cierre no detiene al robot. Cada reinicio crea el intento siguiente en not_started y conserva el registro
-  note left of gate : En cualquier estado, pagehide envía «bye» con exportSession() y «export» la entrega bajo demanda
+  note right of open : Success if the passenger remains 3 s in the zone of the task and the last «Guíame» (Guide me) asked for that destination. success_assisted if there was markHelp()
+  note right of closed : Closing does not stop the robot. Each restart creates the next attempt in not_started and keeps the log
+  note left of gate : In any state, pagehide sends «bye» with exportSession() and «export» delivers it on demand
 ```
 
 [SVG](technical/diagrams/architecture/ARQ-09-session-lifecycle.svg)
 
-**Antes de crear la sesión.** [`PassengerGate`](../src/apps/passenger/PassengerApp.tsx#L279) hace dos comprobaciones:
-- que haya una sola pestaña de pasajero, con el Web Lock;
-- en C09, que la configuración sea la aprobada: misión A/B, tarea T-A, guiado fijo y colisiones desactivadas ([`wizardProblemOf()`](../src/apps/passenger/PassengerApp.tsx#L51) y [`wizardConfigProblem()`](../src/sim/mission/mission.ts#L712)).
+**Before the session is created.** [`PassengerGate`](../src/apps/passenger/PassengerApp.tsx#L279) performs two checks:
+- that there is a single passenger tab, with the Web Lock;
+- in C09, that the configuration is the approved one: A/B mission, task T-A, fixed guiding and collisions off ([`wizardProblemOf()`](../src/apps/passenger/PassengerApp.tsx#L51) and [`wizardConfigProblem()`](../src/sim/mission/mission.ts#L712)).
 
-**Al crear la sesión.** La sesión registra `system.session_created` con `meta`, que incluye:
-- `build`: el commit compilado y el estado del árbol, inyectados por `vite.config.ts` como `__HRI_BUILD__`;
-- `config`: los hashes de la configuración efectiva, calculados con [`configIdentity()`](../src/sim/mission/mission.ts#L686);
-- `conditions`, `input` y `automatedTest`.
+**When the session is created.** The session records `system.session_created` with `meta`, which includes:
+- `build`: the compiled commit and the state of the tree, injected by `vite.config.ts` as `__HRI_BUILD__`;
+- `config`: the hashes of the effective configuration, computed with [`configIdentity()`](../src/sim/mission/mission.ts#L686);
+- `conditions`, `input` and `automatedTest`.
 
-**Durante el intento.**
-- [`acceptTask()`](../src/sim/mission/mission.ts#L231) abre el intento.
-- El éxito lo decide [`updateZones()`](../src/sim/mission/mission.ts#L558): el pasajero debe permanecer 3 s en la zona de la tarea y el último «Guíame» debe haber pedido ese destino (D-019).
-- [`close()`](../src/sim/mission/mission.ts#L585) registra `system.attempt_closed` con los dos relojes.
-- [`markHelp()`](../src/sim/mission/mission.ts#L322) convierte el éxito en `success_assisted`.
-- [`abandon()`](../src/sim/mission/mission.ts#L328) y el reinicio con el intento abierto lo cierran como `abandoned`.
+**During the attempt.**
+- [`acceptTask()`](../src/sim/mission/mission.ts#L231) opens the attempt.
+- Success is decided by [`updateZones()`](../src/sim/mission/mission.ts#L558): the passenger must stay 3 s in the task zone, and the last «Guíame» must have requested that destination (D-019).
+- [`close()`](../src/sim/mission/mission.ts#L585) records `system.attempt_closed` with both clocks.
+- [`markHelp()`](../src/sim/mission/mission.ts#L322) turns the success into `success_assisted`.
+- [`abandon()`](../src/sim/mission/mission.ts#L328) and a reset with the attempt open close it as `abandoned`.
 
-**Al cerrar la pestaña.** La sesión se entrega al investigador con `bye` ([`pagehide`](../src/apps/passenger/PassengerApp.tsx#L368)).
+**When the tab is closed.** The session is delivered to the researcher with `bye` ([`pagehide`](../src/apps/passenger/PassengerApp.tsx#L368)).
 
-## 11. Registro de eventos, métricas y exportación JSON
+## 11. Event log, metrics and JSON export
 
 <!-- ARQ-10 -->
 ```mermaid
-%% ARQ-10 · Registro de eventos, métricas y exportación (src/sim/events/eventLog.ts, mission.ts, summary.ts, src/sim/export/csv.ts).
-%% Recuentos de tipos de evento por actor calculados del código por verify-architecture.ts.
+%% ARQ-10 · Event log, metrics and export (src/sim/events/eventLog.ts, mission.ts, summary.ts, src/sim/export/csv.ts).
+%% Counts of event types per actor computed from the code by verify-architecture.ts.
 flowchart LR
-  subgraph ACT["Actor = prefijo del tipo de evento"]
+  subgraph ACT["Actor = prefix of the event type"]
     direction TB
-    PA["participant · 13 tipos"]
-    RO["robot · 14 tipos"]
-    MO["moderator · 4 tipos"]
-    OP["operator · 9 tipos"]
-    SY["system · 5 tipos"]
+    PA["participant · 13 types"]
+    RO["robot · 14 types"]
+    MO["moderator · 4 types"]
+    OP["operator · 9 types"]
+    SY["system · 5 types"]
   end
-  PA & RO & MO & OP & SY --> LOG["EventLog.push()<br/>rechaza un tipo que no empiece por su actor<br/>seq · attempt · t_elapsed · t_real · t_wall · actor · type · data"]
-  POSE["samplePose() cada 200 ms (5 Hz)<br/>attempt · robot x, y, h · pasajero x, y, h"]
+  PA & RO & MO & OP & SY --> LOG["EventLog.push()<br/>rejects a type that does not start with its actor<br/>seq · attempt · t_elapsed · t_real · t_wall · actor · type · data"]
+  POSE["samplePose() every 200 ms (5 Hz)<br/>attempt · robot x, y, h · passenger x, y, h"]
   LOG --> EX["exportSession()<br/>airport-hri-lab/session@0.2<br/>schema · meta · params · robotHome · attempts · events · poses · exportedAt"]
   POSE --> EX
-  EX --> JS["JSON de sesión<br/>downloadJson()"]
-  EX --> SUM["summarize()<br/>métricas por intento recalculadas de los eventos:<br/>tiempo en tarea con los dos relojes, errores, ayudas,<br/>esperas, bloqueos y métricas C09"]
+  EX --> JS["Session JSON<br/>downloadJson()"]
+  EX --> SUM["summarize()<br/>per-attempt metrics recomputed from the events:<br/>time on task with both clocks, errors, help marks,<br/>waits, blockings and C09 metrics"]
   EX --> CSV["sessionCsvFiles()"]
   SUM --> CSV
   CSV --> C1["_eventos.csv · origin = actor"]
   CSV --> C2["_poses.csv · origin = sim"]
   CSV --> C3["_intentos.csv · origin = derived"]
-  CSV --> C4["_turnos.csv · origin = operator · solo C09"]
+  CSV --> C4["_turnos.csv · origin = operator · C09 only"]
 ```
 
 [SVG](technical/diagrams/architecture/ARQ-10-events-export.svg)
 
-**Registro de eventos.** [`EventLog.push()`](../src/sim/events/eventLog.ts#L30) rechaza un tipo que no empiece por su actor, así que cada dato declara su origen. Los eventos `participant.*` solo se registran en respuesta a una acción del participante. Las acciones del moderador, del operador y del sistema van con su propio actor.
+**Event log.** [`EventLog.push()`](../src/sim/events/eventLog.ts#L30) rejects a type that does not start with its actor, so every data item declares its origin. `participant.*` events are recorded only in response to a participant action. Moderator, operator and system actions carry their own actor.
 
-**Exportación.** [`exportSession()`](../src/sim/mission/mission.ts#L629) produce el JSON de sesión. De él salen:
-- [`summarize()`](../src/sim/mission/summary.ts#L33), que recalcula las métricas solo a partir de los eventos (R4);
-- [`sessionCsvFiles()`](../src/sim/export/csv.ts#L140), que genera los CSV.
+**Export.** [`exportSession()`](../src/sim/mission/mission.ts#L629) produces the session JSON. From it come:
+- [`summarize()`](../src/sim/mission/summary.ts#L33), which recalculates the metrics solely from the events (R4);
+- [`sessionCsvFiles()`](../src/sim/export/csv.ts#L140), which generates the CSV files.
 
-**Separación entre datos de simulación y del participante.** En los CSV, la columna `origin` separa:
-- las poses, internas de la simulación (`sim`);
-- las métricas derivadas (`derived`);
-- los turnos del operador (`operator`);
-- los eventos, según su actor.
+**Separation between simulation data and participant data.** In the CSV files, the `origin` column separates:
+- the poses, internal to the simulation (`sim`);
+- the derived metrics (`derived`);
+- the operator turns (`operator`);
+- the events, according to their actor.
 
-El esquema completo está en [DATA_DICTIONARY.md](DATA_DICTIONARY.md#19-tipos-de-evento-y-sus-datos).
+The complete schema is in [DATA_DICTIONARY.md](DATA_DICTIONARY.md#19-event-types-and-their-data).
 
-## 12. Secuencia C09 «Mago de Oz»
+## 12. C09 "Wizard of Oz" sequence
 
 <!-- ARQ-11 -->
 ```mermaid
-%% ARQ-11 · Secuencia de un turno C09 «Mago de Oz» (bloque 9, D-033). Derivado de OperatorApp.tsx, session.ts, mission.ts y PassengerApp.tsx.
-%% No hay reconocimiento de voz, modelo de lenguaje ni servicio externo: una persona escucha la petición en la sala.
+%% ARQ-11 · Sequence of a C09 «Wizard of Oz» turn (block 9, D-033). Derived from OperatorApp.tsx, session.ts, mission.ts and PassengerApp.tsx.
+%% There is no speech recognition, language model or external service: a person listens to the request in the room.
 sequenceDiagram
   autonumber
-  actor Pa as Participante
-  actor Op as Operador humano
+  actor Pa as Participant
+  actor Op as Human operator
   participant OV as OperatorApp
   participant CH as BroadcastChannel
-  participant SIM as MissionSim · pestaña del pasajero
-  participant PV as Panel del pasajero
-  Pa->>Op: petición oral en la sala
-  Op->>OV: marca el inicio del turno
+  participant SIM as MissionSim · passenger tab
+  participant PV as Passenger panel
+  Pa->>Op: spoken request in the room
+  Op->>OV: marks the start of the turn
   OV->>CH: «wizard» op=turn_start
   CH->>SIM: applyWizardCommand() → wizardTurnStart() · operator.turn_started
-  Op->>OV: marca el fin del turno
+  Op->>OV: marks the end of the turn
   OV->>CH: «wizard» op=turn_end
   CH->>SIM: wizardTurnEnd() · operator.turn_ended
-  Op->>OV: transcribe lo oído y elige categoría (clear_A, clear_B, ambiguous, out_of_catalogue, off_task)
-  OV->>CH: «wizard» op=transcribe y op=classify
+  Op->>OV: transcribes what was heard and chooses a category (clear_A, clear_B, ambiguous, out_of_catalogue, off_task)
+  OV->>CH: «wizard» op=transcribe and op=classify
   CH->>SIM: wizardTranscribe() · operator.request_transcribed · wizardClassify() · operator.request_classified
-  Op->>OV: elige una respuesta del guion c09-v2 (apartarse de la prevista pide un segundo clic)
+  Op->>OV: chooses a response from script c09-v2 (departing from the expected one takes a second click)
   OV->>CH: «wizard» op=respond
-  CH->>SIM: wizardRespond() · operator.response_selected y operator.error si se aparta del guion
-  SIM-->>OV: «wizard_result» applied o rejected, por el canal
-  SIM->>PV: snapshot() con la pantalla confirm, choose o wizard_reply
-  PV->>SIM: confirmResponsePresented() tras pintarla · robot.response_presented
-  alt respuesta route
-    Pa->>PV: pulsa «Guíame» · la guía sigue siendo acción del participante
+  CH->>SIM: wizardRespond() · operator.response_selected, and operator.error if it departs from the script
+  SIM-->>OV: «wizard_result» applied or rejected, through the channel
+  SIM->>PV: snapshot() with the confirm, choose or wizard_reply screen
+  PV->>SIM: confirmResponsePresented() after painting it · robot.response_presented
+  alt route response
+    Pa->>PV: presses «Guíame» (Guide me) · guiding is still the participant's action
     PV->>SIM: requestGuide() · participant.guide_requested
   end
-  Note over SIM: tras «Guíame» wizardRespond() se rechaza (guidance_already_requested)
-  Op->>OV: notas del turno (op=note) · operator.note
-  Op->>OV: con el intento cerrado, explicación final
+  Note over SIM: after «Guíame», wizardRespond() is rejected (guidance_already_requested)
+  Op->>OV: notes of the turn (op=note) · operator.note
+  Op->>OV: with the attempt closed, final explanation
   OV->>CH: «wizard» op=debrief
   CH->>SIM: wizardDebrief() · operator.debrief_shown
 ```
 
 [SVG](technical/diagrams/architecture/ARQ-11-c09-sequence.svg)
 
-**Cómo funciona el turno.** El canal es «petición oral, respuesta escrita» ([`WIZARD_CHANNEL`](../src/sim/wizard/script.ts#L7)). Una persona escucha al participante en la sala; **no hay reconocimiento de voz, modelo de lenguaje ni servicio externo**.
-- Las marcas de turno las pone el operador a mano y se registran como tales (`boundary: manual`).
-- El operador solo puede presentar respuestas del guion. [`expectedResponse()`](../src/sim/wizard/script.ts#L48) indica la prevista; cualquier otra se presenta igualmente, pero se registra como `operator.error` (`script_deviation`).
-- «Guíame» sigue siendo una acción del participante.
+**How the turn works.** The channel is "oral request, written response" ([`WIZARD_CHANNEL`](../src/sim/wizard/script.ts#L7)). A person listens to the participant in the room; **there is no speech recognition, language model or external service**.
+- The turn marks are set by hand by the operator and recorded as such (`boundary: manual`).
+- The operator can only present responses from the script. [`expectedResponse()`](../src/sim/wizard/script.ts#L48) indicates the expected one; any other is presented anyway, but it is recorded as `operator.error` (`script_deviation`).
+- «Guíame» is still a participant action.
 
-**Confirmación de la presentación.** [`confirmResponsePresented()`](../src/sim/mission/mission.ts#L447) solo confirma que la respuesta está pintada en el panel HTML del pasajero ([`confirming`](../src/apps/passenger/PassengerApp.tsx#L395)). No confirma que el participante la leyera.
+**Presentation confirmation.** [`confirmResponsePresented()`](../src/sim/mission/mission.ts#L447) only confirms that the response is rendered on the passenger's HTML panel ([`confirming`](../src/apps/passenger/PassengerApp.tsx#L395)). It does not confirm that the participant read it.
 
-**Métricas por turno.** Las latencias de decisión y de presentación se calculan con el reloj real.
+**Per-turn metrics.** The decision and presentation latencies are computed with the real clock.
 
-## 13. Reproducción de sesiones C10
+## 13. Replay of C10 sessions
 
 <!-- ARQ-12 -->
 ```mermaid
-%% ARQ-12 · Reproducción de sesiones C10 (bloque 10, D-034). Derivado de src/sim/replay/replay.ts y src/apps/replay/ReplayApp.tsx.
-%% No es una simulación: no se vuelve a ejecutar MissionSim; solo se lee el archivo exportado.
+%% ARQ-12 · Replay of C10 sessions (block 10, D-034). Derived from src/sim/replay/replay.ts and src/apps/replay/ReplayApp.tsx.
+%% It is not a simulation: MissionSim is not run again; only the exported file is read.
 flowchart TB
-  F["Archivo exportado<br/>schema airport-hri-lab/session@…"] --> LD["ReplayApp · load()<br/>exige que schema empiece por airport-hri-lab/session@<br/>y un escenario conocido"]
-  LD --> SR["SessionReplay()<br/>compara por hash plano, escenario, facturación y guion C09<br/>un hash distinto con el mismo identificador → archivo rechazado"]
-  SR --> CP["compat<br/>textos fieles solo para 0.3.0-b8 y 0.4.0-b9 con la configuración verificada<br/>intento de cada pose registrado o reconstruido por los reinicios"]
-  SR --> MK["marks · eventos con etiqueta: Empezar, Guíame, Robot en destino…"]
-  CT["Controles: Reproducir o Pausa · velocidad ×0,5 ×1 ×2 ×4<br/>marca anterior o siguiente · deslizador de tiempo"] --> AT
+  F["Exported file<br/>schema airport-hri-lab/session@…"] --> LD["ReplayApp · load()<br/>requires schema to start with airport-hri-lab/session@<br/>and a known scenario"]
+  LD --> SR["SessionReplay()<br/>compares floor plan, scenario, check-in and C09 script by hash<br/>a different hash with the same identifier → file rejected"]
+  SR --> CP["compat<br/>faithful texts only for 0.3.0-b8 and 0.4.0-b9 with the verified configuration<br/>attempt of each pose recorded, or reconstructed from the resets"]
+  SR --> MK["marks · labeled events: Empezar (Start), Guíame (Guide me), Robot en destino (Robot at destination)…"]
+  CT["Controls: Reproducir (Play) or Pausa (Pause) · speed ×0.5 ×1 ×2 ×4<br/>previous or next mark · time slider"] --> AT
   MK --> CT
   SR --> AT["at(t)"]
-  AT --> FO["pliega los eventos con t_elapsed hasta t<br/>intento · estado del robot · pantalla · estado C09"]
-  AT --> IP["poses exactas en cada muestra, interpoladas entre dos muestras<br/>del mismo intento y mantenidas tras la última"]
-  FO & IP --> FR["ReplayFrame<br/>snapshot + fidelidad de cada dato:<br/>exact · interpolated · held · estimated · missing"]
+  AT --> FO["folds the events with t_elapsed up to t<br/>attempt · robot state · screen · C09 state"]
+  AT --> IP["exact poses at each sample, interpolated between two samples<br/>of the same attempt and held after the last one"]
+  FO & IP --> FR["ReplayFrame<br/>snapshot + fidelity of each datum:<br/>exact · interpolated · held · estimated · missing"]
   FR --> UI["useMissionUi.setSnap() → Kiosk · TaskCard · RobotActor · MiniMap"]
-  NO["No se reconstruye: ruta planificada, temporizadores de permanencia y de seguimiento,<br/>cámara del participante · distancia restante estimada en línea recta"] -.- FR
+  NO["Not reconstructed: planned path, dwell and following timers,<br/>camera of the participant · remaining distance estimated in a straight line"] -.- FR
 ```
 
 [SVG](technical/diagrams/architecture/ARQ-12-c10-replay.svg)
 
-**Qué archivos acepta.** `load()` solo exige que `schema` empiece por `airport-hri-lab/session@` y que el escenario sea conocido; no restringe la versión. Las que existen son la 0.1 y la 0.2, y para la 0.1 el intento de cada pose se reconstruye.
+**Which files it accepts.** `load()` only requires that `schema` start with `airport-hri-lab/session@` and that the scenario be known; it does not restrict the version. The existing versions are 0.1 and 0.2, and for 0.1 the attempt of each pose is reconstructed.
 
-**Cómo reconstruye.** [`SessionReplay`](../src/sim/replay/replay.ts#L61) no vuelve a ejecutar la simulación. Para cualquier instante, [`at()`](../src/sim/replay/replay.ts#L128) pliega los eventos y las poses del archivo, y declara la fidelidad de cada dato.
+**How it reconstructs.** [`SessionReplay`](../src/sim/replay/replay.ts#L61) does not re-run the simulation. For any instant, [`at()`](../src/sim/replay/replay.ts#L128) folds the events and poses of the file and declares the fidelity of each data item.
 
-**Cuándo rechaza un archivo.** Si un hash del archivo no coincide con el de esta versión aunque el identificador sea el mismo, el archivo se rechaza.
+**When it rejects a file.** If a hash in the file does not match that of this version even though the identifier is the same, the file is rejected.
 
-**Textos fieles.** Los textos del panel solo son fieles para las versiones de [`FAITHFUL_TEXT_VERSIONS`](../src/sim/replay/replay.ts#L44) y con la configuración verificada.
+**Faithful texts.** The panel texts are faithful only for the versions in [`FAITHFUL_TEXT_VERSIONS`](../src/sim/replay/replay.ts#L44) and with the verified configuration.
 
-## 14. Correspondencia de los casos C01–C10
+## 14. Mapping of cases C01–C10
 
 <!-- ARQ-13 -->
 ```mermaid
-%% ARQ-13 · Correspondencia de los casos C01–C10 con la implementación de 7976663 (estado al cierre de docs/TRACEABILITY.md §5).
-%% «no en 8a91a40, desde el bloque N»: la vista no existe en 8a91a40 (versión de las capturas de la memoria) y se añadió en el bloque N,
-%% antes de la versión final 7976663 (comprobado con git por verify-architecture.ts).
+%% ARQ-13 · Correspondence of cases C01–C10 with the implementation of 7976663 (status at closure in docs/TRACEABILITY.md §5).
+%% «not in 8a91a40, since block N»: the view does not exist in 8a91a40 (the version of the screenshots of the academic report) and was added in block N,
+%% before the final version 7976663 (checked with git by verify-architecture.ts).
 flowchart LR
-  subgraph CASOS["Casos de la Parte 2"]
+  subgraph CASES["Cases of Part 2"]
     direction TB
-    C01["C01 · Evaluación heurística"]
-    C02["C02 · Recorrido cognitivo"]
-    C03["C03 · Inspección de estándares"]
-    C04["C04 · Entrevista"]
-    C05["C05 · Cuestionarios SUS"]
-    C06["C06 · Rendimiento"]
-    C07["C07 · Pensamiento en voz alta"]
-    C08["C08 · Co-descubrimiento"]
-    C09["C09 · Mago de Oz"]
-    C10["C10 · Test retrospectivo"]
+    C01["C01 · Heuristic evaluation"]
+    C02["C02 · Cognitive walkthrough"]
+    C03["C03 · Standards inspection"]
+    C04["C04 · Interview"]
+    C05["C05 · SUS questionnaires"]
+    C06["C06 · Performance"]
+    C07["C07 · Think-aloud"]
+    C08["C08 · Co-discovery"]
+    C09["C09 · Wizard of Oz"]
+    C10["C10 · Retrospective test"]
   end
-  subgraph IMPL["Implementación"]
+  subgraph IMPL["Implementation"]
     direction TB
-    INS["InspectApp + stateCatalogue<br/>32 estados · ?view=inspect"]
-    KIO["Panel del pasajero · kioskModel<br/>Pedir ayuda, elegir, confirmar, Guíame"]
-    ACC["Teclado, foco, role=status<br/>atajos de una tecla desactivables"]
-    RES["ResearcherApp<br/>sesión, participante, condiciones, exportación"]
-    MET["summarize() · métricas por intento<br/>tiempo, errores, ayudas, desenlace"]
-    OPE["OperatorApp + guion c09-v2<br/>?view=operator"]
+    INS["InspectApp + stateCatalogue<br/>32 states · ?view=inspect"]
+    KIO["Passenger panel · kioskModel<br/>«Pedir ayuda» (Ask for help), choose, confirm, «Guíame» (Guide me)"]
+    ACC["Keyboard, focus, role=status<br/>single-key shortcuts that can be turned off"]
+    RES["ResearcherApp<br/>session, participant, conditions, export"]
+    MET["summarize() · per-attempt metrics<br/>time, errors, help marks, outcome"]
+    OPE["OperatorApp + script c09-v2<br/>?view=operator"]
     REP["ReplayApp + SessionReplay<br/>?view=replay"]
-    FUE["Fuera del simulador<br/>cuestionarios, entrevista, conversación"]
+    FUE["Outside the simulator<br/>questionnaires, interview, conversation"]
   end
-  C01 -->|"Implementado · no en 8a91a40, desde el bloque 8"| INS
-  C02 -->|"Implementado"| KIO
-  C03 -->|"Implementado · revisión de accesibilidad acotada"| ACC
-  C04 -->|"Fuera del simulador · aporta el registro"| RES
-  C05 -->|"Fuera del simulador · identificadores para asociarlo"| RES
-  C06 -->|"Implementado"| MET
-  C06 -->|"latencias y equivocaciones del operador"| OPE
-  C07 -->|"Parcial · sin condición táctil ni notas con marca temporal"| KIO
-  C08 -->|"Sin funciones específicas para parejas"| FUE
-  C09 -->|"Implementado · no en 8a91a40, desde el bloque 9"| OPE
-  C10 -->|"Implementado · no en 8a91a40, desde el bloque 10"| REP
+  C01 -->|"Implemented · not in 8a91a40, since block 8"| INS
+  C02 -->|"Implemented"| KIO
+  C03 -->|"Implemented · bounded accessibility review"| ACC
+  C04 -->|"Outside the simulator · provides the log"| RES
+  C05 -->|"Outside the simulator · identifiers to link it"| RES
+  C06 -->|"Implemented"| MET
+  C06 -->|"latencies and mistakes of the operator"| OPE
+  C07 -->|"Partial · no touch condition and no time-stamped notes"| KIO
+  C08 -->|"No specific functions for pairs"| FUE
+  C09 -->|"Implemented · not in 8a91a40, since block 9"| OPE
+  C10 -->|"Implemented · not in 8a91a40, since block 10"| REP
   C04 & C05 -.-> FUE
 ```
 
 [SVG](technical/diagrams/architecture/ARQ-13-cases.svg)
 
-El estado de cada caso es el de [TRACEABILITY.md §5 «Estado al cierre»](TRACEABILITY.md#5-estado-al-cierre-bloque-10-2026-12-11).
+The status of each case is the one in [TRACEABILITY.md §5 "Status at closure"](TRACEABILITY.md#5-status-at-closure-block-10-2026-12-11).
 
-**Distinción de versiones.** La memoria usa capturas de `8a91a40`, versión que solo tiene las vistas de pasajero e investigador. La inspección (C01), el operador (C09) y la reproducción (C10) **no existen en `8a91a40`**: se añadieron en los bloques 8, 9 y 10 (`c3346df`, `58df637`, `16f146e`) y están en la versión final `7976663`. El verificador comprueba con Git las dos cosas: que la vista no está en `git show 8a91a40:src/main.tsx` y el bloque del commit que añadió su componente.
+**Version distinction.** The academic report uses screenshots of `8a91a40`, a version that only has the passenger and researcher views. Inspection (C01), the operator (C09) and replay (C10) **do not exist in `8a91a40`**: they were added in blocks 8, 9 and 10 (`c3346df`, `58df637`, `16f146e`) and are in the final version `7976663`. The verifier checks both things with Git: that the view is not in `git show 8a91a40:src/main.tsx`, and the block of the commit that added its component.
 
-## 15. Lo que no existe en el código
+## 15. What does not exist in the code
 
-**Percepción, voz y entorno:**
-- sensores de ningún tipo, mapeo o localización (SLAM) y odometría;
-- reconocimiento automático de voz, síntesis de voz y modelos de lenguaje;
-- otros agentes, multitud o figurantes móviles.
+**Perception, voice and environment:**
+- sensors of any kind, mapping or localization (SLAM), and odometry;
+- automatic speech recognition, speech synthesis and language models;
+- other agents, crowds or moving extras.
 
-**Simulación:**
-- física, dinámica, ruedas o motores;
-- aleatoriedad (solo los identificadores de sesión y de orden usan `crypto.randomUUID`);
-- replanificación de rutas;
-- modulación de la velocidad por distancia;
-- modo patrulla.
+**Simulation:**
+- physics, dynamics, wheels or motors;
+- randomness (only the session and command identifiers use `crypto.randomUUID`);
+- route replanning;
+- distance-based speed modulation;
+- patrol mode.
 
-**Aplicación:**
-- red, servidor y almacenamiento persistente;
-- sala de control;
-- segundo idioma: los JSON traen textos en inglés, pero la interfaz solo usa los de español;
-- eventos `sim.*`.
+**Application:**
+- network, server and persistent storage;
+- control room;
+- a second language: the JSON files include English texts, but the interface only uses the Spanish ones;
+- `sim.*` events.
 
-## 16. Convenciones que se mantienen
+## 16. Conventions that are kept
 
-**Ejes del plano.** El plano usa x hacia el este e y hacia el sur, con el origen en la esquina noroeste del sector y 1 unidad = 1 m. En la escena Three.js, con Y hacia arriba, se aplica `x → x` e `y_plan → z`. La rejilla de navegación y el minimapa usan las coordenadas del plano.
+**Floor-plan axes.** The floor plan uses x toward the east and y toward the south, with the origin at the northwest corner of the sector and 1 unit = 1 m. In the Three.js scene, with Y up, `x → x` and `y_plan → z` are applied. The navigation grid and the minimap use floor-plan coordinates.
 
-**Configuración de facturación (D-028).** `src/data/checkin/t4-p2.checkin.json` se resuelve con `resolveCheckin()` en `src/sim/world/checkin.ts`, que obtiene:
-- los puestos numerados de las islas;
-- los bloques con su zona de cola;
-- los vuelos ficticios;
-- las filas del panel.
+**Check-in configuration (D-028).** `src/data/checkin/t4-p2.checkin.json` is resolved with `resolveCheckin()` in `src/sim/world/checkin.ts`, which obtains:
+- the numbered desks of the islands;
+- the blocks with their queue zone;
+- the fictitious flights;
+- the rows of the board.
 
-Los destinos pueden ser de tres clases: `counter`, `flight` y `desk`. La misma configuración alimenta la tarjeta de embarque, el panel de vuelos (3D y HTML), la cartelería (`src/scene/Checkin.tsx`), las pantallas del robot (`src/apps/shared/robotLook.ts`) y el destino de navegación.
+Destinations can be of three kinds: `counter`, `flight` and `desk`. The same configuration feeds the boarding pass, the flight board (3D and HTML), the signage (`src/scene/Checkin.tsx`), the robot screens (`src/apps/shared/robotLook.ts`) and the navigation destination.
 
-## 17. Verificación
+## 17. Verification
 
 ```bash
-node --no-warnings tools/docs/diagrams/embed-architecture.ts       # copia cada ARQ-xx.mmd en su bloque de este documento
+node --no-warnings tools/docs/diagrams/embed-architecture.ts       # copies each ARQ-xx.mmd into its block of this document
 node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-*.mmd   # SVG
-node --no-warnings tools/docs/diagrams/verify-architecture.ts      # comprobaciones contra el código (salida 1 si alguna falla)
-node --no-warnings tools/docs/validation/tests/architecture-diagrams.regression.ts   # 16 errores introducidos a propósito: todos detectados
+node --no-warnings tools/docs/diagrams/verify-architecture.ts      # checks against the code (exit code 1 if any fails)
+node --no-warnings tools/docs/validation/tests/architecture-diagrams.regression.ts   # 16 deliberately introduced errors: all detected
 ```
 
-El verificador escribe [validation/architecture-verification.json](technical/validation/architecture-verification.json) y la regresión, [validation/architecture-regression.json](technical/validation/architecture-regression.json). El verificador comprueba lo siguiente.
+The verifier writes [validation/architecture-verification.json](technical/validation/architecture-verification.json), and the regression writes [validation/architecture-regression.json](technical/validation/architecture-regression.json). The verifier checks the following.
 
-**Capas (ARQ-02).** Las aristas entre capas y las dependencias externas coinciden con las sentencias `import` de todos los archivos de `src/`.
+**Layers (ARQ-02).** The edges between layers and the external dependencies match the `import` statements of all the files in `src/`.
 
-**Máquinas de estados (ARQ-05, ARQ-06, ARQ-09).** [explore-mission.ts](../tools/docs/diagrams/explore-mission.ts) ejecuta la misión real con una semilla fija, en seis configuraciones:
-- A/B con guiado fijo o adaptativo y con colisiones o sin ellas;
-- facturación;
+**State machines (ARQ-05, ARQ-06, ARQ-09).** [explore-mission.ts](../tools/docs/diagrams/explore-mission.ts) runs the real mission with a fixed seed, in six configurations:
+- A/B with fixed or adaptive guiding and with or without collisions;
+- check-in;
 - C09.
 
-Las acciones se hacen con la tarjeta de tarea y los botones que muestra el panel, las órdenes reales del moderador y del operador, y pasos de 0,05 s. Cada evento se atribuye a la función del código que lo emitió: la más interna de `mission.ts` o `session.ts` en la pila de llamadas, como `updateFollowing` para `robot.follow_lost`. A partir de eso se exige:
-- que las aristas observadas sean exactamente las del diagrama;
-- **en cada línea de etiqueta por separado:**
-  - que cada método nombrado haya producido esa arista;
-  - que cada evento nombrado lo haya emitido el mismo camino del código en el mismo instante;
-  - que cada calificador (tipo de respuesta C09, desenlace del intento) se haya observado con esos métodos;
-- que las etiquetas nombren todos los métodos que producen la arista;
-- que las transiciones de `step()` se marquen «automática» y las demás no.
+The actions are performed with the task card and the buttons the panel shows, the real moderator and operator commands, and steps of 0.05 s. Each event is attributed to the code function that emitted it: the innermost one from `mission.ts` or `session.ts` in the call stack, such as `updateFollowing` for `robot.follow_lost`. On that basis, it requires:
+- that the observed edges be exactly those of the diagram;
+- **on each label line separately:**
+  - that each named method has produced that edge;
+  - that each named event was emitted by the same code path at the same instant;
+  - that each qualifier (C09 response type, attempt outcome) has been observed with those methods;
+- that the labels name all the methods that produce the edge;
+- that the `step()` transitions be marked "automatic" and the others not.
 
-El modo `api` llama a los métodos en cualquier estado. Las diferencias con el modo de interfaz, configuración por configuración, deben coincidir exactamente con las filas de ARQ-OBS-1.
+The `api` mode calls the methods in any state. The differences from the interface mode, configuration by configuration, must match the rows of ARQ-OBS-1 exactly.
 
-**Nombres y cifras.** Deben existir en el código:
-- los tipos de evento, los mensajes del canal y las operaciones del operador;
-- los valores de `?view=`, los símbolos llamados y los nombres de componentes, funciones y variables escritos sin paréntesis;
-- las rutas `src/…`; una ruta con comodines debe corresponder al menos a un archivo.
+**Names and figures.** The following must exist in the code:
+- the event types, the channel messages and the operator operations;
+- the `?view=` values, the called symbols, and the names of components, functions and variables written without parentheses;
+- the `src/…` paths; a path with wildcards must match at least one file.
 
-Además, cada cifra impresa en un diagrama se recalcula a partir del código o de los datos.
+In addition, every figure printed in a diagram is recalculated from the code or the data.
 
-**Casos (ARQ-13).** Los estados coinciden con TRACEABILITY §5. Cada «no en 8a91a40, desde el bloque N» se comprueba con Git: la vista no está en `8a91a40` y el commit que añadió su componente es el del bloque N.
+**Cases (ARQ-13).** The statuses match TRACEABILITY §5. Each "not in 8a91a40, since block N" is checked with Git: the view is not in `8a91a40`, and the commit that added its component is the one from block N.
 
-**Evidencia antes/después (D6).** Las regresiones ejecutan además cada caso nuevo con la herramienta tal como estaba al final de D5 (`8b4ef35`). Así queda registrado que el defecto pasaba antes y falla ahora.
+**Before/after evidence (D6).** The regressions also run each new case with the tool as it was at the end of D5 (`8b4ef35`). This records that the defect passed before and fails now.
 
-**Este documento.** Los bloques Mermaid son idénticos a los `.mmd`, y los enlaces, anclas y líneas `#Lnn` resuelven. En un enlace de línea, el identificador del texto debe aparecer en esa línea.
+**This document.** The Mermaid blocks are identical to the `.mmd` files, and the links, anchors and `#Lnn` lines resolve. In a line link, the identifier in the link text must appear on that line.

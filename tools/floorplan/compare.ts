@@ -1,5 +1,5 @@
 // Own schematic comparison (distributable): reference proportions measured on T-12 p.14 vs the current didactic model.
-// Both are normalised so that ONE ISLAND LENGTH = 1 (the reference has no scale). No pixel of the reference is reproduced.
+// Both are normalized so that ONE ISLAND LENGTH = 1 (the reference has no scale). No pixel of the reference is reproduced.
 // Usage: node tools/floorplan/compare.ts → docs/floorplans/comparison/t4-p2-comparison.svg + ratios JSON
 import { readFileSync, writeFileSync } from 'node:fs';
 import { floorPlanSchema } from '../../src/sim/world/floorplan.ts';
@@ -54,14 +54,14 @@ const modY = (y: number) => ((y - mNorth) / mL) * S;
 const width = Math.max(1180, Math.max(refX(isl[4]!.x1 + 70), modX(plan.width)) + 2 * pad + 60);
 const height = 2 * panelH + 3 * pad + 150;
 out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12"><rect width="100%" height="100%" fill="#fff"/>`);
-out.push(`<text x="${pad}" y="24" font-size="16" font-weight="700">Comparación esquemática · sector de facturación T4-P2 · elaboración propia</text>`);
-out.push(`<text x="${pad}" y="42" fill="#555">Ambos paneles normalizados a la longitud de una isla = 1 (la referencia no tiene escala). No reproduce la imagen de la fuente: son proporciones medidas (±${M.raster.readingErrorPx} px).</text>`);
+out.push(`<text x="${pad}" y="24" font-size="16" font-weight="700">Schematic comparison · T4-P2 check-in sector · own drawing</text>`);
+out.push(`<text x="${pad}" y="42" fill="#555">Both panels normalized to the length of one island = 1 (the reference has no scale). It does not reproduce the source image: these are measured proportions (±${M.raster.readingErrorPx} px).</text>`);
 function panel(y0: number, title: string, sub: string, draw: (g: string[]) => void) {
   out.push(`<g transform="translate(${pad + 20},${y0})"><text y="-10" font-weight="700" font-size="14">${title}</text><text y="6" fill="#555" font-size="11">${sub}</text><g transform="translate(0,22)">`);
   const g: string[] = []; draw(g); out.push(...g); out.push('</g></g>');
 }
 // reference panel: R2..R5, AC-1..AC-3, pillars, hall, core band
-panel(80, 'Referencia T-12 p. 14 (proporciones medidas): islas R2–R5, acceso AC-2', 'Fila única de pilares en Y entre islas · banda de huecos (aspas) con pasos de acceso entre el vestíbulo y el vial', (g) => {
+panel(80, 'Reference T-12 p. 14 (measured proportions): islands R2–R5, access AC-2', 'Single row of Y-shaped pillars between islands · void band (crosses) with access passages between the hall and the roadway', (g) => {
   const x1 = refX(isl[4]!.x1 + 70);
   g.push(`<rect x="${refX(isl[1]!.x0 - 60)}" y="0" width="${x1 - refX(isl[1]!.x0 - 60)}" height="${refY(M.hall.south)}" fill="#f6f7f8" stroke="#333"/>`);
   g.push(`<rect x="${refX(isl[1]!.x0 - 60)}" y="${refY(M.coreBand.north)}" width="${x1 - refX(isl[1]!.x0 - 60)}" height="${refY(M.coreBand.south) - refY(M.coreBand.north)}" fill="#e3e6ea" stroke="#999"/>`);
@@ -77,11 +77,11 @@ panel(80, 'Referencia T-12 p. 14 (proporciones medidas): islas R2–R5, acceso A
   }
   for (const x of M.pillars.x.filter((x) => x > isl[1]!.x0 - 60 && x < isl[4]!.x1 + 70)) g.push(`<circle cx="${refX(x)}" cy="${refY(M.pillars.y)}" r="5" fill="#f2c14e" stroke="#7a4fb3"/>`);
   g.push(`<text x="${refX(isl[2]!.x0) - 4}" y="${refY(isl[2]!.y0 + 40)}" text-anchor="end" fill="#2f6fdb" font-size="11">↔ CK-A</text><text x="${refX(isl[3]!.x1) + 4}" y="${refY(isl[3]!.y1 - 30)}" fill="#2f6fdb" font-size="11">CK-B ↔</text>`);
-  g.push(`<text x="${refX(isl[1]!.x0 - 60) + 4}" y="${refY(M.hall.north) + 14}" fill="#555" font-size="11">▲ control de seguridad (centrado al norte, fuera del recorte)</text>`);
-  g.push(`<text x="${refX(isl[1]!.x0 - 60) + 4}" y="${refY(M.coreBand.south) + 34}" fill="#555" font-size="11">▼ vial</text>`);
+  g.push(`<text x="${refX(isl[1]!.x0 - 60) + 4}" y="${refY(M.hall.north) + 14}" fill="#555" font-size="11">▲ security checkpoint (centered to the north, outside the crop)</text>`);
+  g.push(`<text x="${refX(isl[1]!.x0 - 60) + 4}" y="${refY(M.coreBand.south) + 34}" fill="#555" font-size="11">▼ roadway</text>`);
 });
 // model panel
-panel(80 + panelH + pad + 40, 'Modelo actual (floorplan t4-p2-checkin v1, D-014/D-017): islas I1–I4, acceso A-1 y START-1', 'Retícula de pilares 18 × 9 m (6 filas) · fachada acristalada directa · cotas supuestas (D-014)', (g) => {
+panel(80 + panelH + pad + 40, 'Current model (floorplan t4-p2-checkin v1, D-014/D-017): islands I1–I4, access A-1 and START-1', 'Pillar grid 18 × 9 m (6 rows) · direct glazed facade · assumed dimensions (D-014)', (g) => {
   const x0 = modX(-1), x1 = modX(plan.width);
   g.push(`<rect x="${x0}" y="0" width="${x1 - x0}" height="${modY(mSouth)}" fill="#f6f7f8" stroke="#333"/>`);
   for (const e of plan.elements.filter((e) => e.type === 'glass' && e.shape.kind === 'rect' && !e.id.includes('DOOR'))) { const s = e.shape as { x: number; y: number; w: number; h: number }; g.push(`<rect x="${modX(s.x)}" y="${modY(s.y)}" width="${modX(s.x + s.w) - modX(s.x)}" height="${modY(s.y + s.h) - modY(s.y)}" fill="#9ec9e2"/>`); }
@@ -93,10 +93,10 @@ panel(80 + panelH + pad + 40, 'Modelo actual (floorplan t4-p2-checkin v1, D-014/
 });
 // legend
 const ly = 2 * panelH + 3 * pad + 70;
-out.push(`<g transform="translate(${pad + 20},${ly})" font-size="11"><rect width="14" height="14" fill="#cfe0fb" stroke="#2f6fdb" stroke-width="2"/><text x="20" y="11">las dos islas comparadas (destinos CK-A y CK-B)</text>
-<rect x="300" width="14" height="14" fill="#e53935"/><text x="320" y="11">el acceso comparado</text>
-<circle cx="487" cy="7" r="5" fill="#f2c14e" stroke="#7a4fb3"/><text x="497" y="11">pilar en Y</text>
-<rect x="580" width="14" height="14" fill="#e3e6ea" stroke="#999"/><text x="600" y="11">banda de huecos con pasos de acceso (referencia)</text></g>`);
+out.push(`<g transform="translate(${pad + 20},${ly})" font-size="11"><rect width="14" height="14" fill="#cfe0fb" stroke="#2f6fdb" stroke-width="2"/><text x="20" y="11">compared islands (destinations CK-A and CK-B)</text>
+<rect x="300" width="14" height="14" fill="#e53935"/><text x="320" y="11">the compared access</text>
+<circle cx="487" cy="7" r="5" fill="#f2c14e" stroke="#7a4fb3"/><text x="497" y="11">Y-shaped pillar</text>
+<rect x="580" width="14" height="14" fill="#e3e6ea" stroke="#999"/><text x="600" y="11">void band with access passages (reference)</text></g>`);
 out.push('</svg>');
 writeFileSync('docs/floorplans/comparison/t4-p2-comparison.svg', out.join('\n'));
 console.log(JSON.stringify({ reference: Object.fromEntries(Object.entries(ref).map(([k, v]) => [k, +v.toFixed(3)])), model: Object.fromEntries(Object.entries(model).map(([k, v]) => [k, +(+v).toFixed(3)])), approxMetres }, null, 1));

@@ -1,5 +1,5 @@
 {
-  "note": "Recursos de clase geometric regenerados con los comandos documentados; se exige SHA-256 idéntico. Solo cuentan los que se han reescrito en esta ejecución; los demás se listan como no regenerados.",
+  "note": "Resources of class geometric regenerated with the documented commands; an identical SHA-256 is required. Only the ones rewritten in this run count; the others are listed as not regenerated.",
   "withBlender": false,
   "withBrowser": false,
   "commands": [
@@ -22,6 +22,106 @@
   "identical": 43,
   "notRegenerated": [
     {
+      "path": "docs/assets/readme/badges/architecture.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/doc-coverage.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/e2e-tests.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/architecture.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/doc-coverage.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/e2e-tests.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/license.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/participants.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/performance.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/sheets.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/unit-tests.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/version.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/license.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/participants.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/performance.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/sheets.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/unit-tests.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/version.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/facts.json",
+      "generator": "tools/docs/readme/facts.ts"
+    },
+    {
+      "path": "docs/assets/readme/logo-dark.es.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/logo-dark.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/logo-light.es.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/logo-light.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/mark.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/palette.svg",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
       "path": "docs/technical/models/t4/passenger_avatar.glb",
       "generator": "tools/docs/t4/browser.ts"
     },
@@ -35,11 +135,11 @@
     },
     {
       "path": "docs/technical/t4/data/scene-ab.inventory.json",
-      "generator": "tools/docs/t4/browser.ts"
+      "generator": "tools/docs/i18n/retext-json.ts"
     },
     {
       "path": "docs/technical/t4/data/scene-facturacion.inventory.json",
-      "generator": "tools/docs/t4/browser.ts"
+      "generator": "tools/docs/i18n/retext-json.ts"
     },
     {
       "path": "docs/technical/validation/gltf-regression.json",
@@ -48,6 +148,10 @@
     {
       "path": "docs/technical/validation/hlr-chain-regression.json",
       "generator": "tools/docs/validation/tests/hlr-chain.regression.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-check.json",
+      "generator": "tools/docs/readme/check-readme.ts"
     },
     {
       "path": "docs/technical/validation/robot/blender_bboxes.json",
@@ -59,6 +163,206 @@
     }
   ],
   "rows": [
+    {
+      "path": "docs/assets/readme/badges/architecture.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "e8c035e6f6de4251",
+      "after": "e8c035e6f6de4251",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/doc-coverage.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "b4ae8cbebb0abb1d",
+      "after": "b4ae8cbebb0abb1d",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/e2e-tests.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "a607ca97f623887c",
+      "after": "a607ca97f623887c",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/es/architecture.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "d8de0ac2f2d26cdb",
+      "after": "d8de0ac2f2d26cdb",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/es/doc-coverage.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "7f76475e2fff89f5",
+      "after": "7f76475e2fff89f5",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/es/e2e-tests.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "f1d899a21895b48f",
+      "after": "f1d899a21895b48f",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/es/license.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "46037b39d61fd32f",
+      "after": "46037b39d61fd32f",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/es/participants.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "ec9d96df6682becf",
+      "after": "ec9d96df6682becf",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/es/performance.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "7344cba017193bc8",
+      "after": "7344cba017193bc8",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/es/sheets.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "48a68ad2602bdcd2",
+      "after": "48a68ad2602bdcd2",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/es/unit-tests.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "d0906913abb32b81",
+      "after": "d0906913abb32b81",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/es/version.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "95e0f073c98b2812",
+      "after": "95e0f073c98b2812",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/license.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "bc11995eaf95cebd",
+      "after": "bc11995eaf95cebd",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/participants.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "3347d929f26ab869",
+      "after": "3347d929f26ab869",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/performance.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "8aff823127cfb9d8",
+      "after": "8aff823127cfb9d8",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/sheets.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "d47e38091ae6e22b",
+      "after": "d47e38091ae6e22b",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/unit-tests.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "caadccf97b5b1bf6",
+      "after": "caadccf97b5b1bf6",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/badges/version.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "5db3558b922e65b6",
+      "after": "5db3558b922e65b6",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/facts.json",
+      "generator": "tools/docs/readme/facts.ts",
+      "regenerated": false,
+      "before": "c6bd1be8a46b2c88",
+      "after": "c6bd1be8a46b2c88",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/logo-dark.es.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "5915848b9100a7ad",
+      "after": "5915848b9100a7ad",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/logo-dark.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "165d3b74ece447de",
+      "after": "165d3b74ece447de",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/logo-light.es.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "ac605dfb6cf6dcc0",
+      "after": "ac605dfb6cf6dcc0",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/logo-light.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "27d8d00250cfa633",
+      "after": "27d8d00250cfa633",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/mark.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "0c676155102abc73",
+      "after": "0c676155102abc73",
+      "identical": true
+    },
+    {
+      "path": "docs/assets/readme/palette.svg",
+      "generator": "tools/docs/readme/identity.ts",
+      "regenerated": false,
+      "before": "186fe89adef23500",
+      "after": "186fe89adef23500",
+      "identical": true
+    },
     {
       "path": "docs/technical/models/robot/companero_geometry.glb",
       "generator": "tools/docs/robot/export-glb.ts",
@@ -111,352 +415,360 @@
       "path": "docs/technical/robot/COMPONENTS.md",
       "generator": "tools/docs/robot/docs-md.ts",
       "regenerated": true,
-      "before": "ae3474f45f2f29d5",
-      "after": "ae3474f45f2f29d5",
+      "before": "b096508ec28fb466",
+      "after": "b096508ec28fb466",
       "identical": true
     },
     {
       "path": "docs/technical/robot/DIMENSIONS.md",
       "generator": "tools/docs/robot/docs-md.ts",
       "regenerated": true,
-      "before": "5a6f92bf239672a4",
-      "after": "5a6f92bf239672a4",
+      "before": "9131b44fe12bbaa0",
+      "after": "9131b44fe12bbaa0",
       "identical": true
     },
     {
       "path": "docs/technical/robot/STATES.md",
       "generator": "tools/docs/robot/docs-md.ts",
       "regenerated": true,
-      "before": "f316280869a5db51",
-      "after": "f316280869a5db51",
+      "before": "c0d3a06175330def",
+      "after": "c0d3a06175330def",
       "identical": true
     },
     {
       "path": "docs/technical/robot/data/companero.dimensions.json",
       "generator": "tools/docs/robot/docs-md.ts",
       "regenerated": true,
-      "before": "2bac02e0f71164d0",
-      "after": "2bac02e0f71164d0",
+      "before": "9fe5f8f329222ef6",
+      "after": "9fe5f8f329222ef6",
       "identical": true
     },
     {
       "path": "docs/technical/robot/data/companero.exploded.json",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "a9d73431f89cbc32",
-      "after": "a9d73431f89cbc32",
+      "before": "dae4c27adc20436e",
+      "after": "dae4c27adc20436e",
       "identical": true
     },
     {
       "path": "docs/technical/robot/data/companero.geometry.json",
       "generator": "tools/docs/robot/extract.ts",
       "regenerated": true,
-      "before": "364ba480b31b7e43",
-      "after": "364ba480b31b7e43",
+      "before": "964fa074d4051940",
+      "after": "964fa074d4051940",
       "identical": true
     },
     {
       "path": "docs/technical/robot/data/companero.states.json",
       "generator": "tools/docs/robot/extract.ts",
       "regenerated": true,
-      "before": "22512a0bf59d3c2b",
-      "after": "22512a0bf59d3c2b",
+      "before": "afadfe5b54d28f3b",
+      "after": "afadfe5b54d28f3b",
       "identical": true
     },
     {
       "path": "docs/technical/robot/data/faro.geometry.json",
       "generator": "tools/docs/robot/extract.ts",
       "regenerated": true,
-      "before": "5351952071c37ae3",
-      "after": "5351952071c37ae3",
+      "before": "2ae685727327b61b",
+      "after": "2ae685727327b61b",
       "identical": true
     },
     {
       "path": "docs/technical/robot/data/proto.geometry.json",
       "generator": "tools/docs/robot/extract.ts",
       "regenerated": true,
-      "before": "59774447f109ab5e",
-      "after": "59774447f109ab5e",
+      "before": "1b3885a7cdc5e989",
+      "after": "1b3885a7cdc5e989",
       "identical": true
     },
     {
       "path": "docs/technical/robot/data/provisional.geometry.json",
       "generator": "tools/docs/robot/extract.ts",
       "regenerated": true,
-      "before": "1b05d76e71d86925",
-      "after": "1b05d76e71d86925",
+      "before": "abc2b2d857ca26c8",
+      "after": "abc2b2d857ca26c8",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-001.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "0007093703a1008b",
-      "after": "0007093703a1008b",
+      "before": "8127846f6f8f4e1e",
+      "after": "8127846f6f8f4e1e",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-002.dxf",
       "generator": "tools/docs/robot/dxf.ts",
       "regenerated": true,
-      "before": "f095a7194e52699f",
-      "after": "f095a7194e52699f",
+      "before": "83f26703e99503d8",
+      "after": "83f26703e99503d8",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-002.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "12876e2bc1e07794",
-      "after": "12876e2bc1e07794",
+      "before": "f5b2d748fce977d2",
+      "after": "f5b2d748fce977d2",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-003.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "0f1778609b4e5bb9",
-      "after": "0f1778609b4e5bb9",
+      "before": "4ecf569d1591fead",
+      "after": "4ecf569d1591fead",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-005.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "6ed12a94fe035f7d",
-      "after": "6ed12a94fe035f7d",
+      "before": "8ec1da7af230290e",
+      "after": "8ec1da7af230290e",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-008.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "f3fd7e694ca59545",
-      "after": "f3fd7e694ca59545",
+      "before": "9d0ef41bbc890efc",
+      "after": "9d0ef41bbc890efc",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-009.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "1c2a103fcd47eef3",
-      "after": "1c2a103fcd47eef3",
+      "before": "b491f0b8b6d2a3af",
+      "after": "b491f0b8b6d2a3af",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-010.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "24b488bef393605c",
-      "after": "24b488bef393605c",
+      "before": "8be04f213086fd5a",
+      "after": "8be04f213086fd5a",
       "identical": true
     },
     {
       "path": "docs/technical/t4/DIMENSIONS.md",
       "generator": "tools/docs/t4/docs-md.ts",
       "regenerated": true,
-      "before": "e0f7acf1f352bc02",
-      "after": "e0f7acf1f352bc02",
+      "before": "5b82154a1ad47819",
+      "after": "5b82154a1ad47819",
       "identical": true
     },
     {
       "path": "docs/technical/t4/NAVIGATION.md",
       "generator": "tools/docs/t4/docs-md.ts",
       "regenerated": true,
-      "before": "f63820d223e4a47a",
-      "after": "f63820d223e4a47a",
+      "before": "285b935287c9ce56",
+      "after": "285b935287c9ce56",
       "identical": true
     },
     {
       "path": "docs/technical/t4/OBSERVATIONS.md",
       "generator": "tools/docs/t4/docs-md.ts",
       "regenerated": true,
-      "before": "d714fb1991b549d6",
-      "after": "d714fb1991b549d6",
+      "before": "69d0ba2ce35d9d05",
+      "after": "69d0ba2ce35d9d05",
       "identical": true
     },
     {
       "path": "docs/technical/t4/data/navigation.json",
       "generator": "tools/docs/t4/data.ts",
       "regenerated": true,
-      "before": "30306379117e6bdd",
-      "after": "30306379117e6bdd",
+      "before": "70cede7013736912",
+      "after": "70cede7013736912",
       "identical": true
     },
     {
       "path": "docs/technical/t4/data/scene-ab.inventory.json",
-      "generator": "tools/docs/t4/browser.ts",
+      "generator": "tools/docs/i18n/retext-json.ts",
       "regenerated": false,
-      "before": "41a04c9a0d8cc4a0",
-      "after": "41a04c9a0d8cc4a0",
+      "before": "342e36f13c68cbc8",
+      "after": "342e36f13c68cbc8",
       "identical": true
     },
     {
       "path": "docs/technical/t4/data/scene-facturacion.inventory.json",
-      "generator": "tools/docs/t4/browser.ts",
+      "generator": "tools/docs/i18n/retext-json.ts",
       "regenerated": false,
-      "before": "b059dbf3d861f132",
-      "after": "b059dbf3d861f132",
+      "before": "0a77e635c0415532",
+      "after": "0a77e635c0415532",
       "identical": true
     },
     {
       "path": "docs/technical/t4/data/t12-schematic.json",
       "generator": "tools/docs/t4/data.ts",
       "regenerated": true,
-      "before": "83821f1dd024b78c",
-      "after": "83821f1dd024b78c",
+      "before": "a420bba552f4d450",
+      "after": "a420bba552f4d450",
       "identical": true
     },
     {
       "path": "docs/technical/t4/data/t4.dimensions.json",
       "generator": "tools/docs/t4/docs-md.ts",
       "regenerated": true,
-      "before": "a050824df9ea10b7",
-      "after": "a050824df9ea10b7",
+      "before": "53234305148864a8",
+      "after": "53234305148864a8",
       "identical": true
     },
     {
       "path": "docs/technical/t4/sheets/T4-001.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "e1296b15cb844c11",
-      "after": "e1296b15cb844c11",
+      "before": "26833a8577d6e993",
+      "after": "26833a8577d6e993",
       "identical": true
     },
     {
       "path": "docs/technical/t4/sheets/T4-002.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "54d73eb5407c517f",
-      "after": "54d73eb5407c517f",
+      "before": "54d81c5e10015845",
+      "after": "54d81c5e10015845",
       "identical": true
     },
     {
       "path": "docs/technical/t4/sheets/T4-003.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "4e5ce6670044f699",
-      "after": "4e5ce6670044f699",
+      "before": "6db2405c295b1f89",
+      "after": "6db2405c295b1f89",
       "identical": true
     },
     {
       "path": "docs/technical/t4/sheets/T4-004.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "2bde2e039b7e15de",
-      "after": "2bde2e039b7e15de",
+      "before": "0d50e85956734fc1",
+      "after": "0d50e85956734fc1",
       "identical": true
     },
     {
       "path": "docs/technical/t4/sheets/T4-005.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "c46d12e2c7d125f4",
-      "after": "c46d12e2c7d125f4",
+      "before": "45974146f2e10385",
+      "after": "45974146f2e10385",
       "identical": true
     },
     {
       "path": "docs/technical/t4/sheets/T4-006.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "d853158ec0341223",
-      "after": "d853158ec0341223",
+      "before": "d4ee518bac932805",
+      "after": "d4ee518bac932805",
       "identical": true
     },
     {
       "path": "docs/technical/t4/sheets/T4-010.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "41f7b8f271739732",
-      "after": "41f7b8f271739732",
+      "before": "0ca88de8d88d353e",
+      "after": "0ca88de8d88d353e",
       "identical": true
     },
     {
       "path": "docs/technical/t4/sheets/T4-011.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "cfdf3e8754ad9308",
-      "after": "cfdf3e8754ad9308",
+      "before": "b26035ede8023472",
+      "after": "b26035ede8023472",
       "identical": true
     },
     {
       "path": "docs/technical/validation/COVERAGE.md",
       "generator": "tools/docs/traceability/build-coverage.ts",
       "regenerated": true,
-      "before": "be3a86c9f6ca0379",
-      "after": "be3a86c9f6ca0379",
+      "before": "47c69e4363b0e95e",
+      "after": "47c69e4363b0e95e",
       "identical": true
     },
     {
       "path": "docs/technical/validation/TPL-000-plantilla.svg",
       "generator": "tools/docs/sheet/template.ts",
       "regenerated": true,
-      "before": "ae5099b9210e7d49",
-      "after": "ae5099b9210e7d49",
+      "before": "8536d5b1df487717",
+      "after": "8536d5b1df487717",
       "identical": true
     },
     {
       "path": "docs/technical/validation/architecture-regression.json",
       "generator": "tools/docs/validation/tests/architecture-diagrams.regression.ts",
       "regenerated": true,
-      "before": "6553bf6cb02b85e2",
-      "after": "6553bf6cb02b85e2",
+      "before": "e29a51442521294c",
+      "after": "e29a51442521294c",
       "identical": true
     },
     {
       "path": "docs/technical/validation/architecture-verification.json",
       "generator": "tools/docs/diagrams/verify-architecture.ts",
       "regenerated": true,
-      "before": "bd129ea2ee83e248",
-      "after": "bd129ea2ee83e248",
+      "before": "a8c72905a0013a97",
+      "after": "a8c72905a0013a97",
       "identical": true
     },
     {
       "path": "docs/technical/validation/audit-verification.json",
       "generator": "tools/docs/audit/verify-audit.ts",
       "regenerated": true,
-      "before": "2f60dd2a9b35c5d3",
-      "after": "2f60dd2a9b35c5d3",
+      "before": "cf9985f526ce434c",
+      "after": "cf9985f526ce434c",
       "identical": true
     },
     {
       "path": "docs/technical/validation/coverage.csv",
       "generator": "tools/docs/traceability/build-coverage.ts",
       "regenerated": true,
-      "before": "b5d9f55fc78d47f6",
-      "after": "b5d9f55fc78d47f6",
+      "before": "1037460f308aa612",
+      "after": "1037460f308aa612",
       "identical": true
     },
     {
       "path": "docs/technical/validation/coverage.json",
       "generator": "tools/docs/traceability/build-coverage.ts",
       "regenerated": true,
-      "before": "f65a736fc8a3f5ae",
-      "after": "f65a736fc8a3f5ae",
+      "before": "48edd2c7936b7e5d",
+      "after": "48edd2c7936b7e5d",
       "identical": true
     },
     {
       "path": "docs/technical/validation/gltf-regression.json",
       "generator": "tools/docs/validation/tests/gltf-validation.regression.ts",
       "regenerated": false,
-      "before": "bc8370ddffea97cd",
-      "after": "bc8370ddffea97cd",
+      "before": "6e6fa8deb774d246",
+      "after": "6e6fa8deb774d246",
       "identical": true
     },
     {
       "path": "docs/technical/validation/hlr-chain-regression.json",
       "generator": "tools/docs/validation/tests/hlr-chain.regression.ts",
       "regenerated": false,
-      "before": "c99b317e55d2c1d4",
-      "after": "c99b317e55d2c1d4",
+      "before": "69c96d4c15415907",
+      "after": "69c96d4c15415907",
+      "identical": true
+    },
+    {
+      "path": "docs/technical/validation/readme-check.json",
+      "generator": "tools/docs/readme/check-readme.ts",
+      "regenerated": false,
+      "before": "148daac6782917ac",
+      "after": "148daac6782917ac",
       "identical": true
     },
     {
       "path": "docs/technical/validation/references.json",
       "generator": "tools/docs/validation/references.ts",
       "regenerated": true,
-      "before": "7411a9d87ef6df43",
-      "after": "7411a9d87ef6df43",
+      "before": "98ff00500ab09c9b",
+      "after": "98ff00500ab09c9b",
       "identical": true
     },
     {
@@ -471,8 +783,8 @@
       "path": "docs/technical/validation/t4/blender_bboxes.json",
       "generator": "tools/docs/t4/blender.ts",
       "regenerated": false,
-      "before": "33ae895e8008393c",
-      "after": "33ae895e8008393c",
+      "before": "9c396f26f246116f",
+      "after": "9c396f26f246116f",
       "identical": true
     }
   ]

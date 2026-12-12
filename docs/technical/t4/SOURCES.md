@@ -1,21 +1,21 @@
-# T4-P2 · fuentes y permisos
+# T4-P2 · sources and permissions
 
-Qué se toma de cada fuente para la documentación de la terminal y con qué permiso. Los identificadores remiten a [SOURCE_REGISTER.md](../../../SOURCE_REGISTER.md); las decisiones, a [DECISIONS.md](../../../DECISIONS.md).
+What is taken from each source for the terminal documentation, and with what permission. The identifiers refer to [SOURCE_REGISTER.md](../../../SOURCE_REGISTER.md); the decisions, to [DECISIONS.md](../../../DECISIONS.md).
 
-| Fuente | Qué se usa | Qué no se usa | Reproducción en estas láminas |
+| Source | What is used | What is not used | Reproduction in these sheets |
 |---|---|---|---|
-| **T-12** · Aena / Exterior Plus, catálogo «Soportes Aeropuerto Madrid Barajas», p. 14 | **Mediciones propias** en píxeles del ráster (islas R1–R10, muros del vestíbulo, fila de símbolos de pilar, banda de núcleos, accesos AC-1…AC-8, rótulo del control de seguridad), guardadas en [t12-p14-measurements.json](../../floorplans/comparison/t12-p14-measurements.json) | La imagen, los soportes publicitarios y cualquier rótulo o grafismo | **Ninguna.** T4-001 y T4-010 son dibujos propios hechos con números propios. El ráster sigue en `assets/reference-private/`, fuera de Git |
-| **T-11** · Aena, aviso legal | Prohíbe reproducir o adaptar textos, diseños e imágenes de Aena sin autorización escrita | — | Por eso no se incorpora ninguna imagen ni plano de Aena |
-| **T-14** · Dragados, ficha del proyecto | Edificio de facturación de 350 × 57 m: fija la escala de las mediciones (0,27149–0,27536 m/px, referencia 0,2716; D-021) | Número de mostradores y demás datos no usados en el modelo | Solo la cifra, citada |
-| **T-13** · Lamela (2002), *Informes de la Construcción* 54(479) | Modulación estructural de 9 × 18 m y puntales cada 18 m: contraste de la escala (paso de pilares dibujados ≈ 2 × 18 m) y periodo de 18 m de la onda de cubierta | Geometría real de la cubierta (vigas en ala de gaviota de 72 m cada 9 m) y de la fachada (módulo de 9 m): **no se reproducen**; ver diferencias en [DIMENSIONS.md](DIMENSIONS.md) | Solo las cifras, citadas |
-| **T-02** · CRTM, plano zonal Metro Aeropuerto T4 | Situación aproximada del punto de información (POI-INFO-1, procedencia «mixta») | — | Ninguna |
-| Mediciones y escala propias · [t4-p2-scale.json](../../floorplans/comparison/t4-p2-scale.json), [t4-p2-checkin-routes.json](../../floorplans/t4-p2-checkin-routes.json) | Rangos de cada medida y longitudes de ruta de referencia (D-021, D-022) | — | Tablas de T4-001 y T4-010; comprobación de rutas en T4-009 |
-| Código del simulador (`7976663`) | Toda la geometría dibujada y exportada, la configuración de facturación (numeración, aerolíneas y vuelos ficticios) y la navegación | — | Propio |
+| **T-12** · Aena / Exterior Plus, catalog «Soportes Aeropuerto Madrid Barajas», p. 14 | **Our own measurements** in pixels of the raster (islands R1–R10, hall walls, row of pillar symbols, core band, accesses AC-1…AC-8, security checkpoint sign), stored in [t12-p14-measurements.json](../../floorplans/comparison/t12-p14-measurements.json) | The image, the advertising displays and any sign or graphic | **None.** T4-001 and T4-010 are our own drawings made with our own numbers. The raster stays in `assets/reference-private/`, outside Git |
+| **T-11** · Aena, legal notice | It forbids reproducing or adapting Aena's texts, designs and images without written authorization | — | That is why no Aena image or drawing is included |
+| **T-14** · Dragados, project sheet | Check-in building of 350 × 57 m: it sets the scale of the measurements (0.27149–0.27536 m/px, reference 0.2716; D-021) | Number of counters and other data not used in the model | Only the figure, cited |
+| **T-13** · Lamela (2002), *Informes de la Construcción* 54(479) | Structural grid of 9 × 18 m and struts every 18 m: scale cross-check (spacing of the drawn pillars ≈ 2 × 18 m) and 18 m period of the roof wave | Actual geometry of the roof (72 m gull-wing beams every 9 m) and of the façade (9 m module): **not reproduced**; see the differences in [DIMENSIONS.md](DIMENSIONS.md) | Only the figures, cited |
+| **T-02** · CRTM, Metro Aeropuerto T4 zone map | Approximate location of the information point (POI-INFO-1, "mixed" provenance) | — | None |
+| Own measurements and scale · [t4-p2-scale.json](../../floorplans/comparison/t4-p2-scale.json), [t4-p2-checkin-routes.json](../../floorplans/t4-p2-checkin-routes.json) | Ranges of each measurement and reference route lengths (D-021, D-022) | — | Tables of T4-001 and T4-010; route check in T4-009 |
+| Simulator code (`7976663`) | All the drawn and exported geometry, the check-in configuration (numbering, airlines and fictitious flights) and the navigation | — | Own |
 
-## Supuestos de simulación
+## Simulation assumptions
 
-Las alturas (islas, espinas, muros, fachada), la cubierta (13 ± 1,4 m), los árboles en Y, el color de los pilares, el mobiliario de facturación, la numeración de mostradores, las aerolíneas y los vuelos **no proceden de ninguna fuente**: son supuestos de simulación registrados en D-018, D-028 y D-029. [DIMENSIONS.md](DIMENSIONS.md) los marca con la clase «supuesto».
+The heights (islands, spines, walls, façade), the roof (13 ± 1.4 m), the Y-shaped trees, the color of the pillars, the check-in furniture, the counter numbering, the airlines and the flights **do not come from any source**: they are simulation assumptions recorded in D-018, D-028 and D-029. [DIMENSIONS.md](DIMENSIONS.md) marks them with the class «supuesto» ("assumption").
 
-## Imágenes
+## Images
 
-Todas las imágenes de esta carpeta y de las láminas son propias: renders de la escena del simulador (WebGL), renders de Blender del modelo exportado y capturas de la aplicación. No hay fotografías ni planos de terceros.
+All the images in this folder and on the sheets are our own: renders of the simulator scene (WebGL), Blender renders of the exported model and application screenshots. There are no third-party photographs or drawings.

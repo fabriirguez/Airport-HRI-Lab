@@ -1,440 +1,440 @@
-# Bloque 8 — Recorrido por teclado, revisión de accesibilidad acotada, catálogo de estados y modo de inspección (D-032)
+# Block 8 — Keyboard walkthrough, scoped accessibility review, state catalog and inspection mode (D-032)
 
-Fecha: 2026-12-08/09 · Estado: **cerrado: visto bueno técnico de Work; PR #17 fusionada en `656b20d` (cabeza `14855a7`)**. VoiceOver sigue pendiente de una comprobación manual de Fabricio antes de la defensa (§4.2) · Rama `fase2/b8-teclado-accesibilidad` desde `f8b3ee5` (PR #16 fusionada) · PR #17, fusionada en `656b20d`.
+Date: 2026-12-08/09 · Status: **closed: technical approval from Work; PR #17 merged in `656b20d` (head `14855a7`)**. VoiceOver remains pending a manual check by Fabricio before the defense (§4.2) · Branch `fase2/b8-teclado-accesibilidad` from `f8b3ee5` (PR #16 merged) · PR #17, merged in `656b20d`.
 
-**Versiones.** La versión académica sigue siendo **`8a91a40`** (`appVersion` `0.2.2-b2`, plano v2, misión A/B con guiado fijo). Este bloque no la modifica. Todos los resultados de este informe corresponden al código nuevo, identificado por el commit del build (§6), y se guardan en archivos propios: capturas `b8-*` y `st-*`, resultados de axe en `test-results/a11y/` las comprobaciones funcionales del ensayo y las mediciones de rendimiento en archivos separados: `bench/results/…-b8-functional.json` y `…-b8-perf-ab.json` / `…-b8-perf-checkin.json` (§6). Desde la revisión, las sesiones nuevas llevan además la etiqueta `appVersion` `0.3.0-b8`, aprobada por Work.
+**Versions.** The academic version is still **`8a91a40`** (`appVersion` `0.2.2-b2`, floor plan v2, A/B mission with fixed guiding). This block does not modify it. All the results in this report correspond to the new code, identified by the build commit (§6), and are stored in their own files: `b8-*` and `st-*` screenshots, axe results in `test-results/a11y/` the functional checks of the rehearsal and the performance measurements in separate files: `bench/results/…-b8-functional.json` and `…-b8-perf-ab.json` / `…-b8-perf-checkin.json` (§6). Since the review, new sessions also carry the `appVersion` label `0.3.0-b8`, approved by Work.
 
-## 1. Encargo y resultado
-| Punto (autorización de Work, 2026-12-08) | Resultado | Evidencia |
+## 1. Assignment and result
+| Item (Work's authorization, 2026-12-08) | Result | Evidence |
 |---|---|---|
-| 1. Fusionar la PR #16 comprobando que su cabeza sigue en `ed2e313`; D-031 aceptada | Hecho | `gh pr merge 16 --match-head-commit ed2e313…` → `f8b3ee5`, padres `46b0fee` y `ed2e313`. D-031 marcada como aceptada |
-| 2. Recorrido completo por teclado | Hecho | `tests/e2e/keyboard.spec.ts`: tres recorridos sin ratón (§3) |
-| 2. Revisión de accesibilidad acotada | Hecho, acotada | §4: criterios examinados, método y resultado. Tres fallos de contraste y dos de diseño corregidos; uno no corregido (2.1.4) que requiere decisión |
-| 2. Catálogo de estados | Hecho | `docs/STATE_CATALOGUE.md`, generado desde `src/apps/inspect/stateCatalogue.ts` (23 fichas); `tests/unit/stateCatalogue.test.ts` |
-| 2. Modo de inspección | Hecho | `?view=inspect`; `tests/e2e/inspect.spec.ts`; capturas `docs/screenshots/st-01.png` … `st-23.png` |
-| 3. Recorridos de A/B y facturación: selección, confirmación, detener, reanudar, espera y recuperación | Hecho | §3. Commit, condiciones y criterios examinados en §3, §4 y §6 |
-| 3. Sin afirmar conformidad WCAG completa | Respetado | §4 declara qué se examinó y qué no |
-| 4. Versión académica `8a91a40` identificada; resultados nuevos separados | Hecho | Encabezado de este informe; archivos propios |
-| 5. El ensayo guarda el desenlace exacto de cada intento desde `system.attempt_closed` | Hecho | `tools/bench/defense-rehearsal.ts` (`dwellChecks[].closed` y `verification.outcomes`); comprobado en el ensayo de §6 |
+| 1. Merge PR #16 after checking that its head is still at `ed2e313`; D-031 accepted | Done | `gh pr merge 16 --match-head-commit ed2e313…` → `f8b3ee5`, parents `46b0fee` and `ed2e313`. D-031 marked as accepted |
+| 2. Full keyboard walkthrough | Done | `tests/e2e/keyboard.spec.ts`: three walkthroughs without a mouse (§3) |
+| 2. Scoped accessibility review | Done, scoped | §4: criteria examined, method and result. Three contrast failures and two design failures fixed; one not fixed (2.1.4) that requires a decision |
+| 2. State catalog | Done | `docs/STATE_CATALOGUE.md`, generated from `src/apps/inspect/stateCatalogue.ts` (23 entries); `tests/unit/stateCatalogue.test.ts` |
+| 2. Inspection mode | Done | `?view=inspect`; `tests/e2e/inspect.spec.ts`; screenshots `docs/screenshots/st-01.png` … `st-23.png` |
+| 3. A/B and check-in walkthroughs: selection, confirmation, stop, resume, wait and recovery | Done | §3. Commit, conditions and criteria examined in §3, §4 and §6 |
+| 3. Without claiming full WCAG conformance | Respected | §4 states what was examined and what was not |
+| 4. Academic version `8a91a40` identified; new results kept separate | Done | Header of this report; own files |
+| 5. The rehearsal stores the exact outcome of each attempt from `system.attempt_closed` | Done | `tools/bench/defense-rehearsal.ts` (`dwellChecks[].closed` and `verification.outcomes`); checked in the rehearsal of §6 |
 
-## 2. Cambios realizados
-**Panel del pasajero** (`src/apps/shared/kioskModel.ts`, `src/apps/passenger/PassengerApp.tsx`):
-- El panel se dibuja desde un modelo puro con el título, los textos y los botones de cada pantalla. Lo usan el componente y el catálogo. Los textos y los `data-testid` no cambian.
-- **Foco:** tras un cambio de pantalla, si el foco se perdió con los botones anteriores o ya estaba en el panel, pasa al **panel** (`tabindex="-1"`, sin anillo). El siguiente Tab llega a su primer botón. Nunca se quita el foco a otro control.
-  - **Por qué no al primer botón:** lo probé primero así y, con ratón, el primer destino aparecía resaltado tras pulsar «Pedir ayuda». En T-A ese destino es «Mostrador A», la respuesta correcta. Enfocar el panel no resalta nada, con ratón ni con teclado.
-- El título y el mensaje visibles del panel forman una región de estado (`role="status"`, `aria-atomic="true"`). La distancia restante queda fuera de ella (§9).
-- Los elementos superpuestos van en un contenedor `.hud` en orden de lectura: tarea, controles, panel de facturación, panel del robot.
+## 2. Changes made
+**Passenger panel** (`src/apps/shared/kioskModel.ts`, `src/apps/passenger/PassengerApp.tsx`):
+- The panel is drawn from a pure model with the title, the texts and the buttons of each screen. Both the component and the catalog use it. The texts and the `data-testid` values do not change.
+- **Focus:** after a screen change, if focus was lost along with the previous buttons or was already on the panel, it moves to the **panel** (`tabindex="-1"`, no ring). The next Tab reaches its first button. Focus is never taken away from another control.
+  - **Why not the first button:** I tried it that way first and, with a mouse, the first destination appeared highlighted after pressing «Pedir ayuda» ("Ask for help"). In T-A that destination is «Mostrador A» ("Counter A"), the correct answer. Focusing the panel highlights nothing, with either mouse or keyboard.
+- The panel's visible title and message form a status region (`role="status"`, `aria-atomic="true"`). The remaining distance is left outside it (§9).
+- The overlaid elements go in a `.hud` container in reading order: task, controls, check-in panel, robot panel.
 
-**Estilos** (`src/styles.css`):
-- Indicador de foco de dos colores en botones, enlaces y campos.
-- Tres correcciones de contraste (§4).
-- La tarjeta de la tarea queda por encima del panel del robot.
-- Reglas para anchos de 640 px o menos: columna desplazable y aviso superior opaco.
-- Estilos del modo de inspección.
+**Styles** (`src/styles.css`):
+- Two-color focus indicator on buttons, links and fields.
+- Three contrast fixes (§4).
+- The task card sits above the robot panel.
+- Rules for widths of 640 px or less: scrollable column and opaque top notice.
+- Inspection mode styles.
 
-**Catálogo e inspección:**
-- `src/apps/inspect/stateCatalogue.ts`: 23 fichas, cada una construida con la misión real.
-- `src/apps/inspect/InspectApp.tsx`: índice y vista de cada estado.
-- `tools/catalogue/catalogueDoc.ts`: genera `docs/STATE_CATALOGUE.md`; script `npm run catalogue`.
-- `src/sim/mission/mission.ts`: listas exhaustivas `ROBOT_STATES` y `KIOSK_SCREENS`, que sustituyen a los tipos unión sin cambiar sus valores.
-- `src/apps/shared/kioskCopy.ts`: textos del aviso de segunda ventana, compartidos con el catálogo.
+**Catalog and inspection:**
+- `src/apps/inspect/stateCatalogue.ts`: 23 entries, each built with the real mission.
+- `src/apps/inspect/InspectApp.tsx`: index and view of each state.
+- `tools/catalogue/catalogueDoc.ts`: generates `docs/STATE_CATALOGUE.md`; script `npm run catalogue`.
+- `src/sim/mission/mission.ts`: exhaustive lists `ROBOT_STATES` and `KIOSK_SCREENS`, which replace the union types without changing their values.
+- `src/apps/shared/kioskCopy.ts`: texts of the second-window notice, shared with the catalog.
 
-**Ensayo:** `tools/bench/defense-rehearsal.ts` guarda el cierre de cada intento (`outcome`, errores, ayudas, tiempo en tarea, último destino pedido) y cuenta los desenlaces en `verification.outcomes`.
+**Rehearsal:** `tools/bench/defense-rehearsal.ts` stores the closure of each attempt (`outcome`, errors, help count, time on task, last destination requested) and counts the outcomes in `verification.outcomes`.
 
-**Pruebas nuevas:**
-- `tests/unit/stateCatalogue.test.ts` (27 pruebas).
+**New tests:**
+- `tests/unit/stateCatalogue.test.ts` (27 tests).
 - `tests/e2e/keyboard.spec.ts` (3).
 - `tests/e2e/inspect.spec.ts` (26).
 - `tests/e2e/reflow.spec.ts` (4).
-- Ayudas comunes: `tests/e2e/a11yHelpers.ts`.
+- Shared helpers: `tests/e2e/a11yHelpers.ts`.
 
-**Dependencia de desarrollo:** `@axe-core/playwright` 4.14.1 (MPL-2.0). Solo se usa en las pruebas y no entra en el build.
+**Development dependency:** `@axe-core/playwright` 4.14.1 (MPL-2.0). It is used only in the tests and is not included in the build.
 
-**Sin cambios** en la simulación, los parámetros, el esquema `session@0.2` ni la misión académica. La revisión de §9 añade un campo de sesión, un evento y una columna CSV para los atajos, y la etiqueta `0.3.0-b8`.
+**No changes** to the simulation, the parameters, the `session@0.2` schema or the academic mission. The review of §9 adds a session field, an event and a CSV column for the shortcuts, and the `0.3.0-b8` label.
 
-## 3. Recorridos por teclado
-Todos usan solo teclado: Tab para llegar a un control, Intro o Espacio para pulsarlo y W/A/S/D para caminar. En cada control enfocado la prueba comprueba:
-- que es el botón esperado y muestra el indicador de foco (`:focus-visible`, anillo de 2 px y halo de 3 px);
-- que está dentro de la vista y no lo tapa otra capa (punto visible con `elementFromPoint`).
+## 3. Keyboard walkthroughs
+All of them use only the keyboard: Tab to reach a control, Enter or Space to press it and W/A/S/D to walk. On each focused control the test checks:
+- that it is the expected button and shows the focus indicator (`:focus-visible`, 2 px ring and 3 px halo);
+- that it is within the viewport and not covered by another layer (visible point with `elementFromPoint`).
 
-En cada pantalla se ejecuta además un análisis de axe-core.
+An axe-core scan is also run on each screen.
 
-| Recorrido | Escenario y condiciones | Pasos con teclado | Resultado |
+| Walkthrough | Scenario and conditions | Keyboard steps | Result |
 |---|---|---|---|
-| R1 | A/B · guiado fijo · sin colisiones (por defecto) | «Empezar» → «Pedir ayuda» → «Mostrador B» → «Cambiar» → «Mostrador A» → «Guíame» → «Detener» → «Reanudar» → seguir → 3 s en la zona | `success_independent`, 0 errores |
-| R2 | A/B · seguimiento adaptativo | … «Guíame» → el pasajero se queda atrás → espera. Entre 3 y 4 m solo se ofrece «Cambiar destino». A 2,4 m o menos se recupera → «Reanudar» → seguir → éxito | `success_independent`, 0 errores |
-| R3 | Facturación · adaptativo · colisiones | F abre el panel de facturación, Esc lo cierra, también con su botón → «Pedir ayuda» → «ZM 2041 · Londres» (la confirmación añade el bloque) → «Guíame» → «Detener» → «Reanudar» → espera → recuperación → «Reanudar» → éxito. Después, en la vista del investigador, Tab hasta «Exportar JSON» e Intro | `success_independent`, 0 errores. El JSON descargado lleva `meta.conditions = {adaptive, on}`, la configuración de facturación, el commit del build y los eventos de pérdida, recuperación, reanudación y consulta del panel |
+| R1 | A/B · fixed guiding · no collisions (default) | «Empezar» ("Start") → «Pedir ayuda» → «Mostrador B» ("Counter B") → «Cambiar» ("Change") → «Mostrador A» → «Guíame» ("Guide me") → «Detener» ("Stop") → «Reanudar» ("Resume") → follow → 3 s in the zone | `success_independent`, 0 errors |
+| R2 | A/B · adaptive following | … «Guíame» → the passenger falls behind → wait. Between 3 and 4 m only «Cambiar destino» ("Change destination") is offered. At 2.4 m or less it recovers → «Reanudar» → follow → success | `success_independent`, 0 errors |
+| R3 | Check-in · adaptive · collisions | F opens the check-in panel, Esc closes it, as does its button → «Pedir ayuda» → «ZM 2041 · Londres» (Londres = London) (the confirmation adds the block) → «Guíame» → «Detener» → «Reanudar» → wait → recovery → «Reanudar» → success. Then, in the researcher view, Tab to «Exportar JSON» ("Export JSON") and Enter | `success_independent`, 0 errors. The downloaded JSON carries `meta.conditions = {adaptive, on}`, the check-in configuration, the build commit and the loss, recovery, resumption and panel-lookup events |
 
-- **Orden del foco:** desde el panel, el primer Tab llega a su primer botón. El recorrido R1 comprueba además que Tab sale del panel, pasa por «Observar al robot (V)» y vuelve: no hay trampa de teclado.
-- **Sin opción resaltada:** después de «Pedir ayuda», el foco está en el panel y su contorno computado es `none`.
-- **Commit y condiciones:** R1 y R3 comprueban que `meta.build.commit` es `git rev-parse HEAD` del árbol probado (§6).
+- **Focus order:** from the panel, the first Tab reaches its first button. Walkthrough R1 also checks that Tab leaves the panel, passes through «Observar al robot (V)» ("Watch the robot (V)") and comes back: there is no keyboard trap.
+- **No highlighted option:** after «Pedir ayuda», focus is on the panel and its computed outline is `none`.
+- **Commit and conditions:** R1 and R3 check that `meta.build.commit` is `git rev-parse HEAD` of the tested tree (§6).
 
-Capturas del foco:
-- `docs/screenshots/b8-teclado-elegir.png` («Mostrador B» enfocado);
+Focus screenshots:
+- `docs/screenshots/b8-teclado-elegir.png` («Mostrador B» focused);
 - `b8-teclado-detener.png`;
 - `b8-teclado-reanudar-espera.png`;
 - `b8-teclado-panel-facturacion.png`.
 
-## 4. Revisión de accesibilidad acotada
-**Alcance:**
-- Vista del pasajero: tarjeta de la tarea, panel del robot, panel de facturación, controles y avisos.
-- Modo de inspección.
-- Vista del investigador: solo la operación por teclado, el contraste y el reflujo.
+## 4. Scoped accessibility review
+**Scope:**
+- Passenger view: task card, robot panel, check-in panel, controls and notices.
+- Inspection mode.
+- Researcher view: only keyboard operation, contrast and reflow.
 
-**Métodos:**
-- Recorridos por teclado (§3).
-- axe-core 4.14.1 con las etiquetas `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` y `wcag22aa` en cada pantalla de los recorridos, en las 23 fichas y en el índice.
-- Cálculo de contrastes con la fórmula de WCAG.
-- Pruebas de reflujo a 320 px de ancho.
-- Inspección del código.
+**Methods:**
+- Keyboard walkthroughs (§3).
+- axe-core 4.14.1 with the tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` and `wcag22aa` on each screen of the walkthroughs, on the 23 entries and on the index.
+- Contrast calculation with the WCAG formula.
+- Reflow tests at 320 px width.
+- Code inspection.
 
-axe-core solo cubre la parte automatizable: un análisis sin infracciones **no acredita** conformidad. **Esta revisión no afirma conformidad con WCAG 2.2 AA.**
+axe-core only covers the automatable part: a scan without violations **does not demonstrate** conformance. **This review does not claim conformance with WCAG 2.2 AA.**
 
-| Criterio (nivel) | Cómo se examinó | Resultado en lo examinado |
+| Criterion (level) | How it was examined | Result in what was examined |
 |---|---|---|
-| 2.1.1 Teclado (A) | Recorridos R1–R3; índice de inspección | Se cumple: toda la tarea, el panel de facturación y la exportación del investigador funcionan con teclado |
-| 2.1.2 Sin trampas para el foco (A) | Ciclo de Tab en R1 | Se cumple. La tarjeta de la tarea retiene el foco a propósito mientras es un diálogo modal y se sale con «Empezar» |
-| 2.1.4 Atajos de una sola tecla (A) | `tests/e2e/shortcuts.spec.ts` | Se cumple tras la revisión (§9.3). Una casilla, o `?shortcuts=off`, desactiva W/A/S/D, Q/E, F y V. Cada acción conserva una alternativa: flechas, Mayús + ←/→, botones con Tab e Intro, y Esc |
-| 2.4.3 Orden del foco (A) | Orden de los elementos y recorridos | Se cumple: el orden de tabulación coincide con el visual en pantallas anchas y estrechas. **Corregido en la revisión:** desde «Empezar», Tab llegaba a «Observar al robot» detrás de la tarjeta (§9.1) |
-| 2.4.7 Foco visible (AA) | Estilo computado de cada control enfocado en R1–R3 | Se cumple. El panel del robot recibe el foco sin anillo a propósito: no es un control y no debe resaltar ninguna opción |
-| 2.4.11 Foco no oculto, mínimo (AA, nuevo en 2.2) | `elementFromPoint` en cada control enfocado, a 1440 × 900 y a 320 px | Se cumple en lo examinado. **Corregido:** a 320 px el panel del robot tapaba la tarjeta de la tarea y su botón «Empezar» enfocado |
-| 1.4.1 Uso del color (A) | Prueba del catálogo (cada aspecto del robot tiene textos distintos) y vista «sin color» | Se cumple: los estados se distinguen por el texto. Desde detrás, la pausa manual y el bloqueo dicen los dos «Parado»; el frontal los distingue |
-| 1.4.3 Contraste mínimo (AA) | axe-core, cálculo y medición del resultado renderizado | Se cumple en lo examinado tras cuatro correcciones (tablas siguientes). Los nodos que axe no puede decidir se detallan en §4.1 |
-| 1.4.10 Reflujo (AA) | 320 × 568 y 320 × 256 en A/B y facturación. Investigador con una sesión real, abierto a 320 px y estrechado desde 1280 px | Se cumple en los paneles, sin desplazamiento horizontal ni solapamientos. **Corregido en la revisión:** el panel del investigador medía 840 px tras estrechar la ventana (§9.2). La escena 3D necesita una disposición bidimensional (excepción del criterio) |
-| 1.4.11 Contraste no textual (AA) | Cálculo del indicador de foco | Se cumple: halo y anillo 10,8:1 entre sí; anillo 18,2:1 sobre blanco y 3,8:1 sobre el botón azul |
-| 4.1.2 Nombre, función y valor (A) | Reglas de axe-core (nombres de botón, roles de tabla y región, `aria-pressed`) | Sin infracciones automáticas |
-| 4.1.3 Mensajes de estado (AA) | `tests/e2e/screenreader.spec.ts`: árbol de accesibilidad y registro de cada cambio de la región de estado | **Región de estado actualizada y verificada automáticamente**, también cuando «Reanudar» pasa a estar disponible o deja de estarlo (§9.6). **Mensaje escuchado con VoiceOver: no comprobado**, pendiente de Fabricio antes de la defensa (§4.2) |
+| 2.1.1 Keyboard (A) | Walkthroughs R1–R3; inspection index | Met: the whole task, the check-in panel and the researcher export work with the keyboard |
+| 2.1.2 No Keyboard Trap (A) | Tab cycle in R1 | Met. The task card deliberately retains focus while it is a modal dialog, and it is exited with «Empezar» |
+| 2.1.4 Character Key Shortcuts (A) | `tests/e2e/shortcuts.spec.ts` | Met after the review (§9.3). A checkbox, or `?shortcuts=off`, disables W/A/S/D, Q/E, F and V. Each action keeps an alternative: arrows, Shift + ←/→, buttons with Tab and Enter, and Esc |
+| 2.4.3 Focus Order (A) | Element order and walkthroughs | Met: the tab order matches the visual order on wide and narrow screens. **Fixed in the review:** from «Empezar», Tab reached «Observar al robot» behind the card (§9.1) |
+| 2.4.7 Focus Visible (AA) | Computed style of each focused control in R1–R3 | Met. The robot panel deliberately receives focus without a ring: it is not a control and must not highlight any option |
+| 2.4.11 Focus Not Obscured (Minimum) (AA, new in 2.2) | `elementFromPoint` on each focused control, at 1440 × 900 and at 320 px | Met in what was examined. **Fixed:** at 320 px the robot panel covered the task card and its focused «Empezar» button |
+| 1.4.1 Use of Color (A) | Catalog test (each robot appearance has distinct texts) and «sin color» ("no color") view | Met: the states are distinguished by text. From behind, the manual pause and the block both say «Parado» ("Stopped"); the front distinguishes them |
+| 1.4.3 Contrast (Minimum) (AA) | axe-core, calculation and measurement of the rendered result | Met in what was examined after four fixes (following tables). The nodes that axe cannot decide are detailed in §4.1 |
+| 1.4.10 Reflow (AA) | 320 × 568 and 320 × 256 in A/B and check-in. Researcher with a real session, opened at 320 px and narrowed from 1280 px | Met in the panels, with no horizontal scrolling or overlaps. **Fixed in the review:** the researcher panel measured 840 px after narrowing the window (§9.2). The 3D scene requires a two-dimensional layout (exception in the criterion) |
+| 1.4.11 Non-text Contrast (AA) | Calculation of the focus indicator | Met: halo and ring 10.8:1 against each other; ring 18.2:1 on white and 3.8:1 on the blue button |
+| 4.1.2 Name, Role, Value (A) | axe-core rules (button names, table and region roles, `aria-pressed`) | No automated violations |
+| 4.1.3 Status Messages (AA) | `tests/e2e/screenreader.spec.ts`: accessibility tree and log of each change of the status region | **Status region updated and verified automatically**, also when «Reanudar» becomes available or stops being available (§9.6). **Message heard with VoiceOver: not checked**, pending for Fabricio before the defense (§4.2) |
 
-**Contrastes corregidos:**
+**Contrasts fixed:**
 
-| Elemento | Antes | Después |
+| Element | Before | After |
 |---|---|---|
-| Cabecera de la tarjeta de embarque (blanco al 85 % sobre `#0d7c86`) | 4,03:1 | 4,95:1 (blanco opaco) |
-| Eventos `system` en la vista del investigador (`#2e9d57` sobre blanco) | 3,46:1 | 5,35:1 (`#1f7a43`) |
-| Aviso «Velocidad de simulación» (blanco sobre `#e0663a`) | 3,43:1 | 5,55:1 (`#b4441c`) |
-| Botones de las pantallas 3D del robot B (blanco sobre coral, medido en pantalla) | 2,83:1 de diseño; 3,75:1 renderizado con `#c23f25` antes de quitar el mapeo tonal | 5,17:1 renderizado (`#c23f25`, aprobado por Work; §9.4) |
+| Boarding-pass card header (white at 85% on `#0d7c86`) | 4.03:1 | 4.95:1 (opaque white) |
+| `system` events in the researcher view (`#2e9d57` on white) | 3.46:1 | 5.35:1 (`#1f7a43`) |
+| «Velocidad de simulación» ("Simulation speed") notice (white on `#e0663a`) | 3.43:1 | 5.55:1 (`#b4441c`) |
+| Buttons on robot B's 3D screens (white on coral, measured on screen) | 2.83:1 by design; 3.75:1 rendered with `#c23f25` before removing tone mapping | 5.17:1 rendered (`#c23f25`, approved by Work; §9.4) |
 
-**Contrastes comprobados sin cambio** (caso más desfavorable de la escena):
+**Contrasts checked without change** (worst case in the scene):
 
-| Elemento | Contraste |
+| Element | Contrast |
 |---|---|
-| Aviso superior | 9,9:1 |
-| Tira de la tarea | 12,0:1 |
-| Ayudas de control | 10,2:1 |
-| Texto atenuado del panel | 5,7:1 |
-| Botón principal | 4,75:1 |
-| Etiqueta de vuelo | 4,95:1 |
+| Top notice | 9.9:1 |
+| Task strip | 12.0:1 |
+| Control hints | 10.2:1 |
+| Dimmed panel text | 5.7:1 |
+| Primary button | 4.75:1 |
+| Flight label | 4.95:1 |
 
-**Pantallas del robot B en 3D.**
-- **Están dentro del alcance.** Las pantallas frontal y trasera muestran texto dibujado como imagen en la escena 3D, y los criterios de contraste también se aplican a las imágenes de texto. Estar en la escena no las excluye. La versión entregada en `9266fc0` decía lo contrario: era un error.
-- **Qué se examinó:** el contraste **renderizado** de la pantalla frontal en primer plano, en seis estados:
-  - con botones: bienvenida, elegir mostrador y elegir vuelo;
-  - con letra grande de destino: guiando, pausa y espera recuperada.
-  - La prueba es `tests/e2e/robotScreen.spec.ts`; los valores están en §9.4.
-- **Qué no se examinó:**
-  - la pantalla trasera, que usa la misma paleta pero no se ha medido renderizada;
-  - el tamaño aparente del texto a la distancia de seguimiento: a 2–3 m es pequeño en pantalla y depende de la resolución;
-  - la bandera y la banda luminosa, que llevan iluminación.
-- **Alternativas:**
-  - Los textos y botones de la pantalla frontal están también en el panel del pasajero, que es HTML con nombres accesibles. Es el único medio de interacción.
-  - Lo que dice la pantalla trasera («Sígueme», destino, «Parado», «Te espero aquí») está en el título y el destino del panel.
-  - El catálogo de estados enumera los textos de ambas pantallas en cada estado.
-  - Las pantallas 3D **no tienen alternativa directa para lectores de pantalla**: su información llega por el panel.
+**Robot B's 3D screens.**
+- **They are within scope.** The front and rear screens show text drawn as an image in the 3D scene, and the contrast criteria also apply to images of text. Being in the scene does not exclude them. The version delivered in `9266fc0` said the opposite: that was an error.
+- **What was examined:** the **rendered** contrast of the front screen in close-up, in six states:
+  - with buttons: welcome, choose counter and choose flight;
+  - with large destination lettering: guiding, pause and recovered wait.
+  - The test is `tests/e2e/robotScreen.spec.ts`; the values are in §9.4.
+- **What was not examined:**
+  - the rear screen, which uses the same palette but has not been measured as rendered;
+  - the apparent size of the text at the following distance: at 2–3 m it is small on screen and depends on the resolution;
+  - the flag and the light band, which are lit.
+- **Alternatives:**
+  - The texts and buttons of the front screen are also in the passenger panel, which is HTML with accessible names. It is the only means of interaction.
+  - What the rear screen says («Sígueme» ("Follow me"), destination, «Parado», «Te espero aquí» ("I'll wait for you here")) is in the title and the destination of the panel.
+  - The state catalog lists the texts of both screens in each state.
+  - The 3D screens **have no direct alternative for screen readers**: their information arrives through the panel.
 
-**No examinado:**
-- La alternativa textual de la escena 3D (1.1.1): la escena es la propia tarea de orientación (§4.2).
-- Lectores de pantalla distintos de la comprobación automática del árbol de accesibilidad (§4.2).
-- Tiempos ajustables (2.2.1): los tiempos de 3 s, 2 s y 1 s son parte del protocolo.
-- Puntero y gestos (2.5.x).
-- Idioma de partes (3.1.2).
-- Dispositivos táctiles.
-- Ampliación del navegador distinta de las anchuras probadas.
-- La vista de propuestas de robot.
+**Not examined:**
+- The text alternative of the 3D scene (1.1.1): the scene is the orientation task itself (§4.2).
+- Screen readers, beyond the automated check of the accessibility tree (§4.2).
+- Timing Adjustable (2.2.1): the times of 3 s, 2 s and 1 s are part of the protocol.
+- Pointer and gestures (2.5.x).
+- Language of Parts (3.1.2).
+- Touch devices.
+- Browser zoom other than the tested widths.
+- The robot proposals view.
 
-### 4.1 Resultados «incompletos» de axe-core
-En la ejecución final (`834d7a4`, 40 análisis), axe-core dejó **38 resultados «incompletos», que agrupan 117 nodos**, todos de la regla `color-contrast`. En la entrega anterior eran 38 resultados con 126 nodos; la diferencia viene de los cambios de la tarjeta y de los controles.
-- **Motivo:** axe no pudo determinar el color de fondo:
-  - en 75 nodos, porque detrás está el lienzo 3D («contains an image node»);
-  - en 42, porque otra capa se superpone («overlapped by another element»).
-- **Comprobación manual que cubre cada grupo:** el fondo más desfavorable posible de la escena (negro bajo las capas claras, blanco bajo las oscuras), mezclado con la opacidad de cada capa:
+### 4.1 axe-core "incomplete" results
+In the final run (`834d7a4`, 40 scans), axe-core left **38 "incomplete" results, grouping 117 nodes**, all from the `color-contrast` rule. In the previous delivery there were 38 results with 126 nodes; the difference comes from the changes to the card and to the controls.
+- **Reason:** axe could not determine the background color:
+  - in 75 nodes, because the 3D canvas is behind them («contains an image node»);
+  - in 42, because another layer overlaps them («overlapped by another element»).
+- **Manual check covering each group:** the worst possible background in the scene (black under the light layers, white under the dark ones), blended with the opacity of each layer:
 
-| Nodos | Elemento | Comprobación manual | Contraste |
+| Nodes | Element | Manual check | Contrast |
 |---|---|---|---|
-| 37 | Aviso superior `.disclaimer` (blanco sobre `#1f2b3a` al 88 %; opaco en pantallas estrechas) | Peor caso: escena blanca debajo | 9,9:1 |
-| 30 | Tira de la tarea `.task-strip` (tinta `#1f2b3a` sobre blanco al 92 %) | Peor caso: escena negra debajo | 12,0:1 |
-| 36 | Ayudas de control `.controls-help > span` (tinta sobre blanco al 85 %) | Peor caso: escena negra debajo | 10,2:1 |
-| 12 | Casilla «Atajos de una tecla» (`label`, mismo fondo que las ayudas) | Peor caso: escena negra debajo | 10,2:1 |
-| 2 | Textos del mapa 2D del investigador (`svg text`) | Color de fondo del mapa `#f6f7f8` | «START-1» 19,6:1. La etiqueta del destino, verde `#2e9d57`, daba **3,22:1**: **corregida** a `#1f7a43`, 4,99:1 |
+| 37 | Top notice `.disclaimer` (white on `#1f2b3a` at 88%; opaque on narrow screens) | Worst case: white scene underneath | 9.9:1 |
+| 30 | Task strip `.task-strip` (ink `#1f2b3a` on white at 92%) | Worst case: black scene underneath | 12.0:1 |
+| 36 | Control hints `.controls-help > span` (ink on white at 85%) | Worst case: black scene underneath | 10.2:1 |
+| 12 | «Atajos de una tecla» ("Single-key shortcuts") checkbox (`label`, same background as the hints) | Worst case: black scene underneath | 10.2:1 |
+| 2 | Texts of the researcher's 2D map (`svg text`) | Map background color `#f6f7f8` | «START-1» 19.6:1. The destination label, green `#2e9d57`, gave **3.22:1**: **fixed** to `#1f7a43`, 4.99:1 |
 
-- La etiqueta del chip de vuelo de la tira (blanco sobre el color de la compañía) da 4,95:1 con el color más claro, `#0d7c86`.
-- Con estas comprobaciones, **ningún nodo incompleto queda sin cubrir**. El único fallo encontrado ha sido la etiqueta del mapa, ya corregida.
+- The label of the strip's flight chip (white on the airline color) gives 4.95:1 with the lightest color, `#0d7c86`.
+- With these checks, **no incomplete node is left uncovered**. The only failure found was the map label, already fixed.
 
-### 4.2 Lectores de pantalla y VoiceOver
-| Nivel de comprobación | Estado | Cómo |
+### 4.2 Screen readers and VoiceOver
+| Level of checking | Status | How |
 |---|---|---|
-| **Región de estado actualizada y verificada automáticamente** | Comprobado | `tests/e2e/screenreader.spec.ts` en la ejecución final. Árbol de accesibilidad de Chrome y registro de cada cambio de la región |
-| **Mensaje escuchado con VoiceOver** | **No comprobado** | Pendiente de una comprobación manual de Fabricio antes de la defensa, con el protocolo de esta sección |
+| **Status region updated and verified automatically** | Checked | `tests/e2e/screenreader.spec.ts` in the final run. Chrome accessibility tree and log of each change of the region |
+| **Message heard with VoiceOver** | **Not checked** | Pending a manual check by Fabricio before the defense, with the protocol in this section |
 
-La primera fila no implica la segunda: que la región cambie y esté bien marcada no garantiza que VoiceOver la lea a tiempo, completa o sin interrumpir otra lectura. Este informe **no declara conformidad de accesibilidad**, completa ni parcial, con WCAG 2.2.
+The first row does not imply the second: the fact that the region changes and is correctly marked up does not guarantee that VoiceOver reads it on time, completely or without interrupting another reading. This report **does not declare accessibility conformance**, full or partial, with WCAG 2.2.
 
-**Qué se ha comprobado** (`tests/e2e/screenreader.spec.ts`, A/B con seguimiento adaptativo):
-- El **árbol de accesibilidad** que Chrome expone, en cada paso: tarea, selección, confirmación, espera, recuperación, recuperación retirada y éxito. En macOS, VoiceOver lee de ese árbol a través del sistema.
-- Cada cambio de la **región de estado** del panel, registrado en orden con un `MutationObserver`.
+**What has been checked** (`tests/e2e/screenreader.spec.ts`, A/B with adaptive following):
+- The **accessibility tree** that Chrome exposes, at each step: task, selection, confirmation, wait, recovery, withdrawn recovery and success. On macOS, VoiceOver reads from that tree through the system.
+- Each change of the panel's **status region**, logged in order with a `MutationObserver`.
 
-**Resultado:**
-- La tarjeta de la tarea es un diálogo modal con nombre «Tarea · intento 1» seguido de la instrucción. Tiene el botón «Empezar».
-- El panel es una región llamada «Pantalla del robot». Su título y su mensaje forman una región de estado cortés y atómica.
-- Los botones tienen nombre. Al terminar, la tira «Tarea finalizada» es otra región de estado.
-- Se anuncian, en orden:
-  - la bienvenida;
-  - «¿A qué mostrador vas?»;
-  - la confirmación;
-  - «Sígueme. Mostrador A»;
-  - «Te espero aquí. Te has quedado atrás. Acércate para continuar.»;
-  - «Te espero aquí. Ya estás cerca. Pulsa «Reanudar» para seguir.»;
-  - de nuevo «Te has quedado atrás…» al retirarse la recuperación, y otra vez «Ya estás cerca…»;
-  - la llegada del robot;
-  - «Has llegado ✓ Mostrador A».
-- La distancia restante no se anuncia, para no saturar. El recorrido produjo 14 contenidos distintos de la región de estado, incluido el inicial.
-- **«Reanudar»:** su disponibilidad cambia sin que cambie el título («Te espero aquí.»). En `9266fc0` no se anunciaba, porque la región viva era solo el título. Ahora el mensaje forma parte de la región y el cambio se anuncia una vez.
+**Result:**
+- The task card is a modal dialog named «Tarea · intento 1» (Tarea · intento = "Task · attempt") followed by the instruction. It has the «Empezar» button.
+- The panel is a region named «Pantalla del robot» ("Robot screen"). Its title and its message form a polite, atomic status region.
+- The buttons have names. At the end, the «Tarea finalizada» ("Task finished") strip is another status region.
+- The following are announced, in order:
+  - the welcome;
+  - «¿A qué mostrador vas?» ("Which counter are you going to?");
+  - the confirmation;
+  - «Sígueme. Mostrador A» ("Follow me. Counter A");
+  - «Te espero aquí. Te has quedado atrás. Acércate para continuar.» ("I'll wait for you here. You have fallen behind. Come closer to continue.");
+  - «Te espero aquí. Ya estás cerca. Pulsa «Reanudar» para seguir.» ("I'll wait for you here. You are close now. Press 'Resume' to continue.");
+  - again «Te has quedado atrás…» when the recovery is withdrawn, and once more «Ya estás cerca…»;
+  - the robot's arrival;
+  - «Has llegado ✓ Mostrador A» ("You have arrived ✓ Counter A").
+- The remaining distance is not announced, to avoid overloading. The walkthrough produced 14 distinct contents of the status region, including the initial one.
+- **«Reanudar»:** its availability changes without the title changing («Te espero aquí.»). In `9266fc0` it was not announced, because the live region was only the title. Now the message is part of the region and the change is announced once.
 
-**VoiceOver no se ha ejecutado** (decisión de Work: queda pendiente de una comprobación manual de Fabricio antes de la defensa).
-- Comprobarlo de forma automática exige activar en este Mac el control de VoiceOver por AppleScript y conceder permisos de automatización. Son ajustes del sistema del usuario y piden confirmaciones en pantalla; con la sesión desatendida no he podido hacerlo.
-- La comprobación del árbol y de los anuncios verifica **qué información se ofrece**, no **cómo la dice VoiceOver**.
-- Queda pendiente una sesión manual de unos 10 minutos, con este protocolo:
-  1. Activar VoiceOver (Cmd+F5) en Safari o Chrome y abrir `/?following=adaptive`. Debe leer el diálogo «Tarea · intento 1 Llega al Mostrador A con ayuda del robot.» y el botón «Empezar».
-  2. Pulsar Intro. Comprobar que se anuncia «Hola. Puedo acompañarte a tu mostrador.».
-  3. Tab hasta «Pedir ayuda» e Intro. Se anuncia «¿A qué mostrador vas?».
-  4. Elegir «Mostrador A» y luego «Guíame». Se anuncian la confirmación y «Sígueme. Mostrador A».
-  5. Quedarse quieto hasta que el robot espere. Acercarse con ↑ a unos 3,5 m: se anuncia «Te has quedado atrás…».
-  6. Acercarse a menos de 3 m: se anuncia «Ya estás cerca. Pulsa «Reanudar» para seguir.» y aparece el botón. Retroceder con ↓: se anuncia otra vez «Te has quedado atrás…».
-  7. Volver a acercarse, Tab hasta «Reanudar», seguir al robot y esperar 3 s en la zona. Se anuncia «Has llegado ✓ Mostrador A».
+**VoiceOver has not been run** (Work's decision: it remains pending a manual check by Fabricio before the defense).
+- Checking it automatically requires enabling VoiceOver control via AppleScript on this Mac and granting automation permissions. These are the user's system settings and they ask for on-screen confirmations; with the session unattended I was not able to do it.
+- The check of the tree and of the announcements verifies **what information is offered**, not **how VoiceOver says it**.
+- A manual session of about 10 minutes remains pending, with this protocol:
+  1. Turn on VoiceOver (Cmd+F5) in Safari or Chrome and open `/?following=adaptive`. It must read the dialog «Tarea · intento 1 Llega al Mostrador A con ayuda del robot.» ("… Reach Counter A with the robot's help.") and the «Empezar» button.
+  2. Press Enter. Check that «Hola. Puedo acompañarte a tu mostrador.» ("Hello. I can accompany you to your counter.") is announced.
+  3. Tab to «Pedir ayuda» and Enter. «¿A qué mostrador vas?» is announced.
+  4. Choose «Mostrador A» and then «Guíame». The confirmation and «Sígueme. Mostrador A» are announced.
+  5. Stand still until the robot waits. Approach with ↑ to about 3.5 m: «Te has quedado atrás…» is announced.
+  6. Approach to less than 3 m: «Ya estás cerca. Pulsa «Reanudar» para seguir.» is announced and the button appears. Step back with ↓: «Te has quedado atrás…» is announced again.
+  7. Approach again, Tab to «Reanudar», follow the robot and wait 3 s in the zone. «Has llegado ✓ Mostrador A» is announced.
 
-**Límites de la orientación en 3D para personas que usan lector de pantalla:**
-- La escena 3D (la terminal, el robot, la propia posición, los carteles, la cola) **no tiene alternativa textual**.
-- El participante no puede saber con un lector de pantalla dónde está, hacia dónde mira ni dónde está el robot. Solo recibe lo que dice el panel: el destino, que está fuera de alcance, que espera, que hay alguien delante.
-- Seguir al robot y encontrar la zona de espera exige ver la escena. La tarea de orientación **no es accesible sin visión** en esta versión, y esta revisión no lo pretende.
-- Una alternativa (descripción de la posición, avisos de distancia y dirección o audio espacial) cambiaría la tarea y es una decisión metodológica.
+**Limits of 3D orientation for people who use a screen reader:**
+- The 3D scene (the terminal, the robot, one's own position, the signs, the queue) **has no text alternative**.
+- With a screen reader, the participant cannot know where they are, which way they are facing or where the robot is. They only receive what the panel says: the destination, that it is out of reach, that it is waiting, that someone is in front.
+- Following the robot and finding the wait zone requires seeing the scene. The orientation task **is not accessible without vision** in this version, and this review does not claim it is.
+- An alternative (description of the position, distance and direction cues, or spatial audio) would change the task and is a methodological decision.
 
-## 5. Catálogo de estados y modo de inspección
-**Catálogo:** `docs/STATE_CATALOGUE.md` tiene 23 fichas (`ST-01`…`ST-23`; el prefijo `S-` ya identifica fuentes).
-- Cubren los 7 estados del robot (`ROBOT_STATES`) y las 7 pantallas del panel (`KIOSK_SCREENS`), más «fuera de alcance», «éxito» y «en espera».
-- Incluyen los dos escenarios, las dos condiciones del bloque 7 y los dos errores registrados (destino incorrecto pedido y mostrador incorrecto alcanzado).
-- También el panel de facturación, legible y lejano, y el aviso de segunda ventana.
-- Cada ficha indica cómo se llega en una sesión real, el estado del robot y del intento, el panel del pasajero (título, textos y botones) y las pantallas frontal y trasera del robot. Termina con una tabla de aspectos sin color.
+## 5. State catalog and inspection mode
+**Catalog:** `docs/STATE_CATALOGUE.md` has 23 entries (`ST-01`…`ST-23`; the prefix `S-` already identifies sources).
+- They cover the 7 robot states (`ROBOT_STATES`) and the 7 panel screens (`KIOSK_SCREENS`), plus "out of reach", "success" and "waiting".
+- They include the two scenarios, the two conditions of block 7 and the two recorded errors (wrong destination requested and wrong counter reached).
+- Also the check-in panel, legible and far away, and the second-window notice.
+- Each entry states how it is reached in a real session, the state of the robot and of the attempt, the passenger panel (title, texts and buttons) and the robot's front and rear screens. It ends with a table of appearances without color.
 
-**La prueba del catálogo comprueba:**
-- que cada ficha llega con la misión real al estado que declara;
-- que no falta ningún estado ni pantalla;
-- que cada aspecto del robot tiene textos distintos;
-- que el documento coincide con el generado.
+**The catalog test checks:**
+- that each entry reaches, with the real mission, the state it declares;
+- that no state or screen is missing;
+- that each robot appearance has distinct texts;
+- that the document matches the generated one.
 
-**Modo de inspección** (`?view=inspect`):
-- Índice con un enlace por ficha y vista de cada estado con la escena 3D y el robot B.
-- Navegación anterior y siguiente, vista de observación y «Ver sin color», que aplica escala de grises a la escena y al panel.
-- **No es una sesión:** no avanza la simulación, no toma el bloqueo de ventana y no abre el canal con el investigador; la prueba comprueba que el investigador no se conecta. Los botones del panel no actúan, así que el estado sigue siendo el catalogado.
-- Capturas: `docs/screenshots/st-01.png` … `st-23.png` (hoja de inspección) y `st-10-sin-color.png`, `st-12-sin-color.png`, `st-15-sin-color.png`.
+**Inspection mode** (`?view=inspect`):
+- Index with one link per entry, and a view of each state with the 3D scene and robot B.
+- Previous and next navigation, observation view and «Ver sin color» ("View without color"), which applies grayscale to the scene and to the panel.
+- **It is not a session:** it does not advance the simulation, does not take the window lock and does not open the channel with the researcher; the test checks that the researcher does not connect. The panel buttons do not act, so the state remains the cataloged one.
+- Screenshots: `docs/screenshots/st-01.png` … `st-23.png` (inspection sheet) and `st-10-sin-color.png`, `st-12-sin-color.png`, `st-15-sin-color.png`.
 
-## 6. Pruebas, commit medido y ensayo
-**Commits medidos:**
-- **`834d7a4`** (árbol limpio): todas las correcciones de la revisión.
-- **`a229608`**: cambia solo el color de la etiqueta del destino en el mapa del investigador (§4.1).
+## 6. Tests, measured commit and rehearsal
+**Measured commits:**
+- **`834d7a4`** (clean tree): all the corrections from the review.
+- **`a229608`**: changes only the color of the destination label on the researcher map (§4.1).
 
-| Comando | Commit | Resultado |
+| Command | Commit | Result |
 |---|---|---|
-| `npm run typecheck` | ambos | Sin errores |
-| `npm test` | ambos | **200/200**: 192 anteriores y 8 de `block8.review.test.ts` |
-| `npm run e2e` completa | `834d7a4` | **84/84** en una ejecución (17,0 min, sistema con carga media de 3,7 al empezar) |
-| Specs que dibujan la vista del investigador: `checkin`, `researcher-m7`, `reflow`, `mission` | `a229608` | **29/29** |
-| axe-core | `834d7a4` | 40 análisis, **0 infracciones**; 38 resultados incompletos con 117 nodos (§4.1) |
-| Contraste renderizado de la pantalla del robot | `834d7a4` | 6/6 (§9.4) |
+| `npm run typecheck` | both | No errors |
+| `npm test` | both | **200/200**: 192 earlier ones and 8 from `block8.review.test.ts` |
+| `npm run e2e` full | `834d7a4` | **84/84** in one run (17.0 min, system with a load average of 3.7 at the start) |
+| Specs that render the researcher view: `checkin`, `researcher-m7`, `reflow`, `mission` | `a229608` | **29/29** |
+| axe-core | `834d7a4` | 40 scans, **0 violations**; 38 incomplete results with 117 nodes (§4.1) |
+| Rendered contrast of the robot screen | `834d7a4` | 6/6 (§9.4) |
 
-**Commit y condiciones en los JSON exportados** (`834d7a4`):
+**Commit and conditions in the exported JSONs** (`834d7a4`):
 
-| Recorrido | `meta.build.commit` | `treeClean` | `meta.conditions` | `meta.input` |
+| Walkthrough | `meta.build.commit` | `treeClean` | `meta.conditions` | `meta.input` |
 |---|---|---|---|---|
-| R1 (A/B, teclado) | `834d7a4…` | sí | fijo / sin colisiones | atajos activados |
-| R3 (facturación, JSON descargado por teclado) | `834d7a4…` | sí | adaptativo / colisiones | atajos activados |
-| Atajos (`shortcuts.spec.ts`) | `834d7a4…` | sí | fijo / sin colisiones | `off` al empezar, o `on` con dos cambios registrados |
+| R1 (A/B, keyboard) | `834d7a4…` | yes | fixed / no collisions | shortcuts on |
+| R3 (check-in, JSON downloaded via keyboard) | `834d7a4…` | yes | adaptive / collisions | shortcuts on |
+| Shortcuts (`shortcuts.spec.ts`) | `834d7a4…` | yes | fixed / no collisions | `off` at the start, or `on` with two changes recorded |
 
-**Ejecuciones descartadas:**
-- Una ejecución completa nocturna sobre `64595eb` dio 56/84. El reloj del sistema saltó de 01:15 a 10:23, así que el equipo se suspendió durante la ejecución, y casi todos los fallos fueron tiempos agotados de 15 a 30 minutos.
-- Los fallos rápidos, de pocos segundos, sí eran reales: las pruebas antiguas buscan el diálogo de la tarea por el nombre «Tarea», que el cambio a `aria-labelledby` había quitado. Corregido en `834d7a4`.
-- Una repetición parcial posterior, con carga media de 12 y batería, agotó el tiempo en dos pruebas que después pasaron.
-- **La causa de esos tiempos agotados no está aislada:** coinciden con la suspensión y con la carga.
+**Discarded runs:**
+- An overnight full run on `64595eb` gave 56/84. The system clock jumped from 01:15 to 10:23, so the machine went to sleep during the run, and almost all the failures were timeouts of 15 to 30 minutes.
+- The fast failures, of a few seconds, were real: the old tests look for the task dialog by the name «Tarea» ("Task"), which the change to `aria-labelledby` had removed. Fixed in `834d7a4`.
+- A later partial rerun, with a load average of 12 and on battery, timed out in two tests that later passed.
+- **The cause of those timeouts is not isolated:** they coincide with the sleep and with the load.
 
-**Mediciones de rendimiento: ensayo de dos minutos con corriente** (2026-12-09, 15:04–15:21):
-- Medido sobre `309d754`, con el mismo código que `a229608`, el árbol limpio y carga media de 3,75 al empezar.
-- **Condiciones: guiado fijo y colisiones desactivadas** (las de por defecto), comprobadas en `meta.conditions` de las 16 sesiones exportadas. Estas medidas **no** valen para el seguimiento adaptativo ni para las colisiones activadas: el ensayo con esas condiciones es el del bloque 7 sobre `75cd71b`.
-- Pasajero e investigador en ventanas separadas, `caffeinate`.
-- Dos ejecuciones de cada configuración en cada escenario.
+**Performance measurements: two-minute rehearsal on mains power** (2026-12-09, 15:04–15:21):
+- Measured on `309d754`, with the same code as `a229608`, a clean tree and a load average of 3.75 at the start.
+- **Conditions: fixed guiding and collisions off** (the defaults), checked in `meta.conditions` of the 16 exported sessions. These measurements are **not** valid for adaptive following or for collisions on: the rehearsal with those conditions is the block 7 one on `75cd71b`.
+- Passenger and researcher in separate windows, `caffeinate`.
+- Two runs of each configuration in each scenario.
 
-| Escenario y condiciones | Configuración | Ejecución | Pasajero: FPS · p95 · máx. | Investigador: FPS · p95 · máx. | Llamadas |
+| Scenario and conditions | Configuration | Run | Passenger: FPS · p95 · max. | Researcher: FPS · p95 · max. | Calls |
 |---|---|---|---|---|---|
-| A/B · guiado fijo · colisiones desactivadas | 1920 × 1080 · DPR 1 | 1 | 60 · 17,5 ms · 50 ms | 60 · 17,5 ms · 67 ms | 28 / 29 |
-| A/B · guiado fijo · colisiones desactivadas | 1920 × 1080 · DPR 1 | 2 | 60 · 17,6 ms · 50 ms | 59,9 · 17,6 ms · 67 ms | 28 / 29 |
-| A/B · guiado fijo · colisiones desactivadas | Nativa · DPR 2 | 1 | 59,8 · 17,6 ms · 133 ms | 59,8 · 17,6 ms · 133 ms | 28 / 29 |
-| A/B · guiado fijo · colisiones desactivadas | Nativa · DPR 2 | 2 | 60 · 17,6 ms · 33 ms | 60 · 17,6 ms · 33 ms | 28 / 29 |
-| Facturación · guiado fijo · colisiones desactivadas | 1920 × 1080 · DPR 1 | 1 | 60 · 17,6 ms · 18 ms | 60 · 17,6 ms · 18 ms | 36 / 47 |
-| Facturación · guiado fijo · colisiones desactivadas | 1920 × 1080 · DPR 1 | 2 | 60 · 17,6 ms · 50 ms | 60 · 17,6 ms · 66 ms | 36 / 47 |
-| Facturación · guiado fijo · colisiones desactivadas | Nativa · DPR 2 | 1 | 59,9 · 17,6 ms · 100 ms | 59,9 · 17,6 ms · 100 ms | 36 / 47 |
-| Facturación · guiado fijo · colisiones desactivadas | Nativa · DPR 2 | 2 | 60 · 17,6 ms · 49 ms | 60 · 17,6 ms · 49 ms | 36 / 47 |
+| A/B · fixed guiding · collisions off | 1920 × 1080 · DPR 1 | 1 | 60 · 17.5 ms · 50 ms | 60 · 17.5 ms · 67 ms | 28 / 29 |
+| A/B · fixed guiding · collisions off | 1920 × 1080 · DPR 1 | 2 | 60 · 17.6 ms · 50 ms | 59.9 · 17.6 ms · 67 ms | 28 / 29 |
+| A/B · fixed guiding · collisions off | Native · DPR 2 | 1 | 59.8 · 17.6 ms · 133 ms | 59.8 · 17.6 ms · 133 ms | 28 / 29 |
+| A/B · fixed guiding · collisions off | Native · DPR 2 | 2 | 60 · 17.6 ms · 33 ms | 60 · 17.6 ms · 33 ms | 28 / 29 |
+| Check-in · fixed guiding · collisions off | 1920 × 1080 · DPR 1 | 1 | 60 · 17.6 ms · 18 ms | 60 · 17.6 ms · 18 ms | 36 / 47 |
+| Check-in · fixed guiding · collisions off | 1920 × 1080 · DPR 1 | 2 | 60 · 17.6 ms · 50 ms | 60 · 17.6 ms · 66 ms | 36 / 47 |
+| Check-in · fixed guiding · collisions off | Native · DPR 2 | 1 | 59.9 · 17.6 ms · 100 ms | 59.9 · 17.6 ms · 100 ms | 36 / 47 |
+| Check-in · fixed guiding · collisions off | Native · DPR 2 | 2 | 60 · 17.6 ms · 49 ms | 60 · 17.6 ms · 49 ms | 36 / 47 |
 
-- **M-9 se cumple** en las 16 medidas: p95 entre 17,5 y 17,6 ms.
-- **M-7 también:** 28 / 29 y 36 / 47 llamadas, frente al límite de 60.
-- Picos aislados de hasta 133 ms, que no mueven el p95.
-- Memoria JS del pasajero entre 38,7 y 56,8 MB.
-- Archivos: `bench/results/2026-12-09-defense-rehearsal-m2-b8-perf-ab.json` y `…-b8-perf-checkin.json`.
+- **M-9 is met** in all 16 measurements: p95 between 17.5 and 17.6 ms.
+- **So is M-7:** 28 / 29 and 36 / 47 calls, against the limit of 60.
+- Isolated spikes of up to 133 ms, which do not move the p95.
+- Passenger JS memory between 38.7 and 56.8 MB.
+- Files: `bench/results/2026-12-09-defense-rehearsal-m2-b8-perf-ab.json` and `…-b8-perf-checkin.json`.
 
-**Comprobación funcional de esos ensayos** (separada de las medidas):
+**Functional check of those rehearsals** (separate from the measurements):
 
-| Escenario | Sesiones exportadas | Commit en los JSON | Árbol limpio | Condiciones | Desenlaces (`system.attempt_closed`) | Espera de 3 s mostrada al investigador |
+| Scenario | Exported sessions | Commit in the JSONs | Clean tree | Conditions | Outcomes (`system.attempt_closed`) | 3 s wait shown to the researcher |
 |---|---|---|---|---|---|---|
-| A/B | 8 | `309d7548…` = HEAD | sí | fijo / sin colisiones, 8 de 8 | `success_independent` × 8 | 8 de 8, entre 5 y 105 ms tras entrar en la zona |
-| Facturación | 8 | `309d7548…` = HEAD | sí | fijo / sin colisiones, 8 de 8 | `success_independent` × 8 | 8 de 8, entre 5 y 86 ms |
+| A/B | 8 | `309d7548…` = HEAD | yes | fixed / no collisions, 8 of 8 | `success_independent` × 8 | 8 of 8, between 5 and 105 ms after entering the zone |
+| Check-in | 8 | `309d7548…` = HEAD | yes | fixed / no collisions, 8 of 8 | `success_independent` × 8 | 8 of 8, between 5 and 86 ms |
 
-La comprobación funcional anterior, hecha con batería sobre `c3346df` (`…-b8-functional.json`), **no** es una medida de rendimiento y no se mezcla con esta tabla.
+The earlier functional check, done on battery on `c3346df` (`…-b8-functional.json`), is **not** a performance measurement and is not mixed with this table.
 
 
-**Entrega anterior** (`c3346df`, revisada por Work en `9266fc0`):
-- **Pruebas:** 192/192 unitarias y 72/72 E2E.
-- **axe-core:** 40 análisis sin infracciones.
-- **Ensayo:** una comprobación funcional con batería, no una medida de rendimiento.
-- **Incidencia:**
-  - Una ejecución completa previa, sobre el árbol sin confirmar, dio 71/72: el navegador dejó de responder durante unos 18 minutos en la prueba «rectification at B».
-  - Al repetir la spec, Chrome no arrancó en 3 minutos.
-  - Las dos cosas **coincidieron con una carga alta del sistema**: carga media de 11, `mobileassetd` al 114 % de CPU, purga de caché con 2 GB libres, un instalador y una copia de Time Machine.
-  - Con la carga por debajo de 5, la spec pasó 7/7 y la suite completa 72/72.
-  - **La causa no está aislada:** la coincidencia con la carga no demuestra que fuera la causa.
-  - Traza en `.local/e2e-traces/2026-12-08-b8/`.
+**Previous delivery** (`c3346df`, reviewed by Work in `9266fc0`):
+- **Tests:** 192/192 unit and 72/72 E2E.
+- **axe-core:** 40 scans without violations.
+- **Rehearsal:** a functional check on battery, not a performance measurement.
+- **Incident:**
+  - An earlier full run, on the uncommitted tree, gave 71/72: the browser stopped responding for about 18 minutes in the test «rectification at B».
+  - When the spec was rerun, Chrome did not start within 3 minutes.
+  - Both things **coincided with a high system load**: load average of 11, `mobileassetd` at 114% CPU, cache purge with 2 GB free, an installer and a Time Machine backup.
+  - With the load below 5, the spec passed 7/7 and the full suite 72/72.
+  - **The cause is not isolated:** the coincidence with the load does not prove that it was the cause.
+  - Trace in `.local/e2e-traces/2026-12-08-b8/`.
 
-## 7. Preguntas para Work
-Resueltas en la revisión de `9266fc0`:
-1. Atajos de una tecla: opción para desactivarlos (§9.3).
-2. Botones de las pantallas del robot: `#c23f25` (§9.4).
-3. Etiqueta `0.3.0-b8` (§9.5).
-4. Comprobación de lector de pantalla incluida en este bloque (§4.2, §9.6).
+## 7. Questions for Work
+Resolved in the review of `9266fc0`:
+1. Single-key shortcuts: an option to disable them (§9.3).
+2. Robot screen buttons: `#c23f25` (§9.4).
+3. Label `0.3.0-b8` (§9.5).
+4. Screen reader check included in this block (§4.2, §9.6).
 
-Resueltas en la revisión de la PR #17:
-1. **VoiceOver:** queda pendiente de una comprobación manual de Fabricio antes de la defensa (§4.2).
-2. **Pantallas del robot B sin mapeo tonal:** aceptado.
-3. **Sin movimiento antes de «Empezar»:** aceptado como regla del protocolo actual (§9.8).
+Resolved in the review of PR #17:
+1. **VoiceOver:** remains pending a manual check by Fabricio before the defense (§4.2).
+2. **Robot B screens without tone mapping:** accepted.
+3. **No movement before «Empezar»:** accepted as a rule of the current protocol (§9.8).
 
-No quedan preguntas abiertas en este bloque.
+No open questions remain in this block.
 
-## 8. Límites
-- La revisión es acotada (§4) y se apoya en pruebas automáticas y cálculo. No hay pruebas con personas usuarias de tecnologías de apoyo.
-- La tarea de orientación en 3D no es accesible sin visión (§4.2).
-- El foco pasa al panel solo cuando cambia lo que el panel ofrece. Si el participante tiene el foco en otro control, por ejemplo en «Observar al robot», se queda allí.
-- La vista de inspección congela el estado. Las transiciones se comprueban en los recorridos y en las pruebas unitarias, no en la inspección.
-- Con el panel de facturación abierto, este tapa la tira de la tarea en pantallas anchas. Ya ocurría antes del bloque, y el panel se cierra con F o Esc.
+## 8. Limits
+- The review is scoped (§4) and relies on automated tests and calculation. There are no tests with users of assistive technologies.
+- The 3D orientation task is not accessible without vision (§4.2).
+- Focus moves to the panel only when what the panel offers changes. If the participant has focus on another control, for example on «Observar al robot», it stays there.
+- The inspection view freezes the state. Transitions are checked in the walkthroughs and in the unit tests, not in the inspection.
+- When the check-in panel is open, it covers the task strip on wide screens. This already happened before the block, and the panel closes with F or Esc.
 
-## 9. Correcciones tras la revisión de Work de `9266fc0`
-### 9.1 Tarjeta inicial como diálogo modal
-- **Problema:** desde «Empezar», Tab llegaba a «Observar al robot», detrás de la capa modal.
-- **Corrección:**
-  - La tarjeta es un diálogo con `aria-modal="true"`, nombrado por «Tarea · intento N» y la instrucción.
-  - Tab y Mayús+Tab recorren solo sus controles; hoy solo «Empezar».
-  - Los controles, el panel del robot y el panel de facturación llevan `inert` mientras está abierta.
-  - Esc no la cierra: la tarea empieza solo con «Empezar».
-  - **Además**, mientras está abierta no actúan los atajos (V, F) ni el movimiento. Es un cambio de comportamiento respecto a las versiones anteriores (§9.8). En `8a91a40` y hasta `0.2.3-rehearsal.1` el pasajero podía caminar detrás de la tarjeta, así que el intento podía empezar desde una posición distinta del punto de salida; desde `0.3.0-b8` siempre empieza en el punto de salida.
-  - En el modo de inspección, la tarjeta de ST-01 no retiene el foco, para que la barra de inspección siga siendo accesible.
-- **Pruebas:** `keyboard.spec.ts`, una por escenario (A/B y facturación). Comprueban Tab, Tab, Mayús+Tab, Mayús+Tab y Tab, siempre en «Empezar». Comprueban también el atributo `inert`, que V, F, W y ↑ no tienen efecto ni generan eventos, y que tras «Empezar» todo vuelve a estar activo.
+## 9. Corrections after Work's review of `9266fc0`
+### 9.1 Initial card as a modal dialog
+- **Problem:** from «Empezar», Tab reached «Observar al robot», behind the modal layer.
+- **Fix:**
+  - The card is a dialog with `aria-modal="true"`, named by «Tarea · intento N» ("Task · attempt N") and the instruction.
+  - Tab and Shift+Tab cycle only through its controls; currently only «Empezar».
+  - The controls, the robot panel and the check-in panel carry `inert` while it is open.
+  - Esc does not close it: the task starts only with «Empezar».
+  - **In addition**, while it is open neither the shortcuts (V, F) nor movement have any effect. This is a behavior change with respect to earlier versions (§9.8). In `8a91a40` and up to `0.2.3-rehearsal.1` the passenger could walk behind the card, so the attempt could start from a position different from the starting point; since `0.3.0-b8` it always starts at the starting point.
+  - In inspection mode, the ST-01 card does not retain focus, so that the inspection bar remains accessible.
+- **Tests:** `keyboard.spec.ts`, one per scenario (A/B and check-in). They check Tab, Tab, Shift+Tab, Shift+Tab and Tab, always on «Empezar». They also check the `inert` attribute, that V, F, W and ↑ have no effect and generate no events, and that after «Empezar» everything is active again.
 
-### 9.2 Investigador a 320 px
-- **Causa:** reproducida abriendo la vista a 1280 px y estrechándola a 320 px, lo mismo que ocurre al ampliar al 400 %. El lienzo 3D conservaba los 840 px anteriores (1280 − 440), y la columna `1fr` de la rejilla no podía estrecharse por debajo de su contenido. Abierta directamente a 320 px no ocurría.
-- **Corrección:**
-  - Columnas y filas con `minmax(0, …)`.
-  - `min-width: 0` y `overflow: hidden` en la vista 3D.
-  - Botones del moderador repartidos en la fila.
-- **Pruebas:** `reflow.spec.ts`, en los dos casos (abierta a 320 px y estrechada desde 1280 px). Cada una conecta una sesión real de pasajero y comprueba que hay eventos en la lista y que ningún elemento supera los 320 px. Después llega a «Exportar JSON» con Tab, lo pulsa con Intro y valida el JSON descargado.
-- Capturas: `b8-investigador-320-abierto.png` y `b8-investigador-320-estrechado.png`.
+### 9.2 Researcher at 320 px
+- **Cause:** reproduced by opening the view at 1280 px and narrowing it to 320 px, which is the same as what happens when zooming to 400%. The 3D canvas kept the previous 840 px (1280 − 440), and the grid's `1fr` column could not shrink below its content. When opened directly at 320 px it did not happen.
+- **Fix:**
+  - Columns and rows with `minmax(0, …)`.
+  - `min-width: 0` and `overflow: hidden` on the 3D view.
+  - Moderator buttons distributed across the row.
+- **Tests:** `reflow.spec.ts`, in both cases (opened at 320 px and narrowed from 1280 px). Each one connects a real passenger session and checks that there are events in the list and that no element exceeds 320 px. Then it reaches «Exportar JSON» with Tab, presses it with Enter and validates the downloaded JSON.
+- Screenshots: `b8-investigador-320-abierto.png` and `b8-investigador-320-estrechado.png`.
 
-### 9.3 Atajos de una tecla (2.1.4)
-- **Opción:** casilla «Atajos de una tecla (W/A/S/D, Q/E, F, V)» en los controles, o `?shortcuts=off` para empezar sin ellos. Por defecto están activados, como hasta ahora.
-- **Alternativas de teclado** para todas las acciones:
+### 9.3 Single-key shortcuts (2.1.4)
+- **Option:** checkbox «Atajos de una tecla (W/A/S/D, Q/E, F, V)» in the controls, or `?shortcuts=off` to start without them. By default they are on, as until now.
+- **Keyboard alternatives** for all actions:
 
-| Acción | Con atajos | Alternativa |
+| Action | With shortcuts | Alternative |
 |---|---|---|
-| Avanzar | W/S | ↑/↓ |
-| Girar | A/D | ←/→ |
-| Paso lateral | Q/E | Mayús + ←/→ (nuevo) |
-| Panel de facturación | F | Su botón (Tab e Intro); Esc lo cierra |
-| Cámara | V | Su botón |
+| Move forward | W/S | ↑/↓ |
+| Turn | A/D | ←/→ |
+| Sidestep | Q/E | Shift + ←/→ (new) |
+| Check-in panel | F | Its button (Tab and Enter); Esc closes it |
+| Camera | V | Its button |
 
-- Sin atajos, los textos de ayuda y los botones dejan de mencionar las letras.
-- **Registro:**
-  - `meta.input.singleKeyShortcuts` (`on`/`off`) guarda el valor al empezar.
-  - Cada cambio genera un evento `participant.shortcuts_changed`.
-  - La columna CSV `single_key_shortcuts` recoge el valor inicial; vale `unknown` en archivos anteriores.
-  - La vista del investigador muestra el valor actual y, si cambió, el inicial.
-  - Es un ajuste de interfaz y no entra en los hashes de configuración.
-  - El campo es aditivo: el esquema sigue siendo `session@0.2`.
-  - Documentado en `docs/DATA_DICTIONARY.md`.
-- **Pruebas:** `tests/unit/block8.review.test.ts` (4) y `tests/e2e/shortcuts.spec.ts` (2). Con la opción desactivada, las letras no mueven, no giran, no abren el panel y no cambian la cámara; las alternativas sí funcionan. Al cambiar la casilla con Espacio se registran los eventos, el investigador lo muestra y el JSON lo recoge.
+- Without shortcuts, the help texts and the buttons no longer mention the letters.
+- **Recording:**
+  - `meta.input.singleKeyShortcuts` (`on`/`off`) stores the value at the start.
+  - Each change generates a `participant.shortcuts_changed` event.
+  - The CSV column `single_key_shortcuts` holds the initial value; it is `unknown` in earlier files.
+  - The researcher view shows the current value and, if it changed, the initial one.
+  - It is an interface setting and is not included in the configuration hashes.
+  - The field is additive: the schema is still `session@0.2`.
+  - Documented in `docs/DATA_DICTIONARY.md`.
+- **Tests:** `tests/unit/block8.review.test.ts` (4) and `tests/e2e/shortcuts.spec.ts` (2). With the option off, the letters do not move, do not turn, do not open the panel and do not change the camera; the alternatives do work. When the checkbox is toggled with Space, the events are recorded, the researcher view shows it and the JSON captures it.
 
-### 9.4 Contraste de los botones del robot
-- `#c23f25` se aplica como fondo de los botones de las pantallas de B; el resto de la paleta no cambia.
-- **Medición del resultado renderizado** (`tests/e2e/robotScreen.spec.ts`), con la pantalla frontal en primer plano desde la nueva vista «Pantalla del robot de cerca» del modo de inspección:
-  - Con el mapeo tonal ACES por defecto de la escena, el botón salía (209, 57, 33) y el texto blanco (226, 226, 226): **3,75:1**, por debajo de 4,5:1 aun con el color aprobado.
-  - Los carteles de la terminal ya se dibujaban sin mapeo tonal. Las pantallas y la etiqueta impresa del robot B ahora también: una pantalla emite sus propios colores.
-  - **Resultado:**
+### 9.4 Contrast of the robot buttons
+- `#c23f25` is applied as the background of the buttons on B's screens; the rest of the palette does not change.
+- **Measurement of the rendered result** (`tests/e2e/robotScreen.spec.ts`), with the front screen in close-up from the new «Pantalla del robot de cerca» ("Robot screen close-up") view of inspection mode:
+  - With the scene's default ACES tone mapping, the button came out as (209, 57, 33) and the white text as (226, 226, 226): **3.75:1**, below 4.5:1 even with the approved color.
+  - The terminal signs were already drawn without tone mapping. Robot B's screens and printed label now are too: a screen emits its own colors.
+  - **Result:**
 
-| Estado | Fondo | Elemento | Contraste |
+| State | Background | Element | Contrast |
 |---|---|---|---|
-| Bienvenida, elegir mostrador, elegir vuelo | (29, 31, 37) | Botón (195, 63, 37) con texto (255, 255, 255) | **5,17:1** |
-| Guiando | (29, 31, 37) | Letra coral (255, 107, 77) | 5,85:1 |
-| Pausa, espera recuperada | (29, 31, 37) | Ámbar (243, 177, 53) | 8,75:1 |
-| Todos | (29, 31, 37) | Título blanco | ≥ 13:1 |
+| Welcome, choose counter, choose flight | (29, 31, 37) | Button (195, 63, 37) with text (255, 255, 255) | **5.17:1** |
+| Guiding | (29, 31, 37) | Coral lettering (255, 107, 77) | 5.85:1 |
+| Pause, recovered wait | (29, 31, 37) | Amber (243, 177, 53) | 8.75:1 |
+| All | (29, 31, 37) | White title | ≥ 13:1 |
 
-- La afirmación de que las pantallas 3D quedaban fuera de WCAG por estar en la escena era incorrecta. Se ha corregido en §4, que delimita lo examinado y sus alternativas.
-- Capturas: `docs/screenshots/b8-pantalla-robot-02.png`, `-03`, `-04`, `-07`, `-10` y `-15`.
+- The claim that the 3D screens fell outside WCAG because they are in the scene was incorrect. It has been corrected in §4, which delimits what was examined and its alternatives.
+- Screenshots: `docs/screenshots/b8-pantalla-robot-02.png`, `-03`, `-04`, `-07`, `-10` and `-15`.
 
-### 9.5 Versión
+### 9.5 Version
 - `meta.appVersion` = **`0.3.0-b8`**.
-- La identificación por commit (`meta.build`) y por configuración (`meta.config`) no cambia.
-- El esquema sigue siendo `session@0.2`, y los lectores de archivos anteriores no cambian.
+- Identification by commit (`meta.build`) and by configuration (`meta.config`) does not change.
+- The schema is still `session@0.2`, and the readers of earlier files do not change.
 
-### 9.6 Lector de pantalla
-- Comprobación automática del árbol de accesibilidad y de los anuncios: §4.2.
-- **Cambio:** la región de estado pasa de ser solo el título a ser el título y el mensaje, que es atómico. Así se anuncia el cambio de disponibilidad de «Reanudar» y se lee una sola vez.
-- **VoiceOver real no se ha ejecutado** (§4.2, §7).
+### 9.6 Screen reader
+- Automated check of the accessibility tree and of the announcements: §4.2.
+- **Change:** the status region goes from being only the title to being the title and the message, and it is atomic. This way the change in the availability of «Reanudar» is announced, and it is read only once.
+- **Real VoiceOver has not been run** (§4.2, §7).
 
-### 9.7 Precisiones del informe
-- **axe:** los «38 elementos incompletos» eran 38 resultados que agrupaban 126 nodos. Lo he comprobado en la copia guardada de la ejecución previa a `c3346df`, con los mismos 40 análisis; los archivos de la ejecución sobre `c3346df` se sobrescribieron después. El detalle de la entrega final está en §4.1.
-- **Cuelgue:** se describe como coincidente con alta carga, con la causa sin aislar (§6).
+### 9.7 Clarifications to the report
+- **axe:** the "38 incomplete elements" were 38 results grouping 126 nodes. I checked this in the saved copy of the run prior to `c3346df`, with the same 40 scans; the files of the run on `c3346df` were overwritten afterwards. The details of the final delivery are in §4.1.
+- **Hang:** it is described as coinciding with high load, with the cause not isolated (§6).
 
-### 9.8 Revisión de la PR #17
-**Solapamiento de los controles y el panel del robot.**
-- **Problema (Work):** en facturación, a 1280 × 720 y después de «Empezar», el panel del robot tapaba parte de la casilla «Atajos de una tecla…».
-- **Medición:** los controles ocupaban una sola fila desde el borde izquierdo y llegaban por debajo del panel en estos anchos:
+### 9.8 Review of PR #17
+**Overlap between the controls and the robot panel.**
+- **Problem (Work):** in check-in, at 1280 × 720 and after «Empezar», the robot panel covered part of the «Atajos de una tecla…» checkbox.
+- **Measurement:** the controls occupied a single row from the left edge and extended under the panel at these widths:
 
-| Escenario | Anchos con solapamiento (alto 720 px) |
+| Scenario | Widths with overlap (height 720 px) |
 |---|---|
-| Facturación | 641, 800, 1.024, 1.280 y 1.440 px |
-| A/B | 641, 800 y 1.024 px |
+| Check-in | 641, 800, 1,024, 1,280 and 1,440 px |
+| A/B | 641, 800 and 1,024 px |
 
-- Por debajo de 641 px ya se usa la disposición en una columna (§4).
-- **Corrección:** los controles terminan antes del panel. Su borde derecho deja el ancho del panel, `min(330px, 100% − 32px)`, más los márgenes, y lo que no cabe pasa a otra fila que crece hacia arriba.
-- **Prueba** (`tests/e2e/layout.spec.ts`, 13 casos). Para A/B y facturación, a 641, 800, 1.024, 1.280, 1.440 y 1.920 px de ancho y 720 de alto, en la bienvenida y en la lista de destinos, comprueba:
-  - que cada control, la tira de la tarea y el panel del robot están dentro de la ventana;
-  - que no se solapan entre sí;
-  - que en cuatro puntos interiores (a 8 px de cada esquina) y en el centro el elemento visible es el propio elemento.
-  - Hay un caso más a 1.280 × 720 con los atajos desactivados.
-- **Comprobación de la prueba:** con los estilos anteriores fallan 9 de los 13 casos, incluido el de Work («covered … by SECTION.kiosk»). Con la corrección pasan los 13.
-- **Captura:** `docs/screenshots/b8-controles-1280x720-facturacion.png`.
+- Below 641 px the single-column layout is already used (§4).
+- **Fix:** the controls end before the panel. Their right edge leaves room for the panel's width, `min(330px, 100% − 32px)`, plus the margins, and whatever does not fit moves to another row that grows upward.
+- **Test** (`tests/e2e/layout.spec.ts`, 13 cases). For A/B and check-in, at 641, 800, 1,024, 1,280, 1,440 and 1,920 px wide and 720 high, on the welcome screen and on the destination list, it checks:
+  - that each control, the task strip and the robot panel are inside the window;
+  - that they do not overlap each other;
+  - that at four interior points (8 px from each corner) and at the center the visible element is the element itself.
+  - There is one more case at 1,280 × 720 with the shortcuts off.
+- **Check of the test:** with the previous styles, 9 of the 13 cases fail, including Work's («covered … by SECTION.kiosk»). With the fix, all 13 pass.
+- **Screenshot:** `docs/screenshots/b8-controles-1280x720-facturacion.png`.
 
-**Regla del protocolo actual: sin movimiento antes de «Empezar».**
-- Aceptada por Work. Mientras la tarjeta de la tarea está abierta, el pasajero no se mueve y no actúan V ni F.
-- Las poses anteriores a `participant.task_accepted` quedan en el punto de salida.
-- Rige desde `0.3.0-b8`.
-- **La referencia académica `8a91a40` no cambia.** En `8a91a40` y hasta `0.2.3-rehearsal.1` el pasajero podía caminar detrás de la tarjeta, así que el intento podía empezar desde una posición distinta del punto de salida; desde `0.3.0-b8` siempre empieza en el punto de salida. Los datos de cada versión se interpretan con su regla.
-- Registrada en D-032, en `docs/DATA_DICTIONARY.md` (poses) y en el README.
+**Rule of the current protocol: no movement before «Empezar».**
+- Accepted by Work. While the task card is open, the passenger does not move and neither V nor F has any effect.
+- The poses prior to `participant.task_accepted` stay at the starting point.
+- It applies from `0.3.0-b8` onward.
+- **The academic reference `8a91a40` does not change.** In `8a91a40` and up to `0.2.3-rehearsal.1` the passenger could walk behind the card, so the attempt could start from a position different from the starting point; since `0.3.0-b8` it always starts at the starting point. The data of each version are interpreted with its own rule.
+- Recorded in D-032, in `docs/DATA_DICTIONARY.md` (poses) and in the README.
 
-**Otras decisiones de Work:**
-- Pantallas del robot B sin mapeo tonal: aceptado.
-- VoiceOver: pendiente de comprobación manual de Fabricio antes de la defensa (§4.2).
-- Resultados del ensayo con sus condiciones explícitas: §6.
+**Other decisions by Work:**
+- Robot B screens without tone mapping: accepted.
+- VoiceOver: pending a manual check by Fabricio before the defense (§4.2).
+- Rehearsal results with their conditions made explicit: §6.
 
-**Pruebas de esta ronda** (`90d3769`, árbol limpio): `npm run typecheck` sin errores; `npm test` 200/200; `npm run e2e` **97/97** en una ejecución completa (19,4 min), con las 13 de `layout.spec.ts`. Los JSON de los recorridos por teclado llevan `90d3769` y sus condiciones: fijo / sin colisiones (R1) y adaptativo / colisiones (R3).
+**Tests in this round** (`90d3769`, clean tree): `npm run typecheck` with no errors; `npm test` 200/200; `npm run e2e` **97/97** in one full run (19.4 min), including the 13 from `layout.spec.ts`. The JSONs of the keyboard walkthroughs carry `90d3769` and their conditions: fixed / no collisions (R1) and adaptive / collisions (R3).
 

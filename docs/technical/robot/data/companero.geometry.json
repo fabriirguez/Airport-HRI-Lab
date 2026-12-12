@@ -2,7 +2,7 @@
   "schema": "airport-hri-lab/robot-geometry@1",
   "model": {
     "id": "companero",
-    "name": "Concepto B «Compañero» (versión definitiva)",
+    "name": "Concept B «Compañero» (final version)",
     "commit": "7976663",
     "date": "2026-12-11",
     "files": [
@@ -16,10 +16,10 @@
       "D-033",
       "D-034"
     ],
-    "role": "Robot del simulador final"
+    "role": "Robot of the final simulator"
   },
   "units": "mm (bbox) · m (local transforms, three.js)",
-  "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint centre",
+  "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint center",
   "meshCount": 12,
   "triangles": 4612,
   "envelopeMm": {
@@ -244,7 +244,7 @@
     },
     {
       "name": "bezel",
-      "path": "(sin nombre) / bezel",
+      "path": "(unnamed) / bezel",
       "geometry": "RoundedBoxGeometry",
       "params": {
         "width": 0.31,
@@ -307,7 +307,7 @@
     },
     {
       "name": "frontScreen",
-      "path": "(sin nombre) / frontScreen",
+      "path": "(unnamed) / frontScreen",
       "geometry": "PlaneGeometry",
       "params": {
         "width": 0.28,

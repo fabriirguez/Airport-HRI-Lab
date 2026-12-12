@@ -1,55 +1,55 @@
-# Fase 1 · Bloque 3 — Activación del plano v2 (D-021)
+# Phase 1 · Block 3 — Activation of drawing v2 (D-021)
 
-Fecha: 2026-12-02 · Estado: **entregado para revisión del mapa** (el diseño del robot no cambia, para evaluar el mapa por sí solo).
+Date: 2026-12-02 · Status: **delivered for map review** (the robot design does not change, so the map can be evaluated on its own).
 
-## 1. Qué cambia
-- **Plano activo v2:** `floorplans/t4-p2-checkin.svg`, sustituto de la v1 didáctica. La v1 queda congelada en `docs/floorplans/comparison/t4-p2-checkin-v1.json` para el comparador histórico. Contenido:
-  - Sector de 144 × 57 m con las islas R2–R5 de T-12, con etiquetas propias I1–I4 (14 × 36,5 m, paso de 36 m, pasillos de 22 m).
-  - Una fila de pilares en Y, tal como aparecen dibujados.
-  - Banda de huecos al sur, de 20,5 m, con el puente de la entrada **AC-2** (5 m).
-  - START-1 en la boca de AC-2.
-  - **A** en la cara oeste de R3 (I2), **B** en la cara oeste de R4 (I3) y CK-C en I4 como prueba de extensibilidad.
-  - Punto de información junto a R3 (aproximado, T-02) y control de seguridad como referencia central al fondo.
-  - Escala documental estimada C: rango por ejes de 0,27149 a 0,27536 m/px.
-- **Escenario:** el robot espera en (44, 51,5), a 2,5 m de START-1, mirando al pasajero.
-- **Regenerado desde el mismo SVG:** el JSON (hash `1c6707e1dba8…`, 32 elementos, 3 mostradores), el inventario, el plano 2D y la figura de rutas.
-  - El inventario y el plano 2D toman ahora el título y la descripción del propio SVG.
-  - La leyenda del plano 2D describe los elementos de la v2.
-- **Escena 3D** (procedural, desde el JSON):
-  - La banda de huecos se ve como vacío oscuro con barandillas de vidrio, y el puente de AC-2 como entrada.
-  - El rótulo «Control de seguridad» cuelga al fondo, en el centro.
-  - El rótulo general de facturación se sitúa respecto a START-1, y las franjas de luz pasan sobre la banda de huecos.
-  - La vista isométrica del investigador se ajusta al tamaño del sector.
-  - **El robot no cambia.**
-- **Navegación:** las rutas empiezan en la posición exacta de origen y terminan en el punto exacto de destino, no en el centro de la celda. Antes el robot podía quedarse hasta unos 0,18 m más lejos de su parada; en la v2 la prueba de parada lo detectó (0,258 m frente a 0,25). Los tramos añadidos quedan dentro de las celdas libres de inicio y fin, así que la garantía de holgura no cambia.
+## 1. What changes
+- **Active drawing v2:** `floorplans/t4-p2-checkin.svg`, replacing the didactic v1. The v1 is frozen in `docs/floorplans/comparison/t4-p2-checkin-v1.json` for the historical comparator. Contents:
+  - Sector of 144 × 57 m with islands R2–R5 from T-12, with in-house labels I1–I4 (14 × 36.5 m, 36 m pitch, 22 m aisles).
+  - A single row of Y-shaped pillars, as they appear in the drawing.
+  - Void band to the south, 20.5 m wide, with the bridge of entrance **AC-2** (5 m).
+  - START-1 at the mouth of AC-2.
+  - **A** on the west face of R3 (I2), **B** on the west face of R4 (I3) and CK-C on I4 as an extensibility test.
+  - Information point next to R3 (approximate, T-02) and security checkpoint as a central reference at the back.
+  - Estimated documentary scale C: per-axis range from 0.27149 to 0.27536 m/px.
+- **Scenario:** the robot waits at (44, 51.5), 2.5 m from START-1, facing the passenger.
+- **Regenerated from the same SVG:** the JSON (hash `1c6707e1dba8…`, 32 elements, 3 counters), the inventory, the 2D drawing and the routes figure.
+  - The inventory and the 2D drawing now take the title and description from the SVG itself.
+  - The legend of the 2D drawing describes the elements of v2.
+- **3D scene** (procedural, from the JSON):
+  - The void band is shown as a dark void with glass railings, and the AC-2 bridge as an entrance.
+  - The «Control de seguridad» ("Security checkpoint") sign hangs at the back, in the center.
+  - The general check-in sign is placed relative to START-1, and the light strips pass over the void band.
+  - The researcher's isometric view is adjusted to the size of the sector.
+  - **The robot does not change.**
+- **Navigation:** routes start at the exact origin position and end at the exact destination point, not at the center of the cell. Previously the robot could stop up to about 0.18 m farther from its stop; in v2 the stop test detected it (0.258 m versus 0.25). The added segments stay within the free start and end cells, so the clearance guarantee does not change.
 
-## 2. Rutas finales (A* del simulador; radio 0,275 m + holgura 0,15 m)
-| Destino | Robot (desde su espera) | Pasajero (desde START-1 hasta el centro de la zona) |
+## 2. Final routes (simulator A*; radius 0.275 m + clearance 0.15 m)
+| Destination | Robot (from its waiting position) | Passenger (from START-1 to the center of the zone) |
 |---|---|---|
-| A · cara oeste de R3 | **35,87 m** | 38,37 m |
-| B · cara oeste de R4 | **35,95 m** | 38,43 m |
+| A · west face of R3 | **35.87 m** | 38.37 m |
+| B · west face of R4 | **35.95 m** | 38.43 m |
 
-La diferencia entre A y B es de 0,08 m. Valores en `docs/floorplans/t4-p2-checkin-routes.json`.
+The difference between A and B is 0.08 m. Values in `docs/floorplans/t4-p2-checkin-routes.json`.
 
-## 3. Figuras para la revisión
-| Archivo | Qué muestra |
+## 3. Figures for the review
+| File | What it shows |
 |---|---|
-| `docs/screenshots/b3-view-from-AC-2.png` | **Vista desde el puente de AC-2** hacia el vestíbulo, con el robot esperando |
-| `docs/floorplans/t4-p2-checkin-routes.png` | **Plano con ambas rutas y sus longitudes**, entrada, inicio, destinos, información y control |
-| `docs/floorplans/t4-p2-checkin-plan.png` | Plano 2D con celdas no transitables e inventario visual |
-| `docs/screenshots/b3-passenger-kiosk-choose.png`, `b3-passenger-guiding.png`, `b3-passenger-full-route-at-counter-A.png` | Perspectiva del pasajero en la misión |
-| `docs/screenshots/b3-researcher-robot-arrived.png`, `b3-researcher-session-switch.png`, `b3-researcher-session-closed.png` | Vista del investigador |
-Las capturas del bloque 2 (`b2-*`) se conservan como registro del mapa anterior.
+| `docs/screenshots/b3-view-from-AC-2.png` | **View from the AC-2 bridge** toward the hall, with the robot waiting |
+| `docs/floorplans/t4-p2-checkin-routes.png` | **Drawing with both routes and their lengths**, entrance, start, destinations, information and security checkpoint |
+| `docs/floorplans/t4-p2-checkin-plan.png` | 2D drawing with non-traversable cells and visual inventory |
+| `docs/screenshots/b3-passenger-kiosk-choose.png`, `b3-passenger-guiding.png`, `b3-passenger-full-route-at-counter-A.png` | Passenger's perspective during the mission |
+| `docs/screenshots/b3-researcher-robot-arrived.png`, `b3-researcher-session-switch.png`, `b3-researcher-session-closed.png` | Researcher view |
+The block 2 screenshots (`b2-*`) are kept as a record of the previous map.
 
-## 4. Pruebas repetidas
-| Comando | Resultado |
+## 4. Tests repeated
+| Command | Result |
 |---|---|
-| `npm run typecheck` | sin errores |
-| `npm test` | **66/66**. Las pruebas del compilador, la de rectificación y la de holgura del contorno se adaptaron a la v2; la holgura se comprueba ahora también con contornos poligonales |
-| `npm run e2e` | **9/9** sobre la build de producción: prueba decisiva, recorrido completo con teclado a ×1 y JSON descargado del investigador, sesión única, cierre de ventana con descarga, ventana oculta, observar sin mover, vista del investigador, **vista desde AC-2** y pantalla de lejos |
+| `npm run typecheck` | no errors |
+| `npm test` | **66/66**. The compiler tests, the rectification test and the contour clearance test were adapted to v2; clearance is now also checked with polygonal contours |
+| `npm run e2e` | **9/9** on the production build: decisive test, full keyboard walkthrough at ×1 and JSON downloaded from the researcher, single session, window close with download, hidden window, observe without moving, researcher view, **view from AC-2** and screen from afar |
 
-## 5. Limitaciones
-- Las medidas son estimaciones documentales (C), no cotas oficiales; T-15 sigue pendiente.
-- El sector es un recorte del vestíbulo: los cortes este y oeste se muestran como mamparas translúcidas.
-- Sin medición de rendimiento en el M2 (F1-14); la escena es mayor que en la v1.
-- El robot conserva el arquetipo de la Fase 0, como se pidió.
+## 5. Limitations
+- The measurements are documentary estimates (C), not official dimensions; T-15 is still pending.
+- The sector is a cutout of the hall: the east and west cuts are shown as translucent partitions.
+- No performance measurement on the M2 (F1-14); the scene is larger than in v1.
+- The robot keeps the Phase 0 archetype, as requested.

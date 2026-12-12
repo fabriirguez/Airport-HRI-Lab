@@ -1,5 +1,5 @@
-// B3 · Geometry-only GLB exports in Node (deterministic, reproducibility class 'geometric'): every modelled part visible,
-// materials with their base colours, no canvas textures (they need a browser: see browser.ts).
+// B3 · Geometry-only GLB exports in Node (deterministic, reproducibility class 'geometric'): every modeled part visible,
+// materials with their base colors, no canvas textures (they need a browser: see browser.ts).
 // Usage: node --no-warnings tools/docs/robot/export-glb.ts
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
@@ -27,9 +27,9 @@ for (const [id, file] of OUT) {
   const path = `${MODELS_DIR}/${file}`;
   writeFileSync(abs(path), Buffer.from(glb as ArrayBuffer));
   record(path, {
-    format: 'glb', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/robot/export-glb.ts', units: 'm', axes: 'glTF 2.0: +Y up, +Z forward (front of the robot), metres', variant: `${id} · todas las piezas visibles · sin texturas`,
+    format: 'glb', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/robot/export-glb.ts', units: 'm', axes: 'glTF 2.0: +Y up, +Z forward (front of the robot), meters', variant: `${id} · all parts visible · no textures`,
     sources: id === 'provisional' ? [{ path: 'src/scene/robot/buildRobot.ts', ref: '8a91a40' }, { path: 'src/data/robot/robot-params.json', ref: '8a91a40' }, 'tools/docs/robot/export-glb.ts'] : [...modelInfo(id).files, 'tools/docs/robot/export-glb.ts'],
-    limitations: ['Sin texturas canvas (pantallas, rótulo y banderín con su color base): ver las variantes por estado exportadas en el navegador.', ...(id === 'provisional' ? ['La textura de pantalla de 8a91a40 se dibujaba en el componente React Actors.tsx y no forma parte del constructor: no se exporta.'] : [])],
+    limitations: ['No canvas textures (screens, label and pennant in their base color): see the per-state variants exported in the browser.', ...(id === 'provisional' ? ['The 8a91a40 screen texture was drawn in the React component Actors.tsx and is not part of the builder: it is not exported.'] : [])],
   });
   console.log(`${path} · ${(glb as ArrayBuffer).byteLength} bytes`);
 }

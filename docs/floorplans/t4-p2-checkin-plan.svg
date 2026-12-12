@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1998" height="1070" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="20" y="16" font-size="15" font-weight="700">Airport HRI Lab · Sector de facturación T4-P2 · plano activo v2 (D-021) · elaboración propia · t4-p2-checkin v2</text>
-<text x="20" y="32" fill="#555">Prototipo académico · escenario hipotético · Islas R2–R5 de T-12 p. 14 con etiquetas propias I1–I4 · escala documental estimada C: rango por ejes 0,27149–0,27536 m/px (T-14 sobre T-12; contraste T-13; T-15 pendiente) · entrada AC-2 · A en la cara oeste de R3 (I2), B en la cara oeste de R4 (I3) · hash 1c6707e1dba8…</text>
+<text x="20" y="16" font-size="15" font-weight="700">Airport HRI Lab · T4-P2 check-in sector · active floor plan v2 (D-021) · own drawing · t4-p2-checkin v2</text>
+<text x="20" y="32" fill="#555">Academic prototype · hypothetical scenario · Islands R2–R5 of T-12 p. 14 with own labels I1–I4 · estimated documentary scale C: range by centerlines 0.27149–0.27536 m/px (T-14 on T-12; cross-check T-13; T-15 pending) · entrance AC-2 · A on the west face of R3 (I2), B on the west face of R4 (I3) · hash 1c6707e1dba8…</text>
 <g transform="translate(20,44)">
 <g fill="#f4b6b6" opacity="0.55">
 <rect x="0.0" y="0.0" width="1728.0" height="3.0"/>
@@ -1317,10 +1317,10 @@
 <text x="567" y="184" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#222">CK-A</text>
 <text x="999" y="532" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#222">CK-B</text>
 <text x="1431" y="316" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#222">CK-C</text>
-<text x="216" y="351" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="400" fill="#222">I1 (física)</text>
-<text x="648" y="351" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="400" fill="#222">I2 (física)</text>
-<text x="1080" y="351" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="400" fill="#222">I3 (física)</text>
-<text x="1512" y="351" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="400" fill="#222">I4 (física)</text>
+<text x="216" y="351" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="400" fill="#222">I1 (physical)</text>
+<text x="648" y="351" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="400" fill="#222">I2 (physical)</text>
+<text x="1080" y="351" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="400" fill="#222">I3 (physical)</text>
+<text x="1512" y="351" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="400" fill="#222">I4 (physical)</text>
 <text x="780" y="480" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="400" fill="#222">POI-INFO-1</text>
 <text x="1680" y="18" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="400" fill="#222">POI-SECURITY-1</text>
 <text x="528" y="648" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#222">START-1</text>
@@ -1338,39 +1338,39 @@
 <circle cx="529.5" cy="649.5" r="2" fill="#e53935"/>
 <circle cx="517.5" cy="193.5" r="2" fill="#e53935"/>
 <circle cx="516" cy="192" r="2" fill="#e53935"/>
-<text x="552" y="626.4000000000001" text-anchor="start" font-size="10" font-weight="700" fill="#e53935">ruta START-1 → CK-A: 38.4 m, 4 vértices</text>
+<text x="552" y="626.4000000000001" text-anchor="start" font-size="10" font-weight="700" fill="#e53935">route START-1 → CK-A: 38.4 m, 4 vertices</text>
 <line x1="24" y1="945.5999999999999" x2="144" y2="945.5999999999999" stroke="#000" stroke-width="2"/><text x="84" y="938.4000000000001" text-anchor="middle" font-size="10">10 m</text>
-<text x="864" y="974" text-anchor="middle" fill="#555">▼ banda de huecos y vial (sur) · entrada por AC-2</text>
-<text x="864" y="-6" text-anchor="middle" fill="#555">▲ control de seguridad: referencia central al fondo (norte)</text>
+<text x="864" y="974" text-anchor="middle" fill="#555">▼ void band and roadway (south) · entrance via AC-2</text>
+<text x="864" y="-6" text-anchor="middle" fill="#555">▲ security checkpoint: central reference at the back (north)</text>
 </g>
-<g transform="translate(1768,44)"><text font-weight="700" font-size="12">Leyenda</text>
+<g transform="translate(1768,44)"><text font-weight="700" font-size="12">Legend</text>
 <rect x="0" y="14" width="14" height="14" fill="#1d6fb8" stroke="none"/>
-<text x="20" y="21" font-size="9.5">Trazo azul continuo: posición</text><text x="20" y="32" font-size="9.5">relativa documentada (T-12/T-02)</text>
+<text x="20" y="21" font-size="9.5">Solid blue stroke: documented</text><text x="20" y="32" font-size="9.5">relative position (T-12/T-02)</text>
 <rect x="0" y="44" width="14" height="14" fill="#7a4fb3" stroke="none"/>
-<text x="20" y="51" font-size="9.5">Trazo violeta: posición</text><text x="20" y="62" font-size="9.5">documentada, cotas supuestas (mixed)</text>
+<text x="20" y="51" font-size="9.5">Violet stroke: documented</text><text x="20" y="62" font-size="9.5">position, assumed dimensions (mixed)</text>
 <rect x="0" y="74" width="14" height="14" fill="#d9822b" stroke="none"/>
-<text x="20" y="81" font-size="9.5">Trazo naranja discontinuo:</text><text x="20" y="92" font-size="9.5">ubicación y cota didácticas</text>
+<text x="20" y="81" font-size="9.5">Dashed orange stroke: didactic</text><text x="20" y="92" font-size="9.5">location and dimension</text>
 <rect x="0" y="104" width="14" height="14" fill="#c9d2dc" stroke="#333"/>
-<text x="20" y="111" font-size="9.5">Isla de facturación (geometría</text><text x="20" y="122" font-size="9.5">física, bloquea)</text>
+<text x="20" y="111" font-size="9.5">Check-in island (physical</text><text x="20" y="122" font-size="9.5">geometry, blocks)</text>
 <rect x="0" y="134" width="14" height="14" fill="#2f6fdb" stroke="#333"/>
-<text x="20" y="141" font-size="9.5">Mostrador con ID del simulador</text><text x="20" y="152" font-size="9.5"></text>
+<text x="20" y="141" font-size="9.5">Counter with simulator ID</text><text x="20" y="152" font-size="9.5"></text>
 <rect x="0" y="164" width="14" height="14" fill="#2f6fdb" stroke="none"/>
-<text x="20" y="171" font-size="9.5">Marco azul: destino seleccionable</text><text x="20" y="182" font-size="9.5">(CK-A, CK-B)</text>
+<text x="20" y="171" font-size="9.5">Blue frame: selectable destination</text><text x="20" y="182" font-size="9.5">(CK-A, CK-B)</text>
 <rect x="0" y="194" width="14" height="14" fill="#888" stroke="none"/>
-<text x="20" y="201" font-size="9.5">Marco gris discontinuo: mostrador</text><text x="20" y="212" font-size="9.5">físico no seleccionable (CK-C)</text>
+<text x="20" y="201" font-size="9.5">Dashed gray frame: non-selectable</text><text x="20" y="212" font-size="9.5">physical counter (CK-C)</text>
 <rect x="0" y="224" width="14" height="14" fill="#f2c14e" stroke="#333"/>
-<text x="20" y="231" font-size="9.5">Pilar en Y (dibujado en T-12, cada</text><text x="20" y="242" font-size="9.5">36 m)</text>
+<text x="20" y="231" font-size="9.5">Y-shaped pillar (drawn in T-12,</text><text x="20" y="242" font-size="9.5">every 36 m)</text>
 <rect x="0" y="254" width="14" height="14" fill="#9ec9e2" stroke="#333"/>
-<text x="20" y="261" font-size="9.5">Muro sur acristalado del vestíbulo</text><text x="20" y="272" font-size="9.5"></text>
+<text x="20" y="261" font-size="9.5">Glazed south wall of the hall</text><text x="20" y="272" font-size="9.5"></text>
 <rect x="0" y="284" width="14" height="14" fill="#5b6470" stroke="#333"/>
-<text x="20" y="291" font-size="9.5">Muro norte / cortes de la sección</text><text x="20" y="302" font-size="9.5"></text>
+<text x="20" y="291" font-size="9.5">North wall / section cut edges</text><text x="20" y="302" font-size="9.5"></text>
 <rect x="0" y="314" width="14" height="14" fill="#e0b0b0" stroke="#333"/>
-<text x="20" y="321" font-size="9.5">Banda de huecos (no transitable)</text><text x="20" y="332" font-size="9.5"></text>
+<text x="20" y="321" font-size="9.5">Void band (not traversable)</text><text x="20" y="332" font-size="9.5"></text>
 <rect x="0" y="344" width="14" height="14" fill="#f4b6b6" stroke="none"/>
-<text x="20" y="351" font-size="9.5">No transitable: inflado 0.60 m</text><text x="20" y="362" font-size="9.5">(radio, holgura y margen de celda)</text>
+<text x="20" y="351" font-size="9.5">Not traversable: inflation 0.60 m</text><text x="20" y="362" font-size="9.5">(radius, clearance and cell margin)</text>
 <rect x="0" y="374" width="14" height="14" fill="rgba(76,175,80,0.5)" stroke="#4caf50"/>
-<text x="20" y="381" font-size="9.5">Zona de espera del pasajero (r 1,5</text><text x="20" y="392" font-size="9.5">m, supuesto)</text>
+<text x="20" y="381" font-size="9.5">Passenger wait zone (r 1.5 m,</text><text x="20" y="392" font-size="9.5">assumption)</text>
 <rect x="0" y="404" width="14" height="14" fill="#e53935" stroke="none"/>
-<text x="20" y="411" font-size="9.5">Parada del robot y ruta A*</text><text x="20" y="422" font-size="9.5">suavizada</text>
-<text x="0" y="444" font-size="9" fill="#555">Grid 576 × 320 celdas de 0.25 m</text>
+<text x="20" y="411" font-size="9.5">Robot stop and smoothed A* route</text><text x="20" y="422" font-size="9.5"></text>
+<text x="0" y="444" font-size="9" fill="#555">Grid 576 × 320 cells of 0.25 m</text>
 </g></svg>

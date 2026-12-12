@@ -1,20 +1,20 @@
-%% ARQ-05 · Máquina de estados del robot (MissionSim, ROBOT_STATES). Aristas observadas al ejecutar la misión real con los botones
-%% del panel (tools/docs/diagrams/explore-mission.ts) y comprobadas contra este archivo por verify-architecture.ts.
-%% «automática» = la hace el motor en step(), sin acción de nadie; el resto, una acción de la interfaz (panel, moderador u operador).
+%% ARQ-05 · Robot state machine (MissionSim, ROBOT_STATES). Edges observed by running the real mission with the buttons
+%% of the panel (tools/docs/diagrams/explore-mission.ts) and checked against this file by verify-architecture.ts.
+%% «automatic» = done by the engine in step(), without anyone's action; the rest, an action of the interface (panel, moderator or operator).
 stateDiagram-v2
   direction TB
   [*] --> idle : MissionSim() · system.session_created
-  idle --> interact : openDestinations() «Pedir ayuda» · C09 wizardRespond()
-  interact --> guide : requestGuide() «Guíame» · robot.guide_started
-  guide --> paused : stopRobot() «Detener»
-  paused --> guide : resumeRobot() «Reanudar» · requestGuide() tras «Cambiar destino»
-  guide --> waiting_passenger : automática · step() · robot.follow_lost
-  waiting_passenger --> guide : resumeRobot() «Reanudar» · robot.follow_resumed · requestGuide() tras «Cambiar destino»
-  guide --> blocked : automática · step() · robot.blocked
-  blocked --> guide : automática · step() · robot.unblocked
+  idle --> interact : openDestinations() «Pedir ayuda» (Ask for help) · C09 wizardRespond()
+  interact --> guide : requestGuide() «Guíame» (Guide me) · robot.guide_started
+  guide --> paused : stopRobot() «Detener» (Stop)
+  paused --> guide : resumeRobot() «Reanudar» (Resume) · requestGuide() after «Cambiar destino» (Change destination)
+  guide --> waiting_passenger : automatic · step() · robot.follow_lost
+  waiting_passenger --> guide : resumeRobot() «Reanudar» · robot.follow_resumed · requestGuide() after «Cambiar destino»
+  guide --> blocked : automatic · step() · robot.blocked
+  blocked --> guide : automatic · step() · robot.unblocked
   blocked --> paused : stopRobot() «Detener» · robot.unblocked
-  guide --> arrived : automática · step() · robot.arrived
-  arrived --> guide : requestGuide() tras «Elegir otro mostrador»
-  note right of waiting_passenger : Solo con seguimiento adaptativo. «Reanudar» aparece tras robot.follow_recovered (3 m durante 1 s)
-  note right of blocked : Solo con colisiones activadas. Se reanuda sola cuando el paso queda libre. Sin replanificación
-  note left of idle : resetAttempt() devuelve cualquier estado a idle sin robot.state_changed
+  guide --> arrived : automatic · step() · robot.arrived
+  arrived --> guide : requestGuide() after «Elegir otro mostrador» (Choose another counter)
+  note right of waiting_passenger : Adaptive following only. «Reanudar» appears after robot.follow_recovered (3 m for 1 s)
+  note right of blocked : Collisions on only. It resumes by itself when the way is clear. No replanning
+  note left of idle : resetAttempt() returns any state to idle without robot.state_changed

@@ -1,10 +1,10 @@
 {
   "schema": "airport-hri-lab/docs-release@1",
   "tag": "docs-t4-models-c1",
-  "title": "Airport HRI Lab · modelos pesados de la T4 (documentación de ingeniería, fase C, versión 1)",
-  "visibility": "release del repositorio privado (sin Git LFS); no distribuir",
+  "title": "Airport HRI Lab · heavy T4 models (engineering documentation, phase C, version 1)",
+  "visibility": "release of the private repository (no Git LFS); do not distribute",
   "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-  "download": "gh release download docs-t4-models-c1 --dir tools/docs/.cache/release  (o: node --no-warnings tools/docs/t4/release.ts --download)",
+  "download": "gh release download docs-t4-models-c1 --dir tools/docs/.cache/release  (or: node --no-warnings tools/docs/t4/release.ts --download)",
   "assets": [
     {
       "asset": "terminal_ab_textured.glb",

@@ -2,7 +2,7 @@
   "schema": "airport-hri-lab/robot-geometry@1",
   "model": {
     "id": "proto",
-    "name": "Prototipo de la fase 0 (arquetipo paramétrico)",
+    "name": "Phase 0 prototype (parametric archetype)",
     "commit": "831048e",
     "date": "2026-12-01",
     "files": [
@@ -13,10 +13,10 @@
       "D-005",
       "D-011"
     ],
-    "role": "Estudio inicial de forma; exportado a GLB en Node"
+    "role": "Initial form study; exported to GLB in Node"
   },
   "units": "mm (bbox) · m (local transforms, three.js)",
-  "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint centre",
+  "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint center",
   "meshCount": 9,
   "triangles": 3068,
   "envelopeMm": {

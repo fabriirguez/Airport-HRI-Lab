@@ -28,9 +28,9 @@ export async function view(id: ModelId, v: ViewDef, opts: { offsets?: Record<str
   return cache.get(k)!;
 }
 
-export function meta(id: string, title: string, titleEn: string, no: number, o: Partial<SheetMeta> & { scale: string }): SheetMeta {
+export function meta(id: string, title: string, no: number, o: Partial<SheetMeta> & { scale: string }): SheetMeta {
   return {
-    id, title, titleEn, revision: REVISION, revisionDate: REVISION_DATE, units: 'mm', projection: 'first-angle',
+    id, title, revision: REVISION, revisionDate: REVISION_DATE, units: 'mm', projection: 'first-angle',
     sourceGeometry: ['src/scene/robot/concepts/conceptB.ts (buildConceptB)'], sourceCommit: sourceCommit().slice(0, 7),
     script: 'tools/docs/robot/sheets.ts', sheetNo: no, sheetCount: SHEET_COUNT, ...o,
   };
@@ -44,9 +44,9 @@ export async function writeSheet(m: SheetMeta, content: string, sources: string[
   writeFileSync(abs(`${base}.svg`), sheet(m, content));
   const r = await exportSheet(`${base}.svg`);
   const common = { command: 'node --no-warnings tools/docs/robot/sheets.ts', sources: [...sources, 'tools/docs/robot/sheets.ts', 'tools/docs/lib/hlr.ts', 'tools/docs/sheet/sheet.ts', 'tools/docs/sheet/draw.ts'], units: m.units, axes: 'three.js: +Y up, +Z forward (robot frame)', params: { scale: m.scale, projection: m.projection, ...params } };
-  record(`${base}.svg`, { ...common, format: 'svg', reproducibility: content.includes('<image') ? 'visual' : 'geometric', ...(content.includes('<image') ? { limitations: ['Incrusta imágenes rasterizadas (renders o texturas): reproducibilidad visual; las líneas vectoriales son geométricas.'] } : {}) });
-  record(r.pdf, { ...common, format: 'pdf', reproducibility: 'visual', limitations: ['PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no.'] });
-  record(r.png, { ...common, format: 'png', reproducibility: 'visual', limitations: ['Vista previa; no sustituye al SVG/PDF.'] });
+  record(`${base}.svg`, { ...common, format: 'svg', reproducibility: content.includes('<image') ? 'visual' : 'geometric', ...(content.includes('<image') ? { limitations: ['Embeds raster images (renders or textures): visual reproducibility; the vector lines are geometric.'] } : {}) });
+  record(r.pdf, { ...common, format: 'pdf', reproducibility: 'visual', limitations: ['PDF with embedded system fonts: the binary varies between machines; the vector geometry does not.'] });
+  record(r.png, { ...common, format: 'png', reproducibility: 'visual', limitations: ['Preview; does not replace the SVG/PDF.'] });
   console.log(`${rel(`${base}.svg`)} · MediaBox ${JSON.stringify(r.mediaBox)}`);
   return base;
 }

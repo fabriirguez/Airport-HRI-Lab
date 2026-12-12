@@ -1,0 +1,68 @@
+// E · Mechanical fidelity check of the English translation of each Markdown document against its Spanish original
+// (docs/history/es/<path>). A faithful translation keeps the STRUCTURE and every verifiable token:
+//   hard  — same number of headings per level, of table rows, of fenced code blocks and of list items; the same link
+//           targets (path part; anchors are remapped separately by remap-anchors.ts), the same image targets, the same
+//           inline code spans (identifiers, commands, UI strings in backticks are never translated);
+//   soft  — the same numbers (decimal comma normalised to a point; thousands separators removed), reported for review;
+//   residue — Spanish function words left in prose (outside code, links, quotes «…» and parenthesised UI glosses).
+// Usage: node --no-warnings tools/docs/i18n/check-translation.ts [file.md ...]   (default: every preserved original)
+import { existsSync, readFileSync } from 'node:fs';
+import { abs } from '../lib/env.ts';
+import { HISTORY, spanishSources } from './preserve-es.ts';
+
+const strip = (t: string) => t.replace(/```[\s\S]*?```/g, '');
+const count = (t: string, re: RegExp) => (strip(t).match(re) ?? []).length;
+const headings = (t: string) => [1, 2, 3, 4, 5, 6].map((n) => count(t, new RegExp(`^${'#'.repeat(n)}\\s`, 'gm')));
+const links = (t: string) => [...strip(t).matchAll(/(?<!!)\[[^\]]*\]\(([^)\s]+)\)/g)].map((m) => m[1]!.split('#')[0]!).filter(Boolean).sort();
+const images = (t: string) => [...t.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)|<img[^>]+src="([^"]+)"/g)].map((m) => (m[1] ?? m[2])!).sort();
+const spans = (t: string) => [...strip(t).matchAll(/`([^`\n]+)`/g)].map((m) => m[1]!).sort();
+/** numbers as values, per language: es «0,5» / «94 308» / «94.308» and en «0.5» / «94,308» all become 0.5 / 94308 */
+const numbers = (t: string, lang: 'es' | 'en') => {
+  let x = strip(t).replace(/`[^`\n]*`/g, '').replace(/\]\([^)]*\)/g, ']');
+  const thousands = lang === 'es' ? /(\d)[\u00a0\u202f .](\d{3})(?!\d)/g : /(\d),(\d{3})(?!\d)/g;
+  for (let i = 0; i < 3; i++) x = x.replace(thousands, '$1$2');
+  if (lang === 'es') x = x.replace(/(\d),(\d)/g, '$1.$2');
+  return [...x.matchAll(/\d+(?:\.\d+)?/g)].map((m) => m[0]);
+};
+const SPANISH = /\b(el|los|las|del|para|con|una|que|por|está|son|también|según|cuando|sobre|desde|hasta|como|pero|sin|entre|cada|esta|este|estos|estas|puede|tiene|hay|más)\b/gi;
+const residue = (t: string) => (strip(t).replace(/`[^`\n]*`/g, '').replace(/«[^»]*»/g, '').replace(/\]\([^)]*\)/g, ']').replace(/<[^>]+>/g, '').match(SPANISH) ?? []).length;
+/** Deliberate differences from a one-to-one translation, each with its reason (reported in DOCS_PHASE_E_REPORT.md). A file
+ *  marked `rewritten` is a new document of phase E (its Spanish original is kept in docs/history/es/), not a translation. */
+export const EXCEPTIONS: Record<string, { inlineCode?: string[]; residue?: number; rewritten?: true; appendedFrom?: string; reason: string }> = {
+  'docs/technical/validation/README.md': { appendedFrom: '## Phase E (README)', reason: 'the outputs of phase E are listed in a section appended after the translation' },
+  'DECISIONS.md': { appendedFrom: '## D-035', reason: 'D-035 (repository language) is a new decision of phase E, appended after the translation' },
+  'CLAUDE.md': { inlineCode: ['+README.es.md', '+docs/STATE_CATALOGUE.md', '+docs/history/es/'], reason: 'the convention line now records the language change (D-035): new content, not translation' },
+  'docs/ARCHITECTURE.md': { inlineCode: ['−tipo', '−valor', '+type', '+value'], reason: 'the ARQ-02 edge labels the text quotes are English since D-035' },
+  'docs/academic/Registro_de_fuentes_export.md': { residue: 5, reason: 'titles of works (F02, F03) and the team descriptions of the Korean items (R01, R04) are kept verbatim as reference strings' },
+  'docs/technical/robot/STATES.md': { residue: 8, reason: 'the screen texts and labels are the Spanish UI strings read from the simulator (src/)' },
+  'README.md': { rewritten: true, reason: 'new English README of phase E; the Spanish entry point is README.es.md' },
+  'docs/technical/results/README.md': { rewritten: true, reason: 'the phase A placeholder «pending: phase E», completed in phase E as the citable summary of results' },
+  'docs/assets/readme/README.md': { rewritten: true, reason: 'rewritten in phase E as the description of the README assets' },
+};
+const multiset = (a: string[], b: string[]) => { const m = new Map<string, number>(); for (const x of a) m.set(x, (m.get(x) ?? 0) + 1); for (const x of b) m.set(x, (m.get(x) ?? 0) - 1); return [...m].filter(([, n]) => n !== 0).map(([k, n]) => `${n > 0 ? '−' : '+'}${k}`); };
+
+export interface Fidelity { file: string; hard: string[]; numbers: string[]; residue: number; words: { es: number; en: number } }
+export function checkFile(f: string): Fidelity {
+  const cut = EXCEPTIONS[f]?.appendedFrom, full = readFileSync(abs(f), 'utf8');
+  const es = readFileSync(abs(`${HISTORY}/${f}`), 'utf8'), en = cut && full.includes(`\n${cut}`) ? full.slice(0, full.indexOf(`\n${cut}`) + 1) : full, hard: string[] = [];
+  const he = headings(es), hn = headings(en); if (he.join() !== hn.join()) hard.push(`headings per level ${he.join('/')} → ${hn.join('/')}`);
+  for (const [name, re] of [['table rows', /^\|.*\|\s*$/gm], ['list items', /^\s*(?:[-*]|\d+\.)\s/gm]] as const) { const a = count(es, re), b = count(en, re); if (a !== b) hard.push(`${name} ${a} → ${b}`); }
+  const ce = (es.match(/^```/gm) ?? []).length, cn = (en.match(/^```/gm) ?? []).length; if (ce !== cn) hard.push(`code blocks ${ce / 2} → ${cn / 2}`);
+  const dl = multiset(links(es), links(en)); if (dl.length) hard.push(`links: ${dl.slice(0, 6).join(' ')}`);
+  const di = multiset(images(es), images(en)); if (di.length) hard.push(`images: ${di.slice(0, 6).join(' ')}`);
+  const allowed = new Set(EXCEPTIONS[f]?.inlineCode ?? []);
+  const ds = multiset(spans(es), spans(en)).filter((d) => !allowed.has(d)); if (ds.length) hard.push(`inline code: ${ds.slice(0, 6).join(' ')}`);
+  return { file: f, hard, numbers: multiset(numbers(es, 'es'), numbers(en, 'en')).slice(0, 12), residue: residue(en), words: { es: es.split(/\s+/).length, en: en.split(/\s+/).length } };
+}
+if (process.argv[1]?.endsWith('check-translation.ts')) {
+  const files = process.argv.slice(2).length ? process.argv.slice(2) : spanishSources().filter((f) => existsSync(abs(`${HISTORY}/${f}`)));
+  let bad = 0;
+  for (const f of files) {
+    if (EXCEPTIONS[f]?.rewritten) { console.log(`SKIP  ${f} · ${EXCEPTIONS[f]!.reason}`); continue; }
+    const r = checkFile(f), ok = r.hard.length === 0 && r.residue <= (EXCEPTIONS[f]?.residue ?? 3);
+    if (!ok) bad++;
+    console.log(`${ok ? 'OK   ' : 'FAIL '} ${f} · words ${r.words.es} → ${r.words.en} · Spanish residue ${r.residue}${r.hard.length ? ` · ${r.hard.join(' · ')}` : ''}${r.numbers.length ? ` · numbers to review: ${r.numbers.join(' ')}` : ''}`);
+  }
+  console.log(`${files.length - bad}/${files.length} without structural failures`);
+  if (bad) process.exitCode = 1;
+}

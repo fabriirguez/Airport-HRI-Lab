@@ -1,40 +1,40 @@
-%% ARQ-13 · Correspondencia de los casos C01–C10 con la implementación de 7976663 (estado al cierre de docs/TRACEABILITY.md §5).
-%% «no en 8a91a40, desde el bloque N»: la vista no existe en 8a91a40 (versión de las capturas de la memoria) y se añadió en el bloque N,
-%% antes de la versión final 7976663 (comprobado con git por verify-architecture.ts).
+%% ARQ-13 · Correspondence of cases C01–C10 with the implementation of 7976663 (status at closure in docs/TRACEABILITY.md §5).
+%% «not in 8a91a40, since block N»: the view does not exist in 8a91a40 (the version of the screenshots of the academic report) and was added in block N,
+%% before the final version 7976663 (checked with git by verify-architecture.ts).
 flowchart LR
-  subgraph CASOS["Casos de la Parte 2"]
+  subgraph CASES["Cases of Part 2"]
     direction TB
-    C01["C01 · Evaluación heurística"]
-    C02["C02 · Recorrido cognitivo"]
-    C03["C03 · Inspección de estándares"]
-    C04["C04 · Entrevista"]
-    C05["C05 · Cuestionarios SUS"]
-    C06["C06 · Rendimiento"]
-    C07["C07 · Pensamiento en voz alta"]
-    C08["C08 · Co-descubrimiento"]
-    C09["C09 · Mago de Oz"]
-    C10["C10 · Test retrospectivo"]
+    C01["C01 · Heuristic evaluation"]
+    C02["C02 · Cognitive walkthrough"]
+    C03["C03 · Standards inspection"]
+    C04["C04 · Interview"]
+    C05["C05 · SUS questionnaires"]
+    C06["C06 · Performance"]
+    C07["C07 · Think-aloud"]
+    C08["C08 · Co-discovery"]
+    C09["C09 · Wizard of Oz"]
+    C10["C10 · Retrospective test"]
   end
-  subgraph IMPL["Implementación"]
+  subgraph IMPL["Implementation"]
     direction TB
-    INS["InspectApp + stateCatalogue<br/>32 estados · ?view=inspect"]
-    KIO["Panel del pasajero · kioskModel<br/>Pedir ayuda, elegir, confirmar, Guíame"]
-    ACC["Teclado, foco, role=status<br/>atajos de una tecla desactivables"]
-    RES["ResearcherApp<br/>sesión, participante, condiciones, exportación"]
-    MET["summarize() · métricas por intento<br/>tiempo, errores, ayudas, desenlace"]
-    OPE["OperatorApp + guion c09-v2<br/>?view=operator"]
+    INS["InspectApp + stateCatalogue<br/>32 states · ?view=inspect"]
+    KIO["Passenger panel · kioskModel<br/>«Pedir ayuda» (Ask for help), choose, confirm, «Guíame» (Guide me)"]
+    ACC["Keyboard, focus, role=status<br/>single-key shortcuts that can be turned off"]
+    RES["ResearcherApp<br/>session, participant, conditions, export"]
+    MET["summarize() · per-attempt metrics<br/>time, errors, help marks, outcome"]
+    OPE["OperatorApp + script c09-v2<br/>?view=operator"]
     REP["ReplayApp + SessionReplay<br/>?view=replay"]
-    FUE["Fuera del simulador<br/>cuestionarios, entrevista, conversación"]
+    FUE["Outside the simulator<br/>questionnaires, interview, conversation"]
   end
-  C01 -->|"Implementado · no en 8a91a40, desde el bloque 8"| INS
-  C02 -->|"Implementado"| KIO
-  C03 -->|"Implementado · revisión de accesibilidad acotada"| ACC
-  C04 -->|"Fuera del simulador · aporta el registro"| RES
-  C05 -->|"Fuera del simulador · identificadores para asociarlo"| RES
-  C06 -->|"Implementado"| MET
-  C06 -->|"latencias y equivocaciones del operador"| OPE
-  C07 -->|"Parcial · sin condición táctil ni notas con marca temporal"| KIO
-  C08 -->|"Sin funciones específicas para parejas"| FUE
-  C09 -->|"Implementado · no en 8a91a40, desde el bloque 9"| OPE
-  C10 -->|"Implementado · no en 8a91a40, desde el bloque 10"| REP
+  C01 -->|"Implemented · not in 8a91a40, since block 8"| INS
+  C02 -->|"Implemented"| KIO
+  C03 -->|"Implemented · bounded accessibility review"| ACC
+  C04 -->|"Outside the simulator · provides the log"| RES
+  C05 -->|"Outside the simulator · identifiers to link it"| RES
+  C06 -->|"Implemented"| MET
+  C06 -->|"latencies and mistakes of the operator"| OPE
+  C07 -->|"Partial · no touch condition and no time-stamped notes"| KIO
+  C08 -->|"No specific functions for pairs"| FUE
+  C09 -->|"Implemented · not in 8a91a40, since block 9"| OPE
+  C10 -->|"Implemented · not in 8a91a40, since block 10"| REP
   C04 & C05 -.-> FUE

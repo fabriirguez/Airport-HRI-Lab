@@ -1,23 +1,23 @@
-# Informe de Fase N — <título>
+# Phase N report — <title>
 
-Fecha: AAAA-MM-DD · Estado: en revisión
+Date: YYYY-MM-DD · Status: under review
 
-## 1. Objetivos y criterios de aceptación
-| ID | Criterio | Resultado (cumplido / parcial / no) | Evidencia |
+## 1. Objectives and acceptance criteria
+| ID | Criterion | Result (met / partial / not met) | Evidence |
 |---|---|---|---|
 
-## 2. Cambios realizados
-Lista de archivos/módulos creados o modificados y su propósito.
+## 2. Changes made
+List of files/modules created or modified and their purpose.
 
-## 3. Pruebas y verificaciones ejecutadas
-Comandos ejecutados y salida resumida. Indicar qué no se pudo verificar y por qué.
+## 3. Tests and checks executed
+Commands executed and summarized output. State what could not be verified and why.
 
-## 4. Decisiones adoptadas
-IDs de `DECISIONS.md` añadidos o cambiados en la fase.
+## 4. Decisions adopted
+IDs from `DECISIONS.md` added or changed in the phase.
 
-## 5. Fuentes añadidas
-IDs de `SOURCE_REGISTER.md`.
+## 5. Sources added
+IDs from `SOURCE_REGISTER.md`.
 
-## 6. Limitaciones y riesgos
-## 7. Preguntas abiertas para el equipo de investigación
-## 8. Propuesta para la siguiente fase
+## 6. Limitations and risks
+## 7. Open questions for the research team
+## 8. Proposal for the next phase

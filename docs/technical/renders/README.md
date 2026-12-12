@@ -1,9 +1,9 @@
 # Renders
 
-Ninguno altera la forma ni las dimensiones del modelo. Su reproducibilidad es visual: pueden variar entre equipos (ver [../TOOLS.md](../TOOLS.md) §4).
+None of them alters the shape or the dimensions of the model. Their reproducibility is visual: they may vary between machines (see [../TOOLS.md](../TOOLS.md) §4).
 
-| Carpeta | Motor | Uso |
+| Folder | Engine | Use |
 |---|---|---|
-| [webgl/](webgl/) | three.js con los ajustes de la aplicación. Robot: ACES, sRGB, luces y cámaras de `RobotConceptsApp.tsx`. Terminal (`t4_*`): componente `<Terminal>` real con la cámara del pasajero (ojo a 1,60 m, fov 70°) y una vista oblicua con y sin cubierta | Fieles al simulador |
-| [cycles/](cycles/) | Blender 5.3.1 Cycles (CPU, eliminación de ruido) sobre los GLB exportados: robot a 128 muestras; terminal (`t4_*`) a 64 muestras, con las mismas cámaras que WebGL | Presentación |
-| [app/](app/) | Capturas de la aplicación real compilada desde `src/` idéntico a `7976663`: ficha del robot (`?view=robot-concepts&board=B`) y vista del pasajero tras «Empezar» en A/B y facturación (`app_passenger_*`) | Evidencia de correspondencia |
+| [webgl/](webgl/) | three.js with the application settings. Robot: ACES, sRGB, lights and cameras from `RobotConceptsApp.tsx`. Terminal (`t4_*`): actual `<Terminal>` component with the passenger camera (eye at 1.60 m, fov 70°) and an oblique view with and without the roof | Faithful to the simulator |
+| [cycles/](cycles/) | Blender 5.3.1 Cycles (CPU, denoising) on the exported GLBs: robot at 128 samples; terminal (`t4_*`) at 64 samples, with the same cameras as WebGL | Presentation |
+| [app/](app/) | Screenshots of the actual application built from `src/` identical to `7976663`: robot board (`?view=robot-concepts&board=B`) and passenger view after «Empezar» ("Start") in A/B and check-in (`app_passenger_*`) | Evidence of correspondence |

@@ -26,8 +26,8 @@ const now = await validateGlbBytes(corrupted);
 const good = await validateGlbBytes(bytes);
 const ok = former.issues.truncated === true && formerRejected && now.errors > 0 && good.errors === 0 && good.warnings === 0;
 const result = {
-  test: 'Un error real en los búferes de un GLB de la terminal (NaN en una posición) debe hacer fallar la validación compartida; el límite anterior de 50 mensajes lo ocultaba',
-  corruptedCopy: { source: GLB, change: 'NaN en la primera coordenada x del accesor POSITION de la malla 0 (solo en memoria)' },
+  test: 'A real error in the buffers of a terminal GLB (NaN in a position) must make the shared validation fail; the previous limit of 50 messages hid it',
+  corruptedCopy: { source: GLB, change: 'NaN in the first x coordinate of the POSITION accessor of mesh 0 (in memory only)' },
   formerLimit50: { errorsReported: former.issues.numErrors, truncated: former.issues.truncated === true, rejectedByTheSharedUtilityNow: formerRejected },
   noLimit: { errors: now.errors, firstErrors: now.firstErrors },
   positive: { glb: GLB, errors: good.errors, warnings: good.warnings, infos: good.infos },
@@ -35,8 +35,8 @@ const result = {
 };
 writeFileSync(abs(OUT), JSON.stringify(result, null, 2) + '\n');
 record(OUT, { format: 'json', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/validation/tests/gltf-validation.regression.ts', sources: [GLB, 'tools/docs/validation/glb.ts', 'tools/docs/validation/tests/gltf-validation.regression.ts'], tools: { 'gltf-validator': good.validatorVersion } });
-console.log(`límite anterior (50): ${former.issues.numErrors} errores notificados · informe truncado ${former.issues.truncated === true} · rechazado ahora ${formerRejected}`);
-console.log(`sin límite: ${now.errors} errores (${now.firstErrors.join('; ')})`);
-console.log(`positiva (${GLB.split('/').at(-1)}): ${good.errors} errores, ${good.warnings} avisos, ${good.infos} informativos`);
-console.log(ok ? 'REGRESIÓN OK' : 'REGRESIÓN FALLA');
+console.log(`previous limit (50): ${former.issues.numErrors} errors reported · report truncated ${former.issues.truncated === true} · rejected now ${formerRejected}`);
+console.log(`no limit: ${now.errors} errors (${now.firstErrors.join('; ')})`);
+console.log(`positive (${GLB.split('/').at(-1)}): ${good.errors} errors, ${good.warnings} warnings, ${good.infos} infos`);
+console.log(ok ? 'REGRESSION OK' : 'REGRESSION FAILED');
 if (!ok) process.exitCode = 1;

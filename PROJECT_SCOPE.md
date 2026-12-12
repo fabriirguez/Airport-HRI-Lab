@@ -1,46 +1,46 @@
 # PROJECT_SCOPE — Airport HRI Lab
 
-Versión: 0.2 (2026-12-01). Alineado con `docs/academic/Airport_HRI_Lab_Maestro_v1.md` (escenario y casos aprobados por Fabricio). Propósito académico: prototipo que acompaña al trabajo final de Robótica de Servicio (15 fichas de técnicas de usabilidad y 10 casos aplicados al robot guía); la demo de defensa se centra en C02, C06 y C04.
+Version: 0.2 (2026-12-01). Aligned with `docs/academic/Airport_HRI_Lab_Maestro_v1.md` (scenario and cases approved by Fabricio). Academic purpose: a prototype that accompanies the final project of the Service Robotics course (15 usability technique sheets and 10 cases applied to the guide robot); the defense demo focuses on C02, C06 and C04.
 
-## 1. Propósito
-Construir un entorno web tridimensional que permita **simular y medir** la interacción entre pasajeros y un robot de servicio aeroportuario, como instrumento de evaluación académica (usabilidad, HRI, carga de trabajo, confianza). El simulador es un **instrumento**, no un producto de entretenimiento: cada función debe justificarse por su utilidad para un protocolo experimental.
+## 1. Purpose
+Build a three-dimensional web environment that makes it possible to **simulate and measure** the interaction between passengers and an airport service robot, as an instrument for academic evaluation (usability, HRI, workload, trust). The simulator is an **instrument**, not an entertainment product: every function must be justified by its usefulness for an experimental protocol.
 
-## 2. Sistema de referencia
-Robot autónomo de guía y patrulla de nueva generación del Aeropuerto Internacional de Incheon (desplegado en mayo de 2026, 19 unidades: 9 en T1 y 10 en T2). Lo que se sabe y lo que no se sabe de él está en `ROBOT_SPECIFICATION.md`. Restricciones:
-- No usar "AirStar" como nombre del modelo de 2026 (AirStar es el robot guía de 2018, retirado en 2025 según prensa; ver S-05).
-- No inventar fabricante, sensores, dimensiones ni especificaciones no publicadas. El robot simulado es un **arquetipo representativo** con parámetros ajustables, etiquetado como tal en la interfaz y en los datos exportados.
+## 2. Reference system
+New-generation autonomous guide and patrol robot of Incheon International Airport (deployed in May 2026, 19 units: 9 in T1 and 10 in T2). What is known and what is not known about it is in `ROBOT_SPECIFICATION.md`. Constraints:
+- Do not use "AirStar" as the name of the 2026 model (AirStar is the 2018 guide robot, retired in 2025 according to the press; see S-05).
+- Do not invent the manufacturer, sensors, dimensions or unpublished specifications. The simulated robot is a **representative archetype** with adjustable parameters, labeled as such in the interface and in the exported data.
 
-## 3. Entorno simulado
-**Aprobado (D-014):** T4 de Madrid-Barajas, **P2 zona de facturación**, una sola planta y una sola misión principal. Reconstrucción **representativa y esquemática**, no gemelo digital; **escenario hipotético** (el robot real opera en Incheon, no en Barajas) con aviso permanente «Prototipo académico · escenario hipotético T4-P2». Dos mostradores didácticos `CK-A`/`CK-B` como mínimo, catálogo de destinos extensible, zona de inicio y hito visible. Posición relativa documentada (T-12, T-02) separada de dimensiones y ubicaciones didácticas (supuestos).
+## 3. Simulated environment
+**Approved (D-014):** Madrid-Barajas T4, **P2 check-in area**, a single floor and a single main mission. A **representative and schematic** reconstruction, not a digital twin; a **hypothetical scenario** (the real robot operates at Incheon, not at Barajas) with a permanent notice «Prototipo académico · escenario hipotético T4-P2» ("Academic prototype · hypothetical scenario T4-P2"). At least two didactic counters `CK-A`/`CK-B`, an extensible destination catalog, a start zone and a visible landmark. Documented relative position (T-12, T-02) kept separate from didactic dimensions and locations (assumptions).
 
-## 4. Modos de funcionamiento
-| Modo | Usuario | Función | Datos que genera |
+## 4. Operating modes
+| Mode | User | Function | Data it generates |
 |---|---|---|---|
-| Passenger Mode | Participante | Interacción multilingüe con el robot: selección de destinos, consultas, seguimiento del guiado en 3D | `participant.*` (acciones, tiempos de tarea, errores de tarea) + `sim.*` (trayectorias, eventos) |
-| Researcher Mode | Investigador | Configuración de experimentos (condiciones, tareas, idioma), Wizard of Oz (control manual de respuestas/estado del robot), registro de tiempos, errores y tareas, exportación CSV/JSON | Configuración de sesión, log de eventos, exportaciones |
-| Control Room Mode | Investigador / demostración | **Pospuesto** (Maestro §6: la patrulla y la sala de control no son necesarias para la defensa). Se conserva el minimapa como apoyo a la reproducción (C10). | — |
+| Passenger Mode | Participant | Multilingual interaction with the robot: destination selection, queries, following the guidance in 3D | `participant.*` (actions, task times, task errors) + `sim.*` (trajectories, events) |
+| Researcher Mode | Researcher | Experiment configuration (conditions, tasks, language), Wizard of Oz (manual control of the robot's responses/state), logging of times, errors and tasks, CSV/JSON export | Session configuration, event log, exports |
+| Control Room Mode | Researcher / demonstration | **Postponed** (Maestro §6: patrol and the control room are not needed for the defense). The minimap is kept as support for replay (C10). | — |
 
-## 5. Objetivos técnicos (resumen)
-1. Escena 3D esquemática de la T4 con escala métrica real (1 unidad = 1 m), navegable por grid y A*.
-2. Robot arquetipo con máquina de estados (idle, approach, interact, guide, patrol, return) y locomoción determinista.
-3. Interfaz profesional de tres modos, multilingüe (ES/EN como mínimo; KO/ZH/JA como extensión opcional, ver D-009).
-4. Registro de eventos con reloj de simulación y reloj de pared, exportable a CSV/JSON, con separación `sim.*` / `participant.*`.
-5. Reproducibilidad: semillas, configuración de sesión serializable, pruebas unitarias (Vitest) y E2E (Playwright).
+## 5. Technical objectives (summary)
+1. Schematic 3D scene of T4 at real metric scale (1 unit = 1 m), navigable by grid and A*.
+2. Archetype robot with a state machine (idle, approach, interact, guide, patrol, return) and deterministic locomotion.
+3. Professional three-mode interface, multilingual (ES/EN at minimum; KO/ZH/JA as an optional extension, see D-009).
+4. Event log with simulation clock and wall clock, exportable to CSV/JSON, with `sim.*` / `participant.*` separation.
+5. Reproducibility: seeds, serializable session configuration, unit tests (Vitest) and E2E tests (Playwright).
 
-## 6. No-objetivos (al menos hasta Fase 6)
-- Backend, base de datos, autenticación, servicios externos, ROS 2, LLM real en el robot (las respuestas se simulan por guion o por WoZ).
-- Fidelidad arquitectónica exacta de la T4, multitudes físicamente simuladas a gran escala, física rígida completa.
-- Reconocimiento de voz real (se simula con entrada de texto / botones; la voz es extensión futura).
-- Cualquier resultado "de participantes" generado sintéticamente. El simulador nunca produce datos de participantes; solo los registra.
+## 6. Non-goals (at least until Phase 6)
+- Backend, database, authentication, external services, ROS 2, a real LLM in the robot (responses are simulated by script or by WoZ).
+- Exact architectural fidelity to T4, physically simulated large-scale crowds, full rigid-body physics.
+- Real speech recognition (simulated with text input / buttons; voice is a future extension).
+- Any synthetically generated "participant" result. The simulator never produces participant data; it only records it.
 
-## 7. Entregables por fase
-Ver `docs/ROADMAP.md`. Cada fase cierra con informe en `docs/phases/`.
+## 7. Deliverables per phase
+See `docs/ROADMAP.md`. Each phase closes with a report in `docs/phases/`.
 
-## 8. Riesgos identificados en Fase 0
-| Riesgo | Mitigación |
+## 8. Risks identified in Phase 0
+| Risk | Mitigation |
 |---|---|
-| Falta de especificaciones públicas del robot | Arquetipo parametrizable; tabla hechos/supuestos; revisión con fotografías oficiales por el equipo de investigación |
-| Falta de planos públicos a escala de la T4 | Esquema métrico derivado de fuentes secundarias + plano CRTM; validación cualitativa con fotografías |
-| Deriva hacia "videojuego" | Cada función ligada a un requisito experimental en `docs/ROADMAP.md`; sin puntuaciones ni gamificación |
-| Confusión entre métricas de simulación y datos humanos | Esquema de datos con prefijos obligatorios y columna `source` |
-| Licencias de assets | `assets/MANIFEST.md` obligatorio; preferencia por geometría procedural propia |
+| Lack of public specifications of the robot | Parameterizable archetype; facts/assumptions table; review against official photographs by the research team |
+| Lack of public scaled drawings of T4 | Metric schema derived from secondary sources + CRTM drawing; qualitative validation with photographs |
+| Drift toward a "video game" | Every function tied to an experimental requirement in `docs/ROADMAP.md`; no scores or gamification |
+| Confusion between simulation metrics and human data | Data schema with mandatory prefixes and a `source` column |
+| Asset licenses | `assets/MANIFEST.md` mandatory; preference for in-house procedural geometry |

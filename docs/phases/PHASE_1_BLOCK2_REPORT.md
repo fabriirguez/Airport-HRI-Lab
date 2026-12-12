@@ -1,91 +1,91 @@
-# Fase 1 · Bloque 2 — Primera misión jugable en 3D
+# Phase 1 · Block 2 — First playable 3D mission
 
-Fecha: 2026-12-01 · Estado: **entregado para prueba de la misión** (parada acordada antes del acabado visual definitivo). Autorización: Fabricio, tras validar `f2cecfe` (D-017, cierre del bloque 1).
+Date: 2026-12-01 · Status: **delivered for mission testing** (agreed stop before the final visual finish). Authorization: Fabricio, after validating `f2cecfe` (D-017, closure of block 1).
 
-## 1. Qué se puede hacer
-- **Pasajero** (`/`): vista en primera persona en la sección didáctica T4-P2; «Empezar» acepta la tarea; pantalla del robot propia: «Elegir mostrador» → CK-A o CK-B → «Guíame» / «Cambiar»; durante el guiado «Detener» / «Reanudar» / «Cambiar destino»; movimiento independiente por teclado; tecla V para observar al robot sin mover al pasajero.
-- **Investigador** (`/?view=researcher`, otra ventana): isométrica 3D y mapa 2D con robot y pasajero por separado, ruta, estado del intento, tiempo en tarea, distancias, avisos, eventos, y «Marcar ayuda», «Marcar abandono», «Reiniciar intento», «Exportar JSON».
-- Escena procedural generada desde el mismo JSON del bloque 1: islas, mostradores, obstáculos, pilares en Y, fachada acristalada, franja de seguridad, punto de información, zonas de espera; señalética legible con fuentes del sistema (funciona sin red).
+## 1. What can be done
+- **Passenger** (`/`): first-person view in the T4-P2 didactic section; «Empezar» ("Start") accepts the task; the robot's own screen: «Elegir mostrador» ("Choose counter") → CK-A or CK-B → «Guíame» ("Guide me") / «Cambiar» ("Change"); during guiding «Detener» ("Stop") / «Reanudar» ("Resume") / «Cambiar destino» ("Change destination"); independent movement by keyboard; V key to observe the robot without moving the passenger.
+- **Researcher** (`/?view=researcher`, another window): 3D isometric view and 2D map with robot and passenger shown separately, route, attempt status, time on task, distances, notices, events, and «Marcar ayuda» ("Mark help"), «Marcar abandono» ("Mark abandonment"), «Reiniciar intento» ("Restart attempt"), «Exportar JSON» ("Export JSON").
+- Procedural scene generated from the same JSON as block 1: islands, counters, obstacles, Y-shaped pillars, glazed facade, security strip, information point, wait zones; legible signage with system fonts (works offline).
 
-## 2. Regla de éxito y prueba decisiva
-El intento solo se cierra con éxito cuando **el pasajero** entra en la zona de espera del mostrador de la tarea, después de pedir guía, y permanece 3 s (D-016, D-018). Si el robot llega y el pasajero sigue en `START-1`, el robot registra `robot.arrived` con `passengerInTargetZone: false`, la pantalla pasa a «Hemos llegado» y **el intento sigue abierto**. Pruebas:
-- Unitaria `mission.test.ts`: robot llega solo → `status: open`, sin `system.attempt_closed`, pasajero en el inicio; el resumen recalculado desde la exportación dice `outcome: open`.
-- E2E `decisive test`: el mismo caso en la app real (Chrome), comprobando la sesión exportada.
-- E2E `researcher view`: la vista del investigador muestra «El robot ha llegado; el pasajero no está en la zona. El intento sigue abierto.», con el pasajero en (21,0; 55,0).
+## 2. Success rule and decisive test
+The attempt only closes with success when **the passenger** enters the wait zone of the task's counter, after requesting guidance, and stays for 3 s (D-016, D-018). If the robot arrives and the passenger is still at `START-1`, the robot records `robot.arrived` with `passengerInTargetZone: false`, the screen changes to «Hemos llegado» ("We have arrived") and **the attempt remains open**. Tests:
+- Unit `mission.test.ts`: robot arrives alone → `status: open`, no `system.attempt_closed`, passenger at the start; the summary recomputed from the export says `outcome: open`.
+- E2E `decisive test`: the same case in the real app (Chrome), checking the exported session.
+- E2E `researcher view`: the researcher view shows «El robot ha llegado; el pasajero no está en la zona. El intento sigue abierto.» ("The robot has arrived; the passenger is not in the zone. The attempt remains open."), with the passenger at (21.0, 55.0).
 
-## 3. Capturas (Playwright, build de producción, 1440×900)
-| Archivo | Qué muestra |
+## 3. Screenshots (Playwright, production build, 1440×900)
+| File | What it shows |
 |---|---|
-| `docs/screenshots/b2-passenger-kiosk-choose.png` | **Perspectiva del pasajero** frente al robot, pantalla «¿A qué mostrador vas?» |
-| `docs/screenshots/b2-passenger-guiding.png` | Perspectiva del pasajero: el robot se aleja guiando hacia CK-A |
-| `docs/screenshots/b2-observe-robot.png` | Cámara de observación del robot; el pasajero no se mueve |
-| `docs/screenshots/b2-researcher-robot-arrived.png` | Vista del investigador tras la llegada del robot con el intento abierto |
-| `docs/screenshots/b2-passenger-robot-arrived.png` | Perspectiva del pasajero en ese momento (el robot queda tras un pilar, a unos 33 m) |
-Las capturas E2E se hacen a velocidad ×8 (se ve el aviso «solo pruebas»).
+| `docs/screenshots/b2-passenger-kiosk-choose.png` | **Passenger's perspective** facing the robot, screen «¿A qué mostrador vas?» ("Which counter are you going to?") |
+| `docs/screenshots/b2-passenger-guiding.png` | Passenger's perspective: the robot moves away guiding toward CK-A |
+| `docs/screenshots/b2-observe-robot.png` | Robot observation camera; the passenger does not move |
+| `docs/screenshots/b2-researcher-robot-arrived.png` | Researcher view after the robot's arrival with the attempt open |
+| `docs/screenshots/b2-passenger-robot-arrived.png` | Passenger's perspective at that moment (the robot is behind a pillar, about 33 m away) |
+The E2E screenshots are taken at ×8 speed (the «solo pruebas» ("tests only") notice is visible).
 
-## 4. Pruebas ejecutadas
-| Comando | Resultado |
+## 4. Tests executed
+| Command | Result |
 |---|---|
-| `npm run typecheck` | sin errores (tsc 5.9, strict) |
-| `npm test` | **44/44** (bloque 1: 31; misión: 13 nuevas — prueba decisiva, parada fuera de la zona, éxito independiente, sin guía no hay éxito, éxito asistido, abandono, destino erróneo corregido sin borrar el error, alcance de la pantalla, detener/reanudar, velocidad ≤ crucero, el pasajero no atraviesa islas, determinismo, metadatos y poses) |
-| `npm run e2e` | **4/4**, estable en 3 ejecuciones seguidas (decisiva; observar sin mover y teclado sí mueve; vista del investigador; pantalla inutilizable de lejos) |
-| `npm run build` | build estática correcta |
+| `npm run typecheck` | no errors (tsc 5.9, strict) |
+| `npm test` | **44/44** (block 1: 31; mission: 13 new — decisive test, stop outside the zone, independent success, no success without guidance, assisted success, abandonment, wrong destination corrected without erasing the error, screen reach, stop/resume, speed ≤ cruise, the passenger does not pass through islands, determinism, metadata and poses) |
+| `npm run e2e` | **4/4**, stable over 3 consecutive runs (decisive; observing does not move and the keyboard does move; researcher view; screen unusable from afar) |
+| `npm run build` | static build correct |
 
-## 5. Incidencias resueltas durante el bloque
-- Con la vista del investigador en otra pestaña, el navegador congelaba `requestAnimationFrame` en la del pasajero y la misión se detenía. Ahora un único acumulador de tiempo avanza con cada fotograma y, si la pestaña está oculta, con un temporizador de respaldo.
-- Las E2E se ejecutan contra la build de producción (`vite preview`) para evitar recargas del servidor de desarrollo a mitad de prueba.
-- La pantalla del robot se inclinaba hacia dentro del cuerpo troncocónico; ahora sigue la conicidad.
+## 5. Issues resolved during the block
+- With the researcher view in another tab, the browser froze `requestAnimationFrame` in the passenger's tab and the mission stopped. Now a single time accumulator advances with each frame and, if the tab is hidden, with a fallback timer.
+- The E2E tests run against the production build (`vite preview`) to avoid reloads of the development server in the middle of a test.
+- The robot screen tilted inward into the truncated-cone body; it now follows the taper.
 
-## 6. Limitaciones conocidas
-- Sin colisión entre pasajero y robot; el robot no espera ni detecta pérdida de seguimiento (`follow_lost` es F2-1).
-- La cámara de observación sigue al robot desde atrás y puede quedar tapada por islas en algunos tramos.
-- El robot es el arquetipo procedural del bloque 0 con la pantalla ajustada; el acabado según S-01 queda para después de esta prueba.
-- No se ha medido el rendimiento en el M2 (F1-14); las capturas son de Chrome headless con SwiftShader, sin valor de rendimiento.
-- Exportación JSON disponible; el diccionario de datos completo (F1-11) y la exportación CSV quedan pendientes.
-- Reglas de capas con ESLint (F1-1) pendientes.
-- `CK-C` sigue sin aparecer en el selector (no está en la configuración); su prueba en el quiosco completa M-14 cuando se decida.
+## 6. Known limitations
+- No collision between passenger and robot; the robot does not wait or detect loss of following (`follow_lost` is F2-1).
+- The observation camera follows the robot from behind and can be hidden by islands on some stretches.
+- The robot is the procedural archetype from block 0 with the screen adjusted; the finish according to S-01 is left for after this test.
+- Performance on the M2 has not been measured (F1-14); the screenshots are from headless Chrome with SwiftShader, with no performance value.
+- JSON export available; the full data dictionary (F1-11) and the CSV export remain pending.
+- Layer rules with ESLint (F1-1) pending.
+- `CK-C` still does not appear in the selector (it is not in the configuration); its test on the kiosk completes M-14 when decided.
 
-## 7. Eventos registrados (resumen; diccionario completo en F1-11)
-`system.session_created`, `participant.task_accepted`, `participant.kiosk_destinations_opened`, `participant.destination_selected` {counterId, correct}, `participant.guide_requested`, `participant.error` {kind}, `participant.robot_stop_requested`, `participant.robot_resume_requested`, `participant.camera_changed`, `participant.entered_wait_zone`, `participant.left_wait_zone`, `robot.state_changed`, `robot.screen_changed`, `robot.guide_started` {pathLength}, `robot.arrived` {passengerInTargetZone}, `robot.no_route`, `moderator.help_given`, `moderator.abandon_marked`, `moderator.attempt_reset`, `system.attempt_closed` {outcome, timeOnTaskMs, errors, helps}. Cada evento lleva `seq`, `t_elapsed` (ms, reloj de simulación), `t_wall` y `actor`. Poses aparte, cada 200 ms.
+## 7. Recorded events (summary; full dictionary in F1-11)
+`system.session_created`, `participant.task_accepted`, `participant.kiosk_destinations_opened`, `participant.destination_selected` {counterId, correct}, `participant.guide_requested`, `participant.error` {kind}, `participant.robot_stop_requested`, `participant.robot_resume_requested`, `participant.camera_changed`, `participant.entered_wait_zone`, `participant.left_wait_zone`, `robot.state_changed`, `robot.screen_changed`, `robot.guide_started` {pathLength}, `robot.arrived` {passengerInTargetZone}, `robot.no_route`, `moderator.help_given`, `moderator.abandon_marked`, `moderator.attempt_reset`, `system.attempt_closed` {outcome, timeOnTaskMs, errors, helps}. Each event carries `seq`, `t_elapsed` (ms, simulation clock), `t_wall` and `actor`. Poses separately, every 200 ms.
 
-## 8. Revisión 2 · respuesta a la auditoría de Work sobre 0bf6268 (D-019)
-**1. Éxito guiado.** Antes bastaba con haber pedido guía hacia cualquier mostrador. Ahora el último destino pedido debe ser el de la tarea, y los 3 s de permanencia cuentan desde que se cumplen ambas condiciones. Pruebas unitarias nuevas:
-- Tarea A, guía hacia B, el pasajero llega solo a A: se registra `participant.reached_target_unguided`, el intento sigue abierto y se conserva el error.
-- A continuación vuelve junto al robot, pide A, lo sigue y llega: éxito con `errors: 1`.
-- Con el pasajero ya dentro de A, el éxito llega 3 s después de pedir A, no antes.
+## 8. Revision 2 · response to Work's audit of 0bf6268 (D-019)
+**1. Guided success.** Previously it was enough to have requested guidance toward any counter. Now the last requested destination must be the task's one, and the 3 s of dwell count from the moment both conditions are met. New unit tests:
+- Task A, guidance toward B, the passenger reaches A alone: `participant.reached_target_unguided` is recorded, the attempt remains open and the error is kept.
+- Next, the passenger goes back to the robot, requests A, follows it and arrives: success with `errors: 1`.
+- With the passenger already inside A, success comes 3 s after requesting A, not before.
 
-**2. Una sola sesión.** Bloqueo de ventana de pasajero, `sessionId` por ventana, vinculación del investigador, órdenes con sesión e intento, rechazo registrado y entrega de la sesión completa al cerrar o recargar. Comprobado:
-- Un segundo pasajero queda bloqueado y no emite.
-- La orden «Marcar ayuda» se aplica a la sesión vinculada.
-- Al recargar, la sesión es nueva, el investigador se revincula y archiva la anterior completa, y los eventos mostrados son los de la nueva.
-- Una orden dirigida a un intento anterior se rechaza (prueba unitaria).
+**2. A single session.** Passenger-window lock, `sessionId` per window, researcher binding, commands with session and attempt, recorded rejection and delivery of the full session on close or reload. Checked:
+- A second passenger is locked and does not emit.
+- The «Marcar ayuda» command is applied to the bound session.
+- On reload, the session is new, the researcher rebinds and archives the full previous one, and the events shown are those of the new one.
+- A command aimed at a previous attempt is rejected (unit test).
 
-**3. Tiempo.** Cada evento lleva `t_elapsed` (simulación) y `t_real` (real). La simulación recupera el tiempo de una ventana oculta o congelada y lo registra. En la E2E, con la ventana marcada como oculta y el hilo bloqueado 12 s, la diferencia fue de 20 ms:
+**3. Time.** Each event carries `t_elapsed` (simulation) and `t_real` (real). The simulation recovers the time of a hidden or frozen window and records it. In the E2E, with the window marked as hidden and the thread blocked for 12 s, the difference was 20 ms:
 
-| Medida | Valor |
+| Measure | Value |
 |---|---|
-| Tiempo real oculto | 12 330 ms |
-| Tiempo de simulación en ese intervalo | 12 350 ms |
+| Hidden real time | 12,330 ms |
+| Simulation time in that interval | 12,350 ms |
 
-Se registraron `system.time_gap` (sin recorte) y más de 50 poses durante el salto. Nota: Chrome headless no marca como oculta una pestaña de fondo, solo la ralentiza; la prueba fuerza el peor caso.
+`system.time_gap` (without clipping) and more than 50 poses during the jump were recorded. Note: headless Chrome does not mark a background tab as hidden, it only slows it down; the test forces the worst case.
 
-**4. Recorrido completo con controles normales.** E2E a ×1: «Empezar» → «Elegir mostrador» → «Mostrador A» → «Guíame», y el pasajero sigue al robot pulsando W/A/D hasta la zona de A.
-- Resultado: `success_independent`.
-- El JSON descargado con el botón «Exportar JSON» del investigador tiene el mismo `sessionId` y el mismo intento, contiene los eventos esperados, y su resumen recalculado coincide con `system.attempt_closed`.
-- Captura: `docs/screenshots/b2-passenger-full-route-at-counter-A.png`.
+**4. Full walkthrough with normal controls.** E2E at ×1: «Empezar» → «Elegir mostrador» → «Mostrador A» ("Counter A") → «Guíame», and the passenger follows the robot pressing W/A/D up to A's zone.
+- Result: `success_independent`.
+- The JSON downloaded with the researcher's «Exportar JSON» button has the same `sessionId` and the same attempt, contains the expected events, and its recomputed summary matches `system.attempt_closed`.
+- Screenshot: `docs/screenshots/b2-passenger-full-route-at-counter-A.png`.
 
-**Resultados:** typecheck sin errores; `npm test` 58/58; `npm run e2e` 7/7, dos ejecuciones completas seguidas.
+**Results:** typecheck with no errors; `npm test` 58/58; `npm run e2e` 7/7, two full consecutive runs.
 
-## 9. Revisión 3 · prueba de Work sobre 433d6d0 (D-020)
-Work confirmó que la llegada del robot sin el pasajero deja el intento abierto. Pidió dos ajustes del panel del investigador:
-1. **Descargar la última sesión al cerrar la ventana del pasajero.** Antes, la sesión cerrada seguía vinculada, «Exportar JSON» quedaba desactivado y «Sesiones anteriores» solo mostraba las no vinculadas. Por eso no se podía descargar sin abrir otra ventana. Ahora aparece «La ventana del pasajero se cerró…» con «Descargar la última sesión»: la completa entregada al cerrarse o, si no llegó, los eventos recibidos marcados como parciales. E2E: se cierra la ventana tras la llegada del robot. El JSON descargado es la sesión completa, con el mismo `sessionId`, el intento abierto, los eventos y las poses, y no hubo que abrir otra ventana. Captura: `docs/screenshots/b2-researcher-session-closed.png`.
-2. **Aviso de intento abierto.** Se calcula a partir de la posición del pasajero, el último destino pedido y los 3 s de espera, con los cuatro casos de D-020. Las pruebas unitarias cubren los cuatro casos más la llegada del robot a un mostrador equivocado y la ausencia de aviso. En E2E:
-   - Con el pasajero en el inicio, el aviso dice «El robot ha llegado al Mostrador A. El pasajero está a 32,3 m de su zona de espera (necesita 3,0 s dentro). El intento sigue abierto.»
-   - En el recorrido completo con teclado, dentro de la zona aparece «Lleva x s de los 3,0 s de espera; faltan y s», y el aviso desaparece al cerrarse con éxito.
+## 9. Revision 3 · Work's test of 433d6d0 (D-020)
+Work confirmed that the robot's arrival without the passenger leaves the attempt open. It requested two adjustments to the researcher panel:
+1. **Download the last session when the passenger window is closed.** Previously, the closed session remained bound, «Exportar JSON» stayed disabled and «Sesiones anteriores» ("Previous sessions") only showed the unbound ones. Therefore it could not be downloaded without opening another window. Now «La ventana del pasajero se cerró…» ("The passenger window was closed…") appears with «Descargar la última sesión» ("Download the last session"): the full session delivered on close or, if it did not arrive, the events received marked as partial. E2E: the window is closed after the robot's arrival. The downloaded JSON is the full session, with the same `sessionId`, the attempt open, the events and the poses, and it was not necessary to open another window. Screenshot: `docs/screenshots/b2-researcher-session-closed.png`.
+2. **Open-attempt notice.** It is computed from the passenger's position, the last requested destination and the 3 s of waiting, with the four cases of D-020. The unit tests cover the four cases plus the robot's arrival at a wrong counter and the absence of a notice. In E2E:
+   - With the passenger at the start, the notice says «El robot ha llegado al Mostrador A. El pasajero está a 32,3 m de su zona de espera (necesita 3,0 s dentro). El intento sigue abierto.» ("The robot has arrived at Counter A. The passenger is 32.3 m from their wait zone (needs 3.0 s inside). The attempt remains open.")
+   - In the full keyboard walkthrough, inside the zone «Lleva x s de los 3,0 s de espera; faltan y s» ("x s of the 3.0 s wait elapsed; y s remaining") appears, and the notice disappears on closing with success.
 
-**Corrección encontrada al repetir las pruebas.** En una de cada pocas ejecuciones, `timeOnTaskRealMs` del cierre difería en 1 ms del valor recalculado desde la exportación. El cierre usaba lecturas del reloj real sin redondear y distintas de las que sellaban los eventos. Ahora las duraciones se calculan con los mismos sellos redondeados que llevan los eventos, de modo que el recálculo coincide exactamente (R4). Una prueba unitaria con un reloj real fraccionario reproduce el desfase con la lógica anterior.
+**Fix found while repeating the tests.** In one out of every few runs, the closing `timeOnTaskRealMs` differed by 1 ms from the value recomputed from the export. The closure used unrounded real-clock readings, different from the ones that stamped the events. Now the durations are computed with the same rounded stamps that the events carry, so that the recomputation matches exactly (R4). A unit test with a fractional real clock reproduces the offset with the previous logic.
 
-**Resultados:** typecheck sin errores; `npm test` 66/66; `npm run e2e` 8/8, en tres ejecuciones completas seguidas.
+**Results:** typecheck with no errors; `npm test` 66/66; `npm run e2e` 8/8, in three full consecutive runs.
 
-## 10. Siguiente paso tras la prueba
-Según lo que observéis: acabado del robot por S-01, medición en el M2 (F1-14), diccionario de datos y CSV (F1-11), `follow_lost` y estados de inspección (Fase 2).
+## 10. Next step after the test
+Depending on what you observe: robot finish according to S-01, measurement on the M2 (F1-14), data dictionary and CSV (F1-11), `follow_lost` and inspection states (Phase 2).

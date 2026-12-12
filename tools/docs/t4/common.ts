@@ -15,7 +15,7 @@ import type { Shape } from '../../../src/sim/world/geometry.ts';
 
 export const SHEETS_DIR = 'docs/technical/t4/sheets';
 export const REVISION = 'A', REVISION_DATE = '2026-12-12', SHEET_COUNT = 11;
-export const DISCLAIMER = `Reconstrucción didáctica propia · no es un plano oficial de Aena · commit ${sourceCommit().slice(0, 7)}`;
+export const DISCLAIMER = `Own didactic reconstruction · not an official Aena drawing · commit ${sourceCommit().slice(0, 7)}`;
 export const GLB = { ab: 'docs/technical/models/t4/terminal_ab_geometry.glb', facturacion: 'docs/technical/models/t4/terminal_facturacion_geometry.glb' } as const;
 export const SCENE_SRC = ['src/scene/Terminal.tsx', 'src/scene/Checkin.tsx', 'src/data/floorplans/t4-p2-checkin.json'];
 
@@ -111,10 +111,10 @@ export function hatchRect(x: number, y: number, w: number, h: number, step = 2, 
 export function northArrow(x: number, y: number, s = 1): string {
   return `<g data-role="north">${`<circle cx="${f(x)}" cy="${f(y)}" r="${f(5 * s)}" fill="none" stroke="${INK}" stroke-width="${LW.narrow}"/>`}<polygon points="${f(x)},${f(y - 5 * s)} ${f(x + 2 * s)},${f(y + 3 * s)} ${f(x)},${f(y + 1.6 * s)} ${f(x - 2 * s)},${f(y + 3 * s)}" fill="${INK}"/>${text(x, y - 6.6 * s, 'N', { size: 3 * s, weight: 700, anchor: 'middle' })}</g>`;
 }
-/** Metres with two decimals and a decimal comma (architectural dimensioning). */
-export const m2 = (v: number) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');
-export const m3 = (v: number) => (Math.round(v * 1000) / 1000).toFixed(3).replace('.', ',');
-export const m1 = (v: number) => (Math.round(v * 10) / 10).toFixed(1).replace('.', ',');
+/** Metres with two decimals and a decimal point (architectural dimensioning). */
+export const m2 = (v: number) => (Math.round(v * 100) / 100).toFixed(2);
+export const m3 = (v: number) => (Math.round(v * 1000) / 1000).toFixed(3);
+export const m1 = (v: number) => (Math.round(v * 10) / 10).toFixed(1);
 
 /** 24-bit BMP from an RGB callback, converted to PNG with sips (no image dependency). Returns the PNG path. */
 export function writeRaster(path: string, w: number, h: number, rgb: (x: number, y: number) => [number, number, number]): string {
@@ -135,9 +135,9 @@ export function jpegUri(p: string, maxPx = 1200, quality = 85): string {
   return `data:image/jpeg;base64,${readFileSync(out).toString('base64')}`;
 }
 
-export function meta(id: string, title: string, titleEn: string, no: number, o: Partial<SheetMeta> & { scale: string }): SheetMeta {
+export function meta(id: string, title: string, no: number, o: Partial<SheetMeta> & { scale: string }): SheetMeta {
   return {
-    id, title, titleEn, revision: REVISION, revisionDate: REVISION_DATE, units: 'm', projection: null,
+    id, title, revision: REVISION, revisionDate: REVISION_DATE, units: 'm', projection: null,
     sourceGeometry: ['src/scene/Terminal.tsx (<Terminal>)', 'src/data/floorplans/t4-p2-checkin.json'], sourceCommit: sourceCommit().slice(0, 7),
     script: 'tools/docs/t4/sheets.ts', sheetNo: no, sheetCount: SHEET_COUNT, disclaimer: DISCLAIMER, notesLeft: true, ...o,
   };
@@ -149,11 +149,11 @@ export async function writeSheet(m: SheetMeta, content: string, sources: string[
   const base = `${SHEETS_DIR}/${m.id}`;
   writeFileSync(abs(`${base}.svg`), sheet(m, content));
   const r = await exportSheet(`${base}.svg`);
-  const common = { command: 'node --no-warnings tools/docs/t4/sheets.ts', sources: [...sources, 'tools/docs/t4/sheets.ts', 'tools/docs/t4/common.ts', 'tools/docs/t4/scene.ts', 'tools/docs/lib/hlr.ts', 'tools/docs/sheet/sheet.ts', 'tools/docs/sheet/draw.ts'], units: m.units, axes: 'plano: x este, y sur (norte arriba en las plantas); alzados y secciones: altura hacia arriba', params: { scale: m.scale, ...params } };
+  const common = { command: 'node --no-warnings tools/docs/t4/sheets.ts', sources: [...sources, 'tools/docs/t4/sheets.ts', 'tools/docs/t4/common.ts', 'tools/docs/t4/scene.ts', 'tools/docs/lib/hlr.ts', 'tools/docs/sheet/sheet.ts', 'tools/docs/sheet/draw.ts'], units: m.units, axes: 'plan: x east, y south (north up in the plans); elevations and sections: height upwards', params: { scale: m.scale, ...params } };
   const raster = content.includes('<image');
-  record(`${base}.svg`, { ...common, format: 'svg', reproducibility: raster ? 'visual' : 'geometric', ...(raster ? { limitations: ['Incrusta imágenes rasterizadas (mapas de ocupación o renders): reproducibilidad visual; las líneas vectoriales son geométricas.'] } : {}) });
-  record(r.pdf, { ...common, format: 'pdf', reproducibility: 'visual', limitations: ['PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no.'] });
-  record(r.png, { ...common, format: 'png', reproducibility: 'visual', limitations: ['Vista previa; no sustituye al SVG/PDF.'] });
+  record(`${base}.svg`, { ...common, format: 'svg', reproducibility: raster ? 'visual' : 'geometric', ...(raster ? { limitations: ['Embeds raster images (occupancy grids or renders): visual reproducibility; the vector lines are geometric.'] } : {}) });
+  record(r.pdf, { ...common, format: 'pdf', reproducibility: 'visual', limitations: ['PDF with embedded system fonts: the binary varies between machines; the vector geometry does not.'] });
+  record(r.png, { ...common, format: 'png', reproducibility: 'visual', limitations: ['Preview; does not replace the SVG/PDF.'] });
   console.log(`${rel(`${base}.svg`)} · MediaBox ${JSON.stringify(r.mediaBox)}`);
   return base;
 }

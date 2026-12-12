@@ -1,326 +1,340 @@
-# Informe de la fase D (documentación de ingeniería): arquitectura, interfaces y coherencia
+# Phase D report (engineering documentation): architecture, interfaces and consistency
 
-**Fecha:** 2026-12-12.
+**Date:** 2026-12-12.
 
-**Estado:** entregada para revisión tras **D6**, que corrige los 28 hallazgos de una revisión independiente (§8). La fase E no empieza sin autorización.
+**Status:** submitted for review after **D6**, which fixes the 28 findings of an independent review (§8). Phase E does not start without authorization.
 
-**Rama y PR:** `docs/presentacion-ingenieria`, PR #21 en borrador.
+**Branch and PR:** `docs/presentacion-ingenieria`, PR #21 as a draft.
 
-**Versión documentada:** `7976663`, etiqueta `final-2026-12-11`. La etiqueta no se ha movido y `src/` y `tests/` son idénticos a ella.
+**Documented version:** `7976663`, tag `final-2026-12-11`. The tag has not been moved, and `src/` and `tests/` are identical to it.
 
-## 1. Objetivos y criterios de aceptación
+## 1. Objectives and acceptance criteria
 
-| ID | Criterio (autorización de la fase D) | Resultado | Evidencia |
+| ID | Criterion (phase D authorization) | Result | Evidence |
 |---|---|---|---|
-| D.1 | Comprobaciones explícitas de identificadores duplicados en el GLB y en la correspondencia con Blender, sin que la normalización oculte duplicados ni produzca emparejamientos ambiguos | cumplido. Se comprueban los grupos de nivel superior del GLB, los objetos de Blender (con su nombre original y el normalizado sin `.NNN`) y los nombres de malla de los GLB del robot. Resultado: identificadores únicos y emparejamiento uno a uno, 33/33 en A/B y 31/31 en facturación | `validation/t4/comparison.json` (`uniqueIdentifiers`, `identity`) · `validation/robot/comparison.json` (38/38) |
-| D.1 | Regresiones negativas de duplicados y de ausencias: vidrio, paños, filas de cintas, postes, quioscos y desaparición completa de las mallas fusionadas | cumplido: los 10 casos se detectan con salida 1 y fila estructurada; el control con los archivos publicados da salida 0 | `validation/t4/integrity-regression.json` |
-| D.1 | Sustituir las excepciones no controladas por resultados estructurados (elemento identificado, `ok: false`, salida no satisfactoria) | cumplido. Ya no hay accesos `[0]!` ni `.at(-1)!` a mallas que pueden faltar: cada ausencia es una fila con su elemento y su problema | `tools/docs/validation/t4-compare.ts` |
-| D.1 | Mantener las regresiones y métricas anteriores | cumplido. Las métricas de C8 no cambian. **Una regresión de C8 tuvo que adaptarse** (§4.2) | §3 |
-| D.2 | `ARCHITECTURE.md` conforme a `7976663`, con diagramas Mermaid y SVG de los 13 temas pedidos, derivados del código real | cumplido: la v1.0 tiene 13 diagramas ARQ-01…ARQ-13; la v0.1 se conserva en `technical/history/` | `docs/ARCHITECTURE.md` · `technical/diagrams/architecture/` |
-| D.2 | Sin componentes, capacidades, transiciones ni algoritmos inexistentes | cumplido y **comprobado automáticamente** (166/166). Las máquinas de estados se comparan con las transiciones observadas al ejecutar la misión real, y una regresión con 16 errores introducidos a propósito los detecta todos | `validation/architecture-verification.json` · `validation/architecture-regression.json` |
-| D.3 | Documentar los 8 elementos de interfaz pendientes: finalidad, archivo, funcionamiento, relación con la experimentación y evidencia | cumplido. Hay 15 capturas de la versión final: 7 reutilizadas del paquete de medios de `7976663` y 8 nuevas, hechas con el `dist` de `7976663` con el árbol limpio | `technical/interfaces/README.md` · `technical/interfaces/captures/` |
-| D.3 | 94/94 con evidencia válida, sin enlaces genéricos, exclusiones injustificadas ni reclasificaciones artificiales | cumplido: **94/94**. Cada elemento enlaza a su propio apartado, con el ancla comprobada, y a sus capturas. Solo la columna de modelo pasa a «no aplica», porque son interfaces HTML sin modelo 3D. No se ha excluido ni reclasificado ningún elemento | `validation/COVERAGE.md` |
-| D.4 | Actualizar lo obsoleto de `ROBOT_SPECIFICATION.md` y de los documentos de la auditoría, conservando el historial y distinguiendo especificación inicial, implementación efectiva y limitaciones | cumplido (§2) | §2 |
-| D.4 | No modificar la memoria; notas independientes para Claude Desktop | cumplido | `docs/academic/NOTAS_FASE_D_PARA_CLAUDE_DESKTOP.md` |
-| D.4 | Mantener T4-OBS-3 y la distinción entre `8a91a40` y `7976663` | cumplido. La nota se precisa: en `8a91a40` no existen las vistas C01, C09 ni C10; se comprueba con Git | `technical/t4/T4-OBS-3_NOTA.md` · ARQ-13 (C-2, C-3) |
-| D.4 | No presentar sensores, reconocimiento de voz ni capacidades no implementadas | cumplido. `ARCHITECTURE.md` §15 y `ROBOT_SPECIFICATION.md` §5.3 lo enumeran como inexistente, y el verificador exige que cada símbolo nombrado exista en el código | — |
-| D.5 | Validaciones, referencias, diagramas, cobertura, manifiesto, `typecheck`, pruebas e invariantes | cumplido (§3) | §3 |
-| D.5 | Release privada y modelos sin cambios; PR en borrador; etiqueta intacta; sin E2E porque el simulador no cambia | cumplido. Los hashes de la release no cambian (`--bboxes-only` no toca el `.blend`) | `technical/models/t4/release.json` |
+| D.1 | Explicit checks for duplicate identifiers in the GLB and in the correspondence with Blender, without the normalization hiding duplicates or producing ambiguous matches | met. The top-level groups of the GLB, the Blender objects (with their original name and the name normalized without `.NNN`) and the mesh names of the robot GLBs are checked. Result: unique identifiers and one-to-one matching, 33/33 in A/B and 31/31 in check-in | `validation/t4/comparison.json` (`uniqueIdentifiers`, `identity`) · `validation/robot/comparison.json` (38/38) |
+| D.1 | Negative regressions for duplicates and absences: glass, panes, barrier rows, posts, kiosks and complete disappearance of the merged meshes | met: the 10 cases are detected with exit code 1 and a structured row; the control with the published files gives exit code 0 | `validation/t4/integrity-regression.json` |
+| D.1 | Replace uncontrolled exceptions with structured results (identified element, `ok: false`, unsuccessful exit) | met. There are no longer any `[0]!` or `.at(-1)!` accesses to meshes that may be missing: each absence is a row with its element and its problem | `tools/docs/validation/t4-compare.ts` |
+| D.1 | Keep the previous regressions and metrics | met. The C8 metrics do not change. **One C8 regression had to be adapted** (§4.2) | §3 |
+| D.2 | `ARCHITECTURE.md` consistent with `7976663`, with Mermaid and SVG diagrams of the 13 requested topics, derived from the actual code | met: v1.0 has 13 diagrams ARQ-01…ARQ-13; v0.1 is preserved in `technical/history/` | `docs/ARCHITECTURE.md` · `technical/diagrams/architecture/` |
+| D.2 | No nonexistent components, capabilities, transitions or algorithms | met and **checked automatically** (166/166). The state machines are compared with the transitions observed when running the real mission, and a regression with 16 deliberately introduced errors detects all of them | `validation/architecture-verification.json` · `validation/architecture-regression.json` |
+| D.3 | Document the 8 pending interface elements: purpose, file, operation, relation to the experimentation and evidence | met. There are 15 screenshots of the final version: 7 reused from the media package of `7976663` and 8 new ones, taken with the `dist` of `7976663` with a clean tree | `technical/interfaces/README.md` · `technical/interfaces/captures/` |
+| D.3 | 94/94 with valid evidence, without generic links, unjustified exclusions or artificial reclassifications | met: **94/94**. Each element links to its own section, with the anchor checked, and to its screenshots. Only the model column changes to «no aplica» ("not applicable"), because they are HTML interfaces without a 3D model. No element has been excluded or reclassified | `validation/COVERAGE.md` |
+| D.4 | Update what is obsolete in `ROBOT_SPECIFICATION.md` and in the audit documents, preserving the history and distinguishing initial specification, effective implementation and limitations | met (§2) | §2 |
+| D.4 | Do not modify the academic report; separate notes for Claude Desktop | met | `docs/academic/NOTAS_FASE_D_PARA_CLAUDE_DESKTOP.md` |
+| D.4 | Keep T4-OBS-3 and the distinction between `8a91a40` and `7976663` | met. The note is made more precise: the C01, C09 and C10 views do not exist in `8a91a40`; this is checked with Git | `technical/t4/T4-OBS-3_NOTA.md` · ARQ-13 (C-2, C-3) |
+| D.4 | Do not present sensors, speech recognition or capabilities that are not implemented | met. `ARCHITECTURE.md` §15 and `ROBOT_SPECIFICATION.md` §5.3 list them as nonexistent, and the verifier requires every named symbol to exist in the code | — |
+| D.5 | Validations, references, diagrams, coverage, manifest, `typecheck`, tests and invariants | met (§3) | §3 |
+| D.5 | Private release and models unchanged; draft PR; tag intact; no E2E because the simulator does not change | met. The release hashes do not change (`--bboxes-only` does not touch the `.blend`) | `technical/models/t4/release.json` |
 
-## 2. Cambios realizados
+## 2. Changes made
 
-Solo cambian archivos de `docs/`, `tools/docs/` y documentos de la raíz. No cambian `src/`, `tests/`, `floorplans/`, `package.json` ni la configuración. Las invariantes se cumplen (§3).
+Only files in `docs/`, `tools/docs/` and root documents change. `src/`, `tests/`, `floorplans/`, `package.json` and the configuration do not change. The invariants hold (§3).
 
-### D.1 · Validación T4
+### D.1 · T4 validation
 
 **`validation/glb.ts`:**
-- `glbTopGroups()` devuelve los grupos y los problemas de identificador: raíz ausente o repetida, nombre con la forma `Node_<índice>` y duplicados, que se retiran del emparejamiento;
-- la nueva función `glbMeshNameIssues()` detecta mallas sin nombre o con nombre repetido.
+- `glbTopGroups()` returns the groups and the identifier problems: missing or repeated root, names of the form `Node_<índice>` and duplicates, which are withdrawn from the matching;
+- the new function `glbMeshNameIssues()` detects meshes without a name or with a repeated name.
 
-**Blender (`blender/build_t4_blend.py` y `t4/blender.ts`):**
-- se registran los objetos de nivel superior de cada importación (`topObjects`), con su nombre original y el normalizado;
-- el modo `--bboxes-only` escribe solo `blender_bboxes.json`. Así se obtienen las cajas sin regenerar ni el `.blend` ni la release.
+**Blender (`blender/build_t4_blend.py` and `t4/blender.ts`):**
+- the top-level objects of each import are recorded (`topObjects`), with their original and normalized names;
+- the `--bboxes-only` mode writes only `blender_bboxes.json`. This yields the boxes without regenerating either the `.blend` or the release.
 
 **`validation/t4-compare.ts`:**
-- **Emparejamiento con Blender.** Se hace por el nombre normalizado y solo cuando es único. Los demás casos dan un problema explícito: falta en Blender, emparejamiento ambiguo, sobra en Blender o caja distinta.
-- **Elementos del plano.** El paño del vidrio, las mallas fusionadas de cuerpos de quiosco y de cintas de cada bloque, cada fila y cada poste se identifican por su geometría. Cuando faltan, se genera una fila estructurada.
-- **Postes.** Se exige que estén por encima de 0,94 m, para que los extremos de las cintas, a 0,925 m, no oculten un poste ausente.
-- **Nueva comprobación** `uniqueIdentifiers`.
+- **Matching with Blender.** It is done by normalized name and only when that name is unique. The other cases produce an explicit problem: missing in Blender, ambiguous match, extra in Blender or different box.
+- **Floor plan elements.** The glass pane, the merged meshes of the kiosk bodies and of the queue belts of each block, each barrier row and each post are identified by their geometry. When they are missing, a structured row is generated.
+- **Posts.** They are required to reach above 0.94 m, so that the belt ends, at 0.925 m, do not hide a missing post.
+- **New check** `uniqueIdentifiers`.
 
-**`validation/robot-compare.ts`:** se añaden nombres de malla únicos en cada GLB del robot y la comprobación de piezas de Blender sin renombrar por duplicado.
+**`validation/robot-compare.ts`:** unique mesh names are added for each robot GLB, as well as the check that no Blender part has been renamed as a duplicate.
 
-**Regresión nueva:** `validation/tests/t4-integrity.regression.ts`.
+**New regression:** `validation/tests/t4-integrity.regression.ts`.
 
-### D.2 · Arquitectura
+### D.2 · Architecture
 
-**Documento.** `docs/ARCHITECTURE.md` pasa a la v1.0: 17 apartados, tablas de transiciones y de mensajes, y enlaces a líneas del código con el identificador comprobado. La v0.1 se conserva literal en `technical/history/ARCHITECTURE_v0.1.md`.
+**Document.** `docs/ARCHITECTURE.md` moves to v1.0: 17 sections, transition and message tables, and links to code lines with the identifier checked. v0.1 is preserved verbatim in `technical/history/ARCHITECTURE_v0.1.md`.
 
-**Diagramas** (`technical/diagrams/architecture/ARQ-01…13`, `.mmd` y `.svg`):
-- arquitectura general, capas, flujo de información y ventanas;
-- máquina de estados del robot, pantallas del panel y navegación A*;
-- cinemática y seguimiento, ciclo de la sesión, y eventos y exportación;
-- secuencia C09, reproducción C10 y casos C01–C10.
+**Diagrams** (`technical/diagrams/architecture/ARQ-01…13`, `.mmd` and `.svg`):
+- general architecture, layers, information flow and windows;
+- robot state machine, panel screens and A* navigation;
+- kinematics and following, session lifecycle, and events and export;
+- C09 sequence, C10 replay and cases C01–C10.
 
-**Herramientas:**
-- `diagrams/explore-mission.ts` ejecuta la misión real con semilla fija en seis configuraciones. En modo `ui` solo pulsa los botones que muestra el panel; en modo `api` llama a los métodos en cualquier estado. Registra cada transición con los métodos y los eventos que la producen.
-- `diagrams/verify-architecture.ts` hace 166 comprobaciones; `diagrams/embed-architecture.ts` incrusta los diagramas en el documento.
-- Regresión `validation/tests/architecture-diagrams.regression.ts`.
-- `lib/markdown.ts` reúne las comprobaciones de enlaces, anclas y `#Lnn`; también la usa la matriz de cobertura.
+**Tools:**
+- `diagrams/explore-mission.ts` runs the real mission with a fixed seed in six configurations. In `ui` mode it only presses the buttons the panel shows; in `api` mode it calls the methods in any state. It records each transition with the methods and events that produce it.
+- `diagrams/verify-architecture.ts` performs 166 checks; `diagrams/embed-architecture.ts` embeds the diagrams in the document.
+- Regression `validation/tests/architecture-diagrams.regression.ts`.
+- `lib/markdown.ts` gathers the checks of links, anchors and `#Lnn`; the coverage matrix also uses it.
 
 ### D.3 · Interfaces
 
-**Documentación y capturas:**
-- `technical/interfaces/README.md`: una ficha por elemento (UI.kiosk, UI.taskCard, UI.disclaimer, UI.controls, UI.researcher, UI.operator, UI.replay y UI.inspect);
-- `technical/interfaces/captures/`: 15 JPEG, 2,2 MiB en total.
+**Documentation and screenshots:**
+- `technical/interfaces/README.md`: one fact sheet per element (UI.kiosk, UI.taskCard, UI.disclaimer, UI.controls, UI.researcher, UI.operator, UI.replay and UI.inspect);
+- `technical/interfaces/captures/`: 15 JPEGs, 2.2 MiB in total.
 
-**Herramienta.** `apps/captures.ts`:
-- verifica el sello del `dist`: commit `79766630…`, `treeClean`;
-- reutiliza las capturas válidas;
-- hace las nuevas con Playwright siguiendo los pasos de las pruebas E2E: C09 con el operador, el pasajero y el investigador en el mismo contexto; la reproducción con la sesión de muestra; y la inspección.
+**Tool.** `apps/captures.ts`:
+- verifies the `dist` stamp: commit `79766630…`, `treeClean`;
+- reuses the valid screenshots;
+- takes the new ones with Playwright, following the steps of the E2E tests: C09 with the operator, the passenger and the researcher in the same context; the replay with the sample session; and the inspection.
 
-**Cobertura.** `traceability/links.json` se actualiza, y `build-coverage.ts` muestra «no aplica» en la columna de modelo y comprueba las anclas.
+**Coverage.** `traceability/links.json` is updated, and `build-coverage.ts` shows «no aplica» in the model column and checks the anchors.
 
-### D.4 · Coherencia
+### D.4 · Consistency
 
 **`ROBOT_SPECIFICATION.md` §5:**
-- §5.1 conserva sin cambios la especificación inicial, con una nota;
-- §5.2 recoge la implementación efectiva, con dónde está en el código y su decisión: envolvente, velocidad, aceleración y deceleración, huella, distancia social (no implementada), pantalla, estados, patrulla (no implementada), idiomas, respuestas y registro de parámetros;
-- §5.3 enumera las limitaciones.
+- §5.1 keeps the initial specification unchanged, with a note;
+- §5.2 records the effective implementation, with where it is in the code and its decision: envelope, speed, acceleration and deceleration, footprint, social distance (not implemented), screen, states, patrol (not implemented), languages, responses and parameter logging;
+- §5.3 lists the limitations.
 
 **`docs/TRACEABILITY.md`:**
-- el segundo apartado «4» pasa a ser el 5;
-- la nota de §3 aclara que la patrulla no está en el catálogo de 32 estados ni en el código;
-- se explica la correspondencia de `sim.pose` y `sim.follow.lost` con los nombres reales;
-- no cambia ningún estado.
+- the second section "4" becomes 5;
+- the note in §3 clarifies that patrol is neither in the catalogue of 32 states nor in the code;
+- the correspondence of `sim.pose` and `sim.follow.lost` with the actual names is explained;
+- no status changes.
 
-**`docs/ROADMAP.md`:** notas a F1-1, F1-4, F1-5, F1-8 y F1-9, cuya redacción inicial no coincide con la implementación. Los estados no cambian.
+**`docs/ROADMAP.md`:** notes on F1-1, F1-4, F1-5, F1-8 and F1-9, whose initial wording does not match the implementation. The statuses do not change.
 
-**`docs/DATA_DICTIONARY.md`:** tres filas corregidas:
-- los valores de `meta.condition`;
-- la deceleración. *D6: esta corrección de D4 era errónea: decía que la deceleración era el doble de `accel`. Al llegar, el robot frena a `accel`, y el doble es solo un tope. D6 la rehace (§8, H01);*
-- la quinta categoría de C09, `off_task`.
+**`docs/DATA_DICTIONARY.md`:** three rows corrected:
+- the values of `meta.condition`;
+- the deceleration. *D6: this D4 correction was wrong: it said that the deceleration was twice `accel`. On arrival, the robot brakes at `accel`, and twice that value is only a cap. D6 redoes it (§8, H01);*
+- the fifth C09 category, `off_task`.
 
-La prueba `dataDictionary.test.ts` sigue en verde.
+The `dataDictionary.test.ts` test is still green.
 
-**Auditoría:**
-- `technical/AUDIT.md` lleva anotaciones de lo corregido;
-- en `audit/verify-audit.ts`, la comprobación D-1 informa ahora de la corrección, que antes seguía dando «desactualizado».
+**Audit:**
+- `technical/AUDIT.md` carries annotations of what has been corrected;
+- in `audit/verify-audit.ts`, check D-1 now reports the correction; before, it still returned «desactualizado» ("outdated").
 
-**`docs/floorplans/README.md`.** Documenta la procedencia de las figuras. La nueva `audit/floorplan-previews.ts` comprueba, sin regenerarlos, que cada PNG corresponde a su SVG: IoU de tinta entre 0,982 y 0,999.
+**`docs/floorplans/README.md`.** It documents the provenance of the figures. The new `audit/floorplan-previews.ts` checks, without regenerating them, that each PNG corresponds to its SVG: ink IoU between 0.982 and 0.999.
 
-**Otros documentos:**
-- `technical/t4/T4-OBS-3_NOTA.md`: precisión sobre las versiones;
-- `docs/academic/NOTAS_FASE_D_PARA_CLAUDE_DESKTOP.md`: notas nuevas para Claude Desktop.
+**Other documents:**
+- `technical/t4/T4-OBS-3_NOTA.md`: clarification about the versions;
+- `docs/academic/NOTAS_FASE_D_PARA_CLAUDE_DESKTOP.md`: new notes for Claude Desktop.
 
-### D.5 · Entrega
+### D.5 · Delivery
 
-- **Índices:** `technical/README.md` (tabla de fases y documentación anotada), `TOOLS.md`, `validation/README.md`, `diagrams/README.md` y `tools/docs/README.md`.
-- **Herramienta nueva:** `validation/references.ts`, que comprueba los enlaces de todo el Markdown.
-- **Determinismo:** `validation/determinism.ts` incluye ahora la verificación de arquitectura, su regresión y la de referencias.
-- **Tamaño.** La fase D (D1–D5) añade **3,46 MiB** al árbol versionado: 15 capturas JPEG (2,2 MiB), 13 SVG de diagramas (0,9 MiB) y JSON de validación.
-  - Sobre la etiqueta final, el total pasa de 28,5 MiB (fases A–C, tamaño aceptado por Work en C8) a **31,9 MiB**.
-  - *D6: estas cifras se publicaron antes con la unidad «MB», pero eran MiB (H14). El valor definitivo tras D6 está en §8.*
-  - No se ha configurado LFS ni se ha tocado la release privada. Se somete a Work.
+- **Indexes:** `technical/README.md` (phase table and annotated documentation), `TOOLS.md`, `validation/README.md`, `diagrams/README.md` and `tools/docs/README.md`.
+- **New tool:** `validation/references.ts`, which checks the links of all the Markdown.
+- **Determinism:** `validation/determinism.ts` now includes the architecture verification, its regression and the references regression.
+- **Size.** Phase D (D1–D5) adds **3.46 MiB** to the versioned tree: 15 JPEG screenshots (2.2 MiB), 13 diagram SVGs (0.9 MiB) and validation JSON.
+  - On top of the final tag, the total goes from 28.5 MiB (phases A–C, size accepted by Work in C8) to **31.9 MiB**.
+  - *D6: these figures were previously published with the unit "MB", but they were MiB (H14). The definitive value after D6 is in §8.*
+  - LFS has not been configured and the private release has not been touched. This is submitted to Work.
 
-## 3. Pruebas ejecutadas
+## 3. Tests run
 
-| Prueba | Resultado |
+| Test | Result |
 |---|---|
-| `node --no-warnings tools/docs/lib/invariants.ts` | etiqueta → `79766630b437…`; `git diff final-2026-12-11 -- src tests package.json … floorplans` **vacío**; `assets/reference-private` sin archivos versionados |
-| `npm run typecheck` | sin errores |
-| `npx vitest run` | **22 archivos, 252/252 pruebas** (incluidas `dataDictionary` y `stateCatalogue`) |
-| `validation/t4-compare.ts` | glTF completo, 0 errores y 0 avisos en los 3 GLB · identificadores únicos · plano ↔ escena 62/62 · escena ↔ Blender 33/33 y 31/31 · IoU 0,9994 y 0,9924 · obstáculos macizos cubiertos · rejillas y rutas iguales a la referencia: **APROBADO (8/8)** |
-| `validation/robot-compare.ts` | **38/38** (14 comprobaciones nuevas de nombres únicos; las métricas de C8 no cambian: IoU 0,9995, 0,9993 y 0,9984) |
-| `tests/t4-integrity.regression.ts` | **REGRESIÓN OK**: 10 alteraciones detectadas con fila estructurada y salida 1, y el control da salida 0. La misma utilidad detecta el nombre `plinth` duplicado en el robot |
-| `tests/t4-blender.regression.ts` | **REGRESIÓN OK** tras adaptarla (§4.2): sin cubierta → «FALTAN: roof»; sin `Node_198` → «FALTAN: Node_198»; publicado → salida 0 |
-| `tests/gltf-validation`, `hlr-chain` y `pdf-scale` | **REGRESIÓN OK** las tres |
-| `diagrams/verify-architecture.ts` | **166/166**: 45 tipos de evento, 9 mensajes y 7 operaciones del operador. Transiciones que solo admite la API: `choose→guiding` y `confirm→guiding` con `resumeRobot` (ARQ-OBS-1) |
-| `tests/architecture-diagrams.regression.ts` | **REGRESIÓN OK**: 16 errores introducidos, todos detectados con la comprobación esperada; el control da salida 0 |
-| `traceability/build-coverage.ts` | **94 elementos · cubierto 94** (antes 86 + 8 «pendiente D») |
-| `audit/verify-audit.ts` | 28 comprobaciones · 0 discrepancias |
-| `audit/floorplan-previews.ts` | 4 PNG: IoU de tinta 0,9989, 0,9823, 0,9976 y 0,9830; diferencia media 0,02–0,14/255 |
-| `validation/determinism.ts` (sin navegador ni Blender) | **43/43** recursos geométricos regenerados e **idénticos**. Los 9 de navegador y Blender no se regeneran, por diseño, como en C8 |
-| `validation/references.ts` (ejecución final) | 77 archivos · 1128 enlaces · **0 rotos** |
-| `validation/manifest-check.ts` | 242 salidas (3 en la release privada) · 1349 entradas con hash · 29 entradas por referencia de Git · **0 discrepancias** |
+| `node --no-warnings tools/docs/lib/invariants.ts` | tag → `79766630b437…`; `git diff final-2026-12-11 -- src tests package.json … floorplans` **empty**; `assets/reference-private` without versioned files |
+| `npm run typecheck` | no errors |
+| `npx vitest run` | **22 files, 252/252 tests** (including `dataDictionary` and `stateCatalogue`) |
+| `validation/t4-compare.ts` | complete glTF, 0 errors and 0 warnings in the 3 GLBs · unique identifiers · floor plan ↔ scene 62/62 · scene ↔ Blender 33/33 and 31/31 · IoU 0.9994 and 0.9924 · solid obstacles covered · grids and routes equal to the reference: **APROBADO (8/8)** ("passed") |
+| `validation/robot-compare.ts` | **38/38** (14 new unique-name checks; the C8 metrics do not change: IoU 0.9995, 0.9993 and 0.9984) |
+| `tests/t4-integrity.regression.ts` | **REGRESIÓN OK** ("regression OK"): 10 alterations detected with a structured row and exit code 1, and the control gives exit code 0. The same utility detects the duplicated name `plinth` in the robot |
+| `tests/t4-blender.regression.ts` | **REGRESIÓN OK** after adapting it (§4.2): without the roof → «FALTAN: roof» ("MISSING: roof"); without `Node_198` → «FALTAN: Node_198»; published file → exit code 0 |
+| `tests/gltf-validation`, `hlr-chain` and `pdf-scale` | **REGRESIÓN OK** all three |
+| `diagrams/verify-architecture.ts` | **166/166**: 45 event types, 9 messages and 7 operator operations. Transitions that only the API allows: `choose→guiding` and `confirm→guiding` with `resumeRobot` (ARQ-OBS-1) |
+| `tests/architecture-diagrams.regression.ts` | **REGRESIÓN OK**: 16 errors introduced, all detected by the expected check; the control gives exit code 0 |
+| `traceability/build-coverage.ts` | **94 elements · 94 covered** (previously 86 + 8 «pendiente D» ("pending D")) |
+| `audit/verify-audit.ts` | 28 checks · 0 discrepancies |
+| `audit/floorplan-previews.ts` | 4 PNGs: ink IoU 0.9989, 0.9823, 0.9976 and 0.9830; mean difference 0.02–0.14/255 |
+| `validation/determinism.ts` (without browser or Blender) | **43/43** geometric resources regenerated and **identical**. The 9 from the browser and Blender are not regenerated, by design, as in C8 |
+| `validation/references.ts` (final run) | 77 files · 1128 links · **0 broken** |
+| `validation/manifest-check.ts` | 242 outputs (3 in the private release) · 1349 hashed entries · 29 entries by Git reference · **0 discrepancies** |
 
-No se repite la batería E2E: el simulador no cambia. Las capturas nuevas se hicieron con el `dist` de `7976663`, sin compilar nada nuevo.
+The E2E battery is not repeated: the simulator does not change. The new screenshots were taken with the `dist` of `7976663`, without building anything new.
 
-## 4. Hallazgos y decisiones de implementación
+## 4. Findings and implementation decisions
 
-1. **ARQ-OBS-1 · Transiciones que admite la API pero no el panel.**
-   - **Qué se observó.** Ejecutando `MissionSim` con llamadas directas, `resumeRobot()` lleva de `choose` o de `confirm` a `guiding` cuando el robot está en pausa, o esperando con la distancia recuperada.
-   - **Por qué no ocurre en la aplicación.** El panel no ofrece «Reanudar» en esas pantallas, así que el participante no puede producirlas.
-   - **Tratamiento.** Se documenta en `ARCHITECTURE.md` §7 sin corregirla, porque `src/` está congelado. Los diagramas muestran lo que permite la aplicación.
+1. **ARQ-OBS-1 · Transitions that the API allows but the panel does not.**
+   - **What was observed.** Running `MissionSim` with direct calls, `resumeRobot()` leads from `choose` or from `confirm` to `guiding` when the robot is paused, or waiting with the distance recovered.
+   - **Why it does not happen in the application.** The panel does not offer «Reanudar» ("Resume") on those screens, so the participant cannot produce them.
+   - **Treatment.** It is documented in `ARCHITECTURE.md` §7 without fixing it, because `src/` is frozen. The diagrams show what the application allows.
 
-2. **Regresión de C8 desactualizada por D.1.** Al pasar el emparejamiento con Blender a `topObjects` (D.1), la regresión `t4-blender` de C8 seguía quitando el grupo solo del campo `groups`, que ya no se usa para emparejar. Dejó de fallar con el grupo ausente.
-   - **Cómo se detectó.** Al volver a ejecutar todas las regresiones en D.5.
-   - **Corrección.** La regresión quita ahora el grupo de los dos campos, como haría una importación real sin ese grupo, y vuelve a detectarlo.
-   - **El comparador estaba bien:** con el grupo ausente de `topObjects` detecta «falta en la importación».
+2. **C8 regression made outdated by D.1.** When the matching with Blender moved to `topObjects` (D.1), the C8 `t4-blender` regression still removed the group only from the `groups` field, which is no longer used for matching. It stopped failing with the group missing.
+   - **How it was detected.** When all the regressions were run again in D.5.
+   - **Fix.** The regression now removes the group from both fields, as a real import without that group would, and detects it again.
+   - **The comparator was correct:** with the group missing from `topObjects` it detects «falta en la importación» ("missing in the import").
 
-3. **Anclas de encabezados con enlaces.** El cálculo de anclas usaba el texto Markdown en bruto. GitHub usa el texto ya renderizado, así que un encabezado con un enlace daba un ancla distinta, y dos anclas correctas de `models/README.md` parecían rotas. Se corrige en `lib/markdown.ts`, que además ignora las líneas `#` dentro de bloques de código.
+3. **Anchors of headings with links.** The anchor calculation used the raw Markdown text. GitHub uses the already rendered text, so a heading with a link gave a different anchor, and two correct anchors of `models/README.md` appeared broken. This is fixed in `lib/markdown.ts`, which also ignores `#` lines inside code blocks.
 
-4. **Disposición de los diagramas de estados.** Se dibujan de arriba abajo, porque de izquierda a derecha medían más de 2900 px de ancho. Se intentó forzar el orden C01–C10 en ARQ-13 con enlaces invisibles, pero empeoraba la disposición y se descartó.
+4. **Layout of the state diagrams.** They are drawn top to bottom, because left to right they were more than 2900 px wide. An attempt was made to force the C01–C10 order in ARQ-13 with invisible links, but it made the layout worse and was discarded.
 
-5. **Binarios visuales.** La ejecución de determinismo regenera los PDF y PNG de las láminas. Los 30 cuyo SVG no cambió (29 de las láminas y VAL-ROB-001) se restauran a la copia versionada y el manifiesto apunta a ella, como en B7 y C8. Ninguna lámina ha cambiado de contenido en la fase D.
+5. **Visual binaries.** The determinism run regenerates the PDFs and PNGs of the sheets. The 30 whose SVG did not change (29 of the sheets and VAL-ROB-001) are restored to the versioned copy and the manifest points to it, as in B7 and C8. No sheet has changed content in phase D.
 
-6. **Procedencia en el manifiesto.** Los generadores que cambian en la fase D quedan registrados como entrada por referencia de Git, con la versión que produjo cada recurso, y no con su hash actual. Solo se hace cuando el hash registrado es exactamente el de esa versión, sin regenerar nada:
-   - `blender/build_t4_blend.py` y `t4/blender.ts` (cambiados en D1) → `c1c5c6e`, para las máscaras, los renders de Cycles y el `.blend` de la release. Volver a ejecutar Blender cambiaría la release.
-   - `apps/captures.ts` → D3 (`5963548`), para las 15 capturas. El archivo del paquete de medios, que está fuera del repositorio, pasa de `sources` a `params.externalSource`, con su SHA-256.
+6. **Provenance in the manifest.** The generators that change in phase D are recorded as entries by Git reference, with the version that produced each resource, and not with their current hash. This is done only when the recorded hash is exactly that of that version, without regenerating anything:
+   - `blender/build_t4_blend.py` and `t4/blender.ts` (changed in D1) → `c1c5c6e`, for the masks, the Cycles renders and the `.blend` of the release. Running Blender again would change the release.
+   - `apps/captures.ts` → D3 (`5963548`), for the 15 screenshots. The media package file, which is outside the repository, moves from `sources` to `params.externalSource`, with its SHA-256.
 
-7. **Lo que no se ha tocado.**
-   - `DECISIONS.md` y los estados de TRACEABILITY y ROADMAP: los cambios se proponen en §5.
-   - La memoria académica.
-   - El README, que corresponde a la fase E.
-   - Los comentarios contradictorios de `conceptB.ts`: están en `src/` y ya figuran como OBS-3 en `robot/OBSERVATIONS.md`.
+7. **What has not been touched.**
+   - `DECISIONS.md` and the statuses in TRACEABILITY and ROADMAP: the changes are proposed in §5.
+   - The academic report.
+   - The README, which belongs to phase E.
+   - The contradictory comments in `conceptB.ts`: they are in `src/` and are already listed as OBS-3 in `robot/OBSERVATIONS.md`.
 
-## 5. Propuestas para Work (no aplicadas)
+## 5. Proposals for Work (not applied)
 
-1. **Estados de D-001 a D-012.** Siguen como «propuesta». Esto es lo que muestra el repositorio de `7976663`. Work decide el estado de cada una.
+1. **Statuses of D-001 to D-012.** They remain "proposed". This is what the repository at `7976663` shows. Work decides the status of each one.
 
-   | Decisión | Lo que se observa | Estado que podría corresponder |
+   | Decision | What is observed | Status that could apply |
    |---|---|---|
-   | D-001 Repositorio y fases | repositorio propio, informes por fase | aplicada |
-   | D-002 Stack y versiones | React 19, R3F 9, three 0.187, Vite 8, Zustand 5, Vitest 5 y Playwright 1.65. TypeScript es la **5.9**, no la 7; la propia decisión preveía degradar una versión mayor | aplicada con TypeScript 5 |
-   | D-003 Sin backend, persistencia local | sin backend y con exportación en el cliente, pero **sin IndexedDB ni localStorage**: la sesión vive en memoria y se descarga | aplicada en parte |
-   | D-004 Escenario de unos 180 × 72 m | sector de 144 × 80 m tras D-014, D-017 y D-021 | sustituida |
-   | D-005 Arquetipo parametrizado | parámetros exportados en `params`; valores distintos de los iniciales (`ROBOT_SPECIFICATION.md` §5.2) | aplicada con otros valores |
-   | D-006 Estados y patrulla | otros estados y sin patrulla (D-031). *D6: antes citaba también D-019, que no define estados* | sustituida |
-   | D-007 Guion y Mago de Oz | flujo fijo de pantallas y Mago de Oz con guion cerrado (D-033); sin árbol de diálogo multilingüe | aplicada en parte |
-   | D-008 `sim.*` / `participant.*` | actores sin `sim.*`; `t_elapsed` en lugar de `t_sim`; columna `origin` | sustituida por el modelo de actores |
-   | D-009 Idiomas | solo español en la interfaz | no aplicada |
-   | D-010 Rejilla y A* | A* propio determinista, con celda de **0,25 m** en lugar de 0,5 m | aplicada con otra celda |
-   | D-011 Robot procedural | robot procedural en código; diseño B (D-024, D-025) | aplicada (diseño sustituido) |
-   | D-012 Idioma de la documentación | documentación en español y código en inglés | aplicada |
-2. **D-015.** Figura «abierta» en `DECISIONS.md` y «aplicada» en `assets/MANIFEST.md`. La decisión es de Fabricio.
-3. **Erratas o adendas:**
-   - D-033 dice «cuatro categorías», pero el guion `c09-v2` tiene cinco;
-   - D-030 cita 23 tipos de evento y D-032 23 fichas, que eran las cifras de su bloque; hoy son 45 tipos y 32 fichas.
-4. **R9** (controles del moderador). `TRACEABILITY.md` §5 lo da por «Implementado», pero su criterio F2-4 está «Parcial» en el ROADMAP porque faltan las notas con marca temporal y el salto a una marca. Se propone «Parcial».
+   | D-001 Repository and phases | own repository, reports per phase | applied |
+   | D-002 Stack and versions | React 19, R3F 9, three 0.187, Vite 8, Zustand 5, Vitest 5 and Playwright 1.65. TypeScript is **5.9**, not 7; the decision itself anticipated downgrading one major version | applied with TypeScript 5 |
+   | D-003 No backend, local persistence | no backend and with client-side export, but **without IndexedDB or localStorage**: the session lives in memory and is downloaded | partly applied |
+   | D-004 Scenario of about 180 × 72 m | 144 × 80 m sector after D-014, D-017 and D-021 | superseded |
+   | D-005 Parameterized archetype | parameters exported in `params`; values different from the initial ones (`ROBOT_SPECIFICATION.md` §5.2) | applied with other values |
+   | D-006 States and patrol | other states and no patrol (D-031). *D6: it previously also cited D-019, which does not define states* | superseded |
+   | D-007 Script and Wizard of Oz | fixed screen flow and Wizard of Oz with a closed script (D-033); no multilingual dialogue tree | partly applied |
+   | D-008 `sim.*` / `participant.*` | actors without `sim.*`; `t_elapsed` instead of `t_sim`; `origin` column | superseded by the actor model |
+   | D-009 Languages | Spanish only in the interface | not applied |
+   | D-010 Grid and A* | own deterministic A*, with a **0.25 m** cell instead of 0.5 m | applied with another cell size |
+   | D-011 Procedural robot | procedural robot in code; design B (D-024, D-025) | applied (design superseded) |
+   | D-012 Documentation language | documentation in Spanish and code in English | applied |
+2. **D-015.** It appears as "open" in `DECISIONS.md` and as "applied" in `assets/MANIFEST.md`. The decision is Fabricio's.
+3. **Errata or addenda:**
+   - D-033 says "four categories", but the `c09-v2` script has five;
+   - D-030 cites 23 event types and D-032 23 catalogue entries, which were the figures of their block; today there are 45 types and 32 entries.
+4. **R9** (moderator controls). `TRACEABILITY.md` §5 considers it "Implemented", but its criterion F2-4 is "Partial" in the ROADMAP because the timestamped notes and the jump to a mark are missing. "Partial" is proposed.
 
-## 6. Limitaciones
+## 6. Limitations
 
-- **Cobertura de las máquinas de estados.** Se comprueban por exploración aleatoria con semilla fija: 54 000 acciones por modo. Es una evidencia fuerte de que no faltan transiciones alcanzables, pero no una demostración exhaustiva. La lectura del código coincide con lo observado.
-- **`robot.no_route`.** No aparece en la exploración: con los datos reales siempre hay ruta. Se documenta por el código.
-- **SVG de los diagramas.** Los genera Mermaid en Chrome y dependen de las fuentes del navegador (clase `visual`). GitHub dibuja la fuente Mermaid con su propio estilo.
-- **Capturas de interfaces.** Las nuevas se hicieron con Chrome visible en este Mac. Las reutilizadas proceden de un paquete externo al repositorio, cuyo hash queda en el manifiesto.
-- **Vistas previas de `docs/floorplans/`.** Se ha medido que corresponden a su SVG, pero la herramienta y las fuentes con que se rasterizaron siguen sin conocerse.
+- **Coverage of the state machines.** They are checked by random exploration with a fixed seed: 54,000 actions per mode. This is strong evidence that no reachable transitions are missing, but not an exhaustive proof. Reading the code agrees with what was observed.
+- **`robot.no_route`.** It does not appear in the exploration: with the real data there is always a route. It is documented from the code.
+- **Diagram SVGs.** They are generated by Mermaid in Chrome and depend on the browser fonts (class `visual`). GitHub draws the Mermaid source with its own style.
+- **Interface screenshots.** The new ones were taken with a visible Chrome on this Mac. The reused ones come from a package external to the repository, whose hash is recorded in the manifest.
+- **Previews in `docs/floorplans/`.** It has been measured that they correspond to their SVG, but the tool and fonts with which they were rasterized remain unknown.
 
-## 7. Siguientes pasos
+## 7. Next steps
 
-- **Fase E**, pendiente de autorización: identidad visual, presentación profesional del repositorio y README bilingüe. El README actual sigue con el estado del bloque 3, como señaló la auditoría.
-- Decisión de Work sobre las propuestas de §5.
+- **Phase E**, pending authorization: visual identity, professional presentation of the repository and bilingual README. The current README still shows the status of block 3, as the audit pointed out.
+- Work's decision on the proposals in §5.
 
-## 8. D6 · Correcciones de la revisión independiente
+## 8. D6 · Fixes from the independent review
 
-**Origen.** Codex no pudo revisar la fase D porque se agotó su cuota de uso. A petición de Fabricio, Claude Code hizo una revisión independiente con tres revisores separados (validación T4, arquitectura y hechos de la documentación), y comprobó cada hallazgo en el código.
+**Origin.** Codex could not review phase D because its usage quota had run out. At Fabricio's request, Claude Code carried out an independent review with three separate reviewers (T4 validation, architecture and documentation facts), and checked each finding in the code.
 
-**Qué encontró.** 28 problemas reales:
-- 15 de contenido: afirmaciones falsas o imprecisas;
-- 9 huecos de la validación T4 (D1);
-- 4 huecos del verificador de arquitectura (D2).
+**What it found.** 28 real problems:
+- 15 of content: false or imprecise statements;
+- 9 gaps in the T4 validation (D1);
+- 4 gaps in the architecture verifier (D2).
 
-Fabricio aprobó corregirlos todos en D6.
+Fabricio approved fixing all of them in D6.
 
-**Cómo se demuestra cada corrección.**
-1. Las regresiones añaden un caso por hueco.
-2. Cada caso nuevo se ejecuta también con la herramienta tal como estaba al final de D5 (`8b4ef35`), sobre los diagramas o entradas de esa versión con el mismo defecto (`tools/docs/lib/before.ts`).
-3. Así queda registrado que el defecto pasaba antes, que ahora falla por el motivo esperado y que el caso válido sigue pasando.
+**How each fix is demonstrated.**
+1. The regressions add one case per gap.
+2. Each new case is also run with the tool as it was at the end of D5 (`8b4ef35`), on the diagrams or inputs of that version with the same defect (`tools/docs/lib/before.ts`).
+3. This records that the defect used to pass, that it now fails for the expected reason and that the valid case still passes.
 
-No se ha ajustado ninguna tolerancia ni criterio para obtener resultados. La única tolerancia nueva es la de la deceleración medida, ±0,05 m/s², fijada antes de medir; la de los anillos de espera pasa de 10 mm a 1 mm, la de todos los demás elementos.
+No tolerance or criterion has been adjusted to obtain results. The only new tolerance is the one for the measured deceleration, ±0.05 m/s², set before measuring; the one for the wait rings goes from 10 mm to 1 mm, the tolerance of all the other elements.
 
-### 8.1 Matriz D6
+### 8.1 D6 matrix
 
-| ID | Hallazgo | Archivos afectados | Corrección | Evidencia | Estado |
+| ID | Finding | Affected files | Fix | Evidence | Status |
 |---|---|---|---|---|---|
-| H01 | El robot «frena a 1,0 m/s²»: falso. Al llegar frena a 0,5 m/s² (perfil `√(2·a·d)`); 1,0 m/s² es solo el tope | `ROBOT_SPECIFICATION.md` §5.2, `DATA_DICTIONARY.md`, notas para Claude Desktop, ARQ-08, `ARCHITECTURE.md` §9, `AUDIT.md`; de la fase B: `robot/CAPABILITIES.md`, `robot-functional-architecture.mmd` y ROB-008 (rev. B) | texto corregido en todos, con nota del cambio; ROB-008 pasa a la revisión B | deceleración **medida** con `RobotController` en el verificador: mediana de llegada 0,512 m/s², máx. 0,617; pausa 1,0. Caso `old-deceleration`: antes pasaba, ahora F-1 | corregido |
-| H02 | «No hay reanudación automática tras un bloqueo»: falso | `ARCHITECTURE.md` §6 | `blocked → guide` documentada como automática; columna «Tipo» | `mission.ts:551-552`; arista «automática · step() · robot.unblocked» verificada por R-3 | corregido |
-| H03 | «La inspección no ejecuta pasos»: falso | `ARCHITECTURE.md` §2, ARQ-01 | las recetas ejecutan `step()` | `stateCatalogue.ts:32-33`, enlace `#L32` verificado (M-3) | corregido |
-| H04 | «Solo en `7976663`» para C01, C09 y C10: inexacto | ARQ-13, `ARCHITECTURE.md` §14, notas para Claude Desktop, `T4-OBS-3_NOTA.md` | «no en `8a91a40`, desde el bloque N» | C-2 comprueba con Git el commit que añadió cada vista (`c3346df`, `58df637`, `16f146e`); C-4 prohíbe «solo 7976663». Casos `wrong-block` y `solo-7976663`: antes pasaban | corregido |
-| H05 | El README de interfaces afirmaba algo no verificado sobre las capturas de la memoria | `interfaces/README.md` | se elimina; ahora dice en qué vistas aparece la franja de aviso | `className="disclaimer"` en PassengerApp, InspectApp y RobotConceptsApp, no en ResearcherApp | corregido |
-| H06 | Web Lock: «8 intentos» | ARQ-04 | 9 intentos (8 reintentos cada 250 ms) | F-1 calcula N + 1 a partir de `tryAcquire(N)`. Caso `old-web-lock`: antes pasaba | corregido |
-| H07 | Reproducción: «exige session@0.1 o @0.2»; la comprobación leía un comentario | ARQ-12, `ARCHITECTURE.md` §13 | solo exige el prefijo `airport-hri-lab/session@` | F-1 contra el código (`s.schema.startsWith`). Caso `old-replay-schema`: antes pasaba | corregido |
-| H08 | ARQ-03 daba a entender que el operador exporta | ARQ-03; verificador | nodos separados; nueva comprobación P-5 de emisor y receptor de cada mensaje | P-5 coteja 28 parejas con `post({ kind` y `m.kind ===`. Caso `operator-receives-export`: antes pasaba | corregido |
-| H09 | Nota de ARQ-09: «el reinicio abre el intento» | ARQ-09 | «crea el intento siguiente en `not_started`» | arista `closed → not_started` observada (A-2) | corregido |
-| H10 | Para los estados se citaba D-019, que no los define | `ROBOT_SPECIFICATION.md` §5.2, informe §5 | D-006 (inicial) y D-031 | `DECISIONS.md` L229-247: D-031 nombra `paused`, `waiting_passenger` y `blocked` | corregido |
-| H11 | Descripción inexacta de la fila «Control» del investigador | `interfaces/README.md` | texto exacto | `ResearcherApp.tsx:164` | corregido |
-| H12 | Referencia de línea incompleta (tarjeta de tarea) | `interfaces/README.md` | `:389`, `:433`, `:441-442`, `:373` y `:79-81` | lectura de `PassengerApp.tsx` | corregido |
-| H13 | La matriz daba «ambos» escenarios al operador | `traceability/inventory.ts` → `COVERAGE.md` | `ab` | `wizardConfigProblem` (`mission.ts:717`) | corregido |
-| H14 | Tamaños en MiB etiquetados como «MB» | informe, PR | unidades MiB y valor definitivo (§8.3) | `git ls-tree -l` | corregido |
-| H15 | «Vertical» con dos sentidos en las notas para Claude Desktop | notas para Claude Desktop §2 y §6 | se distinguen el formato apaisado y «sin inclinar» | `conceptB.ts:41-44` | corregido |
-| H16 | Una fila de cintas sin la cinta pasaba | `t4-compare.ts` | la caja de la cinta de cada fila se comprueba (x0…x1, 0,875–0,925 m) | caso «cinta ausente con postes y bases»: antes pasaba, ahora «cinta ausente» | corregido |
-| H17 | Un elemento duplicado bajo un grupo sin nombre no se detectaba; un nombre `.NNN` en el GLB podía confundirse tras la normalización | `glb.ts` (`glbNameIssues`, sufijo `.NNN`), `t4-compare.ts` | nombres únicos a cualquier profundidad; motivo explícito para `.NNN` | caso de duplicado: antes pasaba. Caso `.NNN`: antes se detectaba por otra vía (la duplicidad en Blender), ahora con su motivo | corregido |
-| H18 | El suelo solo se comprobaba en A/B, y solo su presencia | `t4-compare.ts` | suelo en los dos escenarios, con su rectángulo exacto | casos «suelo ausente (facturación)» y «suelo alterado (A/B)»: antes pasaban. El plano pasa de 62 a 64 filas | corregido |
-| H19 | Un GLB corrupto acababa en excepción o en geometría inválida | `t4-compare.ts` | se valida antes de leer; un archivo rechazado es un fallo estructurado y no se lee | caso del archivo cortado: antes, excepción. Caso del accesor corrupto: antes leía geometría inválida y daba motivos engañosos (malla de quioscos ausente) | corregido |
-| H20 | Los anillos de espera aceptaban 10 mm con `ok: true` fijo | `t4-compare.ts` | la misma tolerancia de 1 mm que el resto | caso «anillo desplazado 5 mm»: antes pasaba, ahora «desviación 0,005 m» | corregido |
-| H21 | El caso `Node_<índice>` no probaba su propia comprobación | regresión de integridad | nombre sin colisión; exige el motivo `Node_` y ningún «duplicado» | regresión | corregido |
-| H22 | La descripción del caso del poste ausente era errónea (también movía la cinta) | regresión de integridad | solo se mueve la cabeza del poste; se exige que no aparezca «cinta» | regresión | corregido |
-| H23 | No se comparaba el número de mallas de cada grupo con Blender | `glb.ts` (`meshNodes`), `t4-compare.ts` | comparación exacta GLB/Blender; hoy coinciden en todos los grupos | caso «una malla menos con la misma caja»: antes pasaba | corregido |
-| H24 | Un objeto vacío de Blender se etiquetaba «emparejamiento ambiguo» | `t4-compare.ts` | «objeto de Blender sin geometría» | caso: antes «emparejamiento ambiguo» | corregido |
-| H25 | Las etiquetas de los diagramas admitían eventos de otro camino, calificadores intercambiados y desenlaces cambiados | `explore-mission.ts`, `verify-architecture.ts`, ARQ-05, ARQ-06 y ARQ-09 | cada evento se atribuye a la función que lo emite; se comprueba línea a línea con calificadores; «automática» marca las transiciones de `step()` | casos `event-other-path` ×2, `swapped-c09-qualifiers` y `swapped-outcomes`: antes pasaban. `automatic-not-marked` es un requisito nuevo | corregido |
-| H26 | La arista `not_started → open` se añadía sin observarla | `explore-mission.ts` | «Empezar» es una acción observada | antes «×1» fijo; ahora 1492 observaciones en las 6 configuraciones | corregido |
-| H27 | ARQ-OBS-1 estaba incompleta y su comprobación era débil | `verify-architecture.ts` (X-1), `ARCHITECTURE.md` §7 | comparación por configuración; las filas deben coincidir exactamente; dos filas nuevas de C09 (`openDestinations()`) | casos `api-only-rows-missing` y `api-only-wrong-row`: antes pasaban | corregido |
-| H28 | No se comprobaban los nombres sin paréntesis ni las rutas con comodines | `verify-architecture.ts` (N-6, N-7), ARQ-03 | N-7 comprueba los nombres de componentes; N-6 exige que una ruta con comodines corresponda a algún archivo | casos `bare-name-missing` y `glob-path-no-match`: antes pasaban; ARQ-03 corregido a `src/data/**/*.json` | corregido |
+| H01 | The robot "brakes at 1.0 m/s²": false. On arrival it brakes at 0.5 m/s² (profile `√(2·a·d)`); 1.0 m/s² is only the cap | `ROBOT_SPECIFICATION.md` §5.2, `DATA_DICTIONARY.md`, notes for Claude Desktop, ARQ-08, `ARCHITECTURE.md` §9, `AUDIT.md`; from phase B: `robot/CAPABILITIES.md`, `robot-functional-architecture.mmd` and ROB-008 (rev. B) | text corrected in all of them, with a note of the change; ROB-008 moves to revision B | deceleration **measured** with `RobotController` in the verifier: arrival median 0.512 m/s², max. 0.617; pause 1.0. Case `old-deceleration`: passed before, now F-1 | fixed |
+| H02 | "There is no automatic resumption after a blockage": false | `ARCHITECTURE.md` §6 | `blocked → guide` documented as automatic; «Tipo» ("Type") column | `mission.ts:551-552`; edge «automática · step() · robot.unblocked» ("automatic · step() · robot.unblocked") verified by R-3 | fixed |
+| H03 | "Inspection does not run steps": false | `ARCHITECTURE.md` §2, ARQ-01 | the recipes run `step()` | `stateCatalogue.ts:32-33`, link `#L32` verified (M-3) | fixed |
+| H04 | "Only in `7976663`" for C01, C09 and C10: inaccurate | ARQ-13, `ARCHITECTURE.md` §14, notes for Claude Desktop, `T4-OBS-3_NOTA.md` | "not in `8a91a40`, since block N" | C-2 checks with Git the commit that added each view (`c3346df`, `58df637`, `16f146e`); C-4 forbids «solo 7976663» ("only …"). Cases `wrong-block` and `solo-7976663`: passed before | fixed |
+| H05 | The interfaces README claimed something unverified about the screenshots in the academic report | `interfaces/README.md` | removed; it now states in which views the disclaimer strip appears | `className="disclaimer"` in PassengerApp, InspectApp and RobotConceptsApp, not in ResearcherApp | fixed |
+| H06 | Web Lock: "8 attempts" | ARQ-04 | 9 attempts (8 retries every 250 ms) | F-1 computes N + 1 from `tryAcquire(N)`. Case `old-web-lock`: passed before | fixed |
+| H07 | Replay: "requires session@0.1 or @0.2"; the check read a comment | ARQ-12, `ARCHITECTURE.md` §13 | it only requires the prefix `airport-hri-lab/session@` | F-1 against the code (`s.schema.startsWith`). Case `old-replay-schema`: passed before | fixed |
+| H08 | ARQ-03 implied that the operator exports | ARQ-03; verifier | separate nodes; new check P-5 of the sender and receiver of each message | P-5 cross-checks 28 pairs with `post({ kind` and `m.kind ===`. Case `operator-receives-export`: passed before | fixed |
+| H09 | ARQ-09 note: "the restart opens the attempt" | ARQ-09 | "creates the next attempt in `not_started`" | edge `closed → not_started` observed (A-2) | fixed |
+| H10 | For the states, D-019 was cited, which does not define them | `ROBOT_SPECIFICATION.md` §5.2, report §5 | D-006 (initial) and D-031 | `DECISIONS.md` L229-247: D-031 names `paused`, `waiting_passenger` and `blocked` | fixed |
+| H11 | Inaccurate description of the researcher's «Control» row | `interfaces/README.md` | exact text | `ResearcherApp.tsx:164` | fixed |
+| H12 | Incomplete line reference (task card) | `interfaces/README.md` | `:389`, `:433`, `:441-442`, `:373` and `:79-81` | reading of `PassengerApp.tsx` | fixed |
+| H13 | The matrix gave the operator «ambos» ("both") scenarios | `traceability/inventory.ts` → `COVERAGE.md` | `ab` | `wizardConfigProblem` (`mission.ts:717`) | fixed |
+| H14 | Sizes in MiB labeled as "MB" | report, PR | MiB units and definitive value (§8.3) | `git ls-tree -l` | fixed |
+| H15 | «Vertical» with two meanings in the notes for Claude Desktop | notes for Claude Desktop §2 and §6 | the landscape format and «sin inclinar» ("untilted") are distinguished | `conceptB.ts:41-44` | fixed |
+| H16 | A barrier row without its belt passed | `t4-compare.ts` | the box of each row's belt is checked (x0…x1, 0.875–0.925 m) | case «cinta ausente con postes y bases» ("belt missing, with posts and bases"): passed before, now «cinta ausente» ("belt missing") | fixed |
+| H17 | A duplicated element under an unnamed group was not detected; a `.NNN` name in the GLB could be confused after normalization | `glb.ts` (`glbNameIssues`, `.NNN` suffix), `t4-compare.ts` | unique names at any depth; explicit reason for `.NNN` | duplicate case: passed before. `.NNN` case: previously detected by another route (the duplication in Blender), now with its own reason | fixed |
+| H18 | The floor was only checked in A/B, and only its presence | `t4-compare.ts` | floor in both scenarios, with its exact rectangle | cases «suelo ausente (facturación)» ("floor missing (check-in)") and «suelo alterado (A/B)» ("floor altered (A/B)"): passed before. The floor plan goes from 62 to 64 rows | fixed |
+| H19 | A corrupt GLB ended in an exception or in invalid geometry | `t4-compare.ts` | it is validated before being read; a rejected file is a structured failure and is not read | truncated-file case: before, an exception. Corrupt-accessor case: before, it read invalid geometry and gave misleading reasons (kiosk mesh missing) | fixed |
+| H20 | The wait rings accepted 10 mm with a hard-coded `ok: true` | `t4-compare.ts` | the same 1 mm tolerance as the rest | case «anillo desplazado 5 mm» ("ring displaced"): passed before, now «desviación 0.005 m» ("deviation") | fixed |
+| H21 | The `Node_<índice>` case did not test its own check | integrity regression | name without collision; it requires the `Node_` reason and no «duplicado» ("duplicate") | regression | fixed |
+| H22 | The description of the missing-post case was wrong (it also moved the belt) | integrity regression | only the post head is moved; «cinta» ("belt") is required not to appear | regression | fixed |
+| H23 | The number of meshes of each group was not compared with Blender | `glb.ts` (`meshNodes`), `t4-compare.ts` | exact GLB/Blender comparison; today they match in all groups | case «una malla menos con la misma caja» ("one mesh fewer with the same box"): passed before | fixed |
+| H24 | An empty Blender object was labeled «emparejamiento ambiguo» ("ambiguous match") | `t4-compare.ts` | «objeto de Blender sin geometría» ("Blender object without geometry") | case: before, «emparejamiento ambiguo» | fixed |
+| H25 | The diagram labels accepted events from another path, swapped qualifiers and changed outcomes | `explore-mission.ts`, `verify-architecture.ts`, ARQ-05, ARQ-06 and ARQ-09 | each event is attributed to the function that emits it; it is checked line by line with qualifiers; «automática» marks the `step()` transitions | cases `event-other-path` ×2, `swapped-c09-qualifiers` and `swapped-outcomes`: passed before. `automatic-not-marked` is a new requirement | fixed |
+| H26 | The edge `not_started → open` was added without being observed | `explore-mission.ts` | «Empezar» ("Start") is an observed action | before, a fixed "×1"; now 1492 observations across the 6 configurations | fixed |
+| H27 | ARQ-OBS-1 was incomplete and its check was weak | `verify-architecture.ts` (X-1), `ARCHITECTURE.md` §7 | comparison per configuration; the rows must match exactly; two new C09 rows (`openDestinations()`) | cases `api-only-rows-missing` and `api-only-wrong-row`: passed before | fixed |
+| H28 | Names without parentheses and paths with wildcards were not checked | `verify-architecture.ts` (N-6, N-7), ARQ-03 | N-7 checks the component names; N-6 requires a path with wildcards to correspond to some file | cases `bare-name-missing` and `glob-path-no-match`: passed before; ARQ-03 corrected to `src/data/**/*.json` | fixed |
 
-### 8.2 Resultados tras D6
+### 8.2 Results after D6
 
-Se conservan los resultados de D5 (§3). Cambios en las cifras:
+The D5 results are kept (§3). Changes in the figures:
 
-| Prueba | D5 | D6 |
+| Test | D5 | D6 |
 |---|---|---|
-| `t4-compare.ts` | 62/62 filas del plano; 8/8 | **64/64** (se añade el suelo de cada escenario), con las cintas comprobadas; mismo número de mallas que Blender en los 64 grupos; **8/8** |
-| `t4-integrity.regression.ts` | 10 casos | **20 casos y el control**: 2 corregidos y 10 nuevos con la herramienta anterior: 6 pasaban, 1 acababa en excepción y 3 fallaban por otro motivo |
-| `verify-architecture.ts` | 166/166 | **186/186**: comprobación por línea, «automática», API por configuración, P-5, N-7, C-4 y deceleración medida |
-| `architecture-diagrams.regression.ts` | 16 errores y el control | **31 errores y el control**, más la evidencia H26. De los 15 casos D6, 14 pasaban con el verificador anterior y 1 es un requisito nuevo |
-| Cobertura | 94/94 | **94/94** (el operador figura ahora en el escenario «ab») |
+| `t4-compare.ts` | 62/62 floor plan rows; 8/8 | **64/64** (the floor of each scenario is added), with the belts checked; same number of meshes as Blender in the 64 groups; **8/8** |
+| `t4-integrity.regression.ts` | 10 cases | **20 cases and the control**: 2 corrected and 10 new; with the previous tool, 6 passed, 1 ended in an exception and 3 failed for another reason |
+| `verify-architecture.ts` | 166/166 | **186/186**: per-line check, «automática», API per configuration, P-5, N-7, C-4 and measured deceleration |
+| `architecture-diagrams.regression.ts` | 16 errors and the control | **31 errors and the control**, plus the H26 evidence. Of the 15 D6 cases, 14 passed with the previous verifier and 1 is a new requirement |
+| Coverage | 94/94 | **94/94** (the operator now appears in scenario «ab») |
 
-### 8.3 Tamaño definitivo
+### 8.3 Definitive size
 
-**Total.** D6 añade **0,18 MiB** (192 469 bytes). El árbol versionado ocupa 69,06 MiB, frente a 36,93 MiB de la etiqueta final. Lo añadido por las fases A–D6 suma **32,13 MiB**:
-- 28,5 MiB de las fases A–C;
-- 3,46 MiB de D1–D5;
-- 0,18 MiB de D6.
+**Total.** D6 adds **0.18 MiB** (192,469 bytes). The versioned tree takes up 69.06 MiB, versus 36.93 MiB at the final tag. What phases A–D6 have added totals **32.13 MiB**:
+- 28.5 MiB from phases A–C;
+- 3.46 MiB from D1–D5;
+- 0.18 MiB from D6.
 
-**Qué aporta D6:**
-- `architecture-verification.json`, que ahora registra los métodos, eventos y calificadores de cada arista (+63 KiB);
-- las dos regresiones y sus resultados (+45 KiB);
-- la lámina ROB-008, revisión B (+12 KiB en el PNG).
+**What D6 contributes:**
+- `architecture-verification.json`, which now records the methods, events and qualifiers of each edge (+63 KiB);
+- the two regressions and their results (+45 KiB);
+- sheet ROB-008, revision B (+12 KiB in the PNG).
 
-**Respecto a lo aceptado por Work.** Supera en 0,2 MiB los «aproximadamente 31,9 MiB» que Work aceptó. Se le comunica.
-- Sin LFS.
-- La release privada no se ha tocado.
-- Las vistas previas se conservan con su calidad.
+**Relative to what Work accepted.** It exceeds by 0.2 MiB the "approximately 31.9 MiB" that Work accepted. Work is informed of this.
+- No LFS.
+- The private release has not been touched.
+- The previews keep their quality.
 
-### 8.4 Validaciones finales de D6
+### 8.4 Final D6 validations
 
-| Prueba | Resultado |
+| Test | Result |
 |---|---|
-| `lib/invariants.ts` | etiqueta → `79766630b437…`; `git diff final-2026-12-11 -- src tests package.json … floorplans` **vacío**; sin referencias privadas versionadas |
-| `npm run typecheck` · `npx vitest run` | sin errores · **22 archivos, 252/252** |
-| Regresiones de B, C y D | `gltf-validation`, `hlr-chain`, `pdf-scale`, `t4-blender`, `t4-integrity` y `architecture-diagrams`: **REGRESIÓN OK** las seis |
-| `t4-compare.ts` | glTF completo (0 errores, 0 avisos) · identificadores únicos a cualquier profundidad · plano ↔ escena **64/64** · escena ↔ Blender **33/33 y 31/31**, con el mismo número de mallas · IoU 0,9994 / 0,9924 · rejillas y rutas como la referencia: **APROBADO (8/8)** |
-| `robot-compare.ts` | **38/38**, sin cambios |
-| Escalas impresas | regresión `pdf-scale` OK. ROB-008, la única lámina con contenido nuevo, es «sin escala»; las láminas con escala no cambian |
+| `lib/invariants.ts` | tag → `79766630b437…`; `git diff final-2026-12-11 -- src tests package.json … floorplans` **empty**; no private references versioned |
+| `npm run typecheck` · `npx vitest run` | no errors · **22 files, 252/252** |
+| B, C and D regressions | `gltf-validation`, `hlr-chain`, `pdf-scale`, `t4-blender`, `t4-integrity` and `architecture-diagrams`: **REGRESIÓN OK** all six |
+| `t4-compare.ts` | complete glTF (0 errors, 0 warnings) · unique identifiers at any depth · floor plan ↔ scene **64/64** · scene ↔ Blender **33/33 and 31/31**, with the same number of meshes · IoU 0.9994 / 0.9924 · grids and routes as the reference: **APROBADO (8/8)** |
+| `robot-compare.ts` | **38/38**, unchanged |
+| Printed scales | `pdf-scale` regression OK. ROB-008, the only sheet with new content, is «sin escala» ("not to scale"); the sheets with a scale do not change |
 | `verify-architecture.ts` | **186/186** |
 | `build-coverage.ts` | **94/94** |
-| `references.ts` | 77 archivos · 1129 enlaces · **0 rotos** |
-| `verify-audit.ts` | 28 comprobaciones · 0 discrepancias (D-1 informa de la corrección) |
-| `determinism.ts` (sin navegador ni Blender) | **43/43** idénticos; 9 no regenerados, por diseño |
-| `manifest-check.ts` | 242 salidas (3 en la release privada) · 1339 entradas con hash · 44 por referencia de Git · **0 discrepancias** |
+| `references.ts` | 77 files · 1129 links · **0 broken** |
+| `verify-audit.ts` | 28 checks · 0 discrepancies (D-1 reports the correction) |
+| `determinism.ts` (without browser or Blender) | **43/43** identical; 9 not regenerated, by design |
+| `manifest-check.ts` | 242 outputs (3 in the private release) · 1339 hashed entries · 44 by Git reference · **0 discrepancies** |
 
-**Referencias de Git en el manifiesto.** Tres generadores cambiados en D6, o antes, quedan como entradas por referencia, siempre que el hash registrado sea exactamente el de esa versión:
-- `robot/sheets.ts` (D6, revisión B de ROB-008): `8b4ef35` para las láminas que no cambian;
-- `blender/build_t4_blend.py` y `t4/blender.ts`: `c1c5c6e`;
+**Git references in the manifest.** Three generators changed in D6, or earlier, remain as entries by reference, provided that the recorded hash is exactly that of that version:
+- `robot/sheets.ts` (D6, revision B of ROB-008): `8b4ef35` for the sheets that do not change;
+- `blender/build_t4_blend.py` and `t4/blender.ts`: `c1c5c6e`;
 - `apps/captures.ts`: `5963548`.
 
-**E2E.** No se repite la batería: el simulador no cambia.
+**E2E.** The battery is not repeated: the simulator does not change.
+
+### 8.5 Closure of phase D
+
+**Approval.** Fabricio formally approved the closure of phase D, including D6, in commit `b98294b` (2026-12-12).
+- He accepts the **32.13 MiB** of accumulated documentation.
+- The decisions on visual quality, the private release and the absence of LFS are maintained.
+
+**Codex review of D6.** Result: "No actionable regressions found". It successfully ran:
+- the `typecheck`;
+- the mission explorer;
+- the architecture verifier (186/186);
+- the manifest check.
+
+**Recorded limitation.** Codex **could not independently run the complete T4 comparison** (`t4-compare.ts`), because its read-only environment did not allow creating the temporary mask files. That comparison has only been run by Claude Code (APROBADO 8/8). **It will be included in the final audit of phase F.**
 
 ## Commits
 
-| Commit | Contenido |
+| Commit | Content |
 |---|---|
-| D1 | Validación T4: identificadores únicos, ausencias estructuradas y regresión de integridad; correspondencia con Blender por objeto |
-| D2 | Arquitectura v1.0: 13 diagramas, explorador de la misión, verificador y regresión |
-| D3 | Interfaces HTML: fichas, capturas de la versión final y cobertura 94/94 |
-| D4 | Coherencia: `ROBOT_SPECIFICATION.md` §5, TRACEABILITY, ROADMAP, DATA_DICTIONARY, auditoría, figuras del plano y notas para Claude Desktop |
-| D5 | Índices, referencias, adaptación de la regresión de C8, manifiesto, determinismo y este informe |
-| D6 | Corrección de los 28 hallazgos de la revisión independiente, regresiones antes/después, ROB-008 rev. B y matriz D6 (§8) |
+| D1 | T4 validation: unique identifiers, structured absences and integrity regression; correspondence with Blender by object |
+| D2 | Architecture v1.0: 13 diagrams, mission explorer, verifier and regression |
+| D3 | HTML interfaces: fact sheets, screenshots of the final version and 94/94 coverage |
+| D4 | Consistency: `ROBOT_SPECIFICATION.md` §5, TRACEABILITY, ROADMAP, DATA_DICTIONARY, audit, floor plan figures and notes for Claude Desktop |
+| D5 | Indexes, references, adaptation of the C8 regression, manifest, determinism and this report |
+| D6 | Fix of the 28 findings of the independent review, before/after regressions, ROB-008 rev. B and D6 matrix (§8) |

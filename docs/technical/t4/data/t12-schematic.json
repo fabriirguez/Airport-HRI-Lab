@@ -1,6 +1,6 @@
 {
   "schema": "airport-hri-lab/t4-t12-schematic@1",
-  "note": "Mediciones propias (píxeles del ráster de T-12 p. 14) convertidas a metros con la escala de referencia de t4-p2-scale.json. Coordenadas relativas al vestíbulo: x desde el eje del muro oeste, y desde el eje del muro norte. No contiene ni reproduce la imagen de T-12 (T-11).",
+  "note": "Own measurements (pixels of the T-12 p. 14 raster) converted to meters with the reference scale of t4-p2-scale.json. Coordinates relative to the hall: x from the west wall center line, y from the north wall center line. It neither contains nor reproduces the T-12 image (T-11).",
   "scaleMPerPx": 0.2716,
   "scaleRangeMPerPx": [
     0.27149,

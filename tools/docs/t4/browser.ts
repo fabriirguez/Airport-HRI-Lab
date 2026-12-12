@@ -35,12 +35,12 @@ try {
     if (!tools.gpu) tools.gpu = String((await ev<{ renderer: string }>('info')).renderer);
     const inv = await ev<{ meshes: unknown[]; lights: string[] }>('inventory');
     const invPath = `${T4.data}/scene-${sc}.inventory.json`;
-    writeFileSync(abs(invPath), JSON.stringify({ schema: 'airport-hri-lab/t4-scene-inventory@1', scenario: sc, axes: 'three.js: x = plano x (este), y = altura, z = plano y (sur); metros', note: 'Mallas de <Terminal> tal como las monta la vista del pasajero (sin StaticBatch, que solo agrupa llamadas de dibujo, D-026).', ...inv }, null, 2) + '\n');
+    writeFileSync(abs(invPath), JSON.stringify({ schema: 'airport-hri-lab/t4-scene-inventory@1', scenario: sc, axes: 'three.js: x = plan x (east), y = height, z = plan y (south); meters', note: 'Meshes of <Terminal> as the passenger view mounts them (without StaticBatch, which only groups draw calls, D-026).', ...inv }, null, 2) + '\n');
     record(invPath, { format: 'json', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/t4/browser.ts', units: 'm', variant: sc, sources: SRC });
     // geometry GLB (git) — canvas maps stripped; textured GLB (release staging)
     const g = `${T4.models}/terminal_${sc}_geometry.glb`;
     writeFileSync(abs(g), Buffer.from(await ev<string>('glb', false), 'base64'));
-    record(g, { format: 'glb', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/t4/browser.ts', units: 'm', axes: 'glTF 2.0: +Y arriba; x = plano x (este), z = plano y (sur)', variant: `${sc} · geometría y colores base, sin texturas canvas`, sources: SRC, tools, limitations: ['Sin texturas (suelo, bambú, rótulos, tiras de números, panel de vuelos): ver la versión texturizada en la release privada.', 'Las luces hemisférica y ambiental no existen en glTF y no se exportan.'] });
+    record(g, { format: 'glb', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/t4/browser.ts', units: 'm', axes: 'glTF 2.0: +Y up; x = plan x (east), z = plan y (south)', variant: `${sc} · geometry and base colors, without canvas textures`, sources: SRC, tools, limitations: ['No textures (floor, bamboo, signs, number strips, flight board): see the textured version in the private release.', 'The hemisphere and ambient lights do not exist in glTF and are not exported.'] });
     const t = `${T4.release}/terminal_${sc}_textured.glb`;
     writeFileSync(abs(t), Buffer.from(await ev<string>('glb', true), 'base64'));
     // WebGL views with the passenger camera model (eye 1.60 m, fov 70) and an oblique overview
@@ -51,7 +51,7 @@ try {
     for (const [name, pos, look, fov, roof] of views) {
       const p = `${T4.webgl}/t4_${sc}_${name}.png`;
       writeFileSync(abs(p), fromDataUrl(await ev<string>('render', pos, look, 1600, 1000, fov, roof)));
-      record(jpeg(p), { format: 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/t4/browser.ts', variant: `${sc} · ${name}${roof ? '' : ' (sin cubierta, vista seccionada)'}`, sources: SRC, tools, params: { camera: pos, look, fov, size: [1600, 1000], roof } });
+      record(jpeg(p), { format: 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/t4/browser.ts', variant: `${sc} · ${name}${roof ? '' : ' (without roof, cutaway view)'}`, sources: SRC, tools, params: { camera: pos, look, fov, size: [1600, 1000], roof } });
     }
     // orthographic plan views without the roof at 0.1 m/px: silhouette WITHOUT the floor plane (with it the mask is all
     // black) for the WebGL ↔ Blender ↔ plan comparison, and a shaded view with the floor (JPEG) for reading
@@ -59,15 +59,15 @@ try {
       const p = `${T4.val}/webgl_${sc}_top_${mask ? 'mask' : 'shaded'}.png`;
       writeFileSync(abs(p), fromDataUrl(await ev<string>('ortho', 'top', 0.1, mask, false, TOP_EXTENT, !mask)));
       const out = mask ? p : jpeg(p, 85);
-      record(out, { format: mask ? 'png' : 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/t4/browser.ts', variant: `${sc} · planta ortográfica sin cubierta · ${mask ? 'silueta sin el plano del suelo' : 'sombreado'}`, units: '1 px = 0,1 m', sources: SRC, tools, params: { extent: TOP_EXTENT, floor: !mask } });
+      record(out, { format: mask ? 'png' : 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/t4/browser.ts', variant: `${sc} · orthographic plan without roof · ${mask ? 'silhouette without the floor plane' : 'shaded'}`, units: '1 px = 0.1 m', sources: SRC, tools, params: { extent: TOP_EXTENT, floor: !mask } });
     }
-    console.log('escenario', sc, 'mallas', (inv.meshes as unknown[]).length);
+    console.log('scenario', sc, 'meshes', (inv.meshes as unknown[]).length);
   }
   // passenger avatar of the observation and researcher views (Actors.tsx PassengerAvatar), geometry only
   await ev('mountAvatar');
   const av = `${T4.models}/passenger_avatar.glb`;
   writeFileSync(abs(av), Buffer.from(await ev<string>('glb', false, 'passenger'), 'base64'));
-  record(av, { format: 'glb', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/t4/browser.ts', units: 'm', axes: 'glTF 2.0: +Y arriba; nariz hacia +Z (rumbo π/2)', variant: 'avatar del pasajero (vistas de observación e investigador)', sources: ['src/scene/Actors.tsx', 'tools/docs/web/terminal.tsx', 'tools/docs/t4/browser.ts'], tools });
+  record(av, { format: 'glb', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/t4/browser.ts', units: 'm', axes: 'glTF 2.0: +Y up; nose towards +Z (heading π/2)', variant: 'passenger avatar (observation and researcher views)', sources: ['src/scene/Actors.tsx', 'tools/docs/web/terminal.tsx', 'tools/docs/t4/browser.ts'], tools });
   await page.close();
   // captures of the REAL application (passenger view right after «Empezar») built from src/ identical to the tag
   execFileSync('npx', ['vite', 'build', '--outDir', 'tools/docs/.cache/app-dist', '--emptyOutDir'], { cwd: REPO, stdio: 'ignore' });
@@ -79,7 +79,7 @@ try {
       await ap.getByRole('button', { name: 'Empezar' }).click();
       await ap.waitForTimeout(2500);
       const p = `${T4.app}/app_passenger_${sc}_start.png`; await ap.screenshot({ path: abs(p) });
-      record(jpeg(p, 90), { format: 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/t4/browser.ts', variant: `captura de la aplicación: vista del pasajero tras «Empezar» · ${sc}`, sources: ['src/apps/passenger/PassengerApp.tsx', 'src/scene/Terminal.tsx'], tools });
+      record(jpeg(p, 90), { format: 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/t4/browser.ts', variant: `application capture: passenger view after «Empezar» ("Start") · ${sc}`, sources: ['src/apps/passenger/PassengerApp.tsx', 'src/scene/Terminal.tsx'], tools });
       await ap.close();
     }
   } finally { app.kill(); }

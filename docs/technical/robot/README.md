@@ -1,65 +1,65 @@
-# Robot · documentación de ingeniería
+# Robot · engineering documentation
 
-Planos, modelos y datos del robot **Compañero** (concepto B, D-024 y D-025), **derivados de la geometría implementada** en `src/scene/robot/concepts/conceptB.ts`, versión `7976663`. También se documentan el robot provisional de los casos de la memoria (`8a91a40`) y la evolución del diseño. Ningún plano ni render redibuja ni modifica el robot: todo sale de ejecutar sus constructores originales ([`tools/docs/robot/`](../../../tools/docs/robot/)).
+Drawings, models and data of the robot **Compañero** (concept B, D-024 and D-025), **derived from the implemented geometry** in `src/scene/robot/concepts/conceptB.ts`, version `7976663`. The provisional robot used in the academic report's cases (`8a91a40`) and the design evolution are also documented. No drawing or render redraws or modifies the robot: everything comes from running its original constructors ([`tools/docs/robot/`](../../../tools/docs/robot/)).
 
-> El robot es un **diseño propio de un prototipo virtual**. No es el robot de Incheon ni un producto fabricable. No tiene sensores, ruedas, motores ni batería modelados ([CAPABILITIES.md](CAPABILITIES.md)).
+> The robot is an **in-house design of a virtual prototype**. It is neither the Incheon robot nor a manufacturable product. It has no modeled sensors, wheels, motors or battery ([CAPABILITIES.md](CAPABILITIES.md)).
 
-## Láminas (A3, SVG + PDF; PNG solo como vista previa)
+## Sheets (A3, SVG + PDF; PNG only as a preview)
 
-| Plano | Contenido | Escala | Archivos |
+| Drawing | Content | Scale | Files |
 |---|---|---|---|
-| ROB-001 | Plano general acotado: alzado, lateral y vista superior | 1:10 | [PDF](sheets/ROB-001.pdf) · [SVG](sheets/ROB-001.svg) · [PNG](sheets/ROB-001.png) |
-| ROB-002 | Seis vistas ortográficas en primer diedro, con líneas ocultas | 1:20 | [PDF](sheets/ROB-002.pdf) · [SVG](sheets/ROB-002.svg) · [PNG](sheets/ROB-002.png) · [DXF](sheets/ROB-002.dxf) (evaluación) |
-| ROB-003 | Despiece de las 12 piezas modeladas y lista de piezas | sin escala | [PDF](sheets/ROB-003.pdf) · [SVG](sheets/ROB-003.svg) · [PNG](sheets/ROB-003.png) |
-| ROB-004 | Axonometría con render WebGL y render Cycles | sin escala | [PDF](sheets/ROB-004.pdf) · [SVG](sheets/ROB-004.svg) · [PNG](sheets/ROB-004.png) |
-| ROB-005 | Envolvente, huella de colisión simulada y observaciones OBS-1 a OBS-3 | 1:10 / 1:20 / 1:1 | [PDF](sheets/ROB-005.pdf) · [SVG](sheets/ROB-005.svg) · [PNG](sheets/ROB-005.png) |
-| ROB-006 | Interfaz humano-robot: frente y espalda, y texturas reales de pantallas, rótulo y banderín | 1:5 | [PDF](sheets/ROB-006.pdf) · [SVG](sheets/ROB-006.svg) · [PNG](sheets/ROB-006.png) |
-| ROB-007 | Comportamiento visual por estado (10 variantes) y correspondencia misión → aspecto | sin escala | [PDF](sheets/ROB-007.pdf) · [SVG](sheets/ROB-007.svg) · [PNG](sheets/ROB-007.png) |
-| ROB-008 | Arquitectura funcional: implementado / no modelado / documentado / propuestas | sin escala | [PDF](sheets/ROB-008.pdf) · [SVG](sheets/ROB-008.svg) · [PNG](sheets/ROB-008.png) |
-| ROB-009 | Robot provisional `8a91a40` (plano reducido) | 1:10 | [PDF](sheets/ROB-009.pdf) · [SVG](sheets/ROB-009.svg) · [PNG](sheets/ROB-009.png) |
-| ROB-010 | Evolución: prototipo de la fase 0, provisional, Faro y Compañero | 1:20 | [PDF](sheets/ROB-010.pdf) · [SVG](sheets/ROB-010.svg) · [PNG](sheets/ROB-010.png) |
+| ROB-001 | Dimensioned general drawing: front elevation, side view and top view | 1:10 | [PDF](sheets/ROB-001.pdf) · [SVG](sheets/ROB-001.svg) · [PNG](sheets/ROB-001.png) |
+| ROB-002 | Six first-angle orthographic views, with hidden lines | 1:20 | [PDF](sheets/ROB-002.pdf) · [SVG](sheets/ROB-002.svg) · [PNG](sheets/ROB-002.png) · [DXF](sheets/ROB-002.dxf) (evaluation) |
+| ROB-003 | Exploded view of the 12 modeled parts and parts list | not to scale | [PDF](sheets/ROB-003.pdf) · [SVG](sheets/ROB-003.svg) · [PNG](sheets/ROB-003.png) |
+| ROB-004 | Axonometric view with WebGL render and Cycles render | not to scale | [PDF](sheets/ROB-004.pdf) · [SVG](sheets/ROB-004.svg) · [PNG](sheets/ROB-004.png) |
+| ROB-005 | Envelope, simulated collision footprint and observations OBS-1 to OBS-3 | 1:10 / 1:20 / 1:1 | [PDF](sheets/ROB-005.pdf) · [SVG](sheets/ROB-005.svg) · [PNG](sheets/ROB-005.png) |
+| ROB-006 | Human-robot interface: front and back, and actual textures of the screens, label and pennant | 1:5 | [PDF](sheets/ROB-006.pdf) · [SVG](sheets/ROB-006.svg) · [PNG](sheets/ROB-006.png) |
+| ROB-007 | Visual behavior per state (10 variants) and mission → look correspondence | not to scale | [PDF](sheets/ROB-007.pdf) · [SVG](sheets/ROB-007.svg) · [PNG](sheets/ROB-007.png) |
+| ROB-008 | Functional architecture: implemented / not modeled / documented / proposals | not to scale | [PDF](sheets/ROB-008.pdf) · [SVG](sheets/ROB-008.svg) · [PNG](sheets/ROB-008.png) |
+| ROB-009 | Provisional robot `8a91a40` (reduced drawing) | 1:10 | [PDF](sheets/ROB-009.pdf) · [SVG](sheets/ROB-009.svg) · [PNG](sheets/ROB-009.png) |
+| ROB-010 | Evolution: phase 0 prototype, provisional robot, Faro and Compañero | 1:20 | [PDF](sheets/ROB-010.pdf) · [SVG](sheets/ROB-010.svg) · [PNG](sheets/ROB-010.png) |
 
-Validación simulador / plano / Blender: [VAL-ROB-001](../validation/robot/VAL-ROB-001.pdf) y [comparison.json](../validation/robot/comparison.json).
+Simulator / drawing / Blender validation: [VAL-ROB-001](../validation/robot/VAL-ROB-001.pdf) and [comparison.json](../validation/robot/comparison.json).
 
-## Documentos
+## Documents
 
-| Documento | Contenido |
+| Document | Content |
 |---|---|
-| [COMPONENTS.md](COMPONENTS.md) | Las 12 piezas: geometría, envolvente, centro, material, función y línea de código (generado) |
-| [DIMENSIONS.md](DIMENSIONS.md) | Cotas calculadas sobre la geometría y comparadas con las constantes de diseño (generado) |
-| [STATES.md](STATES.md) | Aspecto en cada estado, leído de los materiales reales, y correspondencia misión → aspecto (generado) |
-| [CAPABILITIES.md](CAPABILITIES.md) | Implementado, cinemática, oráculo, interfaz HRI, no modelado, robot de Incheon y propuestas |
-| [OBSERVATIONS.md](OBSERVATIONS.md) | OBS-1 mástil, OBS-2 arco y OBS-3 comentario del panel (sin corregir) |
-| [data/](data/) | Geometría extraída de los cuatro robots, estados, cotas y desplazamientos ilustrativos del despiece (JSON) |
-| [textures/](textures/) | Texturas canvas reales de pantallas, rótulo y banderín, con su índice por estado |
+| [COMPONENTS.md](COMPONENTS.md) | The 12 parts: geometry, envelope, center, material, function and code line (generated) |
+| [DIMENSIONS.md](DIMENSIONS.md) | Dimensions computed on the geometry and compared with the design constants (generated) |
+| [STATES.md](STATES.md) | Look in each state, read from the actual materials, and mission → look correspondence (generated) |
+| [CAPABILITIES.md](CAPABILITIES.md) | Implemented, kinematics, oracle, HRI interface, not modeled, Incheon robot and proposals |
+| [OBSERVATIONS.md](OBSERVATIONS.md) | OBS-1 mast, OBS-2 arc and OBS-3 panel comment (uncorrected) |
+| [data/](data/) | Geometry extracted from the four robots, states, dimensions and illustrative exploded-view offsets (JSON) |
+| [textures/](textures/) | Actual canvas textures of the screens, label and pennant, with their index per state |
 
-## Modelos 3D ([../models/robot/](../models/robot/))
+## 3D models ([../models/robot/](../models/robot/))
 
-| Archivo | Contenido | Reproducibilidad |
+| File | Content | Reproducibility |
 |---|---|---|
-| `companero_geometry.glb` | Las 12 piezas visibles, colores base, sin texturas. **Referencia geométrica** | geométrica: el hash se mantiene al regenerar |
-| `companero_<estado>.glb` (10) | Las piezas visibles en ese estado, con las texturas canvas | visual (fuentes del sistema) |
-| `companero.blend` | Blender 5.3.1, con las colecciones *Original* (no editar), *Estados*, *Despiece* (duplicados enlazados desplazados) y *Estudio* (cámaras, luces, suelo) | visual |
-| `provisional_8a91a40.glb` | Robot de la referencia académica, sin la textura de pantalla | geométrica |
-| `faro_geometry.glb` | Concepto A, como registro | geométrica |
+| `companero_geometry.glb` | The 12 visible parts, base colors, no textures. **Geometric reference** | geometric: the hash stays the same on regeneration |
+| `companero_<estado>.glb` (10) | The parts visible in that state, with the canvas textures | visual (system fonts) |
+| `companero.blend` | Blender 5.3.1, with the collections *Original* (do not edit), *Estados* (states), *Despiece* (exploded view; offset linked duplicates) and *Estudio* (studio; cameras, lights, floor) | visual |
+| `provisional_8a91a40.glb` | Robot of the academic reference, without the screen texture | geometric |
+| `faro_geometry.glb` | Concept A, as a record | geometric |
 
-Los 13 GLB pasan el validador de Khronos con **0 errores y 0 avisos** (solo notas informativas). Las envolventes por pieza del GLB y de Blender coinciden con la fuente con una diferencia de **0,036 mm** ([comparison.json](../validation/robot/comparison.json)).
+The 13 GLBs pass the Khronos validator with **0 errors and 0 warnings** (informational notes only). The per-part envelopes of the GLB and of Blender match the source with a difference of **0.036 mm** ([comparison.json](../validation/robot/comparison.json)).
 
-## Sistema de referencia
+## Reference system
 
-- **Robot:** +Y arriba, +Z hacia delante y origen en el suelo, en el centro de la huella. Es el mismo sistema en glTF.
-- **Blender:** importa con Z arriba, así que (x, y, z) en glTF pasa a (x, −z, y) en Blender.
-- **Colocación en la escena:** `RobotActor` (`src/scene/Actors.tsx`) sitúa el robot en (x del plano, 0, y del plano) y lo gira con `rotation.y = π/2 − rumbo`, donde el rumbo se mide en el plano (x al este, y al sur).
+- **Robot:** +Y up, +Z forward and origin on the floor, at the center of the footprint. It is the same system in glTF.
+- **Blender:** it imports with Z up, so (x, y, z) in glTF becomes (x, −z, y) in Blender.
+- **Placement in the scene:** `RobotActor` (`src/scene/Actors.tsx`) places the robot at (plan x, 0, plan y) and rotates it with `rotation.y = π/2 − rumbo`, where the heading (rumbo) is measured in the plan (x east, y south).
 
-## Regenerar
+## Regenerate
 
 ```bash
-node --no-warnings tools/docs/robot/extract.ts      # datos (JSON)
-node --no-warnings tools/docs/robot/export-glb.ts   # GLB geométricos (Node)
-node --no-warnings tools/docs/robot/browser.ts      # GLB por estado, texturas, renders WebGL, captura de la app
-node --no-warnings tools/docs/robot/blender.ts      # .blend, siluetas y renders Cycles (requiere Blender)
+node --no-warnings tools/docs/robot/extract.ts      # data (JSON)
+node --no-warnings tools/docs/robot/export-glb.ts   # geometric GLBs (Node)
+node --no-warnings tools/docs/robot/browser.ts      # per-state GLBs, textures, WebGL renders, app screenshot
+node --no-warnings tools/docs/robot/blender.ts      # .blend, silhouettes and Cycles renders (requires Blender)
 node --no-warnings tools/docs/validation/robot-compare.ts
-node --no-warnings tools/docs/robot/sheets.ts       # láminas ROB-001…010 y VAL-ROB-001
-node --no-warnings tools/docs/robot/dxf.ts          # DXF de evaluación
+node --no-warnings tools/docs/robot/sheets.ts       # sheets ROB-001…010 and VAL-ROB-001
+node --no-warnings tools/docs/robot/dxf.ts          # evaluation DXF
 node --no-warnings tools/docs/robot/docs-md.ts      # COMPONENTS, STATES, DIMENSIONS
 ```

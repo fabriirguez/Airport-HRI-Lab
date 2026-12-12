@@ -1,5 +1,5 @@
 {
-  "note": "Verificación de los diagramas de arquitectura (ARQ-01…ARQ-13) y de docs/ARCHITECTURE.md contra el código de la versión etiquetada. Las máquinas de estados se comparan con las transiciones observadas al ejecutar la misión real (explore-mission.ts, semilla fija): modo ui = solo los botones que muestra el panel; modo api = los métodos públicos llamados en cualquier estado.",
+  "note": "Verification of the architecture diagrams (ARQ-01…ARQ-13) and of docs/ARCHITECTURE.md against the code of the tagged version. The state machines are compared with the transitions observed running the real mission (explore-mission.ts, fixed seed): mode ui = only the buttons the panel shows; mode api = the public methods called in any state.",
   "sourceTag": "final-2026-12-11",
   "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
   "eventTypes": 45,
@@ -44,37 +44,37 @@
       "edge": "idle->interact",
       "method": "openDestinations",
       "configs": [
-        "ab · C09 Mago de Oz"
+        "ab · C09 Wizard of Oz"
       ]
     },
     {
       "edge": "choose->guiding",
       "method": "resumeRobot",
       "configs": [
-        "ab · C09 Mago de Oz",
-        "ab · adaptativo · colisiones off",
-        "ab · adaptativo · colisiones on",
-        "ab · guiado fijo · colisiones off",
-        "ab · guiado fijo · colisiones on",
-        "facturación · adaptativo · colisiones on"
+        "ab · C09 Wizard of Oz",
+        "ab · adaptive · collisions off",
+        "ab · adaptive · collisions on",
+        "ab · fixed guiding · collisions off",
+        "ab · fixed guiding · collisions on",
+        "check-in · adaptive · collisions on"
       ]
     },
     {
       "edge": "confirm->guiding",
       "method": "resumeRobot",
       "configs": [
-        "ab · adaptativo · colisiones off",
-        "ab · adaptativo · colisiones on",
-        "ab · guiado fijo · colisiones off",
-        "ab · guiado fijo · colisiones on",
-        "facturación · adaptativo · colisiones on"
+        "ab · adaptive · collisions off",
+        "ab · adaptive · collisions on",
+        "ab · fixed guiding · collisions off",
+        "ab · fixed guiding · collisions on",
+        "check-in · adaptive · collisions on"
       ]
     },
     {
       "edge": "welcome->choose",
       "method": "openDestinations",
       "configs": [
-        "ab · C09 Mago de Oz"
+        "ab · C09 Wizard of Oz"
       ]
     }
   ],
@@ -92,12 +92,12 @@
       "actionsPerEpisode": 45,
       "actions": 56394,
       "configs": [
-        "ab · guiado fijo · colisiones off",
-        "ab · adaptativo · colisiones off",
-        "ab · guiado fijo · colisiones on",
-        "ab · adaptativo · colisiones on",
-        "facturación · adaptativo · colisiones on",
-        "ab · C09 Mago de Oz"
+        "ab · fixed guiding · collisions off",
+        "ab · adaptive · collisions off",
+        "ab · fixed guiding · collisions on",
+        "ab · adaptive · collisions on",
+        "check-in · adaptive · collisions on",
+        "ab · C09 Wizard of Oz"
       ],
       "eventTypesObserved": 42,
       "robot": [
@@ -113,12 +113,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 185
             }
@@ -134,12 +134,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 220
             }
@@ -155,9 +155,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 39
             }
@@ -173,9 +173,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 4
             }
@@ -193,9 +193,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 46
             }
@@ -212,12 +212,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 405
             }
@@ -233,9 +233,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 89
             }
@@ -251,12 +251,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 151
             }
@@ -273,12 +273,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 1335
             }
@@ -295,9 +295,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 70
             }
@@ -314,11 +314,11 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 891
             },
@@ -337,7 +337,7 @@
                 "screen_choice"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 448
             }
@@ -357,12 +357,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 840
             }
@@ -378,12 +378,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 499
             }
@@ -402,12 +402,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 344
             },
@@ -418,12 +418,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 605
             }
@@ -439,12 +439,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 426
             }
@@ -463,9 +463,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 17
             },
@@ -477,9 +477,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 20
             }
@@ -495,9 +495,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 33
             }
@@ -515,12 +515,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 323
             }
@@ -536,12 +536,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 82
             }
@@ -558,12 +558,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 2895
             },
@@ -578,7 +578,7 @@
                 "route"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 28
             }
@@ -594,12 +594,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 330
             }
@@ -622,7 +622,7 @@
                 "redirect"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 38
             }
@@ -639,12 +639,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 1402
             },
@@ -658,7 +658,7 @@
                 "screen_choice"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 7
             }
@@ -678,12 +678,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 1386
             }
@@ -699,12 +699,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 381
             }
@@ -727,7 +727,7 @@
                 "redirect"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 96
             }
@@ -743,9 +743,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 30
             }
@@ -763,9 +763,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 20
             }
@@ -781,9 +781,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 20
             }
@@ -800,12 +800,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 405
             }
@@ -822,9 +822,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 70
             }
@@ -842,12 +842,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 1381
             }
@@ -863,12 +863,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 155
             }
@@ -884,12 +884,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 589
             }
@@ -906,12 +906,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 605
             }
@@ -927,12 +927,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 185
             }
@@ -949,11 +949,11 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 891
             },
@@ -968,7 +968,7 @@
                 "screen_choice"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 23
             }
@@ -989,7 +989,7 @@
                 "route"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 159
             }
@@ -1012,7 +1012,7 @@
                 "redirect"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 266
             }
@@ -1033,7 +1033,7 @@
                 "screen_choice"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 28
             }
@@ -1054,7 +1054,7 @@
                 "route"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 192
             }
@@ -1070,7 +1070,7 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 180
             }
@@ -1089,12 +1089,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 1486
             }
@@ -1110,12 +1110,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 26
             }
@@ -1131,12 +1131,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 1492
             }
@@ -1155,12 +1155,12 @@
                 "abandoned"
               ],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 323
             },
@@ -1173,12 +1173,12 @@
                 "abandoned"
               ],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 1086
             },
@@ -1191,12 +1191,12 @@
                 "success_independent"
               ],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 79
             }
@@ -1212,12 +1212,12 @@
       "actionsPerEpisode": 45,
       "actions": 56394,
       "configs": [
-        "ab · guiado fijo · colisiones off",
-        "ab · adaptativo · colisiones off",
-        "ab · guiado fijo · colisiones on",
-        "ab · adaptativo · colisiones on",
-        "facturación · adaptativo · colisiones on",
-        "ab · C09 Mago de Oz"
+        "ab · fixed guiding · collisions off",
+        "ab · adaptive · collisions off",
+        "ab · fixed guiding · collisions on",
+        "ab · adaptive · collisions on",
+        "check-in · adaptive · collisions on",
+        "ab · C09 Wizard of Oz"
       ],
       "eventTypesObserved": 43,
       "robot": [
@@ -1233,12 +1233,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 85
             }
@@ -1254,12 +1254,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 315
             }
@@ -1275,9 +1275,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 46
             }
@@ -1293,9 +1293,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 9
             }
@@ -1313,9 +1313,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 13
             }
@@ -1332,12 +1332,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 402
             }
@@ -1353,9 +1353,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 68
             }
@@ -1371,12 +1371,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 162
             }
@@ -1393,12 +1393,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 223
             }
@@ -1415,9 +1415,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 59
             }
@@ -1434,12 +1434,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 891
             },
@@ -1458,7 +1458,7 @@
                 "screen_choice"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 289
             }
@@ -1478,12 +1478,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 642
             }
@@ -1499,12 +1499,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 538
             }
@@ -1523,12 +1523,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 24
             },
@@ -1539,12 +1539,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 98
             }
@@ -1560,12 +1560,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 113
             }
@@ -1584,9 +1584,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 5
             },
@@ -1598,9 +1598,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 16
             }
@@ -1616,9 +1616,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 38
             }
@@ -1636,12 +1636,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 212
             }
@@ -1657,12 +1657,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 189
             }
@@ -1679,12 +1679,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 1191
             },
@@ -1699,7 +1699,7 @@
                 "route"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 49
             }
@@ -1717,12 +1717,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 25
             }
@@ -1738,12 +1738,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 333
             }
@@ -1766,7 +1766,7 @@
                 "redirect"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 57
             }
@@ -1783,12 +1783,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 406
             },
@@ -1802,7 +1802,7 @@
                 "screen_choice"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 6
             }
@@ -1822,12 +1822,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 756
             },
@@ -1839,11 +1839,11 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 10
             }
@@ -1859,12 +1859,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 208
             }
@@ -1887,7 +1887,7 @@
                 "redirect"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 119
             }
@@ -1903,9 +1903,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 20
             }
@@ -1923,9 +1923,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 10
             }
@@ -1941,9 +1941,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 29
             }
@@ -1960,12 +1960,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 402
             }
@@ -1982,9 +1982,9 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 59
             }
@@ -2002,12 +2002,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 236
             }
@@ -2023,12 +2023,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 171
             }
@@ -2044,12 +2044,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 96
             }
@@ -2066,12 +2066,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 69
             }
@@ -2087,12 +2087,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 71
             }
@@ -2109,12 +2109,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 891
             },
@@ -2129,7 +2129,7 @@
                 "screen_choice"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 11
             }
@@ -2150,7 +2150,7 @@
                 "route"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 105
             }
@@ -2173,7 +2173,7 @@
                 "redirect"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 173
             }
@@ -2194,7 +2194,7 @@
                 "screen_choice"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 14
             }
@@ -2215,7 +2215,7 @@
                 "route"
               ],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 161
             }
@@ -2231,7 +2231,7 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz"
+                "ab · C09 Wizard of Oz"
               ],
               "count": 174
             }
@@ -2250,12 +2250,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 1451
             }
@@ -2271,11 +2271,11 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "check-in · adaptive · collisions on"
               ],
               "count": 24
             }
@@ -2291,12 +2291,12 @@
               ],
               "qualifiers": [],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 1457
             }
@@ -2315,12 +2315,12 @@
                 "abandoned"
               ],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 297
             },
@@ -2333,12 +2333,12 @@
                 "abandoned"
               ],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 1092
             },
@@ -2351,12 +2351,12 @@
                 "success_independent"
               ],
               "configs": [
-                "ab · C09 Mago de Oz",
-                "ab · adaptativo · colisiones off",
-                "ab · adaptativo · colisiones on",
-                "ab · guiado fijo · colisiones off",
-                "ab · guiado fijo · colisiones on",
-                "facturación · adaptativo · colisiones on"
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
               ],
               "count": 63
             }
@@ -2370,7 +2370,7 @@
     {
       "id": "D-0",
       "diagram": "*",
-      "claim": "13 diagramas ARQ-01…ARQ-13",
+      "claim": "13 diagrams ARQ-01…ARQ-13",
       "ok": true,
       "detail": [
         "ARQ-01-general.mmd",
@@ -2391,7 +2391,7 @@
     {
       "id": "N-1",
       "diagram": "ARQ-01",
-      "claim": "cada tipo de evento nombrado existe en el código",
+      "claim": "every event type named exists in the code",
       "ok": true,
       "detail": {
         "named": 0,
@@ -2401,7 +2401,7 @@
     {
       "id": "N-2",
       "diagram": "ARQ-01",
-      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "claim": "every message «kind» is a ChannelMsg kind",
       "ok": true,
       "detail": {
         "named": [],
@@ -2411,7 +2411,7 @@
     {
       "id": "N-3",
       "diagram": "ARQ-01",
-      "claim": "cada op= es un WizardOp",
+      "claim": "every op= is a WizardOp",
       "ok": true,
       "detail": {
         "named": []
@@ -2420,7 +2420,7 @@
     {
       "id": "N-4",
       "diagram": "ARQ-01",
-      "claim": "cada ?view= existe en src/main.tsx",
+      "claim": "every ?view= exists in src/main.tsx",
       "ok": true,
       "detail": {
         "named": [
@@ -2447,7 +2447,7 @@
     {
       "id": "N-5",
       "diagram": "ARQ-01",
-      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
       "ok": true,
       "detail": {
         "named": 4,
@@ -2457,7 +2457,7 @@
     {
       "id": "N-6",
       "diagram": "ARQ-01",
-      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
       "ok": true,
       "detail": {
         "named": 5,
@@ -2467,7 +2467,7 @@
     {
       "id": "N-7",
       "diagram": "ARQ-01",
-      "claim": "cada nombre de código sin paréntesis existe en src",
+      "claim": "every code name without parentheses exists in src",
       "ok": true,
       "detail": {
         "named": 17,
@@ -2477,7 +2477,7 @@
     {
       "id": "N-1",
       "diagram": "ARQ-02",
-      "claim": "cada tipo de evento nombrado existe en el código",
+      "claim": "every event type named exists in the code",
       "ok": true,
       "detail": {
         "named": 0,
@@ -2487,7 +2487,7 @@
     {
       "id": "N-2",
       "diagram": "ARQ-02",
-      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "claim": "every message «kind» is a ChannelMsg kind",
       "ok": true,
       "detail": {
         "named": [],
@@ -2497,7 +2497,7 @@
     {
       "id": "N-3",
       "diagram": "ARQ-02",
-      "claim": "cada op= es un WizardOp",
+      "claim": "every op= is a WizardOp",
       "ok": true,
       "detail": {
         "named": []
@@ -2506,7 +2506,7 @@
     {
       "id": "N-4",
       "diagram": "ARQ-02",
-      "claim": "cada ?view= existe en src/main.tsx",
+      "claim": "every ?view= exists in src/main.tsx",
       "ok": true,
       "detail": {
         "named": [],
@@ -2527,7 +2527,7 @@
     {
       "id": "N-5",
       "diagram": "ARQ-02",
-      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
       "ok": true,
       "detail": {
         "named": 0,
@@ -2537,7 +2537,7 @@
     {
       "id": "N-6",
       "diagram": "ARQ-02",
-      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
       "ok": true,
       "detail": {
         "named": 5,
@@ -2547,7 +2547,7 @@
     {
       "id": "N-7",
       "diagram": "ARQ-02",
-      "claim": "cada nombre de código sin paréntesis existe en src",
+      "claim": "every code name without parentheses exists in src",
       "ok": true,
       "detail": {
         "named": 3,
@@ -2557,7 +2557,7 @@
     {
       "id": "N-1",
       "diagram": "ARQ-03",
-      "claim": "cada tipo de evento nombrado existe en el código",
+      "claim": "every event type named exists in the code",
       "ok": true,
       "detail": {
         "named": 0,
@@ -2567,7 +2567,7 @@
     {
       "id": "N-2",
       "diagram": "ARQ-03",
-      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "claim": "every message «kind» is a ChannelMsg kind",
       "ok": true,
       "detail": {
         "named": [
@@ -2584,7 +2584,7 @@
     {
       "id": "N-3",
       "diagram": "ARQ-03",
-      "claim": "cada op= es un WizardOp",
+      "claim": "every op= is a WizardOp",
       "ok": true,
       "detail": {
         "named": []
@@ -2593,7 +2593,7 @@
     {
       "id": "N-4",
       "diagram": "ARQ-03",
-      "claim": "cada ?view= existe en src/main.tsx",
+      "claim": "every ?view= exists in src/main.tsx",
       "ok": true,
       "detail": {
         "named": [],
@@ -2614,7 +2614,7 @@
     {
       "id": "N-5",
       "diagram": "ARQ-03",
-      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
       "ok": true,
       "detail": {
         "named": 16,
@@ -2624,7 +2624,7 @@
     {
       "id": "N-6",
       "diagram": "ARQ-03",
-      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
       "ok": true,
       "detail": {
         "named": 4,
@@ -2634,7 +2634,7 @@
     {
       "id": "N-7",
       "diagram": "ARQ-03",
-      "claim": "cada nombre de código sin paréntesis existe en src",
+      "claim": "every code name without parentheses exists in src",
       "ok": true,
       "detail": {
         "named": 14,
@@ -2644,7 +2644,7 @@
     {
       "id": "N-1",
       "diagram": "ARQ-04",
-      "claim": "cada tipo de evento nombrado existe en el código",
+      "claim": "every event type named exists in the code",
       "ok": true,
       "detail": {
         "named": 0,
@@ -2654,7 +2654,7 @@
     {
       "id": "N-2",
       "diagram": "ARQ-04",
-      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "claim": "every message «kind» is a ChannelMsg kind",
       "ok": true,
       "detail": {
         "named": [
@@ -2674,7 +2674,7 @@
     {
       "id": "N-3",
       "diagram": "ARQ-04",
-      "claim": "cada op= es un WizardOp",
+      "claim": "every op= is a WizardOp",
       "ok": true,
       "detail": {
         "named": []
@@ -2683,7 +2683,7 @@
     {
       "id": "N-4",
       "diagram": "ARQ-04",
-      "claim": "cada ?view= existe en src/main.tsx",
+      "claim": "every ?view= exists in src/main.tsx",
       "ok": true,
       "detail": {
         "named": [],
@@ -2704,7 +2704,7 @@
     {
       "id": "N-5",
       "diagram": "ARQ-04",
-      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
       "ok": true,
       "detail": {
         "named": 5,
@@ -2714,7 +2714,7 @@
     {
       "id": "N-6",
       "diagram": "ARQ-04",
-      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
       "ok": true,
       "detail": {
         "named": 2,
@@ -2724,7 +2724,7 @@
     {
       "id": "N-7",
       "diagram": "ARQ-04",
-      "claim": "cada nombre de código sin paréntesis existe en src",
+      "claim": "every code name without parentheses exists in src",
       "ok": true,
       "detail": {
         "named": 10,
@@ -2734,7 +2734,7 @@
     {
       "id": "N-1",
       "diagram": "ARQ-05",
-      "claim": "cada tipo de evento nombrado existe en el código",
+      "claim": "every event type named exists in the code",
       "ok": true,
       "detail": {
         "named": 9,
@@ -2744,7 +2744,7 @@
     {
       "id": "N-2",
       "diagram": "ARQ-05",
-      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "claim": "every message «kind» is a ChannelMsg kind",
       "ok": true,
       "detail": {
         "named": [],
@@ -2754,7 +2754,7 @@
     {
       "id": "N-3",
       "diagram": "ARQ-05",
-      "claim": "cada op= es un WizardOp",
+      "claim": "every op= is a WizardOp",
       "ok": true,
       "detail": {
         "named": []
@@ -2763,7 +2763,7 @@
     {
       "id": "N-4",
       "diagram": "ARQ-05",
-      "claim": "cada ?view= existe en src/main.tsx",
+      "claim": "every ?view= exists in src/main.tsx",
       "ok": true,
       "detail": {
         "named": [],
@@ -2784,7 +2784,7 @@
     {
       "id": "N-5",
       "diagram": "ARQ-05",
-      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
       "ok": true,
       "detail": {
         "named": 8,
@@ -2794,7 +2794,7 @@
     {
       "id": "N-6",
       "diagram": "ARQ-05",
-      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
       "ok": true,
       "detail": {
         "named": 0,
@@ -2804,7 +2804,7 @@
     {
       "id": "N-7",
       "diagram": "ARQ-05",
-      "claim": "cada nombre de código sin paréntesis existe en src",
+      "claim": "every code name without parentheses exists in src",
       "ok": true,
       "detail": {
         "named": 0,
@@ -2814,7 +2814,7 @@
     {
       "id": "N-1",
       "diagram": "ARQ-06",
-      "claim": "cada tipo de evento nombrado existe en el código",
+      "claim": "every event type named exists in the code",
       "ok": true,
       "detail": {
         "named": 4,
@@ -2824,7 +2824,7 @@
     {
       "id": "N-2",
       "diagram": "ARQ-06",
-      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "claim": "every message «kind» is a ChannelMsg kind",
       "ok": true,
       "detail": {
         "named": [],
@@ -2834,7 +2834,7 @@
     {
       "id": "N-3",
       "diagram": "ARQ-06",
-      "claim": "cada op= es un WizardOp",
+      "claim": "every op= is a WizardOp",
       "ok": true,
       "detail": {
         "named": []
@@ -2843,7 +2843,7 @@
     {
       "id": "N-4",
       "diagram": "ARQ-06",
-      "claim": "cada ?view= existe en src/main.tsx",
+      "claim": "every ?view= exists in src/main.tsx",
       "ok": true,
       "detail": {
         "named": [],
@@ -2864,7 +2864,7 @@
     {
       "id": "N-5",
       "diagram": "ARQ-06",
-      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
       "ok": true,
       "detail": {
         "named": 8,
@@ -2874,7 +2874,7 @@
     {
       "id": "N-6",
       "diagram": "ARQ-06",
-      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
       "ok": true,
       "detail": {
         "named": 0,
@@ -2884,7 +2884,7 @@
     {
       "id": "N-7",
       "diagram": "ARQ-06",
-      "claim": "cada nombre de código sin paréntesis existe en src",
+      "claim": "every code name without parentheses exists in src",
       "ok": true,
       "detail": {
         "named": 1,
@@ -2894,7 +2894,7 @@
     {
       "id": "N-1",
       "diagram": "ARQ-07",
-      "claim": "cada tipo de evento nombrado existe en el código",
+      "claim": "every event type named exists in the code",
       "ok": true,
       "detail": {
         "named": 2,
@@ -2904,7 +2904,7 @@
     {
       "id": "N-2",
       "diagram": "ARQ-07",
-      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "claim": "every message «kind» is a ChannelMsg kind",
       "ok": true,
       "detail": {
         "named": [],
@@ -2914,7 +2914,7 @@
     {
       "id": "N-3",
       "diagram": "ARQ-07",
-      "claim": "cada op= es un WizardOp",
+      "claim": "every op= is a WizardOp",
       "ok": true,
       "detail": {
         "named": []
@@ -2923,7 +2923,7 @@
     {
       "id": "N-4",
       "diagram": "ARQ-07",
-      "claim": "cada ?view= existe en src/main.tsx",
+      "claim": "every ?view= exists in src/main.tsx",
       "ok": true,
       "detail": {
         "named": [],
@@ -2944,7 +2944,7 @@
     {
       "id": "N-5",
       "diagram": "ARQ-07",
-      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
       "ok": true,
       "detail": {
         "named": 9,
@@ -2954,7 +2954,7 @@
     {
       "id": "N-6",
       "diagram": "ARQ-07",
-      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
       "ok": true,
       "detail": {
         "named": 4,
@@ -2964,7 +2964,7 @@
     {
       "id": "N-7",
       "diagram": "ARQ-07",
-      "claim": "cada nombre de código sin paréntesis existe en src",
+      "claim": "every code name without parentheses exists in src",
       "ok": true,
       "detail": {
         "named": 4,
@@ -2974,7 +2974,7 @@
     {
       "id": "N-1",
       "diagram": "ARQ-08",
-      "claim": "cada tipo de evento nombrado existe en el código",
+      "claim": "every event type named exists in the code",
       "ok": true,
       "detail": {
         "named": 4,
@@ -2984,7 +2984,7 @@
     {
       "id": "N-2",
       "diagram": "ARQ-08",
-      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "claim": "every message «kind» is a ChannelMsg kind",
       "ok": true,
       "detail": {
         "named": [],
@@ -2994,7 +2994,7 @@
     {
       "id": "N-3",
       "diagram": "ARQ-08",
-      "claim": "cada op= es un WizardOp",
+      "claim": "every op= is a WizardOp",
       "ok": true,
       "detail": {
         "named": []
@@ -3003,7 +3003,7 @@
     {
       "id": "N-4",
       "diagram": "ARQ-08",
-      "claim": "cada ?view= existe en src/main.tsx",
+      "claim": "every ?view= exists in src/main.tsx",
       "ok": true,
       "detail": {
         "named": [],
@@ -3024,7 +3024,7 @@
     {
       "id": "N-5",
       "diagram": "ARQ-08",
-      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
       "ok": true,
       "detail": {
         "named": 12,
@@ -3034,7 +3034,7 @@
     {
       "id": "N-6",
       "diagram": "ARQ-08",
-      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
       "ok": true,
       "detail": {
         "named": 2,
@@ -3044,7 +3044,7 @@
     {
       "id": "N-7",
       "diagram": "ARQ-08",
-      "claim": "cada nombre de código sin paréntesis existe en src",
+      "claim": "every code name without parentheses exists in src",
       "ok": true,
       "detail": {
         "named": 4,
@@ -3054,7 +3054,7 @@
     {
       "id": "N-1",
       "diagram": "ARQ-09",
-      "claim": "cada tipo de evento nombrado existe en el código",
+      "claim": "every event type named exists in the code",
       "ok": true,
       "detail": {
         "named": 5,
@@ -3064,7 +3064,7 @@
     {
       "id": "N-2",
       "diagram": "ARQ-09",
-      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "claim": "every message «kind» is a ChannelMsg kind",
       "ok": true,
       "detail": {
         "named": [
@@ -3077,7 +3077,7 @@
     {
       "id": "N-3",
       "diagram": "ARQ-09",
-      "claim": "cada op= es un WizardOp",
+      "claim": "every op= is a WizardOp",
       "ok": true,
       "detail": {
         "named": []
@@ -3086,7 +3086,7 @@
     {
       "id": "N-4",
       "diagram": "ARQ-09",
-      "claim": "cada ?view= existe en src/main.tsx",
+      "claim": "every ?view= exists in src/main.tsx",
       "ok": true,
       "detail": {
         "named": [],
@@ -3107,7 +3107,7 @@
     {
       "id": "N-5",
       "diagram": "ARQ-09",
-      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
       "ok": true,
       "detail": {
         "named": 7,
@@ -3117,7 +3117,7 @@
     {
       "id": "N-6",
       "diagram": "ARQ-09",
-      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
       "ok": true,
       "detail": {
         "named": 0,
@@ -3127,7 +3127,7 @@
     {
       "id": "N-7",
       "diagram": "ARQ-09",
-      "claim": "cada nombre de código sin paréntesis existe en src",
+      "claim": "every code name without parentheses exists in src",
       "ok": true,
       "detail": {
         "named": 1,
@@ -3137,7 +3137,7 @@
     {
       "id": "N-1",
       "diagram": "ARQ-10",
-      "claim": "cada tipo de evento nombrado existe en el código",
+      "claim": "every event type named exists in the code",
       "ok": true,
       "detail": {
         "named": 0,
@@ -3147,7 +3147,7 @@
     {
       "id": "N-2",
       "diagram": "ARQ-10",
-      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "claim": "every message «kind» is a ChannelMsg kind",
       "ok": true,
       "detail": {
         "named": [],
@@ -3157,7 +3157,7 @@
     {
       "id": "N-3",
       "diagram": "ARQ-10",
-      "claim": "cada op= es un WizardOp",
+      "claim": "every op= is a WizardOp",
       "ok": true,
       "detail": {
         "named": []
@@ -3166,7 +3166,7 @@
     {
       "id": "N-4",
       "diagram": "ARQ-10",
-      "claim": "cada ?view= existe en src/main.tsx",
+      "claim": "every ?view= exists in src/main.tsx",
       "ok": true,
       "detail": {
         "named": [],
@@ -3187,7 +3187,7 @@
     {
       "id": "N-5",
       "diagram": "ARQ-10",
-      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
       "ok": true,
       "detail": {
         "named": 6,
@@ -3197,7 +3197,7 @@
     {
       "id": "N-6",
       "diagram": "ARQ-10",
-      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
       "ok": true,
       "detail": {
         "named": 2,
@@ -3207,7 +3207,7 @@
     {
       "id": "N-7",
       "diagram": "ARQ-10",
-      "claim": "cada nombre de código sin paréntesis existe en src",
+      "claim": "every code name without parentheses exists in src",
       "ok": true,
       "detail": {
         "named": 3,
@@ -3217,7 +3217,7 @@
     {
       "id": "N-1",
       "diagram": "ARQ-11",
-      "claim": "cada tipo de evento nombrado existe en el código",
+      "claim": "every event type named exists in the code",
       "ok": true,
       "detail": {
         "named": 10,
@@ -3227,7 +3227,7 @@
     {
       "id": "N-2",
       "diagram": "ARQ-11",
-      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "claim": "every message «kind» is a ChannelMsg kind",
       "ok": true,
       "detail": {
         "named": [
@@ -3240,7 +3240,7 @@
     {
       "id": "N-3",
       "diagram": "ARQ-11",
-      "claim": "cada op= es un WizardOp",
+      "claim": "every op= is a WizardOp",
       "ok": true,
       "detail": {
         "named": [
@@ -3257,7 +3257,7 @@
     {
       "id": "N-4",
       "diagram": "ARQ-11",
-      "claim": "cada ?view= existe en src/main.tsx",
+      "claim": "every ?view= exists in src/main.tsx",
       "ok": true,
       "detail": {
         "named": [],
@@ -3278,7 +3278,7 @@
     {
       "id": "N-5",
       "diagram": "ARQ-11",
-      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
       "ok": true,
       "detail": {
         "named": 10,
@@ -3288,7 +3288,7 @@
     {
       "id": "N-6",
       "diagram": "ARQ-11",
-      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
       "ok": true,
       "detail": {
         "named": 0,
@@ -3298,7 +3298,7 @@
     {
       "id": "N-7",
       "diagram": "ARQ-11",
-      "claim": "cada nombre de código sin paréntesis existe en src",
+      "claim": "every code name without parentheses exists in src",
       "ok": true,
       "detail": {
         "named": 3,
@@ -3308,7 +3308,7 @@
     {
       "id": "N-1",
       "diagram": "ARQ-12",
-      "claim": "cada tipo de evento nombrado existe en el código",
+      "claim": "every event type named exists in the code",
       "ok": true,
       "detail": {
         "named": 0,
@@ -3318,7 +3318,7 @@
     {
       "id": "N-2",
       "diagram": "ARQ-12",
-      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "claim": "every message «kind» is a ChannelMsg kind",
       "ok": true,
       "detail": {
         "named": [],
@@ -3328,7 +3328,7 @@
     {
       "id": "N-3",
       "diagram": "ARQ-12",
-      "claim": "cada op= es un WizardOp",
+      "claim": "every op= is a WizardOp",
       "ok": true,
       "detail": {
         "named": []
@@ -3337,7 +3337,7 @@
     {
       "id": "N-4",
       "diagram": "ARQ-12",
-      "claim": "cada ?view= existe en src/main.tsx",
+      "claim": "every ?view= exists in src/main.tsx",
       "ok": true,
       "detail": {
         "named": [],
@@ -3358,7 +3358,7 @@
     {
       "id": "N-5",
       "diagram": "ARQ-12",
-      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
       "ok": true,
       "detail": {
         "named": 4,
@@ -3368,7 +3368,7 @@
     {
       "id": "N-6",
       "diagram": "ARQ-12",
-      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
       "ok": true,
       "detail": {
         "named": 2,
@@ -3378,7 +3378,7 @@
     {
       "id": "N-7",
       "diagram": "ARQ-12",
-      "claim": "cada nombre de código sin paréntesis existe en src",
+      "claim": "every code name without parentheses exists in src",
       "ok": true,
       "detail": {
         "named": 6,
@@ -3388,7 +3388,7 @@
     {
       "id": "N-1",
       "diagram": "ARQ-13",
-      "claim": "cada tipo de evento nombrado existe en el código",
+      "claim": "every event type named exists in the code",
       "ok": true,
       "detail": {
         "named": 0,
@@ -3398,7 +3398,7 @@
     {
       "id": "N-2",
       "diagram": "ARQ-13",
-      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "claim": "every message «kind» is a ChannelMsg kind",
       "ok": true,
       "detail": {
         "named": [],
@@ -3408,7 +3408,7 @@
     {
       "id": "N-3",
       "diagram": "ARQ-13",
-      "claim": "cada op= es un WizardOp",
+      "claim": "every op= is a WizardOp",
       "ok": true,
       "detail": {
         "named": []
@@ -3417,7 +3417,7 @@
     {
       "id": "N-4",
       "diagram": "ARQ-13",
-      "claim": "cada ?view= existe en src/main.tsx",
+      "claim": "every ?view= exists in src/main.tsx",
       "ok": true,
       "detail": {
         "named": [
@@ -3442,7 +3442,7 @@
     {
       "id": "N-5",
       "diagram": "ARQ-13",
-      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
       "ok": true,
       "detail": {
         "named": 1,
@@ -3452,7 +3452,7 @@
     {
       "id": "N-6",
       "diagram": "ARQ-13",
-      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
       "ok": true,
       "detail": {
         "named": 0,
@@ -3462,7 +3462,7 @@
     {
       "id": "N-7",
       "diagram": "ARQ-13",
-      "claim": "cada nombre de código sin paréntesis existe en src",
+      "claim": "every code name without parentheses exists in src",
       "ok": true,
       "detail": {
         "named": 7,
@@ -3472,7 +3472,7 @@
     {
       "id": "F-1",
       "diagram": "ARQ-07",
-      "claim": "«144 × 80 m» aparece y coincide con el código",
+      "claim": "«144 × 80 m» appears and matches the code",
       "ok": true,
       "detail": {
         "text": "144 × 80 m",
@@ -3483,10 +3483,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-07",
-      "claim": "«32 elementos» aparece y coincide con el código",
+      "claim": "«32 elements» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "32 elementos",
+        "text": "32 elements",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3494,10 +3494,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-07",
-      "claim": "«celda 0,25 m» aparece y coincide con el código",
+      "claim": "«cell 0.25 m» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "celda 0,25 m",
+        "text": "cell 0.25 m",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3505,10 +3505,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-07",
-      "claim": "«576 × 320 celdas» aparece y coincide con el código",
+      "claim": "«576 × 320 cells» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "576 × 320 celdas",
+        "text": "576 × 320 cells",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3516,10 +3516,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-07",
-      "claim": "«inflation 0,602 m» aparece y coincide con el código",
+      "claim": "«inflation 0.602 m» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "inflation 0,602 m",
+        "text": "inflation 0.602 m",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3527,10 +3527,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-07",
-      "claim": "«huella 0,275 + holgura 0,15 + media diagonal 0,177» aparece y coincide con el código",
+      "claim": "«footprint 0.275 + clearance 0.15 + half diagonal 0.177» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "huella 0,275 + holgura 0,15 + media diagonal 0,177",
+        "text": "footprint 0.275 + clearance 0.15 + half diagonal 0.177",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3538,10 +3538,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-07",
-      "claim": "«inflation 0,427 m» aparece y coincide con el código",
+      "claim": "«inflation 0.427 m» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "inflation 0,427 m",
+        "text": "inflation 0.427 m",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3549,10 +3549,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-07",
-      "claim": "«huella 0,25 + holgura 0 + media diagonal 0,177» aparece y coincide con el código",
+      "claim": "«footprint 0.25 + clearance 0 + half diagonal 0.177» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "huella 0,25 + holgura 0 + media diagonal 0,177",
+        "text": "footprint 0.25 + clearance 0 + half diagonal 0.177",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3560,7 +3560,7 @@
     {
       "id": "F-1",
       "diagram": "ARQ-07",
-      "claim": "«checkinId» aparece y coincide con el código",
+      "claim": "«checkinId» appears and matches the code",
       "ok": true,
       "detail": {
         "text": "checkinId",
@@ -3571,10 +3571,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«1,4 m/s · giro 1,6 rad/s» aparece y coincide con el código",
+      "claim": "«1.4 m/s · turn 1.6 rad/s» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "1,4 m/s · giro 1,6 rad/s",
+        "text": "1.4 m/s · turn 1.6 rad/s",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3582,10 +3582,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«MissionSim.step(0,05 s)» aparece y coincide con el código",
+      "claim": "«MissionSim.step(0.05 s)» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "MissionSim.step(0,05 s)",
+        "text": "MissionSim.step(0.05 s)",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3593,10 +3593,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-03",
-      "claim": "«step(0,05 s)» aparece y coincide con el código",
+      "claim": "«step(0.05 s)» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "step(0,05 s)",
+        "text": "step(0.05 s)",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3604,10 +3604,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«samplePose() cada 200 ms» aparece y coincide con el código",
+      "claim": "«samplePose() every 200 ms» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "samplePose() cada 200 ms",
+        "text": "samplePose() every 200 ms",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3615,10 +3615,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-10",
-      "claim": "«cada 200 ms (5 Hz)» aparece y coincide con el código",
+      "claim": "«every 200 ms (5 Hz)» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "cada 200 ms (5 Hz)",
+        "text": "every 200 ms (5 Hz)",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3626,10 +3626,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«como máximo π/2 rad/s» aparece y coincide con el código",
+      "claim": "«at most π/2 rad/s» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "como máximo π/2 rad/s",
+        "text": "at most π/2 rad/s",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3637,10 +3637,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«mínimo de 1,0 m/s × turnFactor» aparece y coincide con el código",
+      "claim": "«minimum of 1.0 m/s × turnFactor» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "mínimo de 1,0 m/s × turnFactor",
+        "text": "minimum of 1.0 m/s × turnFactor",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3648,10 +3648,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«nunca menor que 0,2» aparece y coincide con el código",
+      "claim": "«never less than 0.2» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "nunca menor que 0,2",
+        "text": "never less than 0.2",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3659,10 +3659,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«raíz de 2 × 0,5 × (distancia restante − 0,1)» aparece y coincide con el código",
+      "claim": "«square root of 2 × 0.5 × (remaining distance − 0.1)» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "raíz de 2 × 0,5 × (distancia restante − 0,1)",
+        "text": "square root of 2 × 0.5 × (remaining distance − 0.1)",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3670,10 +3670,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«acelera a 0,5 m/s² · al llegar frena con el perfil brake: 0,5 m/s²» aparece y coincide con el código",
+      "claim": "«accelerates at 0.5 m/s² · on arrival it brakes with the brake profile: 0.5 m/s²» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "acelera a 0,5 m/s² · al llegar frena con el perfil brake: 0,5 m/s²",
+        "text": "accelerates at 0.5 m/s² · on arrival it brakes with the brake profile: 0.5 m/s²",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3681,10 +3681,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«la velocidad baja como mucho 1,0 m/s² por segundo» aparece y coincide con el código",
+      "claim": "«the speed drops by at most 1.0 m/s in each second (1.0 m/s²)» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "la velocidad baja como mucho 1,0 m/s² por segundo",
+        "text": "the speed drops by at most 1.0 m/s in each second (1.0 m/s²)",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3692,10 +3692,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«si lo rechaza, la velocidad pasa a 0 en ese paso» aparece y coincide con el código",
+      "claim": "«if the move is refused, the speed becomes 0 in that step» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "si lo rechaza, la velocidad pasa a 0 en ese paso",
+        "text": "if the move is refused, the speed becomes 0 in that step",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3703,10 +3703,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«a menos de 0,825 m» aparece y coincide con el código",
+      "claim": "«closer to the passenger than 0.825 m» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "a menos de 0,825 m",
+        "text": "closer to the passenger than 0.825 m",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3714,10 +3714,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«o de 1,025 m si ya está bloqueado» aparece y coincide con el código",
+      "claim": "«or than 1.025 m if it is already blocked» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "o de 1,025 m si ya está bloqueado",
+        "text": "or than 1.025 m if it is already blocked",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3725,10 +3725,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«a 0,2 m por debajo de 0,05 m/s» aparece y coincide con el código",
+      "claim": "«within 0.2 m below 0.05 m/s» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "a 0,2 m por debajo de 0,05 m/s",
+        "text": "within 0.2 m below 0.05 m/s",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3736,10 +3736,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«mayor que 6 m durante 2 s» aparece y coincide con el código",
+      "claim": "«greater than 6 m for 2 s» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "mayor que 6 m durante 2 s",
+        "text": "greater than 6 m for 2 s",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3747,10 +3747,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«3 m o menos durante 1 s» aparece y coincide con el código",
+      "claim": "«3 m or less for 1 s» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "3 m o menos durante 1 s",
+        "text": "3 m or less for 1 s",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3758,10 +3758,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«se aleja de nuevo de 3 m» aparece y coincide con el código",
+      "claim": "«moves beyond 3 m again» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "se aleja de nuevo de 3 m",
+        "text": "moves beyond 3 m again",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3769,10 +3769,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-05",
-      "claim": "«(3 m durante 1 s)» aparece y coincide con el código",
+      "claim": "«(3 m for 1 s)» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "(3 m durante 1 s)",
+        "text": "(3 m for 1 s)",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3780,10 +3780,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-06",
-      "claim": "«más de 4 m» aparece y coincide con el código",
+      "claim": "«more than 4 m» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "más de 4 m",
+        "text": "more than 4 m",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3791,10 +3791,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-04",
-      "claim": "«9 intentos (8 reintentos cada 250 ms)» aparece y coincide con el código",
+      "claim": "«9 attempts (8 retries every 250 ms)» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "9 intentos (8 reintentos cada 250 ms)",
+        "text": "9 attempts (8 retries every 250 ms)",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3802,7 +3802,7 @@
     {
       "id": "F-1",
       "diagram": "ARQ-04",
-      "claim": "«STALE_MS = 3000 ms» aparece y coincide con el código",
+      "claim": "«STALE_MS = 3000 ms» appears and matches the code",
       "ok": true,
       "detail": {
         "text": "STALE_MS = 3000 ms",
@@ -3813,7 +3813,7 @@
     {
       "id": "F-1",
       "diagram": "ARQ-04",
-      "claim": "«airport-hri-lab/v2» aparece y coincide con el código",
+      "claim": "«airport-hri-lab/v2» appears and matches the code",
       "ok": true,
       "detail": {
         "text": "airport-hri-lab/v2",
@@ -3824,7 +3824,7 @@
     {
       "id": "F-1",
       "diagram": "ARQ-04",
-      "claim": "«passenger-session» aparece y coincide con el código",
+      "claim": "«passenger-session» appears and matches the code",
       "ok": true,
       "detail": {
         "text": "passenger-session",
@@ -3835,10 +3835,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-04",
-      "claim": "«cada 100 ms como mínimo» aparece y coincide con el código",
+      "claim": "«at least every 100 ms» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "cada 100 ms como mínimo",
+        "text": "at least every 100 ms",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3846,10 +3846,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-03",
-      "claim": "«cada 100 ms como mínimo» aparece y coincide con el código",
+      "claim": "«at least every 100 ms» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "cada 100 ms como mínimo",
+        "text": "at least every 100 ms",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3857,10 +3857,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-04",
-      "claim": "«lotes de 100 ms» aparece y coincide con el código",
+      "claim": "«in 100 ms batches» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "lotes de 100 ms",
+        "text": "in 100 ms batches",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3868,10 +3868,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-03",
-      "claim": "«lotes de 100 ms» aparece y coincide con el código",
+      "claim": "«in 100 ms batches» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "lotes de 100 ms",
+        "text": "in 100 ms batches",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3879,10 +3879,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-03",
-      "claim": "«temporizador de 100 ms» aparece y coincide con el código",
+      "claim": "«a 100 ms timer» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "temporizador de 100 ms",
+        "text": "a 100 ms timer",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3890,10 +3890,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-09",
-      "claim": "«permanece 3 s» aparece y coincide con el código",
+      "claim": "«remains 3 s» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "permanece 3 s",
+        "text": "remains 3 s",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3901,7 +3901,7 @@
     {
       "id": "F-1",
       "diagram": "ARQ-10",
-      "claim": "«airport-hri-lab/session@0.2» aparece y coincide con el código",
+      "claim": "«airport-hri-lab/session@0.2» appears and matches the code",
       "ok": true,
       "detail": {
         "text": "airport-hri-lab/session@0.2",
@@ -3912,7 +3912,7 @@
     {
       "id": "F-1",
       "diagram": "ARQ-10",
-      "claim": "«schema · meta · params · robotHome · attempts · events · poses · exportedAt» aparece y coincide con el código",
+      "claim": "«schema · meta · params · robotHome · attempts · events · poses · exportedAt» appears and matches the code",
       "ok": true,
       "detail": {
         "text": "schema · meta · params · robotHome · attempts · events · poses · exportedAt",
@@ -3923,7 +3923,7 @@
     {
       "id": "F-1",
       "diagram": "ARQ-10",
-      "claim": "«seq · attempt · t_elapsed · t_real · t_wall · actor · type · data» aparece y coincide con el código",
+      "claim": "«seq · attempt · t_elapsed · t_real · t_wall · actor · type · data» appears and matches the code",
       "ok": true,
       "detail": {
         "text": "seq · attempt · t_elapsed · t_real · t_wall · actor · type · data",
@@ -3934,10 +3934,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-10",
-      "claim": "«participant · 13 tipos» aparece y coincide con el código",
+      "claim": "«participant · 13 types» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "participant · 13 tipos",
+        "text": "participant · 13 types",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3945,10 +3945,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-10",
-      "claim": "«robot · 14 tipos» aparece y coincide con el código",
+      "claim": "«robot · 14 types» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "robot · 14 tipos",
+        "text": "robot · 14 types",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3956,10 +3956,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-10",
-      "claim": "«moderator · 4 tipos» aparece y coincide con el código",
+      "claim": "«moderator · 4 types» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "moderator · 4 tipos",
+        "text": "moderator · 4 types",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3967,10 +3967,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-10",
-      "claim": "«operator · 9 tipos» aparece y coincide con el código",
+      "claim": "«operator · 9 types» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "operator · 9 tipos",
+        "text": "operator · 9 types",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3978,10 +3978,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-10",
-      "claim": "«system · 5 tipos» aparece y coincide con el código",
+      "claim": "«system · 5 types» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "system · 5 tipos",
+        "text": "system · 5 types",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -3989,7 +3989,7 @@
     {
       "id": "F-1",
       "diagram": "ARQ-10",
-      "claim": "«_eventos.csv · origin = actor» aparece y coincide con el código",
+      "claim": "«_eventos.csv · origin = actor» appears and matches the code",
       "ok": true,
       "detail": {
         "text": "_eventos.csv · origin = actor",
@@ -4000,7 +4000,7 @@
     {
       "id": "F-1",
       "diagram": "ARQ-10",
-      "claim": "«_poses.csv · origin = sim» aparece y coincide con el código",
+      "claim": "«_poses.csv · origin = sim» appears and matches the code",
       "ok": true,
       "detail": {
         "text": "_poses.csv · origin = sim",
@@ -4011,7 +4011,7 @@
     {
       "id": "F-1",
       "diagram": "ARQ-10",
-      "claim": "«_intentos.csv · origin = derived» aparece y coincide con el código",
+      "claim": "«_intentos.csv · origin = derived» appears and matches the code",
       "ok": true,
       "detail": {
         "text": "_intentos.csv · origin = derived",
@@ -4022,10 +4022,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-10",
-      "claim": "«_turnos.csv · origin = operator · solo C09» aparece y coincide con el código",
+      "claim": "«_turnos.csv · origin = operator · C09 only» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "_turnos.csv · origin = operator · solo C09",
+        "text": "_turnos.csv · origin = operator · C09 only",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -4033,7 +4033,7 @@
     {
       "id": "F-1",
       "diagram": "ARQ-11",
-      "claim": "«(clear_A, clear_B, ambiguous, out_of_catalogue, off_task)» aparece y coincide con el código",
+      "claim": "«(clear_A, clear_B, ambiguous, out_of_catalogue, off_task)» appears and matches the code",
       "ok": true,
       "detail": {
         "text": "(clear_A, clear_B, ambiguous, out_of_catalogue, off_task)",
@@ -4044,10 +4044,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-11",
-      "claim": "«guion c09-v2» aparece y coincide con el código",
+      "claim": "«script c09-v2» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "guion c09-v2",
+        "text": "script c09-v2",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -4055,10 +4055,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-12",
-      "claim": "«0.3.0-b8 y 0.4.0-b9» aparece y coincide con el código",
+      "claim": "«0.3.0-b8 and 0.4.0-b9» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "0.3.0-b8 y 0.4.0-b9",
+        "text": "0.3.0-b8 and 0.4.0-b9",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -4066,7 +4066,7 @@
     {
       "id": "F-1",
       "diagram": "ARQ-12",
-      "claim": "«exact · interpolated · held · estimated · missing» aparece y coincide con el código",
+      "claim": "«exact · interpolated · held · estimated · missing» appears and matches the code",
       "ok": true,
       "detail": {
         "text": "exact · interpolated · held · estimated · missing",
@@ -4077,10 +4077,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-12",
-      "claim": "«velocidad ×0,5 ×1 ×2 ×4» aparece y coincide con el código",
+      "claim": "«speed ×0.5 ×1 ×2 ×4» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "velocidad ×0,5 ×1 ×2 ×4",
+        "text": "speed ×0.5 ×1 ×2 ×4",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -4088,10 +4088,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-12",
-      "claim": "«exige que schema empiece por airport-hri-lab/session@» aparece y coincide con el código",
+      "claim": "«requires schema to start with airport-hri-lab/session@» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "exige que schema empiece por airport-hri-lab/session@",
+        "text": "requires schema to start with airport-hri-lab/session@",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -4099,10 +4099,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-13",
-      "claim": "«32 estados» aparece y coincide con el código",
+      "claim": "«32 states» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "32 estados",
+        "text": "32 states",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -4110,10 +4110,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-13",
-      "claim": "«guion c09-v2» aparece y coincide con el código",
+      "claim": "«script c09-v2» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "guion c09-v2",
+        "text": "script c09-v2",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -4121,7 +4121,7 @@
     {
       "id": "L-1",
       "diagram": "ARQ-02",
-      "claim": "aristas entre capas = sentencias import reales (valor/tipo)",
+      "claim": "edges between layers = real import statements (value/type)",
       "ok": true,
       "detail": {
         "ok": true,
@@ -4132,7 +4132,7 @@
     {
       "id": "L-2",
       "diagram": "ARQ-02",
-      "claim": "dependencias externas por capa = imports reales",
+      "claim": "external dependencies per layer = real imports",
       "ok": true,
       "detail": {
         "ok": true,
@@ -4143,13 +4143,13 @@
     {
       "id": "L-3",
       "diagram": "ARQ-02",
-      "claim": "src/sim no importa React, Three.js ni otras capas (solo zod)",
+      "claim": "src/sim imports neither React, Three.js nor other layers (only zod)",
       "ok": true
     },
     {
       "id": "R-1",
       "diagram": "ARQ-05",
-      "claim": "los estados del diagrama son exactamente los del código",
+      "claim": "the states of the diagram are exactly those of the code",
       "ok": true,
       "detail": {
         "ok": true,
@@ -4161,7 +4161,7 @@
     {
       "id": "R-2",
       "diagram": "ARQ-05",
-      "claim": "aristas del diagrama = aristas observadas al ejecutar la misión real con los botones del panel",
+      "claim": "edges of the diagram = edges observed running the real mission with the buttons of the panel",
       "ok": true,
       "detail": {
         "ok": true,
@@ -4172,21 +4172,21 @@
     {
       "id": "R-3",
       "diagram": "ARQ-05",
-      "claim": "cada línea de etiqueta: sus métodos producen la arista, sus eventos y calificadores salen del mismo camino de código, y «automática» marca exactamente las de step()",
+      "claim": "each label line: its methods produce the edge, its events and qualifiers come from the same code path, and «automatic» marks exactly the step() lines",
       "ok": true,
       "detail": []
     },
     {
       "id": "R-6",
       "diagram": "ARQ-05",
-      "claim": "las etiquetas nombran todos los métodos que producen cada arista",
+      "claim": "the labels name every method that produces each edge",
       "ok": true,
       "detail": []
     },
     {
       "id": "R-4",
       "diagram": "ARQ-05",
-      "claim": "resetAttempt() lleva a idle desde cualquier estado, sin evento de cambio (nota del diagrama)",
+      "claim": "resetAttempt() leads to idle from any state, without a change event (note of the diagram)",
       "ok": true,
       "detail": [
         "arrived->idle",
@@ -4200,7 +4200,7 @@
     {
       "id": "K-1",
       "diagram": "ARQ-06",
-      "claim": "los estados del diagrama son exactamente los del código",
+      "claim": "the states of the diagram are exactly those of the code",
       "ok": true,
       "detail": {
         "ok": true,
@@ -4212,7 +4212,7 @@
     {
       "id": "K-2",
       "diagram": "ARQ-06",
-      "claim": "aristas del diagrama = aristas observadas al ejecutar la misión real con los botones del panel",
+      "claim": "edges of the diagram = edges observed running the real mission with the buttons of the panel",
       "ok": true,
       "detail": {
         "ok": true,
@@ -4223,21 +4223,21 @@
     {
       "id": "K-3",
       "diagram": "ARQ-06",
-      "claim": "cada línea de etiqueta: sus métodos producen la arista, sus eventos y calificadores salen del mismo camino de código, y «automática» marca exactamente las de step()",
+      "claim": "each label line: its methods produce the edge, its events and qualifiers come from the same code path, and «automatic» marks exactly the step() lines",
       "ok": true,
       "detail": []
     },
     {
       "id": "K-6",
       "diagram": "ARQ-06",
-      "claim": "las etiquetas nombran todos los métodos que producen cada arista",
+      "claim": "the labels name every method that produces each edge",
       "ok": true,
       "detail": []
     },
     {
       "id": "K-4",
       "diagram": "ARQ-06",
-      "claim": "resetAttempt() lleva a welcome desde cualquier estado, sin evento de cambio (nota del diagrama)",
+      "claim": "resetAttempt() leads to welcome from any state, without a change event (note of the diagram)",
       "ok": true,
       "detail": [
         "arrived->welcome",
@@ -4252,7 +4252,7 @@
     {
       "id": "A-1",
       "diagram": "ARQ-09",
-      "claim": "los estados del diagrama son exactamente los del código",
+      "claim": "the states of the diagram are exactly those of the code",
       "ok": true,
       "detail": {
         "ok": true,
@@ -4264,7 +4264,7 @@
     {
       "id": "A-2",
       "diagram": "ARQ-09",
-      "claim": "aristas del diagrama = aristas observadas al ejecutar la misión real con los botones del panel",
+      "claim": "edges of the diagram = edges observed running the real mission with the buttons of the panel",
       "ok": true,
       "detail": {
         "ok": true,
@@ -4275,27 +4275,27 @@
     {
       "id": "A-3",
       "diagram": "ARQ-09",
-      "claim": "cada línea de etiqueta: sus métodos producen la arista, sus eventos y calificadores salen del mismo camino de código, y «automática» marca exactamente las de step()",
+      "claim": "each label line: its methods produce the edge, its events and qualifiers come from the same code path, and «automatic» marks exactly the step() lines",
       "ok": true,
       "detail": []
     },
     {
       "id": "A-6",
       "diagram": "ARQ-09",
-      "claim": "las etiquetas nombran todos los métodos que producen cada arista",
+      "claim": "the labels name every method that produces each edge",
       "ok": true,
       "detail": []
     },
     {
       "id": "R-5",
       "diagram": "ARQ-05/06/09",
-      "claim": "estado inicial: robot idle, panel welcome, intento not_started",
+      "claim": "initial state: robot idle, panel welcome, attempt not_started",
       "ok": true
     },
     {
       "id": "A-5",
       "diagram": "ARQ-09",
-      "claim": "los tres desenlaces del código aparecen y se observaron",
+      "claim": "the three outcomes of the code appear and were observed",
       "ok": true,
       "detail": {
         "code": [
@@ -4313,7 +4313,7 @@
     {
       "id": "X-1",
       "diagram": "docs/ARCHITECTURE.md",
-      "claim": "las filas de ARQ-OBS-1 son exactamente las transiciones que solo admite la API (por configuración), con «(C09)» cuando solo ocurren en C09",
+      "claim": "the ARQ-OBS-1 rows are exactly the transitions only the API accepts (per configuration), with «(C09)» when they occur only in C09",
       "ok": true,
       "detail": {
         "ok": true,
@@ -4325,37 +4325,37 @@
             "edge": "idle->interact",
             "method": "openDestinations",
             "configs": [
-              "ab · C09 Mago de Oz"
+              "ab · C09 Wizard of Oz"
             ]
           },
           {
             "edge": "choose->guiding",
             "method": "resumeRobot",
             "configs": [
-              "ab · C09 Mago de Oz",
-              "ab · adaptativo · colisiones off",
-              "ab · adaptativo · colisiones on",
-              "ab · guiado fijo · colisiones off",
-              "ab · guiado fijo · colisiones on",
-              "facturación · adaptativo · colisiones on"
+              "ab · C09 Wizard of Oz",
+              "ab · adaptive · collisions off",
+              "ab · adaptive · collisions on",
+              "ab · fixed guiding · collisions off",
+              "ab · fixed guiding · collisions on",
+              "check-in · adaptive · collisions on"
             ]
           },
           {
             "edge": "confirm->guiding",
             "method": "resumeRobot",
             "configs": [
-              "ab · adaptativo · colisiones off",
-              "ab · adaptativo · colisiones on",
-              "ab · guiado fijo · colisiones off",
-              "ab · guiado fijo · colisiones on",
-              "facturación · adaptativo · colisiones on"
+              "ab · adaptive · collisions off",
+              "ab · adaptive · collisions on",
+              "ab · fixed guiding · collisions off",
+              "ab · fixed guiding · collisions on",
+              "check-in · adaptive · collisions on"
             ]
           },
           {
             "edge": "welcome->choose",
             "method": "openDestinations",
             "configs": [
-              "ab · C09 Mago de Oz"
+              "ab · C09 Wizard of Oz"
             ]
           }
         ]
@@ -4364,7 +4364,7 @@
     {
       "id": "P-1",
       "diagram": "ARQ-04",
-      "claim": "ARQ-04 muestra los nueve kinds de ChannelMsg",
+      "claim": "ARQ-04 shows the nine ChannelMsg kinds",
       "ok": true,
       "detail": {
         "ok": true,
@@ -4375,7 +4375,7 @@
     {
       "id": "P-2",
       "diagram": "ARQ-04",
-      "claim": "ARQ-04 nombra las cuatro órdenes del moderador",
+      "claim": "ARQ-04 names the four moderator commands",
       "ok": true,
       "detail": [
         "help",
@@ -4387,7 +4387,7 @@
     {
       "id": "P-3",
       "diagram": "ARQ-11",
-      "claim": "ARQ-11 muestra las siete operaciones del operador",
+      "claim": "ARQ-11 shows the seven operator operations",
       "ok": true,
       "detail": {
         "ok": true,
@@ -4398,7 +4398,7 @@
     {
       "id": "P-5",
       "diagram": "ARQ-03/04",
-      "claim": "cada vista nombrada como emisora de un mensaje lo envía en su código y cada receptora lo atiende",
+      "claim": "every view named as the sender of a message sends it in its code and every receiver handles it",
       "ok": true,
       "detail": {
         "checked": 28,
@@ -4408,7 +4408,7 @@
     {
       "id": "P-4",
       "diagram": "ARQ-11",
-      "claim": "ARQ-11 nombra los eventos del operador de un turno",
+      "claim": "ARQ-11 names the operator events of a turn",
       "ok": true,
       "detail": [
         "operator.turn_started",
@@ -4424,7 +4424,7 @@
     {
       "id": "C-1",
       "diagram": "ARQ-13",
-      "claim": "el estado de cada caso coincide con docs/TRACEABILITY.md §5 «Estado al cierre»",
+      "claim": "the status of each case matches docs/TRACEABILITY.md §5 «Status at closure»",
       "ok": true,
       "detail": {
         "cases": [
@@ -4445,7 +4445,7 @@
     {
       "id": "C-2",
       "diagram": "ARQ-13",
-      "claim": "«no en 8a91a40, desde el bloque N»: la vista no está en 8a91a40 y el commit que añadió su componente es del bloque N, posterior a 8a91a40",
+      "claim": "«not in 8a91a40, since block N»: the view is not in 8a91a40 and the commit that added its component belongs to block N, after 8a91a40",
       "ok": true,
       "detail": {
         "claims": [
@@ -4495,7 +4495,7 @@
     {
       "id": "C-3",
       "diagram": "ARQ-13",
-      "claim": "toda vista de un caso ausente en 8a91a40 lleva su bloque de origen",
+      "claim": "every view of a case absent from 8a91a40 carries its block of origin",
       "ok": true,
       "detail": [
         "inspect",
@@ -4509,33 +4509,33 @@
     {
       "id": "C-4",
       "diagram": "ARQ-13",
-      "claim": "ningún diagrama afirma «solo 7976663»",
+      "claim": "no diagram claims «only 7976663»",
       "ok": true
     },
     {
       "id": "M-0",
       "diagram": "docs/ARCHITECTURE.md",
-      "claim": "ARCHITECTURE.md existe",
+      "claim": "ARCHITECTURE.md exists",
       "ok": true
     },
     {
       "id": "M-1",
       "diagram": "docs/ARCHITECTURE.md",
-      "claim": "los 13 diagramas están incrustados y son idénticos a sus .mmd",
+      "claim": "the 13 diagrams are embedded and identical to their .mmd",
       "ok": true,
       "detail": []
     },
     {
       "id": "M-2",
       "diagram": "docs/ARCHITECTURE.md",
-      "claim": "cada diagrama tiene su SVG generado",
+      "claim": "every diagram has its generated SVG",
       "ok": true,
       "detail": []
     },
     {
       "id": "M-3",
       "diagram": "docs/ARCHITECTURE.md",
-      "claim": "enlaces, anclas y líneas de código de ARCHITECTURE.md resuelven",
+      "claim": "links, anchors and code lines of ARCHITECTURE.md resolve",
       "ok": true,
       "detail": {
         "links": 90,
@@ -4545,18 +4545,42 @@
     {
       "id": "M-4",
       "diagram": "docs/ARCHITECTURE.md",
-      "claim": "cada tipo de evento citado en ARCHITECTURE.md existe",
+      "claim": "every event type cited in ARCHITECTURE.md exists",
       "ok": true,
       "detail": []
     },
     {
       "id": "M-5",
       "diagram": "docs/ARCHITECTURE.md",
-      "claim": "cada ruta src/… citada en ARCHITECTURE.md existe",
+      "claim": "every src/… path cited in ARCHITECTURE.md exists",
       "ok": true,
       "detail": []
+    },
+    {
+      "id": "M-6",
+      "diagram": "README.md",
+      "claim": "every diagram embedded in the README is identical to its published .mmd",
+      "ok": true,
+      "detail": {
+        "embedded": [
+          "ARQ-01"
+        ],
+        "different": []
+      }
+    },
+    {
+      "id": "M-6",
+      "diagram": "README.es.md",
+      "claim": "every diagram embedded in the README is identical to its published .mmd",
+      "ok": true,
+      "detail": {
+        "embedded": [
+          "ARQ-01"
+        ],
+        "different": []
+      }
     }
   ],
-  "passed": 186,
+  "passed": 188,
   "failed": 0
 }

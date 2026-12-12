@@ -2,7 +2,7 @@
   "schema": "airport-hri-lab/robot-geometry@1",
   "model": {
     "id": "faro",
-    "name": "Concepto A «Faro»",
+    "name": "Concept A «Faro»",
     "commit": "7976663",
     "date": "2026-12-02",
     "files": [
@@ -11,10 +11,10 @@
     "decisions": [
       "D-024"
     ],
-    "role": "Propuesta de diseño no elegida (registro)"
+    "role": "Design proposal not chosen (record)"
   },
   "units": "mm (bbox) · m (local transforms, three.js)",
-  "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint centre",
+  "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint center",
   "meshCount": 14,
   "triangles": 2204,
   "envelopeMm": {
@@ -297,7 +297,7 @@
     },
     {
       "name": "lectern",
-      "path": "(sin nombre) / lectern",
+      "path": "(unnamed) / lectern",
       "geometry": "BoxGeometry",
       "params": {
         "width": 0.34,
@@ -361,7 +361,7 @@
     },
     {
       "name": "frontScreen",
-      "path": "(sin nombre) / frontScreen",
+      "path": "(unnamed) / frontScreen",
       "geometry": "PlaneGeometry",
       "params": {
         "width": 0.31,

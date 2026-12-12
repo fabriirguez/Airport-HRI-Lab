@@ -3,6 +3,8 @@
 # box of every top-level element, renders the orthographic plan silhouette without the roof (Workbench) for the
 # comparison with WebGL and the plan, and presentation renders (Cycles). Geometry is never modified; the studio
 # objects (cameras, sun lamps) live in their own collection.
+# E (D-035): the names of collections, objects, cameras, lights and materials stay in Spanish: they are identifiers inside
+# the published .blend files, which are not rebuilt for the language change; comments and messages are English.
 # Usage: Blender -b --factory-startup -P tools/docs/blender/build_t4_blend.py -- <config.json>
 import bpy, json, math, re, sys
 from mathutils import Vector
@@ -73,8 +75,8 @@ for key, ol in objs.items():
         ev.to_mesh_clear()
     bb[key] = {k: {'min': v[0], 'max': v[1]} for k, v in sorted(acc.items())}
 # D.1 · one record per top-level OBJECT (child of this import's 'terminal' root) with its RAW Blender name: the
-# normalised name (suffix .001 removed) is kept apart, so that two objects with the same normalised name are visible
-# as such and cannot be merged into one group by the normalisation.
+# normalized name (suffix .001 removed) is kept apart, so that two objects with the same normalized name are visible
+# as such and cannot be merged into one group by the normalization.
 def top_object(o):
     p = o
     while p.parent is not None and base(p.parent.name) != 'terminal': p = p.parent
@@ -95,7 +97,7 @@ for key, ol in objs.items():
             for i in range(3): rec['min'][i] = min(rec['min'][i], g[i]); rec['max'][i] = max(rec['max'][i], g[i])
         ev.to_mesh_clear()
     tops[key] = sorted(acc.values(), key=lambda r: r['name'])
-json.dump({'blender': bpy.app.version_string, 'importer': 'io_import_scene_gltf2 (bundled)', 'axes': 'glTF (x este, y arriba, z = y del plano hacia el sur), metros; convertido desde Blender Z-up', 'note': 'topObjects: un registro por objeto de nivel superior con su nombre original de Blender (name) y el normalizado sin sufijo .NNN (base); groups: cajas agrupadas por nombre normalizado (solo lectura, no se usan para emparejar)', 'topObjects': tops, 'groups': bb}, open(P(cfg['bboxOut']), 'w'), indent=2)
+json.dump({'blender': bpy.app.version_string, 'importer': 'io_import_scene_gltf2 (bundled)', 'axes': 'glTF (x east, y up, z = plan y towards the south), meters; converted from Blender Z-up', 'note': 'topObjects: one record per top-level object with its original Blender name (name) and the normalized one without the .NNN suffix (base); groups: boxes grouped by normalized name (read-only, not used for matching)', 'topObjects': tops, 'groups': bb}, open(P(cfg['bboxOut']), 'w'), indent=2)
 if cfg.get('bboxesOnly'):
     print('BLEND_DONE', bpy.app.version_string, 'bboxes-only')
     raise SystemExit(0)

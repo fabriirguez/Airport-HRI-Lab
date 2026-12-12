@@ -1,8 +1,8 @@
 {
   "schema": "airport-hri-lab/t4-scene-inventory@1",
   "scenario": "facturacion",
-  "axes": "three.js: x = plano x (este), y = altura, z = plano y (sur); metros",
-  "note": "Mallas de <Terminal> tal como las monta la vista del pasajero (sin StaticBatch, que solo agrupa llamadas de dibujo, D-026).",
+  "axes": "three.js: x = plan x (east), y = height, z = plan y (south); meters",
+  "note": "Meshes of <Terminal> as the passenger view mounts them (without StaticBatch, which only groups draw calls, D-026).",
   "meshes": [
     {
       "path": "kiosks",

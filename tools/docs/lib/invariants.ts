@@ -15,9 +15,9 @@ export function checkInvariants(): InvariantResult[] {
   let diff = '';
   try { execFileSync('git', ['diff', '--quiet', SOURCE_TAG, '--', ...FROZEN_PATHS], { cwd: REPO }); }
   catch { diff = git('diff', '--stat', SOURCE_TAG, '--', ...FROZEN_PATHS); }
-  out.push({ name: `git diff ${SOURCE_TAG} -- ${FROZEN_PATHS.join(' ')}`, ok: diff === '', detail: diff || 'vacío' });
+  out.push({ name: `git diff ${SOURCE_TAG} -- ${FROZEN_PATHS.join(' ')}`, ok: diff === '', detail: diff || 'empty' });
   const tracked = git('ls-files', 'assets/reference-private');
-  out.push({ name: 'assets/reference-private sin archivos versionados', ok: tracked === '', detail: tracked || 'ninguno' });
+  out.push({ name: 'assets/reference-private without tracked files', ok: tracked === '', detail: tracked || 'none' });
   return out;
 }
 

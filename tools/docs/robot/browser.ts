@@ -45,25 +45,25 @@ try {
     // GLB per state (only the parts visible in that state, as in the simulator), canvas textures embedded
     const glbPath = `${DIRS.models}/companero_${v.id}.glb`;
     writeFileSync(abs(glbPath), Buffer.from(await ev<string>('glb', 'companero', variant), 'base64'));
-    record(glbPath, { format: 'glb', reproducibility: 'visual', command: 'node --no-warnings tools/docs/robot/browser.ts', units: 'm', axes: 'glTF 2.0: +Y up, +Z forward, metres', variant: `companero · ${v.id} (${v.label})`, sources: SRC, tools, limitations: ['Texturas canvas con fuentes del sistema: el binario puede variar entre equipos; la geometría es la de companero_geometry.glb.', 'Solo contiene las piezas visibles en ese estado (onlyVisible).'] });
+    record(glbPath, { format: 'glb', reproducibility: 'visual', command: 'node --no-warnings tools/docs/robot/browser.ts', units: 'm', axes: 'glTF 2.0: +Y up, +Z forward, meters', variant: `companero · ${v.id} (${v.label})`, sources: SRC, tools, limitations: ['Canvas textures with system fonts: the binary may vary between machines; the geometry is that of companero_geometry.glb.', 'Contains only the parts visible in that state (onlyVisible).'] });
     // textures (deduplicated by content)
     const tex = await ev<Record<string, string | null>>('textures', 'companero', variant);
     for (const [part, uri] of Object.entries(tex)) {
       if (!uri) continue; const buf = fromDataUrl(uri), h = sha256(buf);
       if (texSeen.has(h)) { (texIndex[v.id] ??= {})[part] = texSeen.get(h)!; continue; }
       const p = `${DIRS.tex}/${part}_${v.id}.png`; writeFileSync(abs(p), buf); texSeen.set(h, p); (texIndex[v.id] ??= {})[part] = p;
-      record(p, { format: 'png', reproducibility: 'visual', command: 'node --no-warnings tools/docs/robot/browser.ts', variant: `${part} · ${v.id}`, sources: SRC, tools, limitations: ['Rasterizada por el navegador con fuentes del sistema.'] });
+      record(p, { format: 'png', reproducibility: 'visual', command: 'node --no-warnings tools/docs/robot/browser.ts', variant: `${part} · ${v.id}`, sources: SRC, tools, limitations: ['Rasterized by the browser with system fonts.'] });
     }
     // state renders, front and back (app camera presets), for ROB-007
     for (const side of ['front', 'back'] as const) {
       const p = `${DIRS.webgl}/companero_${v.id}_${side}.png`;
       writeFileSync(abs(p), fromDataUrl(await ev<string>('render', 'companero', variant, CAM[side], 560, 840, [0, 1.0, 0], 30)));
       const j = jpeg(p, 88);
-      record(j, { format: 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/robot/browser.ts', variant: `${v.id} · cámara ${side} de RobotConceptsApp`, sources: SRC, tools, params: { camera: CAM[side], fov: 30, lookAt: [0, 1, 0], size: [560, 840] } });
+      record(j, { format: 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/robot/browser.ts', variant: `${v.id} · RobotConceptsApp ${side} camera`, sources: SRC, tools, params: { camera: CAM[side], fov: 30, lookAt: [0, 1, 0], size: [560, 840] } });
     }
     console.log('state', v.id);
   }
-  writeFileSync(abs(`${DIRS.tex}/index.json`), JSON.stringify({ note: 'Textura canvas aplicada a cada pieza en cada variante de estado (archivos deduplicados por contenido). Resoluciones: pantallas 512×352, rótulo 512×104, banderín 192×256 px.', variants: texIndex }, null, 2) + '\n');
+  writeFileSync(abs(`${DIRS.tex}/index.json`), JSON.stringify({ note: 'Canvas texture applied to each part in each state variant (files deduplicated by content). Resolutions: screens 512×352, label 512×104, pennant 192×256 px.', variants: texIndex }, null, 2) + '\n');
   record(`${DIRS.tex}/index.json`, { format: 'json', reproducibility: 'visual', command: 'node --no-warnings tools/docs/robot/browser.ts', sources: SRC, tools });
   // hero renders (3/4 front and back, guiding state) at higher resolution
   for (const [name, cam, state] of [['companero_guiding_3q-front', CAM.frontQ, 'guiding'], ['companero_guiding_3q-back', CAM.backQ, 'guiding'], ['companero_idle_3q-front', CAM.frontQ, 'idle'], ['companero_arrived_3q-front', CAM.frontQ, 'arrived']] as const) {
@@ -76,7 +76,7 @@ try {
   for (const view of ['front', 'leftSide', 'top'] as const) for (const mask of [false, true]) {
     const p = `${DIRS.val}/webgl_${view}_${mask ? 'mask' : 'shaded'}.png`;
     writeFileSync(abs(p), fromDataUrl(await ev<string>('ortho', 'companero', view, 1, mask, EXTENT[view])));
-    record(p, { format: 'png', reproducibility: 'visual', command: 'node --no-warnings tools/docs/robot/browser.ts', variant: `ortográfica ${view} · ${mask ? 'silueta' : 'sombreado'} · todas las piezas visibles`, units: '1 px = 1 mm', sources: SRC, tools, params: { extent: EXTENT[view] } });
+    record(p, { format: 'png', reproducibility: 'visual', command: 'node --no-warnings tools/docs/robot/browser.ts', variant: `orthographic ${view} · ${mask ? 'silhouette' : 'shaded'} · all parts visible`, units: '1 px = 1 mm', sources: SRC, tools, params: { extent: EXTENT[view] } });
   }
   // faro: one front 3/4 render for the evolution sheet
   const pf = `${DIRS.webgl}/faro_idle_3q-front.png`;
@@ -93,7 +93,7 @@ try {
     await ap.waitForFunction(() => (window as unknown as { __boardReady?: boolean }).__boardReady === true, undefined, { timeout: 60_000 });
     await ap.waitForTimeout(1500);
     const pb = `${DIRS.app}/app_robot-concepts_board-B.png`; await ap.screenshot({ path: abs(pb), fullPage: true });
-    record(jpeg(pb, 90), { format: 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/robot/browser.ts', variant: 'captura de la aplicación: ?view=robot-concepts&board=B', sources: ['src/apps/concepts/RobotConceptsApp.tsx', 'src/scene/robot/concepts/conceptB.ts'], tools });
+    record(jpeg(pb, 90), { format: 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/robot/browser.ts', variant: 'capture of the application: ?view=robot-concepts&board=B', sources: ['src/apps/concepts/RobotConceptsApp.tsx', 'src/scene/robot/concepts/conceptB.ts'], tools });
     await ap.close();
   } finally { appServer.kill(); }
 } finally {

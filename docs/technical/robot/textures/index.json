@@ -1,5 +1,5 @@
 {
-  "note": "Textura canvas aplicada a cada pieza en cada variante de estado (archivos deduplicados por contenido). Resoluciones: pantallas 512×352, rótulo 512×104, banderín 192×256 px.",
+  "note": "Canvas texture applied to each part in each state variant (files deduplicated by content). Resolutions: screens 512×352, label 512×104, pennant 192×256 px.",
   "variants": {
     "idle": {
       "frontScreen": "docs/technical/robot/textures/frontScreen_idle.png",

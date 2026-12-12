@@ -1,23 +1,23 @@
-%% ARQ-10 · Registro de eventos, métricas y exportación (src/sim/events/eventLog.ts, mission.ts, summary.ts, src/sim/export/csv.ts).
-%% Recuentos de tipos de evento por actor calculados del código por verify-architecture.ts.
+%% ARQ-10 · Event log, metrics and export (src/sim/events/eventLog.ts, mission.ts, summary.ts, src/sim/export/csv.ts).
+%% Counts of event types per actor computed from the code by verify-architecture.ts.
 flowchart LR
-  subgraph ACT["Actor = prefijo del tipo de evento"]
+  subgraph ACT["Actor = prefix of the event type"]
     direction TB
-    PA["participant · 13 tipos"]
-    RO["robot · 14 tipos"]
-    MO["moderator · 4 tipos"]
-    OP["operator · 9 tipos"]
-    SY["system · 5 tipos"]
+    PA["participant · 13 types"]
+    RO["robot · 14 types"]
+    MO["moderator · 4 types"]
+    OP["operator · 9 types"]
+    SY["system · 5 types"]
   end
-  PA & RO & MO & OP & SY --> LOG["EventLog.push()<br/>rechaza un tipo que no empiece por su actor<br/>seq · attempt · t_elapsed · t_real · t_wall · actor · type · data"]
-  POSE["samplePose() cada 200 ms (5 Hz)<br/>attempt · robot x, y, h · pasajero x, y, h"]
+  PA & RO & MO & OP & SY --> LOG["EventLog.push()<br/>rejects a type that does not start with its actor<br/>seq · attempt · t_elapsed · t_real · t_wall · actor · type · data"]
+  POSE["samplePose() every 200 ms (5 Hz)<br/>attempt · robot x, y, h · passenger x, y, h"]
   LOG --> EX["exportSession()<br/>airport-hri-lab/session@0.2<br/>schema · meta · params · robotHome · attempts · events · poses · exportedAt"]
   POSE --> EX
-  EX --> JS["JSON de sesión<br/>downloadJson()"]
-  EX --> SUM["summarize()<br/>métricas por intento recalculadas de los eventos:<br/>tiempo en tarea con los dos relojes, errores, ayudas,<br/>esperas, bloqueos y métricas C09"]
+  EX --> JS["Session JSON<br/>downloadJson()"]
+  EX --> SUM["summarize()<br/>per-attempt metrics recomputed from the events:<br/>time on task with both clocks, errors, help marks,<br/>waits, blockings and C09 metrics"]
   EX --> CSV["sessionCsvFiles()"]
   SUM --> CSV
   CSV --> C1["_eventos.csv · origin = actor"]
   CSV --> C2["_poses.csv · origin = sim"]
   CSV --> C3["_intentos.csv · origin = derived"]
-  CSV --> C4["_turnos.csv · origin = operator · solo C09"]
+  CSV --> C4["_turnos.csv · origin = operator · C09 only"]

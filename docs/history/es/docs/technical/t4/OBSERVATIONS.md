@@ -1,0 +1,14 @@
+# T4-P2 · observaciones técnicas (sin corregir)
+
+La versión entregada (`final-2026-12-11`, `7976663`) **no se modifica**. Estas observaciones se han medido sobre la geometría exportada de la escena real y se documentan como posibles mejoras futuras, igual que OBS-1 a OBS-3 del robot ([../robot/OBSERVATIONS.md](../robot/OBSERVATIONS.md)). Generado por `tools/docs/t4/docs-md.ts`.
+
+| ID | Observación | Medida en la geometría | Código | Efecto visible | Mejora futura posible (no aplicada) |
+|---|---|---|---|---|---|
+| T4-OBS-1 | Los brazos de los pilares de los extremos **salen del sector**: se calculan a ±3,6 m del eje aunque PY-1 y PY-5 están a 0,6 m de los límites del sector (x = 0 y x = 144) | PY-1 llega a x = -3,12 m y PY-5 a x = 147,14 m (sector 0–144). El brazo este de PY-5 termina a 13,37 m de altura, fuera de la cubierta | [Terminal.tsx L92](../../../src/scene/Terminal.tsx#L92) | En la vista general exterior el extremo del brazo de PY-5 asoma junto al borde de la cubierta ([render](../renders/webgl/t4_ab_overview.jpg)); en el interior no se percibe | Limitar los brazos al sector o recortar el sector con los pilares extremos fuera |
+| T4-OBS-2 | Cada paño de fachada tiene **altura constante** (cubierta en su extremo oeste − 1 m) mientras la cubierta ondula sobre él | Distancia del borde superior del vidrio a la cubierta: S-1 0,17 a 2,97 m; S-2 -0,16 a 2,56 m; S-3 -0,40 a 2,40 m; S-4 -0,16 a 2,64 m; S-5 -0,40 a 0,76 m (negativo: el vidrio pasa por encima de la superficie de cubierta) | [Terminal.tsx L275](../../../src/scene/Terminal.tsx#L275) | Huecos y solapes entre vidrio y cubierta en el alzado sur ([T4-005](sheets/T4-005.pdf)) | Recortar el borde superior de cada paño con la función de la cubierta |
+| T4-OBS-3 | El rótulo elevado de bloque se ve **en blanco**: sus dos caras con textura quedan dentro de la caja del marco | CK-A: caras en z = 14,850 y 14,850; marco de z 14,830 a 14,870; CK-B: caras en z = 43,650 y 43,650; marco de z 43,630 a 43,670 | [Checkin.tsx L70](../../../src/scene/Checkin.tsx#L70) | Solo se ve el marco oscuro, en WebGL y en Cycles ([T4-007](sheets/T4-007.pdf)). La señalización del destino sigue presente en el panel de salidas y en las tiras de números | Separar las caras ±0,021 m del plano del marco, o reducir el grosor del marco |
+| T4-OBS-4 | El avatar del pasajero **no toca el suelo**: la cápsula (radio 0,22, largo 1,10) está centrada a 0,85 m | Punto más bajo de la cápsula a 0,080 m; cabeza hasta 1,750 m | [Actors.tsx L27](../../../src/scene/Actors.tsx#L27) | Solo en las vistas de observación e investigador (la vista del pasajero es en primera persona) | Centrar la cápsula a 0,77 m |
+
+Nota sobre T4-OBS-3 para la memoria, la presentación y las capturas de facturación: [T4-OBS-3_NOTA.md](T4-OBS-3_NOTA.md).
+
+Otras diferencias de modelado, que no son defectos, están en [DIMENSIONS.md](DIMENSIONS.md) §«Diferencias conocidas».

@@ -1,99 +1,99 @@
-# Herramientas, formatos y reproducibilidad · Tools
+# Tools, formats and reproducibility
 
-Documentación de ingeniería de Airport HRI Lab (rama `docs/presentacion-ingenieria`). **Ninguna de estas herramientas forma parte del simulador.** El `package.json` raíz y sus dependencias de ejecución no cambian. Los scripts viven en `tools/docs/` y leen `src/` sin modificarlo.
+Engineering documentation of Airport HRI Lab (branch `docs/presentacion-ingenieria`). **None of these tools is part of the simulator.** The root `package.json` and its runtime dependencies do not change. The scripts live in `tools/docs/` and read `src/` without modifying it.
 
-## 1. Herramientas
+## 1. Tools
 
-| Herramienta | Versión registrada | Instalación | Uso |
+| Tool | Recorded version | Installation | Use |
 |---|---|---|---|
-| Node.js | 23.7.0 | ya presente (`engines: >=23.6`) | Ejecuta los scripts TypeScript con eliminación de tipos nativa (`node --no-warnings archivo.ts`) |
-| three.js | 0.187.0 | dependencia existente del simulador | Construye los objetos reales (`buildConceptB`, `buildGrid`…), `Box3`, `EdgesGeometry`, `GLTFExporter` |
-| Playwright + Google Chrome | 1.65.2 + Chrome 158 | dependencia de desarrollo existente | PDF A3 (`page.pdf`), vistas previas PNG, texturas canvas, GLB con texturas, renders WebGL |
-| macOS `sips` | 316 | sistema | Rasteriza el PDF para comprobar su escala impresa; convierte BMP ↔ PNG (mapas de ocupación, siluetas). Los BMP temporales se borran al leerlos |
-| Blender | 5.3.1 | `brew install --cask blender` (externo, `/Applications/Blender.app`) | Importa los GLB (glTF-Blender-IO incluido), guarda `.blend` y renderiza con Cycles. Uso sin interfaz: `Blender -b --factory-startup -P script.py` |
-| gltf-validator (Khronos) | 2.0.0-dev.3.10 | `npm install` dentro de `tools/docs/` (aislado) | Valida los GLB |
-| mermaid | 12.4.1 | `npm install` dentro de `tools/docs/` (aislado) | Dibuja diagramas a SVG para las láminas. En Markdown, GitHub dibuja Mermaid de forma nativa |
-| Python 3 + ezdxf | 3.13.1 + ezdxf 1.4.5 | entorno virtual temporal **fuera** del repositorio | Comprobación opcional (`audit`) de los DXF de evaluación. Los DXF se escriben sin dependencias |
+| Node.js | 23.7.0 | already present (`engines: >=23.6`) | Runs the TypeScript scripts with native type stripping (`node --no-warnings archivo.ts`) |
+| three.js | 0.187.0 | existing simulator dependency | Builds the actual objects (`buildConceptB`, `buildGrid`…), `Box3`, `EdgesGeometry`, `GLTFExporter` |
+| Playwright + Google Chrome | 1.65.2 + Chrome 158 | existing development dependency | A3 PDF (`page.pdf`), PNG previews, canvas textures, textured GLB, WebGL renders |
+| macOS `sips` | 316 | system | Rasterizes the PDF to check its printed scale; converts BMP ↔ PNG (occupancy maps, silhouettes). Temporary BMPs are deleted once read |
+| Blender | 5.3.1 | `brew install --cask blender` (external, `/Applications/Blender.app`) | Imports the GLBs (glTF-Blender-IO included), saves `.blend` and renders with Cycles. Headless use: `Blender -b --factory-startup -P script.py` |
+| gltf-validator (Khronos) | 2.0.0-dev.3.10 | `npm install` inside `tools/docs/` (isolated) | Validates the GLBs |
+| mermaid | 12.4.1 | `npm install` inside `tools/docs/` (isolated) | Draws diagrams to SVG for the sheets. In Markdown, GitHub renders Mermaid natively |
+| Python 3 + ezdxf | 3.13.1 + ezdxf 1.4.5 | temporary virtual environment **outside** the repository | Optional check (`audit`) of the evaluation DXFs. The DXFs are written without dependencies |
 
-## 2. Convenciones
+## 2. Conventions
 
-- **Ejes del robot** (three.js): Y hacia arriba, +Z hacia delante, pivote en el suelo y en el centro de la huella.
-- **Ejes de la T4:** el plano usa (x este, y sur) en metros; la escena 3D usa (x, altura, y). Las plantas se dibujan con el norte arriba; la planta de techos es reflejada (vista desde abajo, orientada como la planta).
-- **Blender:** Z hacia arriba. El importador glTF convierte Y-up en Z-up; la conversión se registra al comparar envolventes.
-- **Unidades:** **mm** en los planos del robot y **m** en los de arquitectura, indicado en el cajetín.
-- **Proyección:** ISO 5456-2, primer diedro (europeo).
-- **Láminas:**
-  - A3 apaisado (420 × 297 mm) con marco ISO 5457, cajetín ISO 7200 y tipos de línea ISO 128-2. Estándar: [`validation/TPL-000-plantilla.pdf`](validation/TPL-000-plantilla.pdf).
-  - Escala impresa verificada: el cuadrado de calibración mide **100,03 mm** en el PDF rasterizado a 11,8 píxeles/mm.
-  - El MediaBox que escribe Chrome es de 1191,12 × 841,92 pt (420,20 × 297,01 mm), por el redondeo a píxeles CSS. El contenido no se escala.
-- **Identificadores:** `ROB-0xx` (robot), `T4-0xx` (terminal), `TPL-000` (plantilla). Las revisiones empiezan en A.
-- **Láminas de la T4:** rótulo obligatorio «Reconstrucción didáctica propia · no es un plano oficial de Aena · commit 7976663» y notas a la izquierda del cajetín. Una escala gráfica por cada escala de la lámina; la comprobación de escala impresa mide todas.
+- **Robot axes** (three.js): Y up, +Z forward, pivot on the floor at the center of the footprint.
+- **T4 axes:** the floor plan uses (x east, y south) in meters; the 3D scene uses (x, height, y). Plans are drawn with north up; the ceiling plan is reflected (seen from below, oriented like the plan).
+- **Blender:** Z up. The glTF importer converts Y-up to Z-up; the conversion is recorded when comparing envelopes.
+- **Units:** **mm** in the robot drawings and **m** in the architectural ones, stated in the title block.
+- **Projection:** ISO 5456-2, first-angle (European).
+- **Sheets:**
+  - A3 landscape (420 × 297 mm) with ISO 5457 frame, ISO 7200 title block and ISO 128-2 line types. Standard: [`validation/TPL-000-plantilla.pdf`](validation/TPL-000-plantilla.pdf).
+  - Verified printed scale: the calibration square measures **100.03 mm** in the PDF rasterized at 11.8 pixels/mm.
+  - The MediaBox written by Chrome is 1191.12 × 841.92 pt (420.20 × 297.01 mm), because of rounding to CSS pixels. The content is not scaled.
+- **Identifiers:** `ROB-0xx` (robot), `T4-0xx` (terminal), `TPL-000` (template). Revisions start at A.
+- **T4 sheets:** mandatory label «Reconstrucción didáctica propia · no es un plano oficial de Aena · commit 7976663» ("Own didactic reconstruction · not an official Aena drawing · commit …") and notes to the left of the title block. One scale bar for each scale on the sheet; the printed-scale check measures all of them.
 
-## 3. Formatos
+## 3. Formats
 
-| Recurso | Formatos | Notas |
+| Resource | Formats | Notes |
 |---|---|---|
-| Láminas técnicas | **SVG** (fuente vectorial en mm), **PDF A3**, PNG (solo vista previa) | La fecha de revisión forma parte de los metadatos, no de la hora de generación |
-| Planos editables (evaluación) | DXF R12 (`$INSUNITS` = mm), capas VISIBLE, OCULTA, FANTASMA y COTA | No bloquea los formatos principales |
-| Modelos 3D | **GLB** (glTF 2.0 binario) por estado; GLB solo geométrico; `.blend` | Son modelos de malla editables, no CAD de fabricación. Los de la T4 con texturas y el `.blend` de la T4 están en una release privada (§5) |
-| Renders | PNG o JPEG (WebGL y Cycles) | Reproducibilidad visual |
-| Datos | JSON, CSV, Markdown | Envolventes, cotas, cobertura, manifiesto |
-| Diagramas | Mermaid en Markdown; SVG dentro de las láminas | |
+| Technical sheets | **SVG** (vector source in mm), **A3 PDF**, PNG (preview only) | The revision date is part of the metadata, not the generation time |
+| Editable drawings (evaluation) | DXF R12 (`$INSUNITS` = mm), layers VISIBLE, OCULTA (hidden), FANTASMA (phantom) and COTA (dimension) | Does not block the main formats |
+| 3D models | **GLB** (binary glTF 2.0) per state; geometry-only GLB; `.blend` | They are editable mesh models, not manufacturing CAD. The textured T4 models and the T4 `.blend` are in a private release (§5) |
+| Renders | PNG or JPEG (WebGL and Cycles) | Visual reproducibility |
+| Data | JSON, CSV, Markdown | Envelopes, dimensions, coverage, manifest |
+| Diagrams | Mermaid in Markdown; SVG inside the sheets | |
 
-## 4. Reproducibilidad
+## 4. Reproducibility
 
-Cada recurso generado queda en [`validation/manifest.json`](validation/manifest.json) con:
-- ruta, formato y tamaño;
-- SHA-256 de la salida y entradas con su SHA-256;
-- commit fuente completo y commit de las herramientas, con el estado del árbol;
-- comando, versiones, unidades, ejes, estado o variante, parámetros, fecha y limitaciones.
+Each generated resource is recorded in [`validation/manifest.json`](validation/manifest.json) with:
+- path, format and size;
+- SHA-256 of the output, and the inputs with their SHA-256;
+- full source commit and tools commit, with the tree state;
+- command, versions, units, axes, state or variant, parameters, date and limitations.
 
-Clases de reproducibilidad:
-- **`geometric`**: JSON de datos, SVG y GLB solo geométricos. Se exige el **mismo hash** al regenerar.
-- **`visual`**: PDF (fuentes incrustadas), PNG, renders WebGL y Cycles, GLB con texturas canvas (las fuentes del sistema rasterizan distinto en cada equipo). No se exige igualdad binaria; se comprueba con tolerancias geométricas: envolventes, IoU de siluetas y medidas sobre el PDF.
-- **`documentary`**: índices e informes escritos a mano.
+Reproducibility classes:
+- **`geometric`**: data JSON, geometry-only SVG and GLB. The **same hash** is required on regeneration.
+- **`visual`**: PDF (embedded fonts), PNG, WebGL and Cycles renders, GLB with canvas textures (system fonts rasterize differently on each machine). Binary equality is not required; it is checked with geometric tolerances: envelopes, silhouette IoU and measurements on the PDF.
+- **`documentary`**: hand-written indexes and reports.
 
-## 5. Almacenamiento
+## 5. Storage
 
-- **Presupuesto orientativo:** 25 MB nuevos en Git para toda la documentación (Work, revisión de `6f84474`). Planos, fuentes, scripts y modelos compactos van en Git mientras quepan.
-- **Medidas para contenerlo:** renders en JPEG, `.blend` comprimido, vistas previas PNG de 2000 px, PDF vectoriales y tramas dibujadas como líneas (un relleno de patrón hacía que Chrome rasterizara la lámina: T4-001 pasó de 536 a 167 KB).
-- **Release privada.** Los modelos pesados de la T4 (GLB con texturas de los dos escenarios y `terminal_t4.blend`) no van en Git: se publican como archivos de la release `docs-t4-models-c1` del repositorio privado, con su tamaño y SHA-256 en [`models/t4/release.json`](models/t4/release.json) y en el manifiesto (campo `release`). Se preparan en `tools/docs/.cache/release/` (ignorada por Git) y se descargan con `node --no-warnings tools/docs/t4/release.ts --download`. `manifest-check.ts` comprueba sus hashes cuando están descargados y los cuenta como «sin descargar» cuando no. Sin Git LFS.
+- **Indicative budget:** 25 MB of new content in Git for all the documentation (Work, review of `6f84474`). Drawings, sources, scripts and compact models go into Git as long as they fit.
+- **Measures to keep within it:** renders in JPEG, compressed `.blend`, 2000 px PNG previews, vector PDFs and hatching drawn as lines (a pattern fill made Chrome rasterize the sheet: T4-001 went from 536 to 167 KB).
+- **Private release.** The heavy T4 models (textured GLBs of the two scenarios and `terminal_t4.blend`) do not go into Git: they are published as assets of the release `docs-t4-models-c1` of the private repository, with their size and SHA-256 in [`models/t4/release.json`](models/t4/release.json) and in the manifest (`release` field). They are prepared in `tools/docs/.cache/release/` (ignored by Git) and downloaded with `node --no-warnings tools/docs/t4/release.ts --download`. `manifest-check.ts` checks their hashes when they have been downloaded and counts them as «sin descargar» ("not downloaded") when they have not. No Git LFS.
 
-## 6. Riesgos
+## 6. Risks
 
-- **Líneas ocultas:** se calculan con un z-buffer por software (0,5 mm por píxel en el robot; 0,01–0,06 m en la terminal). Las aristas casi tangentes pueden clasificarse mal por un tramo corto; se revisan visualmente y se registran. En la fase C se corrigió un error del encadenado de polilíneas que perdía aristas (ver `docs/phases/DOCS_PHASE_C_REPORT.md`).
-- **Fuentes:** las texturas canvas usan fuentes del sistema; en otro equipo los textos de las pantallas pueden rasterizar distinto. La geometría no cambia.
-- **Blender:** el importador glTF puede reorganizar la jerarquía (nodos vacíos) y convierte los materiales a Principled BSDF. Las envolventes se comparan pieza a pieza; el aspecto de Cycles no es el de WebGL.
-- **GPU:** los renders WebGL dependen del equipo (MacBook Air M2, Chrome 158).
+- **Hidden lines:** they are computed with a software z-buffer (0.5 mm per pixel for the robot; 0.01–0.06 m for the terminal). Nearly tangent edges may be misclassified over a short stretch; they are reviewed visually and recorded. In phase C a bug in polyline chaining that lost edges was fixed (see `docs/phases/DOCS_PHASE_C_REPORT.md`).
+- **Fonts:** the canvas textures use system fonts; on another machine the screen texts may rasterize differently. The geometry does not change.
+- **Blender:** the glTF importer may reorganize the hierarchy (empty nodes) and converts the materials to Principled BSDF. Envelopes are compared piece by piece; the Cycles look is not the WebGL look.
+- **GPU:** the WebGL renders depend on the machine (MacBook Air M2, Chrome 158).
 
-## 7. Ejecución
+## 7. Running
 
 ```bash
-node --no-warnings tools/docs/lib/invariants.ts           # la versión funcional sigue intacta
-node --no-warnings tools/docs/audit/verify-audit.ts       # fase A: diagnóstico verificado
-node --no-warnings tools/docs/sheet/template.ts           # fase A: plantilla TPL-000 (SVG, PDF, PNG)
-node --no-warnings tools/docs/traceability/build-coverage.ts  # matriz de cobertura (estado calculado)
+node --no-warnings tools/docs/lib/invariants.ts           # the functional version remains intact
+node --no-warnings tools/docs/audit/verify-audit.ts       # phase A: verified diagnosis
+node --no-warnings tools/docs/sheet/template.ts           # phase A: TPL-000 template (SVG, PDF, PNG)
+node --no-warnings tools/docs/traceability/build-coverage.ts  # coverage matrix (computed status)
 ```
 
-Fase B (robot): ver [robot/README.md](robot/README.md#regenerar). Blender en modo sin interfaz: `node --no-warnings tools/docs/robot/blender.ts [--samples 128] [--gpu]`. Por defecto Cycles usa la **CPU**: en este Mac (M2, Blender 5.3.1, sin interfaz), el dispositivo Metal se quedó bloqueado esperando la compilación de kernels; el render en CPU tarda unos 340 s para el `.blend`, las siluetas y 5 renders.
+Phase B (robot): see [robot/README.md](robot/README.md#regenerate). Blender in headless mode: `node --no-warnings tools/docs/robot/blender.ts [--samples 128] [--gpu]`. By default Cycles uses the **CPU**: on this Mac (M2, Blender 5.3.1, headless), the Metal device hung waiting for kernel compilation; the CPU render takes about 340 s for the `.blend`, the silhouettes and 5 renders.
 
-Fase C (terminal): ver [t4/README.md](t4/README.md#cómo-se-regenera). La página documental `tools/docs/web/terminal.html` monta el componente real `<Terminal>` en el servidor de Vite de `tools/docs/web/vite.config.ts` (puerto 5199, con React); la aplicación se construye sin cambios en `tools/docs/.cache/app-dist` para las capturas. Validación: `node --no-warnings tools/docs/validation/t4-compare.ts` y `node --no-warnings tools/docs/validation/robot-pdf-scale.ts --sheets <svg,…> --out <json>`. Determinismo completo: `node --no-warnings tools/docs/validation/determinism.ts --with-blender --with-browser`.
+Phase C (terminal): see [t4/README.md](t4/README.md#how-it-is-regenerated). The documentation page `tools/docs/web/terminal.html` mounts the actual `<Terminal>` component on the Vite server of `tools/docs/web/vite.config.ts` (port 5199, with React); the application is built unchanged in `tools/docs/.cache/app-dist` for the screenshots. Validation: `node --no-warnings tools/docs/validation/t4-compare.ts` and `node --no-warnings tools/docs/validation/robot-pdf-scale.ts --sheets <svg,…> --out <json>`. Full determinism: `node --no-warnings tools/docs/validation/determinism.ts --with-blender --with-browser`.
 
-Fase D:
+Phase D:
 
 ```bash
-node --no-warnings tools/docs/validation/t4-compare.ts                              # identificadores únicos, ausencias y correspondencia
-node --no-warnings tools/docs/validation/tests/t4-integrity.regression.ts            # 10 alteraciones del GLB y de Blender detectadas
-node --no-warnings tools/docs/t4/blender.ts --bboxes-only                            # solo cajas y objetos de Blender (no toca la release)
-node --no-warnings tools/docs/apps/captures.ts                                       # capturas de las interfaces (dist de 7976663, Chrome)
+node --no-warnings tools/docs/validation/t4-compare.ts                              # unique identifiers, absences and correspondence
+node --no-warnings tools/docs/validation/tests/t4-integrity.regression.ts            # 10 alterations of the GLB and of Blender detected
+node --no-warnings tools/docs/t4/blender.ts --bboxes-only                            # Blender boxes and objects only (does not touch the release)
+node --no-warnings tools/docs/apps/captures.ts                                       # interface screenshots (dist of 7976663, Chrome)
 node --no-warnings tools/docs/diagrams/embed-architecture.ts                         # ARQ-*.mmd → docs/ARCHITECTURE.md
 node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-*.mmd
-node --no-warnings tools/docs/diagrams/verify-architecture.ts                        # diagramas y ARCHITECTURE.md contra el código
-node --no-warnings tools/docs/validation/tests/architecture-diagrams.regression.ts   # 16 errores introducidos: todos detectados
-node --no-warnings tools/docs/audit/floorplan-previews.ts                            # PNG de docs/floorplans frente a su SVG
-node --no-warnings tools/docs/validation/references.ts                               # enlaces, anclas y líneas #Lnn de todo el Markdown
+node --no-warnings tools/docs/diagrams/verify-architecture.ts                        # diagrams and ARCHITECTURE.md against the code
+node --no-warnings tools/docs/validation/tests/architecture-diagrams.regression.ts   # 16 introduced errors: all detected
+node --no-warnings tools/docs/audit/floorplan-previews.ts                            # PNGs of docs/floorplans against their SVG
+node --no-warnings tools/docs/validation/references.ts                               # links, anchors and #Lnn lines of all the Markdown
 ```
 
-D6: las regresiones `t4-integrity` y `architecture-diagrams` ejecutan además cada caso nuevo con la herramienta tal como estaba al final de D5 (`8b4ef35`). Para ello extraen ese árbol con `git archive` en `tools/docs/.cache/before-8b4ef35/` (`tools/docs/lib/before.ts`) y registran si el defecto pasaba antes.
+D6: the `t4-integrity` and `architecture-diagrams` regressions also run each new case with the tool as it was at the end of D5 (`8b4ef35`). To do so, they extract that tree with `git archive` into `tools/docs/.cache/before-8b4ef35/` (`tools/docs/lib/before.ts`) and record whether the defect passed before.
 
-Los comandos de las fases E y F se añadirán a este documento y a `tools/docs/README.md` cuando existan. La orden única `npm run docs:build` llega en la fase F. Los pasos de Blender se documentan aparte porque necesitan la aplicación instalada.
+The commands of phases E and F will be added to this document and to `tools/docs/README.md` when they exist. The single command `npm run docs:build` arrives in phase F. The Blender steps are documented separately because they need the application installed.

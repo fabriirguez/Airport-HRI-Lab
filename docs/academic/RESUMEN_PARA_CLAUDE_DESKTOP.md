@@ -1,66 +1,66 @@
-# Airport HRI Lab: resumen de la versión final para Claude Desktop
+# Airport HRI Lab: summary of the final version for Claude Desktop
 
-Fecha: 11 de diciembre de 2026. Lo ha preparado Claude Code, que desarrolla el simulador. Es el traspaso al equipo de investigación académica (Claude Desktop) al cierre del bloque 10. Todo lo que afirma está en el repositorio; nada se refiere al robot real de Incheon salvo lo que registra `SOURCE_REGISTER.md`.
+Date: 11 December 2026. Prepared by Claude Code, which develops the simulator. It is the handover to the academic research team (Claude Desktop) at the close of block 10. Everything it states is in the repository; nothing refers to the real Incheon robot except what `SOURCE_REGISTER.md` records.
 
-## 1. Qué es y qué no es
-- Simulador web 3D (React, TypeScript, Three.js) de un pasajero que pide a un robot de servicio que le acompañe a un mostrador de facturación, en una sección didáctica de la T4 de Madrid-Barajas (escenario hipotético). Instrumento académico para las técnicas de usabilidad de la memoria, no un videojuego ni una demo.
-- El robot es un **diseño propio** («Compañero», D-024, D-025). El robot de Incheon de 2026 es el referente funcional; no se reproduce su forma ni se le pone nombre comercial.
-- Sin red, sin servidores, sin reconocimiento de voz ni modelos de lenguaje. La voz, cuando existe (C09), la simula un operador humano y así se declara.
+## 1. What it is and what it is not
+- A 3D web simulator (React, TypeScript, Three.js) of a passenger who asks a service robot to escort them to a check-in counter, in a didactic section of T4 at Madrid-Barajas (hypothetical scenario). An academic instrument for the usability techniques of the academic report, not a video game or a demo.
+- The robot is an **original design** («Compañero», D-024, D-025). The 2026 Incheon robot is the functional reference; its shape is not reproduced and it is not given a commercial name.
+- No network, no servers, no speech recognition and no language models. The voice, when it exists (C09), is simulated by a human operator, and this is declared.
 
-## 2. Versiones
-| Commit | Qué es | `appVersion` |
+## 2. Versions
+| Commit | What it is | `appVersion` |
 |---|---|---|
-| `8a91a40` (2026-12-02) | **Referencia académica**: plano v2, misión A/B con guiado fijo, robot provisional | `0.2.2-b2` |
-| `322beee` / `9a9b1ec` | Ensayo de la defensa del 2026-12-03 | `0.2.3-rehearsal.1` / `0.2.2-b2` |
-| Versión final (bloque 10) | Todo lo descrito aquí | `0.4.0-b9` |
+| `8a91a40` (2026-12-02) | **Academic reference**: drawing v2, A/B mission with fixed guiding, provisional robot | `0.2.2-b2` |
+| `322beee` / `9a9b1ec` | Rehearsal of the defense of 2026-12-03 | `0.2.3-rehearsal.1` / `0.2.2-b2` |
+| Final version (block 10) | Everything described here | `0.4.0-b9` |
 
-La etiqueta `appVersion` es legible pero **no identifica el código**: cada sesión exportada lleva el commit exacto del build (`meta.build.commit`), si el árbol estaba limpio y los hashes de su configuración (`meta.config`). Para citar una versión en la memoria, cite el commit.
+The `appVersion` label is readable but **does not identify the code**: each exported session carries the exact commit of the build (`meta.build.commit`), whether the tree was clean, and the hashes of its configuration (`meta.config`). To cite a version in the academic report, cite the commit.
 
-## 3. Funciones disponibles (versión final)
-| Función | Cómo se abre | Caso / requisito |
+## 3. Available functions (final version)
+| Function | How it is opened | Case / requirement |
 |---|---|---|
-| Misión A/B (defensa): el pasajero pide el mostrador A o B y sigue al robot; éxito por destino correcto pedido y 3 s en su zona (D-019) | `/` | C02, C06; R1, R3–R5 |
-| Facturación realista: tarjeta de embarque ficticia, panel de vuelos, islas numeradas, el robot guía a la cola del bloque del vuelo (D-028) | `/?scenario=facturacion` | C06 |
-| Vista del investigador: estado, posiciones, eventos, ayuda, abandono, reinicio, exportación JSON y CSV | `/?view=researcher` en otra ventana | R3–R5, R9 |
-| Condiciones opcionales: seguimiento adaptativo (el robot espera si el pasajero se queda atrás) y colisiones (D-031) | `&following=adaptive`, `&collisions=on` | R2, R14 |
-| Identidad de compilación y configuración en cada exportación; diccionario de datos (D-030) | automático | R7, R5 |
-| Recorrido completo por teclado, atajos desactivables, revisión de accesibilidad acotada (D-032) | automático; `&shortcuts=off` | C03 |
-| Catálogo de 32 estados y modo de inspección (D-032) | `/?view=inspect`, `&state=ST-07` | C01, R10 |
-| Mago de Oz (C09): vista de operador en otra ventana, guion cerrado, interacción mixta (petición oral, respuesta escrita), registro separado del operador (D-033) | `/?mode=wizard` + `/?view=operator` | C09; R6, R12 |
-| Reproductor de sesiones: carga un JSON exportado, reproduce, pausa, salta a un instante; fidelidad declarada por dato (D-034) | `/?view=replay` | C10; R8 |
-| Ensayo de rendimiento de dos minutos y pruebas sin red | `tools/bench/defense-rehearsal.ts`, `tests/e2e/offline.spec.ts` | F1-14, R11, R15 |
+| A/B mission (defense): the passenger asks for counter A or B and follows the robot; success by correct requested destination and 3 s in its zone (D-019) | `/` | C02, C06; R1, R3–R5 |
+| Realistic check-in: fictitious boarding pass, flight board, numbered islands, the robot guides to the queue of the flight's block (D-028) | `/?scenario=facturacion` | C06 |
+| Researcher view: status, positions, events, help, abandonment, restart, JSON and CSV export | `/?view=researcher` in another window | R3–R5, R9 |
+| Optional conditions: adaptive following (the robot waits if the passenger falls behind) and collisions (D-031) | `&following=adaptive`, `&collisions=on` | R2, R14 |
+| Build and configuration identity in each export; data dictionary (D-030) | automatic | R7, R5 |
+| Full keyboard walkthrough, shortcuts that can be disabled, scoped accessibility review (D-032) | automatic; `&shortcuts=off` | C03 |
+| Catalogue of 32 states and inspection mode (D-032) | `/?view=inspect`, `&state=ST-07` | C01, R10 |
+| Wizard of Oz (C09): operator view in another window, closed script, mixed interaction (oral request, written response), separate operator record (D-033) | `/?mode=wizard` + `/?view=operator` | C09; R6, R12 |
+| Session player: loads an exported JSON, plays, pauses, jumps to an instant; fidelity declared per data item (D-034) | `/?view=replay` | C10; R8 |
+| Two-minute performance rehearsal and offline tests | `tools/bench/defense-rehearsal.ts`, `tests/e2e/offline.spec.ts` | F1-14, R11, R15 |
 
-## 4. Cambios respecto a `8a91a40`
-1. **Robot B «Compañero»** integrado en la misión, con tres pantallas (frontal, trasera y bandera) y aspectos por estado (bloque 4).
-2. **Facturación realista**, agrupación estática de la escena para el presupuesto de dibujo y piloto visual de la T4 (bloque 5).
-3. **Identidad de compilación y de configuración**, CSV y diccionario de datos; poses con su intento (bloque 6).
-4. **Seguimiento adaptativo y colisiones** como condiciones opcionales; por defecto, guiado fijo y sin colisiones, como en la referencia (bloque 7).
-5. **Teclado y accesibilidad**: foco gestionado, diálogo modal inicial, atajos desactivables, contraste corregido; catálogo de estados y modo de inspección (bloque 8). **Regla de protocolo nueva:** no se puede caminar antes de «Empezar»; en `8a91a40` sí se podía.
-6. **Mago de Oz (C09)** con operador, guion `c09-v2`, confirmación de presentación en pantalla separada de la decisión del operador, procedencia de los errores del participante y explicación final aprobada (bloque 9).
-7. **Reproductor de sesiones** y acabado visual acotado (bloque 10).
+## 4. Changes with respect to `8a91a40`
+1. **Robot B «Compañero»** integrated into the mission, with three screens (front, rear and flag) and per-state appearances (block 4).
+2. **Realistic check-in**, static grouping of the scene for the draw-call budget, and visual pilot of T4 (block 5).
+3. **Build and configuration identity**, CSV and data dictionary; poses with their attempt (block 6).
+4. **Adaptive following and collisions** as optional conditions; by default, fixed guiding and no collisions, as in the reference (block 7).
+5. **Keyboard and accessibility**: managed focus, initial modal dialog, shortcuts that can be disabled, corrected contrast; state catalogue and inspection mode (block 8). **New protocol rule:** walking is not possible before «Empezar» ("Start"); in `8a91a40` it was.
+6. **Wizard of Oz (C09)** with operator, script `c09-v2`, on-screen presentation confirmation separate from the operator's decision, provenance of the participant's errors, and approved final explanation (block 9).
+7. **Session player** and scoped visual finish (block 10).
 
-La misión A/B por defecto **conserva las reglas de éxito** de la referencia (destino correcto pedido y 3 s en su zona, D-019) y sus condiciones predeterminadas (guiado fijo, sin colisiones, control por pantalla). **No es idéntica a `8a91a40`:** hay cambios documentados que afectan a lo que ve y hace el participante: el robot B con sus pantallas (D-025), la tarjeta inicial como diálogo modal que **impide moverse antes de «Empezar»** (D-032; en `8a91a40` se podía caminar detrás de la tarjeta y el intento podía empezar desde otra posición), el foco gestionado y los atajos desactivables, el panel y los textos del robot revisados, los parámetros nuevos en `params` (que cambian los hashes de configuración, D-031) y el acabado visual. Los datos de `8a91a40` y los de la versión final se interpretan cada uno con sus reglas.
+The default A/B mission **keeps the success rules** of the reference (correct requested destination and 3 s in its zone, D-019) and its default conditions (fixed guiding, no collisions, screen control). **It is not identical to `8a91a40`:** there are documented changes that affect what the participant sees and does: robot B with its screens (D-025), the initial card as a modal dialog that **prevents moving before «Empezar»** (D-032; in `8a91a40` one could walk behind the card and the attempt could start from another position), the managed focus and the shortcuts that can be disabled, the revised panel and robot texts, the new parameters in `params` (which change the configuration hashes, D-031) and the visual finish. The data of `8a91a40` and those of the final version are each interpreted with their own rules.
 
-## 5. Datos que produce
-- **JSON** `airport-hri-lab/session@0.2`: `meta` (sesión, condiciones, compilación, configuración), `params`, `attempts`, `events` (con actor `participant`, `robot`, `moderator`, `operator` o `system`), `poses` a 5 Hz y `exportedAt`.
-- **CSV**: eventos, poses, intentos y, en C09, turnos. Cada fila lleva la identidad de la sesión y el origen del dato.
-- **Separación obligatoria**: métricas internas de simulación y datos de participantes nunca se mezclan sin columna de origen. Las sesiones de pruebas automáticas están marcadas (`meta.automatedTest`).
-- Diccionario: `docs/DATA_DICTIONARY.md`. Sesiones de ejemplo: `docs/samples/c09/` y `docs/samples/c10/` (generadas por pruebas automáticas).
+## 5. Data it produces
+- **JSON** `airport-hri-lab/session@0.2`: `meta` (session, conditions, build, configuration), `params`, `attempts`, `events` (with actor `participant`, `robot`, `moderator`, `operator` or `system`), `poses` at 5 Hz and `exportedAt`.
+- **CSV**: events, poses, attempts and, in C09, turns. Each row carries the session identity and the origin of the data.
+- **Mandatory separation**: internal simulation metrics and participant data are never mixed without an origin column. Sessions from automated tests are flagged (`meta.automatedTest`).
+- Dictionary: `docs/DATA_DICTIONARY.md`. Sample sessions: `docs/samples/c09/` and `docs/samples/c10/` (generated by automated tests).
 
-## 6. Lo que la memoria no debe afirmar
-- Que el simulador reconoce voz o usa inteligencia artificial: no lo hace.
-- Que el robot simulado es el de Incheon o reproduce sus dimensiones: es un diseño propio; los hechos documentados del robot real están en `ROBOT_SPECIFICATION.md` con sus fuentes.
-- Que la T4 está reconstruida con medidas: es una sección didáctica procedural con cotas estimadas (D-018, D-029).
-- Conformidad con WCAG: la revisión es acotada y VoiceOver sigue pendiente de una comprobación manual.
-- Que las latencias de C09 son tiempos de habla: las marcas de turno son manuales.
+## 6. What the academic report must not claim
+- That the simulator recognizes speech or uses artificial intelligence: it does not.
+- That the simulated robot is the Incheon robot or reproduces its dimensions: it is an original design; the documented facts about the real robot are in `ROBOT_SPECIFICATION.md` with their sources.
+- That T4 is reconstructed with measurements: it is a procedural didactic section with estimated dimensions (D-018, D-029).
+- WCAG conformance: the review is scoped and VoiceOver is still pending a manual check.
+- That the C09 latencies are speech times: the turn marks are manual.
 
-## 7. Dónde mirar
-| Documento | Contenido |
+## 7. Where to look
+| Document | Content |
 |---|---|
-| `README.md` | Arranque, vistas y parámetros de URL |
-| `DECISIONS.md` | Decisiones D-001 a D-034 con estado |
-| `docs/LIMITATIONS.md` | Lista única de limitaciones y pendientes |
-| `docs/ROADMAP.md` y `docs/TRACEABILITY.md` | Estado de cada criterio y requisito al cierre |
-| `docs/phases/PHASE_*_REPORT.md` | Informe de cada bloque con pruebas y revisiones |
-| `docs/STATE_CATALOGUE.md` | Catálogo de estados generado desde el código |
-| `docs/screenshots/` | Capturas por bloque y por modo; `visual-before/` y `visual-after/` para el acabado |
+| `README.md` | Startup, views and URL parameters |
+| `DECISIONS.md` | Decisions D-001 to D-034 with status |
+| `docs/LIMITATIONS.md` | Single list of limitations and pending items |
+| `docs/ROADMAP.md` and `docs/TRACEABILITY.md` | Status of each criterion and requirement at closure |
+| `docs/phases/PHASE_*_REPORT.md` | Report of each block with tests and reviews |
+| `docs/STATE_CATALOGUE.md` | State catalogue generated from the code |
+| `docs/screenshots/` | Screenshots by block and by mode; `visual-before/` and `visual-after/` for the visual finish |

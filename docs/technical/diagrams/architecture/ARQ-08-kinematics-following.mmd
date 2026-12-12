@@ -1,28 +1,28 @@
-%% ARQ-08 · Paso de simulación, cinemática del robot y seguimiento adaptativo (src/sim/mission/mission.ts, src/sim/robot/robotController.ts).
-%% Valores por defecto de DEFAULT_MISSION_PARAMS; todos son supuestos de simulación (D-005, D-018, D-031).
+%% ARQ-08 · Simulation step, robot kinematics and adaptive following (src/sim/mission/mission.ts, src/sim/robot/robotController.ts).
+%% Default values of DEFAULT_MISSION_PARAMS; all of them are simulation assumptions (D-005, D-018, D-031).
 flowchart TB
-  subgraph STEP["MissionSim.step(0,05 s) · orden fijo de cada paso"]
+  subgraph STEP["MissionSim.step(0.05 s) · fixed order of each step"]
     direction TB
-    S1["1 · PassengerController.step()<br/>1,4 m/s · giro 1,6 rad/s"] --> S2["2 · updateFollowing()<br/>solo seguimiento adaptativo"]
-    S2 --> S3["3 · RobotController.step()"] --> S4["4 · updateCollisionAfterStep()<br/>solo colisiones activadas"]
-    S4 --> S5["5 · llegada: arrived · robot.arrived<br/>el robot gira hacia la zona de espera"] --> S6["6 · updateZones()<br/>zonas de espera, permanencia, cierre del intento"]
-    S6 --> S7["7 · samplePose() cada 200 ms"]
+    S1["1 · PassengerController.step()<br/>1.4 m/s · turn 1.6 rad/s"] --> S2["2 · updateFollowing()<br/>adaptive following only"]
+    S2 --> S3["3 · RobotController.step()"] --> S4["4 · updateCollisionAfterStep()<br/>collisions on only"]
+    S4 --> S5["5 · arrival: arrived · robot.arrived<br/>the robot turns towards the wait zone"] --> S6["6 · updateZones()<br/>wait zones, dwell, closing of the attempt"]
+    S6 --> S7["7 · samplePose() every 200 ms"]
   end
-  subgraph KIN["RobotController.step() · modelo cinemático, sin dinámica ni ruedas"]
+  subgraph KIN["RobotController.step() · kinematic model, without dynamics or wheels"]
     direction TB
-    K1["gira hacia el siguiente waypoint · como máximo π/2 rad/s"]
-    K2["velocidad objetivo = mínimo de 1,0 m/s × turnFactor y brake<br/>turnFactor = cos(min(abs(err), π/2)), nunca menor que 0,2<br/>brake = raíz de 2 × 0,5 × (distancia restante − 0,1)"]
-    K3["acelera a 0,5 m/s² · al llegar frena con el perfil brake: 0,5 m/s²<br/>la velocidad baja como mucho 1,0 m/s² por segundo:<br/>tope que se alcanza al detenerse (pausa o espera) o en un giro cerrado"]
-    K4["canMove() antes de cada desplazamiento, solo con colisiones:<br/>no se acerca al pasajero a menos de 0,825 m<br/>o de 1,025 m si ya está bloqueado<br/>si lo rechaza, la velocidad pasa a 0 en ese paso"]
-    K5["avanza en línea recta hacia el waypoint<br/>llega al alcanzar el último o a 0,2 m por debajo de 0,05 m/s"]
+    K1["turns towards the next waypoint · at most π/2 rad/s"]
+    K2["target speed = minimum of 1.0 m/s × turnFactor and brake<br/>turnFactor = cos(min(abs(err), π/2)), never less than 0.2<br/>brake = square root of 2 × 0.5 × (remaining distance − 0.1)"]
+    K3["accelerates at 0.5 m/s² · on arrival it brakes with the brake profile: 0.5 m/s²<br/>the speed drops by at most 1.0 m/s in each second (1.0 m/s²):<br/>a cap reached when stopping (pause or wait) or in a sharp turn"]
+    K4["canMove() before each displacement, collisions on only:<br/>it does not come closer to the passenger than 0.825 m<br/>or than 1.025 m if it is already blocked<br/>if the move is refused, the speed becomes 0 in that step"]
+    K5["moves in a straight line towards the waypoint<br/>arrives on reaching the last one, or within 0.2 m below 0.05 m/s"]
     K1 --> K2 --> K3 --> K4 --> K5
   end
   subgraph FOL["updateFollowing() · ?following=adaptive"]
     direction TB
-    F1["guide: separación mayor que 6 m durante 2 s<br/>→ waiting_passenger · robot.follow_lost"]
-    F2["waiting_passenger: 3 m o menos durante 1 s<br/>→ robot.follow_recovered · aparece «Reanudar»"]
-    F3["se aleja de nuevo de 3 m<br/>→ robot.follow_recovery_revoked"]
-    F4["la reanudación es siempre manual: resumeRobot()"]
+    F1["guide: separation greater than 6 m for 2 s<br/>→ waiting_passenger · robot.follow_lost"]
+    F2["waiting_passenger: 3 m or less for 1 s<br/>→ robot.follow_recovered · «Reanudar» (Resume) appears"]
+    F3["moves beyond 3 m again<br/>→ robot.follow_recovery_revoked"]
+    F4["resuming is always manual: resumeRobot()"]
     F1 --> F2 --> F4
     F2 --> F3 --> F2
   end

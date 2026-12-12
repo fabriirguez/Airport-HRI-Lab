@@ -1,54 +1,239 @@
-# Airport HRI Lab
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/logo-dark.svg">
+    <img src="docs/assets/readme/logo-light.svg" alt="Airport HRI Lab: passenger–service robot interaction, research simulator" width="560">
+  </picture>
+</p>
 
-Human-Robot Interaction & Usability Research Environment. Simulador web 3D para evaluar la interacción entre pasajeros y un robot de servicio aeroportuario, usando como sistema de referencia el robot autónomo de guía y patrulla desplegado en el Aeropuerto Internacional de Incheon en mayo de 2026 y como escenario una sección esquemática de una planta de la Terminal 4 de Adolfo Suárez Madrid-Barajas.
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
 
-## Documentos clave
-| Documento | Contenido |
+<p align="center">
+  <img src="docs/assets/readme/badges/version.svg" alt="final version: final-2026-12-11 · 7976663">
+  <img src="docs/assets/readme/badges/unit-tests.svg" alt="unit tests: 252/252 passed">
+  <img src="docs/assets/readme/badges/e2e-tests.svg" alt="end-to-end tests: 122/122 passed · bee9bbb">
+  <img src="docs/assets/readme/badges/performance.svg" alt="p95 frame time · M2: 17.6–17.7 ms">
+  <br>
+  <img src="docs/assets/readme/badges/doc-coverage.svg" alt="documentation coverage: 94/94 visible elements">
+  <img src="docs/assets/readme/badges/architecture.svg" alt="architecture checks: 188/188">
+  <img src="docs/assets/readme/badges/sheets.svg" alt="technical drawings: 22 A3 sheets">
+  <img src="docs/assets/readme/badges/participants.svg" alt="HRI study with participants: not conducted">
+  <img src="docs/assets/readme/badges/license.svg" alt="license: all rights reserved">
+</p>
+
+<p align="center">
+  <img src="docs/technical/renders/app/app_passenger_facturacion_start.jpg" alt="Passenger view of the final version in the check-in scenario: the robot Compañero in front of the passenger, the departures board with three fictitious flights and the robot screen panel" width="100%">
+</p>
+<p align="center"><sub>Real capture of the final version (<code>7976663</code>), check-in scenario: the passenger view with the robot «Compañero», the check-in board and the HTML panel of the robot screen. The simulator's interface is in Spanish. As its top strip says, it is an academic prototype in a hypothetical scenario, not the interface of the Incheon robot.</sub></p>
+
+**Airport HRI Lab** is a 3D web simulator for studying how passengers interact with an airport service robot that guides them to their check-in counter. It is an academic instrument, not a game or a visual demo. It supports usability techniques such as heuristic evaluation, performance tests, Wizard of Oz and retrospective tests, and it exports every session as traceable data.
+
+**Contents:** [Overview](#project-overview) · [Live simulation](#live-simulation) · [Architectural engineering](#architectural-engineering) · [Robot engineering](#robot-engineering) · [Software architecture](#software-architecture) · [HRI research methodology](#hri-research-methodology) · [Experimental results](#experimental-results) · [Getting started](#getting-started) · [Technical documentation](#technical-documentation) · [Limitations](#limitations) · [Citation and references](#citation-and-references)
+
+## Project overview
+
+| | |
 |---|---|
-| [CLAUDE.md](CLAUDE.md) | Reglas de desarrollo, rigor académico y trazabilidad |
-| [PROJECT_SCOPE.md](PROJECT_SCOPE.md) | Alcance, modos, objetivos, no-objetivos |
-| [SOURCE_REGISTER.md](SOURCE_REGISTER.md) | Registro de fuentes con estado de verificación |
-| [ROBOT_SPECIFICATION.md](ROBOT_SPECIFICATION.md) | Hechos documentados vs supuestos de simulación |
-| [DECISIONS.md](DECISIONS.md) | Registro de decisiones (ADR) |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Arquitectura modular |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Fases, criterios de aceptación y pruebas |
-| [docs/phases/](docs/phases/) | Informes de fase |
-| [docs/research/](docs/research/) | Estudios de recursos 3D, T4 y modelado del robot |
-| [docs/design/UI_DESIGN_PROPOSAL.md](docs/design/UI_DESIGN_PROPOSAL.md) | Propuesta de interfaz |
-| [docs/research/MODELING_PIPELINE_PROPOSAL.md](docs/research/MODELING_PIPELINE_PROPOSAL.md) | Propuesta de pipeline de modelado 3D (SVG→JSON, Blender, GLB, cámaras, benchmark) |
-| [docs/academic/](docs/academic/) | Contexto académico, registro de fuentes del equipo de investigación y plantilla de fichas |
+| **Reference system** | The guide and patrol robots of Incheon International Airport, deployed in May 2026: 19 units, voice conversation with generative AI and four service languages (S-02, S-03 in [SOURCE_REGISTER.md](SOURCE_REGISTER.md)). Only their **functions** are the reference. Their form, manufacturer, sensors and dimensions are not published and are not reproduced ([ROBOT_SPECIFICATION.md](ROBOT_SPECIFICATION.md) §1–2). |
+| **Simulated robot** | «Compañero», an industrial design of this project (D-024, D-025). Its dimensions and kinematics are **simulation assumptions**, not specifications of a real robot. |
+| **Scenario** | The check-in sector of level 2 of Terminal 4 at Adolfo Suárez Madrid-Barajas: 144 × 80 m with islands R2–R5. It is a didactic reconstruction from public references, not an official Aena drawing (D-021, D-028). Two scenarios: the A/B mission (counters A and B) and a check-in configuration with fictitious flights and numbering. |
+| **Academic context** | Course «Robótica de Servicio», UCJC · Ingeniería en Robótica e IA. Cases C01–C10 come from the approved master document ([Maestro v1](docs/academic/Airport_HRI_Lab_Maestro_v1.md)) and requirements R1–R15 from the [context document](docs/academic/AIRPORT_HRI_LAB_CONTEXTO.md). |
+| **Status** | Development closed at the tag `final-2026-12-11` (`7976663`). This branch adds the engineering documentation (phases A–E) without changing `src/` or `tests/`. |
 
-## Arranque
-Requisitos: Node ≥ 23.6 y Google Chrome (las pruebas E2E usan el Chrome del sistema; no descargan navegadores).
+## Live simulation
+
+There is no hosted demo: the simulator is a static web application that runs locally, without a server or network ([Getting started](#getting-started)). Each view opens in its own browser tab, and the views talk through a local `BroadcastChannel`. All the captures below are real, taken from the final version.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/technical/interfaces/captures/ui_kiosk_confirm.jpg" alt="Robot screen panel: confirmation of the destination with the buttons Guíame and Cambiar" width="100%"><br><sub><b>Passenger</b> (default view): the robot screen panel confirms the destination before guiding.</sub></td>
+    <td width="50%"><img src="docs/technical/interfaces/captures/ui_researcher_attempt_closed.jpg" alt="Researcher view with the attempt closed as success_independent, the 2D map and the event list" width="100%"><br><sub><b>Researcher</b> (<code>?view=researcher</code>): the attempt state, the positions, the events and the export.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/technical/interfaces/captures/ui_operator_c09.jpg" alt="Operator view of C09 after one turn: transcript, category, scripted response and log" width="100%"><br><sub><b>Operator, C09 Wizard of Oz</b> (<code>?view=operator</code>): a person listens, transcribes and chooses a scripted response.</sub></td>
+    <td><img src="docs/technical/interfaces/captures/ui_replay_isometric.jpg" alt="Session replayer with the A/B sample session in isometric view" width="100%"><br><sub><b>Replay, C10</b> (<code>?view=replay</code>): it replays an exported session without re-simulating it.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/technical/interfaces/captures/ui_inspect_st29.jpg" alt="Inspection mode showing state ST-29 of the state catalogue" width="100%"><br><sub><b>Inspection, C01</b> (<code>?view=inspect</code>): 32 catalogued interface states rebuilt with the real simulation.</sub></td>
+    <td><img src="docs/technical/renders/app/app_passenger_ab_start.jpg" alt="Passenger view of the A/B mission after pressing Empezar" width="100%"><br><sub><b>A/B mission</b>: the robot starts 2.5 m from the passenger, who walks with the keyboard.</sub></td>
+  </tr>
+</table>
+
+Full list of views and URL parameters: [docs/USAGE.md](docs/USAGE.md). Fact sheets of the eight interfaces: [docs/technical/interfaces/](docs/technical/interfaces/README.md).
+
+## Architectural engineering
+
+The terminal sector is drawn, modeled and validated from the same JSON floor plan that the simulator uses (`src/data/floorplans/t4-p2-checkin.json`, 32 elements, 0.25 m cells).
+
+<table>
+  <tr>
+    <td width="50%"><a href="docs/technical/t4/sheets/T4-001.pdf"><img src="docs/technical/t4/sheets/T4-001.png" alt="Sheet T4-001: overall diagram of the check-in hall of level 2 and the modeled sector" width="100%"></a><br><sub><b>T4-001</b> · overall diagram and modeled sector (own drawing from measured proportions; the source image is not reproduced).</sub></td>
+    <td width="50%"><a href="docs/technical/t4/sheets/T4-007.pdf"><img src="docs/technical/t4/sheets/T4-007.png" alt="Sheet T4-007: axonometric view with hidden lines removed and WebGL and Cycles renders of the check-in scenario" width="100%"></a><br><sub><b>T4-007</b> · axonometric view and the same camera in WebGL, Blender Cycles and the application.</sub></td>
+  </tr>
+</table>
+
+- **11 A3 sheets** T4-001…T4-011 (SVG, PDF and PNG): plans, structure and roof, elevations, sections, occupancy grids, A* navigation, comparison with the references, and the detail of counters 796–799. Index: [docs/technical/t4/](docs/technical/t4/README.md).
+- **Models:** geometry GLBs of both scenarios in Git ([models/t4](docs/technical/models/t4/)). The textured GLBs and the `.blend` file are in the release [`docs-t4-models-c1`](https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1) of this private repository.
+- **Validation:** all 64 element checks of the floor plan (both scenarios) find their element in the exported scene, with a maximum deviation of 0 m. The scene and the Blender import match one to one, and the occupancy grids and routes match the audit ([t4/comparison.json](docs/technical/validation/t4/comparison.json)).
+- **Documented, not corrected:** observations T4-OBS-1 to T4-OBS-4 of the simulated geometry ([t4/OBSERVATIONS.md](docs/technical/t4/OBSERVATIONS.md)).
+
+## Robot engineering
+
+<p align="center"><img src="docs/technical/renders/cycles/companero_states_lineup_cycles.jpg" alt="Blender Cycles render of six robots Compañero showing its visual states, from idle to arrival" width="100%"></p>
+<p align="center"><sub>Blender Cycles render of the exported GLBs, one per visual state: idle, help, guiding, paused, waiting at the counter and arrival. It is a presentation render; the shape and dimensions are those of the GLB.</sub></p>
+
+<table>
+  <tr>
+    <td width="50%"><a href="docs/technical/robot/sheets/ROB-001.pdf"><img src="docs/technical/robot/sheets/ROB-001.png" alt="Sheet ROB-001: general arrangement drawing of Compañero with elevation, side view and top view" width="100%"></a><br><sub><b>ROB-001</b> · general arrangement drawing, 1:10, dimensions measured on the real 3D builder.</sub></td>
+    <td width="50%"><a href="docs/technical/robot/sheets/ROB-010.pdf"><img src="docs/technical/robot/sheets/ROB-010.png" alt="Sheet ROB-010: design evolution from the phase 0 prototype to Compañero, at the same scale" width="100%"></a><br><sub><b>ROB-010</b> · design evolution, from the phase 0 prototype to Compañero, at 1:20.</sub></td>
+  </tr>
+</table>
+
+- **Compañero:** envelope of 480 × 450 × 1950 mm, 12 meshes, a 360° light ring, a grip, a pennant and an arrival arc that change with the state ([robot/STATES.md](docs/technical/robot/STATES.md)). The dimensions are design assumptions (D-024).
+- **10 A3 sheets plus one validation sheet:** ROB-001…ROB-010 cover general arrangement, orthographic views, exploded view, axonometric view, envelope and collision, interface, states, functional architecture, the provisional robot and the evolution. VAL-ROB-001 holds the validation. There is also a DXF of the views (ROB-002). Index: [docs/technical/robot/](docs/technical/robot/README.md).
+- **What is simulated and what is not:** [CAPABILITIES.md](docs/technical/robot/CAPABILITIES.md) separates three things:
+  - what exists in the code: kinematics, navigation, perception by oracle, the HTML interface and Wizard of Oz;
+  - what is **not modeled**: sensors, wheels, motors, battery and speech recognition;
+  - what is documented for the Incheon robot.
+- **Documented defects, not corrected:** OBS-1 to OBS-3 ([OBSERVATIONS.md](docs/technical/robot/OBSERVATIONS.md)), for example the gap of 24.4–32.8 mm between mast and shell.
+
+## Software architecture
+
+React, TypeScript, Three.js with React Three Fiber, Zustand and zod, built with Vite. There is no backend, no database and no network. The simulation (`src/sim`) is pure TypeScript and does not depend on React or Three.js.
+
+<!-- ARQ-01 -->
+```mermaid
+%% ARQ-01 · General architecture · effective version 7976663 (final-2026-12-11). Derived from src/main.tsx and from the views in src/apps.
+flowchart TB
+  subgraph NAV["Browser · static files from vite build · no server, no network and no storage (R11)"]
+    direction TB
+    URL["src/main.tsx · chooses the view by ?view="]
+    subgraph VIS["Views (each in its own tab)"]
+      direction LR
+      PAS["Passenger (no ?view)<br/>PassengerGate → PassengerApp<br/>sole owner of the simulation"]
+      INV["?view=researcher<br/>ResearcherApp"]
+      OPE["?view=operator<br/>OperatorApp · C09"]
+      REP["?view=replay<br/>ReplayApp · C10"]
+      INS["?view=inspect<br/>InspectApp · C01"]
+      CON["?view=robot-concepts<br/>RobotConceptsApp · D-024"]
+    end
+    URL --> PAS & INV & OPE & REP & INS & CON
+    BC[("BroadcastChannel<br/>airport-hri-lab/v2")]
+    LOCK[("Web Lock<br/>airport-hri-lab/passenger-session")]
+    PAS -->|"a single passenger tab"| LOCK
+    PAS <-->|"publishes the state, applies commands"| BC
+    INV <-->|"observes, commands, exports"| BC
+    OPE <-->|"C09 commands"| BC
+  end
+  DATA["src/data · JSON validated with zod<br/>floor plan · A/B and check-in scenarios · check-in · C09 script"]
+  SIM["src/sim · pure TypeScript<br/>MissionSim · RobotController · PassengerController<br/>buildGrid() · findPath() · EventLog · SessionReplay"]
+  SCN["src/scene · Three.js + React Three Fiber<br/>Terminal · CheckinFurniture · RobotActor · PassengerAvatar"]
+  FIL["Files downloaded by the researcher<br/>session JSON · CSV"]
+  DATA --> SIM
+  PAS -->|"step() · panel actions"| SIM
+  INS -->|"catalogue recipes: actions and step()"| SIM
+  REP -->|"at(t)"| SIM
+  VIS -->|"every view except OperatorApp"| SCN
+  INV --> FIL
+  FIL -->|"local load"| REP
 ```
-npm install --legacy-peer-deps   # npm 11.4 falla al resolver peers de vitest 5 sin esta opción
-npm run dev                      # http://localhost:5173  → vista del pasajero
-                                 # http://localhost:5173/?view=researcher → vista del investigador (otra ventana)
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has 13 diagrams: layers, information flow, windows, the robot and panel state machines, navigation, kinematics, session life cycle, events and export, the C09 sequence, C10 replay and the cases. A verifier recomputes them from the code; its 188 of 188 checks pass ([architecture-verification.json](docs/technical/validation/architecture-verification.json)). The state machines are compared with the transitions observed while driving the real mission.
+
+## HRI research methodology
+
+The ten cases of the course apply usability techniques to the guided walk to a counter. Each case uses specific functions of the simulator, and every function serves a case ([TRACEABILITY.md](docs/TRACEABILITY.md)). Status at the closure of development:
+
+| Case | Technique | Status in the simulator |
+|---|---|---|
+| C01 | Heuristic evaluation | Implemented: state catalogue and inspection mode |
+| C02 | Cognitive walkthrough | Implemented: robot screen in Spanish, keyboard and mouse |
+| C03 | Standards inspection | Implemented: scoped accessibility review; no WCAG conformance is claimed |
+| C04 | Interview | Outside the simulator: the session log provides the material |
+| C05 | Questionnaires (SUS) | Outside the simulator |
+| C06 | Performance test | Implemented: A/B mission, metrics per attempt, operator latencies in C09 |
+| C07 | Think-aloud | **Partial**: no touch condition and no time-stamped observer notes |
+| C08 | Co-discovery | No specific functions for pairs |
+| C09 | Wizard of Oz | Implemented: a human operator in another window, closed script, simulated voice |
+| C10 | Retrospective test | Implemented: replay with pause and jump to an instant |
+
+- **Data:** every event carries three clocks (`t_elapsed`, `t_real`, `t_wall`) and an actor (`participant`, `robot`, `moderator`, `operator`, `system`). The CSV files carry an `origin` column (actor, `sim`, `derived`, `operator`), so simulation data and human data are never mixed without their origin. Each session records its build and the hashes of its configuration. Fields: [DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md).
+- **Wizard of Oz (C09):** there is no speech recognition and no language model. A person listens in the room and chooses written responses from a closed script, and the participant always presses «Guíame» ("Guide me") (D-033).
+
+## Experimental results
+
+> [!IMPORTANT]
+> **No study with human participants is reported in this repository.** The figures below are engineering checks: automated tests, documentation validation and performance rehearsals run by scripts. The sessions in `docs/samples/` are automated test sessions (`meta.automatedTest = true`, participant `PRUEBA-AUTOMATICA`), not participant data.
+
+- **Unit tests: 252/252 passed.** Vitest on the code of `7976663` (run in phase E).
+- **End-to-end tests: 122/122 passed.** Playwright on the production build of `bee9bbb`, whose code and tests equal the tag (block 10). They are automated tests, not users.
+- **Performance rehearsal: p95 17.6–17.7 ms; at most 49 draw calls.** Two-minute rehearsals on a MacBook Air M2, 16 measurements (budgets: p95 ≤ 33 ms, ≤ 60 calls). The sessions are automated.
+- **Documentation coverage: 94/94 visible elements.** Each visible element has a drawing, an exported model when applicable, and evidence. It is documentation coverage, **not** test coverage.
+- **Architecture verifier: 188/188 checks.** The diagrams and ARCHITECTURE.md agree with the code.
+- **Robot (simulator ↔ drawing ↔ Blender): 38/38 checks.** Silhouette IoU ≥ 0.98 and bounding boxes within 0.1 mm. The figure «lines on the geometry, without flat parts seen edge-on» is **filtered**, not a total coverage; the unfiltered figure (93.14 % in the side view) is kept next to it.
+- **Terminal (floor plan ↔ scene ↔ Blender): 64/64 element checks, deviation 0 m.** The coverage of the **solid** obstacles (≥ 0.99) excludes glass panes and belts, which are checked one by one; the figure with all obstacles (0.9895 and 0.9894) is kept.
+
+Sources of every figure: [docs/assets/readme/facts.json](docs/assets/readme/facts.json) and [docs/technical/validation/](docs/technical/validation/README.md).
+
+## Getting started
+
+Requirements: Node ≥ 23.6 and Google Chrome.
+
 ```
-Para la sesión, abre las dos vistas en **ventanas distintas** del mismo navegador: la del pasajero ejecuta la simulación y la del investigador la observa mediante un canal local (`BroadcastChannel`, sin red). Solo puede haber **una** ventana de pasajero activa; una segunda muestra un aviso. Recargar la del pasajero empieza una sesión nueva: el investigador se vincula a ella y guarda la anterior en «Sesiones anteriores» (descargable). Si la ventana del pasajero se cierra, el investigador ofrece «Descargar la última sesión». Los tiempos exportados distinguen simulación (`t_elapsed`) y tiempo real (`t_real`); ver D-019.
-
-**Pasajero:** pulsa «Empezar» (hasta entonces no se puede caminar; regla del protocolo desde `0.3.0-b8`, la versión académica `8a91a40` lo permitía), acércate al robot (ya está a 2,5 m), usa su pantalla: «Pedir ayuda» → «Mostrador A» → «Guíame», y síguelo. Cuando el robot llega muestra «Mostrador A · Te espero aquí»; «Has llegado ✓» solo aparece cuando el pasajero pasa 3 s en la zona de espera (D-019, D-025). Controles: W/S o ↑/↓ avanzar, A/D o ←/→ girar, Q/E o Mayús + ←/→ paso lateral, V para observar al robot sin moverte (vuelve con V). La pantalla del robot solo responde a menos de 4 m.
-**Robot (D-024, D-025):** la misión usa el diseño propio B «Compañero». El explorador `http://localhost:5173/?view=robot-concepts` muestra sus seis aspectos junto a la propuesta A, y `&board=A|B` muestra las láminas.
-**Facturación realista (D-028):** `http://localhost:5173/?scenario=facturacion` abre la primera versión jugable: tarjeta de embarque simulada (vuelos ficticios ZM 2041 a Londres, ZM 2043 a París, que comparte cola, y ZK 1187 a Lisboa), panel de facturación en la boca de AC-2 (tecla **F** para leerlo), carteles de isla y de bloque con los rangos, números en todos los puestos y Compañero, que confirma el vuelo y guía a la entrada de la cola de sus mostradores. Tareas: `&task=T-ZM2041` (bloque 796–799, R3), `&task=T-ZK1187` (bloque 840–843, R4) y `&task=T-D785` (un puesto concreto). Sin `scenario` se abre el escenario A/B de la defensa. Vuelos, compañías y numeración: `src/data/checkin/t4-p2.checkin.json` (numeración didáctica, ver `docs/research/T4_CHECKIN_NUMBERING.md`).
-**Investigador:** estado del intento, posiciones separadas de robot y pasajero (isométrica y mapa 2D), eventos, y botones «Marcar ayuda», «Marcar abandono», «Reiniciar intento», «Exportar JSON» y «CSV: eventos · poses · intentos». Muestra la compilación (commit, fecha UTC, estado del árbol) y el hash de la configuración efectiva de la sesión.
-
-Parámetros de URL de la vista del pasajero: `task=T-A|T-B`, `participant=P-01`, `type=demo|pilot|study`, `speed=1..16` (solo pruebas: queda registrado y fuerza `sessionType=demo`) y `shortcuts=off` (empieza sin atajos de una tecla; bloque 8).
-**Condiciones del bloque 7 (D-031):** `following=adaptive` (el robot espera si el pasajero se queda a más de 6 m durante 2 s; «Reanudar» tras volver a 3 m o menos durante 1 s) y `collisions=on` (sin solapamiento; el robot se detiene ante el pasajero). Por defecto: guiado fijo y sin colisiones, como en la misión histórica. La vista del investigador muestra las condiciones de la sesión.
-Las sesiones exportadas (`airport-hri-lab/session@0.2`, bloque 6) llevan la **compilación** (`meta.build`: commit completo, fecha UTC, árbol limpio o con cambios) y la **configuración efectiva** (`meta.config`: hashes SHA-256 de escenario, plano, facturación y parámetros). `meta.appVersion` (`0.4.0-b9` desde el bloque 9; `0.3.0-b8` en el bloque 8; antes `0.2.3-rehearsal.1`) queda como etiqueta legible. Campos y columnas: `docs/DATA_DICTIONARY.md`. Para convertir archivos JSON ya exportados, también `session@0.1`, a CSV: `node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta>]`. La versión medida en el ensayo de la defensa está etiquetada como `defense-rehearsal-2026-12-03` (D-027).
-**Teclado y accesibilidad (bloque 8, D-032):** todo el recorrido funciona con teclado: Tab para llegar a un botón, Intro o Espacio para pulsarlo, W/A/S/D para caminar, F para el panel de facturación y Esc para cerrarlo. Tras cada cambio de pantalla el foco queda en el panel del robot y el siguiente Tab llega a su primer botón. Los atajos de una tecla (W/A/S/D, Q/E, F, V) se pueden desactivar con la casilla de los controles o con `?shortcuts=off`; quedan las flechas, Mayús + ←/→ para el paso lateral y los botones. La revisión de accesibilidad es **acotada**: declara qué criterios de WCAG 2.2 se examinaron y no afirma conformidad (`docs/phases/PHASE_2_BLOCK8_REPORT.md`).
-**Mago de Oz, C09 (bloque 9, D-033):** abre la vista del pasajero con `?mode=wizard` (solo misión A/B, tarea T-A, guiado fijo y colisiones desactivadas) y, en **otra ventana que el participante no vea**, `?view=operator`. El participante pide ayuda de viva voz; el operador la escucha en la sala, marca a mano el inicio y el fin del turno, transcribe, clasifica y elige una respuesta del guion cerrado (`src/data/wizard/c09.script.json`, `c09-v2`), que aparece escrita en la pantalla del robot; la vista del pasajero confirma cuándo queda pintada en su panel. «Guíame» lo pulsa siempre el participante. Sin reconocimiento de voz ni LLM: la voz es simulada. `test=automated` marca las sesiones de pruebas automáticas. Sesión de ejemplo: `docs/samples/c09/`.
-**Reproducción de sesiones, C10 (bloque 10, D-034):** `?view=replay` carga un JSON exportado (0.1 o 0.2) y lo reproduce: «Reproducir» / «Pausa», velocidad, barra de instante, salto al evento anterior o siguiente y lista de eventos. Reconstruye en cada instante la pantalla del robot con su mensaje, el estado del robot, el intento y las poses (exactas en cada muestra de 200 ms, interpoladas entre muestras). Lo que el archivo no registra se declara: la ruta planificada, el temporizador de espera y la distancia restante exacta (estimada en línea recta). Es local: el archivo no sale del navegador. Sesiones de ejemplo: `docs/samples/c09/` y `docs/samples/c10/`.
-**Modo de inspección (bloque 8):** `?view=inspect` abre el índice del catálogo de estados y `?view=inspect&state=ST-07` abre un estado concreto, con la escena 3D, el robot B y la vista «sin color». No es una sesión: no registra datos ni se comunica con el investigador. El catálogo `docs/STATE_CATALOGUE.md` se genera con `npm run catalogue`.
-La vista del investigador agrupa la terminal en pocas llamadas de dibujo (D-026). `?view=researcher&batch=off` la dibuja sin agrupar, solo para la prueba de paridad.
-
+npm install --legacy-peer-deps
+npm run dev                       # http://localhost:5173 → passenger view
+                                  # http://localhost:5173/?view=researcher → researcher view, in another window
+npm run typecheck && npm test     # tsc strict + 252 unit tests
+npm run build && npm run preview  # static build, no network, as in the classroom
+npm run e2e                       # 122 Playwright tests on the production build
 ```
-npm run build && npm run preview # versión estática, sin red, como en el aula
-npm run typecheck && npm test    # tsc strict + vitest (246 pruebas)
-npm run e2e                      # Playwright sobre la build de producción (122 pruebas, capturas en docs/screenshots/)
-npm run floorplan:build          # SVG → JSON + inventario + plano 2D + figura de rutas
-node --no-warnings tools/bench/defense-rehearsal.ts http://127.0.0.1:4173 2   # ensayo de defensa con GPU real (Chrome visible; requiere preview)
-```
-Fuente geométrica única: `floorplans/t4-p2-checkin.svg` → `src/data/floorplans/t4-p2-checkin.json` → escena 3D, navegación y mapa 2D. Ejes del plano: x este, y sur; en 3D, y del plano → z.
 
-## Estado
-Fase 0 y bloques 1–2 de la Fase 1 cerrados (PR #1–#3). Comparación visual y escala documental cerradas (PR #4, D-021). Bloque 3 (activación del plano v2) en revisión: [docs/phases/PHASE_1_BLOCK3_REPORT.md](docs/phases/PHASE_1_BLOCK3_REPORT.md).
+The passenger presses «Empezar» ("Start"), walks to the robot (W/A/S/D or the arrows), uses its screen («Pedir ayuda» → «Mostrador A» → «Guíame») and follows it. Scenarios, conditions, Wizard of Oz, replay and inspection: [docs/USAGE.md](docs/USAGE.md). The documentation tools (sheets, models, renders, validations) have their own guide: [tools/docs/README.md](tools/docs/README.md).
+
+## Technical documentation
+
+| Area | Where |
+|---|---|
+| Rules, scope, roles | [CLAUDE.md](CLAUDE.md) · [PROJECT_SCOPE.md](PROJECT_SCOPE.md) · [docs/ROADMAP.md](docs/ROADMAP.md) |
+| Robot: documented facts vs assumptions | [ROBOT_SPECIFICATION.md](ROBOT_SPECIFICATION.md) · [docs/design/ROBOT_CONCEPTS.md](docs/design/ROBOT_CONCEPTS.md) |
+| Robot engineering (sheets, models, renders) | [docs/technical/robot/](docs/technical/robot/README.md) · [models](docs/technical/models/README.md) · [renders](docs/technical/renders/README.md) |
+| Terminal engineering (11 sheets, models) | [docs/technical/t4/](docs/technical/t4/README.md) · [floor plans](docs/floorplans/README.md) · [release `docs-t4-models-c1`](https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1) |
+| Software architecture and diagrams | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [diagrams](docs/technical/diagrams/README.md) · [interfaces](docs/technical/interfaces/README.md) |
+| Data and exports | [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) · [docs/samples/](docs/samples/) |
+| Cases C01–C10 and requirements | [docs/TRACEABILITY.md](docs/TRACEABILITY.md) · [state catalogue](docs/STATE_CATALOGUE.md) (generated, in Spanish) |
+| Validation reports and coverage | [docs/technical/validation/](docs/technical/validation/README.md) · [COVERAGE.md](docs/technical/validation/COVERAGE.md) · [AUDIT.md](docs/technical/AUDIT.md) |
+| Sources and decisions | [SOURCE_REGISTER.md](SOURCE_REGISTER.md) · [DECISIONS.md](DECISIONS.md) (D-001…D-035) · [academic register](docs/academic/Registro_de_fuentes_export.md) |
+| Phase reports | [docs/phases/](docs/phases/) (development: phase 0, blocks 1–10; documentation: phases A–E) |
+| Limitations | [docs/LIMITATIONS.md](docs/LIMITATIONS.md) |
+| Visual identity of this README | [docs/assets/readme/](docs/assets/readme/README.md) |
+| Spanish originals of the documentation | [docs/history/](docs/history/README.md) |
+
+## Limitations
+
+- **No participant study:** the simulator has not been evaluated with people in this repository. The VoiceOver check is pending, and whether there will be a pilot has not been decided.
+- **Simulation assumptions:** the robot's dimensions, speeds, following thresholds and collision footprints are assumptions (D-005, D-018, D-031), not data of the Incheon robot. Its perception is an oracle of exact distances.
+- **Simulated voice:** C09 has no audio or recognition. The operator's transcriptions and turn marks are manual.
+- **Didactic terminal:** T4 is recognizable by its grammar (Y-shaped pillars, undulating bamboo roof), not by a measured reconstruction. The check-in numbering, airlines and flights are fictitious.
+- **Scoped accessibility:** the review is limited to declared criteria. The 3D orientation task is not accessible without vision.
+- **Documented defects:** the defects of the robot (OBS-1–3) and the terminal (T4-OBS-1–4) are recorded and not corrected. Proposal C of the floor plan (D-021) is still pending.
+- **Language:** the simulator's interface and the texts it generates are in Spanish (D-035).
+
+Complete list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+
+## Citation and references
+
+If you refer to this work, cite it with [CITATION.cff](CITATION.cff) (GitHub shows it under «Cite this repository»):
+
+> Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. UCJC · Ingeniería en Robótica e IA.
+
+**Author:** Fabricio Andree Rodriguez Laura (UCJC · Ingeniería en Robótica e IA), course «Robótica de Servicio». The AI tools used in the project are listed with their roles in [CLAUDE.md](CLAUDE.md); they are not authors.
+
+**Main references** (full entries, with what each source supports and what it does not, in [SOURCE_REGISTER.md](SOURCE_REGISTER.md)):
+
+- S-02 · Choi Youngchan, "Incheon Airport Introduces World's First Autonomous Self Check-In Robots…", *The Asia Business Daily*, 2026-05-18.
+- S-03 · Park Jun-cheol, "World's first autonomous self check-in robot at Incheon Airport", *The Kyunghyang Shinmun*, 2026-05-19.
+- T-12 · Aena / Exterior Plus, «Soportes Aeropuerto Madrid Barajas», p. 14. Used only for measured proportions; the image is not reproduced.
+- T-13 · Lamela, C. (2002). «Nueva área terminal del aeropuerto de Madrid-Barajas». *Informes de la Construcción*, 54(479).
+- T-14 · Dragados, «Barajas Airport Terminal», project sheet.
+- Academic sources of the usability techniques: F01–F29 and R01–R04 in the [research team's register](docs/academic/Registro_de_fuentes_export.md).
+
+**License:** all rights reserved. No open-source license is granted. Third-party material is not redistributed: the Aena drawings and the press photographs are private references only (`assets/reference-private/` is not published), and the drawings of this repository are own work.

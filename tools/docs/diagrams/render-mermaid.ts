@@ -15,7 +15,7 @@ try {
   for (const f of files) {
     const svg = await p.evaluate((def) => (window as unknown as { __docs: { mermaid(d: string): Promise<string> } }).__docs.mermaid(def), readFileSync(abs(f), 'utf8'));
     const out = f.replace(/\.mmd$/, '.svg'); writeFileSync(abs(out), svg);
-    record(out, { format: 'svg', reproducibility: 'visual', command: `node --no-warnings tools/docs/diagrams/render-mermaid.ts ${f}`, sources: [f, 'tools/docs/web/main.ts'], tools: { mermaid: '12.4.1' }, limitations: ['Las métricas de texto dependen de las fuentes del navegador.'] });
+    record(out, { format: 'svg', reproducibility: 'visual', command: `node --no-warnings tools/docs/diagrams/render-mermaid.ts ${f}`, sources: [f, 'tools/docs/web/main.ts'], tools: { mermaid: '12.4.1' }, limitations: ['The text metrics depend on the fonts of the browser.'] });
     console.log(out);
   }
   await b.close();

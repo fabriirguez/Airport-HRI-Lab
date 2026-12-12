@@ -1,8 +1,8 @@
 {
-  "test": "Un error real en los búferes de un GLB de la terminal (NaN en una posición) debe hacer fallar la validación compartida; el límite anterior de 50 mensajes lo ocultaba",
+  "test": "A real error in the buffers of a terminal GLB (NaN in a position) must make the shared validation fail; the previous limit of 50 messages hid it",
   "corruptedCopy": {
     "source": "docs/technical/models/t4/terminal_ab_geometry.glb",
-    "change": "NaN en la primera coordenada x del accesor POSITION de la malla 0 (solo en memoria)"
+    "change": "NaN in the first x coordinate of the POSITION accessor of mesh 0 (in memory only)"
   },
   "formerLimit50": {
     "errorsReported": 0,

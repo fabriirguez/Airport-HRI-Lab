@@ -1,7 +1,7 @@
 // C · T4 data computed with the simulator's OWN code (read-only): destinations (resolveDestinations), navigation plans
 // (planWithFurniture only when the scenario declares a check-in configuration, as Mission does, mission.ts L191–198),
 // occupancy grids (buildGrid with DEFAULT_MISSION_PARAMS) and A* routes (findPath, as tools/floorplan/figure.ts and
-// Mission.guide()). Also the own T-12 measurements converted to metres at the reference scale (no T-12 image is used).
+// Mission.guide()). Also the own T-12 measurements converted to meters at the reference scale (no T-12 image is used).
 // Usage: node --no-warnings tools/docs/t4/data.ts   → docs/technical/t4/data/{navigation,t12-schematic}.json
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -57,7 +57,7 @@ export function gridDiff(a: Grid, b: Grid) {
   return { newlyBlocked: added, newlyFree: removed, newlyBlockedBy: by };
 }
 
-// ------------------------------------------------------------------ T-12 own measurements → metres (schematic)
+// ------------------------------------------------------------------ T-12 own measurements → meters (schematic)
 interface Px { x0: number; x1: number; y0?: number; y1?: number; id: string; note?: string }
 interface Measurements { hall: { west: number; east: number; north: number; south: number }; islands: Px[]; pillars: { y: number; x: number[] }; coreBand: { north: number; south: number }; accesses: Px[]; security: { labelX: number; labelY: number; passagesX: number[] }; raster: { readingErrorPx: number } }
 interface ScaleJson { referenceValue: { mPerPx: number }; identificationAssumption: { observedRangeMPerPx: [number, number] }; metres: Record<string, { px: number; mAtRef: number; rangeByAxes: [number, number]; rangeWithReading: [number, number] }> }
@@ -70,7 +70,7 @@ export function t12Schematic() {
   const X = (px: number) => +((px - m.hall.west) * k).toFixed(2), Y = (py: number) => +((py - m.hall.north) * k).toFixed(2);
   const islands = m.islands.map((r) => ({ id: r.id, x0: X(r.x0), x1: X(r.x1), y0: Y(r.y0!), y1: Y(r.y1!), ...(r.note ? { note: r.note } : {}) }));
   const aisle = (a: string, b: string) => { const p = m.islands.find((r) => r.id === a)!, q = m.islands.find((r) => r.id === b)!; return (p.x1 + q.x0) / 2; };
-  // the simulated sector spans from the R1/R2 aisle to the R5/R6 aisle (hall centre); model x = hall x − sectionWest
+  // the simulated sector spans from the R1/R2 aisle to the R5/R6 aisle (hall center); model x = hall x − sectionWest
   const sectionWestPx = aisle('R1', 'R2'), sectionEastPx = aisle('R5', 'R6');
   return {
     scaleMPerPx: k, scaleRangeMPerPx: [kLo, kHi], readingErrorPx: m.raster.readingErrorPx,
@@ -93,7 +93,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const ref = JSON.parse(readFileSync(abs(ROUTES_REF), 'utf8')) as { routes: Record<string, { robotM: number; passengerM: number }> };
   const out = {
     schema: 'airport-hri-lab/t4-navigation@1',
-    note: 'Calculado con el código del simulador (buildGrid, findPath, resolveDestinations, planWithFurniture) sin modificarlo. Coordenadas de plano en metros: x hacia el este, y hacia el sur. Rutas A* suavizadas por línea de visión (findPath, smooth = true), como en la misión.',
+    note: 'Computed with the simulator code (buildGrid, findPath, resolveDestinations, planWithFurniture) without modifying it. Plan coordinates in meters: x towards the east, y towards the south. A* routes smoothed by line of sight (findPath, smooth = true), as in the mission.',
     params: { robotNav: DEFAULT_MISSION_PARAMS.robotNav, passengerNav: DEFAULT_MISSION_PARAMS.passengerNav, cellSize: plan.cellSize },
     floorplanHash: plan.floorplanHash,
     scenarios: Object.fromEntries(SCENARIOS.map((k) => {
@@ -110,14 +110,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   };
   const NAV = `${DATA_DIR}/navigation.json`;
   writeFileSync(abs(NAV), JSON.stringify(out, null, 2) + '\n');
-  record(NAV, { format: 'json', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/t4/data.ts', units: 'm', axes: 'plano: x este, y sur', sources: [...NAV_SOURCES, ROUTES_REF, 'tools/docs/t4/data.ts'] });
+  record(NAV, { format: 'json', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/t4/data.ts', units: 'm', axes: 'plan: x east, y south', sources: [...NAV_SOURCES, ROUTES_REF, 'tools/docs/t4/data.ts'] });
   const T12 = `${DATA_DIR}/t12-schematic.json`;
-  writeFileSync(abs(T12), JSON.stringify({ schema: 'airport-hri-lab/t4-t12-schematic@1', note: 'Mediciones propias (píxeles del ráster de T-12 p. 14) convertidas a metros con la escala de referencia de t4-p2-scale.json. Coordenadas relativas al vestíbulo: x desde el eje del muro oeste, y desde el eje del muro norte. No contiene ni reproduce la imagen de T-12 (T-11).', ...t12Schematic() }, null, 2) + '\n');
-  record(T12, { format: 'json', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/t4/data.ts', units: 'm', axes: 'vestíbulo: x este desde el muro oeste, y sur desde el muro norte', sources: [MEASUREMENTS, SCALE, 'tools/docs/t4/data.ts'] });
+  writeFileSync(abs(T12), JSON.stringify({ schema: 'airport-hri-lab/t4-t12-schematic@1', note: 'Own measurements (pixels of the T-12 p. 14 raster) converted to meters with the reference scale of t4-p2-scale.json. Coordinates relative to the hall: x from the west wall center line, y from the north wall center line. It neither contains nor reproduces the T-12 image (T-11).', ...t12Schematic() }, null, 2) + '\n');
+  record(T12, { format: 'json', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/t4/data.ts', units: 'm', axes: 'hall: x east from the west wall, y south from the north wall', sources: [MEASUREMENTS, SCALE, 'tools/docs/t4/data.ts'] });
   for (const k of SCENARIOS) {
     const s = out.scenarios[k]!;
-    console.log(`${k}: robot ${s.robotGrid.blocked}/${s.robotGrid.cells} bloqueadas · pasajero ${s.passengerGrid.blocked}/${s.passengerGrid.cells} · ` + s.routes.map((r) => `${r.id} robot ${r.robot?.length ?? '—'} m pasajero ${r.passenger?.length ?? '—'} m`).join(' · '));
+    console.log(`${k}: robot ${s.robotGrid.blocked}/${s.robotGrid.cells} blocked · passenger ${s.passengerGrid.blocked}/${s.passengerGrid.cells} · ` + s.routes.map((r) => `${r.id} robot ${r.robot?.length ?? '—'} m passenger ${r.passenger?.length ?? '—'} m`).join(' · '));
   }
-  console.log('referencia A/B:', JSON.stringify(out.referenceRoutes.check));
-  console.log('efecto del mobiliario:', JSON.stringify(out.furnitureEffect));
+  console.log('A/B reference:', JSON.stringify(out.referenceRoutes.check));
+  console.log('furniture effect:', JSON.stringify(out.furnitureEffect));
 }

@@ -9,7 +9,7 @@ import { abs } from '../lib/env.ts';
 
 export interface Raster { w: number; h: number; dark(x: number, y: number): boolean }
 // The page BMP (≈ 52 MB at 4961 px) is read into memory and its temporary folder deleted at once; the last page is kept
-// in memory so that several measurements of the same PDF rasterise it only once.
+// in memory so that several measurements of the same PDF rasterize it only once.
 let last: { key: string; r: Raster } | null = null;
 export function rasterisePdf(pdf: string, widthPx: number): Raster {
   const key = `${abs(pdf)}|${widthPx}`;

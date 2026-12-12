@@ -37,19 +37,19 @@ export function checkMarkdownLinks(mdFile: string): { links: number; problems: L
       links++;
       const [pathPart, frag] = href.split('#') as [string, string | undefined];
       const target = pathPart === '' ? rel(mdFile) : rel(normalize(join(dirname(mdFile), decodeURIComponent(pathPart))));
-      if (!existsSync(abs(target))) { problems.push({ line: i + 1, link: href, problem: `no existe ${target}` }); continue; }
+      if (!existsSync(abs(target))) { problems.push({ line: i + 1, link: href, problem: `${target} does not exist` }); continue; }
       if (!frag) continue;
       const L = /^L(\d+)(?:-L(\d+))?$/.exec(frag);
       if (L) {
-        if (statSync(abs(target)).isDirectory()) { problems.push({ line: i + 1, link: href, problem: 'ancla de línea sobre una carpeta' }); continue; }
+        if (statSync(abs(target)).isDirectory()) { problems.push({ line: i + 1, link: href, problem: 'line anchor on a folder' }); continue; }
         const lines = readFileSync(abs(target), 'utf8').split('\n'), a = Number(L[1]), b = L[2] ? Number(L[2]) : a;
-        if (a < 1 || b > lines.length || b < a) { problems.push({ line: i + 1, link: href, problem: `líneas fuera del archivo (${lines.length})` }); continue; }
+        if (a < 1 || b > lines.length || b < a) { problems.push({ line: i + 1, link: href, problem: `lines outside the file (${lines.length})` }); continue; }
         const code = /^`([A-Za-z_$][\w$.]*)(?:\(\))?`$/.exec(label.trim());
-        if (code) { const id = code[1]!.split('.').at(-1)!; if (!new RegExp(`\\b${id.replace(/\$/g, '\\$')}\\b`).test(lines[a - 1]!)) problems.push({ line: i + 1, link: href, problem: `«${id}» no aparece en la línea ${a} de ${target}` }); }
+        if (code) { const id = code[1]!.split('.').at(-1)!; if (!new RegExp(`\\b${id.replace(/\$/g, '\\$')}\\b`).test(lines[a - 1]!)) problems.push({ line: i + 1, link: href, problem: `«${id}» does not appear on line ${a} of ${target}` }); }
         continue;
       }
-      if (!target.endsWith('.md')) { problems.push({ line: i + 1, link: href, problem: 'ancla sobre un archivo que no es Markdown' }); continue; }
-      if (!headingSlugs(target).includes(decodeURIComponent(frag))) problems.push({ line: i + 1, link: href, problem: `no hay un encabezado «${frag}» en ${target}` });
+      if (!target.endsWith('.md')) { problems.push({ line: i + 1, link: href, problem: 'anchor on a file that is not Markdown' }); continue; }
+      if (!headingSlugs(target).includes(decodeURIComponent(frag))) problems.push({ line: i + 1, link: href, problem: `no heading «${frag}» in ${target}` });
     }
   });
   return { links, problems };

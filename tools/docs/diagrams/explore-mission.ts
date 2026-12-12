@@ -41,12 +41,12 @@ export interface Exploration {
 }
 
 export const CONFIGS: ExploreConfig[] = [
-  { id: 'ab · guiado fijo · colisiones off', scenario: 'ab', following: 'fixed', collisions: 'off' },
-  { id: 'ab · adaptativo · colisiones off', scenario: 'ab', following: 'adaptive', collisions: 'off' },
-  { id: 'ab · guiado fijo · colisiones on', scenario: 'ab', following: 'fixed', collisions: 'on' },
-  { id: 'ab · adaptativo · colisiones on', scenario: 'ab', following: 'adaptive', collisions: 'on' },
-  { id: 'facturación · adaptativo · colisiones on', scenario: 'facturacion', following: 'adaptive', collisions: 'on' },
-  { id: 'ab · C09 Mago de Oz', scenario: 'ab', following: 'fixed', collisions: 'off', wizard: true },
+  { id: 'ab · fixed guiding · collisions off', scenario: 'ab', following: 'fixed', collisions: 'off' },
+  { id: 'ab · adaptive · collisions off', scenario: 'ab', following: 'adaptive', collisions: 'off' },
+  { id: 'ab · fixed guiding · collisions on', scenario: 'ab', following: 'fixed', collisions: 'on' },
+  { id: 'ab · adaptive · collisions on', scenario: 'ab', following: 'adaptive', collisions: 'on' },
+  { id: 'check-in · adaptive · collisions on', scenario: 'facturacion', following: 'adaptive', collisions: 'on' },
+  { id: 'ab · C09 Wizard of Oz', scenario: 'ab', following: 'fixed', collisions: 'off', wizard: true },
 ];
 
 function mulberry32(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -151,7 +151,7 @@ export function exploreMission(mode: ExploreMode = 'ui', seed = 20261212, episod
       acts.push(
         ['wizard:turn_start', 'wizardTurnStart', () => 3, () => wizard('turn_start')],
         ['wizard:turn_end', 'wizardTurnEnd', () => 3, () => wizard('turn_end')],
-        ['wizard:transcribe', 'wizardTranscribe', () => 2, () => wizard('transcribe', { text: rnd() < 0.9 ? 'petición oral' : ' ' })],
+        ['wizard:transcribe', 'wizardTranscribe', () => 2, () => wizard('transcribe', { text: rnd() < 0.9 ? 'spoken request' : ' ' })],
         ['wizard:classify', 'wizardClassify', () => 3, () => wizard('classify', { category: pick(cats) })],
         ['wizard:respond', 'wizardRespond', () => 4, () => { const w = sim.snapshot().wizard!; wizard('respond', { responseId: rnd() < 0.7 && w.expectedResponseId ? w.expectedResponseId : pick(script.responses).id }); }],
         // the passenger view confirms a response once the panel shows its screen (PassengerApp, double rAF); 'api' also
@@ -163,10 +163,10 @@ export function exploreMission(mode: ExploreMode = 'ui', seed = 20261212, episod
         }],
         // one complete operator turn (start, end, transcription, classification, response): the screen changes in the response
         ['wizard:turn', 'wizardRespond', () => 6, () => {
-          wizard('turn_start'); wizard('turn_end'); wizard('transcribe', { text: 'petición oral' }); wizard('classify', { category: pick(cats) });
+          wizard('turn_start'); wizard('turn_end'); wizard('transcribe', { text: 'spoken request' }); wizard('classify', { category: pick(cats) });
           const w = sim.snapshot().wizard!; wizard('respond', { responseId: rnd() < 0.7 && w.expectedResponseId ? w.expectedResponseId : pick(script.responses).id });
         }],
-        ['wizard:note', 'wizardNote', () => 0.5, () => wizard('note', { text: 'nota' })],
+        ['wizard:note', 'wizardNote', () => 0.5, () => wizard('note', { text: 'note' })],
         ['wizard:debrief', 'wizardDebrief', () => 0.5, () => wizard('debrief')],
       );
     }
@@ -213,10 +213,10 @@ export function exploreMission(mode: ExploreMode = 'ui', seed = 20261212, episod
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const t0 = performance.now(), x = exploreMission(process.argv.includes('--api') ? 'api' : 'ui');
-  console.log(`modo ${x.mode}`);
+  console.log(`mode ${x.mode}`);
   const show = (title: string, es: ObservedEdge[]) => { console.log(`\n${title} (${es.length})`); for (const e of es) { console.log(`  ${e.from} → ${e.to}  ×${e.count}`); for (const [m, o] of Object.entries(e.byMethod)) console.log(`      ${m}${o.qualifiers.length ? ` {${o.qualifiers.join(', ')}}` : ''} ×${o.count}  ev=${o.events.filter((t) => t !== 'robot.screen_changed' && t !== 'robot.state_changed').join(',') || '—'}  [${o.configs.length} conf.]`); } };
-  show('Robot', x.robot); show('Panel', x.kiosk); show('Intento', x.attempt);
+  show('Robot', x.robot); show('Panel', x.kiosk); show('Attempt', x.attempt);
   const all = (readFileSync(abs('src/sim/mission/mission.ts'), 'utf8') + readFileSync(abs('src/apps/shared/session.ts'), 'utf8')).match(/'(participant|robot|moderator|operator|system)\.[a-z_]+'/g) ?? [];
-  console.log('tipos de evento no observados:', [...new Set(all.map((t) => t.slice(1, -1)))].filter((t) => !x.eventTypes.includes(t)).join(', ') || '—');
-  console.log(`\n${x.actions} acciones · ${x.eventTypes.length} tipos de evento observados · ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+  console.log('event types not observed:', [...new Set(all.map((t) => t.slice(1, -1)))].filter((t) => !x.eventTypes.includes(t)).join(', ') || '—');
+  console.log(`\n${x.actions} actions · ${x.eventTypes.length} event types observed · ${((performance.now() - t0) / 1000).toFixed(1)} s`);
 }

@@ -2,7 +2,7 @@
   "schema": "airport-hri-lab/robot-geometry@1",
   "model": {
     "id": "provisional",
-    "name": "Robot provisional (arquetipo)",
+    "name": "Provisional robot (archetype)",
     "commit": "8a91a40",
     "date": "2026-12-02",
     "files": [
@@ -14,10 +14,10 @@
       "D-011",
       "D-018"
     ],
-    "role": "Robot de la referencia académica (casos C01–C10 de la memoria)"
+    "role": "Robot of the academic reference (cases C01–C10 of the academic report)"
   },
   "units": "mm (bbox) · m (local transforms, three.js)",
-  "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint centre",
+  "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint center",
   "meshCount": 9,
   "triangles": 4174,
   "envelopeMm": {
@@ -234,7 +234,7 @@
     },
     {
       "name": "bezel",
-      "path": "(sin nombre) / bezel",
+      "path": "(unnamed) / bezel",
       "geometry": "BoxGeometry",
       "params": {
         "width": 0.33,
@@ -298,7 +298,7 @@
     },
     {
       "name": "screen",
-      "path": "(sin nombre) / screen",
+      "path": "(unnamed) / screen",
       "geometry": "PlaneGeometry",
       "params": {
         "width": 0.3,

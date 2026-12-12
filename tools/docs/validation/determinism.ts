@@ -33,12 +33,12 @@ const rows = geometric.map((e) => {
 const checked = rows.filter((r) => r.regenerated), notRegenerated = rows.filter((r) => !r.regenerated);
 const OUT = 'docs/technical/validation/determinism.json';
 writeFileSync(abs(OUT), JSON.stringify({
-  note: 'Recursos de clase geometric regenerados con los comandos documentados; se exige SHA-256 idéntico. Solo cuentan los que se han reescrito en esta ejecución; los demás se listan como no regenerados.',
+  note: 'Resources of class geometric regenerated with the documented commands; an identical SHA-256 is required. Only the ones rewritten in this run count; the others are listed as not regenerated.',
   withBlender, withBrowser, commands: COMMANDS.map((c) => `node --no-warnings ${c.join(' ')}`),
   regenerated: checked.length, identical: checked.filter((r) => r.identical).length, notRegenerated: notRegenerated.map((r) => ({ path: r.path, generator: r.generator })), rows,
 }, null, 2) + '\n');
 record(OUT, { format: 'json', reproducibility: 'documentary', command: `node --no-warnings tools/docs/validation/determinism.ts${withBlender ? ' --with-blender' : ''}${withBrowser ? ' --with-browser' : ''}`, sources: ['tools/docs/validation/determinism.ts'] });
-for (const r of checked.filter((x) => !x.identical)) console.log('DISTINTO', r.path);
-for (const r of notRegenerated) console.log('NO REGENERADO', r.path, `(${r.generator})`);
-console.log(`${checked.filter((r) => r.identical).length}/${checked.length} recursos geométricos regenerados e idénticos · ${notRegenerated.length} no regenerados`);
+for (const r of checked.filter((x) => !x.identical)) console.log('DIFFERENT', r.path);
+for (const r of notRegenerated) console.log('NOT REGENERATED', r.path, `(${r.generator})`);
+console.log(`${checked.filter((r) => r.identical).length}/${checked.length} geometric resources regenerated and identical · ${notRegenerated.length} not regenerated`);
 if (checked.some((r) => !r.identical) || (withBlender && withBrowser && notRegenerated.length)) process.exitCode = 1;

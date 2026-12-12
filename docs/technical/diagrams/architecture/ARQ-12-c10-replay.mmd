@@ -1,15 +1,15 @@
-%% ARQ-12 · Reproducción de sesiones C10 (bloque 10, D-034). Derivado de src/sim/replay/replay.ts y src/apps/replay/ReplayApp.tsx.
-%% No es una simulación: no se vuelve a ejecutar MissionSim; solo se lee el archivo exportado.
+%% ARQ-12 · Replay of C10 sessions (block 10, D-034). Derived from src/sim/replay/replay.ts and src/apps/replay/ReplayApp.tsx.
+%% It is not a simulation: MissionSim is not run again; only the exported file is read.
 flowchart TB
-  F["Archivo exportado<br/>schema airport-hri-lab/session@…"] --> LD["ReplayApp · load()<br/>exige que schema empiece por airport-hri-lab/session@<br/>y un escenario conocido"]
-  LD --> SR["SessionReplay()<br/>compara por hash plano, escenario, facturación y guion C09<br/>un hash distinto con el mismo identificador → archivo rechazado"]
-  SR --> CP["compat<br/>textos fieles solo para 0.3.0-b8 y 0.4.0-b9 con la configuración verificada<br/>intento de cada pose registrado o reconstruido por los reinicios"]
-  SR --> MK["marks · eventos con etiqueta: Empezar, Guíame, Robot en destino…"]
-  CT["Controles: Reproducir o Pausa · velocidad ×0,5 ×1 ×2 ×4<br/>marca anterior o siguiente · deslizador de tiempo"] --> AT
+  F["Exported file<br/>schema airport-hri-lab/session@…"] --> LD["ReplayApp · load()<br/>requires schema to start with airport-hri-lab/session@<br/>and a known scenario"]
+  LD --> SR["SessionReplay()<br/>compares floor plan, scenario, check-in and C09 script by hash<br/>a different hash with the same identifier → file rejected"]
+  SR --> CP["compat<br/>faithful texts only for 0.3.0-b8 and 0.4.0-b9 with the verified configuration<br/>attempt of each pose recorded, or reconstructed from the resets"]
+  SR --> MK["marks · labeled events: Empezar (Start), Guíame (Guide me), Robot en destino (Robot at destination)…"]
+  CT["Controls: Reproducir (Play) or Pausa (Pause) · speed ×0.5 ×1 ×2 ×4<br/>previous or next mark · time slider"] --> AT
   MK --> CT
   SR --> AT["at(t)"]
-  AT --> FO["pliega los eventos con t_elapsed hasta t<br/>intento · estado del robot · pantalla · estado C09"]
-  AT --> IP["poses exactas en cada muestra, interpoladas entre dos muestras<br/>del mismo intento y mantenidas tras la última"]
-  FO & IP --> FR["ReplayFrame<br/>snapshot + fidelidad de cada dato:<br/>exact · interpolated · held · estimated · missing"]
+  AT --> FO["folds the events with t_elapsed up to t<br/>attempt · robot state · screen · C09 state"]
+  AT --> IP["exact poses at each sample, interpolated between two samples<br/>of the same attempt and held after the last one"]
+  FO & IP --> FR["ReplayFrame<br/>snapshot + fidelity of each datum:<br/>exact · interpolated · held · estimated · missing"]
   FR --> UI["useMissionUi.setSnap() → Kiosk · TaskCard · RobotActor · MiniMap"]
-  NO["No se reconstruye: ruta planificada, temporizadores de permanencia y de seguimiento,<br/>cámara del participante · distancia restante estimada en línea recta"] -.- FR
+  NO["Not reconstructed: planned path, dwell and following timers,<br/>camera of the participant · remaining distance estimated in a straight line"] -.- FR

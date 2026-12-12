@@ -1,5 +1,5 @@
 // Drawing primitives for the A3 sheets: placing a hidden-line view at a print scale, ISO 129 dimensions, leaders,
-// balloons, view labels and tables. All coordinates in paper millimetres; model coordinates in metres.
+// balloons, view labels and tables. All coordinates in paper millimetres; model coordinates in meters.
 import type { HlrResult, Pt } from '../lib/hlr.ts';
 import { DASH, f, INK, LW, line, rect, text } from './sheet.ts';
 

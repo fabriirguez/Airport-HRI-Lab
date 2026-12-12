@@ -1,48 +1,48 @@
-# Estudio: modelado del robot — geometría procedural vs script de Blender (Fase 0)
+# Study: robot modeling — procedural geometry vs. Blender script (Phase 0)
 
-Fecha: 2026-12-01. Decisión asociada: D-011. Supuestos físicos: D-005 / `ROBOT_SPECIFICATION.md` §3.
+Date: 2026-12-01. Associated decision: D-011. Physical assumptions: D-005 / `ROBOT_SPECIFICATION.md` §3.
 
-## 1. Pregunta
-¿Podemos generar el modelo del robot sin assets externos, de forma reproducible y coherente con los parámetros que usa la simulación?
+## 1. Question
+Can we generate the robot model without external assets, reproducibly and consistently with the parameters used by the simulation?
 
-## 2. Opciones evaluadas
-| Opción | Ventajas | Inconvenientes | Resultado |
+## 2. Options evaluated
+| Option | Advantages | Drawbacks | Result |
 |---|---|---|---|
-| **A. Procedural en Three.js** (primitivas parametrizadas en código) | Un solo origen de verdad (`RobotParams`) para geometría, navegación y UI; cambios de altura/anchura instantáneos para estudios paramétricos; sin pipeline de assets; testeable en Node | Acabado visual limitado (sin esculpido ni texturas); requiere disciplina para no sobre-detallar | **Elegida como base** |
-| **B. Script Python de Blender** (bpy, mismas primitivas, exporta glTF) | Permite bevels, subdivisión y materiales PBR mejores; exportación glTF estándar | Blender no está instalado en la máquina de desarrollo; duplica la lógica (riesgo de desincronización); pipeline de regeneración al cambiar parámetros | **Mantenida como opcional**, script escrito pero **no verificado** |
-| C. Modelo de terceros (Sketchfab, etc.) | Rápido | Ningún modelo representa al robot real; licencias; invita a "fingir" fidelidad | Descartada |
-| D. Modelado manual en Blender | Máxima calidad | Sin fuente dimensional publicada; no reproducible desde parámetros | Descartada en esta etapa |
+| **A. Procedural in Three.js** (parameterized primitives in code) | A single source of truth (`RobotParams`) for geometry, navigation and UI; instant height/width changes for parametric studies; no asset pipeline; testable in Node | Limited visual finish (no sculpting or textures); requires discipline not to over-detail | **Chosen as the base** |
+| **B. Blender Python script** (bpy, same primitives, exports glTF) | Allows bevels, subdivision and better PBR materials; standard glTF export | Blender is not installed on the development machine; duplicates the logic (risk of desynchronization); regeneration pipeline whenever parameters change | **Kept as optional**, script written but **not verified** |
+| C. Third-party model (Sketchfab, etc.) | Fast | No model represents the real robot; licenses; invites "faking" fidelity | Discarded |
+| D. Manual modeling in Blender | Maximum quality | No published dimensional source; not reproducible from parameters | Discarded at this stage |
 
-## 3. Prototipo ejecutado (opción A)
-Ubicación: `tools/robot-proto/` (Node 23, three 0.187).
+## 3. Prototype run (option A)
+Location: `tools/robot-proto/` (Node 23, three 0.187).
 
-- `robot-params.json`: parámetros del arquetipo (envolvente 0,55 × 1,40 × 0,55 m, pantalla 0,30 × 0,42 m centrada a 1,10 m, cabeza r = 0,16 m, colores).
-- `robot-geometry.mjs`: `buildRobot(params)` → `THREE.Group` con base, parachoques, cuerpo troncocónico, pantalla + bisel, cabeza, anillo de estado, banda de sensor genérica y marcador de rumbo. Eje +Z = frente; pivote en el suelo.
-- `build-robot.mjs`: construye, mide y exporta `robot-proto.glb` con `GLTFExporter` en Node (shim mínimo de `FileReader`).
-- `robot-geometry.test.mjs`: 3 tests (envolvente ±2 cm y apoyo en y=0; la altura desplaza cabeza y pantalla; la pantalla mira a +Z y el marcador queda delante).
+- `robot-params.json`: archetype parameters (envelope 0.55 × 1.40 × 0.55 m, screen 0.30 × 0.42 m centered at 1.10 m, head r = 0.16 m, colors).
+- `robot-geometry.mjs`: `buildRobot(params)` → `THREE.Group` with base, bumper, truncated-cone body, screen + bezel, head, status ring, generic sensor band and heading marker. +Z axis = front; pivot on the floor.
+- `build-robot.mjs`: builds, measures and exports `robot-proto.glb` with `GLTFExporter` in Node (minimal `FileReader` shim).
+- `robot-geometry.test.mjs`: 3 tests (envelope ±2 cm and resting on y=0; the height moves the head and the screen; the screen faces +Z and the marker sits in front).
 
-Resultados medidos (`npm run build` y `npm test` el 2026-12-01):
+Measured results (`npm run build` and `npm test` on 2026-12-01):
 
-| Métrica | Valor |
+| Metric | Value |
 |---|---|
-| Bounding box (x, y, z) | 0,55 × 1,40 × 0,55 m |
-| Mínimo Y | 0,000 m |
-| Mallas | 9 |
-| Triángulos | 3.068 |
-| GLB | 94.936 bytes |
+| Bounding box (x, y, z) | 0.55 × 1.40 × 0.55 m |
+| Minimum Y | 0.000 m |
+| Meshes | 9 |
+| Triangles | 3,068 |
+| GLB | 94,936 bytes |
 | Tests | 3/3 OK (Node test runner) |
 
-Primera iteración detectó un error: el parachoques y el marcador de rumbo sobresalían de la envolvente (0,60 × 0,685 m); se corrigió para que todo quede dentro de la huella declarada, condición necesaria para que la huella de navegación (`RobotParams`) sea consistente con el modelo visual.
+The first iteration detected an error: the bumper and the heading marker protruded from the envelope (0.60 × 0.685 m); it was corrected so that everything stays within the declared footprint, a necessary condition for the navigation footprint (`RobotParams`) to be consistent with the visual model.
 
-## 4. Script de Blender (opción B)
-`tools/blender/robot_procedural.py`: misma construcción con `bpy` leyendo `robot-params.json`, exporta GLB con `export_yup=True`. Verificado solo con `python3 -m py_compile` e importación del módulo fuera de Blender (carga de parámetros y conversión de color). **Sin ejecutar en Blender**: requiere instalar Blender 4.x. Ejecución prevista:
+## 4. Blender script (option B)
+`tools/blender/robot_procedural.py`: the same construction with `bpy`, reading `robot-params.json`; exports GLB with `export_yup=True`. Verified only with `python3 -m py_compile` and by importing the module outside Blender (parameter loading and color conversion). **Not run in Blender**: it requires installing Blender 4.x. Planned execution:
 
 ```
 blender --background --python tools/blender/robot_procedural.py -- --out tools/blender/out/robot.glb
 ```
 
-## 5. Recomendación para Fase 2
-1. Portar `buildRobot` a `src/scene/robot/ProceduralRobot.tsx` conservando los nombres de nodo (`base`, `screen`, `head`, `statusRing`) para animaciones de estado (color del anillo = estado FSM) y para proyectar la UI kiosco sobre `screen` (`drei/Html` o render-to-texture).
-2. Mantener `tools/robot-proto` como banco de pruebas del modelo, con test de envolvente.
-3. Cuando el equipo de investigación aporte observaciones de las fotografías oficiales (S-01), ajustar proporciones solo mediante parámetros y registrar el cambio en `ROBOT_SPECIFICATION.md` como "observación fotográfica", nunca como especificación.
-4. Si se necesita mayor calidad visual para publicaciones, ejecutar el script de Blender y cargar el GLB como alternativa seleccionable, nunca sustituyendo los parámetros de simulación.
+## 5. Recommendation for Phase 2
+1. Port `buildRobot` to `src/scene/robot/ProceduralRobot.tsx`, keeping the node names (`base`, `screen`, `head`, `statusRing`) for state animations (ring color = FSM state) and for projecting the kiosk UI onto `screen` (`drei/Html` or render-to-texture).
+2. Keep `tools/robot-proto` as the model's test bench, with an envelope test.
+3. When the research team provides observations from the official photographs (S-01), adjust proportions only through parameters and record the change in `ROBOT_SPECIFICATION.md` as a "photographic observation", never as a specification.
+4. If higher visual quality is needed for publications, run the Blender script and load the GLB as a selectable alternative, never replacing the simulation parameters.

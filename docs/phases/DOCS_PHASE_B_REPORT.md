@@ -1,44 +1,44 @@
-# Informe de la fase B (documentación de ingeniería) — Robot
+# Phase B report (engineering documentation) — Robot
 
-Fecha: 2026-12-12 · Estado: **en revisión** (puerta de revisión humana antes de la fase C) · Rama `docs/presentacion-ingenieria` · Geometría fuente: `final-2026-12-11` (`7976663`).
+Date: 2026-12-12 · Status: **under review** (human review gate before phase C) · Branch `docs/presentacion-ingenieria` · Source geometry: `final-2026-12-11` (`7976663`).
 
-## 1. Objetivos y criterios de aceptación
+## 1. Objectives and acceptance criteria
 
-| ID | Criterio | Resultado | Evidencia |
+| ID | Criterion | Result | Evidence |
 |---|---|---|---|
-| B-1 | Geometría extraída ejecutando los constructores reales, sin redibujar | cumplido: 4 modelos (Compañero, Faro, provisional `8a91a40`, prototipo de la fase 0) | `robot/data/*.geometry.json` |
-| B-2 | Plano general acotado y seis vistas (frontal, posterior, laterales, superior e inferior) con líneas ocultas | cumplido | ROB-001 (1:10), ROB-002 (1:20) |
-| B-3 | Despiece de las piezas realmente modeladas, con lista de piezas y su línea de código | cumplido: 12 piezas | ROB-003, `robot/COMPONENTS.md` |
-| B-4 | Axonometría | cumplido | ROB-004 |
-| B-5 | Envolvente y colisión simulada; geometría visible frente a huella de colisión | cumplido | ROB-005, `robot/DIMENSIONS.md` |
-| B-6 | Interfaz HRI y estados visuales | cumplido: 10 variantes leídas de los materiales | ROB-006, ROB-007, `robot/STATES.md` |
-| B-7 | Arquitectura funcional en capas, sin presentar como existentes componentes no modelados | cumplido | ROB-008, `robot/CAPABILITIES.md` |
-| B-8 | GLB por estado con texturas, `.blend`, renders WebGL y Cycles | cumplido: 13 GLB, `.blend`, 25 renders WebGL (20 por estado, 4 en 3/4 y 1 de Faro), 5 renders Cycles y captura de la app | `models/robot/`, `renders/` |
-| B-9 | Robot provisional: planos reducidos, cotas y GLB; evolución del diseño | cumplido | ROB-009, ROB-010, `provisional_8a91a40.glb` |
-| B-10 | Comparación simulador / plano / Blender | cumplido (§3) | VAL-ROB-001, `validation/robot/comparison.json` |
-| B-11 | Defectos documentados sin corregir | cumplido: OBS-1 a OBS-3, medidos | `robot/OBSERVATIONS.md`, ROB-005 |
-| B-12 | Matriz de cobertura del robot al 100 % | cumplido: 25 de 25 elementos del robot «cubierto» | `validation/COVERAGE.md` |
-| B-13 | Invariantes: `src/`, `tests/` y configuración idénticos a la etiqueta; `typecheck` y pruebas en verde | cumplido | §3 |
-| B-14 | Presupuesto orientativo de 12 MB para B | **superado**: 14,7 MB (A + B = 15,1 MB; el total orientativo es de 25 MB) | §6 |
+| B-1 | Geometry extracted by running the real builders, without redrawing | met: 4 models (Compañero, Faro, provisional `8a91a40`, phase 0 prototype) | `robot/data/*.geometry.json` |
+| B-2 | Dimensioned general drawing and six views (front, rear, sides, top and bottom) with hidden lines | met | ROB-001 (1:10), ROB-002 (1:20) |
+| B-3 | Exploded view of the parts actually modeled, with a parts list and the line of code of each part | met: 12 parts | ROB-003, `robot/COMPONENTS.md` |
+| B-4 | Axonometric view | met | ROB-004 |
+| B-5 | Envelope and simulated collision; visible geometry versus collision footprint | met | ROB-005, `robot/DIMENSIONS.md` |
+| B-6 | HRI interface and visual states | met: 10 variants read from the materials | ROB-006, ROB-007, `robot/STATES.md` |
+| B-7 | Layered functional architecture, without presenting unmodeled components as existing | met | ROB-008, `robot/CAPABILITIES.md` |
+| B-8 | GLB per state with textures, `.blend`, WebGL and Cycles renders | met: 13 GLB, `.blend`, 25 WebGL renders (20 per state, 4 in 3/4 view and 1 of Faro), 5 Cycles renders and an app screenshot | `models/robot/`, `renders/` |
+| B-9 | Provisional robot: reduced drawings, dimensions and GLB; evolution of the design | met | ROB-009, ROB-010, `provisional_8a91a40.glb` |
+| B-10 | Simulator / drawing / Blender comparison | met (§3) | VAL-ROB-001, `validation/robot/comparison.json` |
+| B-11 | Defects documented without correcting them | met: OBS-1 to OBS-3, measured | `robot/OBSERVATIONS.md`, ROB-005 |
+| B-12 | Robot coverage matrix at 100% | met: 25 of 25 robot elements «cubierto» ("covered") | `validation/COVERAGE.md` |
+| B-13 | Invariants: `src/`, `tests/` and configuration identical to the tag; `typecheck` and tests green | met | §3 |
+| B-14 | Indicative budget of 12 MB for B | **exceeded**: 14.7 MB (A + B = 15.1 MB; the indicative total is 25 MB) | §6 |
 
-## 2. Cambios realizados
+## 2. Changes made
 
-Solo archivos nuevos o regenerados en `docs/technical/`, `tools/docs/` y `docs/phases/`. No cambian `src/`, `tests/`, `floorplans/`, `package.json` ni la configuración.
+Only new or regenerated files in `docs/technical/`, `tools/docs/` and `docs/phases/`. `src/`, `tests/`, `floorplans/`, `package.json` and the configuration do not change.
 
-- **Herramientas** (`tools/docs/`):
-  - `lib/hlr.ts`: eliminación de líneas ocultas con z-buffer por software;
-  - `robot/`: modelos, extracción, cotas, GLB, navegador, Blender, láminas, DXF y documentos;
-  - `web/`: página documental fuera de la aplicación;
+- **Tools** (`tools/docs/`):
+  - `lib/hlr.ts`: hidden-line removal with a software z-buffer;
+  - `robot/`: models, extraction, dimensions, GLB, browser, Blender, sheets, DXF and documents;
+  - `web/`: documentation page outside the application;
   - `blender/build_robot_blend.py`;
   - `diagrams/render-mermaid.ts`;
-  - `validation/`: GLB, comparación, determinismo y escala impresa;
-  - `package.json` aislado, con `gltf-validator` y `mermaid` como dependencias de desarrollo.
-- **Documentación** (`docs/technical/`):
-  - `robot/`: README, COMPONENTS, DIMENSIONS, STATES, CAPABILITIES, OBSERVATIONS, `data/`, `textures/`, `sheets/` (ROB-001 a ROB-010 en SVG, PDF y PNG, y ROB-002 en DXF);
+  - `validation/`: GLB, comparison, determinism and printed scale;
+  - isolated `package.json`, with `gltf-validator` and `mermaid` as development dependencies.
+- **Documentation** (`docs/technical/`):
+  - `robot/`: README, COMPONENTS, DIMENSIONS, STATES, CAPABILITIES, OBSERVATIONS, `data/`, `textures/`, `sheets/` (ROB-001 to ROB-010 in SVG, PDF and PNG, and ROB-002 in DXF);
   - `models/robot/`, `renders/{webgl,cycles,app}/`, `diagrams/robot-functional-architecture.{mmd,svg}`, `validation/robot/`.
-- **Herramienta externa:** Blender 5.3.1, ya instalado en la fase A.
+- **External tool:** Blender 5.3.1, already installed in phase A.
 
-## 3. Verificaciones ejecutadas (salida real)
+## 3. Checks run (actual output)
 
 ```
 $ node --no-warnings tools/docs/validation/robot-compare.ts
@@ -80,89 +80,89 @@ $ npm run typecheck   → sin errores (el tsconfig del proyecto incluye tools/, 
 $ npm test            → Test Files 22 passed (22) · Tests 252 passed (252)
 ```
 
-**Cómo se mide la correspondencia:**
-- **IoU:** compara las siluetas ortográficas a 1 px = 1 mm de WebGL (ajustes de la aplicación) y de Blender (Workbench sobre el GLB).
-- **Líneas del plano sobre la geometría:** porcentaje de muestras de líneas visibles del plano que caen sobre la silueta renderizada (≤ 1 px).
-- **Contorno dibujado:** porcentaje de píxeles del contorno renderizado cubiertos por una línea del plano (≤ 2 px).
+**How the correspondence is measured:**
+- **IoU:** compares the orthographic silhouettes at 1 px = 1 mm from WebGL (application settings) and from Blender (Workbench on the GLB).
+- **Drawing lines on the geometry:** percentage of samples of visible drawing lines that fall on the rendered silhouette (≤ 1 px).
+- **Drawn outline:** percentage of pixels of the rendered outline covered by a drawing line (≤ 2 px).
 
-No se ejecutaron las pruebas E2E: el código de la aplicación es idéntico a la etiqueta. Se ejecutarán en la fase F.
+The E2E tests were not run: the application code is identical to the tag. They will be run in phase F.
 
-## 3b. Revisión de Codex (codex review --base main)
+## 3b. Codex review (codex review --base main)
 
-Codex (`codex-cli 0.174.0`, modelo `gpt-6.1-sol`, sandbox de solo lectura) devolvió **dos hallazgos P2**, ambos confirmados en el código y corregidos en B7:
+Codex (`codex-cli 0.174.0`, model `gpt-6.1-sol`, read-only sandbox) returned **two P2 findings**, both confirmed in the code and corrected in B7:
 
-| Hallazgo | Verificación | Corrección |
+| Finding | Verification | Correction |
 |---|---|---|
-| `robot-compare.ts` registraba los umbrales pero no los aplicaba: una regeneración fuera de tolerancia habría terminado con éxito | Confirmado: no había comprobación de salida | Cada umbral se evalúa (envolventes ≤ 0,1 mm, IoU ≥ 0,98, líneas ≥ 99 %, contorno ≥ 98 %, glTF con 0 errores y 0 avisos), se guarda en `checks` y `passed` de `comparison.json`, y el script termina con código 1 si alguno falla. Demostrado con una prueba negativa |
-| `determinism.ts` contaba `blender_bboxes.json` como idéntico sin regenerarlo (necesita Blender) | Confirmado: la cifra «27/27» del primer informe era inexacta (eran 26/26 más 1 sin regenerar) | Solo cuentan los recursos cuyo generador se ha ejecutado y cuyo archivo se ha reescrito; los demás se listan como no regenerados. Nueva opción `--with-blender`: 27/27 recursos geométricos regenerados idénticos |
+| `robot-compare.ts` recorded the thresholds but did not apply them: an out-of-tolerance regeneration would have ended successfully | Confirmed: there was no exit check | Each threshold is evaluated (envelopes ≤ 0.1 mm, IoU ≥ 0.98, lines ≥ 99%, outline ≥ 98%, glTF with 0 errors and 0 warnings), stored in `checks` and `passed` of `comparison.json`, and the script exits with code 1 if any of them fails. Demonstrated with a negative test |
+| `determinism.ts` counted `blender_bboxes.json` as identical without regenerating it (it needs Blender) | Confirmed: the figure "27/27" in the first report was inaccurate (it was 26/26 plus 1 not regenerated) | Only the resources whose generator has been run and whose file has been rewritten are counted; the others are listed as not regenerated. New option `--with-blender`: 27/27 geometric resources regenerated identical |
 
-Codex no señaló problemas en los planos, la geometría, las cotas ni los documentos. Confirmó que `typecheck` pasa y que el código del simulador no cambia.
+Codex did not flag problems in the drawings, the geometry, the dimensions or the documents. It confirmed that `typecheck` passes and that the simulator code does not change.
 
-**Archivos visuales regenerados que no se vuelven a versionar.** Al repetir las validaciones se regeneraron PDF, PNG, `.blend` y siluetas de Blender, de reproducibilidad visual. Esas copias no se suben para no añadir unos 4 MB de historial sin cambio de contenido; el manifiesto apunta a los archivos versionados (0 discrepancias de hash). Las comprobaciones con tolerancia (24/24 y escala impresa) se ejecutaron sobre las copias regeneradas. Los renders Cycles y `blender_bboxes.json` salieron idénticos byte a byte.
+**Regenerated visual files that are not versioned again.** When the validations were repeated, the PDF, PNG, `.blend` and Blender silhouette files, which have visual reproducibility, were regenerated. Those copies are not uploaded, so as not to add about 4 MB of history without any content change; the manifest points to the versioned files (0 hash discrepancies). The tolerance checks (24/24 and printed scale) were run on the regenerated copies. The Cycles renders and `blender_bboxes.json` came out byte-for-byte identical.
 
-## 3c. Revisión de Work sobre `6f84474` (B8)
+## 3c. Work's review of `6f84474` (B8)
 
-| Ajuste pedido | Hecho | Evidencia |
+| Adjustment requested | Done | Evidence |
 |---|---|---|
-| `robot-pdf-scale.ts` debe terminar con error si alguna fila tiene `ok: false`, con una regresión negativa que compruebe el código de salida | La comprobación termina con código 1 si una lámina está fuera de tolerancia, no tiene escala gráfica o su barra sigue más allá de la longitud nominal. Admite `--sheets` y `--out`. La regresión `tools/docs/validation/tests/pdf-scale.regression.ts` genera, con el estándar real, una lámina cuya barra mide un 10 % más de lo que declara, y exige código 1; con ROB-001 publicado exige código 0 | `validation/robot/pdf-scale-regression.json`: negativa → 1, positiva → 0, `passed: true` |
-| Validar los PDF publicados (ROB-001, ROB-002, ROB-005, ROB-009) y actualizar los hashes de entrada del manifiesto, comprobando entradas y salidas | `pdf-scale.json` se generó de nuevo sobre los PDF versionados (sin regenerarlos): 50,048 mm para 50 mm en las cuatro láminas. El nuevo `tools/docs/validation/manifest-check.ts` compara el SHA-256 de cada salida y de cada entrada con hash, y las referencias git | `133 salidas · 593 entradas con hash · 4 entradas por ref git · 0 discrepancias` (antes: 4 discrepancias, las entradas de `pdf-scale.json`) |
-| GLB por estado | Se mantienen los diez | — |
-| Formulación del determinismo | **«27/27 recursos geométricos regenerados idénticos»** (con `--with-blender`). Cubre solo la clase `geometric`: no se extiende a PDF, PNG, renders ni a los archivos de Blender `.blend` y siluetas, que son de reproducibilidad visual | `validation/determinism.json` |
+| `robot-pdf-scale.ts` must exit with an error if any row has `ok: false`, with a negative regression that checks the exit code | The check exits with code 1 if a sheet is out of tolerance, has no scale bar, or its bar continues beyond the nominal length. It accepts `--sheets` and `--out`. The regression `tools/docs/validation/tests/pdf-scale.regression.ts` generates, with the real standard, a sheet whose bar measures 10% more than it declares, and requires code 1; with the published ROB-001 it requires code 0 | `validation/robot/pdf-scale-regression.json`: negative → 1, positive → 0, `passed: true` |
+| Validate the published PDFs (ROB-001, ROB-002, ROB-005, ROB-009) and update the input hashes of the manifest, checking inputs and outputs | `pdf-scale.json` was generated again on the versioned PDFs (without regenerating them): 50.048 mm for 50 mm in the four sheets. The new `tools/docs/validation/manifest-check.ts` compares the SHA-256 of each output and of each hashed input, and the git references | `133 salidas · 593 entradas con hash · 4 entradas por ref git · 0 discrepancias` (before: 4 discrepancies, the inputs of `pdf-scale.json`) |
+| GLB per state | The ten are kept | — |
+| Wording of the determinism claim | **"27/27 geometric resources regenerated identical"** (with `--with-blender`). It covers only the `geometric` class: it does not extend to PDF, PNG, renders or the Blender files (`.blend` and silhouettes), which have visual reproducibility | `validation/determinism.json` |
 
-Decisión de Work para C: planos, fuentes, scripts y modelos compactos en Git mientras el conjunto quepa en el presupuesto orientativo de 25 MB. Los modelos pesados que lo superen irían a una release del repositorio privado, con versión, hashes y enlaces desde el manifiesto. Sin Git LFS y sin mover la etiqueta.
+Work's decision for C: drawings, sources, scripts and compact models in Git as long as the set fits within the indicative budget of 25 MB. Heavy models that exceed it would go to a release of the private repository, with version, hashes and links from the manifest. No Git LFS and no moving of the tag.
 
-## 4. Decisiones adoptadas (convenciones de la documentación, sin entradas en `DECISIONS.md`)
+## 4. Decisions adopted (documentation conventions, with no entries in `DECISIONS.md`)
 
-**Láminas:**
-- **Variantes de estado dibujadas:** el banderín y el arco de suelo se dibujan con trazo y doble punto (ISO 128) porque dependen del estado. Se dibujan enteros y no ocultan otras líneas.
-- **Vistas laterales:** se nombran por la posición del observador respecto al alzado (convención ISO). El robot mira hacia +Z.
-- **ROB-001:** la vista superior va fuera de su posición de proyección y se identifica con flecha de referencia B (ISO 128-30).
+**Sheets:**
+- **Drawn state variants:** the pennant and the floor arc are drawn with a dash–double-dot line (ISO 128) because they depend on the state. They are drawn whole and do not hide other lines.
+- **Side views:** they are named by the observer's position relative to the elevation (ISO convention). The robot faces +Z.
+- **ROB-001:** the top view is placed outside its projection position and is identified with reference arrow B (ISO 128-30).
 
-**Datos y modelos:**
-- **Nombres del robot provisional:** son los identificadores de variable de su código. En `8a91a40` solo `screen` tenía nombre; el resto se asigna en orden de creación y se comprueba el tipo de cada geometría.
-- **GLB por estado:** contienen solo las piezas visibles en ese estado, como en el simulador. La referencia geométrica completa es `companero_geometry.glb`.
+**Data and models:**
+- **Names of the provisional robot:** they are the variable identifiers of its code. In `8a91a40` only `screen` had a name; the rest are assigned in order of creation, and the type of each geometry is checked.
+- **GLB per state:** they contain only the parts visible in that state, as in the simulator. The complete geometric reference is `companero_geometry.glb`.
 
 **Blender:**
-- **Cycles en CPU** por defecto: el dispositivo Metal se quedó bloqueado en modo sin interfaz.
-- **Transformación de color** *Khronos PBR Neutral*.
-- **Despiece** elevado 0,55 m en Blender para que nada quede bajo el suelo de estudio. Es un desplazamiento ilustrativo y queda registrado.
+- **Cycles on CPU** by default: the Metal device hung in headless mode.
+- **Color transform** *Khronos PBR Neutral*.
+- **Exploded view** raised 0.55 m in Blender so that nothing ends up below the studio floor. It is an illustrative offset and it is recorded.
 
-## 5. Hallazgos
+## 5. Findings
 
-- **OBS-1 medido:**
-  - el hueco entre el mástil y la carcasa es de **24,4 a 32,8 mm**, no de 2 cm como decía el diagnóstico;
-  - la diferencia se debe a la esquina redondeada de la carcasa justo bajo el mástil.
-- **OBS-2 confirmado** en tres sitios:
-  - la geometría (z de −560 a −204 mm);
-  - los renders (`waiting`, espalda);
-  - la ficha de la propuesta B dentro de la propia aplicación, que también dice «delante del robot».
-- **Diferencias con las constantes de diseño:**
-  - el fondo efectivo es de 450 mm (la constante dice 420);
-  - la carcasa llega a 1220 mm (la constante dice 1240).
-  - Las dos cosas están documentadas en DIMENSIONS y OBSERVATIONS.
-- **Prototipo de la fase 0:** incluye un `sensorBand` que su propio código describe como marcador genérico, *«not a claim about the real robot»*. Consta así en CAPABILITIES y en ROB-010, y no se presenta como sensor.
+- **OBS-1 measured:**
+  - the gap between the mast and the shell is **24.4 to 32.8 mm**, not 2 cm as the diagnosis said;
+  - the difference is due to the rounded corner of the shell right below the mast.
+- **OBS-2 confirmed** in three places:
+  - the geometry (z from −560 to −204 mm);
+  - the renders (`waiting`, back);
+  - the proposal B card inside the application itself, which also says «delante del robot» ("in front of the robot").
+- **Differences from the design constants:**
+  - the effective depth is 450 mm (the constant says 420);
+  - the shell reaches 1220 mm (the constant says 1240).
+  - Both are documented in DIMENSIONS and OBSERVATIONS.
+- **Phase 0 prototype:** it includes a `sensorBand` that its own code describes as a generic marker, *«not a claim about the real robot»*. It is recorded as such in CAPABILITIES and in ROB-010, and it is not presented as a sensor.
 
-## 6. Limitaciones y riesgos
+## 6. Limitations and risks
 
-- **Almacenamiento:** A + B suman **15,1 MB**: GLB 5,3 MB, PNG 3,1 MB, PDF 2,3 MB, JPG 1,5 MB, SVG 1,4 MB, `.blend` 0,6 MB y JSON 0,4 MB. Quedan ≈ 10 MB del total orientativo para las fases C a F. La mayor partida son los 10 GLB por estado (unos 0,49 MB cada uno, porque cada uno repite la geometría). Opciones, para decidir en esta revisión:
-  - **(a)** mantenerlos;
-  - **(b)** conservar 5 representativos (idle, idle-oral, guiding, waiting, arrived), lo que ahorra unos 2,4 MB;
-  - **(c)** para la terminal de la fase C, decidir antes si su `.blend` y su GLB van al repositorio, a un *release* privado o a Git LFS. No configuraré nada de eso sin aprobación.
-- **Reproducibilidad visual:** los PDF, PNG, renders y GLB con texturas dependen de las fuentes del sistema, de la GPU y de Cycles. Se validan con tolerancias, no por igualdad binaria.
-- **Líneas ocultas:** el z-buffer por software trabaja a 0,5 mm por píxel. Quedan sin dibujar el 0,7 % del contorno en el alzado y el 0,5 % en la vista lateral: son píxeles de borde de piezas planas vistas de canto.
-- **Captura de la aplicación:** se hizo sobre una compilación de `src/` idéntico a la etiqueta, hecha desde esta rama. Su identificador de build sería el de la rama, pero esa vista no lo muestra.
-- **Carpeta de entrega movida:** `~/Projects/Airport-HRI-Lab-entrega/` está ahora en el Escritorio. El registro de worktree `ref-7976663` quedó marcado como *prunable*. No se ha tocado; se puede limpiar con `git worktree prune` cuando se decida.
+- **Storage:** A + B add up to **15.1 MB**: GLB 5.3 MB, PNG 3.1 MB, PDF 2.3 MB, JPG 1.5 MB, SVG 1.4 MB, `.blend` 0.6 MB and JSON 0.4 MB. About ≈ 10 MB of the indicative total remain for phases C to F. The largest item is the 10 GLB per state (about 0.49 MB each, because each one repeats the geometry). Options, to be decided in this review:
+  - **(a)** keep them;
+  - **(b)** keep 5 representative ones (idle, idle-oral, guiding, waiting, arrived), which saves about 2.4 MB;
+  - **(c)** for the phase C terminal, decide beforehand whether its `.blend` and its GLB go to the repository, to a private *release* or to Git LFS. I will not configure any of that without approval.
+- **Visual reproducibility:** the PDFs, PNGs, renders and textured GLBs depend on the system fonts, on the GPU and on Cycles. They are validated with tolerances, not by binary equality.
+- **Hidden lines:** the software z-buffer works at 0.5 mm per pixel. 0.7% of the outline in the elevation and 0.5% in the side view remain undrawn: they are edge pixels of flat parts seen edge-on.
+- **Application screenshot:** it was taken on a build of `src/` identical to the tag, made from this branch. Its build identifier would be that of the branch, but that view does not show it.
+- **Delivery folder moved:** `~/Projects/Airport-HRI-Lab-entrega/` is now on the Desktop. The worktree record `ref-7976663` was marked as *prunable*. It has not been touched; it can be cleaned up with `git worktree prune` when so decided.
 
-## 7. Preguntas para la revisión
+## 7. Questions for the review
 
-Resueltas por Work (§3c): se mantienen los diez GLB por estado; para C, los modelos pesados que superen el presupuesto irán a una release privada.
+Resolved by Work (§3c): the ten GLB per state are kept; for C, heavy models that exceed the budget will go to a private release.
 
-## 8. Siguiente fase
+## 8. Next phase
 
-**C — Terminal T4**, tras la revisión de B:
-- láminas T4-0xx;
-- rejillas de navegación implementadas: A/B sin mobiliario y facturación con mobiliario;
-- comparación dimensional contra v2 con mediciones propias;
-- tabla de dimensiones con su procedencia;
-- GLB y `.blend` de la escena según la decisión sobre almacenamiento;
-- cobertura de los 61 elementos de la escena.
+**C — T4 terminal**, after the review of B:
+- sheets T4-0xx;
+- implemented navigation grids: A/B without furniture and check-in with furniture;
+- dimensional comparison against v2 with our own measurements;
+- dimensions table with their provenance;
+- GLB and `.blend` of the scene according to the storage decision;
+- coverage of the 61 elements of the scene.

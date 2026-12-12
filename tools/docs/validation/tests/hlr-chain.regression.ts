@@ -43,10 +43,10 @@ const A: Pt = [0, 0], B: Pt = [1, 0], C: Pt = [1, 1], D: Pt = [0, 1], E: Pt = [0
 const res = 0.001, tol = 1e-6;
 // reversal = the chain runs A → B → A: the former algorithm must lose segments there; the controls must not change
 const synthetic: Array<{ name: string; segs: Pt[][]; reversal: boolean; simplifies?: boolean }> = [
-  { name: 'A→B, B→A y después B→C, C→D', segs: [[A, B], [B, A], [B, C], [C, D]], reversal: true },
-  { name: 'vuelta atrás en mitad de una cadena: E→D, D→A, A→B, B→A, A→D', segs: [[E, D], [D, A], [A, B], [B, A], [A, D]], reversal: true },
-  { name: 'control: el mismo cuadrado recorrido dos veces en el mismo sentido (sin vuelta atrás)', segs: [[A, B], [B, C], [C, D], [D, A], [A, B], [B, C], [C, D], [D, A]], reversal: false },
-  { name: 'control: tramo colineal hacia delante (se sigue simplificando a dos puntos)', segs: [[A, [0.5, 0]], [[0.5, 0], B]], reversal: false, simplifies: true },
+  { name: 'A→B, B→A and then B→C, C→D', segs: [[A, B], [B, A], [B, C], [C, D]], reversal: true },
+  { name: 'a turn back in the middle of a chain: E→D, D→A, A→B, B→A, A→D', segs: [[E, D], [D, A], [A, B], [B, A], [A, D]], reversal: true },
+  { name: 'control: the same square traversed twice in the same direction (no turn back)', segs: [[A, B], [B, C], [C, D], [D, A], [A, B], [B, C], [C, D], [D, A]], reversal: false },
+  { name: 'control: a collinear segment forward (still simplified to two points)', segs: [[A, [0.5, 0]], [[0.5, 0], B]], reversal: false, simplifies: true },
 ];
 const rows = synthetic.map((c) => {
   const before = chainBefore(c.segs, res), now = chain(c.segs, res);
@@ -55,14 +55,14 @@ const rows = synthetic.map((c) => {
 });
 // a real box seen from above with the hidden-line engine: its four top edges must be drawn
 const g = new THREE.BoxGeometry(14, 1.1, 36.5); g.translate(54, 0.55, 29.25);
-const r = hiddenLines([{ name: 'isla', mesh: new THREE.Mesh(g) }], { id: 'top', dir: [0, -1, 0], up: [0, 0, -1] }, { res: 0.05 });
+const r = hiddenLines([{ name: 'island', mesh: new THREE.Mesh(g) }], { id: 'top', dir: [0, -1, 0], up: [0, 0, -1] }, { res: 0.05 });
 const top: Pt[][] = [[[47, -11], [61, -11]], [[61, -11], [61, -47.5]], [[61, -47.5], [47, -47.5]], [[47, -47.5], [47, -11]]];
 const boxKept = top.filter((s) => covered(s, r.visible, 1e-6)).length;
-rows.push({ case: 'caja 14 × 1,1 × 36,5 m vista desde arriba (isla): cuatro aristas superiores', inputSegments: 4, keptBefore: NaN, keptNow: boxKept, pointsNow: r.visible.reduce((n, l) => n + l.length, 0), ok: boxKept === 4 });
+rows.push({ case: 'box 14 × 1.1 × 36.5 m seen from above (island): four top edges', inputSegments: 4, keptBefore: NaN, keptNow: boxKept, pointsNow: r.visible.reduce((n, l) => n + l.length, 0), ok: boxKept === 4 });
 const ok = rows.every((x) => x.ok);
 const OUT = 'docs/technical/validation/hlr-chain-regression.json';
-writeFileSync(abs(OUT), JSON.stringify({ test: 'El encadenado de polilíneas conserva las aristas de los recorridos A→B→A y todas las siguientes; el algoritmo anterior las perdía', rows, passed: ok }, null, 2) + '\n');
+writeFileSync(abs(OUT), JSON.stringify({ test: 'The polyline chaining keeps the edges of the A→B→A walks and all the following ones; the previous algorithm lost them', rows, passed: ok }, null, 2) + '\n');
 record(OUT, { format: 'json', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/validation/tests/hlr-chain.regression.ts', sources: ['tools/docs/lib/hlr.ts', 'tools/docs/validation/tests/hlr-chain.regression.ts'] });
-for (const x of rows) console.log(`${x.case}: ${x.keptNow}/${x.inputSegments} aristas conservadas${Number.isFinite(x.keptBefore) ? ` (antes ${x.keptBefore}/${x.inputSegments})` : ''} ${x.ok ? 'OK' : 'FALLA'}`);
-console.log(ok ? 'REGRESIÓN OK' : 'REGRESIÓN FALLA');
+for (const x of rows) console.log(`${x.case}: ${x.keptNow}/${x.inputSegments} edges kept${Number.isFinite(x.keptBefore) ? ` (before ${x.keptBefore}/${x.inputSegments})` : ''} ${x.ok ? 'OK' : 'FAIL'}`);
+console.log(ok ? 'REGRESSION OK' : 'REGRESSION FAILED');
 if (!ok) process.exitCode = 1;

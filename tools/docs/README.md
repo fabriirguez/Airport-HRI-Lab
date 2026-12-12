@@ -13,7 +13,7 @@ Scripts of the documentation branch (`docs/presentacion-ingenieria`). They **rea
 | `audit/verify-audit.ts` | Phase A: re-verifies every figure of the approved diagnosis |
 | `traceability/inventory.ts`, `traceability/build-coverage.ts`, `traceability/links.json` | Documentation coverage matrix; status is computed from existing files |
 | `sheet/sheet.ts`, `sheet/export.ts`, `sheet/template.ts` | A3 sheet standard (ISO 5457 / 7200 / 128-2), SVG → PDF/PNG, template TPL-000 |
-| `validation/pdf-scale.ts` | Printed-scale check of a PDF (rasterised with macOS `sips`) |
+| `validation/pdf-scale.ts` | Printed-scale check of a PDF (rasterized with macOS `sips`) |
 | `lib/hlr.ts` | Hidden-line removal (software z-buffer) for orthographic views of the real meshes |
 | `sheet/draw.ts` | View placement, ISO 129 dimensions, leaders, balloons, tables, embedded images |
 | `robot/models.ts`, `robot/extract.ts`, `robot/dimensions.ts`, `robot/common.ts` | Robot builders (current, 8a91a40 via `git archive`, phase-0 proto), geometry/state extraction, dimensions from geometry |
@@ -22,7 +22,7 @@ Scripts of the documentation branch (`docs/presentacion-ingenieria`). They **rea
 | `robot/blender.ts`, `blender/build_robot_blend.py` | Blender 5.3.1 (external): .blend, bounding boxes, silhouettes, Cycles renders |
 | `diagrams/render-mermaid.ts` | Mermaid → SVG with the docs page (mermaid is a tools/docs devDependency) |
 | `t4/browser.ts`, `web/terminal.html`, `web/terminal.tsx`, `web/vite.config.ts` | C: mounts the real `<Terminal>` in Chrome; inventories, geometry/textured GLBs, passenger avatar, WebGL renders, plan silhouettes, app captures |
-| `t4/scene.ts`, `t4/data.ts`, `t4/common.ts`, `t4/sheets.ts`, `t4/docs-md.ts` | C: GLB → world meshes; destinations, grids and A* routes with the simulator's code, T-12 own measurements in metres; sheets T4-001…011; generated Markdown |
+| `t4/scene.ts`, `t4/data.ts`, `t4/common.ts`, `t4/sheets.ts`, `t4/docs-md.ts` | C: GLB → world meshes; destinations, grids and A* routes with the simulator's code, T-12 own measurements in meters; sheets T4-001…011; generated Markdown |
 | `t4/blender.ts`, `blender/build_t4_blend.py`, `t4/release.ts` | C: Blender (.blend, boxes, silhouettes, Cycles); heavy models recorded and published as private release assets |
 | `lib/raster.ts` | PNG masks via `sips` (temporary BMPs removed), IoU |
 | `validation/glb.ts`, `validation/robot-compare.ts`, `validation/t4-compare.ts`, `validation/robot-pdf-scale.ts`, `validation/determinism.ts`, `validation/manifest-check.ts` | glTF validation, simulator/drawing/Blender correspondence (robot, T4), printed scale of every scale bar, byte-identical regeneration, manifest hashes |
@@ -31,7 +31,9 @@ Scripts of the documentation branch (`docs/presentacion-ingenieria`). They **rea
 | `apps/captures.ts` | D: interface captures of the final build (reused media-pack images + new Playwright captures of the 7976663 dist) |
 | `diagrams/explore-mission.ts`, `diagrams/verify-architecture.ts`, `diagrams/embed-architecture.ts`, `validation/tests/architecture-diagrams.regression.ts` | D: runs the real MissionSim (seeded, panel buttons / API) to observe every transition; verifies the ARQ diagrams and ARCHITECTURE.md against the code; embeds the diagrams; negative regression |
 | `lib/before.ts` | D6: runs a tool as it was at an earlier commit (default 8b4ef35) on the same inputs, so a regression can show that a defect used to pass |
-| `audit/floorplan-previews.ts` | D: committed PNG previews of `docs/floorplans/` compared with their SVG rasterised in Chrome |
+| `audit/floorplan-previews.ts` | D: committed PNG previews of `docs/floorplans/` compared with their SVG rasterized in Chrome. E: `--write <png> …` rewrites the named previews from their SVG and records them |
+| `i18n/preserve-es.ts`, `i18n/check-translation.ts`, `i18n/remap-anchors.ts`, `i18n/retext-json.ts`, `i18n/TRANSLATION_BRIEF.md`, `i18n/CODE_TRANSLATION_BRIEF.md` | E (D-035): Spanish originals kept in `docs/history/es/`; mechanical check of each translation against its original; anchors of translated headings remapped; descriptive fields of three JSON outputs of the browser generators rewritten in English; the briefs given for the translation |
+| `readme/facts.ts`, `readme/identity.ts`, `readme/check-readme.ts`, `readme/preview.ts` | E: figures of the READMEs computed from the evidence; mark, logos, badges and palette; checks of both READMEs (correspondence, figures, images, links, sizes, duplicates); rendering through the GitHub Markdown API in light/dark and desktop/mobile |
 
 Isolated dependencies: `tools/docs/package.json` (`npm install` inside `tools/docs`). Scratch and historical sources go to
 `tools/docs/.cache/` (ignored).

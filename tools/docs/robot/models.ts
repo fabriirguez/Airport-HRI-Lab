@@ -52,10 +52,10 @@ export async function buildModel(id: ModelId): Promise<{ group: THREE.Group; rob
 const commitDate = (c: string) => git('show', '-s', '--format=%cs', c);
 export function modelInfo(id: ModelId): ModelInfo {
   switch (id) {
-    case 'companero': return { id, name: 'Concepto B «Compañero» (versión definitiva)', commit: '7976663', date: commitDate('7976663'), files: ['src/scene/robot/concepts/conceptB.ts', 'src/scene/robot/concepts/common.ts'], decisions: ['D-024', 'D-025', 'D-032', 'D-033', 'D-034'], role: 'Robot del simulador final' };
-    case 'faro': return { id, name: 'Concepto A «Faro»', commit: '7976663', date: commitDate('ee31169'), files: ['src/scene/robot/concepts/conceptA.ts'], decisions: ['D-024'], role: 'Propuesta de diseño no elegida (registro)' };
-    case 'provisional': return { id, name: 'Robot provisional (arquetipo)', commit: '8a91a40', date: commitDate(PROVISIONAL_COMMIT), files: ['src/scene/robot/buildRobot.ts @ 8a91a40', 'src/data/robot/robot-params.json @ 8a91a40'], decisions: ['D-005', 'D-011', 'D-018'], role: 'Robot de la referencia académica (casos C01–C10 de la memoria)' };
-    case 'proto': return { id, name: 'Prototipo de la fase 0 (arquetipo paramétrico)', commit: '831048e', date: commitDate('831048e'), files: ['tools/robot-proto/robot-geometry.mjs', 'tools/robot-proto/robot-params.json'], decisions: ['D-005', 'D-011'], role: 'Estudio inicial de forma; exportado a GLB en Node' };
+    case 'companero': return { id, name: 'Concept B «Compañero» (final version)', commit: '7976663', date: commitDate('7976663'), files: ['src/scene/robot/concepts/conceptB.ts', 'src/scene/robot/concepts/common.ts'], decisions: ['D-024', 'D-025', 'D-032', 'D-033', 'D-034'], role: 'Robot of the final simulator' };
+    case 'faro': return { id, name: 'Concept A «Faro»', commit: '7976663', date: commitDate('ee31169'), files: ['src/scene/robot/concepts/conceptA.ts'], decisions: ['D-024'], role: 'Design proposal not chosen (record)' };
+    case 'provisional': return { id, name: 'Provisional robot (archetype)', commit: '8a91a40', date: commitDate(PROVISIONAL_COMMIT), files: ['src/scene/robot/buildRobot.ts @ 8a91a40', 'src/data/robot/robot-params.json @ 8a91a40'], decisions: ['D-005', 'D-011', 'D-018'], role: 'Robot of the academic reference (cases C01–C10 of the academic report)' };
+    case 'proto': return { id, name: 'Phase 0 prototype (parametric archetype)', commit: '831048e', date: commitDate('831048e'), files: ['tools/robot-proto/robot-geometry.mjs', 'tools/robot-proto/robot-params.json'], decisions: ['D-005', 'D-011'], role: 'Initial form study; exported to GLB in Node' };
   }
 }
 export const MODEL_IDS: ModelId[] = ['proto', 'provisional', 'faro', 'companero'];

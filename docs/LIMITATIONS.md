@@ -1,36 +1,36 @@
-# Limitaciones y pendientes al cierre (bloque 10, 2026-12-11)
+# Limitations and pending items at closure (block 10, 2026-12-11)
 
-Lista única. Cada punto dice qué falta, por qué y dónde está documentado. Las referencias a bloques remiten a `docs/phases/`.
+Single list. Each item states what is missing, why, and where it is documented. References to blocks point to `docs/phases/`.
 
-## Pendientes de personas
-| Pendiente | Quién | Dónde |
+## Pending items for people
+| Pending item | Who | Where |
 |---|---|---|
-| Comprobación manual con VoiceOver de los paneles y avisos (tarea, selección, confirmación, espera, recuperación, éxito; especialmente el anuncio de «Reanudar») | Fabricio, antes de la defensa | Protocolo de unos 10 minutos en `PHASE_2_BLOCK8_REPORT.md` §4.2 |
+| Manual check with VoiceOver of the panels and notices (task, selection, confirmation, waiting, recovery, success; especially the announcement of «Reanudar» ("Resume")) | Fabricio, before the defense | Protocol of about 10 minutes in `PHASE_2_BLOCK8_REPORT.md` §4.2 |
 
-## Alcance no construido (acordado o pospuesto)
-- **Funciones específicas para parejas** (C08, F2-6: campo `controller`, hoja de pareja) y **afluencia con figurantes** (F2-7): no se construyeron. El co-descubrimiento sigue siendo posible con dos personas, un controlador identificado por el moderador y registro externo de la conversación.
-- **Condición de modalidad para el pensamiento en voz alta** (C07, F2-5): no existe la condición táctil/clic con voz de mando desactivada; solo pantalla (por defecto) y, en C09, petición oral con respuesta escrita. Tampoco idioma como condición.
-- **Notas del moderador con marca temporal y salto a una marca** (F2-4): el moderador tiene ayuda, abandono, reinicio y exportación.
-- **Patrulla y supervisión** (Fase 4): pospuestas por el maestro.
-- **Instrucciones de moderador y operador como documento propio** (F5-2): el README y las vistas llevan las instrucciones, pero no hay un manual separado.
+## Scope not built (agreed or postponed)
+- **Specific functions for pairs** (C08, F2-6: `controller` field, pair sheet) and **crowding with extras** (F2-7): they were not built. Co-discovery remains possible with two people, a controller identified by the moderator and external recording of the conversation.
+- **Modality condition for think-aloud** (C07, F2-5): the touch/click condition with voice command disabled does not exist; there is only the screen (by default) and, in C09, an oral request with a written response. Nor is language a condition.
+- **Moderator notes with timestamps and jump to a mark** (F2-4): the moderator has help, abandonment, restart and export.
+- **Patrol and supervision** (Phase 4): postponed by the Maestro.
+- **Moderator and operator instructions as a standalone document** (F5-2): the README and the views carry the instructions, but there is no separate manual.
 
-## Límites del simulador
-- **Voz:** no hay audio, grabación ni reconocimiento. En C09 la voz la escucha y simula el operador; las transcripciones son suyas y las marcas de turno son manuales, no tiempos de habla.
-- **Latencias de C09:** la de decisión y la de presentación se miden en reloj real desde la marca manual del fin del turno. La confirmación de presentación la da el panel HTML del pasajero; no se mide la pantalla 3D del robot ni se demuestra que el participante haya leído la respuesta.
-- **Reproductor:** no vuelve a simular. Entre muestras de pose (200 ms) interpola en línea recta; la ruta planificada, el temporizador de espera de 3 s, la cámara del participante y las pulsaciones no están en el archivo y no se reconstruyen; la distancia restante se estima en línea recta. **Textos:** solo son los que vio el participante en archivos de las versiones `0.3.0-b8` y `0.4.0-b9`; con archivos anteriores (incluida la referencia `8a91a40`, que comparte plano pero tiene otra interfaz) el reproductor lo advierte y muestra los textos actuales, que no son evidencia histórica. **Archivos sin `poses[].attempt`** (anteriores al bloque 6): el intento de cada pose se reconstruye desde los reinicios; la muestra tomada en el instante de un reinicio no se usa. La configuración del archivo (escenario, facturación, guion C09) se comprueba por hash: una configuración distinta con el mismo identificador se rechaza; un archivo sin hashes (anterior al bloque 6) se carga declarando que no se ha podido verificar.
-- **Reinicio y poses:** el archivo muestrea las poses cada 200 ms y no en el instante del reinicio; el reproductor coloca robot y pasajero en la salida: exacto en el instante del reinicio y solo «mantenido» hasta la primera muestra del intento nuevo, porque el participante puede haber empezado a moverse.
-- **Movimiento antes de «Empezar»:** desde `0.3.0-b8` el pasajero no se mueve hasta pulsar «Empezar». En la referencia académica `8a91a40` y hasta `0.2.3-rehearsal.1` podía caminar detrás de la tarjeta, así que el intento podía empezar desde otra posición.
-- **Seguimiento adaptativo y colisiones:** supuestos configurables (6 m / 2 s, 3 m / 1 s, huellas de 0,275 m y 0,25 m), no especificaciones del robot real.
-- **Ensayo de rendimiento:** mide el coste de las condiciones, no el ciclo de espera; su seguidor no se queda atrás.
-- **Accesibilidad:** revisión acotada a criterios declarados; no se afirma conformidad con WCAG 2.2. La tarea de orientación en 3D no es accesible sin visión.
-- **Acabado visual:** procedural y estimado (D-018, D-029, D-034). La T4 se reconoce por su gramática (pilares en Y, cubierta ondulada de bambú, fachada acristalada), no por una reconstrucción medida. Las fotografías de prensa del robot de Incheon solo orientaron el acabado general; la forma del robot es propia (D-024).
-- **Pantallas 3D del robot:** su información llega a lectores de pantalla solo a través del panel HTML.
+## Limits of the simulator
+- **Voice:** there is no audio, recording or recognition. In C09 the operator listens to and simulates the voice; the transcriptions are the operator's and the turn marks are manual, not speech times.
+- **C09 latencies:** the decision latency and the presentation latency are measured in wall-clock time from the manual end-of-turn mark. The presentation confirmation is given by the passenger's HTML panel; the robot's 3D screen is not measured, and there is no proof that the participant read the response.
+- **Player:** it does not re-simulate. Between pose samples (200 ms) it interpolates in a straight line; the planned route, the 3 s wait timer, the participant's camera and the key presses are not in the file and are not reconstructed; the remaining distance is estimated in a straight line. **Texts:** only in files from versions `0.3.0-b8` and `0.4.0-b9` are they the ones the participant saw; with earlier files (including the reference `8a91a40`, which shares the floor plan but has a different interface) the player warns about it and shows the current texts, which are not historical evidence. **Files without `poses[].attempt`** (prior to block 6): the attempt of each pose is reconstructed from the restarts; the sample taken at the instant of a restart is not used. The file's configuration (scenario, check-in, C09 script) is checked by hash: a different configuration with the same identifier is rejected; a file without hashes (prior to block 6) is loaded with a statement that it could not be verified.
+- **Restart and poses:** the file samples poses every 200 ms and not at the instant of the restart; the player places the robot and the passenger at the start point: exact at the instant of the restart and only "held" until the first sample of the new attempt, because the participant may have started to move.
+- **Movement before «Empezar» ("Start"):** since `0.3.0-b8` the passenger does not move until «Empezar» is pressed. In the academic reference `8a91a40` and up to `0.2.3-rehearsal.1` the passenger could walk behind the card, so the attempt could start from another position.
+- **Adaptive following and collisions:** configurable assumptions (6 m / 2 s, 3 m / 1 s, footprints of 0.275 m and 0.25 m), not specifications of the real robot.
+- **Performance trial:** it measures the cost of the conditions, not the waiting cycle; its follower does not fall behind.
+- **Accessibility:** review limited to declared criteria; no conformance with WCAG 2.2 is claimed. The 3D orientation task is not accessible without vision.
+- **Visual finish:** procedural and estimated (D-018, D-029, D-034). T4 is recognized by its grammar (Y-shaped pillars, undulating bamboo roof, glazed facade), not by a measured reconstruction. The press photographs of the Incheon robot only guided the general finish; the robot's form is our own (D-024).
+- **Robot 3D screens:** their information reaches screen readers only through the HTML panel.
 
-## Datos
-- Las sesiones de pruebas automáticas llevan `meta.automatedTest = true` y participante `PRUEBA-AUTOMATICA`: no son datos de participantes.
-- Los archivos anteriores a cada bloque no registran los campos nuevos; los CSV los dan como `unknown` (documentado en `docs/DATA_DICTIONARY.md` §3).
-- `meta.appVersion` es una etiqueta; el código se identifica por `meta.build.commit` y la configuración por `meta.config`.
+## Data
+- Automated test sessions carry `meta.automatedTest = true` and participant `PRUEBA-AUTOMATICA`: they are not participant data.
+- Files prior to each block do not record the new fields; the CSV files give them as `unknown` (documented in `docs/DATA_DICTIONARY.md` §3).
+- `meta.appVersion` is a label; the code is identified by `meta.build.commit` and the configuration by `meta.config`.
 
-## Entorno de pruebas
-- Las baterías E2E completas han fallado por tiempo cuando el equipo estaba muy cargado o se suspendió a mitad; la causa no se ha aislado. Los resultados reportados son los de ejecuciones completas identificadas por commit; las repeticiones aisladas se anotan como tales.
-- El ensayo de rendimiento exige corriente y `caffeinate`.
+## Test environment
+- The complete E2E suites have failed on timeouts when the machine was heavily loaded or went to sleep midway; the cause has not been isolated. The results reported are those of complete runs identified by commit; isolated reruns are noted as such.
+- The performance trial requires mains power and `caffeinate`.

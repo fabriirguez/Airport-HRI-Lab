@@ -12,17 +12,17 @@ for (const e of entries()) {
   outputs++;
   // release assets live outside Git (gitignored staging folder): verified when downloaded, reported when not
   if (e.release) { released++; if (!existsSync(abs(e.path))) { notDownloaded++; continue; } }
-  if (!existsSync(abs(e.path))) problems.push(`SALIDA ausente: ${e.path}`);
-  else if (sha256File(e.path) !== e.sha256) problems.push(`SALIDA distinta: ${e.path}`);
+  if (!existsSync(abs(e.path))) problems.push(`OUTPUT absent: ${e.path}`);
+  else if (sha256File(e.path) !== e.sha256) problems.push(`OUTPUT different: ${e.path}`);
   for (const s of e.sources) {
-    if (s.ref) { refs++; try { git('cat-file', '-e', `${s.ref}:${s.path}`); } catch { problems.push(`ENTRADA (ref) inexistente: ${s.ref}:${s.path} ← ${e.path}`); } continue; }
+    if (s.ref) { refs++; try { git('cat-file', '-e', `${s.ref}:${s.path}`); } catch { problems.push(`INPUT (ref) does not exist: ${s.ref}:${s.path} ← ${e.path}`); } continue; }
     if (!s.sha256) continue;
     if (s.path.startsWith(RELEASE_DIR) && !existsSync(abs(s.path))) { notDownloaded++; continue; }
     inputs++;
-    if (!existsSync(abs(s.path))) problems.push(`ENTRADA ausente: ${s.path} ← ${e.path}`);
-    else if (sha256File(s.path) !== s.sha256) problems.push(`ENTRADA distinta: ${s.path} ← ${e.path}`);
+    if (!existsSync(abs(s.path))) problems.push(`INPUT absent: ${s.path} ← ${e.path}`);
+    else if (sha256File(s.path) !== s.sha256) problems.push(`INPUT different: ${s.path} ← ${e.path}`);
   }
 }
 for (const p of problems) console.log(p);
-console.log(`${outputs} salidas (${released} en release privada, ${notDownloaded} sin descargar) · ${inputs} entradas con hash · ${refs} entradas por ref git · ${problems.length} discrepancias`);
+console.log(`${outputs} outputs (${released} in the private release, ${notDownloaded} not downloaded) · ${inputs} inputs with a hash · ${refs} inputs by git ref · ${problems.length} discrepancies`);
 if (problems.length) process.exitCode = 1;

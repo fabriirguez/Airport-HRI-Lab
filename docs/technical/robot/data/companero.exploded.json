@@ -1,5 +1,5 @@
 {
-  "note": "Desplazamientos ILUSTRATIVOS del despiece (m, ejes three.js). Las posiciones reales son las de companero.geometry.json; aquí solo se separan las piezas para verlas.",
+  "note": "ILLUSTRATIVE offsets of the exploded view (m, three.js axes). The real positions are those in companero.geometry.json; here the parts are only separated to make them visible.",
   "offsets": {
     "plinth": [
       0,

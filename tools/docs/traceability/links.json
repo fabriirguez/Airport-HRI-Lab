@@ -76,7 +76,7 @@
       "docs/technical/robot/COMPONENTS.md",
       "docs/technical/validation/robot/comparison.json"
     ],
-    "limitation": "Informativa; lo pulsable es el panel HTML."
+    "limitation": "Informative; what is pressed is the HTML panel."
   },
   "ROB-B.helpGrip": {
     "sheets": [
@@ -93,7 +93,7 @@
       "docs/technical/robot/COMPONENTS.md",
       "docs/technical/validation/robot/comparison.json"
     ],
-    "limitation": "Rótulo luminoso sin función física."
+    "limitation": "Illuminated label without a physical function."
   },
   "ROB-B.helpLabel": {
     "sheets": [
@@ -143,7 +143,7 @@
       "docs/technical/validation/robot/comparison.json",
       "docs/technical/robot/OBSERVATIONS.md"
     ],
-    "limitation": "OBS-1: no toca la carcasa (hueco 24,4–32,8 mm)."
+    "limitation": "OBS-1: it does not touch the shell (gap 24.4–32.8 mm)."
   },
   "ROB-B.flagBack": {
     "sheets": [
@@ -160,7 +160,7 @@
       "docs/technical/robot/COMPONENTS.md",
       "docs/technical/validation/robot/comparison.json"
     ],
-    "limitation": "Visible solo en guiado, parada, espera y llegada."
+    "limitation": "Visible only while guiding, stopped, waiting and on arrival."
   },
   "ROB-B.flagFront": {
     "sheets": [
@@ -178,7 +178,7 @@
       "docs/technical/robot/COMPONENTS.md",
       "docs/technical/validation/robot/comparison.json"
     ],
-    "limitation": "Visible solo en guiado, parada, espera y llegada."
+    "limitation": "Visible only while guiding, stopped, waiting and on arrival."
   },
   "ROB-B.arrivalArc": {
     "sheets": [
@@ -197,7 +197,7 @@
       "docs/technical/validation/robot/comparison.json",
       "docs/technical/robot/OBSERVATIONS.md"
     ],
-    "limitation": "OBS-2: queda detrás del robot. Solo visible en espera y llegada."
+    "limitation": "OBS-2: it lies behind the robot. Visible only while waiting and on arrival."
   },
   "ROB-B.panel": {
     "sheets": [
@@ -211,7 +211,7 @@
     "evidence": [
       "docs/technical/robot/COMPONENTS.md"
     ],
-    "limitation": "OBS-3: vertical; el comentario del código dice «slightly tilted»."
+    "limitation": "OBS-3: vertical; the code comment says «slightly tilted»."
   },
   "ROB-B.flag": {
     "sheets": [
@@ -237,7 +237,7 @@
     "evidence": [
       "docs/technical/robot/README.md"
     ],
-    "limitation": "Transformación de colocación en la escena (rumbo del plano → rotación Y), no es geometría."
+    "limitation": "Placement transform in the scene (heading on the floor plan → Y rotation), not geometry."
   },
   "ROB-B.estado.idle": {
     "sheets": [
@@ -367,7 +367,7 @@
     "evidence": [
       "docs/technical/robot/textures/index.json"
     ],
-    "limitation": "Rasterizadas con fuentes del sistema: reproducibilidad visual."
+    "limitation": "Rasterized with system fonts: visual reproducibility."
   },
   "T4.BAND-1": {
     "sheets": [
@@ -458,7 +458,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/DIMENSIONS.md"
     ],
-    "limitation": "Los brazos salen del sector (T4-OBS-1)"
+    "limitation": "The arms go beyond the sector (T4-OBS-1)"
   },
   "T4.PY-2": {
     "sheets": [
@@ -519,7 +519,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/DIMENSIONS.md"
     ],
-    "limitation": "Los brazos salen del sector (T4-OBS-1)"
+    "limitation": "The arms go beyond the sector (T4-OBS-1)"
   },
   "T4.CK-A": {
     "sheets": [
@@ -533,7 +533,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/NAVIGATION.md"
     ],
-    "limitation": "Solo en A/B: en facturación el marcador se sustituye por la señalización de bloque"
+    "limitation": "A/B only: in check-in the marker is replaced by the block signage"
   },
   "T4.CK-B": {
     "sheets": [
@@ -547,7 +547,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/NAVIGATION.md"
     ],
-    "limitation": "Solo en A/B: en facturación el marcador se sustituye por la señalización de bloque"
+    "limitation": "A/B only: in check-in the marker is replaced by the block signage"
   },
   "T4.CK-C": {
     "sheets": [
@@ -560,7 +560,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/NAVIGATION.md"
     ],
-    "limitation": "Solo en A/B: en facturación el marcador se sustituye por la señalización de bloque; CK-C existe pero no es destino seleccionable (M-14)"
+    "limitation": "A/B only: in check-in the marker is replaced by the block signage; CK-C exists but is not a selectable destination (M-14)"
   },
   "T4.SECTOR": {
     "sheets": [
@@ -576,7 +576,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/DIMENSIONS.md"
     ],
-    "limitation": "El suelo cubre el rectángulo 144 × 80 m, no solo el polígono del sector"
+    "limitation": "The floor covers the 144 × 80 m rectangle, not only the polygon of the sector"
   },
   "T4.S-1": {
     "sheets": [
@@ -592,7 +592,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/OBSERVATIONS.md"
     ],
-    "limitation": "Altura constante por paño (T4-OBS-2)"
+    "limitation": "Constant height per pane (T4-OBS-2)"
   },
   "T4.S-2": {
     "sheets": [
@@ -608,7 +608,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/OBSERVATIONS.md"
     ],
-    "limitation": "Altura constante por paño (T4-OBS-2)"
+    "limitation": "Constant height per pane (T4-OBS-2)"
   },
   "T4.S-3": {
     "sheets": [
@@ -624,7 +624,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/OBSERVATIONS.md"
     ],
-    "limitation": "Altura constante por paño (T4-OBS-2)"
+    "limitation": "Constant height per pane (T4-OBS-2)"
   },
   "T4.S-4": {
     "sheets": [
@@ -640,7 +640,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/OBSERVATIONS.md"
     ],
-    "limitation": "Altura constante por paño (T4-OBS-2)"
+    "limitation": "Constant height per pane (T4-OBS-2)"
   },
   "T4.S-5": {
     "sheets": [
@@ -656,7 +656,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/OBSERVATIONS.md"
     ],
-    "limitation": "Altura constante por paño (T4-OBS-2)"
+    "limitation": "Constant height per pane (T4-OBS-2)"
   },
   "T4.I1": {
     "sheets": [
@@ -747,7 +747,7 @@
       "docs/technical/t4/data/scene-ab.inventory.json",
       "docs/technical/t4/data/t12-schematic.json"
     ],
-    "limitation": "Solo un rótulo colgado de referencia; el control está fuera del sector"
+    "limitation": "Only a hanging reference sign; the control is outside the sector"
   },
   "T4.START-1": {
     "sheets": [
@@ -761,7 +761,7 @@
       "docs/technical/t4/data/navigation.json",
       "docs/technical/t4/NAVIGATION.md"
     ],
-    "limitation": "Punto de inicio sin malla"
+    "limitation": "Start point without a mesh"
   },
   "T4.WZ-CK-A": {
     "sheets": [
@@ -819,7 +819,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/DIMENSIONS.md"
     ],
-    "limitation": "Tabique de corte del sector modelado, no un muro real"
+    "limitation": "Partition at the cut of the modeled sector, not a real wall"
   },
   "T4.W-NORTH": {
     "sheets": [
@@ -850,7 +850,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/DIMENSIONS.md"
     ],
-    "limitation": "Tabique de corte del sector modelado, no un muro real"
+    "limitation": "Partition at the cut of the modeled sector, not a real wall"
   },
   "CK.desks.R2-west": {
     "sheets": [
@@ -863,7 +863,7 @@
       "docs/technical/t4/data/scene-facturacion.inventory.json",
       "docs/technical/t4/DIMENSIONS.md"
     ],
-    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
   },
   "CK.desks.R2-east": {
     "sheets": [
@@ -876,7 +876,7 @@
       "docs/technical/t4/data/scene-facturacion.inventory.json",
       "docs/technical/t4/DIMENSIONS.md"
     ],
-    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
   },
   "CK.desks.R3-west": {
     "sheets": [
@@ -891,7 +891,7 @@
       "docs/technical/t4/data/scene-facturacion.inventory.json",
       "docs/technical/t4/DIMENSIONS.md"
     ],
-    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
   },
   "CK.desks.R3-east": {
     "sheets": [
@@ -904,7 +904,7 @@
       "docs/technical/t4/data/scene-facturacion.inventory.json",
       "docs/technical/t4/DIMENSIONS.md"
     ],
-    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
   },
   "CK.desks.R4-west": {
     "sheets": [
@@ -917,7 +917,7 @@
       "docs/technical/t4/data/scene-facturacion.inventory.json",
       "docs/technical/t4/DIMENSIONS.md"
     ],
-    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
   },
   "CK.desks.R4-east": {
     "sheets": [
@@ -930,7 +930,7 @@
       "docs/technical/t4/data/scene-facturacion.inventory.json",
       "docs/technical/t4/DIMENSIONS.md"
     ],
-    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
   },
   "CK.desks.R5-west": {
     "sheets": [
@@ -943,7 +943,7 @@
       "docs/technical/t4/data/scene-facturacion.inventory.json",
       "docs/technical/t4/DIMENSIONS.md"
     ],
-    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
   },
   "CK.desks.R5-east": {
     "sheets": [
@@ -956,7 +956,7 @@
       "docs/technical/t4/data/scene-facturacion.inventory.json",
       "docs/technical/t4/DIMENSIONS.md"
     ],
-    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
   },
   "CK.block.CK-A": {
     "sheets": [
@@ -971,7 +971,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/OBSERVATIONS.md"
     ],
-    "limitation": "El rótulo se ve en blanco (T4-OBS-3)"
+    "limitation": "The sign appears blank (T4-OBS-3)"
   },
   "CK.block.CK-B": {
     "sheets": [
@@ -985,7 +985,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/OBSERVATIONS.md"
     ],
-    "limitation": "El rótulo se ve en blanco (T4-OBS-3)"
+    "limitation": "The sign appears blank (T4-OBS-3)"
   },
   "CK.board": {
     "sheets": [
@@ -999,7 +999,7 @@
       "docs/technical/t4/data/scene-facturacion.inventory.json",
       "docs/technical/t4/DIMENSIONS.md"
     ],
-    "limitation": "Contenido del panel solo en el GLB texturizado (release) y en la captura de la aplicación"
+    "limitation": "Content of the board only in the textured GLB (release) and in the application screenshot"
   },
   "CK.kiosks": {
     "sheets": [
@@ -1027,7 +1027,7 @@
     "evidence": [
       "docs/technical/validation/t4/comparison.json"
     ],
-    "limitation": "Textura de losas solo en el GLB texturizado (release)"
+    "limitation": "Tile texture only in the textured GLB (release)"
   },
   "T4.scene.roof": {
     "sheets": [
@@ -1042,7 +1042,7 @@
     "evidence": [
       "docs/technical/t4/DIMENSIONS.md"
     ],
-    "limitation": "Superficie procedural que solo varía con x (D-029)"
+    "limitation": "Procedural surface that varies only with x (D-029)"
   },
   "T4.scene.skylights": {
     "sheets": [
@@ -1162,7 +1162,7 @@
       "docs/technical/validation/t4/comparison.json",
       "docs/technical/t4/OBSERVATIONS.md"
     ],
-    "limitation": "Translúcido en el simulador; se dibuja como superficie (T4-OBS-2)"
+    "limitation": "Translucent in the simulator; drawn as a surface (T4-OBS-2)"
   },
   "T4.scene.wall": {
     "sheets": [
@@ -1221,7 +1221,7 @@
       "docs/technical/t4/data/scene-ab.inventory.json",
       "docs/technical/t4/README.md"
     ],
-    "limitation": "Las luces hemisférica y ambiental no existen en glTF; en Cycles se usan soles con la misma dirección"
+    "limitation": "Hemispheric and ambient lights do not exist in glTF; Cycles uses suns with the same direction"
   },
   "PAX.avatar": {
     "sheets": [
@@ -1233,11 +1233,11 @@
     "evidence": [
       "docs/technical/t4/OBSERVATIONS.md"
     ],
-    "limitation": "La cápsula empieza a 0,08 m del suelo (T4-OBS-4)"
+    "limitation": "The capsule starts 0.08 m above the floor (T4-OBS-4)"
   },
   "UI.kiosk": {
     "sheets": [
-      "docs/technical/interfaces/README.md#uikiosk--pantalla-del-robot-panel-html"
+      "docs/technical/interfaces/README.md#uikiosk--robot-screen-html-panel"
     ],
     "evidence": [
       "docs/technical/interfaces/captures/ui_kiosk_welcome.jpg",
@@ -1247,11 +1247,11 @@
     "notApplicable": [
       "models"
     ],
-    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
   },
   "UI.taskCard": {
     "sheets": [
-      "docs/technical/interfaces/README.md#uitaskcard--tarjeta-de-tarea"
+      "docs/technical/interfaces/README.md#uitaskcard--task-card"
     ],
     "evidence": [
       "docs/technical/interfaces/captures/ui_taskcard_ab.jpg",
@@ -1261,11 +1261,11 @@
     "notApplicable": [
       "models"
     ],
-    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
   },
   "UI.disclaimer": {
     "sheets": [
-      "docs/technical/interfaces/README.md#uidisclaimer--franja-de-aviso"
+      "docs/technical/interfaces/README.md#uidisclaimer--notice-strip"
     ],
     "evidence": [
       "docs/technical/interfaces/captures/ui_taskcard_ab.jpg",
@@ -1274,11 +1274,11 @@
     "notApplicable": [
       "models"
     ],
-    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
   },
   "UI.controls": {
     "sheets": [
-      "docs/technical/interfaces/README.md#uicontrols--controles-del-pasajero"
+      "docs/technical/interfaces/README.md#uicontrols--passenger-controls"
     ],
     "evidence": [
       "docs/technical/interfaces/captures/ui_controls_board_overlay.jpg",
@@ -1288,11 +1288,11 @@
     "notApplicable": [
       "models"
     ],
-    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
   },
   "UI.researcher": {
     "sheets": [
-      "docs/technical/interfaces/README.md#uiresearcher--vista-del-investigador"
+      "docs/technical/interfaces/README.md#uiresearcher--researcher-view"
     ],
     "evidence": [
       "docs/technical/interfaces/captures/ui_researcher_facturacion_start.jpg",
@@ -1302,11 +1302,11 @@
     "notApplicable": [
       "models"
     ],
-    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
   },
   "UI.operator": {
     "sheets": [
-      "docs/technical/interfaces/README.md#uioperator--vista-del-operador-c09"
+      "docs/technical/interfaces/README.md#uioperator--c09-operator-view"
     ],
     "evidence": [
       "docs/technical/interfaces/captures/ui_operator_c09.jpg",
@@ -1316,11 +1316,11 @@
     "notApplicable": [
       "models"
     ],
-    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
   },
   "UI.replay": {
     "sheets": [
-      "docs/technical/interfaces/README.md#uireplay--reproductor-de-sesiones-c10"
+      "docs/technical/interfaces/README.md#uireplay--c10-session-player"
     ],
     "evidence": [
       "docs/technical/interfaces/captures/ui_replay_isometric.jpg"
@@ -1328,11 +1328,11 @@
     "notApplicable": [
       "models"
     ],
-    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
   },
   "UI.inspect": {
     "sheets": [
-      "docs/technical/interfaces/README.md#uiinspect--modo-de-inspección-c01"
+      "docs/technical/interfaces/README.md#uiinspect--c01-inspection-mode"
     ],
     "evidence": [
       "docs/technical/interfaces/captures/ui_inspect_index.jpg",
@@ -1341,6 +1341,6 @@
     "notApplicable": [
       "models"
     ],
-    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
   }
 }

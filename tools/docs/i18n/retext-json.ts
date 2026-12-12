@@ -1,0 +1,44 @@
+// E (D-035) · Three JSON outputs of the browser generators carry Spanish descriptive fields: the T4 scene inventories
+// (axes, note; tools/docs/t4/browser.ts) and the robot texture index (note; tools/docs/robot/browser.ts). Those generators
+// also rewrite GLBs, renders and the staging of the private release, and they open a visible Chrome window, so they are
+// not re-run for the language change. This tool rewrites ONLY the descriptive fields, with the exact English text of the
+// current generator, and checks that:
+//   - the text it writes appears verbatim in the generator source;
+//   - the file, re-serialized as the generator serializes it (JSON.stringify(…, null, 2) + '\n'), is byte-identical
+//     before the change, so the output is the one the generator would write;
+//   - every other field is unchanged.
+// Idempotent. Usage: node --no-warnings tools/docs/i18n/retext-json.ts
+import { readFileSync, writeFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
+import { abs } from '../lib/env.ts';
+import { record } from '../lib/manifest.ts';
+
+const REF = 'b98294b';
+const T4 = 'tools/docs/t4/browser.ts', ROBOT = 'tools/docs/robot/browser.ts';
+const TARGETS: Array<{ path: string; generator: string; reproducibility: 'geometric' | 'visual'; fields: Record<string, string> }> = [
+  ...(['ab', 'facturacion'] as const).map((sc) => ({
+    path: `docs/technical/t4/data/scene-${sc}.inventory.json`, generator: T4, reproducibility: 'geometric' as const,
+    fields: { axes: 'three.js: x = plan x (east), y = height, z = plan y (south); meters', note: 'Meshes of <Terminal> as the passenger view mounts them (without StaticBatch, which only groups draw calls, D-026).' },
+  })),
+  { path: 'docs/technical/robot/textures/index.json', generator: ROBOT, reproducibility: 'visual', fields: { note: 'Canvas texture applied to each part in each state variant (files deduplicated by content). Resolutions: screens 512×352, label 512×104, pennant 192×256 px.' } },
+];
+
+let changed = 0;
+for (const t of TARGETS) {
+  const gen = readFileSync(abs(t.generator), 'utf8');
+  for (const v of Object.values(t.fields)) if (!gen.includes(`'${v}'`)) throw new Error(`${t.generator} does not contain «${v}»`);
+  const raw = readFileSync(abs(t.path), 'utf8'), obj = JSON.parse(raw) as Record<string, unknown>;
+  if (JSON.stringify(obj, null, 2) + '\n' !== raw) throw new Error(`${t.path}: not serialized as the generator does`);
+  const next = Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, k in t.fields ? t.fields[k] : v]));
+  const rest = (o: Record<string, unknown>) => Object.fromEntries(Object.entries(o).filter(([k]) => !(k in t.fields)));
+  if (!isDeepStrictEqual(rest(obj), rest(next))) throw new Error(`${t.path}: a field other than ${Object.keys(t.fields).join(', ')} would change`);
+  const out = JSON.stringify(next, null, 2) + '\n';
+  if (out !== raw) { writeFileSync(abs(t.path), out); changed++; }
+  record(t.path, {
+    format: 'json', reproducibility: t.reproducibility, command: 'node --no-warnings tools/docs/i18n/retext-json.ts',
+    sources: [{ path: t.path, ref: REF }, t.generator, 'tools/docs/i18n/retext-json.ts'],
+    limitations: [`Descriptive fields (${Object.keys(t.fields).join(', ')}) rewritten in English with the text of the current ${t.generator}; every other field is the one that generator wrote at ${REF} (checked equal).`],
+  });
+  console.log(`${t.path} · ${out !== raw ? 'rewritten' : 'already English'} · ${Object.keys(t.fields).join(', ')}`);
+}
+console.log(`${changed} files rewritten`);

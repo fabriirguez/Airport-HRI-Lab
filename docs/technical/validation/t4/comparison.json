@@ -1,5 +1,5 @@
 {
-  "method": "Ver cabecera de tools/docs/validation/t4-compare.ts. Tolerancia de cajas 1 mm; IoU de siluetas ≥ 0,98 (mismo umbral que el robot); cobertura de los obstáculos MACIZOS del plano ≥ 0,99, que no es una cobertura total (excluye vidrios y cintas, comprobados uno a uno por cajas).",
+  "method": "See the header of tools/docs/validation/t4-compare.ts. Box tolerance 1 mm; silhouette IoU ≥ 0.98 (same threshold as the robot); coverage of the SOLID obstacles of the floor plan ≥ 0.99, which is not a total coverage (it excludes glass panes and belts, checked one by one by boxes).",
   "checks": {
     "gltfCompleteNoErrors": true,
     "uniqueIdentifiers": true,
@@ -71,7 +71,7 @@
         "id": "BAND-1",
         "type": "blocked",
         "scenario": "ab",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -79,7 +79,7 @@
         "id": "BAND-2",
         "type": "blocked",
         "scenario": "ab",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -87,7 +87,7 @@
         "id": "BAND-3",
         "type": "blocked",
         "scenario": "ab",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -95,7 +95,7 @@
         "id": "BAND-4",
         "type": "blocked",
         "scenario": "ab",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -103,7 +103,7 @@
         "id": "BAND-5",
         "type": "blocked",
         "scenario": "ab",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -111,7 +111,7 @@
         "id": "PY-1",
         "type": "column",
         "scenario": "ab",
-        "check": "malla de base: centro y radio = círculo",
+        "check": "base mesh: center and radius = circle",
         "deviation": 0,
         "ok": true
       },
@@ -119,7 +119,7 @@
         "id": "PY-2",
         "type": "column",
         "scenario": "ab",
-        "check": "malla de base: centro y radio = círculo",
+        "check": "base mesh: center and radius = circle",
         "deviation": 0,
         "ok": true
       },
@@ -127,7 +127,7 @@
         "id": "PY-3",
         "type": "column",
         "scenario": "ab",
-        "check": "malla de base: centro y radio = círculo",
+        "check": "base mesh: center and radius = circle",
         "deviation": 0,
         "ok": true
       },
@@ -135,7 +135,7 @@
         "id": "PY-4",
         "type": "column",
         "scenario": "ab",
-        "check": "malla de base: centro y radio = círculo",
+        "check": "base mesh: center and radius = circle",
         "deviation": 0,
         "ok": true
       },
@@ -143,7 +143,7 @@
         "id": "PY-5",
         "type": "column",
         "scenario": "ab",
-        "check": "malla de base: centro y radio = círculo",
+        "check": "base mesh: center and radius = circle",
         "deviation": 0,
         "ok": true
       },
@@ -151,7 +151,7 @@
         "id": "CK-A",
         "type": "counter",
         "scenario": "ab",
-        "check": "panel del marcador: y = rectángulo",
+        "check": "marker panel: y = rectangle",
         "deviation": 0,
         "ok": true
       },
@@ -159,7 +159,7 @@
         "id": "CK-B",
         "type": "counter",
         "scenario": "ab",
-        "check": "panel del marcador: y = rectángulo",
+        "check": "marker panel: y = rectangle",
         "deviation": 0,
         "ok": true
       },
@@ -167,7 +167,7 @@
         "id": "CK-C",
         "type": "counter",
         "scenario": "ab",
-        "check": "panel del marcador: y = rectángulo",
+        "check": "marker panel: y = rectangle",
         "deviation": 0,
         "ok": true
       },
@@ -175,7 +175,7 @@
         "id": "S-1",
         "type": "glass",
         "scenario": "ab",
-        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
         "deviation": 0,
         "ok": true
       },
@@ -183,7 +183,7 @@
         "id": "S-2",
         "type": "glass",
         "scenario": "ab",
-        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
         "deviation": 0,
         "ok": true
       },
@@ -191,7 +191,7 @@
         "id": "S-3",
         "type": "glass",
         "scenario": "ab",
-        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
         "deviation": 0,
         "ok": true
       },
@@ -199,7 +199,7 @@
         "id": "S-4",
         "type": "glass",
         "scenario": "ab",
-        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
         "deviation": 0,
         "ok": true
       },
@@ -207,7 +207,7 @@
         "id": "S-5",
         "type": "glass",
         "scenario": "ab",
-        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
         "deviation": 0,
         "ok": true
       },
@@ -215,7 +215,7 @@
         "id": "I1",
         "type": "island",
         "scenario": "ab",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -223,7 +223,7 @@
         "id": "I2",
         "type": "island",
         "scenario": "ab",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -231,7 +231,7 @@
         "id": "I3",
         "type": "island",
         "scenario": "ab",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -239,7 +239,7 @@
         "id": "I4",
         "type": "island",
         "scenario": "ab",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -247,7 +247,7 @@
         "id": "POI-INFO-1",
         "type": "poi",
         "scenario": "ab",
-        "check": "malla de base: centro y radio = círculo",
+        "check": "base mesh: center and radius = circle",
         "deviation": 0,
         "ok": true
       },
@@ -255,7 +255,7 @@
         "id": "W-EAST",
         "type": "wall",
         "scenario": "ab",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -263,7 +263,7 @@
         "id": "W-NORTH",
         "type": "wall",
         "scenario": "ab",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -271,7 +271,7 @@
         "id": "W-WEST",
         "type": "wall",
         "scenario": "ab",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -279,7 +279,7 @@
         "id": "BAND-1",
         "type": "blocked",
         "scenario": "facturacion",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -287,7 +287,7 @@
         "id": "BAND-2",
         "type": "blocked",
         "scenario": "facturacion",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -295,7 +295,7 @@
         "id": "BAND-3",
         "type": "blocked",
         "scenario": "facturacion",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -303,7 +303,7 @@
         "id": "BAND-4",
         "type": "blocked",
         "scenario": "facturacion",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -311,7 +311,7 @@
         "id": "BAND-5",
         "type": "blocked",
         "scenario": "facturacion",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -319,7 +319,7 @@
         "id": "PY-1",
         "type": "column",
         "scenario": "facturacion",
-        "check": "malla de base: centro y radio = círculo",
+        "check": "base mesh: center and radius = circle",
         "deviation": 0,
         "ok": true
       },
@@ -327,7 +327,7 @@
         "id": "PY-2",
         "type": "column",
         "scenario": "facturacion",
-        "check": "malla de base: centro y radio = círculo",
+        "check": "base mesh: center and radius = circle",
         "deviation": 0,
         "ok": true
       },
@@ -335,7 +335,7 @@
         "id": "PY-3",
         "type": "column",
         "scenario": "facturacion",
-        "check": "malla de base: centro y radio = círculo",
+        "check": "base mesh: center and radius = circle",
         "deviation": 0,
         "ok": true
       },
@@ -343,7 +343,7 @@
         "id": "PY-4",
         "type": "column",
         "scenario": "facturacion",
-        "check": "malla de base: centro y radio = círculo",
+        "check": "base mesh: center and radius = circle",
         "deviation": 0,
         "ok": true
       },
@@ -351,7 +351,7 @@
         "id": "PY-5",
         "type": "column",
         "scenario": "facturacion",
-        "check": "malla de base: centro y radio = círculo",
+        "check": "base mesh: center and radius = circle",
         "deviation": 0,
         "ok": true
       },
@@ -359,7 +359,7 @@
         "id": "S-1",
         "type": "glass",
         "scenario": "facturacion",
-        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
         "deviation": 0,
         "ok": true
       },
@@ -367,7 +367,7 @@
         "id": "S-2",
         "type": "glass",
         "scenario": "facturacion",
-        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
         "deviation": 0,
         "ok": true
       },
@@ -375,7 +375,7 @@
         "id": "S-3",
         "type": "glass",
         "scenario": "facturacion",
-        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
         "deviation": 0,
         "ok": true
       },
@@ -383,7 +383,7 @@
         "id": "S-4",
         "type": "glass",
         "scenario": "facturacion",
-        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
         "deviation": 0,
         "ok": true
       },
@@ -391,7 +391,7 @@
         "id": "S-5",
         "type": "glass",
         "scenario": "facturacion",
-        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
         "deviation": 0,
         "ok": true
       },
@@ -399,7 +399,7 @@
         "id": "I1",
         "type": "island",
         "scenario": "facturacion",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -407,7 +407,7 @@
         "id": "I2",
         "type": "island",
         "scenario": "facturacion",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -415,7 +415,7 @@
         "id": "I3",
         "type": "island",
         "scenario": "facturacion",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -423,7 +423,7 @@
         "id": "I4",
         "type": "island",
         "scenario": "facturacion",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -431,7 +431,7 @@
         "id": "POI-INFO-1",
         "type": "poi",
         "scenario": "facturacion",
-        "check": "malla de base: centro y radio = círculo",
+        "check": "base mesh: center and radius = circle",
         "deviation": 0,
         "ok": true
       },
@@ -439,7 +439,7 @@
         "id": "W-EAST",
         "type": "wall",
         "scenario": "facturacion",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -447,7 +447,7 @@
         "id": "W-NORTH",
         "type": "wall",
         "scenario": "facturacion",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -455,7 +455,7 @@
         "id": "W-WEST",
         "type": "wall",
         "scenario": "facturacion",
-        "check": "caja de la malla principal = rectángulo (x, y)",
+        "check": "box of the main mesh = rectangle (x, y)",
         "deviation": 0,
         "ok": true
       },
@@ -463,7 +463,7 @@
         "id": "WZ-CK-A",
         "type": "waitZone",
         "scenario": "ab",
-        "check": "anillo de radio r centrado en la zona",
+        "check": "ring of radius r centered on the zone",
         "deviation": 0,
         "ok": true
       },
@@ -471,7 +471,7 @@
         "id": "WZ-CK-B",
         "type": "waitZone",
         "scenario": "ab",
-        "check": "anillo de radio r centrado en la zona",
+        "check": "ring of radius r centered on the zone",
         "deviation": 0,
         "ok": true
       },
@@ -479,7 +479,7 @@
         "id": "WZ-CK-C",
         "type": "waitZone",
         "scenario": "ab",
-        "check": "anillo de radio r centrado en la zona",
+        "check": "ring of radius r centered on the zone",
         "deviation": 0,
         "ok": true
       },
@@ -487,7 +487,7 @@
         "id": "WZ-CK-A",
         "type": "waitZone",
         "scenario": "facturacion",
-        "check": "anillo de radio r centrado en la zona",
+        "check": "ring of radius r centered on the zone",
         "deviation": 0,
         "ok": true
       },
@@ -495,7 +495,7 @@
         "id": "WZ-CK-B",
         "type": "waitZone",
         "scenario": "facturacion",
-        "check": "anillo de radio r centrado en la zona",
+        "check": "ring of radius r centered on the zone",
         "deviation": 0,
         "ok": true
       },
@@ -503,7 +503,7 @@
         "id": "WZ-CK-C",
         "type": "waitZone",
         "scenario": "facturacion",
-        "check": "anillo de radio r centrado en la zona",
+        "check": "ring of radius r centered on the zone",
         "deviation": 0,
         "ok": true
       },
@@ -511,7 +511,7 @@
         "id": "KIOSK-1",
         "type": "furniture",
         "scenario": "facturacion",
-        "check": "cuerpo propio: 0,55 × 0,55 m centrado en su hueco, 1,35 m de alto",
+        "check": "own body: 0.55 × 0.55 m centered in its slot, 1.35 m high",
         "deviation": 0,
         "ok": true
       },
@@ -519,7 +519,7 @@
         "id": "KIOSK-2",
         "type": "furniture",
         "scenario": "facturacion",
-        "check": "cuerpo propio: 0,55 × 0,55 m centrado en su hueco, 1,35 m de alto",
+        "check": "own body: 0.55 × 0.55 m centered in its slot, 1.35 m high",
         "deviation": 0,
         "ok": true
       },
@@ -527,7 +527,7 @@
         "id": "KIOSK-3",
         "type": "furniture",
         "scenario": "facturacion",
-        "check": "cuerpo propio: 0,55 × 0,55 m centrado en su hueco, 1,35 m de alto",
+        "check": "own body: 0.55 × 0.55 m centered in its slot, 1.35 m high",
         "deviation": 0,
         "ok": true
       },
@@ -535,7 +535,7 @@
         "id": "QB-CK-A-0",
         "type": "furniture",
         "scenario": "facturacion",
-        "check": "fila propia: bases Ø0,34 y postes en x0, centro y x1; cinta de x0 a x1 entre 0,875 y 0,925 m; fila en y",
+        "check": "own row: bases Ø0.34 and posts at x0, center and x1; belt from x0 to x1 between 0.875 and 0.925 m; row at y",
         "deviation": 0,
         "ok": true
       },
@@ -543,7 +543,7 @@
         "id": "QB-CK-A-1",
         "type": "furniture",
         "scenario": "facturacion",
-        "check": "fila propia: bases Ø0,34 y postes en x0, centro y x1; cinta de x0 a x1 entre 0,875 y 0,925 m; fila en y",
+        "check": "own row: bases Ø0.34 and posts at x0, center and x1; belt from x0 to x1 between 0.875 and 0.925 m; row at y",
         "deviation": 0,
         "ok": true
       },
@@ -551,7 +551,7 @@
         "id": "QB-CK-B-0",
         "type": "furniture",
         "scenario": "facturacion",
-        "check": "fila propia: bases Ø0,34 y postes en x0, centro y x1; cinta de x0 a x1 entre 0,875 y 0,925 m; fila en y",
+        "check": "own row: bases Ø0.34 and posts at x0, center and x1; belt from x0 to x1 between 0.875 and 0.925 m; row at y",
         "deviation": 0,
         "ok": true
       },
@@ -559,7 +559,7 @@
         "id": "QB-CK-B-1",
         "type": "furniture",
         "scenario": "facturacion",
-        "check": "fila propia: bases Ø0,34 y postes en x0, centro y x1; cinta de x0 a x1 entre 0,875 y 0,925 m; fila en y",
+        "check": "own row: bases Ø0.34 and posts at x0, center and x1; belt from x0 to x1 between 0.875 and 0.925 m; row at y",
         "deviation": 0,
         "ok": true
       },
@@ -567,7 +567,7 @@
         "id": "floor",
         "type": "floor",
         "scenario": "ab",
-        "check": "suelo: un plano a y = 0 sobre el rectángulo completo del plano (0…144 × 0…80 m)",
+        "check": "floor: a plane at y = 0 over the whole rectangle of the floor plan (0…144 × 0…80 m)",
         "deviation": 0,
         "ok": true
       },
@@ -575,7 +575,7 @@
         "id": "floor",
         "type": "floor",
         "scenario": "facturacion",
-        "check": "suelo: un plano a y = 0 sobre el rectángulo completo del plano (0…144 × 0…80 m)",
+        "check": "floor: a plane at y = 0 over the whole rectangle of the floor plan (0…144 × 0…80 m)",
         "deviation": 0,
         "ok": true
       }
@@ -587,12 +587,12 @@
       {
         "element": "floor",
         "scenario": "ab",
-        "note": "El suelo cubre el rectángulo 144 × 80 m del plano completo, no solo el polígono SECTOR (Floor, Terminal.tsx)."
+        "note": "The floor covers the 144 × 80 m rectangle of the whole floor plan, not only the SECTOR polygon (Floor, Terminal.tsx)."
       },
       {
         "element": "floor",
         "scenario": "facturacion",
-        "note": "El suelo cubre el rectángulo 144 × 80 m del plano completo, no solo el polígono SECTOR (Floor, Terminal.tsx)."
+        "note": "The floor covers the 144 × 80 m rectangle of the whole floor plan, not only the SECTOR polygon (Floor, Terminal.tsx)."
       }
     ]
   },
@@ -1418,27 +1418,27 @@
         "S-1": {
           "px": 948,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-1» (comprobación 2: paño)"
+          "verifiedBy": "plan.rows «S-1» (check 2: pane)"
         },
         "S-2": {
           "px": 500,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-2» (comprobación 2: paño)"
+          "verifiedBy": "plan.rows «S-2» (check 2: pane)"
         },
         "S-3": {
           "px": 1260,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-3» (comprobación 2: paño)"
+          "verifiedBy": "plan.rows «S-3» (check 2: pane)"
         },
         "S-4": {
           "px": 1940,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-4» (comprobación 2: paño)"
+          "verifiedBy": "plan.rows «S-4» (check 2: pane)"
         },
         "S-5": {
           "px": 288,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-5» (comprobación 2: paño)"
+          "verifiedBy": "plan.rows «S-5» (check 2: pane)"
         }
       }
     },
@@ -1460,52 +1460,52 @@
         "S-1": {
           "px": 948,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-1» (comprobación 2: paño)"
+          "verifiedBy": "plan.rows «S-1» (check 2: pane)"
         },
         "S-2": {
           "px": 500,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-2» (comprobación 2: paño)"
+          "verifiedBy": "plan.rows «S-2» (check 2: pane)"
         },
         "S-3": {
           "px": 1260,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-3» (comprobación 2: paño)"
+          "verifiedBy": "plan.rows «S-3» (check 2: pane)"
         },
         "S-4": {
           "px": 1940,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-4» (comprobación 2: paño)"
+          "verifiedBy": "plan.rows «S-4» (check 2: pane)"
         },
         "S-5": {
           "px": 288,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-5» (comprobación 2: paño)"
+          "verifiedBy": "plan.rows «S-5» (check 2: pane)"
         },
         "QB-CK-A-0": {
           "px": 16,
           "coveredByWebgl": 0.5,
-          "verifiedBy": "plan.rows «QB-CK-A-0» (comprobación 2: bases, postes y cinta)"
+          "verifiedBy": "plan.rows «QB-CK-A-0» (check 2: bases, posts and belt)"
         },
         "QB-CK-A-1": {
           "px": 16,
           "coveredByWebgl": 0.5,
-          "verifiedBy": "plan.rows «QB-CK-A-1» (comprobación 2: bases, postes y cinta)"
+          "verifiedBy": "plan.rows «QB-CK-A-1» (check 2: bases, posts and belt)"
         },
         "QB-CK-B-0": {
           "px": 16,
           "coveredByWebgl": 0.5,
-          "verifiedBy": "plan.rows «QB-CK-B-0» (comprobación 2: bases, postes y cinta)"
+          "verifiedBy": "plan.rows «QB-CK-B-0» (check 2: bases, posts and belt)"
         },
         "QB-CK-B-1": {
           "px": 16,
           "coveredByWebgl": 0.5,
-          "verifiedBy": "plan.rows «QB-CK-B-1» (comprobación 2: bases, postes y cinta)"
+          "verifiedBy": "plan.rows «QB-CK-B-1» (check 2: bases, posts and belt)"
         }
       }
     }
   },
-  "coverageHistory": "Primera formulación (fase C, antes del cambio): todos los obstáculos del plano, umbral 0,99 → 0,9895 (A/B) y 0,9894 (facturación), por debajo del umbral. Después de ver ese resultado se excluyeron los elementos más finos que un píxel de 0,1 m (vidrios S-1…S-5 y filas de cintas QB-*), que se comprueban uno a uno en plan.rows. La cifra con exclusiones (solidObstacles) no es una cobertura total; la cifra con todos los obstáculos (allObstacles) se conserva.",
+  "coverageHistory": "First formulation (phase C, before the change): every obstacle of the floor plan, threshold 0.99 → 0.9895 (A/B) and 0.9894 (check-in), below the threshold. After seeing that result, the elements thinner than a 0.1 m pixel (glass panes S-1…S-5 and queue-belt rows QB-*) were excluded; they are checked one by one in plan.rows. The figure with exclusions (solidObstacles) is not a total coverage; the figure with every obstacle (allObstacles) is kept.",
   "navigation": {
     "blockedAB": {
       "now": 94308,
@@ -1515,7 +1515,7 @@
       "now": 94644,
       "audit": 94644
     },
-    "grid": "576 × 320, inflado 0.6018 m",
+    "grid": "576 × 320, inflation 0.6018 m",
     "routes": [
       {
         "id": "CK-A",

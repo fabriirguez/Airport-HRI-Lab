@@ -1,263 +1,263 @@
-# Diccionario de datos · Airport HRI Lab
+# Data dictionary · Airport HRI Lab
 
-Versión del esquema: **`airport-hri-lab/session@0.2`** (bloque 6, 2026-12-08; ampliado en el bloque 7 con las condiciones de seguimiento y colisiones). Cubre la exportación JSON de una sesión y las tres tablas CSV (eventos, poses e intentos). Una prueba (`tests/unit/dataDictionary.test.ts`) falla si el simulador exporta un campo, una columna o un tipo de evento que no esté en este documento.
+Schema version: **`airport-hri-lab/session@0.2`** (block 6, 2026-12-08; extended in block 7 with the following and collision conditions). It covers the JSON export of a session and the three CSV tables (events, poses and attempts). A test (`tests/unit/dataDictionary.test.ts`) fails if the simulator exports a field, a column or an event type that is not in this document.
 
-Convenciones:
-- **Unidades:** metros (`m`), radianes (`rad`, 0 = este, π/2 = sur del plano), milisegundos (`ms`). En el CSV, la unidad va en el nombre de la columna (`_m`, `_rad`, `_ms`, `_iso`, `_utc`).
-- **Relojes:** `t_elapsed` es el reloj de simulación, `t_real` el tiempo real monotónico desde el inicio de la sesión y `t_wall` la hora de pared ISO, solo informativa. Ver `meta.timeModel` y D-019.
-- **Origen del dato:** cada fila de CSV lleva `origin`, que distingue los datos del participante de las métricas internas de simulación:
+Conventions:
+- **Units:** meters (`m`), radians (`rad`, 0 = east, π/2 = south of the floor plan), milliseconds (`ms`). In the CSV, the unit goes in the column name (`_m`, `_rad`, `_ms`, `_iso`, `_utc`).
+- **Clocks:** `t_elapsed` is the simulation clock, `t_real` the monotonic real time since the start of the session, and `t_wall` the ISO wall-clock time, informational only. See `meta.timeModel` and D-019.
+- **Data origin:** each CSV row carries `origin`, which distinguishes participant data from internal simulation metrics:
 
-| Valor de `origin` | Significado |
+| Value of `origin` | Meaning |
 |---|---|
-| `participant` | Acción del participante |
-| `robot` | Comportamiento del robot simulado |
-| `moderator` | Acción del moderador desde la vista del investigador |
-| `system` | Registro técnico de la aplicación |
-| `sim` | Medida de la simulación (poses) |
-| `derived` | Calculado a partir del registro de eventos (resumen por intento) |
+| `participant` | Participant action |
+| `robot` | Behavior of the simulated robot |
+| `moderator` | Moderator action from the researcher view |
+| `system` | Technical record of the application |
+| `sim` | Simulation measurement (poses) |
+| `derived` | Calculated from the event log (per-attempt summary) |
 
-- **Desconocido:** `unknown` significa que el archivo de origen no contiene ese dato, como ocurre con los campos nuevos al convertir un archivo `session@0.1`. Nunca se rellena con un valor supuesto.
+- **Unknown:** `unknown` means that the source file does not contain that data item, as happens with the new fields when converting a `session@0.1` file. It is never filled in with an assumed value.
 
-## 1. JSON de sesión
+## 1. Session JSON
 
-### 1.1 Raíz
-| Campo | Tipo | Descripción |
+### 1.1 Root
+| Field | Type | Description |
 |---|---|---|
-| `schema` | texto | Identificador y versión del esquema: `airport-hri-lab/session@0.2` |
-| `meta` | objeto | Metadatos de la sesión (§1.2) |
-| `params` | objeto | Parámetros efectivos de la misión (§1.4) |
-| `robotHome` | objeto | Posición y rumbo de espera del robot (§1.5) |
-| `attempts` | lista | Estado final de cada intento (§1.6) |
-| `events` | lista | Registro de eventos en orden (§1.7) |
-| `poses` | lista | Posiciones de robot y pasajero a intervalo fijo (§1.8) |
-| `exportedAt.t_elapsed` | ms (simulación) | **Instante de corte** de esta exportación (revisión de `4b041ce`). Las esperas y bloqueos aún abiertos se miden hasta él en el resumen; el intento no se cierra |
-| `exportedAt.t_real` | ms (real) | Instante de corte en tiempo real |
-| `exportedAt.t_wall` | texto ISO | Instante de corte en hora de pared (informativo) |
+| `schema` | text | Schema identifier and version: `airport-hri-lab/session@0.2` |
+| `meta` | object | Session metadata (§1.2) |
+| `params` | object | Effective mission parameters (§1.4) |
+| `robotHome` | object | Waiting position and heading of the robot (§1.5) |
+| `attempts` | list | Final state of each attempt (§1.6) |
+| `events` | list | Event log, in order (§1.7) |
+| `poses` | list | Robot and passenger positions at a fixed interval (§1.8) |
+| `exportedAt.t_elapsed` | ms (simulation) | **Cutoff instant** of this export (review of `4b041ce`). Waits and blockages still open are measured up to it in the summary; the attempt is not closed |
+| `exportedAt.t_real` | ms (real) | Cutoff instant in real time |
+| `exportedAt.t_wall` | ISO text | Cutoff instant in wall-clock time (informational) |
 
 ### 1.2 `meta`
-| Campo | Tipo | Descripción |
+| Field | Type | Description |
 |---|---|---|
-| `meta.sessionId` | texto | Identificador único de la sesión (una vida de la pestaña del pasajero) |
-| `meta.appVersion` | texto | Etiqueta legible de la versión: `0.4.0-b9` desde el bloque 9 (`0.3.0-b8` en el bloque 8; antes `0.2.3-rehearsal.1`; la versión académica `8a91a40` exporta `0.2.2-b2`). **No identifica el código**: ver `meta.build` |
-| `meta.scenarioId` | texto | Escenario usado (`t4-p2-checkin-mission-ab`, `t4-p2-facturacion`) |
-| `meta.floorplanId` | texto | Plano usado |
-| `meta.floorplanHash` | texto | SHA-256 del plano compilado (se conserva en la raíz de `meta` por compatibilidad con 0.1) |
-| `meta.sessionType` | texto | `demo`, `pilot` o `study` (R13); una velocidad distinta de ×1 fuerza `demo` |
-| `meta.automatedTest` | — | `true` en sesiones generadas por pruebas automáticas (`?test=automated`; fuerza `sessionType=demo`). **No son datos de participantes.** Bloque 9 |
-| `meta.participantCode` | texto | Código del participante; nunca un nombre (R11) |
-| `meta.condition` | texto | Condición experimental: `screen-only` en la misión por pantalla y `wizard-oral-request-written-response` en C09 (bloque 9). *Corregido en la fase D de documentación; antes solo citaba `screen-only`* |
-| `meta.seed` | número | Semilla; hoy no hay azar y vale 0 (F1-12) |
-| `meta.simSpeed` | número | Multiplicador del reloj de simulación (1 en sesiones reales) |
-| `meta.createdAt` | texto ISO | Hora de pared de creación de la sesión |
-| `meta.timeModel` | texto | Definición de los tres relojes |
-| `meta.build` | objeto | Compilación que produjo la sesión (§1.3) |
-| `meta.config` | objeto | Configuración efectiva de la sesión (§1.3) |
-| `meta.conditions.following` | texto | Condición de seguimiento (bloque 7): `fixed` (guiado fijo, comportamiento histórico y por defecto) o `adaptive` (el robot espera si el pasajero se queda atrás). Copia de `params.following.mode` |
-| `meta.input.singleKeyShortcuts` | texto | Atajos de una tecla de la vista del pasajero (W/A/S/D, Q/E, F, V) **al empezar la sesión** (bloque 8): `on` (por defecto) u `off` (`?shortcuts=off` o la casilla «Atajos de una tecla»). Los cambios posteriores son eventos `participant.shortcuts_changed`. Es un ajuste de interfaz, no un parámetro de simulación: no entra en los hashes de `meta.config` |
-| `meta.conditions.collisions` | texto | Condición de colisiones (bloque 7): `off` (por defecto, las huellas pueden solaparse) u `on` (sin solapamiento; el robot se detiene ante el pasajero). Copia de `params.collisions.mode` |
-| `meta.conditions.control` | texto | Control del diálogo del robot (bloque 9, D-033): `scripted` (pantalla, por defecto) o `wizard` (C09, Mago de Oz: un operador oculto elige respuestas de un guion cerrado) |
-| `meta.conditions.channel` | texto | Canal de la interacción: `screen` (por defecto) u `oral_request_written_response` (C09: **interacción mixta**; la petición es oral y la escucha el operador, la respuesta es escrita en la pantalla del robot). Sin reconocimiento de voz ni LLM: la comprensión de la voz es **simulada** por el operador (R12) |
+| `meta.sessionId` | text | Unique session identifier (one lifetime of the passenger tab) |
+| `meta.appVersion` | text | Human-readable version label: `0.4.0-b9` since block 9 (`0.3.0-b8` in block 8; before that, `0.2.3-rehearsal.1`; the academic version `8a91a40` exports `0.2.2-b2`). **It does not identify the code**: see `meta.build` |
+| `meta.scenarioId` | text | Scenario used (`t4-p2-checkin-mission-ab`, `t4-p2-facturacion`) |
+| `meta.floorplanId` | text | Floor plan used |
+| `meta.floorplanHash` | text | SHA-256 of the compiled floor plan (kept at the root of `meta` for compatibility with 0.1) |
+| `meta.sessionType` | text | `demo`, `pilot` or `study` (R13); a speed other than ×1 forces `demo` |
+| `meta.automatedTest` | — | `true` in sessions generated by automated tests (`?test=automated`; forces `sessionType=demo`). **They are not participant data.** Block 9 |
+| `meta.participantCode` | text | Participant code; never a name (R11) |
+| `meta.condition` | text | Experimental condition: `screen-only` in the screen mission and `wizard-oral-request-written-response` in C09 (block 9). *Corrected in documentation phase D; previously it only cited `screen-only`* |
+| `meta.seed` | number | Seed; there is currently no randomness, and its value is 0 (F1-12) |
+| `meta.simSpeed` | number | Multiplier of the simulation clock (1 in real sessions) |
+| `meta.createdAt` | ISO text | Wall-clock time at which the session was created |
+| `meta.timeModel` | text | Definition of the three clocks |
+| `meta.build` | object | Build that produced the session (§1.3) |
+| `meta.config` | object | Effective configuration of the session (§1.3) |
+| `meta.conditions.following` | text | Following condition (block 7): `fixed` (fixed guiding, the historical and default behavior) or `adaptive` (the robot waits if the passenger falls behind). Copy of `params.following.mode` |
+| `meta.input.singleKeyShortcuts` | text | Single-key shortcuts of the passenger view (W/A/S/D, Q/E, F, V) **at the start of the session** (block 8): `on` (default) or `off` (`?shortcuts=off` or the «Atajos de una tecla» ("Single-key shortcuts") checkbox). Later changes are `participant.shortcuts_changed` events. It is an interface setting, not a simulation parameter: it is not included in the `meta.config` hashes |
+| `meta.conditions.collisions` | text | Collision condition (block 7): `off` (default; footprints may overlap) or `on` (no overlap; the robot stops in front of the passenger). Copy of `params.collisions.mode` |
+| `meta.conditions.control` | text | Control of the robot's dialogue (block 9, D-033): `scripted` (screen, default) or `wizard` (C09, Wizard of Oz: a hidden operator chooses responses from a closed script) |
+| `meta.conditions.channel` | text | Interaction channel: `screen` (default) or `oral_request_written_response` (C09: **mixed interaction**; the request is oral and is heard by the operator, the response is written on the robot screen). No speech recognition or LLM: speech understanding is **simulated** by the operator (R12) |
 
-### 1.3 Identidad de compilación y de configuración (nuevo en 0.2)
-| Campo | Tipo | Descripción |
+### 1.3 Build and configuration identity (new in 0.2)
+| Field | Type | Description |
 |---|---|---|
-| `meta.build.commit` | texto | Commit completo de git (40 hex) con el que se construyó el paquete, o `unknown` |
-| `meta.build.builtAtUtc` | texto ISO (UTC) | Fecha y hora de la compilación |
-| `meta.build.treeClean` | booleano o nulo | `true` si no había cambios sin confirmar al compilar; `false` si el paquete incluye cambios locales; `null` si se desconoce |
-| `meta.build.dirtyPaths` | número o nulo | Número de rutas con cambios sin confirmar al compilar |
-| `meta.config.scenarioId` | texto | Escenario efectivo |
-| `meta.config.scenarioHash` | texto | SHA-256 del JSON canónico del escenario (claves ordenadas) |
-| `meta.config.floorplanId` | texto | Plano efectivo |
-| `meta.config.floorplanHash` | texto | SHA-256 del plano compilado |
-| `meta.config.checkinId` | texto o nulo | Configuración de facturación usada; `null` si el escenario no la usa (misión A/B) |
-| `meta.config.checkinHash` | texto o nulo | SHA-256 del JSON canónico de la configuración de facturación; `null` si no se usa |
-| `meta.config.paramsHash` | texto | SHA-256 del JSON canónico de `params` |
-| `meta.config.wizardScriptId` | texto | Guion C09 usado (`c09-v2`; `c09-v1` en `58df637`, la entrega anterior); `null` fuera del modo Mago de Oz (bloque 9) |
-| `meta.config.wizardScriptHash` | texto | SHA-256 del JSON canónico del guion C09; `null` fuera del modo. Entra en `effectiveHash` **solo** en sesiones C09, así que el hash efectivo de las sesiones guionizadas no cambia |
-| `meta.config.effectiveHash` | texto | SHA-256 de `{scenarioHash, floorplanHash, checkinHash, paramsHash}`: dos sesiones con el mismo valor usaron la misma configuración efectiva |
+| `meta.build.commit` | text | Full git commit (40 hex) from which the bundle was built, or `unknown` |
+| `meta.build.builtAtUtc` | ISO text (UTC) | Build date and time |
+| `meta.build.treeClean` | boolean or null | `true` if there were no uncommitted changes at build time; `false` if the bundle includes local changes; `null` if unknown |
+| `meta.build.dirtyPaths` | number or null | Number of paths with uncommitted changes at build time |
+| `meta.config.scenarioId` | text | Effective scenario |
+| `meta.config.scenarioHash` | text | SHA-256 of the canonical JSON of the scenario (sorted keys) |
+| `meta.config.floorplanId` | text | Effective floor plan |
+| `meta.config.floorplanHash` | text | SHA-256 of the compiled floor plan |
+| `meta.config.checkinId` | text or null | Check-in configuration used; `null` if the scenario does not use one (A/B mission) |
+| `meta.config.checkinHash` | text or null | SHA-256 of the canonical JSON of the check-in configuration; `null` if none is used |
+| `meta.config.paramsHash` | text | SHA-256 of the canonical JSON of `params` |
+| `meta.config.wizardScriptId` | text | C09 script used (`c09-v2`; `c09-v1` in `58df637`, the previous delivery); `null` outside Wizard of Oz mode (block 9) |
+| `meta.config.wizardScriptHash` | text | SHA-256 of the canonical JSON of the C09 script; `null` outside that mode. It is included in `effectiveHash` **only** in C09 sessions, so the effective hash of scripted sessions does not change |
+| `meta.config.effectiveHash` | text | SHA-256 of `{scenarioHash, floorplanHash, checkinHash, paramsHash}`: two sessions with the same value used the same effective configuration |
 
-### 1.4 `params` (supuestos de simulación, D-005, D-016, D-018)
-| Campo | Unidad | Descripción |
+### 1.4 `params` (simulation assumptions, D-005, D-016, D-018)
+| Field | Unit | Description |
 |---|---|---|
-| `params.robotNav.footprintRadius` | m | Radio de la huella del robot para navegar |
-| `params.robotNav.clearance` | m | Holgura añadida a la huella del robot |
-| `params.passengerNav.footprintRadius` | m | Radio del pasajero para colisionar con el entorno |
-| `params.passengerNav.clearance` | m | Holgura del pasajero |
-| `params.robotMotion.cruiseSpeed` | m/s | Velocidad de crucero del robot |
-| `params.robotMotion.accel` | m/s² | Aceleración y deceleración del robot. Al llegar, el robot frena con el perfil `√(2 · accel · d)`, es decir, a `accel`. La deceleración nunca supera `2 × accel` (m/s²), un tope que se alcanza al detenerse (pausa o espera) o en un giro cerrado (`src/sim/robot/robotController.ts`). *Historial: la fase D (D4) cambió esta fila para decir que la deceleración era el doble, lo que era incorrecto. D6 restablece el sentido original y precisa el tope* |
-| `params.robotMotion.turnRate` | rad/s | Velocidad de giro del robot |
-| `params.robotMotion.arriveTolerance` | m | Tolerancia de llegada a la parada |
-| `params.passenger.walkSpeed` | m/s | Velocidad de marcha del pasajero |
-| `params.passenger.turnRate` | rad/s | Velocidad de giro del pasajero |
-| `params.kioskRange` | m | Distancia máxima para usar la pantalla del robot |
-| `params.poseIntervalMs` | ms | Intervalo entre muestras de pose |
-| `params.following.mode` | — | `fixed` o `adaptive` (bloque 7, D-031) |
-| `params.following.lostDistance` | m | Separación, **estrictamente mayor**, entre los centros del robot y del pasajero en el plano a partir de la cual cuenta la pérdida (6) |
-| `params.following.lostSeconds` | s | Tiempo **continuo** de separación para que el robot se detenga y espere (2), en reloj de simulación |
-| `params.following.recoverDistance` | m | Separación, **igual o menor**, entre centros que cuenta como recuperación (3) |
-| `params.following.recoverSeconds` | s | Tiempo **continuo** de recuperación para habilitar «Reanudar» (1); no hay reanudación automática |
-| `params.collisions.mode` | — | `off` u `on` (bloque 7, D-031) |
-| `params.collisions.frontMargin` | m | Margen sumado a las huellas declaradas (`robotNav.footprintRadius` + `passengerNav.footprintRadius`): el robot no da un paso que le acerque al pasajero por debajo de esa distancia. Se comprueba su **desplazamiento real** antes de aplicarlo, sea cual sea su rumbo (0,3) |
-| `params.collisions.releaseMargin` | m | Histéresis: una vez bloqueado, un paso solo vuelve a permitirse si mantiene al menos la distancia de bloqueo más este margen (0,2) |
-| `params.control.mode` | — | `wizard`. **El objeto `params.control` no existe** en las sesiones guionizadas (por defecto), de modo que su `paramsHash` no cambia (bloque 9, D-033) |
+| `params.robotNav.footprintRadius` | m | Radius of the robot's footprint for navigation |
+| `params.robotNav.clearance` | m | Clearance added to the robot's footprint |
+| `params.passengerNav.footprintRadius` | m | Passenger radius for collisions with the environment |
+| `params.passengerNav.clearance` | m | Passenger clearance |
+| `params.robotMotion.cruiseSpeed` | m/s | Cruise speed of the robot |
+| `params.robotMotion.accel` | m/s² | Acceleration and deceleration of the robot. On arrival, the robot brakes with the profile `√(2 · accel · d)`, that is, at `accel`. Deceleration never exceeds `2 × accel` (m/s²), a cap that is reached when stopping (pause or wait) or in a sharp turn (`src/sim/robot/robotController.ts`). *History: phase D (D4) changed this row to say that the deceleration was double, which was incorrect. D6 restores the original meaning and specifies the cap* |
+| `params.robotMotion.turnRate` | rad/s | Turn rate of the robot |
+| `params.robotMotion.arriveTolerance` | m | Arrival tolerance at the stop |
+| `params.passenger.walkSpeed` | m/s | Walking speed of the passenger |
+| `params.passenger.turnRate` | rad/s | Turn rate of the passenger |
+| `params.kioskRange` | m | Maximum distance for using the robot screen |
+| `params.poseIntervalMs` | ms | Interval between pose samples |
+| `params.following.mode` | — | `fixed` or `adaptive` (block 7, D-031) |
+| `params.following.lostDistance` | m | Separation, **strictly greater**, between the centers of the robot and the passenger on the floor plan beyond which the loss counts (6) |
+| `params.following.lostSeconds` | s | **Continuous** separation time for the robot to stop and wait (2), on the simulation clock |
+| `params.following.recoverDistance` | m | Separation, **equal or smaller**, between centers that counts as recovery (3) |
+| `params.following.recoverSeconds` | s | **Continuous** recovery time to enable «Reanudar» ("Resume") (1); there is no automatic resumption |
+| `params.collisions.mode` | — | `off` or `on` (block 7, D-031) |
+| `params.collisions.frontMargin` | m | Margin added to the declared footprints (`robotNav.footprintRadius` + `passengerNav.footprintRadius`): the robot does not take a step that brings it closer to the passenger than that distance. Its **actual displacement** is checked before it is applied, whatever its heading (0.3) |
+| `params.collisions.releaseMargin` | m | Hysteresis: once blocked, a step is allowed again only if it keeps at least the blocking distance plus this margin (0.2) |
+| `params.control.mode` | — | `wizard`. **The `params.control` object does not exist** in scripted sessions (default), so their `paramsHash` does not change (block 9, D-033) |
 | `params.control.channel` | — | `oral_request_written_response` |
-| `params.control.scriptId` | — | Identificador del guion C09 (`c09-v2`) |
+| `params.control.scriptId` | — | Identifier of the C09 script (`c09-v2`) |
 
 ### 1.5 `robotHome`
-| Campo | Unidad | Descripción |
+| Field | Unit | Description |
 |---|---|---|
-| `robotHome.position.x` | m | Posición de espera del robot (x del plano) |
-| `robotHome.position.y` | m | Posición de espera del robot (y del plano, hacia el sur) |
-| `robotHome.heading` | rad | Rumbo inicial del robot |
+| `robotHome.position.x` | m | Waiting position of the robot (floor-plan x) |
+| `robotHome.position.y` | m | Waiting position of the robot (floor-plan y, pointing south) |
+| `robotHome.heading` | rad | Initial heading of the robot |
 
-### 1.6 `attempts[]` (estado final de cada intento)
-| Campo | Tipo | Descripción |
+### 1.6 `attempts[]` (final state of each attempt)
+| Field | Type | Description |
 |---|---|---|
-| `attempts[].attempt` | número | Número de intento (1, 2, …) |
-| `attempts[].status` | texto | `not_started`, `open` o `closed` |
-| `attempts[].taskId` | texto o nulo | Tarea aceptada |
-| `attempts[].targetCounterId` | texto o nulo | Destino objetivo de la tarea: mostrador (`CK-A`), vuelo (`ZM2041`) o puesto (`DESK-785`) |
-| `attempts[].acceptedAt` | ms (simulación) | Instante de aceptación de la tarea |
-| `attempts[].closedAt` | ms (simulación) | Instante de cierre |
-| `attempts[].acceptedAtReal` | ms (real) | Aceptación en tiempo real |
-| `attempts[].closedAtReal` | ms (real) | Cierre en tiempo real |
-| `attempts[].outcome` | texto o nulo | Valor de cierre: `success_independent`, `success_assisted` o `abandoned`; `null` si sigue abierto. Pedir un destino incorrecto **no cierra** el intento: es un error (`errors`) |
-| `attempts[].selectedCounterId` | texto o nulo | Último destino seleccionado en la pantalla |
-| `attempts[].guideRequestedFor` | texto o nulo | Último destino pedido al robot (el que cuenta para el éxito, D-019) |
-| `attempts[].guideRequestedAt` | ms (simulación) | Instante de la última petición de guía |
-| `attempts[].helps` | número | Ayudas marcadas por el moderador |
-| `attempts[].errors` | número | Errores del participante (destino incorrecto pedido, 3 s en una zona equivocada) |
+| `attempts[].attempt` | number | Attempt number (1, 2, …) |
+| `attempts[].status` | text | `not_started`, `open` or `closed` |
+| `attempts[].taskId` | text or null | Accepted task |
+| `attempts[].targetCounterId` | text or null | Target destination of the task: counter (`CK-A`), flight (`ZM2041`) or desk (`DESK-785`) |
+| `attempts[].acceptedAt` | ms (simulation) | Instant at which the task was accepted |
+| `attempts[].closedAt` | ms (simulation) | Closing instant |
+| `attempts[].acceptedAtReal` | ms (real) | Acceptance in real time |
+| `attempts[].closedAtReal` | ms (real) | Closing in real time |
+| `attempts[].outcome` | text or null | Closing value: `success_independent`, `success_assisted` or `abandoned`; `null` if still open. Requesting a wrong destination **does not close** the attempt: it is an error (`errors`) |
+| `attempts[].selectedCounterId` | text or null | Last destination selected on the screen |
+| `attempts[].guideRequestedFor` | text or null | Last destination requested from the robot (the one that counts for success, D-019) |
+| `attempts[].guideRequestedAt` | ms (simulation) | Instant of the last guidance request |
+| `attempts[].helps` | number | Helps marked by the moderator |
+| `attempts[].errors` | number | Participant errors (wrong destination requested, 3 s in a wrong zone) |
 
 ### 1.7 `events[]`
-| Campo | Tipo | Descripción |
+| Field | Type | Description |
 |---|---|---|
-| `events[].seq` | número | Orden del evento en la sesión (1, 2, …) |
-| `events[].attempt` | número | Intento visible cuando se registró |
-| `events[].t_elapsed` | ms (simulación) | Reloj de simulación |
-| `events[].t_real` | ms (real) | Tiempo real desde el inicio de la sesión |
-| `events[].t_wall` | texto ISO | Hora de pared (informativa) |
-| `events[].actor` | texto | `participant`, `robot`, `moderator`, `operator` (operador del Mago de Oz, C09, bloque 9) o `system`; coincide con el prefijo del tipo |
-| `events[].type` | texto | Tipo de evento (§1.9) |
-| `events[].data` | objeto | Datos del evento, según el tipo (§1.9) |
+| `events[].seq` | number | Order of the event in the session (1, 2, …) |
+| `events[].attempt` | number | Attempt visible when the event was recorded |
+| `events[].t_elapsed` | ms (simulation) | Simulation clock |
+| `events[].t_real` | ms (real) | Real time since the start of the session |
+| `events[].t_wall` | ISO text | Wall-clock time (informational) |
+| `events[].actor` | text | `participant`, `robot`, `moderator`, `operator` (Wizard of Oz operator, C09, block 9) or `system`; matches the prefix of the type |
+| `events[].type` | text | Event type (§1.9) |
+| `events[].data` | object | Event data, depending on the type (§1.9) |
 
 ### 1.8 `poses[]`
-| Campo | Unidad | Descripción |
+| Field | Unit | Description |
 |---|---|---|
-| `poses[].t` | ms (simulación) | Instante de la muestra |
-| `poses[].attempt` | — | Intento vigente **en el momento de capturar** la muestra (nuevo en 0.2). Un reinicio posterior, aunque ocurra en el mismo instante de simulación, no lo cambia |
-| `poses[].robot.x` | m | Posición del robot |
-| `poses[].robot.y` | m | Posición del robot |
-| `poses[].robot.h` | rad | Rumbo del robot |
-| `poses[].passenger.x` | m | Posición del pasajero |
-| `poses[].passenger.y` | m | Posición del pasajero |
-| `poses[].passenger.h` | rad | Rumbo del pasajero |
+| `poses[].t` | ms (simulation) | Instant of the sample |
+| `poses[].attempt` | — | Current attempt **at the moment the sample is captured** (new in 0.2). A later reset, even if it occurs at the same simulation instant, does not change it |
+| `poses[].robot.x` | m | Robot position |
+| `poses[].robot.y` | m | Robot position |
+| `poses[].robot.h` | rad | Robot heading |
+| `poses[].passenger.x` | m | Passenger position |
+| `poses[].passenger.y` | m | Passenger position |
+| `poses[].passenger.h` | rad | Passenger heading |
 
-**Antes de «Empezar»** (regla del protocolo actual, aceptada por Work en la revisión de la PR #17): desde `appVersion` `0.3.0-b8`, mientras la tarjeta de la tarea está abierta el pasajero no se mueve, y las poses anteriores a `participant.task_accepted` quedan en el punto de salida. En la versión académica `8a91a40` y hasta `0.2.3-rehearsal.1` el pasajero podía caminar detrás de la tarjeta: sus poses previas a la aceptación pueden variar y el intento podía empezar desde una posición distinta del punto de salida.
+**Before «Empezar» ("Start")** (rule of the current protocol, accepted by Work in the review of PR #17): since `appVersion` `0.3.0-b8`, the passenger does not move while the task card is open, and the poses prior to `participant.task_accepted` stay at the starting point. In the academic version `8a91a40` and up to `0.2.3-rehearsal.1`, the passenger could walk behind the card: their poses prior to acceptance may vary, and the attempt could start from a position other than the starting point.
 
-### 1.9 Tipos de evento y sus datos
-| Tipo | Datos (`data`) | Cuándo |
+### 1.9 Event types and their data
+| Type | Data (`data`) | When |
 |---|---|---|
-| `system.session_created` | copia de `meta` (todos los campos de §1.2 y §1.3) | Al crear la sesión |
+| `system.session_created` | copy of `meta` (all the fields of §1.2 and §1.3) | When the session is created |
 | `participant.task_accepted` | `attempt`, `taskId`, `targetCounterId` | «Empezar» |
-| `participant.kiosk_destinations_opened` | — | «Pedir ayuda» o «Cambiar» |
-| `participant.destination_selected` | `counterId`, `correct` | Elección de un destino en la pantalla |
-| `participant.guide_requested` | `counterId` | «Guíame» |
-| `participant.error` | `kind` (`wrong_destination_requested` o `wrong_counter_reached`), `counterId`, `targetCounterId`; **solo en sesiones C09**, `provenance` y `operatorTurn` | Destino incorrecto pedido, o 3 s en una zona que no es la objetivo. En C09, `provenance` dice de dónde salió el destino confirmado con «Guíame»: `participant_choice` (lo eligió en la pantalla), `operator_route` (lo tramitó el operador siguiendo el guion, p. ej. petición clara de B) u `operator_route_after_deviation` (lo tramitó el operador **contra** el guion: la acción del participante se conserva, pero **no** debe leerse como si hubiera pedido ese destino de viva voz). `operatorTurn` es el turno de esa tramitación, o `null` |
-| `participant.robot_stop_requested` | — | «Detener» |
-| `participant.robot_resume_requested` | `after` (`manual_pause` o `follow_wait`) | «Reanudar», tras una pausa manual o tras una espera por distancia ya recuperada |
-| `participant.camera_changed` | `view` (`firstPerson` u `observeRobot`) | Tecla V o botón |
-| `participant.board_consulted` | `open` | Panel de facturación abierto o cerrado (F) |
-| `participant.shortcuts_changed` | `singleKeyShortcuts` | Atajos de una tecla activados (`on`) o desactivados (`off`) durante la sesión (bloque 8). Solo se registra cuando cambian |
-| `participant.entered_wait_zone` | `counterId` | Entrada en una zona de espera |
-| `participant.left_wait_zone` | `counterId` | Salida de una zona de espera |
-| `participant.reached_target_unguided` | `counterId`, `lastGuideRequestedFor` | 3 s en la zona objetivo sin haberla pedido al robot |
-| `robot.no_route` | `counterId` | El robot no encuentra ruta |
-| `robot.guide_started` | `counterId`, `pathLength` (m), `waypoints` | Inicio del guiado |
-| `robot.arrived` | `counterId`, `robotToPassenger` (m), `passengerInTargetZone` | El robot llega a su parada |
-| `robot.screen_changed` | `screen` | Cambio de pantalla del robot |
-| `robot.state_changed` | `from`, `to` | Cambio de estado del robot: `idle`, `interact`, `guide`, `paused` (pausa manual), `arrived`, `waiting_passenger` (espera por distancia, bloque 7) o `blocked` (bloqueo por proximidad, bloque 7) |
-| `robot.follow_lost` | `distanceM` (m), `thresholdM` (m), `sustainedMs` (ms, simulación) | Seguimiento adaptativo: separación mayor que el umbral sostenida el tiempo configurado; el robot se detiene y espera |
-| `robot.follow_recovered` | `distanceM` (m), `thresholdM` (m), `sustainedMs` (ms), `waitedMs` (ms desde el inicio de la espera) | Separación igual o menor que el umbral de recuperación sostenida el tiempo configurado; se habilita «Reanudar» |
-| `robot.follow_recovery_revoked` | `distanceM` (m), `thresholdM` (m), `waitedMs` (ms) | Tras recuperar, el pasajero vuelve a superar el umbral de recuperación: «Reanudar» se deshabilita y el contador vuelve a 0 (revisión de `4b041ce`) |
-| `robot.follow_resumed` | `waitedMs` (ms) | El pasajero pulsa «Reanudar» tras recuperar la distancia; el robot sigue guiando |
-| `robot.blocked` | `reason` (`passenger_in_path`), `distanceM` (m), `thresholdM` (m) | Colisiones activadas: el siguiente desplazamiento real del robot le acercaría al pasajero por debajo de la distancia de bloqueo; el robot deja de avanzar |
-| `robot.unblocked` | `reason` (`passenger_clear` o `manual_pause`), `blockedMs` (ms), `distanceM` (m) | Fin del bloqueo: el pasajero se apartó, o una pausa manual lo sustituye |
-| `moderator.help_given` | `note` | «Marcar ayuda» |
-| `moderator.abandon_marked` | `reason` | «Marcar abandono» o reinicio con intento abierto |
-| `moderator.attempt_reset` | `attempt` | «Reiniciar intento» |
-| `system.attempt_closed` | `attempt`, `outcome`, `taskId`, `lastGuideRequestedFor`, `timeOnTaskMs` (ms, simulación), `timeOnTaskRealMs` (ms, real), `errors`, `helps` | Cierre del intento |
-| `system.visibility_changed` | `hidden` | La pestaña del pasajero se oculta o vuelve |
-| `system.time_gap` | `realGapMs`, `simulatedMs`, `capped` | Hueco largo entre fotogramas (p. ej. reposo) |
-| `system.request_target_discrepancy` | `turn`, `requested`, `target`, `basis` | C09: la **clasificación final** de un turno respondido es una petición clara de un destino distinto del de la tarea (p. ej. B con la tarea A). Se registra una vez por turno respondido, al presentar la respuesta, y **no se corrige** (`basis: final_classification_of_turn`). Una clasificación corregida antes de responder no cuenta; todas las revisiones quedan en `operator.request_classified` |
-| `operator.turn_started` | `turn`, `boundary` | C09: el operador marca el inicio de un turno del participante. `boundary: manual`: **marca manual, no un tiempo de habla detectado** |
-| `operator.turn_ended` | `turn`, `boundary`, `durationMs` (ms, simulación), `durationRealMs` (ms, real) | C09: marca manual del fin del turno |
-| `operator.request_transcribed` | `turn`, `text`, `origin`, `revision` | C09: transcripción manual de lo que el operador oyó (`origin: manual_transcription`). Cada guardado es una revisión. **Nunca se muestra al participante** |
-| `operator.request_classified` | `turn`, `category`, `destination`, `expectedResponseId`, `reclassified` | C09: clasificación de la petición (`clear_A`, `clear_B`, `ambiguous`, `out_of_catalogue`, `off_task`) y respuesta que prescribe el guion |
-| `operator.response_selected` | `turn`, `responseId`, `expectedResponseId`, `followsScript`, `category`, `kind`, `text`, `destination`, `screen`, `decisionLatencyFromTurnEndMs` (ms, simulación), `decisionLatencyFromTurnEndRealMs` (ms, real) | C09: **decisión del operador y su aplicación** al estado de la pantalla, en el mismo instante dentro del simulador. Solo respuestas del guion; `followsScript: false` si no es la prescrita. `kind`: `route` (confirmación del destino), `clarification`, `screen_choice` (lista en pantalla), `information` (fuera del catálogo) o `redirect` (petición ajena a la tarea). La latencia va desde la marca manual del fin del turno hasta esta decisión; **no** hasta su aparición en pantalla |
-| `operator.error` | `turn`, `kind`, `expectedResponseId`, `chosenResponseId`, `category` | C09: equivocación del operador (`kind: script_deviation`). Separada de `participant.error` |
-| `operator.note` | `turn`, `text` | C09: nota libre del operador; no se muestra al participante |
-| `operator.command_rejected` | `op`, `reason`, `commandId`, `commandAttempt`, `commandTurn`, `currentAttempt`, `commandSessionId` | C09: orden del operador rechazada: `other_session`, `duplicate`, `other_attempt`, `stale_turn`, `turn_not_ended`, `not_classified`, `already_responded`, `guidance_already_requested`, etc. No cambia nada |
-| `operator.debrief_shown` | `scriptId`, `textStatus` | C09: el operador muestra la explicación final al participante, con el intento cerrado |
-| `robot.response_presented` | `turn`, `responseId`, `screen`, `confirmedBy`, `presentationLatencyFromDecisionMs` (ms, simulación), `presentationLatencyFromDecisionRealMs` (ms, real), `presentationLatencyFromTurnEndMs` (ms, simulación), `presentationLatencyFromTurnEndRealMs` (ms, real) | C09: **confirmación de que la respuesta está pintada** en el **panel del pasajero** (la pantalla HTML del robot, `confirmedBy: passenger_panel`; `test` en pruebas unitarias). La vista del pasajero la envía después del fotograma que pinta el panel con la pantalla y el texto esperados. **No demuestra que el participante la haya leído** y no mide la pantalla 3D del robot. Una por respuesta |
-| `robot.presentation_confirmation_rejected` | `attempt`, `turn`, `responseId`, `reason`, `confirmedBy` | C09: confirmación de pintado rechazada: `other_attempt` (una confirmación atrasada de un intento anterior, aunque coincidan turno y respuesta), `duplicate`, `nothing_pending`, `other_response` o `screen_changed`. No cambia nada |
-| `robot.presentation_unconfirmed` | `turn`, `responseId`, `reason` | C09: una respuesta aplicada quedó sin confirmación de pintado porque otra la sustituyó (`replaced`), la pantalla cambió antes (`screen_changed`, p. ej. el participante pulsó un botón) o el intento se reinició (`attempt_reset`) |
+| `participant.kiosk_destinations_opened` | — | «Pedir ayuda» ("Ask for help") or «Cambiar» ("Change") |
+| `participant.destination_selected` | `counterId`, `correct` | Choice of a destination on the screen |
+| `participant.guide_requested` | `counterId` | «Guíame» ("Guide me") |
+| `participant.error` | `kind` (`wrong_destination_requested` or `wrong_counter_reached`), `counterId`, `targetCounterId`; **only in C09 sessions**, `provenance` and `operatorTurn` | Wrong destination requested, or 3 s in a zone that is not the target. In C09, `provenance` states where the destination confirmed with «Guíame» came from: `participant_choice` (chosen by the participant on the screen), `operator_route` (dispatched by the operator following the script, e.g. a clear request for B) or `operator_route_after_deviation` (dispatched by the operator **against** the script: the participant's action is kept, but it must **not** be read as if the participant had requested that destination out loud). `operatorTurn` is the turn of that dispatch, or `null` |
+| `participant.robot_stop_requested` | — | «Detener» ("Stop") |
+| `participant.robot_resume_requested` | `after` (`manual_pause` or `follow_wait`) | «Reanudar», after a manual pause or after a distance wait once the distance has been recovered |
+| `participant.camera_changed` | `view` (`firstPerson` or `observeRobot`) | V key or button |
+| `participant.board_consulted` | `open` | Check-in board opened or closed (F) |
+| `participant.shortcuts_changed` | `singleKeyShortcuts` | Single-key shortcuts turned on (`on`) or off (`off`) during the session (block 8). Recorded only when they change |
+| `participant.entered_wait_zone` | `counterId` | Entry into a wait zone |
+| `participant.left_wait_zone` | `counterId` | Exit from a wait zone |
+| `participant.reached_target_unguided` | `counterId`, `lastGuideRequestedFor` | 3 s in the target zone without having requested it from the robot |
+| `robot.no_route` | `counterId` | The robot finds no route |
+| `robot.guide_started` | `counterId`, `pathLength` (m), `waypoints` | Start of guiding |
+| `robot.arrived` | `counterId`, `robotToPassenger` (m), `passengerInTargetZone` | The robot reaches its stop |
+| `robot.screen_changed` | `screen` | Change of robot screen |
+| `robot.state_changed` | `from`, `to` | Change of robot state: `idle`, `interact`, `guide`, `paused` (manual pause), `arrived`, `waiting_passenger` (distance wait, block 7) or `blocked` (proximity blockage, block 7) |
+| `robot.follow_lost` | `distanceM` (m), `thresholdM` (m), `sustainedMs` (ms, simulation) | Adaptive following: separation greater than the threshold, sustained for the configured time; the robot stops and waits |
+| `robot.follow_recovered` | `distanceM` (m), `thresholdM` (m), `sustainedMs` (ms), `waitedMs` (ms since the start of the wait) | Separation equal to or smaller than the recovery threshold, sustained for the configured time; «Reanudar» is enabled |
+| `robot.follow_recovery_revoked` | `distanceM` (m), `thresholdM` (m), `waitedMs` (ms) | After recovering, the passenger exceeds the recovery threshold again: «Reanudar» is disabled and the counter goes back to 0 (review of `4b041ce`) |
+| `robot.follow_resumed` | `waitedMs` (ms) | The passenger presses «Reanudar» after recovering the distance; the robot continues guiding |
+| `robot.blocked` | `reason` (`passenger_in_path`), `distanceM` (m), `thresholdM` (m) | Collisions on: the robot's next actual displacement would bring it closer to the passenger than the blocking distance; the robot stops advancing |
+| `robot.unblocked` | `reason` (`passenger_clear` or `manual_pause`), `blockedMs` (ms), `distanceM` (m) | End of the blockage: the passenger moved away, or a manual pause replaces it |
+| `moderator.help_given` | `note` | «Marcar ayuda» ("Mark help") |
+| `moderator.abandon_marked` | `reason` | «Marcar abandono» ("Mark abandonment") or a reset with the attempt open |
+| `moderator.attempt_reset` | `attempt` | «Reiniciar intento» ("Restart attempt") |
+| `system.attempt_closed` | `attempt`, `outcome`, `taskId`, `lastGuideRequestedFor`, `timeOnTaskMs` (ms, simulation), `timeOnTaskRealMs` (ms, real), `errors`, `helps` | Closing of the attempt |
+| `system.visibility_changed` | `hidden` | The passenger tab is hidden or comes back |
+| `system.time_gap` | `realGapMs`, `simulatedMs`, `capped` | Long gap between frames (e.g. sleep) |
+| `system.request_target_discrepancy` | `turn`, `requested`, `target`, `basis` | C09: the **final classification** of an answered turn is a clear request for a destination other than the task's (e.g. B with task A). It is recorded once per answered turn, when the response is presented, and **is not corrected** (`basis: final_classification_of_turn`). A classification corrected before responding does not count; all revisions remain in `operator.request_classified` |
+| `operator.turn_started` | `turn`, `boundary` | C09: the operator marks the start of a participant turn. `boundary: manual`: **a manual mark, not a detected speech time** |
+| `operator.turn_ended` | `turn`, `boundary`, `durationMs` (ms, simulation), `durationRealMs` (ms, real) | C09: manual mark of the end of the turn |
+| `operator.request_transcribed` | `turn`, `text`, `origin`, `revision` | C09: manual transcription of what the operator heard (`origin: manual_transcription`). Each save is a revision. **Never shown to the participant** |
+| `operator.request_classified` | `turn`, `category`, `destination`, `expectedResponseId`, `reclassified` | C09: classification of the request (`clear_A`, `clear_B`, `ambiguous`, `out_of_catalogue`, `off_task`) and the response the script prescribes |
+| `operator.response_selected` | `turn`, `responseId`, `expectedResponseId`, `followsScript`, `category`, `kind`, `text`, `destination`, `screen`, `decisionLatencyFromTurnEndMs` (ms, simulation), `decisionLatencyFromTurnEndRealMs` (ms, real) | C09: **the operator's decision and its application** to the screen state, at the same instant within the simulator. Script responses only; `followsScript: false` if it is not the prescribed one. `kind`: `route` (destination confirmation), `clarification`, `screen_choice` (on-screen list), `information` (outside the catalog) or `redirect` (request unrelated to the task). The latency runs from the manual mark of the end of the turn to this decision; **not** to its appearance on the screen |
+| `operator.error` | `turn`, `kind`, `expectedResponseId`, `chosenResponseId`, `category` | C09: operator mistake (`kind: script_deviation`). Kept separate from `participant.error` |
+| `operator.note` | `turn`, `text` | C09: free-text note by the operator; not shown to the participant |
+| `operator.command_rejected` | `op`, `reason`, `commandId`, `commandAttempt`, `commandTurn`, `currentAttempt`, `commandSessionId` | C09: operator command rejected: `other_session`, `duplicate`, `other_attempt`, `stale_turn`, `turn_not_ended`, `not_classified`, `already_responded`, `guidance_already_requested`, etc. It changes nothing |
+| `operator.debrief_shown` | `scriptId`, `textStatus` | C09: the operator shows the final explanation to the participant, with the attempt closed |
+| `robot.response_presented` | `turn`, `responseId`, `screen`, `confirmedBy`, `presentationLatencyFromDecisionMs` (ms, simulation), `presentationLatencyFromDecisionRealMs` (ms, real), `presentationLatencyFromTurnEndMs` (ms, simulation), `presentationLatencyFromTurnEndRealMs` (ms, real) | C09: **confirmation that the response is rendered** on the **passenger panel** (the robot's HTML screen, `confirmedBy: passenger_panel`; `test` in unit tests). The passenger view sends it after the frame that renders the panel with the expected screen and text. **It does not prove that the participant has read it**, and it does not measure the robot's 3D screen. One per response |
+| `robot.presentation_confirmation_rejected` | `attempt`, `turn`, `responseId`, `reason`, `confirmedBy` | C09: render confirmation rejected: `other_attempt` (a late confirmation from a previous attempt, even if turn and response match), `duplicate`, `nothing_pending`, `other_response` or `screen_changed`. It changes nothing |
+| `robot.presentation_unconfirmed` | `turn`, `responseId`, `reason` | C09: an applied response was left without render confirmation because another one replaced it (`replaced`), the screen changed first (`screen_changed`, e.g. the participant pressed a button) or the attempt was reset (`attempt_reset`) |
 
 ## 2. CSV
-Tres archivos por sesión (cuatro en sesiones C09: §2.5), separados por comas, codificación UTF-8, fin de línea CRLF (RFC 4180). Desde la vista del investigador: botones «CSV: eventos · poses · intentos». Para archivos JSON ya exportados, incluidos los `session@0.1`:
+Three files per session (four in C09 sessions: §2.5), comma-separated, UTF-8 encoding, CRLF line endings (RFC 4180). From the researcher view: the «CSV: eventos · poses · intentos» ("CSV: events · poses · attempts") buttons. For JSON files already exported, including `session@0.1` ones:
 
 ```
 node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta>]
 ```
 
-### 2.1 Columnas comunes (en las tres tablas)
-| Columna | Descripción |
+### 2.1 Common columns (in all three tables)
+| Column | Description |
 |---|---|
-| `schema` | Esquema del JSON de origen (`session@0.1` o `session@0.2`) |
+| `schema` | Schema of the source JSON (`session@0.1` or `session@0.2`) |
 | `session_id` | `meta.sessionId` |
 | `participant_code` | `meta.participantCode` |
 | `session_type` | `meta.sessionType` |
 | `condition` | `meta.condition` |
-| `following` | `meta.conditions.following` (`fixed` o `adaptive`); `unknown` en archivos anteriores al bloque 7 |
-| `collisions` | `meta.conditions.collisions` (`off` u `on`); `unknown` en archivos anteriores al bloque 7 |
-| `single_key_shortcuts` | `meta.input.singleKeyShortcuts` al empezar la sesión (`on` u `off`); los cambios están en los eventos. `unknown` en archivos anteriores al bloque 8 |
-| `automated_test` | `meta.automatedTest` (`true` en pruebas automáticas); `unknown` en archivos anteriores al bloque 9 |
-| `control` | `meta.conditions.control` (`scripted` o `wizard`); `unknown` en archivos anteriores al bloque 9, que eran guionizados |
-| `channel` | `meta.conditions.channel` (`screen` u `oral_request_written_response`); `unknown` en archivos anteriores al bloque 9 |
-| `wizard_script_id` | `meta.config.wizardScriptId`; vacío fuera de C09; `unknown` en archivos anteriores al bloque 9 |
-| `wizard_script_hash` | `meta.config.wizardScriptHash`; vacío fuera de C09; `unknown` en archivos anteriores al bloque 9 |
-| `exported_at_t_elapsed_ms` | `exportedAt.t_elapsed`: instante de corte de la exportación (ms, simulación); `unknown` en archivos anteriores |
-| `app_version` | `meta.appVersion` (etiqueta legible) |
-| `build_commit` | `meta.build.commit`; `unknown` en archivos 0.1 |
-| `build_built_at_utc` | `meta.build.builtAtUtc`; `unknown` en 0.1 |
-| `build_tree_clean` | `meta.build.treeClean`; `unknown` si es nulo o falta |
-| `config_effective_hash` | `meta.config.effectiveHash`; `unknown` en 0.1 |
+| `following` | `meta.conditions.following` (`fixed` or `adaptive`); `unknown` in files prior to block 7 |
+| `collisions` | `meta.conditions.collisions` (`off` or `on`); `unknown` in files prior to block 7 |
+| `single_key_shortcuts` | `meta.input.singleKeyShortcuts` at the start of the session (`on` or `off`); the changes are in the events. `unknown` in files prior to block 8 |
+| `automated_test` | `meta.automatedTest` (`true` in automated tests); `unknown` in files prior to block 9 |
+| `control` | `meta.conditions.control` (`scripted` or `wizard`); `unknown` in files prior to block 9, which were scripted |
+| `channel` | `meta.conditions.channel` (`screen` or `oral_request_written_response`); `unknown` in files prior to block 9 |
+| `wizard_script_id` | `meta.config.wizardScriptId`; empty outside C09; `unknown` in files prior to block 9 |
+| `wizard_script_hash` | `meta.config.wizardScriptHash`; empty outside C09; `unknown` in files prior to block 9 |
+| `exported_at_t_elapsed_ms` | `exportedAt.t_elapsed`: cutoff instant of the export (ms, simulation); `unknown` in older files |
+| `app_version` | `meta.appVersion` (human-readable label) |
+| `build_commit` | `meta.build.commit`; `unknown` in 0.1 files |
+| `build_built_at_utc` | `meta.build.builtAtUtc`; `unknown` in 0.1 |
+| `build_tree_clean` | `meta.build.treeClean`; `unknown` if null or missing |
+| `config_effective_hash` | `meta.config.effectiveHash`; `unknown` in 0.1 |
 | `scenario_id` | `meta.scenarioId` |
-| `scenario_hash` | `meta.config.scenarioHash`; `unknown` en 0.1 |
-| `floorplan_hash` | `meta.config.floorplanHash` o, en 0.1, `meta.floorplanHash` |
-| `checkin_id` | `meta.config.checkinId`; vacío si no se usó; `unknown` en 0.1 |
-| `checkin_hash` | `meta.config.checkinHash`; vacío si no se usó; `unknown` en 0.1 |
-| `params_hash` | `meta.config.paramsHash`; `unknown` en 0.1 |
+| `scenario_hash` | `meta.config.scenarioHash`; `unknown` in 0.1 |
+| `floorplan_hash` | `meta.config.floorplanHash` or, in 0.1, `meta.floorplanHash` |
+| `checkin_id` | `meta.config.checkinId`; empty if not used; `unknown` in 0.1 |
+| `checkin_hash` | `meta.config.checkinHash`; empty if not used; `unknown` in 0.1 |
+| `params_hash` | `meta.config.paramsHash`; `unknown` in 0.1 |
 
-### 2.2 `…_eventos.csv` (una fila por evento)
-| Columna | Unidad | Descripción |
+### 2.2 `…_eventos.csv` (one row per event)
+| Column | Unit | Description |
 |---|---|---|
 | `attempt` | — | `events[].attempt` |
 | `seq` | — | `events[].seq` |
-| `t_elapsed_ms` | ms (simulación) | `events[].t_elapsed` |
+| `t_elapsed_ms` | ms (simulation) | `events[].t_elapsed` |
 | `t_real_ms` | ms (real) | `events[].t_real` |
 | `t_wall_iso` | ISO | `events[].t_wall` |
-| `origin` | — | `events[].actor`: `participant`, `robot`, `moderator`, `operator` (C09, bloque 9) o `system`. Los datos del operador (turnos, transcripciones, decisiones, errores) nunca llevan `participant` |
+| `origin` | — | `events[].actor`: `participant`, `robot`, `moderator`, `operator` (C09, block 9) or `system`. Operator data (turns, transcriptions, decisions, errors) never carry `participant` |
 | `type` | — | `events[].type` (§1.9) |
-| `destination_id` | — | `data.counterId` cuando el evento lo tiene (mostrador, vuelo o `DESK-n`); vacío si no |
-| `data_json` | — | `events[].data` completo, en JSON |
+| `destination_id` | — | `data.counterId` when the event has it (counter, flight or `DESK-n`); empty otherwise |
+| `data_json` | — | Full `events[].data`, in JSON |
 
-### 2.3 `…_poses.csv` (una fila por muestra)
-| Columna | Unidad | Descripción |
+### 2.3 `…_poses.csv` (one row per sample)
+| Column | Unit | Description |
 |---|---|---|
-| `attempt` | — | `poses[].attempt` tal como se registró. En archivos sin ese dato (0.1) se reconstruye con la regla de §3.1; `unknown` si no puede resolverse con certeza |
-| `attempt_basis` | — | `recorded` (registrado al capturar la muestra), `reconstructed` (reconstruido, §3.1) o `unknown` |
-| `t_elapsed_ms` | ms (simulación) | `poses[].t` |
-| `origin` | — | Siempre `sim` |
+| `attempt` | — | `poses[].attempt` as recorded. In files without that data item (0.1), it is reconstructed with the rule of §3.1; `unknown` if it cannot be resolved with certainty |
+| `attempt_basis` | — | `recorded` (recorded when the sample was captured), `reconstructed` (reconstructed, §3.1) or `unknown` |
+| `t_elapsed_ms` | ms (simulation) | `poses[].t` |
+| `origin` | — | Always `sim` |
 | `robot_x_m` | m | `poses[].robot.x` |
 | `robot_y_m` | m | `poses[].robot.y` |
 | `robot_heading_rad` | rad | `poses[].robot.h` |
@@ -265,120 +265,120 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 | `passenger_y_m` | m | `poses[].passenger.y` |
 | `passenger_heading_rad` | rad | `poses[].passenger.h` |
 
-### 2.4 `…_intentos.csv` (una fila por intento iniciado)
-| Columna | Unidad | Descripción |
+### 2.4 `…_intentos.csv` (one row per started attempt)
+| Column | Unit | Description |
 |---|---|---|
-| `attempt` | — | Número de intento |
-| `origin` | — | Siempre `derived`: calculado con `summarize()` a partir de los eventos (R4) |
-| `task_id` | — | Tarea aceptada |
+| `attempt` | — | Attempt number |
+| `origin` | — | Always `derived`: calculated with `summarize()` from the events (R4) |
+| `task_id` | — | Accepted task |
 | `target_id` | — | `attempts[].targetCounterId` |
-| `status` | — | `open` o `closed` |
-| `outcome` | — | `success_independent`, `success_assisted`, `abandoned` u `open` |
-| `time_on_task_ms` | ms (simulación) | Del `participant.task_accepted` al `system.attempt_closed`; vacío si sigue abierto |
-| `time_on_task_real_ms` | ms (real) | Igual, en tiempo real |
-| `errors` | — | Eventos `participant.error` del intento |
-| `helps` | — | Eventos `moderator.help_given` del intento |
-| `last_guide_requested_for` | — | Destino del último `robot.guide_started` |
-| `robot_arrived_before_close` | — | `true` si hubo `robot.arrived` antes del cierre |
-| `reached_target_unguided` | — | Veces que el pasajero pasó 3 s en la zona objetivo sin haberla pedido |
-| `follow_waits` | — | Esperas por distancia del intento (transiciones a `waiting_passenger`) |
-| `follow_wait_ms` | ms (simulación) | Tiempo total en espera por distancia. **No se descuenta** de `time_on_task_ms`. Una espera abierta al cerrar el intento termina con el cierre; una espera abierta en un intento todavía abierto se mide **hasta el instante de corte** (`exportedAt`). En un archivo sin corte esa duración es `unknown` |
-| `blocks` | — | Bloqueos por proximidad del intento (transiciones a `blocked`) |
-| `blocked_ms` | ms (simulación) | Tiempo total bloqueado por proximidad; tampoco se descuenta del tiempo en tarea. Mismo tratamiento de los bloqueos abiertos que `follow_wait_ms` |
-| `wizard_turns` | — | C09: turnos marcados por el operador. `na` en sesiones guionizadas; `unknown` en archivos anteriores al bloque 9 (igual en las cinco columnas siguientes) |
-| `wizard_clarifications` | — | C09: respuestas aplicadas de tipo `clarification` (solo las dos aclaraciones del guion) |
-| `wizard_screen_choice_offers` | — | C09: veces que se ofreció elegir en la pantalla (`screen_choice`). **No es una aclaración** |
-| `wizard_out_of_catalogue_infos` | — | C09: respuestas `information` (destino fuera del catálogo) |
-| `wizard_off_task_redirects` | — | C09: respuestas `redirect` (petición ajena a la tarea). No son errores del participante |
-| `turns_after_clarification` | — | C09: turnos abiertos después de una respuesta que no fue una tramitación. **No demuestra que el participante reformulara** su petición: eso exige codificar lo dicho |
-| `operator_errors` | — | C09: `operator.error` del intento (equivocaciones del operador, separadas de `errors`, que son del participante) |
-| `request_discrepancies` | — | C09: turnos respondidos cuya clasificación final es una petición clara de un destino distinto del de la tarea |
-| `errors_after_operator_deviation` | — | C09: de los `errors` del participante, los que siguieron a una tramitación del operador contra el guion (`provenance: operator_route_after_deviation`). No deben leerse como peticiones orales equivocadas |
-| `responses_applied` | — | C09: respuestas decididas y aplicadas al estado de la pantalla |
-| `responses_presented` | — | C09: de ellas, las que la vista del pasajero confirmó pintadas en su panel |
-| `decision_latency_median_real_ms` | ms (real) | C09: mediana, desde la marca manual del fin del turno hasta la **decisión/aplicación** del operador; vacío si no hubo respuestas |
-| `presentation_latency_median_real_ms` | ms (real) | C09: mediana, desde la marca manual del fin del turno hasta la **confirmación de pintado** en el panel del pasajero; vacío si ninguna se confirmó |
+| `status` | — | `open` or `closed` |
+| `outcome` | — | `success_independent`, `success_assisted`, `abandoned` or `open` |
+| `time_on_task_ms` | ms (simulation) | From `participant.task_accepted` to `system.attempt_closed`; empty if still open |
+| `time_on_task_real_ms` | ms (real) | The same, in real time |
+| `errors` | — | `participant.error` events of the attempt |
+| `helps` | — | `moderator.help_given` events of the attempt |
+| `last_guide_requested_for` | — | Destination of the last `robot.guide_started` |
+| `robot_arrived_before_close` | — | `true` if there was a `robot.arrived` before closing |
+| `reached_target_unguided` | — | Number of times the passenger spent 3 s in the target zone without having requested it |
+| `follow_waits` | — | Distance waits of the attempt (transitions to `waiting_passenger`) |
+| `follow_wait_ms` | ms (simulation) | Total time in distance wait. **It is not subtracted** from `time_on_task_ms`. A wait still open when the attempt closes ends with the closing; a wait still open in an attempt that is still open is measured **up to the cutoff instant** (`exportedAt`). In a file without a cutoff, that duration is `unknown` |
+| `blocks` | — | Proximity blockages of the attempt (transitions to `blocked`) |
+| `blocked_ms` | ms (simulation) | Total time blocked by proximity; it is not subtracted from the time on task either. Open blockages are treated as in `follow_wait_ms` |
+| `wizard_turns` | — | C09: turns marked by the operator. `na` in scripted sessions; `unknown` in files prior to block 9 (the same for the next five columns) |
+| `wizard_clarifications` | — | C09: applied responses of kind `clarification` (only the two clarifications of the script) |
+| `wizard_screen_choice_offers` | — | C09: number of times a choice on the screen was offered (`screen_choice`). **It is not a clarification** |
+| `wizard_out_of_catalogue_infos` | — | C09: `information` responses (destination outside the catalog) |
+| `wizard_off_task_redirects` | — | C09: `redirect` responses (request unrelated to the task). They are not participant errors |
+| `turns_after_clarification` | — | C09: turns opened after a response that was not a dispatch. **It does not prove that the participant rephrased** the request: that requires coding what was said |
+| `operator_errors` | — | C09: `operator.error` of the attempt (operator mistakes, kept separate from `errors`, which belong to the participant) |
+| `request_discrepancies` | — | C09: answered turns whose final classification is a clear request for a destination other than the task's |
+| `errors_after_operator_deviation` | — | C09: of the participant's `errors`, those that followed a dispatch by the operator against the script (`provenance: operator_route_after_deviation`). They must not be read as mistaken oral requests |
+| `responses_applied` | — | C09: responses decided and applied to the screen state |
+| `responses_presented` | — | C09: of those, the ones the passenger view confirmed as rendered on its panel |
+| `decision_latency_median_real_ms` | ms (real) | C09: median, from the manual mark of the end of the turn to the operator's **decision/application**; empty if there were no responses |
+| `presentation_latency_median_real_ms` | ms (real) | C09: median, from the manual mark of the end of the turn to the **render confirmation** on the passenger panel; empty if none was confirmed |
 
-### 2.5 `…_turnos.csv` (una fila por turno C09; bloque 9)
-Solo en sesiones C09. Reconstruido de los eventos `operator.*` y `robot.response_presented`. Lleva las columnas comunes de §2.1.
-| Columna | Unidad | Descripción |
+### 2.5 `…_turnos.csv` (one row per C09 turn; block 9)
+Only in C09 sessions. Reconstructed from the `operator.*` and `robot.response_presented` events. It carries the common columns of §2.1.
+| Column | Unit | Description |
 |---|---|---|
-| `turn` | — | Número de turno dentro del intento |
-| `boundary` | — | `manual`: los límites del turno los marca el operador a mano; **no son tiempos de habla detectados** |
-| `turn_started_t_elapsed_ms` | ms (simulación) | Marca de inicio |
-| `turn_ended_t_elapsed_ms` | ms (simulación) | Marca de fin |
-| `turn_duration_real_ms` | ms (real) | Entre las dos marcas |
-| `transcript` | — | Última transcripción manual (`origin` del evento: `manual_transcription`) |
-| `transcript_revisions` | — | Veces que se guardó la transcripción |
-| `category` | — | Clasificación **final** del turno (la última; las anteriores están en los eventos) |
-| `classification_revisions` | — | Veces que el operador clasificó el turno |
-| `expected_response_id` | — | Respuesta que prescribe el guion |
-| `chosen_response_id` | — | Respuesta elegida por el operador |
-| `follows_script` | — | `true` si coinciden |
-| `applied_kind` | — | `route`, `clarification`, `screen_choice`, `information` o `redirect` |
-| `applied_text` | — | Texto aplicado (vacío en `route`: se muestra la confirmación existente) |
-| `applied_destination` | — | Destino tramitado en `route` |
-| `decided_t_elapsed_ms` | ms (simulación) | Instante de la decisión/aplicación |
-| `decision_latency_from_turn_end_real_ms` | ms (real) | Desde la marca manual del fin del turno hasta la decisión |
-| `presented_confirmed` | — | `true` si la vista del pasajero confirmó el pintado |
-| `presented_confirmed_by` | — | `passenger_panel` (o `test`) |
-| `presented_t_elapsed_ms` | ms (simulación) | Instante de la confirmación de pintado |
-| `presentation_latency_from_turn_end_real_ms` | ms (real) | Desde la marca manual del fin del turno hasta la confirmación de pintado |
+| `turn` | — | Turn number within the attempt |
+| `boundary` | — | `manual`: the turn boundaries are marked by hand by the operator; **they are not detected speech times** |
+| `turn_started_t_elapsed_ms` | ms (simulation) | Start mark |
+| `turn_ended_t_elapsed_ms` | ms (simulation) | End mark |
+| `turn_duration_real_ms` | ms (real) | Between the two marks |
+| `transcript` | — | Last manual transcription (`origin` of the event: `manual_transcription`) |
+| `transcript_revisions` | — | Number of times the transcription was saved |
+| `category` | — | **Final** classification of the turn (the last one; the earlier ones are in the events) |
+| `classification_revisions` | — | Number of times the operator classified the turn |
+| `expected_response_id` | — | Response the script prescribes |
+| `chosen_response_id` | — | Response chosen by the operator |
+| `follows_script` | — | `true` if they match |
+| `applied_kind` | — | `route`, `clarification`, `screen_choice`, `information` or `redirect` |
+| `applied_text` | — | Applied text (empty in `route`: the existing confirmation is shown) |
+| `applied_destination` | — | Destination dispatched in `route` |
+| `decided_t_elapsed_ms` | ms (simulation) | Instant of the decision/application |
+| `decision_latency_from_turn_end_real_ms` | ms (real) | From the manual mark of the end of the turn to the decision |
+| `presented_confirmed` | — | `true` if the passenger view confirmed the rendering |
+| `presented_confirmed_by` | — | `passenger_panel` (or `test`) |
+| `presented_t_elapsed_ms` | ms (simulation) | Instant of the render confirmation |
+| `presentation_latency_from_turn_end_real_ms` | ms (real) | From the manual mark of the end of the turn to the render confirmation |
 
-## 3. Compatibilidad con `session@0.1`
-| Aspecto | `session@0.1` | `session@0.2` |
+## 3. Compatibility with `session@0.1`
+| Aspect | `session@0.1` | `session@0.2` |
 |---|---|---|
 | `schema` | `airport-hri-lab/session@0.1` | `airport-hri-lab/session@0.2` |
-| `meta.build` | No existe: compilación **desconocida** (`unknown`) | Commit completo, fecha UTC y estado del árbol |
-| `meta.config` | No existe: hashes **desconocidos**, salvo el del plano (`meta.floorplanHash`) | Hashes de escenario, plano, facturación y parámetros, y el efectivo |
-| `meta.conditions`, `params.following`, `params.collisions` | No existen: condiciones **desconocidas** (`unknown`). Esas versiones solo tenían guiado fijo sin colisiones, pero el archivo no lo registra | Condiciones de la sesión (bloque 7) |
-| `meta.conditions.control`, `meta.conditions.channel`, `meta.automatedTest`, `meta.config.wizardScript*`, `params.control` | No existen: modo y canal **desconocidos** (`unknown`); esas versiones eran guionizadas por pantalla. Campos aditivos de 0.2 (bloque 9): el esquema no cambia | Modo C09 y canal (bloque 9) |
-| `meta.input` | No existe: atajos **desconocidos** (`unknown`). Tampoco existe en archivos 0.2 anteriores al bloque 8; el campo es aditivo y no cambia el esquema | Atajos de una tecla al empezar (bloque 8) |
-| `meta.appVersion` | Etiqueta manual; **no** distingue compilaciones (p. ej. `8a91a40` y `9a9b1ec` exportan ambos `0.2.2-b2`) | Igual, pero la identidad está en `meta.build` |
-| `poses[].attempt` | No existe: se reconstruye (§3.1) o queda `unknown` | Intento vigente al capturar cada muestra |
-| Resto de campos | Iguales | Iguales |
+| `meta.build` | Does not exist: build **unknown** (`unknown`) | Full commit, UTC date and state of the tree |
+| `meta.config` | Does not exist: hashes **unknown**, except the floor plan's (`meta.floorplanHash`) | Hashes of the scenario, floor plan, check-in and parameters, plus the effective one |
+| `meta.conditions`, `params.following`, `params.collisions` | Do not exist: conditions **unknown** (`unknown`). Those versions only had fixed guiding without collisions, but the file does not record it | Session conditions (block 7) |
+| `meta.conditions.control`, `meta.conditions.channel`, `meta.automatedTest`, `meta.config.wizardScript*`, `params.control` | Do not exist: mode and channel **unknown** (`unknown`); those versions were scripted on the screen. Additive fields of 0.2 (block 9): the schema does not change | C09 mode and channel (block 9) |
+| `meta.input` | Does not exist: shortcuts **unknown** (`unknown`). It does not exist in 0.2 files prior to block 8 either; the field is additive and does not change the schema | Single-key shortcuts at the start (block 8) |
+| `meta.appVersion` | Manual label; it does **not** distinguish builds (e.g. `8a91a40` and `9a9b1ec` both export `0.2.2-b2`) | The same, but the identity is in `meta.build` |
+| `poses[].attempt` | Does not exist: it is reconstructed (§3.1) or remains `unknown` | Current attempt when each sample was captured |
+| Other fields | Same | Same |
 
-- Un lector de `session@0.2` puede leer archivos 0.1 tratando `meta.build` y `meta.config` como ausentes. `tools/export/session-to-csv.ts` y `sessionIds()` (`src/sim/export/csv.ts`) lo hacen y escriben `unknown`.
-- `checkin_id` y `checkin_hash` valen `unknown` en archivos 0.1, porque esos archivos no dicen si se usó configuración de facturación. No se interpretan como «no usada».
+- A `session@0.2` reader can read 0.1 files by treating `meta.build` and `meta.config` as absent. `tools/export/session-to-csv.ts` and `sessionIds()` (`src/sim/export/csv.ts`) do so and write `unknown`.
+- `checkin_id` and `checkin_hash` are `unknown` in 0.1 files, because those files do not say whether a check-in configuration was used. They are not interpreted as "not used".
 
-### 3.1 Reconstrucción del intento de cada pose en archivos sin `poses[].attempt`
-Solo los reinicios del moderador (`moderator.attempt_reset`, con el nuevo número de intento en `data.attempt`) cambian el intento. Con los instantes de esos eventos:
+### 3.1 Reconstruction of the attempt of each pose in files without `poses[].attempt`
+Only the moderator's resets (`moderator.attempt_reset`, with the new attempt number in `data.attempt`) change the attempt. Using the instants of those events:
 
-| Caso | Intento asignado | `attempt_basis` |
+| Case | Assigned attempt | `attempt_basis` |
 |---|---|---|
-| Pose anterior, estrictamente, al primer reinicio | Intento inicial de la sesión (el del evento `system.session_created`) | `reconstructed` |
-| Pose estrictamente entre dos instantes de reinicio, o después del último | El intento abierto por el reinicio anterior más reciente | `reconstructed` |
-| Pose con el **mismo** instante que uno o varios reinicios | No puede saberse si se capturó antes o después del reinicio | `unknown` (intento `unknown`) |
+| Pose strictly before the first reset | Initial attempt of the session (the one in the `system.session_created` event) | `reconstructed` |
+| Pose strictly between two reset instants, or after the last one | The attempt opened by the most recent previous reset | `reconstructed` |
+| Pose at the **same** instant as one or more resets | It cannot be known whether it was captured before or after the reset | `unknown` (attempt `unknown`) |
 
-La regla anterior de este bloque («intento del último evento con `t_elapsed` ≤ instante de la pose») asignaba al intento nuevo una pose capturada en el instante de un reinicio. Por ejemplo, con T-A aceptada, 40 pasos de 0,05 s, reinicio y nueva aceptación sin otro paso, la pose de 2.000 ms del intento 1 salía como intento 2. Por eso el intento se registra ahora al capturar cada pose (revisión de Work sobre `bd24dcd`).
+The earlier rule of this block ("attempt of the last event with `t_elapsed` ≤ instant of the pose") assigned to the new attempt a pose captured at the instant of a reset. For example, with T-A accepted, 40 steps of 0.05 s, a reset and a new acceptance with no further step, the 2,000 ms pose of attempt 1 came out as attempt 2. That is why the attempt is now recorded when each pose is captured (Work's review of `bd24dcd`).
 
-## 4. Supuestos del seguimiento y de las colisiones (bloque 7, D-031)
-- **Distancia:** entre los **centros** del robot y del pasajero en el plano, en metros. No modela sensores, oclusiones ni alcance real.
-- **Reloj:** el de simulación (`t_elapsed`), en pasos fijos de 50 ms. Los temporizadores se evalúan una vez por paso, después de mover al pasajero y antes de mover al robot. «Continuo» significa que la condición se cumple en cada paso; un solo paso que no la cumple pone el temporizador a 0.
-- **Valores por defecto:** pérdida a más de 6 m durante 2 s, recuperación a 3 m o menos durante 1 s, margen de bloqueo 0,3 m, histéresis 0,2 m. Son **supuestos configurables del simulador**, no especificaciones de un robot real.
-- **Huellas:** las declaradas en `params.robotNav.footprintRadius` (0,275 m) y `params.passengerNav.footprintRadius` (0,25 m).
+## 4. Following and collision assumptions (block 7, D-031)
+- **Distance:** between the **centers** of the robot and the passenger on the floor plan, in meters. It does not model sensors, occlusions or real range.
+- **Clock:** the simulation clock (`t_elapsed`), in fixed steps of 50 ms. The timers are evaluated once per step, after moving the passenger and before moving the robot. "Continuous" means that the condition holds at every step; a single step in which it does not hold resets the timer to 0.
+- **Default values:** loss at more than 6 m for 2 s, recovery at 3 m or less for 1 s, blocking margin 0.3 m, hysteresis 0.2 m. They are **configurable assumptions of the simulator**, not specifications of a real robot.
+- **Footprints:** those declared in `params.robotNav.footprintRadius` (0.275 m) and `params.passengerNav.footprintRadius` (0.25 m).
 
-### 4.1 Instante de corte y archivos antiguos
-- Cada exportación lleva `exportedAt`, su instante de corte. El resumen por intento mide hasta él las esperas y los bloqueos que siguen abiertos en un intento abierto. Exportar **no cierra** el intento.
-- Cada exportación recalcula desde los eventos, así que no se acumulan tiempos de exportaciones anteriores. Una espera abierta durante 5 s y exportada vale 5.000 ms; exportada otra vez 3 s después, vale 8.000 ms, no 13.000.
-- **Archivos sin `exportedAt`** (anteriores a la revisión de `4b041ce`): las esperas y bloqueos cerrados se suman con normalidad. Si alguno sigue abierto al final de los eventos, su duración es `unknown`, porque el archivo no dice hasta cuándo se exportó. Los archivos anteriores al bloque 7 no tienen esperas ni bloqueos.
+### 4.1 Cutoff instant and older files
+- Each export carries `exportedAt`, its cutoff instant. The per-attempt summary measures up to it the waits and blockages that are still open in an open attempt. Exporting **does not close** the attempt.
+- Each export recalculates from the events, so times from previous exports do not accumulate. A wait that has been open for 5 s and is exported is worth 5,000 ms; exported again 3 s later, it is worth 8,000 ms, not 13,000.
+- **Files without `exportedAt`** (prior to the review of `4b041ce`): closed waits and blockages are added up normally. If any of them is still open at the end of the events, its duration is `unknown`, because the file does not say up to when it was exported. Files prior to block 7 have no waits or blockages.
 
-## 5. Modo C09 «Mago de Oz» (bloque 9, D-033)
-- **Configuración:** solo misión A/B, tarea T-A, guiado fijo y colisiones desactivadas (`?mode=wizard`). Otra combinación se rechaza antes de crear la sesión.
-- **Canal (interacción mixta):** el participante pide de viva voz. El operador lo escucha en la sala, sin reconocimiento de voz, y elige una respuesta escrita de un guion cerrado (`src/data/wizard/c09.script.json`) que aparece en la pantalla del robot. **La comprensión de la voz es simulada** (R12).
-- **Tres registros distintos:**
-  - **Petición transcrita a mano:** `operator.request_transcribed`, con `origin: manual_transcription`.
-  - **Decisión del operador:** `operator.request_classified` y `operator.response_selected`.
-  - **Respuesta efectivamente presentada:** `robot.response_presented`.
-  - Ninguno de los tres es un evento `participant.*`. Lo que el participante hace en la pantalla, como «Guíame», sigue siendo `participant.*`.
-- **Límites del turno:** los marca el operador a mano. Las duraciones y latencias se miden entre marcas manuales, **no** son tiempos de habla detectados.
-- **Dos tiempos distintos** (revisión de la PR #19):
-  - **Latencia de decisión:** desde la marca manual del fin del turno hasta que el operador decide y la respuesta se aplica al estado de la pantalla, dentro del simulador.
-  - **Latencia de presentación:** hasta que la **vista del pasajero confirma** que su panel (la pantalla HTML del robot) está pintado con esa respuesta, después del fotograma que lo pinta. La confirmación nombra intento, turno y respuesta, y la simulación la rechaza si no coincide con la pendiente. Límites: no mide la pantalla 3D del robot y no demuestra que el participante la haya leído.
-- **Turnos posteriores a una aclaración:** turnos abiertos tras una respuesta que no fue una tramitación. Abrir un turno no demuestra una reformulación; «reformulación» queda reservada a una codificación de lo dicho.
-- **Ciclo de aclaración** (Work, 2026-12-10): la n-ésima petición ambigua del ciclo recibe el n-ésimo peldaño de la rama ambigua: dos aclaraciones y después la salida en pantalla, que se mantiene. El contador se conserva aunque se intercalen peticiones fuera del catálogo o ajenas a la tarea, y vuelve a 0 al tramitar un destino.
-- **Petición ajena a la tarea:** categoría `off_task` con la respuesta de redirección «Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?», registrada aparte. No es un error del participante.
-- **Errores del operador:** presentar una respuesta del guion distinta de la prescrita para su clasificación (`operator.error`, `script_deviation`). Se separan de los errores del participante.
-- **Órdenes rechazadas** (`operator.command_rejected`): las dirigidas a otra sesión, las repetidas (mismo identificador), las de otro intento o de un turno anterior, y las imposibles en ese momento.
-- **Datos de prueba:** las sesiones de pruebas automáticas llevan `meta.automatedTest = true` y `sessionType = demo`.
+## 5. C09 "Wizard of Oz" mode (block 9, D-033)
+- **Configuration:** only the A/B mission, task T-A, fixed guiding and collisions off (`?mode=wizard`). Any other combination is rejected before the session is created.
+- **Channel (mixed interaction):** the participant asks out loud. The operator hears the request in the room, without speech recognition, and chooses a written response from a closed script (`src/data/wizard/c09.script.json`), which appears on the robot screen. **Speech understanding is simulated** (R12).
+- **Three distinct records:**
+  - **Request transcribed by hand:** `operator.request_transcribed`, with `origin: manual_transcription`.
+  - **Operator decision:** `operator.request_classified` and `operator.response_selected`.
+  - **Response actually presented:** `robot.response_presented`.
+  - None of the three is a `participant.*` event. What the participant does on the screen, such as «Guíame», is still `participant.*`.
+- **Turn boundaries:** marked by hand by the operator. Durations and latencies are measured between manual marks; they are **not** detected speech times.
+- **Two distinct times** (review of PR #19):
+  - **Decision latency:** from the manual mark of the end of the turn until the operator decides and the response is applied to the screen state, within the simulator.
+  - **Presentation latency:** until the **passenger view confirms** that its panel (the robot's HTML screen) is rendered with that response, after the frame that renders it. The confirmation names the attempt, turn and response, and the simulation rejects it if it does not match the pending one. Limits: it does not measure the robot's 3D screen and does not prove that the participant has read it.
+- **Turns after a clarification:** turns opened after a response that was not a dispatch. Opening a turn does not prove a reformulation; "reformulation" is reserved for a coding of what was said.
+- **Clarification cycle** (Work, 2026-12-10): the n-th ambiguous request of the cycle receives the n-th rung of the ambiguous branch: two clarifications and then the on-screen way out, which is kept. The counter is preserved even if out-of-catalog or off-task requests are interleaved, and it goes back to 0 when a destination is dispatched.
+- **Off-task request:** category `off_task`, with the redirect response «Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?» ("I can help you get to a counter. Which counter do you want to go to?"), recorded separately. It is not a participant error.
+- **Operator errors:** presenting a script response other than the one prescribed for its classification (`operator.error`, `script_deviation`). They are kept separate from participant errors.
+- **Rejected commands** (`operator.command_rejected`): those addressed to another session, repeated ones (same identifier), those from another attempt or from an earlier turn, and those that are impossible at that moment.
+- **Test data:** sessions from automated tests carry `meta.automatedTest = true` and `sessionType = demo`.
 

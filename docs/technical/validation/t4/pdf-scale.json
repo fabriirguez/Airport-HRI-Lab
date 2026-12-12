@@ -1,5 +1,5 @@
 {
-  "method": "PDF rasterizado con macOS sips a 4961 px de ancho (≈ 11,8 px/mm); se mide la escala gráfica de borde a borde y se descuenta el contorno de 0,18 mm; tolerancia 2 píxeles; falla también si la barra sigue más allá de su longitud nominal.",
+  "method": "PDF rasterized with macOS sips at 4961 px wide (≈ 11.8 px/mm); the scale bar is measured edge to edge and the 0.18 mm outline is subtracted; tolerance 2 pixels; it also fails if the bar continues beyond its nominal length.",
   "passed": true,
   "rows": [
     {

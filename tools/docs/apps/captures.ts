@@ -20,30 +20,30 @@ const REF_DIST = `${homedir()}/Desktop/Airport-HRI-Lab-entrega/ref-7976663/dist`
 mkdirSync(abs(OUT), { recursive: true });
 
 // ------------------------------------------------------------------ the final build (copied once into the ignored cache)
-if (!existsSync(abs(DIST))) { if (!existsSync(REF_DIST)) { console.error(`Falta ${DIST} y ${REF_DIST}`); process.exit(2); } execFileSync('cp', ['-R', REF_DIST, abs(DIST)]); }
+if (!existsSync(abs(DIST))) { if (!existsSync(REF_DIST)) { console.error(`Missing ${DIST} and ${REF_DIST}`); process.exit(2); } execFileSync('cp', ['-R', REF_DIST, abs(DIST)]); }
 const js = readdirSync(abs(`${DIST}/assets`)).find((f) => f.endsWith('.js'))!, bundle = readFileSync(abs(`${DIST}/assets/${js}`), 'utf8');
 const commit = /79766630[0-9a-f]{32}/.exec(bundle)?.[0], clean = /treeClean:!0/.test(bundle) && /dirtyPaths:0/.test(bundle);
-if (!commit || !clean) { console.error('El dist no es la compilación de 7976663 con árbol limpio: no se usa'); process.exit(2); }
+if (!commit || !clean) { console.error('The dist is not the build of 7976663 with a clean tree: not used'); process.exit(2); }
 const DIST_PROV = { path: `${DIST}/assets/${js}`, sha256: sha256File(`${DIST}/assets/${js}`) };
-const tools = { chrome: '', build: `7976663 (${commit.slice(0, 12)}), árbol limpio, dist del paquete de entrega` };
+const tools = { chrome: '', build: `7976663 (${commit.slice(0, 12)}), clean tree, dist of the delivery package` };
 
 const toJpeg = (src: string, out: string, width = 1280, q = 82) => { execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', String(q), '--resampleWidth', String(width), src, '--out', abs(out)], { stdio: 'ignore' }); return out; };
 
 // ------------------------------------------------------------------ (1) reused captures of the media pack (7976663)
 const REUSE: Array<[string, string, string]> = [
-  ['demo_7976663_F00_investigador_facturacion.png', 'ui_researcher_facturacion_start.jpg', 'vista del investigador conectada a una sesión de facturación, antes de empezar'],
-  ['demo_7976663_F01_tarjeta-embarque.png', 'ui_taskcard_facturacion_boarding.jpg', 'tarjeta de tarea con tarjeta de embarque simulada (facturación), antes de «Empezar»'],
-  ['demo_7976663_F02_panel-vuelos.png', 'ui_controls_board_overlay.jpg', 'panel de facturación abierto con F (controles del pasajero)'],
-  ['demo_7976663_F03_bienvenida_pedir-ayuda.png', 'ui_kiosk_welcome.jpg', 'pantalla del robot: bienvenida con «Pedir ayuda»'],
-  ['demo_7976663_F05_confirmacion-mostradores.png', 'ui_kiosk_confirm.jpg', 'pantalla del robot: confirmación con «Guíame» y «Cambiar»'],
-  ['demo_7976663_F06b_vista-observar.png', 'ui_controls_observe_mode.jpg', 'modo «Observar al robot» (V): aviso de que la posición no cambia'],
-  ['demo_7976663_F09_investigador_intento-cerrado.png', 'ui_researcher_attempt_closed.jpg', 'vista del investigador con el intento cerrado (success_independent) y sus eventos'],
+  ['demo_7976663_F00_investigador_facturacion.png', 'ui_researcher_facturacion_start.jpg', 'researcher view connected to a check-in session, before starting'],
+  ['demo_7976663_F01_tarjeta-embarque.png', 'ui_taskcard_facturacion_boarding.jpg', 'task card with a simulated boarding pass (check-in), before «Empezar» ("Start")'],
+  ['demo_7976663_F02_panel-vuelos.png', 'ui_controls_board_overlay.jpg', 'check-in board opened with F (passenger controls)'],
+  ['demo_7976663_F03_bienvenida_pedir-ayuda.png', 'ui_kiosk_welcome.jpg', 'robot screen: welcome with «Pedir ayuda» ("Ask for help")'],
+  ['demo_7976663_F05_confirmacion-mostradores.png', 'ui_kiosk_confirm.jpg', 'robot screen: confirmation with «Guíame» ("Guide me") and «Cambiar» ("Change")'],
+  ['demo_7976663_F06b_vista-observar.png', 'ui_controls_observe_mode.jpg', '«Observar al robot» ("Observe the robot") mode (V): notice that the position does not change'],
+  ['demo_7976663_F09_investigador_intento-cerrado.png', 'ui_researcher_attempt_closed.jpg', 'researcher view with the attempt closed (success_independent) and its events'],
 ];
 for (const [src, out, what] of REUSE) {
-  const p = `${MEDIA}/${src}`; if (!existsSync(p)) { console.error(`Falta ${p}`); process.exit(2); }
+  const p = `${MEDIA}/${src}`; if (!existsSync(p)) { console.error(`Missing ${p}`); process.exit(2); }
   // the media-pack file is outside the repository: its SHA-256 goes in params (sources are repository paths checked by manifest-check)
-  record(toJpeg(p, `${OUT}/${out}`), { format: 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/apps/captures.ts', variant: `reutilizada · ${what}`, sources: ['tools/docs/apps/captures.ts'], params: { origin: 'paquete de medios del 2026-12-11, compilación 7976663 con árbol limpio', width: 1280, externalSource: { path: `medios-7976663-facturacion/capturas/${src} (paquete de entrega, fuera del repositorio)`, sha256: sha256File(p) } } });
-  console.log('reutilizada', out);
+  record(toJpeg(p, `${OUT}/${out}`), { format: 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/apps/captures.ts', variant: `reused · ${what}`, sources: ['tools/docs/apps/captures.ts'], params: { origin: 'media pack of 2026-12-11, build 7976663 with a clean tree', width: 1280, externalSource: { path: `medios-7976663-facturacion/capturas/${src} (delivery package, outside the repository)`, sha256: sha256File(p) } } });
+  console.log('reused', out);
 }
 
 // ------------------------------------------------------------------ (2) new captures from the final build
@@ -59,7 +59,7 @@ const wiz = (p: Page) => p.evaluate(() => (window as unknown as { __hri: { snaps
 const until = async (f: () => Promise<boolean>, ms = 15_000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await f()) return; await new Promise((r) => setTimeout(r, 150)); } throw new Error('timeout'); };
 const NEW: Array<[string, string]> = [];
 async function shot(p: Page, name: string, what: string) {
-  const png = abs(`tools/docs/.cache/${name}.png`); await p.screenshot({ path: png }); toJpeg(png, `${OUT}/${name}.jpg`); rmSync(png); NEW.push([`${OUT}/${name}.jpg`, what]); console.log('nueva', `${name}.jpg`);
+  const png = abs(`tools/docs/.cache/${name}.png`); await p.screenshot({ path: png }); toJpeg(png, `${OUT}/${name}.jpg`); rmSync(png); NEW.push([`${OUT}/${name}.jpg`, what]); console.log('new', `${name}.jpg`);
 }
 
 const server = await serve();
@@ -69,7 +69,7 @@ try {
   // A/B task card (no boarding card in A/B) before «Empezar», and the disclaimer strip
   { const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } }); const p = await ctx.newPage();
     await p.goto(`${BASE}/?scenario=ab&participant=DOC-7976663&test=automated`); await ready(p); await p.waitForTimeout(1500);
-    await shot(p, 'ui_taskcard_ab', 'tarjeta de tarea del escenario A/B antes de «Empezar» (sin tarjeta de embarque), con la franja de aviso');
+    await shot(p, 'ui_taskcard_ab', 'task card of the A/B scenario before «Empezar» ("Start") (no boarding pass), with the disclaimer strip');
     await ctx.close(); }
   // C09: operator + passenger (mode=wizard) + researcher in ONE context (BroadcastChannel and Web Locks are per origin/profile)
   { const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
@@ -78,7 +78,7 @@ try {
     const p = await ctx.newPage(); await p.goto(`${BASE}/?mode=wizard&participant=DOC-7976663&test=automated`); await p.bringToFront(); await ready(p);
     await until(async () => (await op.getByTestId('operator-conn').textContent())?.includes('Conectado') ?? false);
     await p.getByRole('button', { name: 'Empezar' }).click(); await p.waitForTimeout(800);
-    await shot(p, 'ui_passenger_c09_oral_request', 'vista del pasajero en C09: instrucción de petición oral y pantalla sin «Pedir ayuda»');
+    await shot(p, 'ui_passenger_c09_oral_request', 'passenger view in C09: oral request instruction and screen without «Pedir ayuda» ("Ask for help")');
     await op.bringToFront();
     const before = (await wiz(p)).turn;
     await op.getByTestId('op-turn-start').click(); await until(async () => (await wiz(p)).turn === before + 1);
@@ -88,11 +88,11 @@ try {
     await op.getByTestId('op-cat-clear_A').click();
     await op.locator('.operator-responses button.primary').click(); await until(async () => (await wiz(p)).responded);
     await p.bringToFront(); await p.waitForTimeout(1200);
-    await shot(p, 'ui_passenger_c09_confirm', 'vista del pasajero en C09 tras la respuesta del operador: confirmación con «Guíame» (lo pulsa el participante)');
+    await shot(p, 'ui_passenger_c09_confirm', 'passenger view in C09 after the operator response: confirmation with «Guíame» ("Guide me") (pressed by the participant)');
     await op.bringToFront(); await op.waitForTimeout(800);
-    await shot(op, 'ui_operator_c09', 'vista del operador C09 tras un turno: transcripción, categoría, respuesta según guion y registro');
+    await shot(op, 'ui_operator_c09', 'C09 operator view after one turn: transcript, category, scripted response and log');
     await researcher.bringToFront(); await researcher.waitForTimeout(1500);
-    await shot(researcher, 'ui_researcher_c09', 'vista del investigador en una sesión C09: fila «Control» y exportación de turnos');
+    await shot(researcher, 'ui_researcher_c09', 'researcher view in a C09 session: «Control» row and turn export');
     await ctx.close(); }
   // C10 replay of the A/B sample session (docs/samples/c10)
   { const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } }); const r = await ctx.newPage();
@@ -100,15 +100,15 @@ try {
     await r.getByTestId('replay-time').waitFor();
     const marks = await r.evaluate(() => (window as unknown as { __hriReplay: { marks: Array<{ label: string; t: number }> } }).__hriReplay.marks);
     const mid = marks[Math.floor(marks.length / 2)]!; await r.evaluate((ms) => (window as unknown as { __hriReplay: { seek: (ms: number) => void } }).__hriReplay.seek(ms), mid.t); await r.waitForTimeout(1200);
-    await shot(r, 'ui_replay_isometric', `reproductor C10 con la sesión de muestra A/B, vista isométrica, marca «${mid.label}»`);
+    await shot(r, 'ui_replay_isometric', `C10 replay player with the A/B sample session, isometric view, mark «${mid.label}»`);
     await ctx.close(); }
   // inspection mode: index and one state
   { const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } }); const i = await ctx.newPage();
     await i.goto(`${BASE}/?view=inspect`); await i.getByTestId('inspect-index').waitFor(); await i.waitForTimeout(500);
-    await shot(i, 'ui_inspect_index', 'modo de inspección: índice del catálogo de estados ST-01…ST-32');
+    await shot(i, 'ui_inspect_index', 'inspection mode: index of the state catalogue ST-01…ST-32');
     await i.goto(`${BASE}/?view=inspect&state=ST-29`); await i.getByTestId('inspect-stage').waitFor(); await i.waitForTimeout(1500);
-    await shot(i, 'ui_inspect_st29', 'modo de inspección: estado ST-29 reconstruido con la simulación real');
+    await shot(i, 'ui_inspect_st29', 'inspection mode: state ST-29 reconstructed with the real simulation');
     await ctx.close(); }
 } finally { await browser.close(); server.kill(); }
-for (const [p, what] of NEW) record(p, { format: 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/apps/captures.ts', variant: `nueva · ${what}`, sources: [DIST_PROV, 'tools/docs/apps/captures.ts', ...(p.includes('replay') ? ['docs/samples/c10/sesion-ab-prueba-automatica.json'] : [])], tools, params: { origin: 'dist de 7976663 con árbol limpio servido en local', viewport: [1600, 1000], width: 1280 } });
-console.log(`${REUSE.length} reutilizadas · ${NEW.length} nuevas`);
+for (const [p, what] of NEW) record(p, { format: 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/apps/captures.ts', variant: `new · ${what}`, sources: [DIST_PROV, 'tools/docs/apps/captures.ts', ...(p.includes('replay') ? ['docs/samples/c10/sesion-ab-prueba-automatica.json'] : [])], tools, params: { origin: 'dist of 7976663 with a clean tree served locally', viewport: [1600, 1000], width: 1280 } });
+console.log(`${REUSE.length} reused · ${NEW.length} new`);

@@ -4,9 +4,9 @@
   "rows": [
     {
       "id": "ROB-B.plinth",
-      "element": "Zócalo oscuro",
+      "element": "Dark plinth",
       "layer": "robot",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:31",
       "commit": "7976663",
       "sheets": [
@@ -23,14 +23,14 @@
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.body",
-      "element": "Cuerpo (carcasa)",
+      "element": "Body (shell)",
       "layer": "robot",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:32",
       "commit": "7976663",
       "sheets": [
@@ -47,14 +47,14 @@
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.band",
-      "element": "Anillo luminoso 360°",
+      "element": "360° light ring",
       "layer": "robot",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:39",
       "commit": "7976663",
       "sheets": [
@@ -72,14 +72,14 @@
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.bezel",
-      "element": "Marco de la pantalla frontal",
+      "element": "Front screen bezel",
       "layer": "robot",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:43",
       "commit": "7976663",
       "sheets": [
@@ -97,14 +97,14 @@
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.frontScreen",
-      "element": "Pantalla frontal",
+      "element": "Front screen",
       "layer": "robot",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:44",
       "commit": "7976663",
       "sheets": [
@@ -122,14 +122,14 @@
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
       ],
-      "status": "cubierto",
-      "limitation": "Informativa; lo pulsable es el panel HTML."
+      "status": "covered",
+      "limitation": "Informative; what is pressed is the HTML panel."
     },
     {
       "id": "ROB-B.helpGrip",
-      "element": "Asidero «Pedir ayuda» (luminoso)",
+      "element": "Grip «Pedir ayuda» (Ask for help), illuminated",
       "layer": "robot",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:45",
       "commit": "7976663",
       "sheets": [
@@ -147,14 +147,14 @@
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
       ],
-      "status": "cubierto",
-      "limitation": "Rótulo luminoso sin función física."
+      "status": "covered",
+      "limitation": "Illuminated label without a physical function."
     },
     {
       "id": "ROB-B.helpLabel",
-      "element": "Rótulo impreso «Pedir ayuda» / «Pide ayuda hablando»",
+      "element": "Printed label «Pedir ayuda» / «Pide ayuda hablando» (Ask for help / Ask for help by speaking)",
       "layer": "robot",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:47",
       "commit": "7976663",
       "sheets": [
@@ -172,14 +172,14 @@
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.rearDisplay",
-      "element": "Pantalla trasera",
+      "element": "Rear screen",
       "layer": "robot",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:51",
       "commit": "7976663",
       "sheets": [
@@ -197,14 +197,14 @@
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.pole",
-      "element": "Mástil del banderín",
+      "element": "Pennant mast",
       "layer": "robot",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:53",
       "commit": "7976663",
       "sheets": [
@@ -223,14 +223,14 @@
         "docs/technical/validation/robot/comparison.json",
         "docs/technical/robot/OBSERVATIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "OBS-1: no toca la carcasa (hueco 24,4–32,8 mm)."
+      "status": "covered",
+      "limitation": "OBS-1: it does not touch the shell (gap 24.4–32.8 mm)."
     },
     {
       "id": "ROB-B.flagBack",
-      "element": "Banderín · cara trasera",
+      "element": "Pennant · back face",
       "layer": "robot",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:66",
       "commit": "7976663",
       "sheets": [
@@ -248,14 +248,14 @@
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
       ],
-      "status": "cubierto",
-      "limitation": "Visible solo en guiado, parada, espera y llegada."
+      "status": "covered",
+      "limitation": "Visible only while guiding, stopped, waiting and on arrival."
     },
     {
       "id": "ROB-B.flagFront",
-      "element": "Banderín · cara delantera",
+      "element": "Pennant · front face",
       "layer": "robot",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:67",
       "commit": "7976663",
       "sheets": [
@@ -274,14 +274,14 @@
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
       ],
-      "status": "cubierto",
-      "limitation": "Visible solo en guiado, parada, espera y llegada."
+      "status": "covered",
+      "limitation": "Visible only while guiding, stopped, waiting and on arrival."
     },
     {
       "id": "ROB-B.arrivalArc",
-      "element": "Arco luminoso en el suelo (espera / llegada)",
+      "element": "Light arc on the floor (wait / arrival)",
       "layer": "robot",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:70",
       "commit": "7976663",
       "sheets": [
@@ -301,14 +301,14 @@
         "docs/technical/validation/robot/comparison.json",
         "docs/technical/robot/OBSERVATIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "OBS-2: queda detrás del robot. Solo visible en espera y llegada."
+      "status": "covered",
+      "limitation": "OBS-2: it lies behind the robot. Visible only while waiting and on arrival."
     },
     {
       "id": "ROB-B.panel",
-      "element": "Grupo del panel frontal (marco + pantalla), sin rotación",
+      "element": "Front panel group (bezel + screen), not rotated",
       "layer": "robot",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:42",
       "commit": "7976663",
       "sheets": [
@@ -323,14 +323,14 @@
       "evidence": [
         "docs/technical/robot/COMPONENTS.md"
       ],
-      "status": "cubierto",
-      "limitation": "OBS-3: vertical; el comentario del código dice «slightly tilted»."
+      "status": "covered",
+      "limitation": "OBS-3: vertical; the code comment says «slightly tilted»."
     },
     {
       "id": "ROB-B.flag",
-      "element": "Grupo del banderín (visible según estado)",
+      "element": "Pennant group (visible depending on the state)",
       "layer": "robot",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:64",
       "commit": "7976663",
       "sheets": [
@@ -346,14 +346,14 @@
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/robot/STATES.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.pose",
-      "element": "Colocación del robot en la escena (posición y rumbo)",
+      "element": "Placement of the robot in the scene (position and heading)",
       "layer": "robot",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/Actors.tsx:10",
       "commit": "7976663",
       "sheets": [
@@ -364,14 +364,14 @@
       "evidence": [
         "docs/technical/robot/README.md"
       ],
-      "status": "cubierto",
-      "limitation": "Transformación de colocación en la escena (rumbo del plano → rotación Y), no es geometría."
+      "status": "covered",
+      "limitation": "Placement transform in the scene (heading on the floor plan → Y rotation), not geometry."
     },
     {
       "id": "ROB-B.estado.idle",
-      "element": "Aspecto visual en el estado «idle» (anillo, asidero, banderín, arco, pantallas)",
-      "layer": "robot-estado",
-      "scenario": "ambos",
+      "element": "Visual appearance in the «idle» state (ring, grip, pennant, arc, screens)",
+      "layer": "robot-state",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
       "sheets": [
@@ -386,14 +386,14 @@
         "docs/technical/renders/webgl/companero_idle_front.jpg",
         "docs/technical/renders/webgl/companero_idle_back.jpg"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.estado.help",
-      "element": "Aspecto visual en el estado «help» (anillo, asidero, banderín, arco, pantallas)",
-      "layer": "robot-estado",
-      "scenario": "ambos",
+      "element": "Visual appearance in the «help» state (ring, grip, pennant, arc, screens)",
+      "layer": "robot-state",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
       "sheets": [
@@ -408,14 +408,14 @@
         "docs/technical/renders/webgl/companero_help_front.jpg",
         "docs/technical/renders/webgl/companero_help_back.jpg"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.estado.guiding",
-      "element": "Aspecto visual en el estado «guiding» (anillo, asidero, banderín, arco, pantallas)",
-      "layer": "robot-estado",
-      "scenario": "ambos",
+      "element": "Visual appearance in the «guiding» state (ring, grip, pennant, arc, screens)",
+      "layer": "robot-state",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
       "sheets": [
@@ -430,14 +430,14 @@
         "docs/technical/renders/webgl/companero_guiding_front.jpg",
         "docs/technical/renders/webgl/companero_guiding_back.jpg"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.estado.paused",
-      "element": "Aspecto visual en el estado «paused» (anillo, asidero, banderín, arco, pantallas)",
-      "layer": "robot-estado",
-      "scenario": "ambos",
+      "element": "Visual appearance in the «paused» state (ring, grip, pennant, arc, screens)",
+      "layer": "robot-state",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
       "sheets": [
@@ -452,14 +452,14 @@
         "docs/technical/renders/webgl/companero_paused_front.jpg",
         "docs/technical/renders/webgl/companero_paused_back.jpg"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.estado.follow_wait",
-      "element": "Aspecto visual en el estado «follow_wait» (anillo, asidero, banderín, arco, pantallas)",
-      "layer": "robot-estado",
-      "scenario": "ambos",
+      "element": "Visual appearance in the «follow_wait» state (ring, grip, pennant, arc, screens)",
+      "layer": "robot-state",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
       "sheets": [
@@ -474,14 +474,14 @@
         "docs/technical/renders/webgl/companero_follow_wait_front.jpg",
         "docs/technical/renders/webgl/companero_follow_wait_back.jpg"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.estado.blocked",
-      "element": "Aspecto visual en el estado «blocked» (anillo, asidero, banderín, arco, pantallas)",
-      "layer": "robot-estado",
-      "scenario": "ambos",
+      "element": "Visual appearance in the «blocked» state (ring, grip, pennant, arc, screens)",
+      "layer": "robot-state",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
       "sheets": [
@@ -496,14 +496,14 @@
         "docs/technical/renders/webgl/companero_blocked_front.jpg",
         "docs/technical/renders/webgl/companero_blocked_back.jpg"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.estado.waiting",
-      "element": "Aspecto visual en el estado «waiting» (anillo, asidero, banderín, arco, pantallas)",
-      "layer": "robot-estado",
-      "scenario": "ambos",
+      "element": "Visual appearance in the «waiting» state (ring, grip, pennant, arc, screens)",
+      "layer": "robot-state",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
       "sheets": [
@@ -518,14 +518,14 @@
         "docs/technical/renders/webgl/companero_waiting_front.jpg",
         "docs/technical/renders/webgl/companero_waiting_back.jpg"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.estado.arrived",
-      "element": "Aspecto visual en el estado «arrived» (anillo, asidero, banderín, arco, pantallas)",
-      "layer": "robot-estado",
-      "scenario": "ambos",
+      "element": "Visual appearance in the «arrived» state (ring, grip, pennant, arc, screens)",
+      "layer": "robot-state",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
       "sheets": [
@@ -540,14 +540,14 @@
         "docs/technical/renders/webgl/companero_arrived_front.jpg",
         "docs/technical/renders/webgl/companero_arrived_back.jpg"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.estado.c09-oral",
-      "element": "Variante C09: rótulo «Pide ayuda hablando», pantalla sin botón",
-      "layer": "robot-estado",
-      "scenario": "ambos",
+      "element": "C09 variant: label «Pide ayuda hablando» (Ask for help by speaking), screen without a button",
+      "layer": "robot-state",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/conceptB.ts:86",
       "commit": "7976663",
       "sheets": [
@@ -562,14 +562,14 @@
         "docs/technical/robot/STATES.md",
         "docs/technical/renders/webgl/companero_idle-oral_front.jpg"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "ROB-B.texturas",
-      "element": "Texturas canvas de pantallas, rótulo y banderín",
-      "layer": "robot-estado",
-      "scenario": "ambos",
+      "element": "Canvas textures of the screens, label and pennant",
+      "layer": "robot-state",
+      "scenario": "both",
       "source": "src/scene/robot/concepts/common.ts:29",
       "commit": "7976663",
       "sheets": [
@@ -583,14 +583,14 @@
       "evidence": [
         "docs/technical/robot/textures/index.json"
       ],
-      "status": "cubierto",
-      "limitation": "Rasterizadas con fuentes del sistema: reproducibilidad visual."
+      "status": "covered",
+      "limitation": "Rasterized with system fonts: visual reproducibility."
     },
     {
       "id": "PAX.avatar",
-      "element": "Avatar del pasajero (cápsula, cabeza, nariz) en vistas de observación e investigador",
-      "layer": "pasajero",
-      "scenario": "ambos",
+      "element": "Passenger avatar (capsule, head, nose) in the observation and researcher views",
+      "layer": "passenger",
+      "scenario": "both",
       "source": "src/scene/Actors.tsx:22",
       "commit": "7976663",
       "sheets": [
@@ -603,14 +603,14 @@
       "evidence": [
         "docs/technical/t4/OBSERVATIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "La cápsula empieza a 0,08 m del suelo (T4-OBS-4)"
+      "status": "covered",
+      "limitation": "The capsule starts 0.08 m above the floor (T4-OBS-4)"
     },
     {
       "id": "T4.BAND-1",
-      "element": "blocked: Banda de huecos (sur)",
+      "element": "blocked: Void band (south)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:52",
       "commit": "7976663",
       "sheets": [
@@ -627,14 +627,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.BAND-2",
-      "element": "blocked: Banda de huecos (sur)",
+      "element": "blocked: Void band (south)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:53",
       "commit": "7976663",
       "sheets": [
@@ -651,14 +651,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.BAND-3",
-      "element": "blocked: Banda de huecos (sur)",
+      "element": "blocked: Void band (south)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:54",
       "commit": "7976663",
       "sheets": [
@@ -675,14 +675,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.BAND-4",
-      "element": "blocked: Banda de huecos (sur)",
+      "element": "blocked: Void band (south)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:55",
       "commit": "7976663",
       "sheets": [
@@ -699,14 +699,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.BAND-5",
-      "element": "blocked: Banda de huecos (sur)",
+      "element": "blocked: Void band (south)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:56",
       "commit": "7976663",
       "sheets": [
@@ -723,14 +723,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.PY-1",
-      "element": "column: Pilar en Y (dibujado)",
+      "element": "column: Y-shaped pillar (drawn)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:29",
       "commit": "7976663",
       "sheets": [
@@ -747,14 +747,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Los brazos salen del sector (T4-OBS-1)"
+      "status": "covered",
+      "limitation": "The arms go beyond the sector (T4-OBS-1)"
     },
     {
       "id": "T4.PY-2",
-      "element": "column: Pilar en Y (dibujado)",
+      "element": "column: Y-shaped pillar (drawn)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:30",
       "commit": "7976663",
       "sheets": [
@@ -771,14 +771,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.PY-3",
-      "element": "column: Pilar en Y (dibujado)",
+      "element": "column: Y-shaped pillar (drawn)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:31",
       "commit": "7976663",
       "sheets": [
@@ -795,14 +795,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.PY-4",
-      "element": "column: Pilar en Y (dibujado)",
+      "element": "column: Y-shaped pillar (drawn)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:32",
       "commit": "7976663",
       "sheets": [
@@ -819,14 +819,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.PY-5",
-      "element": "column: Pilar en Y (dibujado)",
+      "element": "column: Y-shaped pillar (drawn)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:33",
       "commit": "7976663",
       "sheets": [
@@ -843,14 +843,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Los brazos salen del sector (T4-OBS-1)"
+      "status": "covered",
+      "limitation": "The arms go beyond the sector (T4-OBS-1)"
     },
     {
       "id": "T4.CK-A",
-      "element": "counter: Mostrador A",
+      "element": "counter: Counter A",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:42",
       "commit": "7976663",
       "sheets": [
@@ -865,14 +865,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/NAVIGATION.md"
       ],
-      "status": "cubierto",
-      "limitation": "Solo en A/B: en facturación el marcador se sustituye por la señalización de bloque"
+      "status": "covered",
+      "limitation": "A/B only: in check-in the marker is replaced by the block signage"
     },
     {
       "id": "T4.CK-B",
-      "element": "counter: Mostrador B",
+      "element": "counter: Counter B",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:43",
       "commit": "7976663",
       "sheets": [
@@ -887,14 +887,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/NAVIGATION.md"
       ],
-      "status": "cubierto",
-      "limitation": "Solo en A/B: en facturación el marcador se sustituye por la señalización de bloque"
+      "status": "covered",
+      "limitation": "A/B only: in check-in the marker is replaced by the block signage"
     },
     {
       "id": "T4.CK-C",
-      "element": "counter: Mostrador C",
+      "element": "counter: Counter C",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:44",
       "commit": "7976663",
       "sheets": [
@@ -908,14 +908,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/NAVIGATION.md"
       ],
-      "status": "cubierto",
-      "limitation": "Solo en A/B: en facturación el marcador se sustituye por la señalización de bloque; CK-C existe pero no es destino seleccionable (M-14)"
+      "status": "covered",
+      "limitation": "A/B only: in check-in the marker is replaced by the block signage; CK-C exists but is not a selectable destination (M-14)"
     },
     {
       "id": "T4.SECTOR",
-      "element": "footprint: Vestíbulo de facturación (R2–R5) y paso de acceso AC-2",
+      "element": "footprint: Check-in hall (R2–R5) and access passage AC-2",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:14",
       "commit": "7976663",
       "sheets": [
@@ -932,14 +932,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "El suelo cubre el rectángulo 144 × 80 m, no solo el polígono del sector"
+      "status": "covered",
+      "limitation": "The floor covers the 144 × 80 m rectangle, not only the polygon of the sector"
     },
     {
       "id": "T4.S-1",
-      "element": "glass: Muro sur del vestíbulo",
+      "element": "glass: South wall of the hall",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:22",
       "commit": "7976663",
       "sheets": [
@@ -956,14 +956,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Altura constante por paño (T4-OBS-2)"
+      "status": "covered",
+      "limitation": "Constant height per pane (T4-OBS-2)"
     },
     {
       "id": "T4.S-2",
-      "element": "glass: Muro sur del vestíbulo",
+      "element": "glass: South wall of the hall",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:23",
       "commit": "7976663",
       "sheets": [
@@ -980,14 +980,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Altura constante por paño (T4-OBS-2)"
+      "status": "covered",
+      "limitation": "Constant height per pane (T4-OBS-2)"
     },
     {
       "id": "T4.S-3",
-      "element": "glass: Muro sur del vestíbulo",
+      "element": "glass: South wall of the hall",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:24",
       "commit": "7976663",
       "sheets": [
@@ -1004,14 +1004,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Altura constante por paño (T4-OBS-2)"
+      "status": "covered",
+      "limitation": "Constant height per pane (T4-OBS-2)"
     },
     {
       "id": "T4.S-4",
-      "element": "glass: Muro sur del vestíbulo",
+      "element": "glass: South wall of the hall",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:25",
       "commit": "7976663",
       "sheets": [
@@ -1028,14 +1028,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Altura constante por paño (T4-OBS-2)"
+      "status": "covered",
+      "limitation": "Constant height per pane (T4-OBS-2)"
     },
     {
       "id": "T4.S-5",
-      "element": "glass: Muro sur del vestíbulo",
+      "element": "glass: South wall of the hall",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:26",
       "commit": "7976663",
       "sheets": [
@@ -1052,14 +1052,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Altura constante por paño (T4-OBS-2)"
+      "status": "covered",
+      "limitation": "Constant height per pane (T4-OBS-2)"
     },
     {
       "id": "T4.I1",
-      "element": "island: Isla 1",
+      "element": "island: Island 1",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:36",
       "commit": "7976663",
       "sheets": [
@@ -1076,14 +1076,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.I2",
-      "element": "island: Isla 2",
+      "element": "island: Island 2",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:37",
       "commit": "7976663",
       "sheets": [
@@ -1103,14 +1103,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.I3",
-      "element": "island: Isla 3",
+      "element": "island: Island 3",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:38",
       "commit": "7976663",
       "sheets": [
@@ -1127,14 +1127,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.I4",
-      "element": "island: Isla 4",
+      "element": "island: Island 4",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:39",
       "commit": "7976663",
       "sheets": [
@@ -1151,14 +1151,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.POI-INFO-1",
-      "element": "poi: Punto de información (hito aproximado, según T-02)",
+      "element": "poi: Information point (approximate landmark, per T-02)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:59",
       "commit": "7976663",
       "sheets": [
@@ -1172,14 +1172,14 @@
       "evidence": [
         "docs/technical/validation/t4/comparison.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.POI-SECURITY-1",
-      "element": "poi: Control de seguridad (referencia central al fondo)",
+      "element": "poi: Security control (central reference at the back)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:60",
       "commit": "7976663",
       "sheets": [
@@ -1196,14 +1196,14 @@
         "docs/technical/t4/data/scene-ab.inventory.json",
         "docs/technical/t4/data/t12-schematic.json"
       ],
-      "status": "cubierto",
-      "limitation": "Solo un rótulo colgado de referencia; el control está fuera del sector"
+      "status": "covered",
+      "limitation": "Only a hanging reference sign; the control is outside the sector"
     },
     {
       "id": "T4.START-1",
-      "element": "start: Inicio (boca del acceso AC-2)",
+      "element": "start: Start (mouth of access AC-2)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:63",
       "commit": "7976663",
       "sheets": [
@@ -1216,14 +1216,14 @@
         "docs/technical/t4/data/navigation.json",
         "docs/technical/t4/NAVIGATION.md"
       ],
-      "status": "cubierto",
-      "limitation": "Punto de inicio sin malla"
+      "status": "covered",
+      "limitation": "Start point without a mesh"
     },
     {
       "id": "T4.WZ-CK-A",
       "element": "waitZone: WZ-CK-A",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:47",
       "commit": "7976663",
       "sheets": [
@@ -1240,14 +1240,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/NAVIGATION.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.WZ-CK-B",
       "element": "waitZone: WZ-CK-B",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:48",
       "commit": "7976663",
       "sheets": [
@@ -1263,14 +1263,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/NAVIGATION.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.WZ-CK-C",
       "element": "waitZone: WZ-CK-C",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:49",
       "commit": "7976663",
       "sheets": [
@@ -1285,14 +1285,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/NAVIGATION.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.W-EAST",
-      "element": "wall: Corte de la sección (eje del pasillo R5/R6, centro del vestíbulo)",
+      "element": "wall: Section cut (axis of aisle R5/R6, center of the hall)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:19",
       "commit": "7976663",
       "sheets": [
@@ -1309,14 +1309,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Tabique de corte del sector modelado, no un muro real"
+      "status": "covered",
+      "limitation": "Partition at the cut of the modeled sector, not a real wall"
     },
     {
       "id": "T4.W-NORTH",
-      "element": "wall: Muro norte (huecos hacia el control de seguridad)",
+      "element": "wall: North wall (openings toward the security control)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:17",
       "commit": "7976663",
       "sheets": [
@@ -1333,14 +1333,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.W-WEST",
-      "element": "wall: Corte de la sección (eje del pasillo R1/R2)",
+      "element": "wall: Section cut (axis of aisle R1/R2)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "floorplans/t4-p2-checkin.svg:18",
       "commit": "7976663",
       "sheets": [
@@ -1357,13 +1357,13 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Tabique de corte del sector modelado, no un muro real"
+      "status": "covered",
+      "limitation": "Partition at the cut of the modeled sector, not a real wall"
     },
     {
       "id": "CK.desks.R2-west",
-      "element": "Frente de 20 mostradores, pórtico y tira de números (isla R2-west)",
-      "layer": "mobiliario",
+      "element": "Front of 20 counters, portal and number strip (island R2-west)",
+      "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
@@ -1378,13 +1378,13 @@
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+      "status": "covered",
+      "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
     },
     {
       "id": "CK.desks.R2-east",
-      "element": "Frente de 20 mostradores, pórtico y tira de números (isla R2-east)",
-      "layer": "mobiliario",
+      "element": "Front of 20 counters, portal and number strip (island R2-east)",
+      "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
@@ -1399,13 +1399,13 @@
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+      "status": "covered",
+      "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
     },
     {
       "id": "CK.desks.R3-west",
-      "element": "Frente de 20 mostradores, pórtico y tira de números (isla R3-west)",
-      "layer": "mobiliario",
+      "element": "Front of 20 counters, portal and number strip (island R3-west)",
+      "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
@@ -1422,13 +1422,13 @@
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+      "status": "covered",
+      "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
     },
     {
       "id": "CK.desks.R3-east",
-      "element": "Frente de 20 mostradores, pórtico y tira de números (isla R3-east)",
-      "layer": "mobiliario",
+      "element": "Front of 20 counters, portal and number strip (island R3-east)",
+      "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
@@ -1443,13 +1443,13 @@
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+      "status": "covered",
+      "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
     },
     {
       "id": "CK.desks.R4-west",
-      "element": "Frente de 20 mostradores, pórtico y tira de números (isla R4-west)",
-      "layer": "mobiliario",
+      "element": "Front of 20 counters, portal and number strip (island R4-west)",
+      "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
@@ -1464,13 +1464,13 @@
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+      "status": "covered",
+      "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
     },
     {
       "id": "CK.desks.R4-east",
-      "element": "Frente de 20 mostradores, pórtico y tira de números (isla R4-east)",
-      "layer": "mobiliario",
+      "element": "Front of 20 counters, portal and number strip (island R4-east)",
+      "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
@@ -1485,13 +1485,13 @@
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+      "status": "covered",
+      "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
     },
     {
       "id": "CK.desks.R5-west",
-      "element": "Frente de 20 mostradores, pórtico y tira de números (isla R5-west)",
-      "layer": "mobiliario",
+      "element": "Front of 20 counters, portal and number strip (island R5-west)",
+      "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
@@ -1506,13 +1506,13 @@
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+      "status": "covered",
+      "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
     },
     {
       "id": "CK.desks.R5-east",
-      "element": "Frente de 20 mostradores, pórtico y tira de números (isla R5-east)",
-      "layer": "mobiliario",
+      "element": "Front of 20 counters, portal and number strip (island R5-east)",
+      "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
@@ -1527,13 +1527,13 @@
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+      "status": "covered",
+      "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
     },
     {
       "id": "CK.block.CK-A",
-      "element": "Rótulo elevado y cintas del bloque 796–799",
-      "layer": "mobiliario",
+      "element": "Raised sign and belts of block 796–799",
+      "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:52",
       "commit": "7976663",
@@ -1550,13 +1550,13 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "El rótulo se ve en blanco (T4-OBS-3)"
+      "status": "covered",
+      "limitation": "The sign appears blank (T4-OBS-3)"
     },
     {
       "id": "CK.block.CK-B",
-      "element": "Rótulo elevado y cintas del bloque 840–843",
-      "layer": "mobiliario",
+      "element": "Raised sign and belts of block 840–843",
+      "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:52",
       "commit": "7976663",
@@ -1572,13 +1572,13 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "El rótulo se ve en blanco (T4-OBS-3)"
+      "status": "covered",
+      "limitation": "The sign appears blank (T4-OBS-3)"
     },
     {
       "id": "CK.board",
-      "element": "Panel de salidas / facturación (FIDS) en la boca de AC-2",
-      "layer": "mobiliario",
+      "element": "Departures / check-in board (FIDS) at the mouth of AC-2",
+      "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:79",
       "commit": "7976663",
@@ -1594,13 +1594,13 @@
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Contenido del panel solo en el GLB texturizado (release) y en la captura de la aplicación"
+      "status": "covered",
+      "limitation": "Content of the board only in the textured GLB (release) and in the application screenshot"
     },
     {
       "id": "CK.kiosks",
-      "element": "Quioscos de autofacturación (3)",
-      "layer": "mobiliario",
+      "element": "Self check-in kiosks (3)",
+      "layer": "furniture",
       "scenario": "facturacion",
       "source": "src/scene/Terminal.tsx:243",
       "commit": "7976663",
@@ -1617,14 +1617,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/NAVIGATION.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.scene.floor",
-      "element": "Suelo de losas (textura)",
+      "element": "Tiled floor (texture)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/Terminal.tsx:31",
       "commit": "7976663",
       "sheets": [
@@ -1639,14 +1639,14 @@
       "evidence": [
         "docs/technical/validation/t4/comparison.json"
       ],
-      "status": "cubierto",
-      "limitation": "Textura de losas solo en el GLB texturizado (release)"
+      "status": "covered",
+      "limitation": "Tile texture only in the textured GLB (release)"
     },
     {
       "id": "T4.scene.roof",
-      "element": "Cubierta ondulada de bambú (13 ± 1,4 m, periodo 18 m)",
+      "element": "Undulating bamboo roof (13 ± 1.4 m, period 18 m)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/Terminal.tsx:47",
       "commit": "7976663",
       "sheets": [
@@ -1662,14 +1662,14 @@
       "evidence": [
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Superficie procedural que solo varía con x (D-029)"
+      "status": "covered",
+      "limitation": "Procedural surface that varies only with x (D-029)"
     },
     {
       "id": "T4.scene.skylights",
-      "element": "Lucernarios en las crestas de la cubierta",
+      "element": "Skylights on the crests of the roof",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/Terminal.tsx:58",
       "commit": "7976663",
       "sheets": [
@@ -1684,14 +1684,14 @@
         "docs/technical/t4/DIMENSIONS.md",
         "docs/technical/t4/data/scene-ab.inventory.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.scene.ribs",
-      "element": "Costillas de acero bajo la cubierta",
+      "element": "Steel ribs under the roof",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/Terminal.tsx:63",
       "commit": "7976663",
       "sheets": [
@@ -1706,14 +1706,14 @@
         "docs/technical/t4/DIMENSIONS.md",
         "docs/technical/t4/data/scene-ab.inventory.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.scene.lightStrips",
-      "element": "Bandas de luz bajo la cubierta",
+      "element": "Light strips under the roof",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/Terminal.tsx:41",
       "commit": "7976663",
       "sheets": [
@@ -1728,14 +1728,14 @@
         "docs/technical/t4/DIMENSIONS.md",
         "docs/technical/t4/data/scene-ab.inventory.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.scene.column",
-      "element": "Árbol en Y (zócalo, fuste, nudo y cuatro brazos) en cada pilar",
+      "element": "Y-shaped tree (base, shaft, knot and four arms) on each pillar",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/Terminal.tsx:87",
       "commit": "7976663",
       "sheets": [
@@ -1751,14 +1751,14 @@
         "docs/technical/t4/DIMENSIONS.md",
         "docs/technical/t4/OBSERVATIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.scene.island",
-      "element": "Isla de facturación (cuerpo, remate, espina central, rótulos de cabecera)",
+      "element": "Check-in island (body, coping, central spine, head signs)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/Terminal.tsx:111",
       "commit": "7976663",
       "sheets": [
@@ -1775,12 +1775,12 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.scene.counterMarker",
-      "element": "Marcador de mostrador A/B/C (panel azul, poste y rótulo)",
+      "element": "Counter marker A/B/C (blue panel, post and sign)",
       "layer": "terminal",
       "scenario": "ab",
       "source": "src/scene/Terminal.tsx:127",
@@ -1795,14 +1795,14 @@
       "evidence": [
         "docs/technical/validation/t4/comparison.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.scene.waitZoneMark",
-      "element": "Marca de zona de espera en el suelo (anillo y rótulo)",
+      "element": "Wait zone mark on the floor (ring and sign)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/Terminal.tsx:142",
       "commit": "7976663",
       "sheets": [
@@ -1817,14 +1817,14 @@
       "evidence": [
         "docs/technical/validation/t4/comparison.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.scene.band",
-      "element": "Banda de huecos: suelo oscuro y barandilla de vidrio",
+      "element": "Void band: dark floor and glass railing",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/Terminal.tsx:153",
       "commit": "7976663",
       "sheets": [
@@ -1840,14 +1840,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.scene.glass",
-      "element": "Fachada acristalada con montantes (altura = cubierta − 1 m)",
+      "element": "Glazed facade with mullions (height = roof − 1 m)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/Terminal.tsx:197",
       "commit": "7976663",
       "sheets": [
@@ -1862,14 +1862,14 @@
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
       ],
-      "status": "cubierto",
-      "limitation": "Translúcido en el simulador; se dibuja como superficie (T4-OBS-2)"
+      "status": "covered",
+      "limitation": "Translucent in the simulator; drawn as a surface (T4-OBS-2)"
     },
     {
       "id": "T4.scene.wall",
-      "element": "Tabique translúcido de corte de la sección / muro norte",
+      "element": "Translucent partition at the section cut / north wall",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/Terminal.tsx:212",
       "commit": "7976663",
       "sheets": [
@@ -1884,14 +1884,14 @@
       "evidence": [
         "docs/technical/validation/t4/comparison.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.scene.poiInfo",
-      "element": "Punto de información (mostrador cilíndrico y rótulo «i»)",
+      "element": "Information point (cylindrical desk and «i» sign)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/Terminal.tsx:227",
       "commit": "7976663",
       "sheets": [
@@ -1905,14 +1905,14 @@
       "evidence": [
         "docs/technical/validation/t4/comparison.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.scene.securitySign",
-      "element": "Rótulo colgado «Control de seguridad»",
+      "element": "Hanging sign «Control de seguridad» (Security control)",
       "layer": "terminal",
-      "scenario": "ambos",
+      "scenario": "both",
       "source": "src/scene/Terminal.tsx:229",
       "commit": "7976663",
       "sheets": [
@@ -1927,12 +1927,12 @@
       "evidence": [
         "docs/technical/t4/data/scene-ab.inventory.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.scene.fallbackSign",
-      "element": "Rótulo «Facturación · Check-in · Mostradores A · B · C»",
+      "element": "Sign «Facturación · Check-in · Mostradores A · B · C» (Check-in · Counters A · B · C)",
       "layer": "terminal",
       "scenario": "ab",
       "source": "src/scene/Terminal.tsx:282",
@@ -1947,14 +1947,14 @@
       "evidence": [
         "docs/technical/t4/data/scene-ab.inventory.json"
       ],
-      "status": "cubierto",
+      "status": "covered",
       "limitation": ""
     },
     {
       "id": "T4.scene.lights",
-      "element": "Iluminación: hemisférica, tres direccionales y ambiental (sin sombras)",
-      "layer": "luz",
-      "scenario": "ambos",
+      "element": "Lighting: hemispheric, three directional and ambient (no shadows)",
+      "layer": "light",
+      "scenario": "both",
       "source": "src/scene/Terminal.tsx:261",
       "commit": "7976663",
       "sheets": [
@@ -1966,18 +1966,18 @@
         "docs/technical/t4/data/scene-ab.inventory.json",
         "docs/technical/t4/README.md"
       ],
-      "status": "cubierto",
-      "limitation": "Las luces hemisférica y ambiental no existen en glTF; en Cycles se usan soles con la misma dirección"
+      "status": "covered",
+      "limitation": "Hemispheric and ambient lights do not exist in glTF; Cycles uses suns with the same direction"
     },
     {
       "id": "UI.kiosk",
-      "element": "Panel HTML de la pantalla del robot (lo pulsable)",
-      "layer": "interfaz-html",
-      "scenario": "ambos",
+      "element": "HTML panel of the robot screen (what is pressed)",
+      "layer": "html-interface",
+      "scenario": "both",
       "source": "src/apps/passenger/PassengerApp.tsx:131",
       "commit": "7976663",
       "sheets": [
-        "docs/technical/interfaces/README.md#uikiosk--pantalla-del-robot-panel-html"
+        "docs/technical/interfaces/README.md#uikiosk--robot-screen-html-panel"
       ],
       "models": [],
       "modelsNotApplicable": true,
@@ -1986,18 +1986,18 @@
         "docs/technical/interfaces/captures/ui_kiosk_confirm.jpg",
         "docs/technical/interfaces/captures/ui_passenger_c09_confirm.jpg"
       ],
-      "status": "cubierto",
-      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+      "status": "covered",
+      "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
     },
     {
       "id": "UI.taskCard",
-      "element": "Tarjeta de tarea / tarjeta de embarque (diálogo modal)",
-      "layer": "interfaz-html",
-      "scenario": "ambos",
+      "element": "Task card / boarding pass (modal dialog)",
+      "layer": "html-interface",
+      "scenario": "both",
       "source": "src/apps/passenger/PassengerApp.tsx:233",
       "commit": "7976663",
       "sheets": [
-        "docs/technical/interfaces/README.md#uitaskcard--tarjeta-de-tarea"
+        "docs/technical/interfaces/README.md#uitaskcard--task-card"
       ],
       "models": [],
       "modelsNotApplicable": true,
@@ -2006,18 +2006,18 @@
         "docs/technical/interfaces/captures/ui_taskcard_facturacion_boarding.jpg",
         "docs/technical/interfaces/captures/ui_passenger_c09_oral_request.jpg"
       ],
-      "status": "cubierto",
-      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+      "status": "covered",
+      "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
     },
     {
       "id": "UI.disclaimer",
-      "element": "Franja «Prototipo académico · escenario hipotético…»",
-      "layer": "interfaz-html",
-      "scenario": "ambos",
+      "element": "Strip «Prototipo académico · escenario hipotético…» (Academic prototype · hypothetical scenario…)",
+      "layer": "html-interface",
+      "scenario": "both",
       "source": "src/apps/passenger/PassengerApp.tsx:428",
       "commit": "7976663",
       "sheets": [
-        "docs/technical/interfaces/README.md#uidisclaimer--franja-de-aviso"
+        "docs/technical/interfaces/README.md#uidisclaimer--notice-strip"
       ],
       "models": [],
       "modelsNotApplicable": true,
@@ -2025,18 +2025,18 @@
         "docs/technical/interfaces/captures/ui_taskcard_ab.jpg",
         "docs/technical/interfaces/captures/ui_passenger_c09_confirm.jpg"
       ],
-      "status": "cubierto",
-      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+      "status": "covered",
+      "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
     },
     {
       "id": "UI.controls",
-      "element": "Ayuda de controles, «Observar al robot», atajos de una tecla",
-      "layer": "interfaz-html",
-      "scenario": "ambos",
+      "element": "Controls help, «Observar al robot» (Watch the robot), single-key shortcuts",
+      "layer": "html-interface",
+      "scenario": "both",
       "source": "src/apps/passenger/PassengerApp.tsx:433",
       "commit": "7976663",
       "sheets": [
-        "docs/technical/interfaces/README.md#uicontrols--controles-del-pasajero"
+        "docs/technical/interfaces/README.md#uicontrols--passenger-controls"
       ],
       "models": [],
       "modelsNotApplicable": true,
@@ -2045,18 +2045,18 @@
         "docs/technical/interfaces/captures/ui_controls_observe_mode.jpg",
         "docs/technical/interfaces/captures/ui_taskcard_ab.jpg"
       ],
-      "status": "cubierto",
-      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+      "status": "covered",
+      "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
     },
     {
       "id": "UI.researcher",
-      "element": "Vista del investigador (isométrica, mapa 2D, estado, eventos, exportación)",
-      "layer": "interfaz-html",
-      "scenario": "ambos",
+      "element": "Researcher view (isometric, 2D map, state, events, export)",
+      "layer": "html-interface",
+      "scenario": "both",
       "source": "src/apps/researcher/ResearcherApp.tsx:55",
       "commit": "7976663",
       "sheets": [
-        "docs/technical/interfaces/README.md#uiresearcher--vista-del-investigador"
+        "docs/technical/interfaces/README.md#uiresearcher--researcher-view"
       ],
       "models": [],
       "modelsNotApplicable": true,
@@ -2065,18 +2065,18 @@
         "docs/technical/interfaces/captures/ui_researcher_attempt_closed.jpg",
         "docs/technical/interfaces/captures/ui_researcher_c09.jpg"
       ],
-      "status": "cubierto",
-      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+      "status": "covered",
+      "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
     },
     {
       "id": "UI.operator",
-      "element": "Vista del operador C09 (Mago de Oz)",
-      "layer": "interfaz-html",
+      "element": "C09 operator view (Wizard of Oz)",
+      "layer": "html-interface",
       "scenario": "ab",
       "source": "src/apps/operator/OperatorApp.tsx:24",
       "commit": "7976663",
       "sheets": [
-        "docs/technical/interfaces/README.md#uioperator--vista-del-operador-c09"
+        "docs/technical/interfaces/README.md#uioperator--c09-operator-view"
       ],
       "models": [],
       "modelsNotApplicable": true,
@@ -2085,36 +2085,36 @@
         "docs/technical/interfaces/captures/ui_passenger_c09_oral_request.jpg",
         "docs/technical/interfaces/captures/ui_passenger_c09_confirm.jpg"
       ],
-      "status": "cubierto",
-      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+      "status": "covered",
+      "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
     },
     {
       "id": "UI.replay",
-      "element": "Reproductor de sesiones",
-      "layer": "interfaz-html",
-      "scenario": "ambos",
+      "element": "Session replayer",
+      "layer": "html-interface",
+      "scenario": "both",
       "source": "src/apps/replay/ReplayApp.tsx:35",
       "commit": "7976663",
       "sheets": [
-        "docs/technical/interfaces/README.md#uireplay--reproductor-de-sesiones-c10"
+        "docs/technical/interfaces/README.md#uireplay--c10-session-player"
       ],
       "models": [],
       "modelsNotApplicable": true,
       "evidence": [
         "docs/technical/interfaces/captures/ui_replay_isometric.jpg"
       ],
-      "status": "cubierto",
-      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+      "status": "covered",
+      "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
     },
     {
       "id": "UI.inspect",
-      "element": "Modo de inspección del catálogo de estados",
-      "layer": "interfaz-html",
-      "scenario": "ambos",
+      "element": "Inspection mode of the state catalogue",
+      "layer": "html-interface",
+      "scenario": "both",
       "source": "src/apps/inspect/InspectApp.tsx:88",
       "commit": "7976663",
       "sheets": [
-        "docs/technical/interfaces/README.md#uiinspect--modo-de-inspección-c01"
+        "docs/technical/interfaces/README.md#uiinspect--c01-inspection-mode"
       ],
       "models": [],
       "modelsNotApplicable": true,
@@ -2122,8 +2122,8 @@
         "docs/technical/interfaces/captures/ui_inspect_index.jpg",
         "docs/technical/interfaces/captures/ui_inspect_st29.jpg"
       ],
-      "status": "cubierto",
-      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+      "status": "covered",
+      "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
     }
   ]
 }

@@ -62,7 +62,7 @@ export function glbTopGroups(path: string, rootName = 'terminal'): { groups: Rec
   const bin = b.subarray(20 + jsonLen + 8);
   const local = (n: Gltf['nodes'][number]) => { const m = new THREE.Matrix4(); if (n.matrix) m.fromArray(n.matrix); else m.compose(new THREE.Vector3(...(n.translation ?? [0, 0, 0])), new THREE.Quaternion(...(n.rotation ?? [0, 0, 0, 1])), new THREE.Vector3(...(n.scale ?? [1, 1, 1]))); return m; };
   const roots = json.nodes.map((n, i) => (n.name === rootName ? i : -1)).filter((i) => i >= 0);
-  if (roots.length !== 1) return { groups: {}, problems: [{ id: rootName, problem: roots.length ? `raíz «${rootName}» repetida (${roots.length} nodos)` : `raíz «${rootName}» ausente`, nodes: roots }] };
+  if (roots.length !== 1) return { groups: {}, problems: [{ id: rootName, problem: roots.length ? `root «${rootName}» repeated (${roots.length} nodes)` : `root «${rootName}» absent`, nodes: roots }] };
   const rootIdx = roots[0]!;
   const parentOf = new Map<number, number>(); json.nodes.forEach((n, i) => (n.children ?? []).forEach((c) => parentOf.set(c, i)));
   const chain: number[] = []; for (let i: number | undefined = rootIdx; i !== undefined; i = parentOf.get(i)) chain.unshift(i);
@@ -84,14 +84,14 @@ export function glbTopGroups(path: string, rootName = 'terminal'): { groups: Rec
     walk(top, rootW);
     if (!meshes) continue;
     const name = json.nodes[top]!.name, id = name ?? `Node_${top}`;
-    if (name && /^Node_\d+$/.test(name)) problems.push({ id, problem: 'nombre con la forma Node_<índice>, reservada a los nodos sin nombre: emparejamiento ambiguo con Blender', nodes: [top] });
-    // D6: a `.NNN` suffix is what Blender adds to repeated names; in the GLB it would be removed by the normalisation and
+    if (name && /^Node_\d+$/.test(name)) problems.push({ id, problem: 'name of the form Node_<index>, reserved for unnamed nodes: ambiguous match with Blender', nodes: [top] });
+    // D6: a `.NNN` suffix is what Blender adds to repeated names; in the GLB it would be removed by the normalization and
     // could make two groups look like one
-    if (name && /\.\d{3}$/.test(name)) problems.push({ id, problem: 'nombre con sufijo .NNN: la normalización de Blender lo confundiría con otro grupo', nodes: [top] });
+    if (name && /\.\d{3}$/.test(name)) problems.push({ id, problem: 'name with a .NNN suffix: the normalization of Blender would confuse it with another group', nodes: [top] });
     seen.set(id, [...(seen.get(id) ?? []), top]);
     if (!groups[id]) groups[id] = { min: box.min.toArray(), max: box.max.toArray(), meshes, meshNodes, named: !!name, node: top };
   }
-  for (const [id, nodes] of seen) if (nodes.length > 1) { problems.push({ id, problem: `identificador duplicado en ${nodes.length} grupos de nivel superior`, nodes }); delete groups[id]; }
+  for (const [id, nodes] of seen) if (nodes.length > 1) { problems.push({ id, problem: `identifier duplicated in ${nodes.length} top-level groups`, nodes }); delete groups[id]; }
   return { groups, problems };
 }
 
@@ -99,8 +99,8 @@ export function glbTopGroups(path: string, rootName = 'terminal'): { groups: Rec
 export function glbMeshNameIssues(path: string): IdProblem[] {
   const b = readFileSync(abs(path)); const jsonLen = b.readUInt32LE(12); const json = JSON.parse(b.subarray(20, 20 + jsonLen).toString('utf8')) as Gltf;
   const seen = new Map<string, number[]>(); const out: IdProblem[] = [];
-  json.nodes.forEach((n, i) => { if (n.mesh === undefined) return; if (!n.name) { out.push({ id: `node${i}`, problem: 'malla sin nombre', nodes: [i] }); return; } seen.set(n.name, [...(seen.get(n.name) ?? []), i]); });
-  for (const [id, nodes] of seen) if (nodes.length > 1) out.push({ id, problem: `nombre de malla duplicado en ${nodes.length} nodos`, nodes });
+  json.nodes.forEach((n, i) => { if (n.mesh === undefined) return; if (!n.name) { out.push({ id: `node${i}`, problem: 'unnamed mesh', nodes: [i] }); return; } seen.set(n.name, [...(seen.get(n.name) ?? []), i]); });
+  for (const [id, nodes] of seen) if (nodes.length > 1) out.push({ id, problem: `mesh name duplicated in ${nodes.length} nodes`, nodes });
   return out;
 }
 
@@ -111,6 +111,6 @@ export function glbNameIssues(path: string): IdProblem[] {
   const b = readFileSync(abs(path)); const jsonLen = b.readUInt32LE(12); const json = JSON.parse(b.subarray(20, 20 + jsonLen).toString('utf8')) as Gltf;
   const seen = new Map<string, number[]>(); const out: IdProblem[] = [];
   json.nodes.forEach((n, i) => { if (n.name) seen.set(n.name, [...(seen.get(n.name) ?? []), i]); });
-  for (const [id, nodes] of seen) if (nodes.length > 1) out.push({ id, problem: `nombre de nodo repetido en ${nodes.length} nodos (a cualquier profundidad)`, nodes });
+  for (const [id, nodes] of seen) if (nodes.length > 1) out.push({ id, problem: `node name repeated in ${nodes.length} nodes (at any depth)`, nodes });
   return out;
 }

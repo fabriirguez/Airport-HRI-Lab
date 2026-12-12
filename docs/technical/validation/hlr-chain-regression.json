@@ -1,8 +1,8 @@
 {
-  "test": "El encadenado de polilíneas conserva las aristas de los recorridos A→B→A y todas las siguientes; el algoritmo anterior las perdía",
+  "test": "The polyline chaining keeps the edges of the A→B→A walks and all the following ones; the previous algorithm lost them",
   "rows": [
     {
-      "case": "A→B, B→A y después B→C, C→D",
+      "case": "A→B, B→A and then B→C, C→D",
       "inputSegments": 4,
       "keptBefore": 2,
       "keptNow": 4,
@@ -10,7 +10,7 @@
       "ok": true
     },
     {
-      "case": "vuelta atrás en mitad de una cadena: E→D, D→A, A→B, B→A, A→D",
+      "case": "a turn back in the middle of a chain: E→D, D→A, A→B, B→A, A→D",
       "inputSegments": 5,
       "keptBefore": 3,
       "keptNow": 5,
@@ -18,7 +18,7 @@
       "ok": true
     },
     {
-      "case": "control: el mismo cuadrado recorrido dos veces en el mismo sentido (sin vuelta atrás)",
+      "case": "control: the same square traversed twice in the same direction (no turn back)",
       "inputSegments": 8,
       "keptBefore": 8,
       "keptNow": 8,
@@ -26,7 +26,7 @@
       "ok": true
     },
     {
-      "case": "control: tramo colineal hacia delante (se sigue simplificando a dos puntos)",
+      "case": "control: a collinear segment forward (still simplified to two points)",
       "inputSegments": 2,
       "keptBefore": 2,
       "keptNow": 2,
@@ -34,7 +34,7 @@
       "ok": true
     },
     {
-      "case": "caja 14 × 1,1 × 36,5 m vista desde arriba (isla): cuatro aristas superiores",
+      "case": "box 14 × 1.1 × 36.5 m seen from above (island): four top edges",
       "inputSegments": 4,
       "keptBefore": null,
       "keptNow": 4,

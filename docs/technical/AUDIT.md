@@ -1,138 +1,138 @@
-# Auditoría técnica de partida · Technical audit
+# Baseline technical audit
 
-Fecha: 2026-12-12 · Fase A de la documentación de ingeniería · Versión auditada: etiqueta `final-2026-12-11`, commit `79766630b437dded764d1add1495de146f78c172`.
+Date: 2026-12-12 · Phase A of the engineering documentation · Audited version: tag `final-2026-12-11`, commit `79766630b437dded764d1add1495de146f78c172`.
 
-Este documento recoge el diagnóstico aprobado por Fabricio antes de empezar la documentación de ingeniería, **comprobado de nuevo contra el código y los datos reales**. La comprobación la hace `tools/docs/audit/verify-audit.ts`, que construye el robot y el plano con las funciones del propio simulador (sin modificarlas). Resultado: **28 comprobaciones, 0 discrepancias** con lo afirmado. Hay una precisión que corrige el diagnóstico (§4, N-4). Datos completos: [`validation/audit-verification.json`](validation/audit-verification.json).
+This document records the diagnosis approved by Fabricio before the engineering documentation began, **checked again against the actual code and data**. The check is performed by `tools/docs/audit/verify-audit.ts`, which builds the robot and the floor plan with the simulator's own functions (without modifying them). Result: **28 checks, 0 discrepancies** with what was stated. There is one clarification that corrects the diagnosis (§4, N-4). Full data: [`validation/audit-verification.json`](validation/audit-verification.json).
 
-## 1. Versión de partida e invariantes
+## 1. Starting version and invariants
 
-- La etiqueta `final-2026-12-11` apunta a `7976663` y no se mueve.
-- La rama `docs/presentacion-ingenieria` parte exactamente de ese commit.
-- Durante toda la fase, `git diff final-2026-12-11 --` sobre `src/`, `tests/`, `floorplans/`, `package.json`, `package-lock.json` y los archivos de configuración de compilación y pruebas debe estar vacío. Lo comprueba `tools/docs/lib/invariants.ts` en cada generación.
-- `assets/reference-private/` (material de terceros) sigue fuera de Git.
+- The tag `final-2026-12-11` points to `7976663` and does not move.
+- The branch `docs/presentacion-ingenieria` starts exactly from that commit.
+- Throughout the phase, `git diff final-2026-12-11 --` over `src/`, `tests/`, `floorplans/`, `package.json`, `package-lock.json` and the build and test configuration files must be empty. `tools/docs/lib/invariants.ts` checks this on every generation.
+- `assets/reference-private/` (third-party material) remains outside Git.
 
-## 2. Documentación existente
+## 2. Existing documentation
 
-| Área | Estado de partida |
+| Area | Starting status |
 |---|---|
-| Decisiones, fuentes, especificación | `DECISIONS.md` (D-001 a D-034), `SOURCE_REGISTER.md`, `ROBOT_SPECIFICATION.md`, `PROJECT_SCOPE.md` |
-| Metodología | `docs/TRACEABILITY.md` (C01–C10, R1–R15), `docs/ROADMAP.md`, `docs/LIMITATIONS.md`, `docs/academic/*` |
-| Datos | `docs/DATA_DICTIONARY.md` (comprobado por prueba), `docs/samples/c09`, `docs/samples/c10` |
-| Estados | `docs/STATE_CATALOGUE.md` (32 estados, generado y comprobado por prueba) |
-| Informes | `docs/phases/PHASE_*` (bloques 1–10 y ensayos de rendimiento) |
-| Figuras | 123 capturas PNG en `docs/screenshots/` (33 MB). Las figuras del plano (`docs/floorplans/`) son dibujos propios: ninguna incrusta imágenes de terceros |
-| Resultados | 19 archivos en `bench/results/`. Los citables del cierre son `2026-12-11-defense-rehearsal-m2-b10-final-{ab,checkin}.json` |
+| Decisions, sources, specification | `DECISIONS.md` (D-001 to D-034), `SOURCE_REGISTER.md`, `ROBOT_SPECIFICATION.md`, `PROJECT_SCOPE.md` |
+| Methodology | `docs/TRACEABILITY.md` (C01–C10, R1–R15), `docs/ROADMAP.md`, `docs/LIMITATIONS.md`, `docs/academic/*` |
+| Data | `docs/DATA_DICTIONARY.md` (checked by a test), `docs/samples/c09`, `docs/samples/c10` |
+| States | `docs/STATE_CATALOGUE.md` (32 states, generated and checked by a test) |
+| Reports | `docs/phases/PHASE_*` (blocks 1–10 and performance rehearsals) |
+| Figures | 123 PNG screenshots in `docs/screenshots/` (33 MB). The floor plan figures (`docs/floorplans/`) are our own drawings: none of them embeds third-party images |
+| Results | 19 files in `bench/results/`. The citable ones at closure are `2026-12-11-defense-rehearsal-m2-b10-final-{ab,checkin}.json` |
 
-**Lo que falta o está desactualizado:**
-- El README tiene 55 líneas, sin imágenes ni diagramas. Su «Estado» se quedó en el bloque 3, da 246 pruebas en vez de 252 y no menciona la etiqueta final.
-- No hay ningún bloque Mermaid en el repositorio. *Corregido en la fase D: 13 diagramas en `docs/ARCHITECTURE.md`.*
-- `docs/ARCHITECTURE.md` es la v0.1 de la fase 0 y cita carpetas que no existen. *Corregido en la fase D: v1.0 con 13 diagramas verificados; la v0.1 se conserva en `docs/technical/history/`.*
-- `ROBOT_SPECIFICATION.md` §5 (líneas 73 y 76) dice 0,35 m de huella y estados antiguos. El código usa 0,275 m y otros estados (ver §5). *Corregido en la fase D: el texto inicial se conserva en §5.1 y §5.2 recoge la implementación efectiva.*
-- No hay LICENSE ni CITATION.
-- Los PNG de `docs/floorplans/` se generaron fuera del repositorio sin dejar el paso registrado. *Fase D: se ha medido que cada PNG corresponde a su SVG (`docs/technical/validation/floorplan-previews.json`), sin regenerarlos.*
-- D-001 a D-012 siguen como «propuesta». D-015 figura «abierta» en `DECISIONS.md` y «aplicada» en `assets/MANIFEST.md`. `docs/TRACEABILITY.md` tiene dos apartados numerados «4» *(renumerado en la fase D; los estados de `DECISIONS.md` se proponen a Work)*.
+**What is missing or outdated:**
+- The README has 55 lines, with no images or diagrams. Its «Estado» ("Status") section was left at block 3, gives 246 tests instead of 252 and does not mention the final tag.
+- There is no Mermaid block in the repository. *Corrected in phase D: 13 diagrams in `docs/ARCHITECTURE.md`.*
+- `docs/ARCHITECTURE.md` is v0.1 from phase 0 and cites folders that do not exist. *Corrected in phase D: v1.0 with 13 verified diagrams; v0.1 is preserved in `docs/technical/history/`.*
+- `ROBOT_SPECIFICATION.md` §5 (lines 73 and 76) states a 0.35 m footprint and old states. The code uses 0.275 m and other states (see §5). *Corrected in phase D: the initial text is preserved in §5.1 and §5.2 describes the effective implementation.*
+- There is no LICENSE or CITATION.
+- The PNGs in `docs/floorplans/` were generated outside the repository without recording the step. *Phase D: it has been measured that each PNG matches its SVG (`docs/technical/validation/floorplan-previews.json`), without regenerating them.*
+- D-001 to D-012 are still "proposed". D-015 is listed as "open" in `DECISIONS.md` and "applied" in `assets/MANIFEST.md`. `docs/TRACEABILITY.md` has two sections numbered "4" *(renumbered in phase D; the statuses in `DECISIONS.md` are proposed to Work)*.
 
-Estas correcciones corresponden a las fases D y E. Los cambios de estado en `DECISIONS.md` se proponen a Work; no se aplican sin revisión.
+These corrections belong to phases D and E. Status changes in `DECISIONS.md` are proposed to Work; they are not applied without review.
 
-## 3. Escenario T4: fuentes geométricas y permisos
+## 3. T4 scenario: geometric sources and permissions
 
-| Archivo | Contenido verificado | Carácter |
+| File | Verified content | Nature |
 |---|---|---|
-| `floorplans/t4-p2-checkin.svg` | Única fuente geométrica (D-013). SVG semántico; 1 unidad = 1 m | Propio |
-| `src/data/floorplans/t4-p2-checkin.json` | 144 × 80 m, celda 0,25 m, **32 elementos**: 5 bandas, 5 pilares, 3 marcadores de mostrador, 1 contorno, 5 vidrios, 4 islas, 2 puntos de interés, 1 salida, 3 zonas de espera, 3 muros. `floorplanHash` `1c6707e1db…` reproducido como SHA-256 del cuerpo JSON | Propio |
-| `src/data/checkin/t4-p2.checkin.json` + `src/sim/world/checkin.ts` | 160 mostradores (paso 1,8 m), bloques 796–799 y 840–843, vuelos ficticios ZM2041, ZM2043 y ZK1187, panel de 10 m a 2,5 m de altura, 3 quioscos | Propio; decisión didáctica (D-028) |
-| `src/scene/Terminal.tsx`, `Checkin.tsx`, `textures.ts` | Alturas y piezas 3D. Cubierta `13 + 1,4·cos(2π(x − 6)/18)` m; árboles en Y; islas; rótulos; vidrio; luces | Supuestos de simulación (D-018, D-029) |
-| `docs/floorplans/comparison/t12-p14-measurements.json`, `t4-p2-scale.json` | Lecturas propias en píxeles y escala estimada | Propio |
+| `floorplans/t4-p2-checkin.svg` | Sole geometric source (D-013). Semantic SVG; 1 unit = 1 m | Own |
+| `src/data/floorplans/t4-p2-checkin.json` | 144 × 80 m, 0.25 m cell, **32 elements**: 5 bands, 5 pillars, 3 counter markers, 1 outline, 5 glass elements, 4 islands, 2 points of interest, 1 exit, 3 wait zones, 3 walls. `floorplanHash` `1c6707e1db…` reproduced as the SHA-256 of the JSON body | Own |
+| `src/data/checkin/t4-p2.checkin.json` + `src/sim/world/checkin.ts` | 160 counters (1.8 m pitch), blocks 796–799 and 840–843, fictitious flights ZM2041, ZM2043 and ZK1187, 10 m board at a height of 2.5 m, 3 kiosks | Own; didactic decision (D-028) |
+| `src/scene/Terminal.tsx`, `Checkin.tsx`, `textures.ts` | Heights and 3D pieces. Roof `13 + 1,4·cos(2π(x − 6)/18)` m; Y-shaped trees; islands; signs; glass; lights | Simulation assumptions (D-018, D-029) |
+| `docs/floorplans/comparison/t12-p14-measurements.json`, `t4-p2-scale.json` | Own pixel readings and estimated scale | Own |
 
-**Referencias externas y permisos:**
-- **T-12** (Aena / Exterior Plus, p. 14) es la referencia de la disposición en planta. **No se reproduce**: el aviso legal de Aena (T-11) lo prohíbe sin autorización escrita.
-- **T-14** (350 × 57 m, 174 mostradores) y **T-13** (retícula de 9 × 18 m) se citan como datos.
-- **T-15** sigue inaccesible.
-- **T-02, T-19, T-21 y T-05** aportan solo lenguaje arquitectónico, sin cotas.
+**External references and permissions:**
+- **T-12** (Aena / Exterior Plus, p. 14) is the reference for the plan layout. **It is not reproduced**: Aena's legal notice (T-11) forbids it without written authorization.
+- **T-14** (350 × 57 m, 174 counters) and **T-13** (9 × 18 m grid) are cited as data.
+- **T-15** remains inaccessible.
+- **T-02, T-19, T-21 and T-05** contribute only architectural language, without dimensions.
 
-La comparación existente (`docs/floorplans/comparison/t4-p2-comparison.*`) se hizo contra el plano v1 y hay que rehacerla contra v2 (fase C). Las alturas 3D son supuestos: los alzados y las secciones serán exactos respecto al modelo, no a la terminal real.
+The existing comparison (`docs/floorplans/comparison/t4-p2-comparison.*`) was made against floor plan v1 and has to be redone against v2 (phase C). The 3D heights are assumptions: the elevations and sections will be exact with respect to the model, not to the real terminal.
 
-## 4. Navegación (corrección del diagnóstico)
+## 4. Navigation (correction of the diagnosis)
 
-- **Rejilla del robot:** 576 × 320 celdas de 0,25 m.
-- **Inflado:** 0,6018 m = 0,275 (huella) + 0,15 (holgura) + 0,1768 (media diagonal de celda).
-- **Rejilla del pasajero:** huella de 0,25 m sin holgura.
+- **Robot grid:** 576 × 320 cells of 0.25 m.
+- **Inflation:** 0.6018 m = 0.275 (footprint) + 0.15 (clearance) + 0.1768 (half the cell diagonal).
+- **Passenger grid:** 0.25 m footprint without clearance.
 
-**N-4 corrige el diagnóstico.** El diagnóstico presentaba el mapa con mobiliario como un análisis adicional. No lo es: `src/sim/mission/mission.ts` (línea 196) construye las rejillas con `planWithFurniture` cuando el escenario declara `checkinId`. Por tanto:
-- la **misión A/B** (por defecto) navega **sin** mobiliario: 94 308 celdas bloqueadas;
-- el **escenario de facturación** navega **con** las 7 piezas de mobiliario (cintas y quioscos): 94 644 celdas bloqueadas.
+**N-4 corrects the diagnosis.** The diagnosis presented the map with furniture as an additional analysis. It is not: `src/sim/mission/mission.ts` (line 196) builds the grids with `planWithFurniture` when the scenario declares `checkinId`. Therefore:
+- the **A/B mission** (default) navigates **without** furniture: 94,308 blocked cells;
+- the **check-in scenario** navigates **with** the 7 pieces of furniture (queue belts and kiosks): 94,644 blocked cells.
 
-Las dos rejillas están implementadas y se documentarán como tales en la fase C.
+Both grids are implemented and will be documented as such in phase C.
 
 ## 5. Robot Compañero
 
-- **Construcción:** `buildConceptB()` (`src/scene/robot/concepts/conceptB.ts`) es una función pura que devuelve un `THREE.Group`.
-- **12 mallas verificadas:**
-  - en la raíz: `plinth`, `body`, `band`, `helpGrip`, `helpLabel`, `rearDisplay`, `pole` y `arrivalArc`;
-  - en el grupo del panel, que no tiene nombre: `bezel` y `frontScreen`;
-  - en el grupo `flag`: `flagBack` y `flagFront`.
-- **Envolvente efectiva** con todas las piezas visibles: x ±0,240 m, y 0 a 1,950 m, z −0,210 a +0,240 m, es decir **480 × 450 × 1950 mm**. Con el arco de llegada (en el suelo, solo en espera y llegada): x ±0,499 m, z hasta −0,560 m. Las cotas definitivas, pieza por pieza, son trabajo de la fase B.
-- **Estados:**
-  - visuales: `MISSION_LOOKS` = idle, help, guiding, paused, follow_wait, blocked, waiting, arrived, más la variante oral de C09;
-  - de misión: `ROBOT_STATES` = idle, interact, guide, paused, arrived, waiting_passenger, blocked;
-  - pantallas del panel: `KIOSK_SCREENS` = welcome, choose, confirm, guiding, paused, arrived, follow_wait, wizard_reply.
-- **Cinemática** (`robotController.ts`, `mission.ts`): 1,0 m/s, 0,5 m/s² (frenado al doble; *corregido en D6: al llegar frena a 0,5 m/s²; el doble, 1,0 m/s², es solo el tope de reducción de velocidad, que se alcanza al detenerse o en un giro cerrado*), π/2 rad/s, tolerancia de llegada 0,2 m, alcance del panel 4 m de centro a centro. Seguimiento: 6 m / 2 s y 3 m / 1 s. Colisiones: margen de 0,3 m y liberación a 0,2 m.
-- **No se modela** ningún sensor (lidar, cámara, micrófono, ultrasonidos), ni ruedas, motores, batería, chasis o estructura interna. Las distancias se calculan entre centros (oráculo). La voz de C09 la simula un operador humano. Las pantallas 3D muestran información; lo pulsable es el panel HTML.
+- **Construction:** `buildConceptB()` (`src/scene/robot/concepts/conceptB.ts`) is a pure function that returns a `THREE.Group`.
+- **12 verified meshes:**
+  - at the root: `plinth`, `body`, `band`, `helpGrip`, `helpLabel`, `rearDisplay`, `pole` and `arrivalArc`;
+  - in the panel group, which has no name: `bezel` and `frontScreen`;
+  - in the `flag` group: `flagBack` and `flagFront`.
+- **Effective envelope** with all pieces visible: x ±0.240 m, y 0 to 1.950 m, z −0.210 to +0.240 m, that is, **480 × 450 × 1950 mm**. With the arrival arc (on the floor, only while waiting and on arrival): x ±0.499 m, z down to −0.560 m. The final dimensions, piece by piece, are phase B work.
+- **States:**
+  - visual: `MISSION_LOOKS` = idle, help, guiding, paused, follow_wait, blocked, waiting, arrived, plus the oral variant of C09;
+  - mission: `ROBOT_STATES` = idle, interact, guide, paused, arrived, waiting_passenger, blocked;
+  - panel screens: `KIOSK_SCREENS` = welcome, choose, confirm, guiding, paused, arrived, follow_wait, wizard_reply.
+- **Kinematics** (`robotController.ts`, `mission.ts`): 1.0 m/s, 0.5 m/s² (braking at double; *corrected in D6: on arrival it brakes at 0.5 m/s²; the double, 1.0 m/s², is only the cap on speed reduction, which is reached when stopping or in a sharp turn*), π/2 rad/s, arrival tolerance 0.2 m, panel range 4 m center to center. Following: 6 m / 2 s and 3 m / 1 s. Collisions: 0.3 m margin and release at 0.2 m.
+- **Not modeled:** no sensor (lidar, camera, microphone, ultrasound), nor wheels, motors, battery, chassis or internal structure. Distances are computed between centers (oracle). The C09 voice is simulated by a human operator. The 3D screens display information; what is pressed is the HTML panel.
 
-**Observaciones técnicas verificadas** (se documentan sin corregir; la versión entregada no cambia):
+**Verified technical observations** (documented without correction; the delivered version does not change):
 
-| ID | Observación | Medida |
+| ID | Observation | Measurement |
 |---|---|---|
-| OBS-1 | Separación entre el mástil y la carcasa | El cuerpo acaba en y = 1,220 m y el mástil empieza en y = 1,240 m. El hueco real sobre la esquina redondeada se mide por raycast en la fase B |
-| OBS-2 | El arco de llegada queda **detrás** del robot | z de −0,560 a −0,204 m; el código y la documentación dicen «delante» |
-| OBS-3 | El panel frontal es vertical | Rotación (0, 0, 0); el comentario de la línea 40 dice «slightly tilted» |
+| OBS-1 | Gap between the mast and the housing | The body ends at y = 1.220 m and the mast starts at y = 1.240 m. The actual gap over the rounded corner is measured by raycast in phase B |
+| OBS-2 | The arrival arc lies **behind** the robot | z from −0.560 to −0.204 m; the code and the documentation say "in front" |
+| OBS-3 | The front panel is vertical | Rotation (0, 0, 0); the comment on line 40 says «slightly tilted» |
 
-## 6. Robot provisional y evolución
+## 6. Provisional robot and evolution
 
-| Versión | Fuente | Uso |
+| Version | Source | Use |
 |---|---|---|
-| Prototipo de la fase 0 | `tools/robot-proto/` (geometría pura en Node; GLB ya en el repositorio) | Evolución |
-| Robot provisional | `git show 8a91a40:src/scene/robot/buildRobot.ts` y `8a91a40:src/data/robot/robot-params.json` (0,55 × 1,40 × 0,55 m) | Casos de la memoria académica |
-| Concepto A «Faro» | `src/scene/robot/concepts/conceptA.ts` (solo registro) | Evolución |
-| Concepto B «Compañero» | `src/scene/robot/concepts/conceptB.ts` | Versión definitiva |
+| Phase 0 prototype | `tools/robot-proto/` (pure geometry in Node; GLB already in the repository) | Evolution |
+| Provisional robot | `git show 8a91a40:src/scene/robot/buildRobot.ts` and `8a91a40:src/data/robot/robot-params.json` (0.55 × 1.40 × 0.55 m) | Cases of the academic report |
+| Concept A «Faro» | `src/scene/robot/concepts/conceptA.ts` (record only) | Evolution |
+| Concept B «Compañero» | `src/scene/robot/concepts/conceptB.ts` | Final version |
 
-## 7. Posibilidades de exportación (resumen; detalle en [TOOLS.md](TOOLS.md))
+## 7. Export options (summary; details in [TOOLS.md](TOOLS.md))
 
-- **GLB:** `GLTFExporter` (three 0.187) en Node para la geometría y en el navegador para las texturas canvas.
-- **Planos:** eliminación de líneas ocultas propia sobre las mallas reales.
-- **PDF A3:** motor de impresión de Chrome. Escala impresa verificada: el cuadrado de calibración de TPL-000 mide **100,03 mm**.
-- **Blender 5.3.1:** herramienta externa, para los archivos `.blend` y los renders Cycles.
-- **Diagramas:** Mermaid.
+- **GLB:** `GLTFExporter` (three 0.187) in Node for the geometry and in the browser for the canvas textures.
+- **Drawings:** in-house hidden-line removal on the actual meshes.
+- **A3 PDF:** Chrome's print engine. Verified printed scale: the TPL-000 calibration square measures **100.03 mm**.
+- **Blender 5.3.1:** external tool, for the `.blend` files and the Cycles renders.
+- **Diagrams:** Mermaid.
 
-## 8. Tabla de verificación
+## 8. Verification table
 
-| ID | Afirmación del diagnóstico | Verificada | Fuente |
+| ID | Claim in the diagnosis | Verified | Source |
 |---|---|---|---|
-| V-1 | La etiqueta final-2026-12-11 apunta a 7976663 | sí | `git` |
-| V-inv | La etiqueta no se ha movido | sí | `git` |
-| V-inv | `git diff final-2026-12-11` vacío en src, tests, package.json, package-lock.json, configuración y floorplans | sí | `git` |
-| V-inv | `assets/reference-private` sin archivos versionados | sí | `git` |
-| T-1 | Plano 144 × 80 m, celda 0,25 m, 1 unidad SVG = 1 m | sí | `src/data/floorplans/t4-p2-checkin.json` |
-| T-2 | El plano tiene 32 elementos | sí | `src/data/floorplans/t4-p2-checkin.json` |
-| T-3 | floorplanHash 1c6707e1db… (D-022), reproducible como SHA-256 del cuerpo JSON | sí | `src/data/floorplans/t4-p2-checkin.json` · `tools/floorplan/compile.ts` |
-| T-4 | Islas I1–I4 de 14 × 36,5 m | sí | `src/data/floorplans/t4-p2-checkin.json` |
-| T-5 | Cinco pilares r 0,6 m en y = 29, paso 36 m | sí | `src/data/floorplans/t4-p2-checkin.json` |
-| T-6 | START-1 en (44, 54), r 1 | sí | `src/data/floorplans/t4-p2-checkin.json` |
-| T-7 | Zonas de espera r 1,5 m, permanencia 3 s | sí | `src/data/floorplans/t4-p2-checkin.json` |
-| N-1 | Rejilla del robot 576 × 320 celdas de 0,25 m | sí | `src/sim/nav/grid.ts` |
-| N-2 | Inflado ≈ 0,602 m = 0,275 + 0,15 + ½ diagonal de celda | sí | `src/sim/nav/grid.ts` (buildGrid) |
-| N-3 | Navegación del robot 0,275 / 0,15 m y del pasajero 0,25 / 0 | sí | `src/sim/nav/grid.ts` · `src/sim/mission/mission.ts` |
-| N-4 | A/B navega sin mobiliario; facturación navega con cintas y quioscos (ambas rejillas son las que usa el simulador) | sí | `src/sim/mission/mission.ts` L196 |
-| C-1 | 160 mostradores numerados, paso 1,8 m | sí | `src/data/checkin/t4-p2.checkin.json` |
-| C-2 | Bloques 796–799 y 840–843 | sí | `src/data/checkin/t4-p2.checkin.json` |
-| C-3 | Vuelos ficticios ZM2041, ZM2043 y ZK1187; panel de 10 m; quioscos | sí | `src/data/checkin/t4-p2.checkin.json` |
-| S-1 | Cubierta 13 ± 1,4 m, periodo 18 m (supuestos) | sí | `src/scene/Terminal.tsx` L16 |
-| R-1 | Compañero tiene 12 mallas | sí | `src/scene/robot/concepts/conceptB.ts` |
-| R-2 | Envolvente efectiva sin arco: ancho 0,48 m, alto 1,95 m | sí | `src/scene/robot/concepts/conceptB.ts` |
-| R-3 | Estados visuales (MISSION_LOOKS), de misión (ROBOT_STATES) y pantallas (KIOSK_SCREENS) | sí | `src/scene/robot/concepts/common.ts` · `src/sim/mission/mission.ts` |
-| R-4 | Cinemática 1,0 m/s, 0,5 m/s², π/2 rad/s, tolerancia 0,2 m; alcance del panel 4 m | sí | `src/sim/robot/robotController.ts` · `src/sim/mission/mission.ts` |
-| R-5 | El cuerpo acaba en 1,22 m y el mástil empieza en 1,24 m | sí | `src/scene/robot/concepts/conceptB.ts` |
-| R-6 | El arco de llegada queda detrás del robot (z < 0) | sí | `src/scene/robot/concepts/conceptB.ts` |
-| R-7 | El panel frontal no tiene rotación (el comentario dice «slightly tilted») | sí | `src/scene/robot/concepts/conceptB.ts` |
-| D-1 | `ROBOT_SPECIFICATION.md` §5 desactualizado (0,35 m; estados approach, patrol, return) | sí | `ROBOT_SPECIFICATION.md` |
-| D-2 | Estado documental: 123 capturas, 19 resultados de rendimiento, README de 55 líneas, 0 bloques Mermaid, sin LICENSE ni CITATION | sí | `docs/`, `bench/`, raíz |
+| V-1 | The tag final-2026-12-11 points to 7976663 | yes | `git` |
+| V-inv | The tag has not moved | yes | `git` |
+| V-inv | `git diff final-2026-12-11` empty in src, tests, package.json, package-lock.json, configuration and floorplans | yes | `git` |
+| V-inv | `assets/reference-private` has no versioned files | yes | `git` |
+| T-1 | Floor plan 144 × 80 m, 0.25 m cell, 1 SVG unit = 1 m | yes | `src/data/floorplans/t4-p2-checkin.json` |
+| T-2 | The floor plan has 32 elements | yes | `src/data/floorplans/t4-p2-checkin.json` |
+| T-3 | floorplanHash 1c6707e1db… (D-022), reproducible as the SHA-256 of the JSON body | yes | `src/data/floorplans/t4-p2-checkin.json` · `tools/floorplan/compile.ts` |
+| T-4 | Islands I1–I4 of 14 × 36.5 m | yes | `src/data/floorplans/t4-p2-checkin.json` |
+| T-5 | Five pillars r 0.6 m at y = 29, 36 m pitch | yes | `src/data/floorplans/t4-p2-checkin.json` |
+| T-6 | START-1 at (44, 54), r 1 | yes | `src/data/floorplans/t4-p2-checkin.json` |
+| T-7 | Wait zones r 1.5 m, dwell 3 s | yes | `src/data/floorplans/t4-p2-checkin.json` |
+| N-1 | Robot grid of 576 × 320 cells of 0.25 m | yes | `src/sim/nav/grid.ts` |
+| N-2 | Inflation ≈ 0.602 m = 0.275 + 0.15 + ½ cell diagonal | yes | `src/sim/nav/grid.ts` (buildGrid) |
+| N-3 | Robot navigation 0.275 / 0.15 m and passenger navigation 0.25 / 0 | yes | `src/sim/nav/grid.ts` · `src/sim/mission/mission.ts` |
+| N-4 | A/B navigates without furniture; check-in navigates with queue belts and kiosks (both grids are the ones the simulator uses) | yes | `src/sim/mission/mission.ts` L196 |
+| C-1 | 160 numbered counters, 1.8 m pitch | yes | `src/data/checkin/t4-p2.checkin.json` |
+| C-2 | Blocks 796–799 and 840–843 | yes | `src/data/checkin/t4-p2.checkin.json` |
+| C-3 | Fictitious flights ZM2041, ZM2043 and ZK1187; 10 m board; kiosks | yes | `src/data/checkin/t4-p2.checkin.json` |
+| S-1 | Roof 13 ± 1.4 m, 18 m period (assumptions) | yes | `src/scene/Terminal.tsx` L16 |
+| R-1 | Compañero has 12 meshes | yes | `src/scene/robot/concepts/conceptB.ts` |
+| R-2 | Effective envelope without the arc: width 0.48 m, height 1.95 m | yes | `src/scene/robot/concepts/conceptB.ts` |
+| R-3 | Visual states (MISSION_LOOKS), mission states (ROBOT_STATES) and screens (KIOSK_SCREENS) | yes | `src/scene/robot/concepts/common.ts` · `src/sim/mission/mission.ts` |
+| R-4 | Kinematics 1.0 m/s, 0.5 m/s², π/2 rad/s, tolerance 0.2 m; panel range 4 m | yes | `src/sim/robot/robotController.ts` · `src/sim/mission/mission.ts` |
+| R-5 | The body ends at 1.22 m and the mast starts at 1.24 m | yes | `src/scene/robot/concepts/conceptB.ts` |
+| R-6 | The arrival arc lies behind the robot (z < 0) | yes | `src/scene/robot/concepts/conceptB.ts` |
+| R-7 | The front panel has no rotation (the comment says «slightly tilted») | yes | `src/scene/robot/concepts/conceptB.ts` |
+| D-1 | `ROBOT_SPECIFICATION.md` §5 outdated (0.35 m; states approach, patrol, return) | yes | `ROBOT_SPECIFICATION.md` |
+| D-2 | Documentation status: 123 screenshots, 19 performance results, 55-line README, 0 Mermaid blocks, no LICENSE or CITATION | yes | `docs/`, `bench/`, root |

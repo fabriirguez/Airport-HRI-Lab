@@ -1,19 +1,19 @@
-%% ARQ-07 · Representación del entorno y navegación A* (src/sim/nav/grid.ts, src/sim/nav/astar.ts, src/sim/world/checkin.ts).
-%% Las rejillas se construyen una vez, en el constructor de MissionSim; la ruta se calcula solo en requestGuide().
+%% ARQ-07 · Representation of the environment and A* navigation (src/sim/nav/grid.ts, src/sim/nav/astar.ts, src/sim/world/checkin.ts).
+%% The grids are built once, in the MissionSim constructor; the path is computed only in requestGuide().
 flowchart TB
-  P["Plano src/data/floorplans/t4-p2-checkin.json<br/>144 × 80 m · 32 elementos · celda 0,25 m"]
-  Q{"¿el escenario declara checkinId?"}
+  P["Floor plan src/data/floorplans/t4-p2-checkin.json<br/>144 × 80 m · 32 elements · cell 0.25 m"]
+  Q{"does the scenario declare checkinId?"}
   P --> Q
-  Q -->|"sí · facturación"| PF["planWithFurniture()<br/>cintas y quioscos pasan a ser obstáculos"]
-  Q -->|"no · misión A/B"| G
-  PF --> G["buildGrid() · 576 × 320 celdas<br/>celda bloqueada fuera de la huella del sector<br/>o con su centro a menos de inflation de un obstáculo"]
-  G --> GR["Rejilla del robot · inflation 0,602 m<br/>huella 0,275 + holgura 0,15 + media diagonal 0,177"]
-  G --> GP["Rejilla del pasajero · inflation 0,427 m<br/>huella 0,25 + holgura 0 + media diagonal 0,177"]
-  GR --> RQ["requestGuide() con la pantalla en confirm"]
-  RQ --> FP["findPath() desde la posición del robot<br/>hasta robotStop de la zona de espera del destino"]
-  FP --> AS["findPathCells() · A* de 8 vecinos<br/>coste 1 o √2 · heurística octil<br/>sin cortar esquinas · desempate por índice de celda"]
-  AS -->|"camino de celdas"| SM["smoothPath() con lineOfSight()<br/>solo tramos con visibilidad completa: conservan la holgura"]
-  SM --> EP["extremos exactos: posición del robot y robotStop"]
+  Q -->|"yes · check-in"| PF["planWithFurniture()<br/>belts and kiosks become obstacles"]
+  Q -->|"no · A/B mission"| G
+  PF --> G["buildGrid() · 576 × 320 cells<br/>a cell is blocked outside the footprint of the sector<br/>or with its center closer than inflation to an obstacle"]
+  G --> GR["Robot grid · inflation 0.602 m<br/>footprint 0.275 + clearance 0.15 + half diagonal 0.177"]
+  G --> GP["Passenger grid · inflation 0.427 m<br/>footprint 0.25 + clearance 0 + half diagonal 0.177"]
+  GR --> RQ["requestGuide() with the screen in confirm"]
+  RQ --> FP["findPath() from the position of the robot<br/>to robotStop of the wait zone of the destination"]
+  FP --> AS["findPathCells() · 8-neighbor A*<br/>cost 1 or √2 · octile heuristic<br/>no corner cutting · ties broken by cell index"]
+  AS -->|"path of cells"| SM["smoothPath() with lineOfSight()<br/>only segments with full visibility: they keep the clearance"]
+  SM --> EP["exact endpoints: position of the robot and robotStop"]
   EP --> RC["RobotController.setPath()<br/>robot.guide_started"]
-  AS -->|"sin camino"| NR["robot.no_route · la pantalla sigue en confirm"]
-  GP --> PC["PassengerController.step()<br/>avanza si la celda de destino está libre<br/>o se desliza por un eje"]
+  AS -->|"no path"| NR["robot.no_route · the screen stays in confirm"]
+  GP --> PC["PassengerController.step()<br/>moves if the target cell is free<br/>or slides along one axis"]

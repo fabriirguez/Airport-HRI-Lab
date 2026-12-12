@@ -1,35 +1,35 @@
-%% ARQ-11 · Secuencia de un turno C09 «Mago de Oz» (bloque 9, D-033). Derivado de OperatorApp.tsx, session.ts, mission.ts y PassengerApp.tsx.
-%% No hay reconocimiento de voz, modelo de lenguaje ni servicio externo: una persona escucha la petición en la sala.
+%% ARQ-11 · Sequence of a C09 «Wizard of Oz» turn (block 9, D-033). Derived from OperatorApp.tsx, session.ts, mission.ts and PassengerApp.tsx.
+%% There is no speech recognition, language model or external service: a person listens to the request in the room.
 sequenceDiagram
   autonumber
-  actor Pa as Participante
-  actor Op as Operador humano
+  actor Pa as Participant
+  actor Op as Human operator
   participant OV as OperatorApp
   participant CH as BroadcastChannel
-  participant SIM as MissionSim · pestaña del pasajero
-  participant PV as Panel del pasajero
-  Pa->>Op: petición oral en la sala
-  Op->>OV: marca el inicio del turno
+  participant SIM as MissionSim · passenger tab
+  participant PV as Passenger panel
+  Pa->>Op: spoken request in the room
+  Op->>OV: marks the start of the turn
   OV->>CH: «wizard» op=turn_start
   CH->>SIM: applyWizardCommand() → wizardTurnStart() · operator.turn_started
-  Op->>OV: marca el fin del turno
+  Op->>OV: marks the end of the turn
   OV->>CH: «wizard» op=turn_end
   CH->>SIM: wizardTurnEnd() · operator.turn_ended
-  Op->>OV: transcribe lo oído y elige categoría (clear_A, clear_B, ambiguous, out_of_catalogue, off_task)
-  OV->>CH: «wizard» op=transcribe y op=classify
+  Op->>OV: transcribes what was heard and chooses a category (clear_A, clear_B, ambiguous, out_of_catalogue, off_task)
+  OV->>CH: «wizard» op=transcribe and op=classify
   CH->>SIM: wizardTranscribe() · operator.request_transcribed · wizardClassify() · operator.request_classified
-  Op->>OV: elige una respuesta del guion c09-v2 (apartarse de la prevista pide un segundo clic)
+  Op->>OV: chooses a response from script c09-v2 (departing from the expected one takes a second click)
   OV->>CH: «wizard» op=respond
-  CH->>SIM: wizardRespond() · operator.response_selected y operator.error si se aparta del guion
-  SIM-->>OV: «wizard_result» applied o rejected, por el canal
-  SIM->>PV: snapshot() con la pantalla confirm, choose o wizard_reply
-  PV->>SIM: confirmResponsePresented() tras pintarla · robot.response_presented
-  alt respuesta route
-    Pa->>PV: pulsa «Guíame» · la guía sigue siendo acción del participante
+  CH->>SIM: wizardRespond() · operator.response_selected, and operator.error if it departs from the script
+  SIM-->>OV: «wizard_result» applied or rejected, through the channel
+  SIM->>PV: snapshot() with the confirm, choose or wizard_reply screen
+  PV->>SIM: confirmResponsePresented() after painting it · robot.response_presented
+  alt route response
+    Pa->>PV: presses «Guíame» (Guide me) · guiding is still the participant's action
     PV->>SIM: requestGuide() · participant.guide_requested
   end
-  Note over SIM: tras «Guíame» wizardRespond() se rechaza (guidance_already_requested)
-  Op->>OV: notas del turno (op=note) · operator.note
-  Op->>OV: con el intento cerrado, explicación final
+  Note over SIM: after «Guíame», wizardRespond() is rejected (guidance_already_requested)
+  Op->>OV: notes of the turn (op=note) · operator.note
+  Op->>OV: with the attempt closed, final explanation
   OV->>CH: «wizard» op=debrief
   CH->>SIM: wizardDebrief() · operator.debrief_shown

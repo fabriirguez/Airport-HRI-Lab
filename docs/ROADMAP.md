@@ -1,91 +1,91 @@
-# ROADMAP — Fases, criterios de aceptación y pruebas
+# ROADMAP — Phases, acceptance criteria and tests
 
-Versión 0.2 · 2026-12-01. Reordenado según `docs/academic/Airport_HRI_Lab_Maestro_v1.md` §6 y §8: primero la misión de defensa (C02, C06, C04), después los apoyos a los demás casos. Ninguna fase se inicia sin revisión en Work y autorización de Fabricio. Cada criterio es comprobable. Trazabilidad con técnicas y requisitos en `docs/TRACEABILITY.md`.
+Version 0.2 · 2026-12-01. Reordered according to `docs/academic/Airport_HRI_Lab_Maestro_v1.md` §6 and §8: first the defense mission (C02, C06, C04), then the support for the other cases. No phase starts without review in Work and authorization from Fabricio. Every criterion is verifiable. Traceability to techniques and requirements in `docs/TRACEABILITY.md`.
 
-## Fase 0 — Fundación (ejecutada; informe `docs/phases/PHASE_0_REPORT.md` + adenda)
-F0-1…F0-8 cumplidos (ver informe). Añadido en la adenda: propuesta de pipeline v0.2, integración documental, trazabilidad.
+## Phase 0 — Foundation (executed; report `docs/phases/PHASE_0_REPORT.md` + addendum)
+F0-1…F0-8 met (see report). Added in the addendum: pipeline proposal v0.2, documentation integration, traceability.
 
-## Fase 1 — Misión funcional A/B en P2 (demo de defensa)
-Objetivo: una tarea completa reproducible en el portátil de defensa, sin red: elegir mostrador → pedir guía → seguir al robot → registrar el desenlace → exportar. Escena mínima reconocible (versión procedural de reserva), un robot, un pasajero, dos mostradores `CK-A`/`CK-B`, zona de inicio `START-1` y un hito visible.
-| ID | Criterio | Verificación |
+## Phase 1 — Functional A/B mission in P2 (defense demo)
+Objective: a complete task reproducible on the defense laptop, without network: choose counter → request guidance → follow the robot → record the outcome → export. Minimal recognizable scene (procedural fallback version), one robot, one passenger, two counters `CK-A`/`CK-B`, start zone `START-1` and a visible landmark.
+| ID | Criterion | Verification |
 |---|---|---|
-| F1-1 | Proyecto Vite/React/TS con `dev/build/typecheck/lint/test/e2e`; reglas de capas (`sim/` sin React/Three) | comandos + test de regresión de lint |
-| F1-2 | Floorplan P2 desde SVG semántico compilado a JSON (M-1…M-3): sector delimitado, todas las islas y obstáculos como geometría física, `START-1`, hito; `waitZone` en los mostradores que sean destino | Vitest + hash |
-| F1-3 | Tareas y catálogo de destinos en JSON (ID, estado inicial, consigna, criterio de éxito); los destinos son un subconjunto de los mostradores físicos: `CK-A`/`CK-B` mínimo inicial; añadir destino no toca lógica (R1) | test: `CK-C` añadido por configuración aparece en selector, ruta válida, llegada y exportación (M-14); un mostrador físico fuera del catálogo no aparece en el selector |
-| F1-4 | Kiosco en español: idioma, selección, confirmación, "Guíame", detener, reanudar; teclado y ratón (C02) | E2E |
-| F1-5 | Robot de diseño propio (D-024, elegido entre A/B) integrado en la misión; FSM `idle/approach/interact/guide/wait/return/error`; locomoción sobre A* con anchura (M-16, M-17); pasajero con movimiento propio | Vitest + E2E + ensayo de rendimiento (D-023) |
-| F1-6 | Aviso permanente «Prototipo académico · escenario hipotético T4-P2 · no es la interfaz real del robot de Incheon»; sin logotipos | E2E |
-| F1-7 | Vistas pasajero, seguimiento sin mover al pasajero, investigador, isométrica (M-8) | E2E |
-| F1-8 | Sesión: `appVersion`, `scenarioId`, `floorplanHash`, `sessionType` (demo/piloto/estudio), `participantCode`, `condition`, `taskId`, `destinationId`, `attempt`, `seed`, `robotParams` (R2, R7, R11, R13) | Vitest de esquema |
-| F1-9 | Registro: `seq`, `t_elapsed` (reloj monotónico), `t_wall`, `actor` (participant/robot/moderator/system), `type`, `data`; poses de pasajero y robot a intervalo declarado; eventos de ayuda, intervención, abandono, cierre (R3, R9, R14) | Vitest |
-| F1-10 | **Desenlaces**: llegada independiente, llegada asistida, destino erróneo, abandono; corrección de destino sin borrar el error; **prueba decisiva M-12**; resumen (éxito, tiempo, errores, ayudas) recalculado desde el JSON exportado y coincidente (R4) | Vitest + E2E |
-| F1-11 | Exportación JSON (y CSV plano) + `docs/DATA_DICTIONARY.md` (R5) | test de que cada campo exportado está en el diccionario |
-| F1-12 | Reproducibilidad: misma configuración y semilla ⇒ misma trayectoria del robot | Vitest |
-| F1-13 | Arranque en frío sin red (tipografías, modelos y guiones locales); dos ejecuciones consecutivas con reinicio a estado inicial (R15) | E2E con red bloqueada |
-| F1-14 | Ensayo de defensa de 2 min medido en el M2 a 1920×1080/DPR 1 y nativa/DPR 2: FPS medio y p95 ≤ 33 ms (M-9); micro-benchmarks de 10 s | `bench/results` |
-| F1-15 | **Cobertura del sector P2** (M-18): sector delimitado → inventario de islas y obstáculos generado por el compilador → correspondencia 1:1 con la escena 3D y con el grid de navegación | test de inventario (cada elemento presente en escena y grid) + `floorplan-inventory.md` en el informe |
-Puntos de control: (a) núcleo `sim/` + floorplan + tests; (b) escena + misión + desenlaces; (c) benchmark + tercer destino.
+| F1-1 | Vite/React/TS project with `dev/build/typecheck/lint/test/e2e`; layer rules (`sim/` without React/Three) | commands + lint regression test |
+| F1-2 | P2 floorplan from semantic SVG compiled to JSON (M-1…M-3): delimited sector, all islands and obstacles as physical geometry, `START-1`, landmark; `waitZone` at the counters that are destinations | Vitest + hash |
+| F1-3 | Tasks and destination catalog in JSON (ID, initial state, instruction, success criterion); the destinations are a subset of the physical counters: `CK-A`/`CK-B` initial minimum; adding a destination does not touch logic (R1) | test: `CK-C` added through configuration appears in the selector, valid route, arrival and export (M-14); a physical counter outside the catalog does not appear in the selector |
+| F1-4 | Kiosk in Spanish: language, selection, confirmation, "Guíame" ("Guide me"), stop, resume; keyboard and mouse (C02) | E2E |
+| F1-5 | Own-design robot (D-024, chosen between A/B) integrated into the mission; FSM `idle/approach/interact/guide/wait/return/error`; locomotion over A* with width (M-16, M-17); passenger with independent movement | Vitest + E2E + performance trial (D-023) |
+| F1-6 | Permanent notice «Prototipo académico · escenario hipotético T4-P2 · no es la interfaz real del robot de Incheon» ("Academic prototype · hypothetical scenario T4-P2 · not the real interface of the Incheon robot"); no logos | E2E |
+| F1-7 | Passenger view, following view without moving the passenger, researcher view, isometric view (M-8) | E2E |
+| F1-8 | Session: `appVersion`, `scenarioId`, `floorplanHash`, `sessionType` (demo/pilot/study), `participantCode`, `condition`, `taskId`, `destinationId`, `attempt`, `seed`, `robotParams` (R2, R7, R11, R13) | Schema Vitest |
+| F1-9 | Log: `seq`, `t_elapsed` (monotonic clock), `t_wall`, `actor` (participant/robot/moderator/system), `type`, `data`; passenger and robot poses at a declared interval; help, intervention, abandonment and closing events (R3, R9, R14) | Vitest |
+| F1-10 | **Outcomes**: independent arrival, assisted arrival, wrong destination, abandonment; destination correction without erasing the error; **decisive test M-12**; summary (success, time, errors, help requests) recomputed from the exported JSON and matching (R4) | Vitest + E2E |
+| F1-11 | JSON export (and flat CSV) + `docs/DATA_DICTIONARY.md` (R5) | test that every exported field is in the dictionary |
+| F1-12 | Reproducibility: same configuration and seed ⇒ same robot trajectory | Vitest |
+| F1-13 | Cold start without network (local fonts, models and scripts); two consecutive runs with reset to the initial state (R15) | E2E with network blocked |
+| F1-14 | 2-min defense rehearsal measured on the M2 at 1920×1080/DPR 1 and native/DPR 2: mean FPS and p95 ≤ 33 ms (M-9); 10 s micro-benchmarks | `bench/results` |
+| F1-15 | **Coverage of the P2 sector** (M-18): delimited sector → inventory of islands and obstacles generated by the compiler → 1:1 correspondence with the 3D scene and with the navigation grid | inventory test (each element present in the scene and grid) + `floorplan-inventory.md` in the report |
+Checkpoints: (a) `sim/` core + floorplan + tests; (b) scene + mission + outcomes; (c) benchmark + third destination.
 
-## Fase 2 — Apoyos a inspección, observación y pareja (C01, C03, C07, C08)
-| ID | Criterio | Verificación |
+## Phase 2 — Support for inspection, observation and pairs (C01, C03, C07, C08)
+| ID | Criterion | Verification |
 |---|---|---|
-| F2-1 | Estados `pause`, `follow_lost`, `recovered` y evento `sim.follow.lost` por distancia (supuesto) | Vitest |
-| F2-2 | Modo de inspección: acceso directo a cualquier pantalla/estado, incluidos errores (R10) | E2E |
-| F2-3 | `docs/STATE_CATALOGUE.md` generado desde la FSM y las pantallas | test de consistencia |
-| F2-4 | Controles del moderador: iniciar/detener tarea, marcar intervención, nota con marca temporal; saltar a una marca en la vista de investigador (C04) | E2E |
-| F2-5 | Condición de modalidad: táctil/clic con voz de mando desactivada (C07) | E2E |
-| F2-6 | Sesión de pareja: campo `controller` y hoja de pareja; pausa/reanudación del guiado (C08) | E2E |
-| F2-7 | Nivel de afluencia como condición: figurantes estáticos (CC0) por nivel; prueba de carga separada con 50 figurantes | bench |
-| F2-8 | Accesibilidad: ruta de teclado completa, foco visible, iconos con texto, estados sin depender del color (C03) | E2E + auditoría |
+| F2-1 | States `pause`, `follow_lost`, `recovered` and event `sim.follow.lost` by distance (assumption) | Vitest |
+| F2-2 | Inspection mode: direct access to any screen/state, including errors (R10) | E2E |
+| F2-3 | `docs/STATE_CATALOGUE.md` generated from the FSM and the screens | consistency test |
+| F2-4 | Moderator controls: start/stop task, mark intervention, timestamped note; jump to a mark in the researcher view (C04) | E2E |
+| F2-5 | Modality condition: touch/click with voice command disabled (C07) | E2E |
+| F2-6 | Pair session: `controller` field and pair sheet; pause/resume of guiding (C08) | E2E |
+| F2-7 | Crowding level as a condition: static extras (CC0) per level; separate load test with 50 extras | bench |
+| F2-8 | Accessibility: complete keyboard path, visible focus, icons with text, states not dependent on color (C03) | E2E + audit |
 
-## Fase 3 — Mago de Oz y reproducción (C09, C10)
-| ID | Criterio | Verificación |
+## Phase 3 — Wizard of Oz and replay (C09, C10)
+| ID | Criterion | Verification |
 |---|---|---|
-| F3-1 | Vista de operador separada (segunda ventana/pestaña local) sin pistas en la vista del participante (R6) | E2E |
-| F3-2 | Respuestas cerradas por guion; texto libre solo si se decide (D-007); marca de inicio/fin de turno; latencia y equivocaciones del operador registradas | Vitest + E2E |
-| F3-3 | Registro distingue entrada del pasajero, decisión del operador y respuesta presentada; etiqueta "voz simulada" (R12) | Vitest |
-| F3-4 | Reproducción local desde el JSON: pausa, salto a instante, mismo mensaje y estado del kiosco (R8) | E2E |
-| F3-5 | Comparación momento original / reconstruido documentada | informe |
+| F3-1 | Separate operator view (second local window/tab) with no cues in the participant's view (R6) | E2E |
+| F3-2 | Closed responses from a script; free text only if decided (D-007); start/end-of-turn mark; operator latency and mistakes recorded | Vitest + E2E |
+| F3-3 | The log distinguishes passenger input, operator decision and presented response; label "simulated voice" (R12) | Vitest |
+| F3-4 | Local replay from the JSON: pause, jump to an instant, same message and kiosk state (R8) | E2E |
+| F3-5 | Comparison of original / reconstructed moment documented | report |
 
-## Fase 4 — Opcional: patrulla y supervisión (pospuesto por el maestro)
-| ID | Criterio | Verificación |
+## Phase 4 — Optional: patrol and supervision (postponed by the Maestro)
+| ID | Criterion | Verification |
 |---|---|---|
-| F4-1 | Estado `patrol` disparado por evento de emergencia; retorno a guía | Vitest |
-| F4-2 | Vista de supervisión (minimapa + estado) | E2E |
+| F4-1 | `patrol` state triggered by an emergency event; return to guiding | Vitest |
+| F4-2 | Supervision view (minimap + state) | E2E |
 
-## Fase 5 — Validación y entrega
-| ID | Criterio | Verificación |
+## Phase 5 — Validation and delivery
+| ID | Criterion | Verification |
 |---|---|---|
-| F5-1 | Suite E2E de la secuencia de defensa; build estático; ensayo completo en el portátil | CI local |
-| F5-2 | Materiales para la memoria (Contexto §10): arquitectura en lenguaje llano, diccionario de datos, catálogo de estados, lista de supuestos con valores, instrucciones de moderador y operador, limitaciones, capturas por modo | revisión |
-| F5-3 | Revisión Codex y cierre de hallazgos | informe |
+| F5-1 | E2E suite for the defense sequence; static build; full rehearsal on the laptop | Local CI |
+| F5-2 | Materials for the academic report (Context §10): architecture in plain language, data dictionary, state catalog, list of assumptions with values, moderator and operator instructions, limitations, screenshots per mode | review |
+| F5-3 | Codex review and closure of findings | report |
 
-## Estado al cierre (bloque 10, 2026-12-11)
-| Criterio | Estado | Evidencia |
+## Status at closure (block 10, 2026-12-11)
+| Criterion | Status | Evidence |
 |---|---|---|
-| F1-1 … F1-15 (Fase 1) | Implementados | Bloques 1–5; ensayo F1-14 repetido en cada bloque (`bench/results/`) |
-| F2-1 Estados `follow_lost`, `recovered` y espera | Implementado (D-031) | `tests/unit/following*.test.ts`, `tests/e2e/following.spec.ts` |
-| F2-2 Modo de inspección | Implementado (D-032) | `?view=inspect`, `tests/e2e/inspect.spec.ts` |
-| F2-3 Catálogo de estados generado | Implementado (D-032) | `docs/STATE_CATALOGUE.md`, `tests/unit/stateCatalogue.test.ts` |
-| F2-4 Controles del moderador | Parcial | Ayuda, abandono, reinicio y exportación; **faltan** notas con marca temporal y salto a una marca |
-| F2-5 Condición de modalidad | Parcial | Pantalla (por defecto) y C09 oral/escrito registrados como `channel`; **no hay** modalidad táctil/clic con voz desactivada como condición independiente |
-| F2-6 Sesión de pareja | **Pendiente** | — |
-| F2-7 Afluencia | **Pendiente** | — |
-| F2-8 Accesibilidad | Implementado, revisión acotada (D-032) | `tests/e2e/keyboard.spec.ts`, informe del bloque 8 §4; VoiceOver pendiente de comprobación manual |
-| F3-1, F3-2, F3-3 Mago de Oz | Implementados (D-033) | `tests/unit/wizard.test.ts`, `tests/e2e/wizard.spec.ts` |
-| F3-4 Reproducción local | Implementado (D-034) | `?view=replay`, `tests/unit/replay.test.ts`, `tests/e2e/replay.spec.ts` |
-| F3-5 Comparación original / reconstruido | Implementado (D-034) | `docs/samples/c10/comparacion-original-reconstruido.json`; informe del bloque 10 |
-| F4-1, F4-2 Patrulla y supervisión | Pospuestos (maestro) | — |
-| F5-1 Suite E2E, build estático, ensayo | Implementado | `npm run e2e`, `npm run build`, `tools/bench/defense-rehearsal.ts` |
-| F5-2 Materiales para la memoria | Parcial | Arquitectura, diccionario, catálogo, supuestos (DECISIONS), limitaciones (`docs/LIMITATIONS.md`), capturas por modo; **faltan** instrucciones de moderador y operador como documento propio |
+| F1-1 … F1-15 (Phase 1) | Implemented | Blocks 1–5; F1-14 rehearsal repeated in every block (`bench/results/`) |
+| F2-1 States `follow_lost`, `recovered` and waiting | Implemented (D-031) | `tests/unit/following*.test.ts`, `tests/e2e/following.spec.ts` |
+| F2-2 Inspection mode | Implemented (D-032) | `?view=inspect`, `tests/e2e/inspect.spec.ts` |
+| F2-3 Generated state catalog | Implemented (D-032) | `docs/STATE_CATALOGUE.md`, `tests/unit/stateCatalogue.test.ts` |
+| F2-4 Moderator controls | Partial | Help, abandonment, restart and export; timestamped notes and jump to a mark **are missing** |
+| F2-5 Modality condition | Partial | Screen (by default) and C09 oral/written recorded as `channel`; **there is no** touch/click modality with voice disabled as an independent condition |
+| F2-6 Pair session | **Pending** | — |
+| F2-7 Crowding | **Pending** | — |
+| F2-8 Accessibility | Implemented, limited review (D-032) | `tests/e2e/keyboard.spec.ts`, block 8 report §4; VoiceOver pending manual check |
+| F3-1, F3-2, F3-3 Wizard of Oz | Implemented (D-033) | `tests/unit/wizard.test.ts`, `tests/e2e/wizard.spec.ts` |
+| F3-4 Local replay | Implemented (D-034) | `?view=replay`, `tests/unit/replay.test.ts`, `tests/e2e/replay.spec.ts` |
+| F3-5 Original / reconstructed comparison | Implemented (D-034) | `docs/samples/c10/comparacion-original-reconstruido.json`; block 10 report |
+| F4-1, F4-2 Patrol and supervision | Postponed (Maestro) | — |
+| F5-1 E2E suite, static build, rehearsal | Implemented | `npm run e2e`, `npm run build`, `tools/bench/defense-rehearsal.ts` |
+| F5-2 Materials for the academic report | Partial | Architecture, dictionary, catalog, assumptions (DECISIONS), limitations (`docs/LIMITATIONS.md`), screenshots per mode; moderator and operator instructions as a standalone document **are missing** |
 
-### Notas de la fase D de documentación (2026-12-12)
-No se cambia ningún estado; los cambios de estado se proponen a Work. La redacción de algunos criterios de la Fase 1 describe la propuesta inicial y no coincide literalmente con la implementación efectiva de `7976663`. La implementación se documenta en [ARCHITECTURE.md](ARCHITECTURE.md).
+### Notes from documentation phase D (2026-12-12)
+No status is changed; status changes are proposed to Work. The wording of some Phase 1 criteria describes the initial proposal and does not literally match the effective implementation of `7976663`. The implementation is documented in [ARCHITECTURE.md](ARCHITECTURE.md).
 
-| Criterio | Redacción original | Implementación efectiva |
+| Criterion | Original wording | Effective implementation |
 |---|---|---|
-| F1-1 | Comando `lint` y regla de capas comprobada por lint | `package.json` no tiene script `lint` ni ESLint. La regla «`sim/` sin React ni Three» se cumple y la comprueba `tools/docs/diagrams/verify-architecture.ts` (L-3) |
-| F1-4 | Kiosco en español con «idioma» | El kiosco está solo en español; no hay selección de idioma |
-| F1-5 | Máquina de estados `idle/approach/interact/guide/wait/return/error` | Los estados son `idle/interact/guide/paused/arrived/waiting_passenger/blocked` ([ARCHITECTURE.md §6](ARCHITECTURE.md#6-máquina-de-estados-del-robot)) |
-| F1-8 | Sesión con `taskId`, `destinationId`, `attempt`, `seed` y `robotParams` | `meta` lleva `seed`, que vale siempre 0. La tarea, el intento y el destino van en `attempts[]` y en los eventos. Los parámetros del robot van en `params` (`robotMotion`, `robotNav`), sin campo `robotParams` |
-| F1-9 | `t_elapsed` como reloj monotónico; actores `participant/robot/moderator/system` | `t_elapsed` es el reloj de la simulación; el reloj real monotónico es `t_real`. Desde el bloque 9 existe también el actor `operator` (C09) |
+| F1-1 | `lint` command and layer rule checked by lint | `package.json` has no `lint` script and no ESLint. The rule "`sim/` without React or Three" is met and is checked by `tools/docs/diagrams/verify-architecture.ts` (L-3) |
+| F1-4 | Kiosk in Spanish with "language" | The kiosk is only in Spanish; there is no language selection |
+| F1-5 | State machine `idle/approach/interact/guide/wait/return/error` | The states are `idle/interact/guide/paused/arrived/waiting_passenger/blocked` ([ARCHITECTURE.md §6](ARCHITECTURE.md#6-robot-state-machine)) |
+| F1-8 | Session with `taskId`, `destinationId`, `attempt`, `seed` and `robotParams` | `meta` carries `seed`, which is always 0. The task, the attempt and the destination go in `attempts[]` and in the events. The robot parameters go in `params` (`robotMotion`, `robotNav`), with no `robotParams` field |
+| F1-9 | `t_elapsed` as a monotonic clock; actors `participant/robot/moderator/system` | `t_elapsed` is the simulation clock; the monotonic real clock is `t_real`. Since block 9 there is also the `operator` actor (C09) |

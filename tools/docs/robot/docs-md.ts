@@ -6,70 +6,70 @@ import { record } from '../lib/manifest.ts';
 import { companeroDimensions } from './dimensions.ts';
 
 const R = 'docs/technical/robot';
-const n0 = (v: number) => (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1).replace('.', ','));
+const n0 = (v: number) => (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1));
 const cmd = 'node --no-warnings tools/docs/robot/docs-md.ts';
 const geo = JSON.parse(readFileSync(abs(`${R}/data/companero.geometry.json`), 'utf8')) as { meshes: Array<{ name: string; path: string; geometry: string; params: Record<string, unknown>; vertices: number; triangles: number; local: { position: number[]; rotation: number[] }; bboxWorldMm: { min: number[]; max: number[]; size: number[]; centre: number[] }; material: Record<string, unknown>; source: string }>; meshCount: number; triangles: number; envelopeMm: Record<string, { min: number[]; max: number[] }> };
 const PART_NO = ['plinth', 'body', 'band', 'bezel', 'frontScreen', 'helpGrip', 'helpLabel', 'rearDisplay', 'pole', 'flagBack', 'flagFront', 'arrivalArc'];
-const LABEL: Record<string, string> = { plinth: 'Zócalo', body: 'Cuerpo (carcasa)', band: 'Anillo luminoso 360°', bezel: 'Marco de pantalla', frontScreen: 'Pantalla frontal', helpGrip: 'Asidero «Pedir ayuda»', helpLabel: 'Rótulo impreso', rearDisplay: 'Pantalla trasera', pole: 'Mástil', flagBack: 'Banderín · cara trasera', flagFront: 'Banderín · cara delantera', arrivalArc: 'Arco de suelo' };
-const FN: Record<string, string> = { plinth: 'visual', body: 'visual', band: 'señal de estado (color e intensidad)', bezel: 'visual', frontScreen: 'pantalla informativa (texto por estado); lo pulsable es el panel HTML', helpGrip: 'señal (brilla en espera y ayuda); sin función física', helpLabel: 'texto impreso; cambia en C09', rearDisplay: 'pantalla informativa trasera (ruta activa)', pole: 'visual', flagBack: 'señal: letra de destino o ✓ (según estado)', flagFront: 'señal: letra de destino o ✓ (según estado)', arrivalArc: 'señal de espera y llegada (según estado)' };
+const LABEL: Record<string, string> = { plinth: 'Plinth', body: 'Body (shell)', band: '360° light ring', bezel: 'Screen bezel', frontScreen: 'Front screen', helpGrip: '«Pedir ayuda» ("Ask for help") grip', helpLabel: 'Printed label', rearDisplay: 'Rear screen', pole: 'Mast', flagBack: 'Pennant · back face', flagFront: 'Pennant · front face', arrivalArc: 'Floor arc' };
+const FN: Record<string, string> = { plinth: 'visual', body: 'visual', band: 'state signal (color and intensity)', bezel: 'visual', frontScreen: 'information screen (text per state); the clickable element is the HTML panel', helpGrip: 'signal (glows in the idle and help states); no physical function', helpLabel: 'printed text; changes in C09', rearDisplay: 'rear information screen (active route)', pole: 'visual', flagBack: 'signal: destination letter or ✓ (state-dependent)', flagFront: 'signal: destination letter or ✓ (state-dependent)', arrivalArc: 'wait and arrival signal (state-dependent)' };
 
 const { dims } = await companeroDimensions();
 const dimOut = `${R}/data/companero.dimensions.json`;
-writeFileSync(abs(dimOut), JSON.stringify({ schema: 'airport-hri-lab/robot-dimensions@1', units: 'mm', source: 'src/scene/robot/concepts/conceptB.ts @ 7976663', method: 'Box3 de las mallas reales, parámetros de geometría y raycast (tools/docs/robot/dimensions.ts)', dims }, null, 2) + '\n');
+writeFileSync(abs(dimOut), JSON.stringify({ schema: 'airport-hri-lab/robot-dimensions@1', units: 'mm', source: 'src/scene/robot/concepts/conceptB.ts @ 7976663', method: 'Box3 of the real meshes, geometry parameters and raycast (tools/docs/robot/dimensions.ts)', dims }, null, 2) + '\n');
 record(dimOut, { format: 'json', reproducibility: 'geometric', command: cmd, units: 'mm', sources: ['src/scene/robot/concepts/conceptB.ts', 'src/sim/nav/grid.ts', 'tools/docs/robot/dimensions.ts'] });
 
 const rows = PART_NO.map((n, i) => { const m = geo.meshes.find((x) => x.name === n)!; const mat = m.material as { type: string; color: string; roughness?: number; metalness?: number; emissive?: string; emissiveIntensity?: number; toneMapped?: boolean; transparent?: boolean; opacity?: number };
-  return `| ${i + 1} | \`${n}\` | ${LABEL[n]} | ${m.path.includes('/') ? m.path.split(' / ')[0] : '(raíz)'} | ${m.geometry.replace('Geometry', '')} | ${m.bboxWorldMm.size.map(n0).join(' × ')} | (${m.bboxWorldMm.centre.map(n0).join(', ')}) | ${mat.type.replace('Mesh', '').replace('Material', '')} ${mat.color}${mat.roughness !== undefined ? ` · r ${mat.roughness} · m ${mat.metalness}` : ''}${mat.emissive && mat.emissive !== '#000000' ? ` · emisión ${mat.emissive} × ${mat.emissiveIntensity}` : ''}${mat.toneMapped === false ? ' · sin tone mapping' : ''}${mat.transparent ? ` · opacidad ${mat.opacity}` : ''} | ${m.triangles} | ${FN[n]} | [L${m.source.split(':').at(-1)}](../../../src/scene/robot/concepts/conceptB.ts#L${m.source.split(':').at(-1)}) |`; }).join('\n');
-const comp = `# Compañero · tabla de componentes
+  return `| ${i + 1} | \`${n}\` | ${LABEL[n]} | ${m.path.includes('/') ? m.path.split(' / ')[0] : '(root)'} | ${m.geometry.replace('Geometry', '')} | ${m.bboxWorldMm.size.map(n0).join(' × ')} | (${m.bboxWorldMm.centre.map(n0).join(', ')}) | ${mat.type.replace('Mesh', '').replace('Material', '')} ${mat.color}${mat.roughness !== undefined ? ` · r ${mat.roughness} · m ${mat.metalness}` : ''}${mat.emissive && mat.emissive !== '#000000' ? ` · emission ${mat.emissive} × ${mat.emissiveIntensity}` : ''}${mat.toneMapped === false ? ' · no tone mapping' : ''}${mat.transparent ? ` · opacity ${mat.opacity}` : ''} | ${m.triangles} | ${FN[n]} | [L${m.source.split(':').at(-1)}](../../../src/scene/robot/concepts/conceptB.ts#L${m.source.split(':').at(-1)}) |`; }).join('\n');
+const comp = `# Compañero · component table
 
-Generada por \`tools/docs/robot/docs-md.ts\` a partir de [data/companero.geometry.json](data/companero.geometry.json), que se extrae ejecutando \`buildConceptB()\` (\`src/scene/robot/concepts/conceptB.ts\`, commit \`7976663\`). **Son todas las piezas que existen en el modelo: ${geo.meshCount} mallas, ${geo.triangles} triángulos.** No hay ruedas, motores, sensores, batería, chasis ni piezas internas (ver [CAPABILITIES.md](CAPABILITIES.md)).
+Generated by \`tools/docs/robot/docs-md.ts\` from [data/companero.geometry.json](data/companero.geometry.json), which is extracted by running \`buildConceptB()\` (\`src/scene/robot/concepts/conceptB.ts\`, commit \`7976663\`). **These are all the parts that exist in the model: ${geo.meshCount} meshes, ${geo.triangles} triangles.** There are no wheels, motors, sensors, battery, chassis or internal parts (see [CAPABILITIES.md](CAPABILITIES.md)).
 
-Sistema del robot: +Y arriba, +Z hacia delante, origen en el suelo y en el centro de la huella. Envolvente y centro en mm (Box3 en el sistema del robot). Material: tipo three.js, color base, rugosidad (r), metalicidad (m) y emisión. Los colores y la emisión del anillo, el asidero, el banderín y el arco cambian con el estado ([STATES.md](STATES.md)).
+Robot frame: +Y up, +Z forward, origin on the floor at the center of the footprint. Envelope and center in mm (Box3 in the robot frame). Material: three.js type, base color, roughness (r), metalness (m) and emission. The colors and the emission of the ring, the grip, the pennant and the arc change with the state ([STATES.md](STATES.md)).
 
-| Nº | Pieza | Nombre | Grupo | Geometría | Envolvente x × y × z | Centro (x, y, z) | Material (estado inicial) | Triáng. | Función | Código |
+| No. | Part | Name | Group | Geometry | Envelope x × y × z | Center (x, y, z) | Material (initial state) | Tris | Function | Code |
 |---|---|---|---|---|---|---|---|---|---|---|
 ${rows}
 
-Envolvente total sin el arco de suelo: **480 × 450 × 1950 mm** (x × z × y). Con el arco (solo visible en espera y llegada): x ±499 mm, z de −560 a +240 mm. Láminas: [ROB-001](sheets/ROB-001.pdf) (general), [ROB-003](sheets/ROB-003.pdf) (despiece), [ROB-005](sheets/ROB-005.pdf) (envolvente). Modelo: [companero_geometry.glb](../models/robot/companero_geometry.glb).
+Overall envelope without the floor arc: **480 × 450 × 1950 mm** (x × z × y). With the arc (visible only in the waiting and arrival states): x ±499 mm, z from −560 to +240 mm. Sheets: [ROB-001](sheets/ROB-001.pdf) (general arrangement), [ROB-003](sheets/ROB-003.pdf) (exploded view), [ROB-005](sheets/ROB-005.pdf) (envelope). Model: [companero_geometry.glb](../models/robot/companero_geometry.glb).
 `;
 writeFileSync(abs(`${R}/COMPONENTS.md`), comp);
 record(`${R}/COMPONENTS.md`, { format: 'md', reproducibility: 'geometric', command: cmd, sources: [`${R}/data/companero.geometry.json`, 'tools/docs/robot/docs-md.ts'] });
 
 const st = JSON.parse(readFileSync(abs(`${R}/data/companero.states.json`), 'utf8')) as { states: Array<{ id: string; label: string; band: { emissive: string; intensity: number }; helpGrip: { intensity: number }; flag: { visible: boolean; letter: string | null; emissive: string }; arrivalArc: { visible: boolean; emissive: string }; helpLabel: string; frontScreen: { title: string; big: string | null; sub: string | null; buttons: string[] }; rearScreen: { title: string; big: string | null; sub: string | null } }> };
-const sr = st.states.map((s) => `| \`${s.id}\` | ${s.label} | ${s.band.emissive} × ${s.band.intensity} | ${s.helpGrip.intensity} | ${s.flag.visible ? `«${s.flag.letter}» ${s.flag.emissive}` : '—'} | ${s.arrivalArc.visible ? s.arrivalArc.emissive : '—'} | ${[s.frontScreen.title, s.frontScreen.big, s.frontScreen.sub, s.frontScreen.buttons.length ? `[${s.frontScreen.buttons.join('] [')}]` : null].filter(Boolean).join(' · ')} | ${[s.rearScreen.title, s.rearScreen.big, s.rearScreen.sub].filter(Boolean).join(' · ')} | ${s.helpLabel} | [frente](../renders/webgl/companero_${s.id}_front.jpg) · [espalda](../renders/webgl/companero_${s.id}_back.jpg) · [GLB](../models/robot/companero_${s.id}.glb) |`).join('\n');
-const states = `# Compañero · estados visuales
+const sr = st.states.map((s) => `| \`${s.id}\` | ${s.label} | ${s.band.emissive} × ${s.band.intensity} | ${s.helpGrip.intensity} | ${s.flag.visible ? `«${s.flag.letter}» ${s.flag.emissive}` : '—'} | ${s.arrivalArc.visible ? s.arrivalArc.emissive : '—'} | ${[s.frontScreen.title, s.frontScreen.big, s.frontScreen.sub, s.frontScreen.buttons.length ? `[${s.frontScreen.buttons.join('] [')}]` : null].filter(Boolean).join(' · ')} | ${[s.rearScreen.title, s.rearScreen.big, s.rearScreen.sub].filter(Boolean).join(' · ')} | ${s.helpLabel} | [front](../renders/webgl/companero_${s.id}_front.jpg) · [back](../renders/webgl/companero_${s.id}_back.jpg) · [GLB](../models/robot/companero_${s.id}.glb) |`).join('\n');
+const states = `# Compañero · visual states
 
-Generada a partir de [data/companero.states.json](data/companero.states.json): para cada variante se llama al \`setState()\` real de \`buildConceptB\` (destino «A», opciones «Mostrador A» y «Mostrador B») y se leen los materiales y los textos de las pantallas. Lámina: [ROB-007](sheets/ROB-007.pdf). Correspondencia con la simulación: \`robotLookFor\` en \`src/apps/shared/robotLook.ts\`.
+Generated from [data/companero.states.json](data/companero.states.json): for each variant the real \`setState()\` of \`buildConceptB\` is called (destination «A», options «Mostrador A» ("Counter A") and «Mostrador B» ("Counter B")) and the materials and the screen texts are read. The screen texts and the label are those of the simulator, which is in Spanish. Sheet: [ROB-007](sheets/ROB-007.pdf). Mapping to the simulation: \`robotLookFor\` in \`src/apps/shared/robotLook.ts\`.
 
-| Variante | Descripción | Anillo (emisión × intensidad) | Asidero | Banderín | Arco | Pantalla frontal | Pantalla trasera | Rótulo | Evidencia |
+| Variant | Description | Ring (emission × intensity) | Grip | Pennant | Arc | Front screen | Rear screen | Label | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
 ${sr}
 
-## Correspondencia misión → aspecto (\`robotLookFor\`)
+## Mission → appearance mapping (\`robotLookFor\`)
 
-| Estado de la simulación | Variante |
+| Simulation state | Variant |
 |---|---|
-| Intento abierto, robot \`idle\` | \`idle\` |
-| Panel en «choose» o «confirm», o robot \`interact\` | \`help\` (\`help-confirm\` al confirmar) |
+| Attempt open, robot \`idle\` | \`idle\` |
+| Panel in «choose» or «confirm», or robot \`interact\` | \`help\` (\`help-confirm\` when confirming) |
 | Robot \`guide\` | \`guiding\` |
 | Robot \`paused\` | \`paused\` |
-| Robot \`waiting_passenger\` (seguimiento adaptativo, opcional) | \`follow_wait\` |
-| Robot \`blocked\` (colisiones, opcional) | \`blocked\` |
-| Robot \`arrived\` (ha llegado; el pasajero aún no ha cumplido los 3 s) | \`waiting\` |
-| Intento cerrado con éxito | \`arrived\` |
-| Sesión C09 (\`control = wizard\`) | variante oral (\`idle-oral\`); la respuesta del guion se muestra en \`help\` |
+| Robot \`waiting_passenger\` (adaptive following, optional) | \`follow_wait\` |
+| Robot \`blocked\` (collisions, optional) | \`blocked\` |
+| Robot \`arrived\` (it has arrived; the passenger has not yet completed the 3 s) | \`waiting\` |
+| Attempt closed successfully | \`arrived\` |
+| C09 session (\`control = wizard\`) | oral variant (\`idle-oral\`); the scripted reply is shown in \`help\` |
 
-Durante una rectificación (el pasajero vuelve a elegir con una ruta activa), la pantalla frontal sigue al panel (\`help\`) mientras la trasera, el banderín, el anillo y el arco mantienen la ruta activa (D-025).
+During a correction (the passenger chooses again with an active route), the front screen follows the panel (\`help\`) while the rear screen, the pennant, the ring and the arc keep the active route (D-025).
 `;
 writeFileSync(abs(`${R}/STATES.md`), states);
 record(`${R}/STATES.md`, { format: 'md', reproducibility: 'geometric', command: cmd, sources: [`${R}/data/companero.states.json`, 'tools/docs/robot/docs-md.ts'] });
 
 const dm = dims.map((d) => `| \`${d.id}\` | ${d.label} | **${n0(d.valueMm)}** | ${d.declaredMm !== undefined ? n0(d.declaredMm) : '—'} | ${d.from} | ${d.note ?? ''} |`).join('\n');
-const dimsMd = `# Compañero · cotas y procedencia
+const dimsMd = `# Compañero · dimensions and provenance
 
-Generada por \`tools/docs/robot/docs-md.ts\` ([data/companero.dimensions.json](data/companero.dimensions.json)). Cada cota se **calcula sobre la geometría implementada** (Box3 de las mallas, parámetros de las geometrías three.js o raycast) y, cuando existe, se compara con la constante de diseño de \`B_DIMENSIONS\` (\`conceptB.ts\` L10). Todas las dimensiones del robot son **supuestos de diseño del proyecto** (D-024): no son medidas de un robot fabricado ni del robot de Incheon.
+Generated by \`tools/docs/robot/docs-md.ts\` ([data/companero.dimensions.json](data/companero.dimensions.json)). Each dimension is **computed on the implemented geometry** (Box3 of the meshes, parameters of the three.js geometries or raycast) and, when one exists, compared with the design constant in \`B_DIMENSIONS\` (\`conceptB.ts\` L10). All the robot dimensions are **design assumptions of the project** (D-024): they are not measurements of a manufactured robot or of the Incheon robot.
 
-| ID | Cota | Valor (mm) | Constante declarada (mm) | Cómo se obtiene | Nota |
+| ID | Dimension | Value (mm) | Declared constant (mm) | How it is obtained | Note |
 |---|---|---|---|---|---|
 ${dm}
 `;

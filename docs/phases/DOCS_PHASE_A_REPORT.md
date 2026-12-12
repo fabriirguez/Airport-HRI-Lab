@@ -1,34 +1,34 @@
-# Informe de la fase A (documentación de ingeniería) — Estructura y auditoría
+# Phase A report (engineering documentation) — Structure and audit
 
-Fecha: 2026-12-12 · Estado: en revisión · Rama `docs/presentacion-ingenieria`, creada desde `final-2026-12-11` (`7976663`).
+Date: 2026-12-12 · Status: under review · Branch `docs/presentacion-ingenieria`, created from `final-2026-12-11` (`7976663`).
 
-## 1. Objetivos y criterios de aceptación
+## 1. Objectives and acceptance criteria
 
-| ID | Criterio | Resultado | Evidencia |
+| ID | Criterion | Result | Evidence |
 |---|---|---|---|
-| A-1 | Rama documental creada desde la etiqueta, sin mover la etiqueta | cumplido | `git rev-parse final-2026-12-11^{commit}` = `79766630…` |
-| A-2 | Diagnóstico publicado y **comprobado de nuevo** contra el código | cumplido: 28 comprobaciones, 0 discrepancias, 1 corrección (N-4) | [`docs/technical/AUDIT.md`](../technical/AUDIT.md), [`audit-verification.json`](../technical/validation/audit-verification.json) |
-| A-3 | Estructura `docs/technical/` e índice sin mover ni borrar nada | cumplido | [`docs/technical/README.md`](../technical/README.md) |
-| A-4 | Herramientas, versiones, formatos, convenciones, riesgos y almacenamiento | cumplido | [`docs/technical/TOOLS.md`](../technical/TOOLS.md) |
-| A-5 | Estándar de lámina A3 con escala impresa verificable | cumplido: calibración de 100 mm medida en **100,03 mm** (resolución 0,085 mm) | [`TPL-000-plantilla.pdf`](../technical/validation/TPL-000-plantilla.pdf), [`TPL-000-scale-check.json`](../technical/validation/TPL-000-scale-check.json) |
-| A-6 | Manifiesto de generación | cumplido | [`manifest.json`](../technical/validation/manifest.json) |
-| A-7 | Matriz de cobertura con estado calculado | cumplido: 94 elementos (26 pendientes de B, 60 de C, 8 de D) | [`COVERAGE.md`](../technical/validation/COVERAGE.md) |
-| A-8 | Invariantes: `src/`, `tests/`, `floorplans/`, `package.json` y configuración idénticos a la etiqueta | cumplido | `tools/docs/lib/invariants.ts` |
+| A-1 | Documentation branch created from the tag, without moving the tag | met | `git rev-parse final-2026-12-11^{commit}` = `79766630…` |
+| A-2 | Diagnosis published and **checked again** against the code | met: 28 checks, 0 discrepancies, 1 correction (N-4) | [`docs/technical/AUDIT.md`](../technical/AUDIT.md), [`audit-verification.json`](../technical/validation/audit-verification.json) |
+| A-3 | `docs/technical/` structure and index without moving or deleting anything | met | [`docs/technical/README.md`](../technical/README.md) |
+| A-4 | Tools, versions, formats, conventions, risks and storage | met | [`docs/technical/TOOLS.md`](../technical/TOOLS.md) |
+| A-5 | A3 sheet standard with a verifiable printed scale | met: 100 mm calibration measured at **100.03 mm** (resolution 0.085 mm) | [`TPL-000-plantilla.pdf`](../technical/validation/TPL-000-plantilla.pdf), [`TPL-000-scale-check.json`](../technical/validation/TPL-000-scale-check.json) |
+| A-6 | Generation manifest | met | [`manifest.json`](../technical/validation/manifest.json) |
+| A-7 | Coverage matrix with computed status | met: 94 elements (26 pending for B, 60 for C, 8 for D) | [`COVERAGE.md`](../technical/validation/COVERAGE.md) |
+| A-8 | Invariants: `src/`, `tests/`, `floorplans/`, `package.json` and configuration identical to the tag | met | `tools/docs/lib/invariants.ts` |
 
-## 2. Cambios realizados
+## 2. Changes made
 
-Solo archivos nuevos:
+New files only:
 - `docs/technical/`:
   - `README.md`, `AUDIT.md`, `TOOLS.md`;
-  - las carpetas `robot/`, `t4/`, `models/`, `renders/`, `diagrams/` y `results/`, con su alcance;
-  - `validation/`: manifiesto, cobertura, verificación de la auditoría y plantilla TPL-000.
-- `docs/assets/readme/README.md`: marcador para la fase E.
-- `tools/docs/`: `lib/` (entorno, invariantes, manifiesto, fuentes), `audit/verify-audit.ts`, `coverage/`, `sheet/` (estándar A3, exportación a PDF y PNG, plantilla) y `validation/pdf-scale.ts`.
-- `docs/phases/DOCS_PHASE_A_REPORT.md`: este informe.
+  - the folders `robot/`, `t4/`, `models/`, `renders/`, `diagrams/` and `results/`, with their scope;
+  - `validation/`: manifest, coverage, audit verification and the TPL-000 template.
+- `docs/assets/readme/README.md`: placeholder for phase E.
+- `tools/docs/`: `lib/` (environment, invariants, manifest, sources), `audit/verify-audit.ts`, `coverage/`, `sheet/` (A3 standard, export to PDF and PNG, template) and `validation/pdf-scale.ts`.
+- `docs/phases/DOCS_PHASE_A_REPORT.md`: this report.
 
-Herramienta externa instalada: **Blender 5.3.1** (`brew install --cask blender`), fuera del proyecto.
+External tool installed: **Blender 5.3.1** (`brew install --cask blender`), outside the project.
 
-## 3. Pruebas y verificaciones ejecutadas
+## 3. Tests and checks run
 
 ```
 $ node --no-warnings tools/docs/audit/verify-audit.ts
@@ -43,38 +43,38 @@ OK git diff final-2026-12-11 -- src tests package.json package-lock.json vite.co
 OK assets/reference-private sin archivos versionados · ninguno
 ```
 
-**Determinismo:** dos ejecuciones de `verify-audit.ts` dieron el mismo SHA-256 (`215a0896c833…`).
+**Determinism:** two runs of `verify-audit.ts` gave the same SHA-256 (`215a0896c833…`).
 
-No se ejecutaron `typecheck`, `test` ni `e2e`: el código del simulador y sus pruebas son byte a byte los de la etiqueta. Se ejecutarán al cerrar B y en F.
+`typecheck`, `test` and `e2e` were not run: the simulator code and its tests are byte for byte those of the tag. They will be run when B is closed and in F.
 
-## 4. Decisiones adoptadas
+## 4. Decisions adopted
 
-No se añaden decisiones a `DECISIONS.md`. Convenciones de esta documentación, todas en `TOOLS.md`:
-- proyección de primer diedro;
-- mm para el robot y m para la terminal;
-- clases de reproducibilidad `geometric`, `visual` y `documentary`;
-- fecha de revisión fija en los metadatos de cada lámina.
+No decisions are added to `DECISIONS.md`. Conventions of this documentation, all in `TOOLS.md`:
+- first-angle projection;
+- mm for the robot and m for the terminal;
+- reproducibility classes `geometric`, `visual` and `documentary`;
+- fixed revision date in the metadata of each sheet.
 
-## 5. Fuentes añadidas
+## 5. Sources added
 
-Ninguna.
+None.
 
-## 6. Limitaciones y riesgos
+## 6. Limitations and risks
 
-- **El PDF que escribe Chrome mide 420,20 × 297,01 mm**, por el redondeo a píxeles CSS. La escala del contenido es exacta (medida).
-- **Los recursos del manifiesto de esta fase se generaron antes del primer commit de la rama:** registran `toolsCommit` = `7976663` con el árbol de trabajo modificado (`toolsTreeClean: false`). Se regenerarán con el árbol limpio al cerrar B.
-- **La matriz de cobertura enumera la escena React a mano**, desde `Terminal.tsx`, `Checkin.tsx` y `Actors.tsx`, con referencias de código comprobadas. La enumeración automática de esas mallas en el navegador se hará en la fase C.
+- **The PDF written by Chrome measures 420.20 × 297.01 mm**, because of rounding to CSS pixels. The scale of the content is exact (measured).
+- **The manifest resources of this phase were generated before the first commit of the branch:** they record `toolsCommit` = `7976663` with a modified working tree (`toolsTreeClean: false`). They will be regenerated with a clean tree when B is closed.
+- **The coverage matrix enumerates the React scene by hand**, from `Terminal.tsx`, `Checkin.tsx` and `Actors.tsx`, with checked code references. The automatic enumeration of those meshes in the browser will be done in phase C.
 
-## 7. Preguntas abiertas
+## 7. Open questions
 
-Ninguna que bloquee la fase B.
+None blocking phase B.
 
-## 8. Siguiente fase
+## 8. Next phase
 
 **B — Robot:**
-- láminas ROB-001 a ROB-010;
-- GLB por estado y `.blend`;
-- renders WebGL y Cycles;
-- robot provisional `8a91a40` y evolución del diseño;
-- comparación entre simulador, lámina y Blender;
-- matriz de cobertura del robot al 100 %.
+- sheets ROB-001 to ROB-010;
+- GLB per state and `.blend`;
+- WebGL and Cycles renders;
+- provisional robot `8a91a40` and evolution of the design;
+- comparison between simulator, sheet and Blender;
+- robot coverage matrix at 100%.

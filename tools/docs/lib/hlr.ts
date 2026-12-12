@@ -1,7 +1,7 @@
 // Hidden-line removal for orthographic technical views, computed from the REAL meshes (Node, deterministic, no GPU).
 // 1. Feature edges per mesh, after welding coincident vertices: boundary edges (1 face), creases (dihedral angle above a
 //    threshold) and, per view, silhouettes (one adjacent face towards the viewer, the other away from it).
-// 2. Software z-buffer of all occluding triangles at `res` metres per pixel.
+// 2. Software z-buffer of all occluding triangles at `res` meters per pixel.
 // 3. Each edge is sampled; a sample is VISIBLE if, in its 3×3 pixel neighbourhood, some pixel is uncovered or not
 //    closer than the edge by more than `eps` (this keeps silhouettes of curved surfaces visible: their own surface
 //    approaches the viewer very fast next to the silhouette). Hidden samples that fall on visible lines are dropped

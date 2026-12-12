@@ -1,6 +1,6 @@
 {
-  "note": "Enlaces relativos, anclas y referencias #Lnn de todos los Markdown del repositorio (versionados y nuevos).",
-  "files": 77,
-  "links": 1129,
+  "note": "Relative links, anchors and #Lnn references of every Markdown file of the repository (tracked and new), except the archival copies in docs/history/.",
+  "files": 82,
+  "links": 1277,
   "broken": []
 }

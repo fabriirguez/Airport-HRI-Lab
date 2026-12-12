@@ -3377,7 +3377,7 @@ TEXTO
 40
 35
 1
-A ALZADO
+A ELEVATION
 0
 LINE
 8
@@ -6383,7 +6383,7 @@ TEXTO
 40
 35
 1
-C LATERAL DERECHA (observador en +X)
+C RIGHT SIDE (observer at +X)
 0
 LINE
 8
@@ -9421,7 +9421,7 @@ TEXTO
 40
 35
 1
-D LATERAL IZQUIERDA (observador en -X)
+D LEFT SIDE (observer at -X)
 0
 LINE
 8
@@ -12683,7 +12683,7 @@ TEXTO
 40
 35
 1
-E POSTERIOR
+E REAR
 0
 LINE
 8
@@ -19609,7 +19609,7 @@ TEXTO
 40
 35
 1
-B SUPERIOR
+B TOP
 0
 LINE
 8
@@ -26823,7 +26823,7 @@ TEXTO
 40
 35
 1
-F INFERIOR
+F BOTTOM
 0
 TEXT
 8
@@ -26837,7 +26837,7 @@ TEXTO
 40
 40
 1
-Airport HRI Lab · Compañero · ROB-002 (DXF de evaluación) · unidades: mm · escala 1:1 del modelo · commit 7976663
+Airport HRI Lab · Compañero · ROB-002 (evaluation DXF) · units: mm · model scale 1:1 · commit 7976663
 0
 TEXT
 8
@@ -26851,7 +26851,7 @@ TEXTO
 40
 30
 1
-Generado desde las mallas de buildConceptB (tools/docs/robot/dxf.ts). No es un plano de fabricación.
+Generated from the buildConceptB meshes (tools/docs/robot/dxf.ts). This is not a manufacturing drawing.
 0
 ENDSEC
 0

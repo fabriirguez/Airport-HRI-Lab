@@ -1,8 +1,8 @@
 {
   "blender": "5.3.1",
   "importer": "io_import_scene_gltf2 (bundled)",
-  "axes": "glTF (x este, y arriba, z = y del plano hacia el sur), metros; convertido desde Blender Z-up",
-  "note": "topObjects: un registro por objeto de nivel superior con su nombre original de Blender (name) y el normalizado sin sufijo .NNN (base); groups: cajas agrupadas por nombre normalizado (solo lectura, no se usan para emparejar)",
+  "axes": "glTF (x east, y up, z = plan y towards the south), meters; converted from Blender Z-up",
+  "note": "topObjects: one record per top-level object with its original Blender name (name) and the normalized one without the .NNN suffix (base); groups: boxes grouped by normalized name (read-only, not used for matching)",
   "topObjects": {
     "ab": [
       {
