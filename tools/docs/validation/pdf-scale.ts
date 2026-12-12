@@ -33,5 +33,5 @@ export function measureOuter(pdf: string, pageWidthMm: number, yMm: number, from
   const r = rasterisePdf(pdf, widthPx), pxPerMm = r.w / pageWidthMm, y = Math.round(yMm * pxPerMm);
   let first = -1, last = -1;
   for (let x = Math.round(fromMm * pxPerMm); x <= Math.round(toMm * pxPerMm); x++) if (r.dark(x, y)) { if (first < 0) first = x; last = x; }
-  return { pxPerMm, spanMm: (last - first + 1) / pxPerMm };
+  return { pxPerMm, spanMm: first < 0 ? 0 : (last - first + 1) / pxPerMm }; // no dark pixel → 0 mm
 }

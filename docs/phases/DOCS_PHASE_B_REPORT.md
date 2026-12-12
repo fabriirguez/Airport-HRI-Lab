@@ -63,7 +63,7 @@ ROB-005 1:10: escala gráfica 50.048 mm (nominal 50, error 0.048, ±0.085) OK
 ROB-009 1:10: escala gráfica 50.048 mm (nominal 50, error 0.048, ±0.085) OK
 
 $ node --no-warnings tools/docs/validation/determinism.ts --with-blender      (B7, tras la revisión de Codex)
-27/27 recursos geométricos regenerados e idénticos · 0 no regenerados
+27/27 recursos geométricos regenerados idénticos · 0 no regenerados
 $ node --no-warnings tools/docs/validation/determinism.ts                     (sin Blender)
 NO REGENERADO docs/technical/validation/robot/blender_bboxes.json (tools/docs/robot/blender.ts)
 26/26 recursos geométricos regenerados e idénticos · 1 no regenerados
@@ -94,11 +94,22 @@ Codex (`codex-cli 0.174.0`, modelo `gpt-6.1-sol`, sandbox de solo lectura) devol
 | Hallazgo | Verificación | Corrección |
 |---|---|---|
 | `robot-compare.ts` registraba los umbrales pero no los aplicaba: una regeneración fuera de tolerancia habría terminado con éxito | Confirmado: no había comprobación de salida | Cada umbral se evalúa (envolventes ≤ 0,1 mm, IoU ≥ 0,98, líneas ≥ 99 %, contorno ≥ 98 %, glTF con 0 errores y 0 avisos), se guarda en `checks` y `passed` de `comparison.json`, y el script termina con código 1 si alguno falla. Demostrado con una prueba negativa |
-| `determinism.ts` contaba `blender_bboxes.json` como idéntico sin regenerarlo (necesita Blender) | Confirmado: la cifra «27/27» del primer informe era inexacta (eran 26/26 más 1 sin regenerar) | Solo cuentan los recursos cuyo generador se ha ejecutado y cuyo archivo se ha reescrito; los demás se listan como no regenerados. Nueva opción `--with-blender`: 27/27 regenerados e idénticos |
+| `determinism.ts` contaba `blender_bboxes.json` como idéntico sin regenerarlo (necesita Blender) | Confirmado: la cifra «27/27» del primer informe era inexacta (eran 26/26 más 1 sin regenerar) | Solo cuentan los recursos cuyo generador se ha ejecutado y cuyo archivo se ha reescrito; los demás se listan como no regenerados. Nueva opción `--with-blender`: 27/27 recursos geométricos regenerados idénticos |
 
 Codex no señaló problemas en los planos, la geometría, las cotas ni los documentos. Confirmó que `typecheck` pasa y que el código del simulador no cambia.
 
 **Archivos visuales regenerados que no se vuelven a versionar.** Al repetir las validaciones se regeneraron PDF, PNG, `.blend` y siluetas de Blender, de reproducibilidad visual. Esas copias no se suben para no añadir unos 4 MB de historial sin cambio de contenido; el manifiesto apunta a los archivos versionados (0 discrepancias de hash). Las comprobaciones con tolerancia (24/24 y escala impresa) se ejecutaron sobre las copias regeneradas. Los renders Cycles y `blender_bboxes.json` salieron idénticos byte a byte.
+
+## 3c. Revisión de Work sobre `6f84474` (B8)
+
+| Ajuste pedido | Hecho | Evidencia |
+|---|---|---|
+| `robot-pdf-scale.ts` debe terminar con error si alguna fila tiene `ok: false`, con una regresión negativa que compruebe el código de salida | La comprobación termina con código 1 si una lámina está fuera de tolerancia, no tiene escala gráfica o su barra sigue más allá de la longitud nominal. Admite `--sheets` y `--out`. La regresión `tools/docs/validation/tests/pdf-scale.regression.ts` genera, con el estándar real, una lámina cuya barra mide un 10 % más de lo que declara, y exige código 1; con ROB-001 publicado exige código 0 | `validation/robot/pdf-scale-regression.json`: negativa → 1, positiva → 0, `passed: true` |
+| Validar los PDF publicados (ROB-001, ROB-002, ROB-005, ROB-009) y actualizar los hashes de entrada del manifiesto, comprobando entradas y salidas | `pdf-scale.json` se generó de nuevo sobre los PDF versionados (sin regenerarlos): 50,048 mm para 50 mm en las cuatro láminas. El nuevo `tools/docs/validation/manifest-check.ts` compara el SHA-256 de cada salida y de cada entrada con hash, y las referencias git | `133 salidas · 593 entradas con hash · 4 entradas por ref git · 0 discrepancias` (antes: 4 discrepancias, las entradas de `pdf-scale.json`) |
+| GLB por estado | Se mantienen los diez | — |
+| Formulación del determinismo | **«27/27 recursos geométricos regenerados idénticos»** (con `--with-blender`). Cubre solo la clase `geometric`: no se extiende a PDF, PNG, renders ni a los archivos de Blender `.blend` y siluetas, que son de reproducibilidad visual | `validation/determinism.json` |
+
+Decisión de Work para C: planos, fuentes, scripts y modelos compactos en Git mientras el conjunto quepa en el presupuesto orientativo de 25 MB. Los modelos pesados que lo superen irían a una release del repositorio privado, con versión, hashes y enlaces desde el manifiesto. Sin Git LFS y sin mover la etiqueta.
 
 ## 4. Decisiones adoptadas (convenciones de la documentación, sin entradas en `DECISIONS.md`)
 
@@ -144,8 +155,7 @@ Codex no señaló problemas en los planos, la geometría, las cotas ni los docum
 
 ## 7. Preguntas para la revisión
 
-1. ¿Se mantienen los 10 GLB por estado, o se reducen a 5 representativos?
-2. Para la fase C (terminal completa): ¿se admite un GLB o un `.blend` de la escena si superan unos 5 MB? ¿O se prefiere generarlos bajo demanda y publicarlos en un *release* privado?
+Resueltas por Work (§3c): se mantienen los diez GLB por estado; para C, los modelos pesados que superen el presupuesto irán a una release privada.
 
 ## 8. Siguiente fase
 

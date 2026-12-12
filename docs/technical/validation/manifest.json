@@ -5972,33 +5972,64 @@
       },
       "generatedAt": "2026-12-12T13:22:06.376Z"
     },
-    "docs/technical/validation/robot/pdf-scale.json": {
-      "path": "docs/technical/validation/robot/pdf-scale.json",
+    "docs/technical/validation/robot/pdf-scale-regression.json": {
+      "path": "docs/technical/validation/robot/pdf-scale-regression.json",
       "format": "json",
-      "bytes": 1082,
-      "sha256": "25328043856805aea78beb19d8dd3b736eb614918144d8f62b1c693363f7f95e",
+      "bytes": 618,
+      "sha256": "31b671501fc21b35bbd31cece615e911308bc47065c19894d52129d503b7758a",
       "reproducibility": "visual",
       "sources": [
         {
+          "path": "tools/docs/validation/robot-pdf-scale.ts",
+          "sha256": "9069a54392886e5b2d30d06e53676008c7bd97ad81c89f989a9322d63c42af0d"
+        },
+        {
+          "path": "tools/docs/validation/tests/pdf-scale.regression.ts",
+          "sha256": "50702dcfa2d555788884cf063b739c323113d7542be48512e0dffe0bfa2c8959"
+        },
+        {
           "path": "docs/technical/robot/sheets/ROB-001.pdf",
-          "sha256": "6bd64d017e642dc0c4b166348ff0d117b2a7a661ac67979e39a552840c0909f7"
-        },
-        {
-          "path": "docs/technical/robot/sheets/ROB-002.pdf",
-          "sha256": "c297e27d30b9fbf68abde93faaac27e20c29a7081f35d5c25db9d8dd60bc2767"
-        },
-        {
-          "path": "docs/technical/robot/sheets/ROB-005.pdf",
-          "sha256": "15ac76cb85c07ae6adce57592f288f8edd6c933bbeeecb5685660613eb4a0ff3"
-        },
-        {
-          "path": "docs/technical/robot/sheets/ROB-009.pdf",
-          "sha256": "0dac4c32234eded09a2dee9c967af342c75ff10ec174232e679883e44e18dbe5"
+          "sha256": "d9a51dfe57fefc825972b0ef464440dcee4eb767a71d1ce3d51894e888a23b87"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "f269739c9a78e7a7e45c342b1fcab6abf4e3c2d0",
+      "toolsCommit": "6f84474c816085436bce0007fec07a302185731a",
+      "toolsTreeClean": false,
+      "command": "node --no-warnings tools/docs/validation/tests/pdf-scale.regression.ts",
+      "tools": {
+        "node": "v23.7.0",
+        "three": "0.187.0"
+      },
+      "generatedAt": "2026-12-12T13:51:22.549Z"
+    },
+    "docs/technical/validation/robot/pdf-scale.json": {
+      "path": "docs/technical/validation/robot/pdf-scale.json",
+      "format": "json",
+      "bytes": 1415,
+      "sha256": "9efac9dd1b2b1b87079c79c4909d769d4f007bc017ec5212ce4cf3c367bbae55",
+      "reproducibility": "visual",
+      "sources": [
+        {
+          "path": "docs/technical/robot/sheets/ROB-001.pdf",
+          "sha256": "d9a51dfe57fefc825972b0ef464440dcee4eb767a71d1ce3d51894e888a23b87"
+        },
+        {
+          "path": "docs/technical/robot/sheets/ROB-002.pdf",
+          "sha256": "ccc7d29e13a7dcff179ea163e00dbdac8eb509c3568baf72f1e459ffe2b88541"
+        },
+        {
+          "path": "docs/technical/robot/sheets/ROB-005.pdf",
+          "sha256": "b8f6bc508fd7967b04def66ed0228b86964210fc769427091224bc4604597daf"
+        },
+        {
+          "path": "docs/technical/robot/sheets/ROB-009.pdf",
+          "sha256": "8aa418b4982318cc377cae8bbbfe76317adb7adf03308165ebaba6a4d4909bc9"
+        }
+      ],
+      "sourceTag": "final-2026-12-11",
+      "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
+      "toolsCommit": "6f84474c816085436bce0007fec07a302185731a",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/robot-pdf-scale.ts",
       "tools": {
@@ -6006,7 +6037,7 @@
         "three": "0.187.0",
         "sips": "macOS sips"
       },
-      "generatedAt": "2026-12-12T13:22:12.177Z"
+      "generatedAt": "2026-12-12T13:50:46.566Z"
     },
     "docs/technical/validation/robot/webgl_front_mask.png": {
       "path": "docs/technical/validation/robot/webgl_front_mask.png",

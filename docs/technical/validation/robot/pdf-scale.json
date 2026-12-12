@@ -1,8 +1,10 @@
 {
-  "method": "PDF rasterizado con macOS sips a 4961 px de ancho (≈ 11,8 px/mm); se mide la escala gráfica de borde a borde y se descuenta el contorno de 0,18 mm.",
+  "method": "PDF rasterizado con macOS sips a 4961 px de ancho (≈ 11,8 px/mm); se mide la escala gráfica de borde a borde y se descuenta el contorno de 0,18 mm; tolerancia 2 píxeles; falla también si la barra sigue más allá de su longitud nominal.",
+  "passed": true,
   "rows": [
     {
       "sheet": "ROB-001",
+      "pdf": "docs/technical/robot/sheets/ROB-001.pdf",
       "scale": "1:10",
       "modelLength": "500 mm",
       "nominalPaperMm": 50,
@@ -13,6 +15,7 @@
     },
     {
       "sheet": "ROB-002",
+      "pdf": "docs/technical/robot/sheets/ROB-002.pdf",
       "scale": "1:20",
       "modelLength": "1000 mm",
       "nominalPaperMm": 50,
@@ -23,6 +26,7 @@
     },
     {
       "sheet": "ROB-005",
+      "pdf": "docs/technical/robot/sheets/ROB-005.pdf",
       "scale": "1:10",
       "modelLength": "500 mm",
       "nominalPaperMm": 50,
@@ -33,6 +37,7 @@
     },
     {
       "sheet": "ROB-009",
+      "pdf": "docs/technical/robot/sheets/ROB-009.pdf",
       "scale": "1:10",
       "modelLength": "500 mm",
       "nominalPaperMm": 50,
