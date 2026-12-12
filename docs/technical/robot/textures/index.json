@@ -1,0 +1,65 @@
+{
+  "note": "Textura canvas aplicada a cada pieza en cada variante de estado (archivos deduplicados por contenido). Resoluciones: pantallas 512×352, rótulo 512×104, banderín 192×256 px.",
+  "variants": {
+    "idle": {
+      "frontScreen": "docs/technical/robot/textures/frontScreen_idle.png",
+      "rearDisplay": "docs/technical/robot/textures/rearDisplay_idle.png",
+      "helpLabel": "docs/technical/robot/textures/helpLabel_idle.png",
+      "flagFront": "docs/technical/robot/textures/flagFront_idle.png"
+    },
+    "idle-oral": {
+      "frontScreen": "docs/technical/robot/textures/frontScreen_idle-oral.png",
+      "rearDisplay": "docs/technical/robot/textures/rearDisplay_idle.png",
+      "helpLabel": "docs/technical/robot/textures/helpLabel_idle-oral.png",
+      "flagFront": "docs/technical/robot/textures/flagFront_idle.png"
+    },
+    "help": {
+      "frontScreen": "docs/technical/robot/textures/frontScreen_help.png",
+      "rearDisplay": "docs/technical/robot/textures/rearDisplay_help.png",
+      "helpLabel": "docs/technical/robot/textures/helpLabel_idle.png",
+      "flagFront": "docs/technical/robot/textures/flagFront_idle.png"
+    },
+    "help-confirm": {
+      "frontScreen": "docs/technical/robot/textures/frontScreen_help-confirm.png",
+      "rearDisplay": "docs/technical/robot/textures/rearDisplay_help.png",
+      "helpLabel": "docs/technical/robot/textures/helpLabel_idle.png",
+      "flagFront": "docs/technical/robot/textures/flagFront_idle.png"
+    },
+    "guiding": {
+      "frontScreen": "docs/technical/robot/textures/frontScreen_guiding.png",
+      "rearDisplay": "docs/technical/robot/textures/rearDisplay_guiding.png",
+      "helpLabel": "docs/technical/robot/textures/helpLabel_idle.png",
+      "flagFront": "docs/technical/robot/textures/flagFront_idle.png"
+    },
+    "paused": {
+      "frontScreen": "docs/technical/robot/textures/frontScreen_paused.png",
+      "rearDisplay": "docs/technical/robot/textures/rearDisplay_paused.png",
+      "helpLabel": "docs/technical/robot/textures/helpLabel_idle.png",
+      "flagFront": "docs/technical/robot/textures/flagFront_paused.png"
+    },
+    "follow_wait": {
+      "frontScreen": "docs/technical/robot/textures/frontScreen_follow_wait.png",
+      "rearDisplay": "docs/technical/robot/textures/rearDisplay_follow_wait.png",
+      "helpLabel": "docs/technical/robot/textures/helpLabel_idle.png",
+      "flagFront": "docs/technical/robot/textures/flagFront_paused.png"
+    },
+    "blocked": {
+      "frontScreen": "docs/technical/robot/textures/frontScreen_blocked.png",
+      "rearDisplay": "docs/technical/robot/textures/rearDisplay_paused.png",
+      "helpLabel": "docs/technical/robot/textures/helpLabel_idle.png",
+      "flagFront": "docs/technical/robot/textures/flagFront_paused.png"
+    },
+    "waiting": {
+      "frontScreen": "docs/technical/robot/textures/frontScreen_waiting.png",
+      "rearDisplay": "docs/technical/robot/textures/frontScreen_waiting.png",
+      "helpLabel": "docs/technical/robot/textures/helpLabel_idle.png",
+      "flagFront": "docs/technical/robot/textures/flagFront_idle.png"
+    },
+    "arrived": {
+      "frontScreen": "docs/technical/robot/textures/frontScreen_arrived.png",
+      "rearDisplay": "docs/technical/robot/textures/frontScreen_arrived.png",
+      "helpLabel": "docs/technical/robot/textures/helpLabel_idle.png",
+      "flagFront": "docs/technical/robot/textures/flagFront_arrived.png"
+    }
+  }
+}
