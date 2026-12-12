@@ -9,11 +9,12 @@ export function place(r: HlrResult, ox: number, oy: number, k: number): Placed {
   return { ox, oy, k, r, X: (x) => ox + x * k, Y: (y) => oy - y * k };
 }
 const path = (p: Placed, ls: Pt[][]) => ls.map((l) => 'M' + l.map((q) => `${f(p.X(q[0]), 3)},${f(p.Y(q[1]), 3)}`).join('L')).join('');
-export function drawView(p: Placed, o: { hidden?: boolean; phantom?: boolean; lw?: number } = {}): string {
+export function drawView(p: Placed, o: { hidden?: boolean; phantom?: boolean; lw?: number; cutLw?: number } = {}): string {
   let s = `<g data-role="view">`;
   if (o.hidden !== false && p.r.hidden.length) s += `<path d="${path(p, p.r.hidden)}" fill="none" stroke="${INK}" stroke-width="${LW.narrow}" stroke-dasharray="${DASH.hidden}" stroke-linecap="butt" data-line="hidden"/>`;
   if (o.phantom !== false && p.r.phantom.length) s += `<path d="${path(p, p.r.phantom)}" fill="none" stroke="${INK}" stroke-width="${LW.narrow}" stroke-dasharray="${DASH.phantom}" data-line="phantom"/>`;
   s += `<path d="${path(p, p.r.visible)}" fill="none" stroke="${INK}" stroke-width="${o.lw ?? LW.wide}" stroke-linejoin="round" stroke-linecap="round" data-line="visible"/>`;
+  if (p.r.cut?.length) s += `<path d="${path(p, p.r.cut)}" fill="none" stroke="${INK}" stroke-width="${o.cutLw ?? 0.7}" stroke-linejoin="round" stroke-linecap="round" data-line="cut"/>`;
   return s + '</g>';
 }
 export function centreLine(x1: number, y1: number, x2: number, y2: number): string { return line(x1, y1, x2, y2, LW.narrow, ` stroke-dasharray="${DASH.centre}"`); }

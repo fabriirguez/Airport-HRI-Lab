@@ -25,7 +25,7 @@ export const ISO: ViewDef = { id: 'iso', dir: [1, -1, -1], up: [0, 1, 0] };
 
 export interface HlrMesh { name: string; mesh: THREE.Mesh; phantom?: boolean; offset?: THREE.Vector3 }
 export type Pt = [number, number];
-export interface HlrResult { visible: Pt[][]; hidden: Pt[][]; phantom: Pt[][]; bounds: { minX: number; maxX: number; minY: number; maxY: number }; perMesh: Record<string, { minX: number; maxX: number; minY: number; maxY: number }>; stats: Record<string, number> }
+export interface HlrResult { visible: Pt[][]; hidden: Pt[][]; phantom: Pt[][]; cut: Pt[][]; bounds: { minX: number; maxX: number; minY: number; maxY: number }; perMesh: Record<string, { minX: number; maxX: number; minY: number; maxY: number }>; stats: Record<string, number> }
 
 function basis(v: ViewDef) {
   const f = new THREE.Vector3(...v.dir).normalize(), up = new THREE.Vector3(...v.up);
@@ -80,7 +80,29 @@ function featureEdges(tris: THREE.Vector3[][], f: THREE.Vector3, creaseCos: numb
   return out;
 }
 
-export function hiddenLines(meshes: HlrMesh[], view: ViewDef, opts: { res?: number; creaseDeg?: number; eps?: number } = {}): HlrResult {
+/** Section plane: keeps the half-space (p − point)·normal ≥ 0 and reports the cut lines of every triangle it crosses. */
+export interface ClipPlane { point: [number, number, number]; normal: [number, number, number] }
+function clipTriangles(tris: THREE.Vector3[][], c: ClipPlane, cuts: Array<[THREE.Vector3, THREE.Vector3]>): THREE.Vector3[][] {
+  const n = new THREE.Vector3(...c.normal).normalize(), p0 = new THREE.Vector3(...c.point);
+  const d = (v: THREE.Vector3) => v.clone().sub(p0).dot(n);
+  const out: THREE.Vector3[][] = [];
+  for (const t of tris) {
+    const ds = t.map(d);
+    if (ds.every((x) => x >= 0)) { out.push(t); continue; }
+    if (ds.every((x) => x <= 0)) continue;
+    const poly: THREE.Vector3[] = [], hits: THREE.Vector3[] = [];
+    for (let i = 0; i < 3; i++) {
+      const a = t[i]!, b = t[(i + 1) % 3]!, da = ds[i]!, db = ds[(i + 1) % 3]!;
+      if (da >= 0) poly.push(a);
+      if ((da >= 0) !== (db >= 0)) { const h = a.clone().lerp(b, da / (da - db)); poly.push(h); hits.push(h); }
+    }
+    if (hits.length === 2) cuts.push([hits[0]!, hits[1]!]);
+    for (let i = 1; i + 1 < poly.length; i++) out.push([poly[0]!, poly[i]!, poly[i + 1]!]);
+  }
+  return out;
+}
+
+export function hiddenLines(meshes: HlrMesh[], view: ViewDef, opts: { res?: number; creaseDeg?: number; eps?: number; clip?: ClipPlane } = {}): HlrResult {
   const res = opts.res ?? 0.0005, creaseCos = Math.cos(((opts.creaseDeg ?? 40) * Math.PI) / 180), eps = opts.eps ?? Math.max(0.001, 3 * res);
   const { f, r, u } = basis(view);
   const proj = (v: THREE.Vector3) => [v.dot(r), v.dot(u), v.dot(f)];
@@ -88,8 +110,10 @@ export function hiddenLines(meshes: HlrMesh[], view: ViewDef, opts: { res?: numb
   const occl: Tri[] = []; const edges: Edge[] = [];
   const perMesh: HlrResult['perMesh'] = {};
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  const cuts: Array<[THREE.Vector3, THREE.Vector3]> = [];
   for (const m of meshes) {
-    const tris = worldTriangles(m);
+    const tris = opts.clip ? clipTriangles(worldTriangles(m), opts.clip, m.phantom ? [] : cuts) : worldTriangles(m);
+    if (tris.length === 0) continue;
     let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
     for (const t of tris) {
       const pt = t.map(proj) as [number[], number[], number[]];
@@ -160,7 +184,8 @@ export function hiddenLines(meshes: HlrMesh[], view: ViewDef, opts: { res?: numb
       if (!keep && start) { hidSeg.push([start, [x, y]]); start = null; }
     }
   }
-  return { visible: chain(visSeg, res), hidden: chain(hidSeg, res), phantom: chain(phSeg, res), bounds: { minX, maxX, minY, maxY }, perMesh, stats: { edges: edges.length, occluders: occl.length, zbuffer: W * H, visibleSegments: visSeg.length, hiddenSegments: hidSeg.length } };
+  const cutSeg: Pt[][] = cuts.map(([a, b]) => { const pa = proj(a), pb = proj(b); return [[pa[0]!, pa[1]!], [pb[0]!, pb[1]!]]; });
+  return { visible: chain(visSeg, res), hidden: chain(hidSeg, res), phantom: chain(phSeg, res), cut: chain(cutSeg, res), bounds: { minX, maxX, minY, maxY }, perMesh, stats: { edges: edges.length, occluders: occl.length, zbuffer: W * H, visibleSegments: visSeg.length, hiddenSegments: hidSeg.length } };
 }
 
 /** Joins segments sharing endpoints into polylines and drops sub-resolution pieces (smaller SVG, same geometry). */
@@ -182,12 +207,15 @@ export function chain(segs: Pt[][], res: number): Pt[][] {
         line = dir === 1 ? [...line, ...s.slice(1)] : [...s.reverse().slice(0, -1), ...line];
       }
     }
-    // collinear simplification
+    // collinear simplification: b is dropped only when the path CONTINUES through it in the same direction. A reversal
+    // (180° turn, e.g. a chain running along coincident top and bottom edges of a box and coming back) is collinear
+    // too, but dropping it collapsed the polyline and lost every edge after it (found and fixed in phase C).
     const simp: Pt[] = [line[0]!];
     for (let k = 1; k < line.length - 1; k++) {
       const a = simp[simp.length - 1]!, b = line[k]!, c = line[k + 1]!;
       const cross = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-      if (Math.abs(cross) > res * res * 0.05) simp.push(b);
+      const forward = (b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1]) > 0;
+      if (Math.abs(cross) > res * res * 0.05 || !forward) simp.push(b);
     }
     simp.push(line[line.length - 1]!);
     const len = simp.reduce((s, p, k) => (k ? s + Math.hypot(p[0] - simp[k - 1]![0], p[1] - simp[k - 1]![1]) : 0), 0);

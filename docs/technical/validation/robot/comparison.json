@@ -363,6 +363,7 @@
       "drawnLinesOnGeometry": 0.99,
       "renderedOutlineDrawn": 0.98
     },
+    "note": "drawnLinesOnGeometry excluye las muestras de piezas planas vistas exactamente de canto (WebGL no las rasteriza); drawnLinesOnGeometryAll las incluye",
     "views": {
       "front": {
         "iouWebglBlender": 0.999459886509072,
@@ -379,9 +380,11 @@
           "y1": 1999
         },
         "drawnLinesOnGeometry": 1,
-        "renderedOutlineDrawn": 0.9925762439807384,
+        "drawnLinesOnGeometryAll": 1,
+        "renderedOutlineDrawn": 1,
         "samples": {
-          "drawn": 8903,
+          "drawn": 8973,
+          "edgeOnFlatParts": 0,
           "outline": 4984
         }
       },
@@ -400,9 +403,11 @@
           "y1": 1999
         },
         "drawnLinesOnGeometry": 1,
-        "renderedOutlineDrawn": 0.9952839457653763,
+        "drawnLinesOnGeometryAll": 0.9313549160671463,
+        "renderedOutlineDrawn": 1,
         "samples": {
-          "drawn": 6174,
+          "drawn": 6672,
+          "edgeOnFlatParts": 458,
           "outline": 5089
         }
       },
@@ -421,9 +426,11 @@
           "y1": 889
         },
         "drawnLinesOnGeometry": 1,
+        "drawnLinesOnGeometryAll": 0.9895561357702349,
         "renderedOutlineDrawn": 1,
         "samples": {
-          "drawn": 4000,
+          "drawn": 4596,
+          "edgeOnFlatParts": 48,
           "outline": 3695
         }
       }
@@ -441,7 +448,8 @@
       },
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13576,
-      "totalTriangleCount": 4612
+      "totalTriangleCount": 4612,
+      "truncated": false
     },
     "companero_blocked.glb": {
       "validatorVersion": "2.0.0-dev.3.10",
@@ -454,7 +462,8 @@
       },
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13478,
-      "totalTriangleCount": 4516
+      "totalTriangleCount": 4516,
+      "truncated": false
     },
     "companero_follow_wait.glb": {
       "validatorVersion": "2.0.0-dev.3.10",
@@ -467,7 +476,8 @@
       },
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13478,
-      "totalTriangleCount": 4516
+      "totalTriangleCount": 4516,
+      "truncated": false
     },
     "companero_geometry.glb": {
       "validatorVersion": "2.0.0-dev.3.10",
@@ -479,7 +489,8 @@
       },
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13576,
-      "totalTriangleCount": 4612
+      "totalTriangleCount": 4612,
+      "truncated": false
     },
     "companero_guiding.glb": {
       "validatorVersion": "2.0.0-dev.3.10",
@@ -492,7 +503,8 @@
       },
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13478,
-      "totalTriangleCount": 4516
+      "totalTriangleCount": 4516,
+      "truncated": false
     },
     "companero_help-confirm.glb": {
       "validatorVersion": "2.0.0-dev.3.10",
@@ -505,7 +517,8 @@
       },
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13468,
-      "totalTriangleCount": 4510
+      "totalTriangleCount": 4510,
+      "truncated": false
     },
     "companero_help.glb": {
       "validatorVersion": "2.0.0-dev.3.10",
@@ -518,7 +531,8 @@
       },
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13468,
-      "totalTriangleCount": 4510
+      "totalTriangleCount": 4510,
+      "truncated": false
     },
     "companero_idle-oral.glb": {
       "validatorVersion": "2.0.0-dev.3.10",
@@ -531,7 +545,8 @@
       },
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13468,
-      "totalTriangleCount": 4510
+      "totalTriangleCount": 4510,
+      "truncated": false
     },
     "companero_idle.glb": {
       "validatorVersion": "2.0.0-dev.3.10",
@@ -544,7 +559,8 @@
       },
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13468,
-      "totalTriangleCount": 4510
+      "totalTriangleCount": 4510,
+      "truncated": false
     },
     "companero_paused.glb": {
       "validatorVersion": "2.0.0-dev.3.10",
@@ -557,7 +573,8 @@
       },
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13478,
-      "totalTriangleCount": 4516
+      "totalTriangleCount": 4516,
+      "truncated": false
     },
     "companero_waiting.glb": {
       "validatorVersion": "2.0.0-dev.3.10",
@@ -570,7 +587,8 @@
       },
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13576,
-      "totalTriangleCount": 4612
+      "totalTriangleCount": 4612,
+      "truncated": false
     },
     "faro_geometry.glb": {
       "validatorVersion": "2.0.0-dev.3.10",
@@ -582,7 +600,8 @@
       },
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 2224,
-      "totalTriangleCount": 2204
+      "totalTriangleCount": 2204,
+      "truncated": false
     },
     "provisional_8a91a40.glb": {
       "validatorVersion": "2.0.0-dev.3.10",
@@ -594,7 +613,8 @@
       },
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 2734,
-      "totalTriangleCount": 4174
+      "totalTriangleCount": 4174,
+      "truncated": false
     }
   },
   "checks": [
@@ -624,7 +644,7 @@
     },
     {
       "check": "front · contorno renderizado dibujado",
-      "value": 0.9925762439807384,
+      "value": 1,
       "threshold": "≥ 0.98",
       "ok": true
     },
@@ -642,7 +662,7 @@
     },
     {
       "check": "leftSide · contorno renderizado dibujado",
-      "value": 0.9952839457653763,
+      "value": 1,
       "threshold": "≥ 0.98",
       "ok": true
     },

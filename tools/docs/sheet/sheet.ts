@@ -20,6 +20,7 @@ export interface SheetMeta {
   sheetNo: number; sheetCount: number;
   notes?: string[];
   /** T4 sheets carry the mandatory disclaimer */ disclaimer?: string;
+  /** notes to the LEFT of the title block (bottom band) instead of above it: frees the right column for wide plans */ notesLeft?: boolean;
 }
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -89,6 +90,14 @@ function titleBlock(m: SheetMeta): string {
 function notesBlock(m: SheetMeta): string {
   const notes = [...(m.notes ?? [])];
   if (notes.length === 0) return '';
+  if (m.notesLeft) {
+    const x = FRAME.x0 + 3, w = TB.x - FRAME.x0 - 6, chars = Math.floor((NOTE_CHARS * (w - 4)) / 176), y = TB.y + 1;
+    let s = `<g data-role="notes">${rect(x, y, w, TB.h - 2, LW.narrow, '#ffffff')}` + text(x + 2, y + 4.4, 'NOTAS / NOTES', { size: 2.4, weight: 700 });
+    let cy = y + 8.6;
+    notes.forEach((t, i) => { wrap(`${i + 1}. ${t}`, chars).forEach((ln, j) => { s += text(x + (j ? 5 : 2), cy, ln, { size: 2.2 }); cy += 3.3; }); });
+    if (cy - 3.3 > y + TB.h - 3) throw new Error(`notes of ${m.id} overflow the left notes box`);
+    return s + '</g>';
+  }
   const lineH = 3.3, h = 7 + notes.reduce((n, t, i) => n + wrap(`${i + 1}. ${t}`, NOTE_CHARS).length, 0) * lineH;
   const x = TB.x, y = TB.y - h - 2;
   let s = `<g data-role="notes">${rect(x, y, TB.w, h, LW.narrow, '#ffffff')}` + text(x + 2, y + 4.4, 'NOTAS / NOTES', { size: 2.4, weight: 700 });

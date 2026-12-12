@@ -1,4 +1,4 @@
-// B6 · GLB validation: (1) glTF 2.0 conformance with the Khronos validator; (2) geometric equivalence: per-node world
+// B6 · GLB validation (the report omits `info` when the issue list is truncated at maxIssues): (1) glTF 2.0 conformance with the Khronos validator; (2) geometric equivalence: per-node world
 // bounding boxes read from the GLB's own vertex data, compared with the boxes of the source meshes (robot/data/*.json).
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -6,14 +6,14 @@ import * as THREE from 'three';
 import { abs } from '../lib/env.ts';
 
 const require = createRequire(abs('tools/docs/package.json'));
-const validator = require('gltf-validator') as { validateBytes(data: Uint8Array, opts?: Record<string, unknown>): Promise<{ issues: { numErrors: number; numWarnings: number; numInfos: number; messages: Array<{ code: string; message: string; severity: number; pointer?: string }> }; info: Record<string, unknown>; validatorVersion: string }> };
+const validator = require('gltf-validator') as { validateBytes(data: Uint8Array, opts?: Record<string, unknown>): Promise<{ issues: { numErrors: number; numWarnings: number; numInfos: number; truncated?: boolean; messages: Array<{ code: string; message: string; severity: number; pointer?: string }> }; info?: Record<string, unknown>; validatorVersion: string }> };
 
 export async function validateGlb(path: string) {
   const bytes = new Uint8Array(readFileSync(abs(path)));
   const r = await validator.validateBytes(bytes, { maxIssues: 50 });
   const sev = ['error', 'warning', 'info', 'hint'];
   const codes: Record<string, number> = {}; for (const m of r.issues.messages) codes[`${sev[m.severity]}:${m.code}`] = (codes[`${sev[m.severity]}:${m.code}`] ?? 0) + 1;
-  return { validatorVersion: r.validatorVersion, errors: r.issues.numErrors, warnings: r.issues.numWarnings, infos: r.issues.numInfos, codes, generator: r.info['generator'], meshes: r.info['meshCount'], totalVertexCount: r.info['totalVertexCount'], totalTriangleCount: r.info['totalTriangleCount'] };
+  return { validatorVersion: r.validatorVersion, errors: r.issues.numErrors, warnings: r.issues.numWarnings, infos: r.issues.numInfos, codes, generator: r.info?.['generator'], meshes: r.info?.['meshCount'], totalVertexCount: r.info?.['totalVertexCount'], totalTriangleCount: r.info?.['totalTriangleCount'], truncated: r.issues.truncated === true };
 }
 
 interface Gltf { scenes: Array<{ nodes: number[] }>; scene?: number; nodes: Array<{ name?: string; mesh?: number; children?: number[]; translation?: number[]; rotation?: number[]; scale?: number[]; matrix?: number[] }>; meshes: Array<{ primitives: Array<{ attributes: Record<string, number> }> }>; accessors: Array<{ bufferView: number; byteOffset?: number; count: number; componentType: number; type: string }>; bufferViews: Array<{ byteOffset?: number; byteStride?: number }> }

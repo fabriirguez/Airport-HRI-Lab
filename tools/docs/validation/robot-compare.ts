@@ -4,31 +4,19 @@
 //  3. Drawing vs rendered geometry: (a) share of drawn visible-line samples lying on the rendered robot (≤ 1 px);
 //     (b) share of rendered outline pixels covered by a drawn line (≤ 1.5 px).
 // Usage: node --no-warnings tools/docs/validation/robot-compare.ts
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { abs } from '../lib/env.ts';
 import { record } from '../lib/manifest.ts';
 import { VIEWS, type Pt } from '../lib/hlr.ts';
 import { view } from '../robot/common.ts';
 import { glbBoxes, validateGlb } from './glb.ts';
+import { readMask, type Img } from '../lib/raster.ts';
 import { readdirSync } from 'node:fs';
 
 const VAL = 'docs/technical/validation/robot';
 const EXTENT = { front: { l: -0.6, r: 0.6, b: -0.05, t: 2.0 }, leftSide: { l: -0.65, r: 0.35, b: -0.05, t: 2.0 }, top: { l: -0.6, r: 0.6, b: -0.3, t: 0.65 } } as const;
 type V = keyof typeof EXTENT;
 
-interface Img { w: number; h: number; on(x: number, y: number): boolean }
-export function readMask(png: string): Img {
-  const out = join(mkdtempSync(join(tmpdir(), 'hri-mask-')), 'm.bmp');
-  execFileSync('sips', ['-s', 'format', 'bmp', abs(png), '--out', out], { stdio: 'ignore' });
-  const b = readFileSync(out); const off = b.readUInt32LE(10), w = b.readInt32LE(18), hh = b.readInt32LE(22), bpp = b.readUInt16LE(28);
-  const h = Math.abs(hh), bytes = bpp / 8, stride = Math.ceil((w * bytes) / 4) * 4;
-  const px = new Uint8Array(w * h);
-  for (let y = 0; y < h; y++) { const row = hh > 0 ? h - 1 - y : y; for (let x = 0; x < w; x++) { const i = off + row * stride + x * bytes; px[y * w + x] = (b[i]! + b[i + 1]! + b[i + 2]!) / 3 < 128 ? 1 : 0; } }
-  return { w, h, on: (x, y) => x >= 0 && y >= 0 && x < w && y < h && px[y * w + x] === 1 };
-}
 const bboxOf = (m: Img) => { let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (m.on(x, y)) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return { x0, x1, y0, y1 }; };
 
 function rasterLines(lines: Pt[][], ext: (typeof EXTENT)[V], w: number, h: number): Uint8Array {
@@ -63,13 +51,18 @@ for (const v of Object.keys(EXTENT) as V[]) {
   let inter = 0, uni = 0; for (let y = 0; y < wm.h; y++) for (let x = 0; x < wm.w; x++) { const a = wm.on(x, y), b = bm.on(x, y); if (a && b) inter++; if (a || b) uni++; }
   const r = await view('companero', VIEWS[v]!);
   const vis = rasterLines(r.visible, EXTENT[v], wm.w, wm.h), all = rasterLines([...r.visible, ...r.hidden, ...r.phantom], EXTENT[v], wm.w, wm.h);
-  let s1 = 0, s1ok = 0; for (let i = 0; i < vis.length; i++) if (vis[i]) { s1++; const x = i % wm.w, y = Math.floor(i / wm.w); let ok = false; for (let dy = -1; dy <= 1 && !ok; dy++) for (let dx = -1; dx <= 1; dx++) if (wm.on(x + dx, y + dy)) { ok = true; break; } if (ok) s1ok++; }
+  // Parts that are FLAT in this view (projected width or height < 1 mm: screens, label and pennant planes seen exactly
+  // edge-on) are drawn as a line, as a lamina seen edge-on should be, but WebGL rasterises them as nothing. Samples off
+  // the silhouette inside such a part's projected box are counted apart (C: before the fix of lib/hlr.ts chain(), the
+  // A→B→A polylines of these edges collapsed and were lost, which made this metric read 100 %).
+  const flat = Object.values(r.perMesh).filter((m) => Math.min(m.maxX - m.minX, m.maxY - m.minY) < 0.001).map((m) => ({ x0: Math.floor((m.minX - EXTENT[v].l) * 1000) - 1, x1: Math.ceil((m.maxX - EXTENT[v].l) * 1000) + 1, y0: Math.floor((EXTENT[v].t - m.maxY) * 1000) - 1, y1: Math.ceil((EXTENT[v].t - m.minY) * 1000) + 1 }));
+  let s1 = 0, s1ok = 0, s1flat = 0; for (let i = 0; i < vis.length; i++) if (vis[i]) { s1++; const x = i % wm.w, y = Math.floor(i / wm.w); let ok = false; for (let dy = -1; dy <= 1 && !ok; dy++) for (let dx = -1; dx <= 1; dx++) if (wm.on(x + dx, y + dy)) { ok = true; break; } if (ok) s1ok++; else if (flat.some((f) => x >= f.x0 && x <= f.x1 && y >= f.y0 && y <= f.y1)) s1flat++; }
   let s2 = 0, s2ok = 0; for (let y = 0; y < wm.h; y++) for (let x = 0; x < wm.w; x++) { if (!wm.on(x, y)) continue; const edge = !wm.on(x - 1, y) || !wm.on(x + 1, y) || !wm.on(x, y - 1) || !wm.on(x, y + 1); if (!edge) continue; s2++; if (near(all, wm.w, wm.h, x, y, 2)) s2ok++; }
   const wb = bboxOf(wm), bb = bboxOf(bm);
-  views[v] = { iouWebglBlender: inter / uni, webglBboxPx: wb, blenderBboxPx: bb, drawnLinesOnGeometry: s1ok / s1, renderedOutlineDrawn: s2ok / s2, samples: { drawn: s1, outline: s2 } };
-  console.log(`${v.padEnd(8)} IoU ${(inter / uni).toFixed(4)} · líneas del plano sobre la geometría ${(100 * s1ok / s1).toFixed(2)} % · contorno dibujado ${(100 * s2ok / s2).toFixed(2)} %`);
+  views[v] = { iouWebglBlender: inter / uni, webglBboxPx: wb, blenderBboxPx: bb, drawnLinesOnGeometry: s1ok / (s1 - s1flat), drawnLinesOnGeometryAll: s1ok / s1, renderedOutlineDrawn: s2ok / s2, samples: { drawn: s1, edgeOnFlatParts: s1flat, outline: s2 } };
+  console.log(`${v.padEnd(8)} IoU ${(inter / uni).toFixed(4)} · líneas del plano sobre la geometría ${(100 * s1ok / (s1 - s1flat)).toFixed(2)} % (sin piezas planas de canto; con ellas ${(100 * s1ok / s1).toFixed(2)} %, ${s1flat} muestras de canto) · contorno dibujado ${(100 * s2ok / s2).toFixed(2)} %`);
 }
-result['silhouettes'] = { thresholds: { iou: 0.98, drawnLinesOnGeometry: 0.99, renderedOutlineDrawn: 0.98 }, views };
+result['silhouettes'] = { thresholds: { iou: 0.98, drawnLinesOnGeometry: 0.99, renderedOutlineDrawn: 0.98 }, note: 'drawnLinesOnGeometry excluye las muestras de piezas planas vistas exactamente de canto (WebGL no las rasteriza); drawnLinesOnGeometryAll las incluye', views };
 
 // 4. GLB conformance
 const conf: Record<string, unknown> = {};
