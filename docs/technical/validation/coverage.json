@@ -2072,7 +2072,7 @@
       "id": "UI.operator",
       "element": "Vista del operador C09 (Mago de Oz)",
       "layer": "interfaz-html",
-      "scenario": "ambos",
+      "scenario": "ab",
       "source": "src/apps/operator/OperatorApp.tsx:24",
       "commit": "7976663",
       "sheets": [

@@ -1,5 +1,6 @@
 %% ARQ-13 · Correspondencia de los casos C01–C10 con la implementación de 7976663 (estado al cierre de docs/TRACEABILITY.md §5).
-%% «solo 7976663»: la vista no existe en 8a91a40, la versión de las capturas de la memoria (comprobado con git por verify-architecture.ts).
+%% «no en 8a91a40, desde el bloque N»: la vista no existe en 8a91a40 (versión de las capturas de la memoria) y se añadió en el bloque N,
+%% antes de la versión final 7976663 (comprobado con git por verify-architecture.ts).
 flowchart LR
   subgraph CASOS["Casos de la Parte 2"]
     direction TB
@@ -25,7 +26,7 @@ flowchart LR
     REP["ReplayApp + SessionReplay<br/>?view=replay"]
     FUE["Fuera del simulador<br/>cuestionarios, entrevista, conversación"]
   end
-  C01 -->|"Implementado · solo 7976663"| INS
+  C01 -->|"Implementado · no en 8a91a40, desde el bloque 8"| INS
   C02 -->|"Implementado"| KIO
   C03 -->|"Implementado · revisión de accesibilidad acotada"| ACC
   C04 -->|"Fuera del simulador · aporta el registro"| RES
@@ -34,6 +35,6 @@ flowchart LR
   C06 -->|"latencias y equivocaciones del operador"| OPE
   C07 -->|"Parcial · sin condición táctil ni notas con marca temporal"| KIO
   C08 -->|"Sin funciones específicas para parejas"| FUE
-  C09 -->|"Implementado · solo 7976663"| OPE
-  C10 -->|"Implementado · solo 7976663"| REP
+  C09 -->|"Implementado · no en 8a91a40, desde el bloque 9"| OPE
+  C10 -->|"Implementado · no en 8a91a40, desde el bloque 10"| REP
   C04 & C05 -.-> FUE

@@ -84,7 +84,7 @@ Convenciones:
 | `params.passengerNav.footprintRadius` | m | Radio del pasajero para colisionar con el entorno |
 | `params.passengerNav.clearance` | m | Holgura del pasajero |
 | `params.robotMotion.cruiseSpeed` | m/s | Velocidad de crucero del robot |
-| `params.robotMotion.accel` | m/s² | Aceleración del robot. La deceleración es el doble (`2 × accel`), también al detenerse (`src/sim/robot/robotController.ts`). *Corregido en la fase D de documentación; antes decía «aceleración y deceleración»* |
+| `params.robotMotion.accel` | m/s² | Aceleración y deceleración del robot. Al llegar, el robot frena con el perfil `√(2 · accel · d)`, es decir, a `accel`. La deceleración nunca supera `2 × accel` (m/s²), un tope que se alcanza al detenerse (pausa o espera) o en un giro cerrado (`src/sim/robot/robotController.ts`). *Historial: la fase D (D4) cambió esta fila para decir que la deceleración era el doble, lo que era incorrecto. D6 restablece el sentido original y precisa el tope* |
 | `params.robotMotion.turnRate` | rad/s | Velocidad de giro del robot |
 | `params.robotMotion.arriveTolerance` | m | Tolerancia de llegada a la parada |
 | `params.passenger.walkSpeed` | m/s | Velocidad de marcha del pasajero |

@@ -1,5 +1,6 @@
 %% ARQ-06 · Pantallas del panel del pasajero (MissionSim, KIOSK_SCREENS) con los botones que muestra kioskModel.
 %% Aristas observadas con los botones reales del panel y las órdenes del operador C09; comprobadas por verify-architecture.ts.
+%% «automática» = la hace el motor en step(); route, screen_choice, clarification, information y redirect = tipo de respuesta C09.
 stateDiagram-v2
   direction TB
   [*] --> welcome
@@ -10,18 +11,18 @@ stateDiagram-v2
   guiding --> paused : stopRobot() «Detener»
   paused --> guiding : resumeRobot() «Reanudar»
   paused --> choose : openDestinations() «Cambiar destino»
-  guiding --> follow_wait : step() · robot.follow_lost
-  follow_wait --> guiding : resumeRobot() «Reanudar»
+  guiding --> follow_wait : automática · step() · robot.follow_lost
+  follow_wait --> guiding : resumeRobot() «Reanudar» · robot.follow_resumed
   follow_wait --> choose : openDestinations() «Cambiar destino»
-  guiding --> arrived : step() · robot.arrived
+  guiding --> arrived : automática · step() · robot.arrived
   arrived --> choose : openDestinations() «Elegir otro mostrador»
   welcome --> confirm : C09 wizardRespond() route
-  welcome --> wizard_reply : C09 wizardRespond()
+  welcome --> wizard_reply : C09 wizardRespond() clarification, information o redirect
   welcome --> choose : C09 wizardRespond() screen_choice
   choose --> confirm : C09 wizardRespond() route
-  choose --> wizard_reply : C09 wizardRespond()
+  choose --> wizard_reply : C09 wizardRespond() clarification, information o redirect
   confirm --> choose : C09 wizardRespond() screen_choice
-  confirm --> wizard_reply : C09 wizardRespond()
+  confirm --> wizard_reply : C09 wizardRespond() clarification, information o redirect
   wizard_reply --> confirm : C09 wizardRespond() route
   wizard_reply --> choose : C09 wizardRespond() screen_choice
   note right of welcome : En C09 la bienvenida no tiene botón. resetAttempt() vuelve a welcome sin robot.screen_changed

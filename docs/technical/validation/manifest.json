@@ -5,13 +5,13 @@
     "docs/technical/diagrams/architecture/ARQ-01-general.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-01-general.svg",
       "format": "svg",
-      "bytes": 55885,
-      "sha256": "bfae6e196f056c1e277e90c1c14d4808f83cc9623aa72a863169170483e4f8f5",
+      "bytes": 56081,
+      "sha256": "efac32a6fd1a18ddda6d9bb6b2f11a0e2534509a2bd5b53046ce5f9f48654002",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/architecture/ARQ-01-general.mmd",
-          "sha256": "6bf5151ceffb5baaf8b4a5d6c1299612652d90576024c23ba96298f799cc7933"
+          "sha256": "c8cf4426de7a35e4a764ae5ef422029e4bfe08f23f6cf104eb0f421358ed95cc"
         },
         {
           "path": "tools/docs/web/main.ts",
@@ -20,7 +20,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-01-general.mmd",
       "tools": {
@@ -31,7 +31,7 @@
       "limitations": [
         "Las métricas de texto dependen de las fuentes del navegador."
       ],
-      "generatedAt": "2026-12-12T16:59:32.751Z"
+      "generatedAt": "2026-12-12T18:14:31.105Z"
     },
     "docs/technical/diagrams/architecture/ARQ-02-layers.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-02-layers.svg",
@@ -51,7 +51,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-02-layers.mmd",
       "tools": {
@@ -62,18 +62,18 @@
       "limitations": [
         "Las métricas de texto dependen de las fuentes del navegador."
       ],
-      "generatedAt": "2026-12-12T16:58:08.497Z"
+      "generatedAt": "2026-12-12T18:14:31.256Z"
     },
     "docs/technical/diagrams/architecture/ARQ-03-information-flow.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-03-information-flow.svg",
       "format": "svg",
-      "bytes": 49843,
-      "sha256": "4c6027201d7154b6dcc8a1745e1f1fcebf572f6645ec9255de381763a55a90d8",
+      "bytes": 51753,
+      "sha256": "89a49555f54ad6834d71792b00264c79eb8eb057f85a8d4f8d4baabf7eb5a2a1",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/architecture/ARQ-03-information-flow.mmd",
-          "sha256": "5909dd18b25bfbc52eba50f7435f60d83b2c2b067e6f852659a761cc00d6a674"
+          "sha256": "012b956e305a34c14c433c0efa1fbe796356b5707bfa15aef9837b2ed6854944"
         },
         {
           "path": "tools/docs/web/main.ts",
@@ -82,7 +82,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-03-information-flow.mmd",
       "tools": {
@@ -93,18 +93,18 @@
       "limitations": [
         "Las métricas de texto dependen de las fuentes del navegador."
       ],
-      "generatedAt": "2026-12-12T16:59:32.873Z"
+      "generatedAt": "2026-12-12T18:14:31.374Z"
     },
     "docs/technical/diagrams/architecture/ARQ-04-windows.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-04-windows.svg",
       "format": "svg",
-      "bytes": 43420,
-      "sha256": "f923da8916aadd57cf738c4df7434696573ca4f6b18fee7cc1399dca8cb19d5c",
+      "bytes": 43437,
+      "sha256": "2c6f9acdf82093531c6a62913f3d472b656ca7647f639f580321c210dfc2569c",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/architecture/ARQ-04-windows.mmd",
-          "sha256": "4927606ca5d57447602da057711cea970d368b75a71de25284a63546de26ad9f"
+          "sha256": "c4deff18b5b31801bff749448daaa1e40148a02e58290b0385f75c6cd1ad6fe6"
         },
         {
           "path": "tools/docs/web/main.ts",
@@ -113,7 +113,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-04-windows.mmd",
       "tools": {
@@ -124,18 +124,18 @@
       "limitations": [
         "Las métricas de texto dependen de las fuentes del navegador."
       ],
-      "generatedAt": "2026-12-12T17:00:20.406Z"
+      "generatedAt": "2026-12-12T18:14:31.515Z"
     },
     "docs/technical/diagrams/architecture/ARQ-05-robot-fsm.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-05-robot-fsm.svg",
       "format": "svg",
-      "bytes": 43846,
-      "sha256": "61f8ef649166394da106c9f0f61b52242d287fead50b6698131b3e5f467f5589",
+      "bytes": 46976,
+      "sha256": "6d164e9624ac628df01726893c78fa36ae66247ea1cb57fc5b35bc729e23dfad",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/architecture/ARQ-05-robot-fsm.mmd",
-          "sha256": "8711d27a3bde0e61bad37bc760e8ab606c53582bf56585ed6813c88c7065f6b0"
+          "sha256": "b5446a2bea5dae01b785e7acd6d4a9413b23fcb44931a214b66099efd425dcca"
         },
         {
           "path": "tools/docs/web/main.ts",
@@ -144,7 +144,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-05-robot-fsm.mmd",
       "tools": {
@@ -155,18 +155,18 @@
       "limitations": [
         "Las métricas de texto dependen de las fuentes del navegador."
       ],
-      "generatedAt": "2026-12-12T16:58:59.054Z"
+      "generatedAt": "2026-12-12T18:14:31.654Z"
     },
     "docs/technical/diagrams/architecture/ARQ-06-panel-fsm.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-06-panel-fsm.svg",
       "format": "svg",
-      "bytes": 62278,
-      "sha256": "79c5ec206747638d20b1bd5de68494bf0e8bccfc42da4d80ee33bdd687bfe29a",
+      "bytes": 64113,
+      "sha256": "012ea25a81bdeef9788fd7c6c0dab837b04c4b02572f19c8937b63f5edeea23f",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/architecture/ARQ-06-panel-fsm.mmd",
-          "sha256": "785d21b0fd19cf9e27b26d8e83072d83a720bab702f435b1653123aea6d3293e"
+          "sha256": "5093806cd3d1e56b3a39b918a125fc7f1796b0ba601503849520de86a8916407"
         },
         {
           "path": "tools/docs/web/main.ts",
@@ -175,7 +175,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-06-panel-fsm.mmd",
       "tools": {
@@ -186,7 +186,7 @@
       "limitations": [
         "Las métricas de texto dependen de las fuentes del navegador."
       ],
-      "generatedAt": "2026-12-12T16:58:59.238Z"
+      "generatedAt": "2026-12-12T18:14:31.812Z"
     },
     "docs/technical/diagrams/architecture/ARQ-07-navigation.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-07-navigation.svg",
@@ -206,7 +206,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-07-navigation.mmd",
       "tools": {
@@ -217,18 +217,18 @@
       "limitations": [
         "Las métricas de texto dependen de las fuentes del navegador."
       ],
-      "generatedAt": "2026-12-12T16:58:09.510Z"
+      "generatedAt": "2026-12-12T18:14:31.920Z"
     },
     "docs/technical/diagrams/architecture/ARQ-08-kinematics-following.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-08-kinematics-following.svg",
       "format": "svg",
-      "bytes": 55681,
-      "sha256": "e5b9ab8e6df2514fef573aefa7c03a2bee1e1a9879a9a846dd869df42d1c3d83",
+      "bytes": 59873,
+      "sha256": "ae1e3c694735da6b8903ba8a82d609c9fbfdc766811ce14bf1978863d17be4f9",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/architecture/ARQ-08-kinematics-following.mmd",
-          "sha256": "53a6471a36a9f5a2c739d4b4929e5ad79e7d502f8162a7d067d1dcc5bf3a0c86"
+          "sha256": "a77e7b97594b844b618883e57b29660b4500d66b8bf329e7ecbc931dad7b5998"
         },
         {
           "path": "tools/docs/web/main.ts",
@@ -237,7 +237,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-08-kinematics-following.mmd",
       "tools": {
@@ -248,18 +248,18 @@
       "limitations": [
         "Las métricas de texto dependen de las fuentes del navegador."
       ],
-      "generatedAt": "2026-12-12T16:58:09.661Z"
+      "generatedAt": "2026-12-12T18:14:32.051Z"
     },
     "docs/technical/diagrams/architecture/ARQ-09-session-lifecycle.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-09-session-lifecycle.svg",
       "format": "svg",
-      "bytes": 43120,
-      "sha256": "b855596db2afd34c013c5b15ca6887478ef6613b2570f7c0962b06c8a4da94b4",
+      "bytes": 44369,
+      "sha256": "5c764e58b28afca666b00d976e4ee325553bbf0fa6687d83ba336bffb4ef0a85",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/architecture/ARQ-09-session-lifecycle.mmd",
-          "sha256": "603e1dc07e7c9edf1018048e900dde491ddf34b94de95833340d9bfaf236f8cd"
+          "sha256": "652654669901594968715b968eb33778f7d7b0c10c89febec6eb927b95466d11"
         },
         {
           "path": "tools/docs/web/main.ts",
@@ -268,7 +268,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-09-session-lifecycle.mmd",
       "tools": {
@@ -279,7 +279,7 @@
       "limitations": [
         "Las métricas de texto dependen de las fuentes del navegador."
       ],
-      "generatedAt": "2026-12-12T16:58:59.357Z"
+      "generatedAt": "2026-12-12T18:14:32.172Z"
     },
     "docs/technical/diagrams/architecture/ARQ-10-events-export.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-10-events-export.svg",
@@ -299,7 +299,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-10-events-export.mmd",
       "tools": {
@@ -310,7 +310,7 @@
       "limitations": [
         "Las métricas de texto dependen de las fuentes del navegador."
       ],
-      "generatedAt": "2026-12-12T16:58:09.914Z"
+      "generatedAt": "2026-12-12T18:14:32.284Z"
     },
     "docs/technical/diagrams/architecture/ARQ-11-c09-sequence.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-11-c09-sequence.svg",
@@ -330,7 +330,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-11-c09-sequence.mmd",
       "tools": {
@@ -341,18 +341,18 @@
       "limitations": [
         "Las métricas de texto dependen de las fuentes del navegador."
       ],
-      "generatedAt": "2026-12-12T16:58:10.000Z"
+      "generatedAt": "2026-12-12T18:14:32.366Z"
     },
     "docs/technical/diagrams/architecture/ARQ-12-c10-replay.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-12-c10-replay.svg",
       "format": "svg",
-      "bytes": 43714,
-      "sha256": "1e522566964ae11265013fc3931f2977e4316fb264d4a21acc02373fd78025ae",
+      "bytes": 44370,
+      "sha256": "6b5774b35aabbd4fa14128b8fd6bdfd5d3533d48642f0943fe7d2521c290f466",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/architecture/ARQ-12-c10-replay.mmd",
-          "sha256": "5130a0c3f0f1f7317b133ffc3034fd0df552bcf1d9c1f6459249367ead6ff911"
+          "sha256": "1bacd1689a1f9eaeeee8f6c0b4624d2081f8c8c2d175a019d676b1c990322b02"
         },
         {
           "path": "tools/docs/web/main.ts",
@@ -361,7 +361,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-12-c10-replay.mmd",
       "tools": {
@@ -372,18 +372,18 @@
       "limitations": [
         "Las métricas de texto dependen de las fuentes del navegador."
       ],
-      "generatedAt": "2026-12-12T16:58:10.118Z"
+      "generatedAt": "2026-12-12T18:14:32.462Z"
     },
     "docs/technical/diagrams/architecture/ARQ-13-cases.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-13-cases.svg",
       "format": "svg",
-      "bytes": 57812,
-      "sha256": "0cc49185f9ed740eaeabd401c957d455327144d961c89d5e5487e5b8c32a612e",
+      "bytes": 59023,
+      "sha256": "90154cfb3fa90116b9333f8a9f52ae34f17e29f52407ec74a8ce6d4d4f279591",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/architecture/ARQ-13-cases.mmd",
-          "sha256": "14a120b7d524535fe6abdd3d7f6cf34869bc4b7ff468cffe0afef28fc743c0c1"
+          "sha256": "6f987902176079cc209dbd3996355c4894f9e34c3ca3abdbe659fc2f7eaeec33"
         },
         {
           "path": "tools/docs/web/main.ts",
@@ -392,7 +392,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-13-cases.mmd",
       "tools": {
@@ -403,18 +403,18 @@
       "limitations": [
         "Las métricas de texto dependen de las fuentes del navegador."
       ],
-      "generatedAt": "2026-12-12T17:08:28.433Z"
+      "generatedAt": "2026-12-12T18:14:32.584Z"
     },
     "docs/technical/diagrams/robot-functional-architecture.svg": {
       "path": "docs/technical/diagrams/robot-functional-architecture.svg",
       "format": "svg",
-      "bytes": 66571,
-      "sha256": "1cd3d86f6b3a88bd0a9549506ea9fdaeb336d227a3e2c4718861f3a673319be6",
+      "bytes": 67239,
+      "sha256": "f8468ece21725c6076c20de2dd48c76a30a810c7fe7190a26aee0e6fee611c96",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/robot-functional-architecture.mmd",
-          "sha256": "18063f53810e5a919afb14b81d3db58f0047f07f1b26f1bee12d0754073f2ff1"
+          "sha256": "e436e81113b4f868d0b5be9666322da645cb00558a70afbaedd5effc5d1a3956"
         },
         {
           "path": "tools/docs/web/main.ts",
@@ -423,7 +423,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "f093ed040ec81fd9f34c4a4cb3d72fc36ae018ac",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/robot-functional-architecture.mmd",
       "tools": {
@@ -434,7 +434,7 @@
       "limitations": [
         "Las métricas de texto dependen de las fuentes del navegador."
       ],
-      "generatedAt": "2026-12-12T10:20:51.391Z"
+      "generatedAt": "2026-12-12T18:14:30.941Z"
     },
     "docs/technical/interfaces/captures/ui_controls_board_overlay.jpg": {
       "path": "docs/technical/interfaces/captures/ui_controls_board_overlay.jpg",
@@ -1163,7 +1163,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/export-glb.ts",
       "tools": {
@@ -1176,7 +1176,7 @@
       "limitations": [
         "Sin texturas canvas (pantallas, rótulo y banderín con su color base): ver las variantes por estado exportadas en el navegador."
       ],
-      "generatedAt": "2026-12-12T17:18:43.174Z"
+      "generatedAt": "2026-12-12T18:24:34.384Z"
     },
     "docs/technical/models/robot/companero_guiding.glb": {
       "path": "docs/technical/models/robot/companero_guiding.glb",
@@ -1511,7 +1511,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/export-glb.ts",
       "tools": {
@@ -1524,7 +1524,7 @@
       "limitations": [
         "Sin texturas canvas (pantallas, rótulo y banderín con su color base): ver las variantes por estado exportadas en el navegador."
       ],
-      "generatedAt": "2026-12-12T17:18:43.302Z"
+      "generatedAt": "2026-12-12T18:24:34.503Z"
     },
     "docs/technical/models/robot/provisional_8a91a40.glb": {
       "path": "docs/technical/models/robot/provisional_8a91a40.glb",
@@ -1548,7 +1548,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/export-glb.ts",
       "tools": {
@@ -1562,7 +1562,7 @@
         "Sin texturas canvas (pantallas, rótulo y banderín con su color base): ver las variantes por estado exportadas en el navegador.",
         "La textura de pantalla de 8a91a40 se dibujaba en el componente React Actors.tsx y no forma parte del constructor: no se exporta."
       ],
-      "generatedAt": "2026-12-12T17:18:43.235Z"
+      "generatedAt": "2026-12-12T18:24:34.439Z"
     },
     "docs/technical/models/t4/passenger_avatar.glb": {
       "path": "docs/technical/models/t4/passenger_avatar.glb",
@@ -4213,14 +4213,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/docs-md.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:18:44.335Z"
+      "generatedAt": "2026-12-12T18:24:35.499Z"
     },
     "docs/technical/robot/DIMENSIONS.md": {
       "path": "docs/technical/robot/DIMENSIONS.md",
@@ -4240,14 +4240,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/docs-md.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:18:44.434Z"
+      "generatedAt": "2026-12-12T18:24:35.594Z"
     },
     "docs/technical/robot/STATES.md": {
       "path": "docs/technical/robot/STATES.md",
@@ -4267,14 +4267,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/docs-md.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:18:44.386Z"
+      "generatedAt": "2026-12-12T18:24:35.548Z"
     },
     "docs/technical/robot/data/companero.dimensions.json": {
       "path": "docs/technical/robot/data/companero.dimensions.json",
@@ -4298,7 +4298,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/docs-md.ts",
       "tools": {
@@ -4306,7 +4306,7 @@
         "three": "0.187.0"
       },
       "units": "mm",
-      "generatedAt": "2026-12-12T17:18:44.287Z"
+      "generatedAt": "2026-12-12T18:24:35.450Z"
     },
     "docs/technical/robot/data/companero.exploded.json": {
       "path": "docs/technical/robot/data/companero.exploded.json",
@@ -4317,12 +4317,12 @@
       "sources": [
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts ROB-003",
       "tools": {
@@ -4330,7 +4330,7 @@
         "three": "0.187.0"
       },
       "units": "m",
-      "generatedAt": "2026-12-12T17:18:50.616Z"
+      "generatedAt": "2026-12-12T18:24:41.637Z"
     },
     "docs/technical/robot/data/companero.geometry.json": {
       "path": "docs/technical/robot/data/companero.geometry.json",
@@ -4354,7 +4354,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/extract.ts",
       "tools": {
@@ -4364,7 +4364,7 @@
       "units": "mm",
       "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint centre",
       "variant": "companero",
-      "generatedAt": "2026-12-12T17:18:42.907Z"
+      "generatedAt": "2026-12-12T18:24:34.136Z"
     },
     "docs/technical/robot/data/companero.states.json": {
       "path": "docs/technical/robot/data/companero.states.json",
@@ -4388,14 +4388,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/extract.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:18:42.964Z"
+      "generatedAt": "2026-12-12T18:24:34.192Z"
     },
     "docs/technical/robot/data/faro.geometry.json": {
       "path": "docs/technical/robot/data/faro.geometry.json",
@@ -4415,7 +4415,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/extract.ts",
       "tools": {
@@ -4425,7 +4425,7 @@
       "units": "mm",
       "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint centre",
       "variant": "faro",
-      "generatedAt": "2026-12-12T17:18:42.804Z"
+      "generatedAt": "2026-12-12T18:24:34.027Z"
     },
     "docs/technical/robot/data/proto.geometry.json": {
       "path": "docs/technical/robot/data/proto.geometry.json",
@@ -4449,7 +4449,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/extract.ts",
       "tools": {
@@ -4459,7 +4459,7 @@
       "units": "mm",
       "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint centre",
       "variant": "proto",
-      "generatedAt": "2026-12-12T17:18:42.647Z"
+      "generatedAt": "2026-12-12T18:24:33.850Z"
     },
     "docs/technical/robot/data/provisional.geometry.json": {
       "path": "docs/technical/robot/data/provisional.geometry.json",
@@ -4483,7 +4483,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/extract.ts",
       "tools": {
@@ -4493,7 +4493,7 @@
       "units": "mm",
       "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint centre",
       "variant": "provisional",
-      "generatedAt": "2026-12-12T17:18:42.721Z"
+      "generatedAt": "2026-12-12T18:24:33.923Z"
     },
     "docs/technical/robot/sheets/ROB-001.pdf": {
       "path": "docs/technical/robot/sheets/ROB-001.pdf",
@@ -4512,7 +4512,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -4529,7 +4529,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -4545,7 +4545,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:18:49.608Z"
+      "generatedAt": "2026-12-12T18:24:40.674Z"
     },
     "docs/technical/robot/sheets/ROB-001.png": {
       "path": "docs/technical/robot/sheets/ROB-001.png",
@@ -4564,7 +4564,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -4581,7 +4581,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -4597,7 +4597,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:18:49.669Z"
+      "generatedAt": "2026-12-12T18:24:40.740Z"
     },
     "docs/technical/robot/sheets/ROB-001.svg": {
       "path": "docs/technical/robot/sheets/ROB-001.svg",
@@ -4616,7 +4616,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -4633,7 +4633,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -4646,7 +4646,7 @@
         "scale": "1:10",
         "projection": "first-angle"
       },
-      "generatedAt": "2026-12-12T17:18:49.545Z"
+      "generatedAt": "2026-12-12T18:24:40.604Z"
     },
     "docs/technical/robot/sheets/ROB-002.dxf": {
       "path": "docs/technical/robot/sheets/ROB-002.dxf",
@@ -4670,7 +4670,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/dxf.ts",
       "tools": {
@@ -4682,7 +4682,7 @@
       "limitations": [
         "Evaluación: solo líneas (sin cotas asociativas). R12 no declara unidades en la cabecera: el texto del dibujo indica mm."
       ],
-      "generatedAt": "2026-12-12T17:18:44.086Z"
+      "generatedAt": "2026-12-12T18:24:35.254Z"
     },
     "docs/technical/robot/sheets/ROB-002.pdf": {
       "path": "docs/technical/robot/sheets/ROB-002.pdf",
@@ -4701,7 +4701,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -4718,7 +4718,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -4734,7 +4734,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:18:50.511Z"
+      "generatedAt": "2026-12-12T18:24:41.538Z"
     },
     "docs/technical/robot/sheets/ROB-002.png": {
       "path": "docs/technical/robot/sheets/ROB-002.png",
@@ -4753,7 +4753,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -4770,7 +4770,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -4786,7 +4786,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:18:50.566Z"
+      "generatedAt": "2026-12-12T18:24:41.587Z"
     },
     "docs/technical/robot/sheets/ROB-002.svg": {
       "path": "docs/technical/robot/sheets/ROB-002.svg",
@@ -4805,7 +4805,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -4822,7 +4822,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -4835,7 +4835,7 @@
         "scale": "1:20",
         "projection": "first-angle"
       },
-      "generatedAt": "2026-12-12T17:18:50.412Z"
+      "generatedAt": "2026-12-12T18:24:41.484Z"
     },
     "docs/technical/robot/sheets/ROB-003.pdf": {
       "path": "docs/technical/robot/sheets/ROB-003.pdf",
@@ -4858,7 +4858,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -4875,7 +4875,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -4953,7 +4953,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:18:51.335Z"
+      "generatedAt": "2026-12-12T18:24:42.227Z"
     },
     "docs/technical/robot/sheets/ROB-003.png": {
       "path": "docs/technical/robot/sheets/ROB-003.png",
@@ -4976,7 +4976,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -4993,7 +4993,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -5071,7 +5071,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:18:51.382Z"
+      "generatedAt": "2026-12-12T18:24:42.274Z"
     },
     "docs/technical/robot/sheets/ROB-003.svg": {
       "path": "docs/technical/robot/sheets/ROB-003.svg",
@@ -5094,7 +5094,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -5111,7 +5111,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -5186,7 +5186,7 @@
           ]
         }
       },
-      "generatedAt": "2026-12-12T17:18:51.274Z"
+      "generatedAt": "2026-12-12T18:24:42.181Z"
     },
     "docs/technical/robot/sheets/ROB-004.pdf": {
       "path": "docs/technical/robot/sheets/ROB-004.pdf",
@@ -5213,7 +5213,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "ref": "8b4ef35"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -5273,7 +5273,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "ref": "8b4ef35"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -5333,7 +5333,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "ref": "8b4ef35"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -5389,7 +5389,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -5406,7 +5406,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -5422,7 +5422,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:18:52.065Z"
+      "generatedAt": "2026-12-12T18:24:42.676Z"
     },
     "docs/technical/robot/sheets/ROB-005.png": {
       "path": "docs/technical/robot/sheets/ROB-005.png",
@@ -5445,7 +5445,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -5462,7 +5462,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -5478,7 +5478,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:18:52.131Z"
+      "generatedAt": "2026-12-12T18:24:42.724Z"
     },
     "docs/technical/robot/sheets/ROB-005.svg": {
       "path": "docs/technical/robot/sheets/ROB-005.svg",
@@ -5501,7 +5501,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -5518,7 +5518,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -5531,7 +5531,7 @@
         "scale": "1:10 (alzado 1:20, detalle 1:1)",
         "projection": "first-angle"
       },
-      "generatedAt": "2026-12-12T17:18:51.990Z"
+      "generatedAt": "2026-12-12T18:24:42.630Z"
     },
     "docs/technical/robot/sheets/ROB-006.pdf": {
       "path": "docs/technical/robot/sheets/ROB-006.pdf",
@@ -5554,7 +5554,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "ref": "8b4ef35"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -5610,7 +5610,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "ref": "8b4ef35"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -5666,7 +5666,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "ref": "8b4ef35"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -5726,7 +5726,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "ref": "8b4ef35"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -5786,7 +5786,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "ref": "8b4ef35"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -5846,7 +5846,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "ref": "8b4ef35"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -5884,21 +5884,21 @@
     "docs/technical/robot/sheets/ROB-008.pdf": {
       "path": "docs/technical/robot/sheets/ROB-008.pdf",
       "format": "pdf",
-      "bytes": 295950,
-      "sha256": "fabdd8a12d73fad11fa19abf2cb17db986d9383078547eda66ff5cda836245d6",
+      "bytes": 301545,
+      "sha256": "45c8744e84bbd6ce2a40bb31b3a0dba4312e10899bed385d32a580201afec6e8",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/robot-functional-architecture.mmd",
-          "sha256": "18063f53810e5a919afb14b81d3db58f0047f07f1b26f1bee12d0754073f2ff1"
+          "sha256": "e436e81113b4f868d0b5be9666322da645cb00558a70afbaedd5effc5d1a3956"
         },
         {
           "path": "ROBOT_SPECIFICATION.md",
-          "sha256": "2bcf35bcfb5843cea9378444a2ecc53600dcb6b752d474f820903a7746b7ee2f"
+          "sha256": "6f54bf7de88535d46a31a3efa239af7016c43d89a9031c9bc84ba3695b8aea9a"
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -5915,7 +5915,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -5931,26 +5931,26 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:18:52.806Z"
+      "generatedAt": "2026-12-12T18:24:43.282Z"
     },
     "docs/technical/robot/sheets/ROB-008.png": {
       "path": "docs/technical/robot/sheets/ROB-008.png",
       "format": "png",
-      "bytes": 216851,
-      "sha256": "9fab99be62ffa7cd478a0326f18d7b237d7199ffa435577ff569fdbb87ddd247",
+      "bytes": 228698,
+      "sha256": "50d60dcbba534bc67c20fdc7dd29a600f7745b48f7cfeeb2f208f26f359f6282",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/robot-functional-architecture.mmd",
-          "sha256": "18063f53810e5a919afb14b81d3db58f0047f07f1b26f1bee12d0754073f2ff1"
+          "sha256": "e436e81113b4f868d0b5be9666322da645cb00558a70afbaedd5effc5d1a3956"
         },
         {
           "path": "ROBOT_SPECIFICATION.md",
-          "sha256": "2bcf35bcfb5843cea9378444a2ecc53600dcb6b752d474f820903a7746b7ee2f"
+          "sha256": "6f54bf7de88535d46a31a3efa239af7016c43d89a9031c9bc84ba3695b8aea9a"
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -5967,7 +5967,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -5983,26 +5983,26 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:18:52.858Z"
+      "generatedAt": "2026-12-12T18:24:43.331Z"
     },
     "docs/technical/robot/sheets/ROB-008.svg": {
       "path": "docs/technical/robot/sheets/ROB-008.svg",
       "format": "svg",
-      "bytes": 73908,
-      "sha256": "adfdd3ed38f91702d8af59f414946b07f894204775b9818565b12f309244233c",
+      "bytes": 75078,
+      "sha256": "f3fd7e694ca59545bc2156c9ea97987a5e232c83ed71779b45412858b703ae75",
       "reproducibility": "geometric",
       "sources": [
         {
           "path": "docs/technical/diagrams/robot-functional-architecture.mmd",
-          "sha256": "18063f53810e5a919afb14b81d3db58f0047f07f1b26f1bee12d0754073f2ff1"
+          "sha256": "e436e81113b4f868d0b5be9666322da645cb00558a70afbaedd5effc5d1a3956"
         },
         {
           "path": "ROBOT_SPECIFICATION.md",
-          "sha256": "2bcf35bcfb5843cea9378444a2ecc53600dcb6b752d474f820903a7746b7ee2f"
+          "sha256": "6f54bf7de88535d46a31a3efa239af7016c43d89a9031c9bc84ba3695b8aea9a"
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -6019,7 +6019,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -6032,7 +6032,7 @@
         "scale": "sin escala",
         "projection": null
       },
-      "generatedAt": "2026-12-12T17:18:52.750Z"
+      "generatedAt": "2026-12-12T18:24:43.236Z"
     },
     "docs/technical/robot/sheets/ROB-009.pdf": {
       "path": "docs/technical/robot/sheets/ROB-009.pdf",
@@ -6043,7 +6043,7 @@
       "sources": [
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -6060,7 +6060,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -6077,7 +6077,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:18:53.701Z"
+      "generatedAt": "2026-12-12T18:24:44.114Z"
     },
     "docs/technical/robot/sheets/ROB-009.png": {
       "path": "docs/technical/robot/sheets/ROB-009.png",
@@ -6088,7 +6088,7 @@
       "sources": [
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -6105,7 +6105,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -6122,7 +6122,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:18:53.756Z"
+      "generatedAt": "2026-12-12T18:24:44.164Z"
     },
     "docs/technical/robot/sheets/ROB-009.svg": {
       "path": "docs/technical/robot/sheets/ROB-009.svg",
@@ -6133,7 +6133,7 @@
       "sources": [
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -6150,7 +6150,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -6164,7 +6164,7 @@
         "projection": "first-angle",
         "provisionalCommit": "8a91a40"
       },
-      "generatedAt": "2026-12-12T17:18:53.644Z"
+      "generatedAt": "2026-12-12T18:24:44.065Z"
     },
     "docs/technical/robot/sheets/ROB-010.pdf": {
       "path": "docs/technical/robot/sheets/ROB-010.pdf",
@@ -6191,7 +6191,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -6208,7 +6208,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -6224,7 +6224,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:18:54.817Z"
+      "generatedAt": "2026-12-12T18:24:44.818Z"
     },
     "docs/technical/robot/sheets/ROB-010.png": {
       "path": "docs/technical/robot/sheets/ROB-010.png",
@@ -6251,7 +6251,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -6268,7 +6268,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -6284,7 +6284,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:18:54.875Z"
+      "generatedAt": "2026-12-12T18:24:44.867Z"
     },
     "docs/technical/robot/sheets/ROB-010.svg": {
       "path": "docs/technical/robot/sheets/ROB-010.svg",
@@ -6311,7 +6311,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "sha256": "8ebdc888160e2f782eba3e60d0dc6da7e7c0363a4333a5b83e1a9d6eda1988b2"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -6328,7 +6328,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/robot/sheets.ts",
       "tools": {
@@ -6341,7 +6341,7 @@
         "scale": "1:20",
         "projection": null
       },
-      "generatedAt": "2026-12-12T17:18:54.763Z"
+      "generatedAt": "2026-12-12T18:24:44.771Z"
     },
     "docs/technical/robot/textures/flagFront_arrived.png": {
       "path": "docs/technical/robot/textures/flagFront_arrived.png",
@@ -7239,14 +7239,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/docs-md.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:19:13.290Z"
+      "generatedAt": "2026-12-12T18:25:01.859Z"
     },
     "docs/technical/t4/NAVIGATION.md": {
       "path": "docs/technical/t4/NAVIGATION.md",
@@ -7266,14 +7266,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/docs-md.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:19:13.359Z"
+      "generatedAt": "2026-12-12T18:25:01.910Z"
     },
     "docs/technical/t4/OBSERVATIONS.md": {
       "path": "docs/technical/t4/OBSERVATIONS.md",
@@ -7313,14 +7313,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/docs-md.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:19:13.409Z"
+      "generatedAt": "2026-12-12T18:25:01.959Z"
     },
     "docs/technical/t4/data/navigation.json": {
       "path": "docs/technical/t4/data/navigation.json",
@@ -7376,7 +7376,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/data.ts",
       "tools": {
@@ -7385,7 +7385,7 @@
       },
       "units": "m",
       "axes": "plano: x este, y sur",
-      "generatedAt": "2026-12-12T17:18:58.336Z"
+      "generatedAt": "2026-12-12T18:24:48.557Z"
     },
     "docs/technical/t4/data/scene-ab.inventory.json": {
       "path": "docs/technical/t4/data/scene-ab.inventory.json",
@@ -7515,7 +7515,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/data.ts",
       "tools": {
@@ -7524,7 +7524,7 @@
       },
       "units": "m",
       "axes": "vestíbulo: x este desde el muro oeste, y sur desde el muro norte",
-      "generatedAt": "2026-12-12T17:18:58.411Z"
+      "generatedAt": "2026-12-12T18:24:48.612Z"
     },
     "docs/technical/t4/data/t4.dimensions.json": {
       "path": "docs/technical/t4/data/t4.dimensions.json",
@@ -7564,7 +7564,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/docs-md.ts",
       "tools": {
@@ -7572,7 +7572,7 @@
         "three": "0.187.0"
       },
       "units": "m",
-      "generatedAt": "2026-12-12T17:19:13.241Z"
+      "generatedAt": "2026-12-12T18:25:01.811Z"
     },
     "docs/technical/t4/sheets/T4-001.pdf": {
       "path": "docs/technical/t4/sheets/T4-001.pdf",
@@ -7620,7 +7620,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -7636,7 +7636,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:19:01.730Z"
+      "generatedAt": "2026-12-12T18:24:50.222Z"
     },
     "docs/technical/t4/sheets/T4-001.png": {
       "path": "docs/technical/t4/sheets/T4-001.png",
@@ -7684,7 +7684,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -7700,7 +7700,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:19:01.803Z"
+      "generatedAt": "2026-12-12T18:24:50.270Z"
     },
     "docs/technical/t4/sheets/T4-001.svg": {
       "path": "docs/technical/t4/sheets/T4-001.svg",
@@ -7748,7 +7748,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -7761,7 +7761,7 @@
         "scale": "1:1000",
         "mPerPx": 0.2716
       },
-      "generatedAt": "2026-12-12T17:19:01.668Z"
+      "generatedAt": "2026-12-12T18:24:50.173Z"
     },
     "docs/technical/t4/sheets/T4-002.pdf": {
       "path": "docs/technical/t4/sheets/T4-002.pdf",
@@ -7817,7 +7817,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -7834,7 +7834,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:19:02.545Z"
+      "generatedAt": "2026-12-12T18:24:50.836Z"
     },
     "docs/technical/t4/sheets/T4-002.png": {
       "path": "docs/technical/t4/sheets/T4-002.png",
@@ -7890,7 +7890,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -7907,7 +7907,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:19:02.600Z"
+      "generatedAt": "2026-12-12T18:24:50.887Z"
     },
     "docs/technical/t4/sheets/T4-002.svg": {
       "path": "docs/technical/t4/sheets/T4-002.svg",
@@ -7963,7 +7963,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -7977,7 +7977,7 @@
         "cutHeight": 1.5,
         "hlrRes": 0.05
       },
-      "generatedAt": "2026-12-12T17:19:02.489Z"
+      "generatedAt": "2026-12-12T18:24:50.777Z"
     },
     "docs/technical/t4/sheets/T4-003.pdf": {
       "path": "docs/technical/t4/sheets/T4-003.pdf",
@@ -8029,7 +8029,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -8045,7 +8045,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:19:03.505Z"
+      "generatedAt": "2026-12-12T18:24:52.004Z"
     },
     "docs/technical/t4/sheets/T4-003.png": {
       "path": "docs/technical/t4/sheets/T4-003.png",
@@ -8097,7 +8097,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -8113,7 +8113,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:19:03.560Z"
+      "generatedAt": "2026-12-12T18:24:52.055Z"
     },
     "docs/technical/t4/sheets/T4-003.svg": {
       "path": "docs/technical/t4/sheets/T4-003.svg",
@@ -8165,7 +8165,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -8178,7 +8178,7 @@
         "scale": "1:1000 · 1:500 · 1:200",
         "hlrRes": 0.05
       },
-      "generatedAt": "2026-12-12T17:19:03.452Z"
+      "generatedAt": "2026-12-12T18:24:51.953Z"
     },
     "docs/technical/t4/sheets/T4-004.pdf": {
       "path": "docs/technical/t4/sheets/T4-004.pdf",
@@ -8238,7 +8238,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -8254,7 +8254,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:19:04.249Z"
+      "generatedAt": "2026-12-12T18:24:52.614Z"
     },
     "docs/technical/t4/sheets/T4-004.png": {
       "path": "docs/technical/t4/sheets/T4-004.png",
@@ -8314,7 +8314,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -8330,7 +8330,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:19:04.362Z"
+      "generatedAt": "2026-12-12T18:24:52.664Z"
     },
     "docs/technical/t4/sheets/T4-004.svg": {
       "path": "docs/technical/t4/sheets/T4-004.svg",
@@ -8390,7 +8390,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -8403,7 +8403,7 @@
         "scale": "1:500",
         "cutHeight": 1.5
       },
-      "generatedAt": "2026-12-12T17:19:04.094Z"
+      "generatedAt": "2026-12-12T18:24:52.564Z"
     },
     "docs/technical/t4/sheets/T4-005.pdf": {
       "path": "docs/technical/t4/sheets/T4-005.pdf",
@@ -8459,7 +8459,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -8475,7 +8475,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:19:05.360Z"
+      "generatedAt": "2026-12-12T18:24:53.565Z"
     },
     "docs/technical/t4/sheets/T4-005.png": {
       "path": "docs/technical/t4/sheets/T4-005.png",
@@ -8531,7 +8531,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -8547,7 +8547,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:19:05.413Z"
+      "generatedAt": "2026-12-12T18:24:53.615Z"
     },
     "docs/technical/t4/sheets/T4-005.svg": {
       "path": "docs/technical/t4/sheets/T4-005.svg",
@@ -8603,7 +8603,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -8616,7 +8616,7 @@
         "scale": "1:500 · 1:200",
         "hlrRes": 0.05
       },
-      "generatedAt": "2026-12-12T17:19:05.278Z"
+      "generatedAt": "2026-12-12T18:24:53.515Z"
     },
     "docs/technical/t4/sheets/T4-006.pdf": {
       "path": "docs/technical/t4/sheets/T4-006.pdf",
@@ -8672,7 +8672,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -8696,7 +8696,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:19:06.111Z"
+      "generatedAt": "2026-12-12T18:24:54.269Z"
     },
     "docs/technical/t4/sheets/T4-006.png": {
       "path": "docs/technical/t4/sheets/T4-006.png",
@@ -8752,7 +8752,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -8776,7 +8776,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:19:06.166Z"
+      "generatedAt": "2026-12-12T18:24:54.402Z"
     },
     "docs/technical/t4/sheets/T4-006.svg": {
       "path": "docs/technical/t4/sheets/T4-006.svg",
@@ -8832,7 +8832,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -8853,7 +8853,7 @@
           }
         }
       },
-      "generatedAt": "2026-12-12T17:19:06.054Z"
+      "generatedAt": "2026-12-12T18:24:54.211Z"
     },
     "docs/technical/t4/sheets/T4-007.pdf": {
       "path": "docs/technical/t4/sheets/T4-007.pdf",
@@ -8925,7 +8925,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -8945,7 +8945,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:19:07.534Z"
+      "generatedAt": "2026-12-12T18:24:57.040Z"
     },
     "docs/technical/t4/sheets/T4-007.png": {
       "path": "docs/technical/t4/sheets/T4-007.png",
@@ -9017,7 +9017,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9037,7 +9037,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:19:07.586Z"
+      "generatedAt": "2026-12-12T18:24:57.091Z"
     },
     "docs/technical/t4/sheets/T4-007.svg": {
       "path": "docs/technical/t4/sheets/T4-007.svg",
@@ -9109,7 +9109,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9129,7 +9129,7 @@
       "limitations": [
         "Incrusta imágenes rasterizadas (mapas de ocupación o renders): reproducibilidad visual; las líneas vectoriales son geométricas."
       ],
-      "generatedAt": "2026-12-12T17:19:07.457Z"
+      "generatedAt": "2026-12-12T18:24:56.982Z"
     },
     "docs/technical/t4/sheets/T4-008.pdf": {
       "path": "docs/technical/t4/sheets/T4-008.pdf",
@@ -9205,7 +9205,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9220,7 +9220,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:19:09.723Z"
+      "generatedAt": "2026-12-12T18:24:58.870Z"
     },
     "docs/technical/t4/sheets/T4-008.png": {
       "path": "docs/technical/t4/sheets/T4-008.png",
@@ -9296,7 +9296,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9311,7 +9311,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:19:09.798Z"
+      "generatedAt": "2026-12-12T18:24:58.935Z"
     },
     "docs/technical/t4/sheets/T4-008.svg": {
       "path": "docs/technical/t4/sheets/T4-008.svg",
@@ -9387,7 +9387,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9402,7 +9402,7 @@
       "limitations": [
         "Incrusta imágenes rasterizadas (mapas de ocupación o renders): reproducibilidad visual; las líneas vectoriales son geométricas."
       ],
-      "generatedAt": "2026-12-12T17:19:09.629Z"
+      "generatedAt": "2026-12-12T18:24:58.823Z"
     },
     "docs/technical/t4/sheets/T4-009.pdf": {
       "path": "docs/technical/t4/sheets/T4-009.pdf",
@@ -9482,7 +9482,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9503,7 +9503,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:19:10.743Z"
+      "generatedAt": "2026-12-12T18:24:59.493Z"
     },
     "docs/technical/t4/sheets/T4-009.png": {
       "path": "docs/technical/t4/sheets/T4-009.png",
@@ -9583,7 +9583,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9604,7 +9604,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:19:10.794Z"
+      "generatedAt": "2026-12-12T18:24:59.539Z"
     },
     "docs/technical/t4/sheets/T4-009.svg": {
       "path": "docs/technical/t4/sheets/T4-009.svg",
@@ -9684,7 +9684,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9705,7 +9705,7 @@
       "limitations": [
         "Incrusta imágenes rasterizadas (mapas de ocupación o renders): reproducibilidad visual; las líneas vectoriales son geométricas."
       ],
-      "generatedAt": "2026-12-12T17:19:10.689Z"
+      "generatedAt": "2026-12-12T18:24:59.446Z"
     },
     "docs/technical/t4/sheets/T4-010.pdf": {
       "path": "docs/technical/t4/sheets/T4-010.pdf",
@@ -9761,7 +9761,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9776,7 +9776,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:19:11.242Z"
+      "generatedAt": "2026-12-12T18:24:59.996Z"
     },
     "docs/technical/t4/sheets/T4-010.png": {
       "path": "docs/technical/t4/sheets/T4-010.png",
@@ -9832,7 +9832,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9847,7 +9847,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:19:11.294Z"
+      "generatedAt": "2026-12-12T18:25:00.045Z"
     },
     "docs/technical/t4/sheets/T4-010.svg": {
       "path": "docs/technical/t4/sheets/T4-010.svg",
@@ -9903,7 +9903,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9915,7 +9915,7 @@
       "params": {
         "scale": "1:1000"
       },
-      "generatedAt": "2026-12-12T17:19:11.192Z"
+      "generatedAt": "2026-12-12T18:24:59.949Z"
     },
     "docs/technical/t4/sheets/T4-011.pdf": {
       "path": "docs/technical/t4/sheets/T4-011.pdf",
@@ -9979,7 +9979,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -9995,7 +9995,7 @@
       "limitations": [
         "PDF con fuentes del sistema incrustadas: el binario varía entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:19:12.496Z"
+      "generatedAt": "2026-12-12T18:25:01.131Z"
     },
     "docs/technical/t4/sheets/T4-011.png": {
       "path": "docs/technical/t4/sheets/T4-011.png",
@@ -10059,7 +10059,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -10075,7 +10075,7 @@
       "limitations": [
         "Vista previa; no sustituye al SVG/PDF."
       ],
-      "generatedAt": "2026-12-12T17:19:12.545Z"
+      "generatedAt": "2026-12-12T18:25:01.178Z"
     },
     "docs/technical/t4/sheets/T4-011.svg": {
       "path": "docs/technical/t4/sheets/T4-011.svg",
@@ -10139,7 +10139,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts",
       "tools": {
@@ -10152,18 +10152,18 @@
         "scale": "1:100 · 1:50",
         "hlrRes": 0.01
       },
-      "generatedAt": "2026-12-12T17:19:12.446Z"
+      "generatedAt": "2026-12-12T18:25:01.084Z"
     },
     "docs/technical/validation/COVERAGE.md": {
       "path": "docs/technical/validation/COVERAGE.md",
       "format": "md",
-      "bytes": 61943,
-      "sha256": "91301a1e2e7e469d50f8638b0eaebe6d7ef94a05517b8ce76c2d3e928aa565ce",
+      "bytes": 61940,
+      "sha256": "be3a86c9f6ca037913db4c8acd968aadc8592a6ac81736af464436f3d6568d1c",
       "reproducibility": "geometric",
       "sources": [
         {
           "path": "tools/docs/traceability/inventory.ts",
-          "sha256": "62fac2b40d5f6945365c3bb92c353f86e93002f5e43e6829ff3ac97406d49877"
+          "sha256": "64b6bcae74c17399792547186ea32fbbd805e365d3cced3a877582c12de06b41"
         },
         {
           "path": "tools/docs/traceability/build-coverage.ts",
@@ -10176,14 +10176,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/traceability/build-coverage.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:19:13.780Z"
+      "generatedAt": "2026-12-12T18:25:02.304Z"
     },
     "docs/technical/validation/TPL-000-plantilla.pdf": {
       "path": "docs/technical/validation/TPL-000-plantilla.pdf",
@@ -10203,7 +10203,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/sheet/template.ts",
       "tools": {
@@ -10215,7 +10215,7 @@
       "limitations": [
         "El PDF incrusta fuentes del sistema: el binario puede variar entre equipos; la geometría vectorial no."
       ],
-      "generatedAt": "2026-12-12T17:18:57.159Z"
+      "generatedAt": "2026-12-12T18:24:46.840Z"
     },
     "docs/technical/validation/TPL-000-plantilla.png": {
       "path": "docs/technical/validation/TPL-000-plantilla.png",
@@ -10235,7 +10235,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/sheet/template.ts",
       "tools": {
@@ -10243,7 +10243,7 @@
         "three": "0.187.0"
       },
       "units": "mm",
-      "generatedAt": "2026-12-12T17:18:57.213Z"
+      "generatedAt": "2026-12-12T18:24:46.886Z"
     },
     "docs/technical/validation/TPL-000-plantilla.svg": {
       "path": "docs/technical/validation/TPL-000-plantilla.svg",
@@ -10263,7 +10263,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/sheet/template.ts",
       "tools": {
@@ -10271,7 +10271,7 @@
         "three": "0.187.0"
       },
       "units": "mm",
-      "generatedAt": "2026-12-12T17:18:57.100Z"
+      "generatedAt": "2026-12-12T18:24:46.794Z"
     },
     "docs/technical/validation/TPL-000-scale-check.json": {
       "path": "docs/technical/validation/TPL-000-scale-check.json",
@@ -10291,7 +10291,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/sheet/template.ts",
       "tools": {
@@ -10300,57 +10300,69 @@
         "sips": "macOS sips"
       },
       "units": "mm",
-      "generatedAt": "2026-12-12T17:18:57.630Z"
+      "generatedAt": "2026-12-12T18:24:47.928Z"
     },
     "docs/technical/validation/architecture-regression.json": {
       "path": "docs/technical/validation/architecture-regression.json",
       "format": "json",
-      "bytes": 4489,
-      "sha256": "535dd273d748850ebabf854769baa68af7eaadb5b6872080987aa041bca29a76",
+      "bytes": 13201,
+      "sha256": "6553bf6cb02b85e2b0acf919a8e40f98eb82c86651b10f7afb19b68ed0a7b053",
       "reproducibility": "geometric",
       "sources": [
         {
           "path": "tools/docs/validation/tests/architecture-diagrams.regression.ts",
-          "sha256": "5feaa858155d2e8fb86871bce7781b208008de31050c099961086c12beb04568"
+          "sha256": "09509c4ff1f2b7f380d1d81d3572dd0d5d8c0e9f5ba258e3f8026754bbf4834e"
         },
         {
           "path": "tools/docs/diagrams/verify-architecture.ts",
-          "sha256": "a8deaa13d14d6d07d9d087578ee0fbb083e3cf2fa16846d355628637be313808"
+          "sha256": "437d86e70c17738ea6e5d98dd94db5d1c7f6a3c98bb755ef6cf92a9ea6039e70"
         },
         {
           "path": "tools/docs/diagrams/explore-mission.ts",
-          "sha256": "d88a703258fef29fbdb07e8c1d76e8fea4cd8d719b16b0302f2cb3e5329a2f53"
+          "sha256": "52692e4789598e2fb83ac2356f2f027af442f189a6f09df46656cc77da249e27"
+        },
+        {
+          "path": "tools/docs/lib/before.ts",
+          "sha256": "759a3dc5395172bf5a03c55d69c2e79123070b9785bc1cd913059a12c45df05d"
         },
         {
           "path": "docs/ARCHITECTURE.md",
-          "sha256": "95c30d404321f615aad3414162d25f1ccc1380c3c45f5477f8e081ad9d95588f"
+          "sha256": "1b5be5b7825ba43309e9046b5b307d13f32c2beaa9a067232f0e3476ef79e7f0"
+        },
+        {
+          "path": "tools/docs/diagrams/verify-architecture.ts",
+          "ref": "8b4ef35"
+        },
+        {
+          "path": "tools/docs/diagrams/explore-mission.ts",
+          "ref": "8b4ef35"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/architecture-diagrams.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:21:15.726Z"
+      "generatedAt": "2026-12-12T18:31:54.291Z"
     },
     "docs/technical/validation/architecture-verification.json": {
       "path": "docs/technical/validation/architecture-verification.json",
       "format": "json",
-      "bytes": 61557,
-      "sha256": "1aaad152213807da24164d354255faaeb7438caa1a3e9bf30aa374401c734854",
+      "bytes": 125996,
+      "sha256": "bd129ea2ee83e24839675caae05320a738c0cce92fbec1624e6d845449b78941",
       "reproducibility": "geometric",
       "sources": [
         {
           "path": "docs/ARCHITECTURE.md",
-          "sha256": "95c30d404321f615aad3414162d25f1ccc1380c3c45f5477f8e081ad9d95588f"
+          "sha256": "1b5be5b7825ba43309e9046b5b307d13f32c2beaa9a067232f0e3476ef79e7f0"
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-01-general.mmd",
-          "sha256": "6bf5151ceffb5baaf8b4a5d6c1299612652d90576024c23ba96298f799cc7933"
+          "sha256": "c8cf4426de7a35e4a764ae5ef422029e4bfe08f23f6cf104eb0f421358ed95cc"
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-02-layers.mmd",
@@ -10358,19 +10370,19 @@
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-03-information-flow.mmd",
-          "sha256": "5909dd18b25bfbc52eba50f7435f60d83b2c2b067e6f852659a761cc00d6a674"
+          "sha256": "012b956e305a34c14c433c0efa1fbe796356b5707bfa15aef9837b2ed6854944"
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-04-windows.mmd",
-          "sha256": "4927606ca5d57447602da057711cea970d368b75a71de25284a63546de26ad9f"
+          "sha256": "c4deff18b5b31801bff749448daaa1e40148a02e58290b0385f75c6cd1ad6fe6"
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-05-robot-fsm.mmd",
-          "sha256": "8711d27a3bde0e61bad37bc760e8ab606c53582bf56585ed6813c88c7065f6b0"
+          "sha256": "b5446a2bea5dae01b785e7acd6d4a9413b23fcb44931a214b66099efd425dcca"
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-06-panel-fsm.mmd",
-          "sha256": "785d21b0fd19cf9e27b26d8e83072d83a720bab702f435b1653123aea6d3293e"
+          "sha256": "5093806cd3d1e56b3a39b918a125fc7f1796b0ba601503849520de86a8916407"
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-07-navigation.mmd",
@@ -10378,11 +10390,11 @@
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-08-kinematics-following.mmd",
-          "sha256": "53a6471a36a9f5a2c739d4b4929e5ad79e7d502f8162a7d067d1dcc5bf3a0c86"
+          "sha256": "a77e7b97594b844b618883e57b29660b4500d66b8bf329e7ecbc931dad7b5998"
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-09-session-lifecycle.mmd",
-          "sha256": "603e1dc07e7c9edf1018048e900dde491ddf34b94de95833340d9bfaf236f8cd"
+          "sha256": "652654669901594968715b968eb33778f7d7b0c10c89febec6eb927b95466d11"
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-10-events-export.mmd",
@@ -10394,19 +10406,19 @@
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-12-c10-replay.mmd",
-          "sha256": "5130a0c3f0f1f7317b133ffc3034fd0df552bcf1d9c1f6459249367ead6ff911"
+          "sha256": "1bacd1689a1f9eaeeee8f6c0b4624d2081f8c8c2d175a019d676b1c990322b02"
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-13-cases.mmd",
-          "sha256": "14a120b7d524535fe6abdd3d7f6cf34869bc4b7ff468cffe0afef28fc743c0c1"
+          "sha256": "6f987902176079cc209dbd3996355c4894f9e34c3ca3abdbe659fc2f7eaeec33"
         },
         {
           "path": "tools/docs/diagrams/verify-architecture.ts",
-          "sha256": "a8deaa13d14d6d07d9d087578ee0fbb083e3cf2fa16846d355628637be313808"
+          "sha256": "437d86e70c17738ea6e5d98dd94db5d1c7f6a3c98bb755ef6cf92a9ea6039e70"
         },
         {
           "path": "tools/docs/diagrams/explore-mission.ts",
-          "sha256": "d88a703258fef29fbdb07e8c1d76e8fea4cd8d719b16b0302f2cb3e5329a2f53"
+          "sha256": "52692e4789598e2fb83ac2356f2f027af442f189a6f09df46656cc77da249e27"
         },
         {
           "path": "docs/TRACEABILITY.md",
@@ -10415,14 +10427,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/verify-architecture.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:19:20.588Z"
+      "generatedAt": "2026-12-12T18:25:11.446Z"
     },
     "docs/technical/validation/audit-verification.json": {
       "path": "docs/technical/validation/audit-verification.json",
@@ -10458,7 +10470,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/audit/verify-audit.ts",
       "tools": {
@@ -10466,18 +10478,18 @@
         "three": "0.187.0"
       },
       "units": "m",
-      "generatedAt": "2026-12-12T17:18:42.471Z"
+      "generatedAt": "2026-12-12T18:24:33.664Z"
     },
     "docs/technical/validation/coverage.csv": {
       "path": "docs/technical/validation/coverage.csv",
       "format": "csv",
-      "bytes": 39715,
-      "sha256": "11797d1249def9eb7368fbd42a4ae654dca39c9c995f4ac7a665fa91d9ffc049",
+      "bytes": 39712,
+      "sha256": "b5d9f55fc78d47f630bbc469eee45cd8ff71737e179b60e850e7b2775ea3ef4d",
       "reproducibility": "geometric",
       "sources": [
         {
           "path": "tools/docs/traceability/inventory.ts",
-          "sha256": "62fac2b40d5f6945365c3bb92c353f86e93002f5e43e6829ff3ac97406d49877"
+          "sha256": "64b6bcae74c17399792547186ea32fbbd805e365d3cced3a877582c12de06b41"
         },
         {
           "path": "tools/docs/traceability/build-coverage.ts",
@@ -10490,25 +10502,25 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/traceability/build-coverage.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:19:13.727Z"
+      "generatedAt": "2026-12-12T18:25:02.259Z"
     },
     "docs/technical/validation/coverage.json": {
       "path": "docs/technical/validation/coverage.json",
       "format": "json",
-      "bytes": 71453,
-      "sha256": "23189a51d57bdd2d36778e997bc7ee567325f69d34bb96f6e403e7afaf1f5f75",
+      "bytes": 71450,
+      "sha256": "f65a736fc8a3f5ae6dbfadb1309c9a2287abbbaed6a34af180ac7e4914471158",
       "reproducibility": "geometric",
       "sources": [
         {
           "path": "tools/docs/traceability/inventory.ts",
-          "sha256": "62fac2b40d5f6945365c3bb92c353f86e93002f5e43e6829ff3ac97406d49877"
+          "sha256": "64b6bcae74c17399792547186ea32fbbd805e365d3cced3a877582c12de06b41"
         },
         {
           "path": "tools/docs/traceability/build-coverage.ts",
@@ -10521,20 +10533,20 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/traceability/build-coverage.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:19:13.674Z"
+      "generatedAt": "2026-12-12T18:25:02.213Z"
     },
     "docs/technical/validation/determinism.json": {
       "path": "docs/technical/validation/determinism.json",
       "format": "json",
       "bytes": 15292,
-      "sha256": "59953ef9c4b65930aa4dfb5879713b15b60e8b8d95146b7a7302daa5fbeaaa0c",
+      "sha256": "946186298324a8b0bc5df658f701e78f8a236d231eaba6fbecdaa00d6f386231",
       "reproducibility": "documentary",
       "sources": [
         {
@@ -10544,14 +10556,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/determinism.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:21:16.170Z"
+      "generatedAt": "2026-12-12T18:31:55.625Z"
     },
     "docs/technical/validation/floorplan-previews.json": {
       "path": "docs/technical/validation/floorplan-previews.json",
@@ -10624,7 +10636,7 @@
         },
         {
           "path": "tools/docs/validation/glb.ts",
-          "sha256": "9e3f640cd4be876743b20894cd240d0d676fa972fe6fa9c544089cbb85c8b944"
+          "sha256": "07f637227bb96b2b02143712e8d4ee3808d518f0ebb71b8633c5eec86eb52f4a"
         },
         {
           "path": "tools/docs/validation/tests/gltf-validation.regression.ts",
@@ -10633,7 +10645,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/gltf-validation.regression.ts",
       "tools": {
@@ -10641,7 +10653,7 @@
         "three": "0.187.0",
         "gltf-validator": "2.0.0-dev.3.10"
       },
-      "generatedAt": "2026-12-12T17:12:45.376Z"
+      "generatedAt": "2026-12-12T18:15:33.533Z"
     },
     "docs/technical/validation/hlr-chain-regression.json": {
       "path": "docs/technical/validation/hlr-chain-regression.json",
@@ -10661,20 +10673,20 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/hlr-chain.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:12:45.527Z"
+      "generatedAt": "2026-12-12T18:15:33.705Z"
     },
     "docs/technical/validation/references.json": {
       "path": "docs/technical/validation/references.json",
       "format": "json",
       "bytes": 171,
-      "sha256": "307e3182c3805d291014e7a3cd7ecc252d248bbfc5e4b5d0732d40790b430055",
+      "sha256": "7411a9d87ef6df4382479ae12cf93cec197599094d64f7873a946ddb23e0b16e",
       "reproducibility": "geometric",
       "sources": [
         {
@@ -10688,14 +10700,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/references.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:21:16.026Z"
+      "generatedAt": "2026-12-12T18:32:45.928Z"
     },
     "docs/technical/validation/robot/VAL-ROB-001.pdf": {
       "path": "docs/technical/validation/robot/VAL-ROB-001.pdf",
@@ -10710,7 +10722,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "ref": "8b4ef35"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -10758,7 +10770,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "ref": "8b4ef35"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -10806,7 +10818,7 @@
         },
         {
           "path": "tools/docs/robot/sheets.ts",
-          "sha256": "ad22f32d05b9116b501b142696064b797946889eede5dedf7582e55ed3bf3d71"
+          "ref": "8b4ef35"
         },
         {
           "path": "tools/docs/lib/hlr.ts",
@@ -10994,7 +11006,7 @@
         },
         {
           "path": "tools/docs/validation/glb.ts",
-          "sha256": "9e3f640cd4be876743b20894cd240d0d676fa972fe6fa9c544089cbb85c8b944"
+          "sha256": "07f637227bb96b2b02143712e8d4ee3808d518f0ebb71b8633c5eec86eb52f4a"
         },
         {
           "path": "docs/technical/robot/data/companero.geometry.json",
@@ -11011,7 +11023,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/robot-compare.ts",
       "tools": {
@@ -11019,7 +11031,7 @@
         "three": "0.187.0",
         "gltf-validator": "2.0.0-dev.3.10"
       },
-      "generatedAt": "2026-12-12T17:05:30.563Z"
+      "generatedAt": "2026-12-12T18:15:33.232Z"
     },
     "docs/technical/validation/robot/pdf-scale-regression.json": {
       "path": "docs/technical/validation/robot/pdf-scale-regression.json",
@@ -11043,14 +11055,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/pdf-scale.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:12:50.268Z"
+      "generatedAt": "2026-12-12T18:15:37.877Z"
     },
     "docs/technical/validation/robot/pdf-scale.json": {
       "path": "docs/technical/validation/robot/pdf-scale.json",
@@ -11389,11 +11401,11 @@
         },
         {
           "path": "tools/docs/validation/t4-compare.ts",
-          "sha256": "44909522b430aed88c5aea3a0d7c3c5e72cec2de1636a2e369d69cc79996bc5c"
+          "sha256": "23e88c64e494a53efa51928009088de66536165cd1d0b66ece7cbf71a2697496"
         },
         {
           "path": "tools/docs/validation/glb.ts",
-          "sha256": "9e3f640cd4be876743b20894cd240d0d676fa972fe6fa9c544089cbb85c8b944"
+          "sha256": "07f637227bb96b2b02143712e8d4ee3808d518f0ebb71b8633c5eec86eb52f4a"
         },
         {
           "path": "tools/docs/validation/tests/t4-blender.regression.ts",
@@ -11402,14 +11414,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/t4-blender.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:13:44.960Z"
+      "generatedAt": "2026-12-12T18:15:42.486Z"
     },
     "docs/technical/validation/t4/blender_ab_top_mask.png": {
       "path": "docs/technical/validation/t4/blender_ab_top_mask.png",
@@ -11547,8 +11559,8 @@
     "docs/technical/validation/t4/comparison.json": {
       "path": "docs/technical/validation/t4/comparison.json",
       "format": "json",
-      "bytes": 30740,
-      "sha256": "65702c30ef906423e26887622e2d445e0288d5385cc8f11ab5724a695318d900",
+      "bytes": 36789,
+      "sha256": "8904e2d3f4a7ad9637d3407f083015c7a53ede8059bdf527c154583f614857eb",
       "reproducibility": "visual",
       "sources": [
         {
@@ -11601,16 +11613,16 @@
         },
         {
           "path": "tools/docs/validation/t4-compare.ts",
-          "sha256": "44909522b430aed88c5aea3a0d7c3c5e72cec2de1636a2e369d69cc79996bc5c"
+          "sha256": "23e88c64e494a53efa51928009088de66536165cd1d0b66ece7cbf71a2697496"
         },
         {
           "path": "tools/docs/validation/glb.ts",
-          "sha256": "9e3f640cd4be876743b20894cd240d0d676fa972fe6fa9c544089cbb85c8b944"
+          "sha256": "07f637227bb96b2b02143712e8d4ee3808d518f0ebb71b8633c5eec86eb52f4a"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/t4-compare.ts",
       "tools": {
@@ -11618,7 +11630,7 @@
         "three": "0.187.0",
         "gltf-validator": "2.0.0-dev.3.10"
       },
-      "generatedAt": "2026-12-12T17:22:03.153Z"
+      "generatedAt": "2026-12-12T18:15:31.577Z"
     },
     "docs/technical/validation/t4/grid_passenger_ab.png": {
       "path": "docs/technical/validation/t4/grid_passenger_ab.png",
@@ -11670,7 +11682,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts T4-008",
       "tools": {
@@ -11685,7 +11697,7 @@
         "blocked": 92692,
         "inflation": 0.4268
       },
-      "generatedAt": "2026-12-12T17:19:08.174Z"
+      "generatedAt": "2026-12-12T18:24:57.836Z"
     },
     "docs/technical/validation/t4/grid_passenger_facturacion.png": {
       "path": "docs/technical/validation/t4/grid_passenger_facturacion.png",
@@ -11737,7 +11749,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts T4-008",
       "tools": {
@@ -11752,7 +11764,7 @@
         "blocked": 92926,
         "inflation": 0.4268
       },
-      "generatedAt": "2026-12-12T17:19:08.507Z"
+      "generatedAt": "2026-12-12T18:24:58.106Z"
     },
     "docs/technical/validation/t4/grid_robot_ab.png": {
       "path": "docs/technical/validation/t4/grid_robot_ab.png",
@@ -11804,7 +11816,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts T4-008",
       "tools": {
@@ -11819,7 +11831,7 @@
         "blocked": 94308,
         "inflation": 0.6018
       },
-      "generatedAt": "2026-12-12T17:19:07.683Z"
+      "generatedAt": "2026-12-12T18:24:57.185Z"
     },
     "docs/technical/validation/t4/grid_robot_facturacion.png": {
       "path": "docs/technical/validation/t4/grid_robot_facturacion.png",
@@ -11871,7 +11883,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/sheets.ts T4-008",
       "tools": {
@@ -11886,13 +11898,13 @@
         "blocked": 94644,
         "inflation": 0.6018
       },
-      "generatedAt": "2026-12-12T17:19:07.951Z"
+      "generatedAt": "2026-12-12T18:24:57.530Z"
     },
     "docs/technical/validation/t4/integrity-regression.json": {
       "path": "docs/technical/validation/t4/integrity-regression.json",
       "format": "json",
-      "bytes": 6325,
-      "sha256": "3d884c24955216b16088e2ddcf2c39a16714eadc76418bd50448e1de2df6aa12",
+      "bytes": 15590,
+      "sha256": "27f3da5280f75eb3544baa14becaa257f9ab1d58c413084921ddff8c5035f434",
       "reproducibility": "visual",
       "sources": [
         {
@@ -11913,27 +11925,35 @@
         },
         {
           "path": "tools/docs/validation/t4-compare.ts",
-          "sha256": "44909522b430aed88c5aea3a0d7c3c5e72cec2de1636a2e369d69cc79996bc5c"
+          "sha256": "23e88c64e494a53efa51928009088de66536165cd1d0b66ece7cbf71a2697496"
         },
         {
           "path": "tools/docs/validation/glb.ts",
-          "sha256": "9e3f640cd4be876743b20894cd240d0d676fa972fe6fa9c544089cbb85c8b944"
+          "sha256": "07f637227bb96b2b02143712e8d4ee3808d518f0ebb71b8633c5eec86eb52f4a"
         },
         {
           "path": "tools/docs/validation/tests/t4-integrity.regression.ts",
-          "sha256": "b72db74320ccedcd9d975ada22653b24ec2c7735df218a5052d1330044391839"
+          "sha256": "649bdd10b9011514fbd06f3a3f8dd111bca4b5e6913ce676786feee0e4e6d369"
+        },
+        {
+          "path": "tools/docs/lib/before.ts",
+          "sha256": "759a3dc5395172bf5a03c55d69c2e79123070b9785bc1cd913059a12c45df05d"
+        },
+        {
+          "path": "tools/docs/validation/t4-compare.ts",
+          "ref": "8b4ef35"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c1c5c6e6fc508ccf262ec5f9ac0f7146381c7bf3",
+      "toolsCommit": "8b4ef35b22089bd6a4c3c55edfd9412c6193ff38",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/t4-integrity.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T17:13:11.592Z"
+      "generatedAt": "2026-12-12T18:16:34.751Z"
     },
     "docs/technical/validation/t4/pdf-scale.json": {
       "path": "docs/technical/validation/t4/pdf-scale.json",

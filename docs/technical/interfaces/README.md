@@ -94,7 +94,7 @@ El script es `tools/docs/apps/captures.ts` y la procedencia de cada imagen está
   - En **facturación**, la tarea va acompañada de una **tarjeta de embarque simulada**: compañía, vuelo, destino, salida, asiento y código del participante. No indica mostradores; eso lo da el panel de salidas.
   - En **C09**, la instrucción sale del guion y una ficha aparte dice «Mostrador A».
 - **Mientras está abierta:**
-  - el resto de la interfaz queda inerte y no se puede andar (`PassengerApp.tsx:79-81`);
+  - el resto de la interfaz queda inerte (`PassengerApp.tsx:389`, `:433`, `:441-442`): las teclas no actúan (`:373`) y no se puede andar (`:79-81`);
   - el tabulador no sale de la tarjeta y Escape no la cierra.
 - **Al pulsar «Empezar».** Se registra `participant.task_accepted` y empieza el tiempo en tarea. Después queda una franja «Tarea: …». Al cerrar el intento aparece «Tarea finalizada · Espera las indicaciones de la persona que modera la sesión.»
 
@@ -117,7 +117,9 @@ El script es `tools/docs/apps/captures.ts` y la procedencia de cada imagen está
 **Relación con la experimentación:**
 - **R12** (honestidad sobre la voz y la IA, junto con los avisos de «voz simulada» de las vistas del operador y del investigador);
 - ética de la sesión;
-- se ve en todas las capturas usadas en la memoria.
+- aparece en la vista del pasajero, en el modo de inspección y en la página de propuestas de robot; la vista del investigador no la muestra.
+
+*Corregido en D6:* la versión anterior afirmaba algo sobre las capturas de la memoria que no se había comprobado.
 
 **Evidencia:** visible arriba en [A/B](captures/ui_taskcard_ab.jpg), en [C09](captures/ui_passenger_c09_confirm.jpg) y en [inspección](captures/ui_inspect_st29.jpg).
 
@@ -160,7 +162,9 @@ El script es `tools/docs/apps/captures.ts` y la procedencia de cada imagen está
 - **Tabla de estado del intento:**
   - estado, tiempo en tarea, último destino, errores y ayudas;
   - robot (estado, velocidad, distancia restante, pantalla);
-  - condiciones, control (C09 o «prueba automática»), atajos;
+  - condiciones;
+  - control: «guionizado por pantalla» o «Mago de Oz (C09)…», con « · prueba automática» añadido si la sesión procede de una prueba automática (`ResearcherApp.tsx:164`);
+  - atajos;
   - distancias robot–pasajero y pasajero–zona objetivo.
 - **Botones:**
   - «Marcar ayuda», «Marcar abandono» y «Reiniciar intento», que generan eventos `moderator.*`;

@@ -2,7 +2,7 @@ flowchart LR
   subgraph IMP["IMPLEMENTADO en el simulador · commit 7976663"]
     direction TB
     MIS["Misión · MissionSim<br/>estados idle · interact · guide · paused<br/>arrived · waiting_passenger · blocked"]
-    KIN["Cinemática · RobotController<br/>1,0 m/s · 0,5 m/s² (frenado 1,0) · π/2 rad/s<br/>llegada a 0,2 m · paso fijo de 50 ms"]
+    KIN["Cinemática · RobotController<br/>1,0 m/s · 0,5 m/s² (llegada a 0,5; tope de frenado 1,0) · π/2 rad/s<br/>llegada a 0,2 m · paso fijo de 50 ms"]
     NAV["Navegación · rejilla A* de 0,25 m<br/>huella r 0,275 m + holgura 0,15 m"]
     ORA["Percepción por oráculo<br/>distancias exactas entre centros del plano<br/>alcance del panel 4 m<br/>seguimiento adaptativo opcional 6 m / 3 m"]
     HRI["Interfaz HRI<br/>panel HTML (lo que se pulsa)<br/>pantallas 3D frontal y trasera (informativas)"]

@@ -8,9 +8,15 @@
 //   robot FSM      from `robot.state_changed` {from, to} (+ the reset, which changes the state without an event);
 //   panel screen   from `robot.screen_changed` {screen} (+ the reset back to `welcome`, also without an event);
 //   attempt        from `participant.task_accepted`, `system.attempt_closed` {outcome} and `moderator.attempt_reset`.
-// Each edge keeps the MissionSim methods that produced it and the other event types of the same action. The architecture
-// verifier compares these observed edges with the state diagrams: a diagram edge never observed, or an observed edge
-// missing from the diagram, is a failure. Usage (report only): node --no-warnings tools/docs/diagrams/explore-mission.ts
+// Each edge keeps, PER PUBLIC METHOD that produced it (the action: a panel button, a moderator or operator command, or
+// `step` for the transitions the engine makes by itself), the events emitted by the SAME code path in the same instant
+// (D6: the innermost MissionSim function on the call stack when the event was pushed, e.g. updateFollowing for
+// robot.follow_lost; until D5 every event of the whole action batch was attributed, up to 900 steps), and the qualifiers
+// of the transition (kind of the C09 response, outcome of the attempt). `acceptTask` is an observed action like the others
+// (until D5 the not_started → open edge was added unconditionally). The architecture verifier compares these observed
+// edges with the state diagrams: a diagram edge never observed, an observed edge missing from the diagram, or a label
+// naming a method, event or qualifier that did not produce that edge, is a failure.
+// Usage (report only): node --no-warnings tools/docs/diagrams/explore-mission.ts [--api]
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { abs } from '../lib/env.ts';
@@ -23,7 +29,9 @@ import { kioskModel, runKioskAction } from '../../../src/apps/shared/kioskModel.
 import type { Vec2 } from '../../../src/sim/world/geometry.ts';
 import { loadCheckin, loadPlan, loadScenarios, loadWizardScript } from '../lib/sources.ts';
 
-export interface ObservedEdge { from: string; to: string; methods: string[]; events: string[]; outcomes?: string[]; configs: string[]; count: number }
+/** what one public method produced on one edge: same-path events, qualifiers (C09 response kind, attempt outcome), configs */
+export interface MethodObs { events: string[]; qualifiers: string[]; configs: string[]; count: number }
+export interface ObservedEdge { from: string; to: string; methods: string[]; byMethod: Record<string, MethodObs>; outcomes?: string[]; configs: string[]; count: number }
 export interface ExploreConfig { id: string; scenario: 'ab' | 'facturacion'; following: 'fixed' | 'adaptive'; collisions: 'off' | 'on'; wizard?: boolean }
 export type ExploreMode = 'ui' | 'api';
 export interface Exploration {
@@ -49,13 +57,27 @@ export function exploreMission(mode: ExploreMode = 'ui', seed = 20261212, episod
   const robot = new Map<string, ObservedEdge>(), kiosk = new Map<string, ObservedEdge>(), attempt = new Map<string, ObservedEdge>();
   const eventTypes = new Set<string>(), actionsUsed: Record<string, number> = {};
   let actions = 0, wall = 0, real = 0;
-  const add = (m: Map<string, ObservedEdge>, from: string, to: string, method: string, events: string[], config: string, outcome?: string) => {
-    const k = `${from}->${to}`, e = m.get(k) ?? { from, to, methods: [], events: [], configs: [], count: 0 };
+  const add = (m: Map<string, ObservedEdge>, from: string, to: string, method: string, events: string[], config: string, qualifiers: string[] = [], outcome?: string) => {
+    const k = `${from}->${to}`, e = m.get(k) ?? { from, to, methods: [], byMethod: {}, configs: [], count: 0 };
     if (!e.methods.includes(method)) e.methods.push(method);
-    for (const t of events) if (!e.events.includes(t)) e.events.push(t);
+    const o = (e.byMethod[method] ??= { events: [], qualifiers: [], configs: [], count: 0 });
+    for (const t of events) if (!o.events.includes(t)) o.events.push(t);
+    for (const q of qualifiers) if (!o.qualifiers.includes(q)) o.qualifiers.push(q);
+    if (!o.configs.includes(config)) o.configs.push(config);
     if (!e.configs.includes(config)) e.configs.push(config);
     if (outcome) { e.outcomes ??= []; if (!e.outcomes.includes(outcome)) e.outcomes.push(outcome); }
-    e.count++; m.set(k, e);
+    o.count++; e.count++; m.set(k, e);
+  };
+  // D6 · code path of each event: the innermost function of mission.ts / session.ts on the stack when it was pushed, other
+  // than the shared helpers that only log (setRobotState, setKiosk, endBlock, close)
+  const HELPERS = new Set(['push', 'setRobotState', 'setKiosk', 'endBlock', 'close']);
+  Error.stackTraceLimit = 40;
+  const originOf = (stack: string): string => {
+    for (const line of stack.split('\n').slice(1)) {
+      const f = /at (?:\w+\.)?(\w+) \(.*\/src\/(?:sim\/mission\/mission|apps\/shared\/session)\.ts:/.exec(line);
+      if (f && !HELPERS.has(f[1]!)) return f[1]!;
+    }
+    return 'desconocido';
   };
 
   for (const cfg of CONFIGS) {
@@ -148,45 +170,51 @@ export function exploreMission(mode: ExploreMode = 'ui', seed = 20261212, episod
         ['wizard:debrief', 'wizardDebrief', () => 0.5, () => wizard('debrief')],
       );
     }
-    for (let ep = 0; ep < (cfg.wizard ? episodes * 3 : episodes); ep++) {
-      if (ep > 0) sim.resetAttempt();
-      sim.acceptTask(taskId); eventTypes.add('participant.task_accepted');
-      place(1.2, 2.5);
-      for (let k = 0; k < actionsPerEpisode; k++) {
-        const weights = acts.map((a) => a[2]()), total = weights.reduce((s, w) => s + w, 0);
-        let r = rnd() * total, i = 0; while (r >= weights[i]!) { r -= weights[i]!; i++; }
-        const [name, method, , run] = acts[i]!;
-        const before = sim.snapshot(), n0 = sim.events().length;
-        run(); actions++; actionsUsed[name] = (actionsUsed[name] ?? 0) + 1;
-        const batch = sim.events().slice(n0), types = batch.map((e) => e.type);
-        for (const t of types) eventTypes.add(t);
-        let screen: string = before.kiosk, status: string = before.attempt.status;
-        const m = name === 'moderator:reset' ? 'resetAttempt' : name === 'panel' ? lastPanel : method || 'step';
-        for (const e of batch) {
-          if (e.type === 'robot.state_changed') add(robot, String(e.data['from']), String(e.data['to']), m, types.filter((t) => t !== e.type), cfg.id);
-          if (e.type === 'robot.screen_changed') { add(kiosk, screen, String(e.data['screen']), m, types.filter((t) => t !== e.type), cfg.id); screen = String(e.data['screen']); }
-          if (e.type === 'participant.task_accepted') { add(attempt, status, 'open', 'acceptTask', [e.type], cfg.id); status = 'open'; }
-          if (e.type === 'system.attempt_closed') { add(attempt, status, 'closed', m === 'resetAttempt' ? 'abandon' : m, types, cfg.id, String(e.data['outcome'])); status = 'closed'; }
-          if (e.type === 'moderator.attempt_reset') { add(attempt, status, 'not_started', 'resetAttempt', [e.type], cfg.id); status = 'not_started'; }
-        }
-        if (name === 'moderator:reset' && batch.some((e) => e.type === 'moderator.attempt_reset')) {
-          // the reset puts the robot in `idle` and the panel on `welcome` by assignment: no state_changed / screen_changed
-          if (before.robot.state !== 'idle') add(robot, before.robot.state, 'idle', 'resetAttempt', ['moderator.attempt_reset'], cfg.id);
-          if (screen !== 'welcome') add(kiosk, screen, 'welcome', 'resetAttempt', ['moderator.attempt_reset'], cfg.id);
-        }
+    // the task card: «Empezar» exists only while the attempt has not started ('ui'); the API accepts the call at any time
+    acts.push(['taskCard:Empezar', 'acceptTask', () => (sim.attempt().status === 'not_started' ? 20 : mode === 'api' ? 0.5 : 0), () => sim.acceptTask(taskId)]);
+    const origin = new Map<number, string>();
+    sim.log.subscribe((e) => origin.set(e.seq, originOf(new Error().stack ?? '')));
+    const doAct = ([name, method, , run]: Act) => {
+      const before = sim.snapshot(), n0 = sim.events().length;
+      run(); actions++; actionsUsed[name] = (actionsUsed[name] ?? 0) + 1;
+      const batch = sim.events().slice(n0);
+      for (const e of batch) eventTypes.add(e.type);
+      let screen: string = before.kiosk, status: string = before.attempt.status;
+      const m = name === 'panel' ? lastPanel : method || 'step';
+      // events of the same code path and instant as the transition event (the transition event itself excluded)
+      const same = (t: { seq: number; t_elapsed: number }) => batch.filter((x) => x.seq !== t.seq && x.t_elapsed === t.t_elapsed && origin.get(x.seq) === origin.get(t.seq));
+      const kindOf = (t: { seq: number; t_elapsed: number }) => same(t).filter((x) => x.type === 'operator.response_selected').map((x) => String(x.data['kind']));
+      for (const e of batch) {
+        if (e.type === 'robot.state_changed') add(robot, String(e.data['from']), String(e.data['to']), m, same(e).map((x) => x.type), cfg.id, kindOf(e));
+        if (e.type === 'robot.screen_changed') { add(kiosk, screen, String(e.data['screen']), m, same(e).map((x) => x.type), cfg.id, kindOf(e)); screen = String(e.data['screen']); }
+        if (e.type === 'participant.task_accepted') { add(attempt, status, 'open', m, [e.type, ...same(e).map((x) => x.type)], cfg.id); status = 'open'; }
+        if (e.type === 'system.attempt_closed') { const out = String(e.data['outcome']); add(attempt, status, 'closed', m, [e.type, ...same(e).map((x) => x.type)], cfg.id, [out], out); status = 'closed'; }
+        if (e.type === 'moderator.attempt_reset') { add(attempt, status, 'not_started', m, [e.type, ...same(e).map((x) => x.type)], cfg.id); status = 'not_started'; }
       }
+      const reset = batch.find((e) => e.type === 'moderator.attempt_reset');
+      if (reset) {
+        // the reset puts the robot in `idle` and the panel on `welcome` by assignment: no state_changed / screen_changed
+        if (before.robot.state !== 'idle') add(robot, before.robot.state, 'idle', m, ['moderator.attempt_reset'], cfg.id);
+        if (screen !== 'welcome') add(kiosk, screen, 'welcome', m, ['moderator.attempt_reset'], cfg.id);
+      }
+    };
+    const pickAct = () => { const weights = acts.map((a) => a[2]()), total = weights.reduce((s, w) => s + w, 0); let r = rnd() * total, i = 0; while (r >= weights[i]!) { r -= weights[i]!; i++; } return acts[i]!; };
+    for (let ep = 0; ep < (cfg.wizard ? episodes * 3 : episodes); ep++) {
+      if (ep > 0) doAct(['moderator:reset', 'resetAttempt', () => 1, () => moderator('reset')]);
+      place(1.2, 2.5);
+      doAct(acts.find((a) => a[0] === 'taskCard:Empezar')!);
+      for (let k = 0; k < actionsPerEpisode; k++) doAct(pickAct());
     }
   }
-  const sorted = (m: Map<string, ObservedEdge>) => [...m.values()].map((e) => ({ ...e, methods: e.methods.sort(), events: e.events.sort(), configs: e.configs.sort(), ...(e.outcomes ? { outcomes: e.outcomes.sort() } : {}) })).sort((a, b) => `${a.from}->${a.to}`.localeCompare(`${b.from}->${b.to}`));
-  // the first acceptTask of each configuration happens outside an action batch: record its edge as well
-  add(attempt, 'not_started', 'open', 'acceptTask', ['participant.task_accepted'], 'all');
+  const sortObs = (o: MethodObs): MethodObs => ({ events: [...o.events].sort(), qualifiers: [...o.qualifiers].sort(), configs: [...o.configs].sort(), count: o.count });
+  const sorted = (m: Map<string, ObservedEdge>) => [...m.values()].map((e) => ({ ...e, methods: e.methods.sort(), byMethod: Object.fromEntries(Object.keys(e.byMethod).sort().map((k) => [k, sortObs(e.byMethod[k]!)])), configs: e.configs.sort(), ...(e.outcomes ? { outcomes: e.outcomes.sort() } : {}) })).sort((a, b) => `${a.from}->${a.to}`.localeCompare(`${b.from}->${b.to}`));
   return { mode, seed, episodes, actionsPerEpisode, configs: CONFIGS, actions, robot: sorted(robot), kiosk: sorted(kiosk), attempt: sorted(attempt), eventTypes: [...eventTypes].sort(), actionsUsed };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const t0 = performance.now(), x = exploreMission(process.argv.includes('--api') ? 'api' : 'ui');
   console.log(`modo ${x.mode}`);
-  const show = (title: string, es: ObservedEdge[]) => { console.log(`\n${title} (${es.length})`); for (const e of es) console.log(`  ${e.from} → ${e.to}  [${e.methods.join(', ')}]  ×${e.count}${e.outcomes ? `  outcomes=${e.outcomes.join('/')}` : ''}  ev=${e.events.filter((t) => !t.startsWith('participant.robot_') && t !== 'robot.screen_changed' && t !== 'robot.state_changed').join(',')}`); };
+  const show = (title: string, es: ObservedEdge[]) => { console.log(`\n${title} (${es.length})`); for (const e of es) { console.log(`  ${e.from} → ${e.to}  ×${e.count}`); for (const [m, o] of Object.entries(e.byMethod)) console.log(`      ${m}${o.qualifiers.length ? ` {${o.qualifiers.join(', ')}}` : ''} ×${o.count}  ev=${o.events.filter((t) => t !== 'robot.screen_changed' && t !== 'robot.state_changed').join(',') || '—'}  [${o.configs.length} conf.]`); } };
   show('Robot', x.robot); show('Panel', x.kiosk); show('Intento', x.attempt);
   const all = (readFileSync(abs('src/sim/mission/mission.ts'), 'utf8') + readFileSync(abs('src/apps/shared/session.ts'), 'utf8')).match(/'(participant|robot|moderator|operator|system)\.[a-z_]+'/g) ?? [];
   console.log('tipos de evento no observados:', [...new Set(all.map((t) => t.slice(1, -1)))].filter((t) => !x.eventTypes.includes(t)).join(', ') || '—');

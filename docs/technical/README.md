@@ -11,7 +11,7 @@ Documentación de ingeniería de **Airport HRI Lab**: planos, modelos 3D, render
 | A | Estructura, auditoría verificada, estándar de láminas, manifiesto, matriz de cobertura | entregada |
 | B | Robot: láminas ROB-001 a ROB-010, GLB, `.blend`, renders WebGL y Cycles, robot provisional, evolución y validación | entregada; láminas regeneradas en C por una corrección del motor de líneas ocultas |
 | C | Terminal T4: láminas T4-001 a T4-011, mapas de ocupación y rutas A* (A/B y facturación), comparación con las mediciones propias, GLB, `.blend` (release privada), renders y validación | entregada para revisión |
-| D | Validación de identificadores T4 cerrada; arquitectura v1.0 con 13 diagramas comprobados contra el código; documentación de las 8 interfaces HTML con capturas de la versión final (cobertura 94/94); coherencia de `ROBOT_SPECIFICATION.md` §5, TRACEABILITY, ROADMAP y DATA_DICTIONARY | entregada para revisión |
+| D | Validación de identificadores T4 cerrada; arquitectura v1.0 con 13 diagramas comprobados contra el código; documentación de las 8 interfaces HTML con capturas de la versión final (cobertura 94/94); coherencia de `ROBOT_SPECIFICATION.md` §5, TRACEABILITY, ROADMAP y DATA_DICTIONARY. **D6:** corrección de los 28 hallazgos de una revisión independiente, con regresiones antes/después | entregada para revisión |
 | E | README bilingüe, identidad visual, `CITATION.cff` | pendiente |
 | F | `npm run docs:build`, verificación y cierre | pendiente |
 

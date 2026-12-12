@@ -1,5 +1,5 @@
 {
-  "note": "Regresión negativa del verificador de arquitectura: cada caso introduce un único error en una copia de los diagramas (o del documento) y exige salida 1 con la comprobación esperada; el control sin cambios exige salida 0. M-1 (copia incrustada distinta) acompaña a toda alteración de un diagrama.",
+  "note": "Regresión negativa del verificador de arquitectura: cada caso introduce un único error en una copia de los diagramas (o del documento, con los diagramas incrustados) y exige salida 1 y exactamente las comprobaciones esperadas; el control sin cambios exige salida 0. Los casos D6 se ejecutan además con el verificador de 8b4ef35 (final de D5) sobre los diagramas de esa versión con el mismo defecto: «before.passed» registra que el defecto pasaba.",
   "cases": [
     {
       "id": "control",
@@ -7,7 +7,15 @@
       "expected": [],
       "exit": 0,
       "failed": [],
-      "ok": true
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts en 8b4ef35",
+        "diagrams": "los de 8b4ef35 con el mismo defecto",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
     },
     {
       "id": "fsm-invented-edge",
@@ -17,7 +25,6 @@
       ],
       "exit": 1,
       "failed": [
-        "M-1",
         "R-2"
       ],
       "ok": true
@@ -26,12 +33,13 @@
       "id": "fsm-missing-edge",
       "what": "ARQ-05: falta blocked → paused",
       "expected": [
-        "R-2"
+        "R-2",
+        "R-6"
       ],
       "exit": 1,
       "failed": [
-        "M-1",
-        "R-2"
+        "R-2",
+        "R-6"
       ],
       "ok": true
     },
@@ -43,7 +51,6 @@
       ],
       "exit": 1,
       "failed": [
-        "M-1",
         "R-1"
       ],
       "ok": true
@@ -52,12 +59,13 @@
       "id": "fsm-wrong-method",
       "what": "ARQ-05: arrived → guide atribuida a resumeRobot()",
       "expected": [
-        "R-3"
+        "R-3",
+        "R-6"
       ],
       "exit": 1,
       "failed": [
-        "M-1",
-        "R-3"
+        "R-3",
+        "R-6"
       ],
       "ok": true
     },
@@ -69,8 +77,7 @@
       ],
       "exit": 1,
       "failed": [
-        "K-2",
-        "M-1"
+        "K-2"
       ],
       "ok": true
     },
@@ -82,8 +89,7 @@
       ],
       "exit": 1,
       "failed": [
-        "A-2",
-        "M-1"
+        "A-2"
       ],
       "ok": true
     },
@@ -97,7 +103,6 @@
       "exit": 1,
       "failed": [
         "K-3",
-        "M-1",
         "N-1"
       ],
       "ok": true
@@ -107,13 +112,14 @@
       "what": "ARQ-04: «hello» cambiado por «ping»",
       "expected": [
         "N-2",
-        "P-1"
+        "P-1",
+        "P-5"
       ],
       "exit": 1,
       "failed": [
-        "M-1",
         "N-2",
-        "P-1"
+        "P-1",
+        "P-5"
       ],
       "ok": true
     },
@@ -126,7 +132,6 @@
       ],
       "exit": 1,
       "failed": [
-        "M-1",
         "N-3",
         "P-3"
       ],
@@ -140,7 +145,6 @@
       ],
       "exit": 1,
       "failed": [
-        "M-1",
         "N-4"
       ],
       "ok": true
@@ -153,7 +157,6 @@
       ],
       "exit": 1,
       "failed": [
-        "M-1",
         "N-5"
       ],
       "ok": true
@@ -166,8 +169,7 @@
       ],
       "exit": 1,
       "failed": [
-        "F-1",
-        "M-1"
+        "F-1"
       ],
       "ok": true
     },
@@ -179,8 +181,7 @@
       ],
       "exit": 1,
       "failed": [
-        "L-1",
-        "M-1"
+        "L-1"
       ],
       "ok": true
     },
@@ -192,21 +193,19 @@
       ],
       "exit": 1,
       "failed": [
-        "C-1",
-        "M-1"
+        "C-1"
       ],
       "ok": true
     },
     {
       "id": "wrong-version-claim",
-      "what": "ARQ-13: C04 «solo 7976663» hacia ?view=researcher, que ya existe en 8a91a40",
+      "what": "ARQ-13: C04 «no en 8a91a40» hacia ?view=researcher, que ya existe en 8a91a40",
       "expected": [
         "C-2"
       ],
       "exit": 1,
       "failed": [
-        "C-2",
-        "M-1"
+        "C-2"
       ],
       "ok": true
     },
@@ -221,7 +220,349 @@
         "M-3"
       ],
       "ok": true
+    },
+    {
+      "id": "event-other-path-arrival",
+      "finding": "H25",
+      "what": "ARQ-05: guide → arrived etiquetada con system.attempt_closed (lo emite updateZones, no la llegada)",
+      "expected": [
+        "R-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "R-3"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts en 8b4ef35",
+        "diagrams": "los de 8b4ef35 con el mismo defecto",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "event-other-path-unblock",
+      "finding": "H25",
+      "what": "ARQ-05: blocked → guide etiquetada con robot.follow_lost (lo emite updateFollowing)",
+      "expected": [
+        "R-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "R-3"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts en 8b4ef35",
+        "diagrams": "los de 8b4ef35 con el mismo defecto",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "swapped-c09-qualifiers",
+      "finding": "H25",
+      "what": "ARQ-06: route y screen_choice intercambiados en las respuestas C09 desde welcome",
+      "expected": [
+        "K-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "K-3"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts en 8b4ef35",
+        "diagrams": "los de 8b4ef35 con el mismo defecto",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "swapped-outcomes",
+      "finding": "H25",
+      "what": "ARQ-09: desenlaces intercambiados entre el cierre automático y el abandono",
+      "expected": [
+        "A-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "A-3"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts en 8b4ef35",
+        "diagrams": "los de 8b4ef35 con el mismo defecto",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "automatic-not-marked",
+      "finding": "H25",
+      "what": "ARQ-05: guide → blocked (la hace step()) sin la marca «automática»",
+      "expected": [
+        "R-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "R-3"
+      ],
+      "ok": true,
+      "before": {
+        "applicable": false,
+        "note": "requisito nuevo de D6: no existía en la versión anterior"
+      }
+    },
+    {
+      "id": "api-only-rows-missing",
+      "finding": "H27",
+      "what": "ARQ-OBS-1 sin las dos transiciones de C09 (openDestinations() sin botón)",
+      "expected": [
+        "X-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "X-1"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts en 8b4ef35",
+        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "api-only-wrong-row",
+      "finding": "H27",
+      "what": "ARQ-OBS-1: el método de una transición escrito en la fila de otra",
+      "expected": [
+        "X-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "X-1"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts en 8b4ef35",
+        "diagrams": "los de 8b4ef35 con el mismo defecto",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "bare-name-missing",
+      "finding": "H28",
+      "what": "ARQ-01: componente PatrolPanel (sin paréntesis) que no existe",
+      "expected": [
+        "N-7"
+      ],
+      "exit": 1,
+      "failed": [
+        "N-7"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts en 8b4ef35",
+        "diagrams": "los de 8b4ef35 con el mismo defecto",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "glob-path-no-match",
+      "finding": "H28",
+      "what": "ARQ-03: «src/data/*.json», que no corresponde a ningún archivo (los JSON están en subcarpetas)",
+      "expected": [
+        "N-6"
+      ],
+      "exit": 1,
+      "failed": [
+        "N-6"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts en 8b4ef35",
+        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "wrong-block",
+      "finding": "H04",
+      "what": "ARQ-13: la inspección (C01) atribuida al bloque 9",
+      "expected": [
+        "C-2"
+      ],
+      "exit": 1,
+      "failed": [
+        "C-2"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts en 8b4ef35",
+        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "solo-7976663",
+      "finding": "H04",
+      "what": "ARQ-13: vuelve la afirmación «solo 7976663» para C09",
+      "expected": [
+        "C-3",
+        "C-4"
+      ],
+      "exit": 1,
+      "failed": [
+        "C-3",
+        "C-4"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts en 8b4ef35",
+        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "old-deceleration",
+      "finding": "H01",
+      "what": "ARQ-08: «frena a 1,0 m/s²» en lugar del perfil de llegada de 0,5 m/s²",
+      "expected": [
+        "F-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "F-1"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts en 8b4ef35",
+        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "old-web-lock",
+      "finding": "H06",
+      "what": "ARQ-04: «8 intentos de 250 ms» (son 9 intentos, 8 reintentos)",
+      "expected": [
+        "F-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "F-1"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts en 8b4ef35",
+        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "old-replay-schema",
+      "finding": "H07",
+      "what": "ARQ-12: la reproducción «exige session@0.1 o @0.2» (solo exige el prefijo)",
+      "expected": [
+        "F-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "F-1"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts en 8b4ef35",
+        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "operator-receives-export",
+      "finding": "H08",
+      "what": "ARQ-03: «export» y «bye» llegan a un nodo «ResearcherApp · OperatorApp» (el operador no atiende «export»)",
+      "expected": [
+        "P-5"
+      ],
+      "exit": 1,
+      "failed": [
+        "P-5"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts en 8b4ef35",
+        "diagrams": "los de 8b4ef35, que ya contenían el defecto",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
     }
   ],
+  "explorer": {
+    "finding": "H26",
+    "before": {
+      "tool": "explore-mission.ts en 8b4ef35",
+      "line": "not_started → open  [acceptTask]  ×1  ev=participant.task_accepted",
+      "note": "arista añadida sin observarla: «×1» con independencia de lo ejecutado"
+    },
+    "now": {
+      "methods": {
+        "acceptTask": {
+          "events": [
+            "participant.task_accepted"
+          ],
+          "qualifiers": [],
+          "configs": [
+            "ab · C09 Mago de Oz",
+            "ab · adaptativo · colisiones off",
+            "ab · adaptativo · colisiones on",
+            "ab · guiado fijo · colisiones off",
+            "ab · guiado fijo · colisiones on",
+            "facturación · adaptativo · colisiones on"
+          ],
+          "count": 1492
+        }
+      },
+      "count": 1492
+    },
+    "ok": true
+  },
   "result": "REGRESIÓN OK"
 }

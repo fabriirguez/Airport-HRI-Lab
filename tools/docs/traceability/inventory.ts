@@ -79,7 +79,7 @@ export function sceneItems(): InventoryItem[] {
     i('UI.disclaimer', 'Franja «Prototipo académico · escenario hipotético…»', 'Prototipo académico', 'ambos', 'interfaz-html', 'src/apps/passenger/PassengerApp.tsx'),
     i('UI.controls', 'Ayuda de controles, «Observar al robot», atajos de una tecla', 'controls-help', 'ambos', 'interfaz-html', 'src/apps/passenger/PassengerApp.tsx'),
     i('UI.researcher', 'Vista del investigador (isométrica, mapa 2D, estado, eventos, exportación)', 'export function ResearcherApp', 'ambos', 'interfaz-html', 'src/apps/researcher/ResearcherApp.tsx'),
-    i('UI.operator', 'Vista del operador C09 (Mago de Oz)', 'export function OperatorApp', 'ambos', 'interfaz-html', 'src/apps/operator/OperatorApp.tsx'),
+    i('UI.operator', 'Vista del operador C09 (Mago de Oz)', 'export function OperatorApp', 'ab', 'interfaz-html', 'src/apps/operator/OperatorApp.tsx'), // D6: C09 only runs on the A/B mission (wizardConfigProblem)
     i('UI.replay', 'Reproductor de sesiones', 'export function ReplayApp', 'ambos', 'interfaz-html', 'src/apps/replay/ReplayApp.tsx'),
     i('UI.inspect', 'Modo de inspección del catálogo de estados', 'export function InspectApp', 'ambos', 'interfaz-html', 'src/apps/inspect/InspectApp.tsx'),
   ];

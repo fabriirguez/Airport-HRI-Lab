@@ -303,9 +303,11 @@ if (run('ROB-008')) {
   c += text(22, 22, 'ARQUITECTURA FUNCIONAL EN CAPAS · implementado / no modelado / documentado / propuestas', { size: 3, weight: 700 });
   c += text(22, 26 + H + 6, 'Flechas continuas: flujo de datos o control dentro del simulador. Flechas discontinuas: relación con lo no modelado, el referente real o una propuesta.', { size: 2.3 });
   await writeSheet(meta('ROB-008', 'Compañero · arquitectura funcional', 'Compañero · functional architecture', 8, {
+    // D6: revision B — the only content change is the deceleration of the kinematics box (independent review of phase D)
+    revision: 'B',
     scale: 'sin escala', projection: null, units: 'mm',
     sourceGeometry: ['docs/technical/diagrams/robot-functional-architecture.mmd'],
-    notes: ['IMPLEMENTADO: lo que existe en el código de 7976663 (fuentes en robot/CAPABILITIES.md). NO MODELADO: no existe en el prototipo y no se representa como existente.', 'DOCUMENTADO: hechos del robot de Incheon con fuente en SOURCE_REGISTER.md; sus sensores, dimensiones y tracción no están publicados (ROBOT_SPECIFICATION.md §2).', 'PROPUESTAS FUTURAS: líneas de trabajo posibles, sin especificación ni compromiso; no son características del prototipo.'],
+    notes: ['Rev. B (2026-12-12, D6): corregida la deceleración de la cinemática. Al llegar, el robot frena a 0,5 m/s² (perfil √(2·a·d)); 1,0 m/s² es solo el tope de reducción de velocidad (pausa, espera o giro cerrado). La rev. A decía «frenado 1,0».', 'IMPLEMENTADO: lo que existe en el código de 7976663 (fuentes en robot/CAPABILITIES.md). NO MODELADO: no existe en el prototipo y no se representa como existente.', 'DOCUMENTADO: hechos del robot de Incheon con fuente en SOURCE_REGISTER.md; sus sensores, dimensiones y tracción no están publicados (ROBOT_SPECIFICATION.md §2).', 'PROPUESTAS FUTURAS: líneas de trabajo posibles, sin especificación ni compromiso; no son características del prototipo.'],
   }), c, ['docs/technical/diagrams/robot-functional-architecture.mmd', 'ROBOT_SPECIFICATION.md']);
 }
 

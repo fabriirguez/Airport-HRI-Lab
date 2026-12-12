@@ -38,7 +38,7 @@ flowchart LR
 | Parámetro | Valor | Significado en el código | Fuente |
 |---|---|---|---|
 | `cruiseSpeed` | 1,0 m/s | velocidad de crucero sobre la polilínea de la ruta | `src/sim/robot/robotController.ts` L10 (D-005) |
-| `accel` | 0,5 m/s² | aceleración; el frenado usa el doble (1,0 m/s²) | ídem |
+| `accel` | 0,5 m/s² | aceleración y frenado de llegada (perfil `√(2 · accel · d)`, 0,5 m/s²). La velocidad no baja más de 1,0 m/s² (`2 × accel`), un tope que se alcanza al detenerse con «Detener», al esperar al pasajero o en un giro cerrado. *Corregido en D6: antes decía «el frenado usa el doble (1,0 m/s²)»* | ídem |
 | `turnRate` | π/2 rad/s | giro máximo; al llegar gira en el sitio hacia el destino | ídem (D-018) |
 | `arriveTolerance` | 0,2 m | distancia al punto de parada que cuenta como llegada | ídem |
 | Paso de simulación | 50 ms fijos | `DT = 0.05` | `src/apps/passenger/PassengerApp.tsx` L23 |

@@ -94,4 +94,6 @@ node --no-warnings tools/docs/audit/floorplan-previews.ts                       
 node --no-warnings tools/docs/validation/references.ts                               # enlaces, anclas y líneas #Lnn de todo el Markdown
 ```
 
+D6: las regresiones `t4-integrity` y `architecture-diagrams` ejecutan además cada caso nuevo con la herramienta tal como estaba al final de D5 (`8b4ef35`). Para ello extraen ese árbol con `git archive` en `tools/docs/.cache/before-8b4ef35/` (`tools/docs/lib/before.ts`) y registran si el defecto pasaba antes.
+
 Los comandos de las fases E y F se añadirán a este documento y a `tools/docs/README.md` cuando existan. La orden única `npm run docs:build` llega en la fase F. Los pasos de Blender se documentan aparte porque necesitan la aplicación instalada.

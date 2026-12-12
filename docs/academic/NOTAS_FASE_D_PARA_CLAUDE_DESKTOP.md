@@ -1,6 +1,9 @@
 # Notas de la fase D para Claude Desktop: discrepancias que pueden afectar a la memoria
 
-**Fecha:** 12 de diciembre de 2026.
+**Fecha:** 12 de diciembre de 2026. **Revisada en D6** el mismo día, tras una revisión independiente de la fase D. Se corrigieron tres puntos de esta nota:
+- la deceleración (§2);
+- la cronología de las vistas (§1);
+- el doble sentido de «vertical» (§2 y §6).
 
 **Quién y para qué.** Lo ha preparado Claude Code durante la fase D de la documentación de ingeniería. Complementa a [RESUMEN_PARA_CLAUDE_DESKTOP.md](RESUMEN_PARA_CLAUDE_DESKTOP.md) (cierre del bloque 10) y no lo sustituye.
 
@@ -19,7 +22,7 @@
 
 Se comprueba con `git show 8a91a40:src/main.tsx` y con [ARCHITECTURE.md §14](../ARCHITECTURE.md#14-correspondencia-de-los-casos-c01c10).
 
-- **Si la memoria muestra** el modo de inspección (C01), la vista del operador (C09) o el reproductor (C10), esas capturas solo pueden ser de `7976663`.
+- **Si la memoria muestra** el modo de inspección (C01), la vista del operador (C09) o el reproductor (C10), esas capturas **no pueden ser de `8a91a40`**. Esas vistas se añadieron en los bloques 8, 9 y 10 (`c3346df`, `58df637`, `16f146e`) y están en la versión final `7976663`. *Antes decía «solo pueden ser de `7976663`», lo que no era exacto: existen desde esos bloques, anteriores a la versión final.*
 - **Si la memoria describe el robot** junto a capturas de `8a91a40`, el robot que aparece es el provisional, no «Compañero».
 - **Facturación.** La nota [T4-OBS-3](../technical/t4/T4-OBS-3_NOTA.md) sigue vigente para cualquier captura de facturación: es de `7976663` y los rótulos elevados de bloque no tienen texto.
 
@@ -36,10 +39,10 @@ Si la memoria toma valores de la especificación inicial, estos no coinciden con
 |---|---|
 | envolvente de 0,55 × 1,40 × 0,55 m | robot B: 480 × 450 × 1950 mm (ancho × fondo × alto) |
 | velocidad configurable entre 0,5 y 1,5 m/s | 1,0 m/s, sin control para cambiarla |
-| aceleración y deceleración de 0,5 m/s² | acelera a 0,5 m/s² y frena a 1,0 m/s² |
+| aceleración y deceleración de 0,5 m/s² | **es correcto para la llegada**: el robot frena a 0,5 m/s². El valor de 1,0 m/s² es solo un tope, que se alcanza al detenerse con «Detener», al esperar al pasajero o en un giro cerrado. *Esta fila decía antes «frena a 1,0 m/s²», lo que era incorrecto* |
 | huella de 0,35 m | radio de 0,275 m + 0,15 m de holgura |
 | distancia social de 1,2 m | no está implementada |
-| pantalla vertical | pantalla frontal apaisada de 280 × 200 mm a 1,03 m; lo que se pulsa es el panel HTML |
+| pantalla vertical, **en el sentido de formato retrato** (más alta que ancha) | pantalla frontal **apaisada** (más ancha que alta), de 280 × 200 mm, a 1,03 m; lo que se pulsa es el panel HTML. *Si la memoria dice «vertical» en el sentido de «sin inclinar», eso sí es correcto: ver §6* |
 | estados approach, patrol, return, error | estados idle, interact, guide, paused, arrived, waiting_passenger, blocked |
 | modo patrulla | no está implementado |
 | idiomas ES y EN | la interfaz solo está en español |
@@ -75,7 +78,7 @@ La percepción del robot es un oráculo de distancias exactas en el plano. La li
 
 Si la memoria describe el arco de llegada «delante» del robot o el panel frontal «inclinado», los defectos medidos están en [docs/technical/robot/OBSERVATIONS.md](../technical/robot/OBSERVATIONS.md):
 - el arco queda **detrás** del robot (OBS-2);
-- el panel es **vertical** (OBS-3);
+- el panel está **vertical en el sentido de sin inclinar**, con rotación 0, aunque el comentario del código dice «slightly tilted» (OBS-3). Su formato es apaisado (§2);
 - hay un hueco de 24 a 33 mm entre el mástil y la carcasa (OBS-1).
 
 ## 7. Pendiente de Work (no aplicado)

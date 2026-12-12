@@ -231,8 +231,8 @@
       "path": "docs/technical/robot/sheets/ROB-008.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "adfdd3ed38f91702",
-      "after": "adfdd3ed38f91702",
+      "before": "f3fd7e694ca59545",
+      "after": "f3fd7e694ca59545",
       "identical": true
     },
     {
@@ -383,8 +383,8 @@
       "path": "docs/technical/validation/COVERAGE.md",
       "generator": "tools/docs/traceability/build-coverage.ts",
       "regenerated": true,
-      "before": "91301a1e2e7e469d",
-      "after": "91301a1e2e7e469d",
+      "before": "be3a86c9f6ca0379",
+      "after": "be3a86c9f6ca0379",
       "identical": true
     },
     {
@@ -399,16 +399,16 @@
       "path": "docs/technical/validation/architecture-regression.json",
       "generator": "tools/docs/validation/tests/architecture-diagrams.regression.ts",
       "regenerated": true,
-      "before": "535dd273d748850e",
-      "after": "535dd273d748850e",
+      "before": "6553bf6cb02b85e2",
+      "after": "6553bf6cb02b85e2",
       "identical": true
     },
     {
       "path": "docs/technical/validation/architecture-verification.json",
       "generator": "tools/docs/diagrams/verify-architecture.ts",
       "regenerated": true,
-      "before": "1aaad152213807da",
-      "after": "1aaad152213807da",
+      "before": "bd129ea2ee83e248",
+      "after": "bd129ea2ee83e248",
       "identical": true
     },
     {
@@ -423,16 +423,16 @@
       "path": "docs/technical/validation/coverage.csv",
       "generator": "tools/docs/traceability/build-coverage.ts",
       "regenerated": true,
-      "before": "11797d1249def9eb",
-      "after": "11797d1249def9eb",
+      "before": "b5d9f55fc78d47f6",
+      "after": "b5d9f55fc78d47f6",
       "identical": true
     },
     {
       "path": "docs/technical/validation/coverage.json",
       "generator": "tools/docs/traceability/build-coverage.ts",
       "regenerated": true,
-      "before": "23189a51d57bdd2d",
-      "after": "23189a51d57bdd2d",
+      "before": "f65a736fc8a3f5ae",
+      "after": "f65a736fc8a3f5ae",
       "identical": true
     },
     {
@@ -455,8 +455,8 @@
       "path": "docs/technical/validation/references.json",
       "generator": "tools/docs/validation/references.ts",
       "regenerated": true,
-      "before": "307e3182c3805d29",
-      "after": "307e3182c3805d29",
+      "before": "7411a9d87ef6df43",
+      "after": "7411a9d87ef6df43",
       "identical": true
     },
     {

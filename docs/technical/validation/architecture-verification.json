@@ -41,25 +41,56 @@
   ],
   "apiOnlyTransitions": [
     {
+      "edge": "idle->interact",
+      "method": "openDestinations",
+      "configs": [
+        "ab · C09 Mago de Oz"
+      ]
+    },
+    {
       "edge": "choose->guiding",
-      "methods": [
-        "resumeRobot"
+      "method": "resumeRobot",
+      "configs": [
+        "ab · C09 Mago de Oz",
+        "ab · adaptativo · colisiones off",
+        "ab · adaptativo · colisiones on",
+        "ab · guiado fijo · colisiones off",
+        "ab · guiado fijo · colisiones on",
+        "facturación · adaptativo · colisiones on"
       ]
     },
     {
       "edge": "confirm->guiding",
-      "methods": [
-        "resumeRobot"
+      "method": "resumeRobot",
+      "configs": [
+        "ab · adaptativo · colisiones off",
+        "ab · adaptativo · colisiones on",
+        "ab · guiado fijo · colisiones off",
+        "ab · guiado fijo · colisiones on",
+        "facturación · adaptativo · colisiones on"
+      ]
+    },
+    {
+      "edge": "welcome->choose",
+      "method": "openDestinations",
+      "configs": [
+        "ab · C09 Mago de Oz"
       ]
     }
   ],
+  "deceleration": {
+    "arrivalMedian": 0.512,
+    "arrivalMax": 0.617,
+    "pausedRate": 1,
+    "samples": 37
+  },
   "exploration": {
     "ui": {
       "mode": "ui",
       "seed": 20261212,
       "episodes": 150,
       "actionsPerEpisode": 45,
-      "actions": 54000,
+      "actions": 56394,
       "configs": [
         "ab · guiado fijo · colisiones off",
         "ab · adaptativo · colisiones off",
@@ -72,341 +103,1105 @@
       "robot": [
         {
           "edge": "arrived->guide",
-          "methods": [
-            "requestGuide"
-          ],
-          "count": 155
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 185
+            }
+          },
+          "count": 185
         },
         {
           "edge": "arrived->idle",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 36
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 220
+            }
+          },
+          "count": 220
         },
         {
           "edge": "blocked->guide",
-          "methods": [
-            "step"
-          ],
-          "count": 29
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.unblocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 39
+            }
+          },
+          "count": 39
         },
         {
           "edge": "blocked->idle",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 1
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 4
+            }
+          },
+          "count": 4
         },
         {
           "edge": "blocked->paused",
-          "methods": [
-            "stopRobot"
-          ],
-          "count": 38
+          "byMethod": {
+            "stopRobot": {
+              "events": [
+                "participant.robot_stop_requested",
+                "robot.screen_changed",
+                "robot.unblocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 46
+            }
+          },
+          "count": 46
         },
         {
           "edge": "guide->arrived",
-          "methods": [
-            "step"
-          ],
-          "count": 365
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.arrived",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 405
+            }
+          },
+          "count": 405
         },
         {
           "edge": "guide->blocked",
-          "methods": [
-            "step"
-          ],
-          "count": 72
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.blocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 89
+            }
+          },
+          "count": 89
         },
         {
           "edge": "guide->idle",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 37
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 151
+            }
+          },
+          "count": 151
         },
         {
           "edge": "guide->paused",
-          "methods": [
-            "stopRobot"
-          ],
-          "count": 1118
+          "byMethod": {
+            "stopRobot": {
+              "events": [
+                "participant.robot_stop_requested",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 1335
+            }
+          },
+          "count": 1335
         },
         {
           "edge": "guide->waiting_passenger",
-          "methods": [
-            "step"
-          ],
-          "count": 76
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.follow_lost",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 70
+            }
+          },
+          "count": 70
         },
         {
           "edge": "idle->interact",
-          "methods": [
-            "openDestinations",
-            "wizardRespond"
-          ],
-          "count": 1098
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 891
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.screen_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect",
+                "route",
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 448
+            }
+          },
+          "count": 1339
         },
         {
           "edge": "interact->guide",
-          "methods": [
-            "requestGuide"
-          ],
-          "count": 725
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.presentation_unconfirmed",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 840
+            }
+          },
+          "count": 840
         },
         {
           "edge": "interact->idle",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 164
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 499
+            }
+          },
+          "count": 499
         },
         {
           "edge": "paused->guide",
-          "methods": [
-            "requestGuide",
-            "resumeRobot"
-          ],
-          "count": 795
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 344
+            },
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 605
+            }
+          },
+          "count": 949
         },
         {
           "edge": "paused->idle",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 71
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 426
+            }
+          },
+          "count": 426
         },
         {
           "edge": "waiting_passenger->guide",
-          "methods": [
-            "requestGuide",
-            "resumeRobot"
-          ],
-          "count": 42
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 17
+            },
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.follow_resumed",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 20
+            }
+          },
+          "count": 37
         },
         {
           "edge": "waiting_passenger->idle",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 8
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 33
+            }
+          },
+          "count": 33
         }
       ],
       "kiosk": [
         {
           "edge": "arrived->choose",
-          "methods": [
-            "openDestinations"
-          ],
-          "count": 291
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 323
+            }
+          },
+          "count": 323
         },
         {
           "edge": "arrived->welcome",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 16
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 82
+            }
+          },
+          "count": 82
         },
         {
           "edge": "choose->confirm",
-          "methods": [
-            "selectDestination",
-            "wizardRespond"
-          ],
-          "count": 2473
+          "byMethod": {
+            "selectDestination": {
+              "events": [
+                "participant.destination_selected",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 2895
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "route"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 28
+            }
+          },
+          "count": 2923
         },
         {
           "edge": "choose->welcome",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 88
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 330
+            }
+          },
+          "count": 330
         },
         {
           "edge": "choose->wizard_reply",
-          "methods": [
-            "wizardRespond"
-          ],
-          "count": 23
-        },
-        {
-          "edge": "confirm->choose",
-          "methods": [
-            "openDestinations",
-            "wizardRespond"
-          ],
-          "count": 1211
-        },
-        {
-          "edge": "confirm->guiding",
-          "methods": [
-            "requestGuide"
-          ],
-          "count": 1179
-        },
-        {
-          "edge": "confirm->welcome",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 95
-        },
-        {
-          "edge": "confirm->wizard_reply",
-          "methods": [
-            "wizardRespond"
-          ],
-          "count": 85
-        },
-        {
-          "edge": "follow_wait->choose",
-          "methods": [
-            "openDestinations"
-          ],
-          "count": 37
-        },
-        {
-          "edge": "follow_wait->guiding",
-          "methods": [
-            "resumeRobot"
-          ],
-          "count": 22
-        },
-        {
-          "edge": "follow_wait->welcome",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 6
-        },
-        {
-          "edge": "guiding->arrived",
-          "methods": [
-            "step"
-          ],
-          "count": 365
-        },
-        {
-          "edge": "guiding->follow_wait",
-          "methods": [
-            "step"
-          ],
-          "count": 76
-        },
-        {
-          "edge": "guiding->paused",
-          "methods": [
-            "stopRobot"
-          ],
-          "count": 1156
-        },
-        {
-          "edge": "guiding->welcome",
-          "methods": [
-            "resetAttempt"
-          ],
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 38
+            }
+          },
           "count": 38
         },
         {
+          "edge": "confirm->choose",
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 1402
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 7
+            }
+          },
+          "count": 1409
+        },
+        {
+          "edge": "confirm->guiding",
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.presentation_unconfirmed",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 1386
+            }
+          },
+          "count": 1386
+        },
+        {
+          "edge": "confirm->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 381
+            }
+          },
+          "count": 381
+        },
+        {
+          "edge": "confirm->wizard_reply",
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 96
+            }
+          },
+          "count": 96
+        },
+        {
+          "edge": "follow_wait->choose",
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 30
+            }
+          },
+          "count": 30
+        },
+        {
+          "edge": "follow_wait->guiding",
+          "byMethod": {
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.follow_resumed",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 20
+            }
+          },
+          "count": 20
+        },
+        {
+          "edge": "follow_wait->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 20
+            }
+          },
+          "count": 20
+        },
+        {
+          "edge": "guiding->arrived",
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.arrived",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 405
+            }
+          },
+          "count": 405
+        },
+        {
+          "edge": "guiding->follow_wait",
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.follow_lost",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 70
+            }
+          },
+          "count": 70
+        },
+        {
+          "edge": "guiding->paused",
+          "byMethod": {
+            "stopRobot": {
+              "events": [
+                "participant.robot_stop_requested",
+                "robot.state_changed",
+                "robot.unblocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 1381
+            }
+          },
+          "count": 1381
+        },
+        {
+          "edge": "guiding->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 155
+            }
+          },
+          "count": 155
+        },
+        {
           "edge": "paused->choose",
-          "methods": [
-            "openDestinations"
-          ],
-          "count": 487
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 589
+            }
+          },
+          "count": 589
         },
         {
           "edge": "paused->guiding",
-          "methods": [
-            "resumeRobot"
-          ],
-          "count": 516
+          "byMethod": {
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 605
+            }
+          },
+          "count": 605
         },
         {
           "edge": "paused->welcome",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 32
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 185
+            }
+          },
+          "count": 185
         },
         {
           "edge": "welcome->choose",
-          "methods": [
-            "openDestinations",
-            "wizardRespond"
-          ],
-          "count": 725
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 891
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.state_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 23
+            }
+          },
+          "count": 914
         },
         {
           "edge": "welcome->confirm",
-          "methods": [
-            "wizardRespond"
-          ],
-          "count": 141
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.state_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "route"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 159
+            }
+          },
+          "count": 159
         },
         {
           "edge": "welcome->wizard_reply",
-          "methods": [
-            "wizardRespond"
-          ],
-          "count": 232
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.state_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 266
+            }
+          },
+          "count": 266
         },
         {
           "edge": "wizard_reply->choose",
-          "methods": [
-            "wizardRespond"
-          ],
-          "count": 22
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 28
+            }
+          },
+          "count": 28
         },
         {
           "edge": "wizard_reply->confirm",
-          "methods": [
-            "wizardRespond"
-          ],
-          "count": 171
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "route"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 192
+            }
+          },
+          "count": 192
         },
         {
           "edge": "wizard_reply->welcome",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 42
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 180
+            }
+          },
+          "count": 180
         }
       ],
       "attempt": [
         {
           "edge": "closed->not_started",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 388
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 1486
+            }
+          },
+          "count": 1486
         },
         {
           "edge": "not_started->not_started",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 92
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 26
+            }
+          },
+          "count": 26
         },
         {
           "edge": "not_started->open",
-          "methods": [
-            "acceptTask"
-          ],
-          "count": 1
+          "byMethod": {
+            "acceptTask": {
+              "events": [
+                "participant.task_accepted"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 1492
+            }
+          },
+          "count": 1492
         },
         {
           "edge": "open->closed",
-          "methods": [
-            "abandon",
-            "step"
-          ],
-          "outcomes": [
-            "abandoned",
-            "success_assisted",
-            "success_independent"
-          ],
-          "count": 662
+          "byMethod": {
+            "abandon": {
+              "events": [
+                "moderator.abandon_marked",
+                "system.attempt_closed"
+              ],
+              "qualifiers": [
+                "abandoned"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 323
+            },
+            "resetAttempt": {
+              "events": [
+                "moderator.abandon_marked",
+                "system.attempt_closed"
+              ],
+              "qualifiers": [
+                "abandoned"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 1086
+            },
+            "step": {
+              "events": [
+                "system.attempt_closed"
+              ],
+              "qualifiers": [
+                "success_assisted",
+                "success_independent"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 79
+            }
+          },
+          "count": 1488
         }
       ]
     },
@@ -415,7 +1210,7 @@
       "seed": 20261212,
       "episodes": 150,
       "actionsPerEpisode": 45,
-      "actions": 54000,
+      "actions": 56394,
       "configs": [
         "ab · guiado fijo · colisiones off",
         "ab · adaptativo · colisiones off",
@@ -428,342 +1223,1145 @@
       "robot": [
         {
           "edge": "arrived->guide",
-          "methods": [
-            "requestGuide"
-          ],
-          "count": 82
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 85
+            }
+          },
+          "count": 85
         },
         {
           "edge": "arrived->idle",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 40
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 315
+            }
+          },
+          "count": 315
         },
         {
           "edge": "blocked->guide",
-          "methods": [
-            "step"
-          ],
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.unblocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 46
+            }
+          },
           "count": 46
         },
         {
+          "edge": "blocked->idle",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 9
+            }
+          },
+          "count": 9
+        },
+        {
           "edge": "blocked->paused",
-          "methods": [
-            "stopRobot"
-          ],
-          "count": 10
+          "byMethod": {
+            "stopRobot": {
+              "events": [
+                "participant.robot_stop_requested",
+                "robot.screen_changed",
+                "robot.unblocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 13
+            }
+          },
+          "count": 13
         },
         {
           "edge": "guide->arrived",
-          "methods": [
-            "step"
-          ],
-          "count": 387
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.arrived",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 402
+            }
+          },
+          "count": 402
         },
         {
           "edge": "guide->blocked",
-          "methods": [
-            "step"
-          ],
-          "count": 59
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.blocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 68
+            }
+          },
+          "count": 68
         },
         {
           "edge": "guide->idle",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 41
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 162
+            }
+          },
+          "count": 162
         },
         {
           "edge": "guide->paused",
-          "methods": [
-            "stopRobot"
-          ],
-          "count": 181
+          "byMethod": {
+            "stopRobot": {
+              "events": [
+                "participant.robot_stop_requested",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 223
+            }
+          },
+          "count": 223
         },
         {
           "edge": "guide->waiting_passenger",
-          "methods": [
-            "step"
-          ],
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.follow_lost",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 59
+            }
+          },
           "count": 59
         },
         {
           "edge": "idle->interact",
-          "methods": [
-            "openDestinations",
-            "wizardRespond"
-          ],
-          "count": 1013
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 891
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.screen_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect",
+                "route",
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 289
+            }
+          },
+          "count": 1180
         },
         {
           "edge": "interact->guide",
-          "methods": [
-            "requestGuide"
-          ],
-          "count": 591
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.presentation_unconfirmed",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 642
+            }
+          },
+          "count": 642
         },
         {
           "edge": "interact->idle",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 120
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 538
+            }
+          },
+          "count": 538
         },
         {
           "edge": "paused->guide",
-          "methods": [
-            "requestGuide",
-            "resumeRobot"
-          ],
-          "count": 91
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 24
+            },
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 98
+            }
+          },
+          "count": 122
         },
         {
           "edge": "paused->idle",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 14
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 113
+            }
+          },
+          "count": 113
         },
         {
           "edge": "waiting_passenger->guide",
-          "methods": [
-            "requestGuide",
-            "resumeRobot"
-          ],
-          "count": 19
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 5
+            },
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.follow_resumed",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 16
+            }
+          },
+          "count": 21
         },
         {
           "edge": "waiting_passenger->idle",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 6
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 38
+            }
+          },
+          "count": 38
         }
       ],
       "kiosk": [
         {
           "edge": "arrived->choose",
-          "methods": [
-            "openDestinations"
-          ],
-          "count": 209
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 212
+            }
+          },
+          "count": 212
         },
         {
           "edge": "arrived->welcome",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 27
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 189
+            }
+          },
+          "count": 189
         },
         {
           "edge": "choose->confirm",
-          "methods": [
-            "selectDestination",
-            "wizardRespond"
-          ],
-          "count": 1094
+          "byMethod": {
+            "selectDestination": {
+              "events": [
+                "participant.destination_selected",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 1191
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "route"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 49
+            }
+          },
+          "count": 1240
         },
         {
           "edge": "choose->guiding",
-          "methods": [
-            "resumeRobot"
-          ],
-          "count": 11
+          "byMethod": {
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.follow_resumed",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 25
+            }
+          },
+          "count": 25
         },
         {
           "edge": "choose->welcome",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 64
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 333
+            }
+          },
+          "count": 333
         },
         {
           "edge": "choose->wizard_reply",
-          "methods": [
-            "wizardRespond"
-          ],
-          "count": 62
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 57
+            }
+          },
+          "count": 57
         },
         {
           "edge": "confirm->choose",
-          "methods": [
-            "openDestinations",
-            "wizardRespond"
-          ],
-          "count": 345
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 406
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 6
+            }
+          },
+          "count": 412
         },
         {
           "edge": "confirm->guiding",
-          "methods": [
-            "requestGuide",
-            "resumeRobot"
-          ],
-          "count": 710
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.presentation_unconfirmed",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 756
+            },
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.follow_resumed",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 10
+            }
+          },
+          "count": 766
         },
         {
           "edge": "confirm->welcome",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 38
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 208
+            }
+          },
+          "count": 208
         },
         {
           "edge": "confirm->wizard_reply",
-          "methods": [
-            "wizardRespond"
-          ],
-          "count": 104
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 119
+            }
+          },
+          "count": 119
         },
         {
           "edge": "follow_wait->choose",
-          "methods": [
-            "openDestinations"
-          ],
-          "count": 23
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 20
+            }
+          },
+          "count": 20
         },
         {
           "edge": "follow_wait->guiding",
-          "methods": [
-            "resumeRobot"
-          ],
-          "count": 9
+          "byMethod": {
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.follow_resumed",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 10
+            }
+          },
+          "count": 10
         },
         {
           "edge": "follow_wait->welcome",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 5
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 29
+            }
+          },
+          "count": 29
         },
         {
           "edge": "guiding->arrived",
-          "methods": [
-            "step"
-          ],
-          "count": 387
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.arrived",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 402
+            }
+          },
+          "count": 402
         },
         {
           "edge": "guiding->follow_wait",
-          "methods": [
-            "step"
-          ],
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.follow_lost",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 59
+            }
+          },
           "count": 59
         },
         {
           "edge": "guiding->paused",
-          "methods": [
-            "stopRobot"
-          ],
-          "count": 191
+          "byMethod": {
+            "stopRobot": {
+              "events": [
+                "participant.robot_stop_requested",
+                "robot.state_changed",
+                "robot.unblocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 236
+            }
+          },
+          "count": 236
         },
         {
           "edge": "guiding->welcome",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 41
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 171
+            }
+          },
+          "count": 171
         },
         {
           "edge": "paused->choose",
-          "methods": [
-            "openDestinations"
-          ],
-          "count": 78
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 96
+            }
+          },
+          "count": 96
         },
         {
           "edge": "paused->guiding",
-          "methods": [
-            "resumeRobot"
-          ],
-          "count": 53
+          "byMethod": {
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 69
+            }
+          },
+          "count": 69
         },
         {
           "edge": "paused->welcome",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 10
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 71
+            }
+          },
+          "count": 71
         },
         {
           "edge": "welcome->choose",
-          "methods": [
-            "openDestinations",
-            "wizardRespond"
-          ],
-          "count": 751
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 891
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.state_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 11
+            }
+          },
+          "count": 902
         },
         {
           "edge": "welcome->confirm",
-          "methods": [
-            "wizardRespond"
-          ],
-          "count": 111
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.state_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "route"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 105
+            }
+          },
+          "count": 105
         },
         {
           "edge": "welcome->wizard_reply",
-          "methods": [
-            "wizardRespond"
-          ],
-          "count": 151
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.state_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 173
+            }
+          },
+          "count": 173
         },
         {
           "edge": "wizard_reply->choose",
-          "methods": [
-            "wizardRespond"
-          ],
-          "count": 23
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 14
+            }
+          },
+          "count": 14
         },
         {
           "edge": "wizard_reply->confirm",
-          "methods": [
-            "wizardRespond"
-          ],
-          "count": 154
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "route"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 161
+            }
+          },
+          "count": 161
         },
         {
           "edge": "wizard_reply->welcome",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 36
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz"
+              ],
+              "count": 174
+            }
+          },
+          "count": 174
         }
       ],
       "attempt": [
         {
           "edge": "closed->not_started",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 335
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 1451
+            }
+          },
+          "count": 1451
         },
         {
           "edge": "not_started->not_started",
-          "methods": [
-            "resetAttempt"
-          ],
-          "count": 62
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 24
+            }
+          },
+          "count": 24
         },
         {
           "edge": "not_started->open",
-          "methods": [
-            "acceptTask"
-          ],
-          "count": 1
+          "byMethod": {
+            "acceptTask": {
+              "events": [
+                "participant.task_accepted"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 1457
+            }
+          },
+          "count": 1457
         },
         {
           "edge": "open->closed",
-          "methods": [
-            "abandon",
-            "step"
-          ],
-          "outcomes": [
-            "abandoned",
-            "success_assisted",
-            "success_independent"
-          ],
-          "count": 623
+          "byMethod": {
+            "abandon": {
+              "events": [
+                "moderator.abandon_marked",
+                "system.attempt_closed"
+              ],
+              "qualifiers": [
+                "abandoned"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 297
+            },
+            "resetAttempt": {
+              "events": [
+                "moderator.abandon_marked",
+                "system.attempt_closed"
+              ],
+              "qualifiers": [
+                "abandoned"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 1092
+            },
+            "step": {
+              "events": [
+                "system.attempt_closed"
+              ],
+              "qualifiers": [
+                "success_assisted",
+                "success_independent"
+              ],
+              "configs": [
+                "ab · C09 Mago de Oz",
+                "ab · adaptativo · colisiones off",
+                "ab · adaptativo · colisiones on",
+                "ab · guiado fijo · colisiones off",
+                "ab · guiado fijo · colisiones on",
+                "facturación · adaptativo · colisiones on"
+              ],
+              "count": 63
+            }
+          },
+          "count": 1452
         }
       ]
     }
@@ -859,11 +2457,21 @@
     {
       "id": "N-6",
       "diagram": "ARQ-01",
-      "claim": "cada ruta src/… existe",
+      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
       "ok": true,
       "detail": {
         "named": 5,
         "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-01",
+      "claim": "cada nombre de código sin paréntesis existe en src",
+      "ok": true,
+      "detail": {
+        "named": 17,
+        "unknown": []
       }
     },
     {
@@ -929,11 +2537,21 @@
     {
       "id": "N-6",
       "diagram": "ARQ-02",
-      "claim": "cada ruta src/… existe",
+      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
       "ok": true,
       "detail": {
         "named": 5,
         "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-02",
+      "claim": "cada nombre de código sin paréntesis existe en src",
+      "ok": true,
+      "detail": {
+        "named": 3,
+        "unknown": []
       }
     },
     {
@@ -1006,11 +2624,21 @@
     {
       "id": "N-6",
       "diagram": "ARQ-03",
-      "claim": "cada ruta src/… existe",
+      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
       "ok": true,
       "detail": {
         "named": 4,
         "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-03",
+      "claim": "cada nombre de código sin paréntesis existe en src",
+      "ok": true,
+      "detail": {
+        "named": 14,
+        "unknown": []
       }
     },
     {
@@ -1086,7 +2714,7 @@
     {
       "id": "N-6",
       "diagram": "ARQ-04",
-      "claim": "cada ruta src/… existe",
+      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
       "ok": true,
       "detail": {
         "named": 2,
@@ -1094,12 +2722,22 @@
       }
     },
     {
+      "id": "N-7",
+      "diagram": "ARQ-04",
+      "claim": "cada nombre de código sin paréntesis existe en src",
+      "ok": true,
+      "detail": {
+        "named": 10,
+        "unknown": []
+      }
+    },
+    {
       "id": "N-1",
       "diagram": "ARQ-05",
       "claim": "cada tipo de evento nombrado existe en el código",
       "ok": true,
       "detail": {
-        "named": 8,
+        "named": 9,
         "unknown": []
       }
     },
@@ -1156,11 +2794,21 @@
     {
       "id": "N-6",
       "diagram": "ARQ-05",
-      "claim": "cada ruta src/… existe",
+      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
       "ok": true,
       "detail": {
         "named": 0,
         "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-05",
+      "claim": "cada nombre de código sin paréntesis existe en src",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
       }
     },
     {
@@ -1169,7 +2817,7 @@
       "claim": "cada tipo de evento nombrado existe en el código",
       "ok": true,
       "detail": {
-        "named": 3,
+        "named": 4,
         "unknown": []
       }
     },
@@ -1226,11 +2874,21 @@
     {
       "id": "N-6",
       "diagram": "ARQ-06",
-      "claim": "cada ruta src/… existe",
+      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
       "ok": true,
       "detail": {
         "named": 0,
         "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-06",
+      "claim": "cada nombre de código sin paréntesis existe en src",
+      "ok": true,
+      "detail": {
+        "named": 1,
+        "unknown": []
       }
     },
     {
@@ -1296,11 +2954,21 @@
     {
       "id": "N-6",
       "diagram": "ARQ-07",
-      "claim": "cada ruta src/… existe",
+      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
       "ok": true,
       "detail": {
         "named": 4,
         "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-07",
+      "claim": "cada nombre de código sin paréntesis existe en src",
+      "ok": true,
+      "detail": {
+        "named": 4,
+        "unknown": []
       }
     },
     {
@@ -1366,11 +3034,21 @@
     {
       "id": "N-6",
       "diagram": "ARQ-08",
-      "claim": "cada ruta src/… existe",
+      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
       "ok": true,
       "detail": {
         "named": 2,
         "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-08",
+      "claim": "cada nombre de código sin paréntesis existe en src",
+      "ok": true,
+      "detail": {
+        "named": 4,
+        "unknown": []
       }
     },
     {
@@ -1439,11 +3117,21 @@
     {
       "id": "N-6",
       "diagram": "ARQ-09",
-      "claim": "cada ruta src/… existe",
+      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
       "ok": true,
       "detail": {
         "named": 0,
         "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-09",
+      "claim": "cada nombre de código sin paréntesis existe en src",
+      "ok": true,
+      "detail": {
+        "named": 1,
+        "unknown": []
       }
     },
     {
@@ -1509,11 +3197,21 @@
     {
       "id": "N-6",
       "diagram": "ARQ-10",
-      "claim": "cada ruta src/… existe",
+      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
       "ok": true,
       "detail": {
         "named": 2,
         "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-10",
+      "claim": "cada nombre de código sin paréntesis existe en src",
+      "ok": true,
+      "detail": {
+        "named": 3,
+        "unknown": []
       }
     },
     {
@@ -1590,11 +3288,21 @@
     {
       "id": "N-6",
       "diagram": "ARQ-11",
-      "claim": "cada ruta src/… existe",
+      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
       "ok": true,
       "detail": {
         "named": 0,
         "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-11",
+      "claim": "cada nombre de código sin paréntesis existe en src",
+      "ok": true,
+      "detail": {
+        "named": 3,
+        "unknown": []
       }
     },
     {
@@ -1660,11 +3368,21 @@
     {
       "id": "N-6",
       "diagram": "ARQ-12",
-      "claim": "cada ruta src/… existe",
+      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
       "ok": true,
       "detail": {
         "named": 2,
         "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-12",
+      "claim": "cada nombre de código sin paréntesis existe en src",
+      "ok": true,
+      "detail": {
+        "named": 6,
+        "unknown": []
       }
     },
     {
@@ -1734,11 +3452,21 @@
     {
       "id": "N-6",
       "diagram": "ARQ-13",
-      "claim": "cada ruta src/… existe",
+      "claim": "cada ruta src/… existe (con comodines: corresponde al menos a un archivo)",
       "ok": true,
       "detail": {
         "named": 0,
         "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-13",
+      "claim": "cada nombre de código sin paréntesis existe en src",
+      "ok": true,
+      "detail": {
+        "named": 7,
+        "unknown": []
       }
     },
     {
@@ -1942,10 +3670,32 @@
     {
       "id": "F-1",
       "diagram": "ARQ-08",
-      "claim": "«acelera a 0,5 m/s² y frena a 1,0 m/s²» aparece y coincide con el código",
+      "claim": "«acelera a 0,5 m/s² · al llegar frena con el perfil brake: 0,5 m/s²» aparece y coincide con el código",
       "ok": true,
       "detail": {
-        "text": "acelera a 0,5 m/s² y frena a 1,0 m/s²",
+        "text": "acelera a 0,5 m/s² · al llegar frena con el perfil brake: 0,5 m/s²",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«la velocidad baja como mucho 1,0 m/s² por segundo» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "la velocidad baja como mucho 1,0 m/s² por segundo",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«si lo rechaza, la velocidad pasa a 0 en ese paso» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "si lo rechaza, la velocidad pasa a 0 en ese paso",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -2041,10 +3791,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-04",
-      "claim": "«8 intentos de 250 ms» aparece y coincide con el código",
+      "claim": "«9 intentos (8 reintentos cada 250 ms)» aparece y coincide con el código",
       "ok": true,
       "detail": {
-        "text": "8 intentos de 250 ms",
+        "text": "9 intentos (8 reintentos cada 250 ms)",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -2338,10 +4088,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-12",
-      "claim": "«session@0.1 o @0.2» aparece y coincide con el código",
+      "claim": "«exige que schema empiece por airport-hri-lab/session@» aparece y coincide con el código",
       "ok": true,
       "detail": {
-        "text": "session@0.1 o @0.2",
+        "text": "exige que schema empiece por airport-hri-lab/session@",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -2422,7 +4172,14 @@
     {
       "id": "R-3",
       "diagram": "ARQ-05",
-      "claim": "cada método y evento de una arista la produjo en la ejecución, y la etiqueta nombra todos los métodos que la producen",
+      "claim": "cada línea de etiqueta: sus métodos producen la arista, sus eventos y calificadores salen del mismo camino de código, y «automática» marca exactamente las de step()",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "R-6",
+      "diagram": "ARQ-05",
+      "claim": "las etiquetas nombran todos los métodos que producen cada arista",
       "ok": true,
       "detail": []
     },
@@ -2466,7 +4223,14 @@
     {
       "id": "K-3",
       "diagram": "ARQ-06",
-      "claim": "cada método y evento de una arista la produjo en la ejecución, y la etiqueta nombra todos los métodos que la producen",
+      "claim": "cada línea de etiqueta: sus métodos producen la arista, sus eventos y calificadores salen del mismo camino de código, y «automática» marca exactamente las de step()",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "K-6",
+      "diagram": "ARQ-06",
+      "claim": "las etiquetas nombran todos los métodos que producen cada arista",
       "ok": true,
       "detail": []
     },
@@ -2511,7 +4275,14 @@
     {
       "id": "A-3",
       "diagram": "ARQ-09",
-      "claim": "cada método y evento de una arista la produjo en la ejecución, y la etiqueta nombra todos los métodos que la producen",
+      "claim": "cada línea de etiqueta: sus métodos producen la arista, sus eventos y calificadores salen del mismo camino de código, y «automática» marca exactamente las de step()",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "A-6",
+      "diagram": "ARQ-09",
+      "claim": "las etiquetas nombran todos los métodos que producen cada arista",
       "ok": true,
       "detail": []
     },
@@ -2542,22 +4313,53 @@
     {
       "id": "X-1",
       "diagram": "docs/ARCHITECTURE.md",
-      "claim": "las transiciones que solo admite la API (no el panel) están listadas en ARCHITECTURE.md",
+      "claim": "las filas de ARQ-OBS-1 son exactamente las transiciones que solo admite la API (por configuración), con «(C09)» cuando solo ocurren en C09",
       "ok": true,
-      "detail": [
-        {
-          "edge": "choose->guiding",
-          "methods": [
-            "resumeRobot"
-          ]
-        },
-        {
-          "edge": "confirm->guiding",
-          "methods": [
-            "resumeRobot"
-          ]
-        }
-      ]
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": [],
+        "c09Mismatch": [],
+        "apiOnly": [
+          {
+            "edge": "idle->interact",
+            "method": "openDestinations",
+            "configs": [
+              "ab · C09 Mago de Oz"
+            ]
+          },
+          {
+            "edge": "choose->guiding",
+            "method": "resumeRobot",
+            "configs": [
+              "ab · C09 Mago de Oz",
+              "ab · adaptativo · colisiones off",
+              "ab · adaptativo · colisiones on",
+              "ab · guiado fijo · colisiones off",
+              "ab · guiado fijo · colisiones on",
+              "facturación · adaptativo · colisiones on"
+            ]
+          },
+          {
+            "edge": "confirm->guiding",
+            "method": "resumeRobot",
+            "configs": [
+              "ab · adaptativo · colisiones off",
+              "ab · adaptativo · colisiones on",
+              "ab · guiado fijo · colisiones off",
+              "ab · guiado fijo · colisiones on",
+              "facturación · adaptativo · colisiones on"
+            ]
+          },
+          {
+            "edge": "welcome->choose",
+            "method": "openDestinations",
+            "configs": [
+              "ab · C09 Mago de Oz"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "P-1",
@@ -2591,6 +4393,16 @@
         "ok": true,
         "onlyDiagram": [],
         "onlyCode": []
+      }
+    },
+    {
+      "id": "P-5",
+      "diagram": "ARQ-03/04",
+      "claim": "cada vista nombrada como emisora de un mensaje lo envía en su código y cada receptora lo atiende",
+      "ok": true,
+      "detail": {
+        "checked": 28,
+        "problems": []
       }
     },
     {
@@ -2633,13 +4445,46 @@
     {
       "id": "C-2",
       "diagram": "ARQ-13",
-      "claim": "«solo 7976663»: la vista existe en 7976663 y no en 8a91a40",
+      "claim": "«no en 8a91a40, desde el bloque N»: la vista no está en 8a91a40 y el commit que añadió su componente es del bloque N, posterior a 8a91a40",
       "ok": true,
       "detail": {
         "claims": [
-          "C01 → ?view=inspect",
-          "C09 → ?view=operator",
-          "C10 → ?view=replay"
+          {
+            "case": "C01",
+            "view": "inspect",
+            "file": "src/apps/inspect/InspectApp.tsx",
+            "claimedBlock": 8,
+            "added": {
+              "sha": "c3346df",
+              "subject": "Block 8: keyboard route, scoped accessibility review, state catalogue and inspection mode (D-032)",
+              "block": 8,
+              "ancestorOf8a": false
+            }
+          },
+          {
+            "case": "C09",
+            "view": "operator",
+            "file": "src/apps/operator/OperatorApp.tsx",
+            "claimedBlock": 9,
+            "added": {
+              "sha": "58df637",
+              "subject": "Block 9: C09 «Mago de Oz» mode — operator view, closed script, mixed interaction (D-033)",
+              "block": 9,
+              "ancestorOf8a": false
+            }
+          },
+          {
+            "case": "C10",
+            "view": "replay",
+            "file": "src/apps/replay/ReplayApp.tsx",
+            "claimedBlock": 10,
+            "added": {
+              "sha": "16f146e",
+              "subject": "Block 10: session replay (C10, F3-4/F3-5) — load, play, pause, seek; fidelity declared per datum",
+              "block": 10,
+              "ancestorOf8a": false
+            }
+          }
         ],
         "views8a91a40": [
           "researcher",
@@ -2650,7 +4495,7 @@
     {
       "id": "C-3",
       "diagram": "ARQ-13",
-      "claim": "toda vista de un caso ausente en 8a91a40 está marcada «solo 7976663»",
+      "claim": "toda vista de un caso ausente en 8a91a40 lleva su bloque de origen",
       "ok": true,
       "detail": [
         "inspect",
@@ -2660,6 +4505,12 @@
         "operator",
         "replay"
       ]
+    },
+    {
+      "id": "C-4",
+      "diagram": "ARQ-13",
+      "claim": "ningún diagrama afirma «solo 7976663»",
+      "ok": true
     },
     {
       "id": "M-0",
@@ -2687,7 +4538,7 @@
       "claim": "enlaces, anclas y líneas de código de ARCHITECTURE.md resuelven",
       "ok": true,
       "detail": {
-        "links": 89,
+        "links": 90,
         "problems": []
       }
     },
@@ -2706,6 +4557,6 @@
       "detail": []
     }
   ],
-  "passed": 166,
+  "passed": 186,
   "failed": 0
 }

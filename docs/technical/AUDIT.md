@@ -76,7 +76,7 @@ Las dos rejillas están implementadas y se documentarán como tales en la fase C
   - visuales: `MISSION_LOOKS` = idle, help, guiding, paused, follow_wait, blocked, waiting, arrived, más la variante oral de C09;
   - de misión: `ROBOT_STATES` = idle, interact, guide, paused, arrived, waiting_passenger, blocked;
   - pantallas del panel: `KIOSK_SCREENS` = welcome, choose, confirm, guiding, paused, arrived, follow_wait, wizard_reply.
-- **Cinemática** (`robotController.ts`, `mission.ts`): 1,0 m/s, 0,5 m/s² (frenado al doble), π/2 rad/s, tolerancia de llegada 0,2 m, alcance del panel 4 m de centro a centro. Seguimiento: 6 m / 2 s y 3 m / 1 s. Colisiones: margen de 0,3 m y liberación a 0,2 m.
+- **Cinemática** (`robotController.ts`, `mission.ts`): 1,0 m/s, 0,5 m/s² (frenado al doble; *corregido en D6: al llegar frena a 0,5 m/s²; el doble, 1,0 m/s², es solo el tope de reducción de velocidad, que se alcanza al detenerse o en un giro cerrado*), π/2 rad/s, tolerancia de llegada 0,2 m, alcance del panel 4 m de centro a centro. Seguimiento: 6 m / 2 s y 3 m / 1 s. Colisiones: margen de 0,3 m y liberación a 0,2 m.
 - **No se modela** ningún sensor (lidar, cámara, micrófono, ultrasonidos), ni ruedas, motores, batería, chasis o estructura interna. Las distancias se calculan entre centros (oráculo). La voz de C09 la simula un operador humano. Las pantallas 3D muestran información; lo pulsable es el panel HTML.
 
 **Observaciones técnicas verificadas** (se documentan sin corregir; la versión entregada no cambia):

@@ -12,8 +12,8 @@ flowchart TB
     direction TB
     K1["gira hacia el siguiente waypoint · como máximo π/2 rad/s"]
     K2["velocidad objetivo = mínimo de 1,0 m/s × turnFactor y brake<br/>turnFactor = cos(min(abs(err), π/2)), nunca menor que 0,2<br/>brake = raíz de 2 × 0,5 × (distancia restante − 0,1)"]
-    K3["acelera a 0,5 m/s² y frena a 1,0 m/s²"]
-    K4["canMove() antes de cada desplazamiento, solo con colisiones:<br/>no se acerca al pasajero a menos de 0,825 m<br/>o de 1,025 m si ya está bloqueado"]
+    K3["acelera a 0,5 m/s² · al llegar frena con el perfil brake: 0,5 m/s²<br/>la velocidad baja como mucho 1,0 m/s² por segundo:<br/>tope que se alcanza al detenerse (pausa o espera) o en un giro cerrado"]
+    K4["canMove() antes de cada desplazamiento, solo con colisiones:<br/>no se acerca al pasajero a menos de 0,825 m<br/>o de 1,025 m si ya está bloqueado<br/>si lo rechaza, la velocidad pasa a 0 en ese paso"]
     K5["avanza en línea recta hacia el waypoint<br/>llega al alcanzar el último o a 0,2 m por debajo de 0,05 m/s"]
     K1 --> K2 --> K3 --> K4 --> K5
   end

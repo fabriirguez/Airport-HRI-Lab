@@ -63,6 +63,7 @@
       "truncated": false
     }
   },
+  "files": [],
   "identity": [],
   "plan": {
     "rows": [
@@ -534,7 +535,7 @@
         "id": "QB-CK-A-0",
         "type": "furniture",
         "scenario": "facturacion",
-        "check": "fila propia: postes en x0, centro y x1 (bases Ø0,34), fila en y",
+        "check": "fila propia: bases Ø0,34 y postes en x0, centro y x1; cinta de x0 a x1 entre 0,875 y 0,925 m; fila en y",
         "deviation": 0,
         "ok": true
       },
@@ -542,7 +543,7 @@
         "id": "QB-CK-A-1",
         "type": "furniture",
         "scenario": "facturacion",
-        "check": "fila propia: postes en x0, centro y x1 (bases Ø0,34), fila en y",
+        "check": "fila propia: bases Ø0,34 y postes en x0, centro y x1; cinta de x0 a x1 entre 0,875 y 0,925 m; fila en y",
         "deviation": 0,
         "ok": true
       },
@@ -550,7 +551,7 @@
         "id": "QB-CK-B-0",
         "type": "furniture",
         "scenario": "facturacion",
-        "check": "fila propia: postes en x0, centro y x1 (bases Ø0,34), fila en y",
+        "check": "fila propia: bases Ø0,34 y postes en x0, centro y x1; cinta de x0 a x1 entre 0,875 y 0,925 m; fila en y",
         "deviation": 0,
         "ok": true
       },
@@ -558,17 +559,39 @@
         "id": "QB-CK-B-1",
         "type": "furniture",
         "scenario": "facturacion",
-        "check": "fila propia: postes en x0, centro y x1 (bases Ø0,34), fila en y",
+        "check": "fila propia: bases Ø0,34 y postes en x0, centro y x1; cinta de x0 a x1 entre 0,875 y 0,925 m; fila en y",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "floor",
+        "type": "floor",
+        "scenario": "ab",
+        "check": "suelo: un plano a y = 0 sobre el rectángulo completo del plano (0…144 × 0…80 m)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "floor",
+        "type": "floor",
+        "scenario": "facturacion",
+        "check": "suelo: un plano a y = 0 sobre el rectángulo completo del plano (0…144 × 0…80 m)",
         "deviation": 0,
         "ok": true
       }
     ],
-    "elements": 62,
+    "elements": 64,
     "failing": [],
     "maxDeviation": 0,
     "declared": [
       {
         "element": "floor",
+        "scenario": "ab",
+        "note": "El suelo cubre el rectángulo 144 × 80 m del plano completo, no solo el polígono SECTOR (Floor, Terminal.tsx)."
+      },
+      {
+        "element": "floor",
+        "scenario": "facturacion",
         "note": "El suelo cubre el rectángulo 144 × 80 m del plano completo, no solo el polígono SECTOR (Floor, Terminal.tsx)."
       }
     ]
@@ -584,7 +607,11 @@
         "matched": 33,
         "missing": [],
         "extra": [],
-        "boxMismatch": []
+        "boxMismatch": [],
+        "meshCountMismatch": [],
+        "ambiguous": [],
+        "emptyInBlender": [],
+        "notCompared": false
       },
       "facturacion": {
         "expected": 31,
@@ -593,7 +620,11 @@
         "matched": 31,
         "missing": [],
         "extra": [],
-        "boxMismatch": []
+        "boxMismatch": [],
+        "meshCountMismatch": [],
+        "ambiguous": [],
+        "emptyInBlender": [],
+        "notCompared": false
       }
     },
     "rows": [
@@ -603,7 +634,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "floor"
+        "blenderName": "floor",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
       },
       {
         "scenario": "ab",
@@ -611,7 +646,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "roof"
+        "blenderName": "roof",
+        "meshes": {
+          "glb": 5,
+          "blender": 5
+        }
       },
       {
         "scenario": "ab",
@@ -619,7 +658,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "BAND-1"
+        "blenderName": "BAND-1",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "ab",
@@ -627,7 +670,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "BAND-2"
+        "blenderName": "BAND-2",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "ab",
@@ -635,7 +682,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "BAND-3"
+        "blenderName": "BAND-3",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "ab",
@@ -643,7 +694,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "BAND-4"
+        "blenderName": "BAND-4",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "ab",
@@ -651,7 +706,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "BAND-5"
+        "blenderName": "BAND-5",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "ab",
@@ -659,7 +718,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "PY-1"
+        "blenderName": "PY-1",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "ab",
@@ -667,7 +730,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "PY-2"
+        "blenderName": "PY-2",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "ab",
@@ -675,7 +742,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "PY-3"
+        "blenderName": "PY-3",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "ab",
@@ -683,7 +754,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "PY-4"
+        "blenderName": "PY-4",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "ab",
@@ -691,7 +766,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "PY-5"
+        "blenderName": "PY-5",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "ab",
@@ -699,7 +778,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "CK-A"
+        "blenderName": "CK-A",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "ab",
@@ -707,7 +790,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "CK-B"
+        "blenderName": "CK-B",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "ab",
@@ -715,7 +802,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "CK-C"
+        "blenderName": "CK-C",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "ab",
@@ -723,7 +814,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "S-1"
+        "blenderName": "S-1",
+        "meshes": {
+          "glb": 10,
+          "blender": 10
+        }
       },
       {
         "scenario": "ab",
@@ -731,7 +826,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "S-2"
+        "blenderName": "S-2",
+        "meshes": {
+          "glb": 6,
+          "blender": 6
+        }
       },
       {
         "scenario": "ab",
@@ -739,7 +838,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "S-3"
+        "blenderName": "S-3",
+        "meshes": {
+          "glb": 13,
+          "blender": 13
+        }
       },
       {
         "scenario": "ab",
@@ -747,7 +850,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "S-4"
+        "blenderName": "S-4",
+        "meshes": {
+          "glb": 18,
+          "blender": 18
+        }
       },
       {
         "scenario": "ab",
@@ -755,7 +862,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "S-5"
+        "blenderName": "S-5",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "ab",
@@ -763,7 +874,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "I1"
+        "blenderName": "I1",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "ab",
@@ -771,7 +886,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "I2"
+        "blenderName": "I2",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "ab",
@@ -779,7 +898,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "I3"
+        "blenderName": "I3",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "ab",
@@ -787,7 +910,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "I4"
+        "blenderName": "I4",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "ab",
@@ -795,7 +922,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "POI-INFO-1"
+        "blenderName": "POI-INFO-1",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "ab",
@@ -803,7 +934,11 @@
         "named": false,
         "deviation": 0,
         "ok": true,
-        "blenderName": "Node_198"
+        "blenderName": "Node_198",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
       },
       {
         "scenario": "ab",
@@ -811,7 +946,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "W-EAST"
+        "blenderName": "W-EAST",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
       },
       {
         "scenario": "ab",
@@ -819,7 +958,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "W-NORTH"
+        "blenderName": "W-NORTH",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
       },
       {
         "scenario": "ab",
@@ -827,7 +970,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "W-WEST"
+        "blenderName": "W-WEST",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
       },
       {
         "scenario": "ab",
@@ -835,7 +982,11 @@
         "named": false,
         "deviation": 0,
         "ok": true,
-        "blenderName": "Node_204"
+        "blenderName": "Node_204",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
       },
       {
         "scenario": "ab",
@@ -843,7 +994,11 @@
         "named": false,
         "deviation": 0,
         "ok": true,
-        "blenderName": "Node_207"
+        "blenderName": "Node_207",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
       },
       {
         "scenario": "ab",
@@ -851,7 +1006,11 @@
         "named": false,
         "deviation": 0,
         "ok": true,
-        "blenderName": "Node_210"
+        "blenderName": "Node_210",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
       },
       {
         "scenario": "ab",
@@ -859,7 +1018,11 @@
         "named": false,
         "deviation": 0,
         "ok": true,
-        "blenderName": "Node_213"
+        "blenderName": "Node_213",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
       },
       {
         "scenario": "facturacion",
@@ -867,7 +1030,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "kiosks"
+        "blenderName": "kiosks",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
       },
       {
         "scenario": "facturacion",
@@ -875,7 +1042,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "floor.001"
+        "blenderName": "floor.001",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
       },
       {
         "scenario": "facturacion",
@@ -883,7 +1054,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "roof.001"
+        "blenderName": "roof.001",
+        "meshes": {
+          "glb": 5,
+          "blender": 5
+        }
       },
       {
         "scenario": "facturacion",
@@ -891,7 +1066,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "BAND-1.001"
+        "blenderName": "BAND-1.001",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "facturacion",
@@ -899,7 +1078,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "BAND-2.001"
+        "blenderName": "BAND-2.001",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "facturacion",
@@ -907,7 +1090,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "BAND-3.001"
+        "blenderName": "BAND-3.001",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "facturacion",
@@ -915,7 +1102,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "BAND-4.001"
+        "blenderName": "BAND-4.001",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "facturacion",
@@ -923,7 +1114,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "BAND-5.001"
+        "blenderName": "BAND-5.001",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "facturacion",
@@ -931,7 +1126,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "PY-1.001"
+        "blenderName": "PY-1.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "facturacion",
@@ -939,7 +1138,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "PY-2.001"
+        "blenderName": "PY-2.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "facturacion",
@@ -947,7 +1150,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "PY-3.001"
+        "blenderName": "PY-3.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "facturacion",
@@ -955,7 +1162,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "PY-4.001"
+        "blenderName": "PY-4.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "facturacion",
@@ -963,7 +1174,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "PY-5.001"
+        "blenderName": "PY-5.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "facturacion",
@@ -971,7 +1186,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "S-1.001"
+        "blenderName": "S-1.001",
+        "meshes": {
+          "glb": 10,
+          "blender": 10
+        }
       },
       {
         "scenario": "facturacion",
@@ -979,7 +1198,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "S-2.001"
+        "blenderName": "S-2.001",
+        "meshes": {
+          "glb": 6,
+          "blender": 6
+        }
       },
       {
         "scenario": "facturacion",
@@ -987,7 +1210,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "S-3.001"
+        "blenderName": "S-3.001",
+        "meshes": {
+          "glb": 13,
+          "blender": 13
+        }
       },
       {
         "scenario": "facturacion",
@@ -995,7 +1222,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "S-4.001"
+        "blenderName": "S-4.001",
+        "meshes": {
+          "glb": 18,
+          "blender": 18
+        }
       },
       {
         "scenario": "facturacion",
@@ -1003,7 +1234,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "S-5.001"
+        "blenderName": "S-5.001",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "facturacion",
@@ -1011,7 +1246,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "I1.001"
+        "blenderName": "I1.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "facturacion",
@@ -1019,7 +1258,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "I2.001"
+        "blenderName": "I2.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "facturacion",
@@ -1027,7 +1270,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "I3.001"
+        "blenderName": "I3.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "facturacion",
@@ -1035,7 +1282,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "I4.001"
+        "blenderName": "I4.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
       },
       {
         "scenario": "facturacion",
@@ -1043,7 +1294,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "POI-INFO-1.001"
+        "blenderName": "POI-INFO-1.001",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
       },
       {
         "scenario": "facturacion",
@@ -1051,7 +1306,11 @@
         "named": false,
         "deviation": 0,
         "ok": true,
-        "blenderName": "Node_183"
+        "blenderName": "Node_183",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
       },
       {
         "scenario": "facturacion",
@@ -1059,7 +1318,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "W-EAST.001"
+        "blenderName": "W-EAST.001",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
       },
       {
         "scenario": "facturacion",
@@ -1067,7 +1330,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "W-NORTH.001"
+        "blenderName": "W-NORTH.001",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
       },
       {
         "scenario": "facturacion",
@@ -1075,7 +1342,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "W-WEST.001"
+        "blenderName": "W-WEST.001",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
       },
       {
         "scenario": "facturacion",
@@ -1083,7 +1354,11 @@
         "named": false,
         "deviation": 0,
         "ok": true,
-        "blenderName": "Node_189.001"
+        "blenderName": "Node_189.001",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
       },
       {
         "scenario": "facturacion",
@@ -1091,7 +1366,11 @@
         "named": false,
         "deviation": 0,
         "ok": true,
-        "blenderName": "Node_192"
+        "blenderName": "Node_192",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
       },
       {
         "scenario": "facturacion",
@@ -1099,7 +1378,11 @@
         "named": false,
         "deviation": 0,
         "ok": true,
-        "blenderName": "Node_195.001"
+        "blenderName": "Node_195.001",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
       },
       {
         "scenario": "facturacion",
@@ -1107,7 +1390,11 @@
         "named": true,
         "deviation": 0,
         "ok": true,
-        "blenderName": "checkin"
+        "blenderName": "checkin",
+        "meshes": {
+          "glb": 48,
+          "blender": 48
+        }
       }
     ],
     "maxDeviation": 0
@@ -1131,27 +1418,27 @@
         "S-1": {
           "px": 948,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-1» (comprobación 2)"
+          "verifiedBy": "plan.rows «S-1» (comprobación 2: paño)"
         },
         "S-2": {
           "px": 500,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-2» (comprobación 2)"
+          "verifiedBy": "plan.rows «S-2» (comprobación 2: paño)"
         },
         "S-3": {
           "px": 1260,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-3» (comprobación 2)"
+          "verifiedBy": "plan.rows «S-3» (comprobación 2: paño)"
         },
         "S-4": {
           "px": 1940,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-4» (comprobación 2)"
+          "verifiedBy": "plan.rows «S-4» (comprobación 2: paño)"
         },
         "S-5": {
           "px": 288,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-5» (comprobación 2)"
+          "verifiedBy": "plan.rows «S-5» (comprobación 2: paño)"
         }
       }
     },
@@ -1173,47 +1460,47 @@
         "S-1": {
           "px": 948,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-1» (comprobación 2)"
+          "verifiedBy": "plan.rows «S-1» (comprobación 2: paño)"
         },
         "S-2": {
           "px": 500,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-2» (comprobación 2)"
+          "verifiedBy": "plan.rows «S-2» (comprobación 2: paño)"
         },
         "S-3": {
           "px": 1260,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-3» (comprobación 2)"
+          "verifiedBy": "plan.rows «S-3» (comprobación 2: paño)"
         },
         "S-4": {
           "px": 1940,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-4» (comprobación 2)"
+          "verifiedBy": "plan.rows «S-4» (comprobación 2: paño)"
         },
         "S-5": {
           "px": 288,
           "coveredByWebgl": 0,
-          "verifiedBy": "plan.rows «S-5» (comprobación 2)"
+          "verifiedBy": "plan.rows «S-5» (comprobación 2: paño)"
         },
         "QB-CK-A-0": {
           "px": 16,
           "coveredByWebgl": 0.5,
-          "verifiedBy": "plan.rows «QB-CK-A-0» (comprobación 2)"
+          "verifiedBy": "plan.rows «QB-CK-A-0» (comprobación 2: bases, postes y cinta)"
         },
         "QB-CK-A-1": {
           "px": 16,
           "coveredByWebgl": 0.5,
-          "verifiedBy": "plan.rows «QB-CK-A-1» (comprobación 2)"
+          "verifiedBy": "plan.rows «QB-CK-A-1» (comprobación 2: bases, postes y cinta)"
         },
         "QB-CK-B-0": {
           "px": 16,
           "coveredByWebgl": 0.5,
-          "verifiedBy": "plan.rows «QB-CK-B-0» (comprobación 2)"
+          "verifiedBy": "plan.rows «QB-CK-B-0» (comprobación 2: bases, postes y cinta)"
         },
         "QB-CK-B-1": {
           "px": 16,
           "coveredByWebgl": 0.5,
-          "verifiedBy": "plan.rows «QB-CK-B-1» (comprobación 2)"
+          "verifiedBy": "plan.rows «QB-CK-B-1» (comprobación 2: bases, postes y cinta)"
         }
       }
     }

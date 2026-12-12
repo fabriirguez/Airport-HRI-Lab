@@ -30,6 +30,7 @@ Scripts of the documentation branch (`docs/presentacion-ingenieria`). They **rea
 | `validation/tests/t4-integrity.regression.ts` | D: duplicate identifiers and missing glass, panes, belt rows, posts, kiosks and merged meshes must be detected (structured `ok: false`, exit 1) |
 | `apps/captures.ts` | D: interface captures of the final build (reused media-pack images + new Playwright captures of the 7976663 dist) |
 | `diagrams/explore-mission.ts`, `diagrams/verify-architecture.ts`, `diagrams/embed-architecture.ts`, `validation/tests/architecture-diagrams.regression.ts` | D: runs the real MissionSim (seeded, panel buttons / API) to observe every transition; verifies the ARQ diagrams and ARCHITECTURE.md against the code; embeds the diagrams; negative regression |
+| `lib/before.ts` | D6: runs a tool as it was at an earlier commit (default 8b4ef35) on the same inputs, so a regression can show that a defect used to pass |
 | `audit/floorplan-previews.ts` | D: committed PNG previews of `docs/floorplans/` compared with their SVG rasterised in Chrome |
 
 Isolated dependencies: `tools/docs/package.json` (`npm install` inside `tools/docs`). Scratch and historical sources go to

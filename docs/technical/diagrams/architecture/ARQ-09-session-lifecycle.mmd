@@ -1,5 +1,6 @@
 %% ARQ-09 · Ciclo de vida de la sesión experimental y de cada intento (PassengerApp.tsx, mission.ts, session.ts).
 %% Estados del intento: AttemptStatus not_started · open · closed. Aristas observadas y comprobadas por verify-architecture.ts.
+%% «automática» = el motor cierra el intento en step(); el resto, acciones de la interfaz (tarjeta de tarea, moderador).
 stateDiagram-v2
   direction TB
   state "PassengerGate" as gate
@@ -10,10 +11,10 @@ stateDiagram-v2
   gate --> busy : Web Lock ocupado
   gate --> not_started : Web Lock concedido · MissionSim() · system.session_created
   not_started --> open : acceptTask() «Empezar» · participant.task_accepted
-  open --> closed : step() · success_independent o success_assisted · system.attempt_closed
-  open --> closed : abandon() «Marcar abandono» o reinicio · abandoned · moderator.abandon_marked
+  open --> closed : automática · step() · success_independent o success_assisted · system.attempt_closed
+  open --> closed : abandon() «Marcar abandono» · resetAttempt() con el intento abierto · abandoned · moderator.abandon_marked · system.attempt_closed
   closed --> not_started : resetAttempt() «Reiniciar intento» · moderator.attempt_reset
   not_started --> not_started : resetAttempt() · moderator.attempt_reset
   note right of open : Éxito si el pasajero permanece 3 s en la zona de la tarea y el último «Guíame» pidió ese destino. success_assisted si hubo markHelp()
-  note right of closed : El cierre no detiene al robot. Cada reinicio abre el intento siguiente y conserva el registro
+  note right of closed : El cierre no detiene al robot. Cada reinicio crea el intento siguiente en not_started y conserva el registro
   note left of gate : En cualquier estado, pagehide envía «bye» con exportSession() y «export» la entrega bajo demanda

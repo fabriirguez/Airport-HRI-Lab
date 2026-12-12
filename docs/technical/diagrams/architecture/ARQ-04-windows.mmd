@@ -10,7 +10,7 @@ sequenceDiagram
   P->>L: navigator.locks.request(passenger-session, ifAvailable)
   alt cerrojo concedido
     L-->>P: crea MissionSim con un sessionId nuevo
-  else ocupado tras 8 intentos de 250 ms
+  else ocupado tras 9 intentos (8 reintentos cada 250 ms)
     L-->>P: BusyNotice · esta pestaña ni simula ni emite
   end
   P->>C: «events» con todo el registro y «snapshot»

@@ -1,6 +1,6 @@
 %% ARQ-03 · Flujo de información en una sesión (7976663). Derivado de src/data/mission.ts, src/apps/passenger/PassengerApp.tsx y src/apps/researcher/ResearcherApp.tsx.
 flowchart TB
-  J["src/data/*.json"] -->|"zod parse()"| D["src/data/mission.ts<br/>PLAN · CHECKIN · SCENARIOS · C09_SCRIPT"]
+  J["src/data/**/*.json"] -->|"zod parse()"| D["src/data/mission.ts<br/>PLAN · CHECKIN · SCENARIOS · C09_SCRIPT"]
   D --> MS["MissionSim (pestaña del pasajero)<br/>buildGrid() ×2 · resolveDestinations() · configIdentity()"]
   KB["Teclado: W/S, A/D, Q/E, flechas"] -->|"setPassengerInput()"| MS
   BT["Botones del panel"] -->|"runKioskAction()"| MS
@@ -10,8 +10,10 @@ flowchart TB
   ST -->|"robotLookFor()"| R3F["R3F: RobotActor · PassengerAvatar · CameraRig"]
   MS -->|"posición y rumbo leídos en cada fotograma"| R3F
   MS -->|"«snapshot» · «events» en lotes de 100 ms"| BC[("BroadcastChannel")]
-  BC --> RV["ResearcherApp · OperatorApp"]
-  RV -->|"«command» · «wizard»"| BC
+  BC --> RV["ResearcherApp"]
+  BC --> OV["OperatorApp · C09"]
+  RV -->|"«command»"| BC
+  OV -->|"«wizard»"| BC
   BC -->|"applyCommand() · applyWizardCommand()"| MS
   MS -->|"exportSession()"| EX["ExportedSession"]
   EX -->|"«export» · «bye»"| RV

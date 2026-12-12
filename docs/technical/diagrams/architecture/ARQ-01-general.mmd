@@ -26,7 +26,7 @@ flowchart TB
   FIL["Archivos que descarga el investigador<br/>JSON de sesión · CSV"]
   DATA --> SIM
   PAS -->|"step() · acciones del panel"| SIM
-  INS -->|"recetas del catálogo de estados"| SIM
+  INS -->|"recetas del catálogo: acciones y step()"| SIM
   REP -->|"at(t)"| SIM
   VIS -->|"todas las vistas salvo OperatorApp"| SCN
   INV --> FIL

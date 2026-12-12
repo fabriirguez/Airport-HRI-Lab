@@ -2,7 +2,7 @@
 
 **Fecha:** 2026-12-12.
 
-**Estado:** entregada para revisión. La fase E no empieza sin autorización.
+**Estado:** entregada para revisión tras **D6**, que corrige los 28 hallazgos de una revisión independiente (§8). La fase E no empieza sin autorización.
 
 **Rama y PR:** `docs/presentacion-ingenieria`, PR #21 en borrador.
 
@@ -71,7 +71,7 @@ Solo cambian archivos de `docs/`, `tools/docs/` y documentos de la raíz. No cam
 
 **Documentación y capturas:**
 - `technical/interfaces/README.md`: una ficha por elemento (UI.kiosk, UI.taskCard, UI.disclaimer, UI.controls, UI.researcher, UI.operator, UI.replay y UI.inspect);
-- `technical/interfaces/captures/`: 15 JPEG, 2,2 MB en total.
+- `technical/interfaces/captures/`: 15 JPEG, 2,2 MiB en total.
 
 **Herramienta.** `apps/captures.ts`:
 - verifica el sello del `dist`: commit `79766630…`, `treeClean`;
@@ -97,7 +97,7 @@ Solo cambian archivos de `docs/`, `tools/docs/` y documentos de la raíz. No cam
 
 **`docs/DATA_DICTIONARY.md`:** tres filas corregidas:
 - los valores de `meta.condition`;
-- la deceleración, que es el doble de `accel`;
+- la deceleración. *D6: esta corrección de D4 era errónea: decía que la deceleración era el doble de `accel`. Al llegar, el robot frena a `accel`, y el doble es solo un tope. D6 la rehace (§8, H01);*
 - la quinta categoría de C09, `off_task`.
 
 La prueba `dataDictionary.test.ts` sigue en verde.
@@ -117,8 +117,9 @@ La prueba `dataDictionary.test.ts` sigue en verde.
 - **Índices:** `technical/README.md` (tabla de fases y documentación anotada), `TOOLS.md`, `validation/README.md`, `diagrams/README.md` y `tools/docs/README.md`.
 - **Herramienta nueva:** `validation/references.ts`, que comprueba los enlaces de todo el Markdown.
 - **Determinismo:** `validation/determinism.ts` incluye ahora la verificación de arquitectura, su regresión y la de referencias.
-- **Tamaño.** La fase D añade **3,46 MB** al árbol versionado: 15 capturas JPEG (2,2 MB), 13 SVG de diagramas (0,9 MB) y JSON de validación.
-  - Sobre la etiqueta final, el total pasa de 28,5 MB (fases A–C, tamaño aceptado por Work en C8) a **31,9 MB**.
+- **Tamaño.** La fase D (D1–D5) añade **3,46 MiB** al árbol versionado: 15 capturas JPEG (2,2 MiB), 13 SVG de diagramas (0,9 MiB) y JSON de validación.
+  - Sobre la etiqueta final, el total pasa de 28,5 MiB (fases A–C, tamaño aceptado por Work en C8) a **31,9 MiB**.
+  - *D6: estas cifras se publicaron antes con la unidad «MB», pero eran MiB (H14). El valor definitivo tras D6 está en §8.*
   - No se ha configurado LFS ni se ha tocado la release privada. Se somete a Work.
 
 ## 3. Pruebas ejecutadas
@@ -183,7 +184,7 @@ No se repite la batería E2E: el simulador no cambia. Las capturas nuevas se hic
    | D-003 Sin backend, persistencia local | sin backend y con exportación en el cliente, pero **sin IndexedDB ni localStorage**: la sesión vive en memoria y se descarga | aplicada en parte |
    | D-004 Escenario de unos 180 × 72 m | sector de 144 × 80 m tras D-014, D-017 y D-021 | sustituida |
    | D-005 Arquetipo parametrizado | parámetros exportados en `params`; valores distintos de los iniciales (`ROBOT_SPECIFICATION.md` §5.2) | aplicada con otros valores |
-   | D-006 Estados y patrulla | otros estados y sin patrulla (D-019, D-031) | sustituida |
+   | D-006 Estados y patrulla | otros estados y sin patrulla (D-031). *D6: antes citaba también D-019, que no define estados* | sustituida |
    | D-007 Guion y Mago de Oz | flujo fijo de pantallas y Mago de Oz con guion cerrado (D-033); sin árbol de diálogo multilingüe | aplicada en parte |
    | D-008 `sim.*` / `participant.*` | actores sin `sim.*`; `t_elapsed` en lugar de `t_sim`; columna `origin` | sustituida por el modelo de actores |
    | D-009 Idiomas | solo español en la interfaz | no aplicada |
@@ -209,6 +210,110 @@ No se repite la batería E2E: el simulador no cambia. Las capturas nuevas se hic
 - **Fase E**, pendiente de autorización: identidad visual, presentación profesional del repositorio y README bilingüe. El README actual sigue con el estado del bloque 3, como señaló la auditoría.
 - Decisión de Work sobre las propuestas de §5.
 
+## 8. D6 · Correcciones de la revisión independiente
+
+**Origen.** Codex no pudo revisar la fase D porque se agotó su cuota de uso. A petición de Fabricio, Claude Code hizo una revisión independiente con tres revisores separados (validación T4, arquitectura y hechos de la documentación), y comprobó cada hallazgo en el código.
+
+**Qué encontró.** 28 problemas reales:
+- 15 de contenido: afirmaciones falsas o imprecisas;
+- 9 huecos de la validación T4 (D1);
+- 4 huecos del verificador de arquitectura (D2).
+
+Fabricio aprobó corregirlos todos en D6.
+
+**Cómo se demuestra cada corrección.**
+1. Las regresiones añaden un caso por hueco.
+2. Cada caso nuevo se ejecuta también con la herramienta tal como estaba al final de D5 (`8b4ef35`), sobre los diagramas o entradas de esa versión con el mismo defecto (`tools/docs/lib/before.ts`).
+3. Así queda registrado que el defecto pasaba antes, que ahora falla por el motivo esperado y que el caso válido sigue pasando.
+
+No se ha ajustado ninguna tolerancia ni criterio para obtener resultados. La única tolerancia nueva es la de la deceleración medida, ±0,05 m/s², fijada antes de medir; la de los anillos de espera pasa de 10 mm a 1 mm, la de todos los demás elementos.
+
+### 8.1 Matriz D6
+
+| ID | Hallazgo | Archivos afectados | Corrección | Evidencia | Estado |
+|---|---|---|---|---|---|
+| H01 | El robot «frena a 1,0 m/s²»: falso. Al llegar frena a 0,5 m/s² (perfil `√(2·a·d)`); 1,0 m/s² es solo el tope | `ROBOT_SPECIFICATION.md` §5.2, `DATA_DICTIONARY.md`, notas para Claude Desktop, ARQ-08, `ARCHITECTURE.md` §9, `AUDIT.md`; de la fase B: `robot/CAPABILITIES.md`, `robot-functional-architecture.mmd` y ROB-008 (rev. B) | texto corregido en todos, con nota del cambio; ROB-008 pasa a la revisión B | deceleración **medida** con `RobotController` en el verificador: mediana de llegada 0,512 m/s², máx. 0,617; pausa 1,0. Caso `old-deceleration`: antes pasaba, ahora F-1 | corregido |
+| H02 | «No hay reanudación automática tras un bloqueo»: falso | `ARCHITECTURE.md` §6 | `blocked → guide` documentada como automática; columna «Tipo» | `mission.ts:551-552`; arista «automática · step() · robot.unblocked» verificada por R-3 | corregido |
+| H03 | «La inspección no ejecuta pasos»: falso | `ARCHITECTURE.md` §2, ARQ-01 | las recetas ejecutan `step()` | `stateCatalogue.ts:32-33`, enlace `#L32` verificado (M-3) | corregido |
+| H04 | «Solo en `7976663`» para C01, C09 y C10: inexacto | ARQ-13, `ARCHITECTURE.md` §14, notas para Claude Desktop, `T4-OBS-3_NOTA.md` | «no en `8a91a40`, desde el bloque N» | C-2 comprueba con Git el commit que añadió cada vista (`c3346df`, `58df637`, `16f146e`); C-4 prohíbe «solo 7976663». Casos `wrong-block` y `solo-7976663`: antes pasaban | corregido |
+| H05 | El README de interfaces afirmaba algo no verificado sobre las capturas de la memoria | `interfaces/README.md` | se elimina; ahora dice en qué vistas aparece la franja de aviso | `className="disclaimer"` en PassengerApp, InspectApp y RobotConceptsApp, no en ResearcherApp | corregido |
+| H06 | Web Lock: «8 intentos» | ARQ-04 | 9 intentos (8 reintentos cada 250 ms) | F-1 calcula N + 1 a partir de `tryAcquire(N)`. Caso `old-web-lock`: antes pasaba | corregido |
+| H07 | Reproducción: «exige session@0.1 o @0.2»; la comprobación leía un comentario | ARQ-12, `ARCHITECTURE.md` §13 | solo exige el prefijo `airport-hri-lab/session@` | F-1 contra el código (`s.schema.startsWith`). Caso `old-replay-schema`: antes pasaba | corregido |
+| H08 | ARQ-03 daba a entender que el operador exporta | ARQ-03; verificador | nodos separados; nueva comprobación P-5 de emisor y receptor de cada mensaje | P-5 coteja 28 parejas con `post({ kind` y `m.kind ===`. Caso `operator-receives-export`: antes pasaba | corregido |
+| H09 | Nota de ARQ-09: «el reinicio abre el intento» | ARQ-09 | «crea el intento siguiente en `not_started`» | arista `closed → not_started` observada (A-2) | corregido |
+| H10 | Para los estados se citaba D-019, que no los define | `ROBOT_SPECIFICATION.md` §5.2, informe §5 | D-006 (inicial) y D-031 | `DECISIONS.md` L229-247: D-031 nombra `paused`, `waiting_passenger` y `blocked` | corregido |
+| H11 | Descripción inexacta de la fila «Control» del investigador | `interfaces/README.md` | texto exacto | `ResearcherApp.tsx:164` | corregido |
+| H12 | Referencia de línea incompleta (tarjeta de tarea) | `interfaces/README.md` | `:389`, `:433`, `:441-442`, `:373` y `:79-81` | lectura de `PassengerApp.tsx` | corregido |
+| H13 | La matriz daba «ambos» escenarios al operador | `traceability/inventory.ts` → `COVERAGE.md` | `ab` | `wizardConfigProblem` (`mission.ts:717`) | corregido |
+| H14 | Tamaños en MiB etiquetados como «MB» | informe, PR | unidades MiB y valor definitivo (§8.3) | `git ls-tree -l` | corregido |
+| H15 | «Vertical» con dos sentidos en las notas para Claude Desktop | notas para Claude Desktop §2 y §6 | se distinguen el formato apaisado y «sin inclinar» | `conceptB.ts:41-44` | corregido |
+| H16 | Una fila de cintas sin la cinta pasaba | `t4-compare.ts` | la caja de la cinta de cada fila se comprueba (x0…x1, 0,875–0,925 m) | caso «cinta ausente con postes y bases»: antes pasaba, ahora «cinta ausente» | corregido |
+| H17 | Un elemento duplicado bajo un grupo sin nombre no se detectaba; un nombre `.NNN` en el GLB podía confundirse tras la normalización | `glb.ts` (`glbNameIssues`, sufijo `.NNN`), `t4-compare.ts` | nombres únicos a cualquier profundidad; motivo explícito para `.NNN` | caso de duplicado: antes pasaba. Caso `.NNN`: antes se detectaba por otra vía (la duplicidad en Blender), ahora con su motivo | corregido |
+| H18 | El suelo solo se comprobaba en A/B, y solo su presencia | `t4-compare.ts` | suelo en los dos escenarios, con su rectángulo exacto | casos «suelo ausente (facturación)» y «suelo alterado (A/B)»: antes pasaban. El plano pasa de 62 a 64 filas | corregido |
+| H19 | Un GLB corrupto acababa en excepción o en geometría inválida | `t4-compare.ts` | se valida antes de leer; un archivo rechazado es un fallo estructurado y no se lee | caso del archivo cortado: antes, excepción. Caso del accesor corrupto: antes leía geometría inválida y daba motivos engañosos (malla de quioscos ausente) | corregido |
+| H20 | Los anillos de espera aceptaban 10 mm con `ok: true` fijo | `t4-compare.ts` | la misma tolerancia de 1 mm que el resto | caso «anillo desplazado 5 mm»: antes pasaba, ahora «desviación 0,005 m» | corregido |
+| H21 | El caso `Node_<índice>` no probaba su propia comprobación | regresión de integridad | nombre sin colisión; exige el motivo `Node_` y ningún «duplicado» | regresión | corregido |
+| H22 | La descripción del caso del poste ausente era errónea (también movía la cinta) | regresión de integridad | solo se mueve la cabeza del poste; se exige que no aparezca «cinta» | regresión | corregido |
+| H23 | No se comparaba el número de mallas de cada grupo con Blender | `glb.ts` (`meshNodes`), `t4-compare.ts` | comparación exacta GLB/Blender; hoy coinciden en todos los grupos | caso «una malla menos con la misma caja»: antes pasaba | corregido |
+| H24 | Un objeto vacío de Blender se etiquetaba «emparejamiento ambiguo» | `t4-compare.ts` | «objeto de Blender sin geometría» | caso: antes «emparejamiento ambiguo» | corregido |
+| H25 | Las etiquetas de los diagramas admitían eventos de otro camino, calificadores intercambiados y desenlaces cambiados | `explore-mission.ts`, `verify-architecture.ts`, ARQ-05, ARQ-06 y ARQ-09 | cada evento se atribuye a la función que lo emite; se comprueba línea a línea con calificadores; «automática» marca las transiciones de `step()` | casos `event-other-path` ×2, `swapped-c09-qualifiers` y `swapped-outcomes`: antes pasaban. `automatic-not-marked` es un requisito nuevo | corregido |
+| H26 | La arista `not_started → open` se añadía sin observarla | `explore-mission.ts` | «Empezar» es una acción observada | antes «×1» fijo; ahora 1492 observaciones en las 6 configuraciones | corregido |
+| H27 | ARQ-OBS-1 estaba incompleta y su comprobación era débil | `verify-architecture.ts` (X-1), `ARCHITECTURE.md` §7 | comparación por configuración; las filas deben coincidir exactamente; dos filas nuevas de C09 (`openDestinations()`) | casos `api-only-rows-missing` y `api-only-wrong-row`: antes pasaban | corregido |
+| H28 | No se comprobaban los nombres sin paréntesis ni las rutas con comodines | `verify-architecture.ts` (N-6, N-7), ARQ-03 | N-7 comprueba los nombres de componentes; N-6 exige que una ruta con comodines corresponda a algún archivo | casos `bare-name-missing` y `glob-path-no-match`: antes pasaban; ARQ-03 corregido a `src/data/**/*.json` | corregido |
+
+### 8.2 Resultados tras D6
+
+Se conservan los resultados de D5 (§3). Cambios en las cifras:
+
+| Prueba | D5 | D6 |
+|---|---|---|
+| `t4-compare.ts` | 62/62 filas del plano; 8/8 | **64/64** (se añade el suelo de cada escenario), con las cintas comprobadas; mismo número de mallas que Blender en los 64 grupos; **8/8** |
+| `t4-integrity.regression.ts` | 10 casos | **20 casos y el control**: 2 corregidos y 10 nuevos con la herramienta anterior: 6 pasaban, 1 acababa en excepción y 3 fallaban por otro motivo |
+| `verify-architecture.ts` | 166/166 | **186/186**: comprobación por línea, «automática», API por configuración, P-5, N-7, C-4 y deceleración medida |
+| `architecture-diagrams.regression.ts` | 16 errores y el control | **31 errores y el control**, más la evidencia H26. De los 15 casos D6, 14 pasaban con el verificador anterior y 1 es un requisito nuevo |
+| Cobertura | 94/94 | **94/94** (el operador figura ahora en el escenario «ab») |
+
+### 8.3 Tamaño definitivo
+
+**Total.** D6 añade **0,18 MiB** (192 469 bytes). El árbol versionado ocupa 69,06 MiB, frente a 36,93 MiB de la etiqueta final. Lo añadido por las fases A–D6 suma **32,13 MiB**:
+- 28,5 MiB de las fases A–C;
+- 3,46 MiB de D1–D5;
+- 0,18 MiB de D6.
+
+**Qué aporta D6:**
+- `architecture-verification.json`, que ahora registra los métodos, eventos y calificadores de cada arista (+63 KiB);
+- las dos regresiones y sus resultados (+45 KiB);
+- la lámina ROB-008, revisión B (+12 KiB en el PNG).
+
+**Respecto a lo aceptado por Work.** Supera en 0,2 MiB los «aproximadamente 31,9 MiB» que Work aceptó. Se le comunica.
+- Sin LFS.
+- La release privada no se ha tocado.
+- Las vistas previas se conservan con su calidad.
+
+### 8.4 Validaciones finales de D6
+
+| Prueba | Resultado |
+|---|---|
+| `lib/invariants.ts` | etiqueta → `79766630b437…`; `git diff final-2026-12-11 -- src tests package.json … floorplans` **vacío**; sin referencias privadas versionadas |
+| `npm run typecheck` · `npx vitest run` | sin errores · **22 archivos, 252/252** |
+| Regresiones de B, C y D | `gltf-validation`, `hlr-chain`, `pdf-scale`, `t4-blender`, `t4-integrity` y `architecture-diagrams`: **REGRESIÓN OK** las seis |
+| `t4-compare.ts` | glTF completo (0 errores, 0 avisos) · identificadores únicos a cualquier profundidad · plano ↔ escena **64/64** · escena ↔ Blender **33/33 y 31/31**, con el mismo número de mallas · IoU 0,9994 / 0,9924 · rejillas y rutas como la referencia: **APROBADO (8/8)** |
+| `robot-compare.ts` | **38/38**, sin cambios |
+| Escalas impresas | regresión `pdf-scale` OK. ROB-008, la única lámina con contenido nuevo, es «sin escala»; las láminas con escala no cambian |
+| `verify-architecture.ts` | **186/186** |
+| `build-coverage.ts` | **94/94** |
+| `references.ts` | 77 archivos · 1129 enlaces · **0 rotos** |
+| `verify-audit.ts` | 28 comprobaciones · 0 discrepancias (D-1 informa de la corrección) |
+| `determinism.ts` (sin navegador ni Blender) | **43/43** idénticos; 9 no regenerados, por diseño |
+| `manifest-check.ts` | 242 salidas (3 en la release privada) · 1339 entradas con hash · 44 por referencia de Git · **0 discrepancias** |
+
+**Referencias de Git en el manifiesto.** Tres generadores cambiados en D6, o antes, quedan como entradas por referencia, siempre que el hash registrado sea exactamente el de esa versión:
+- `robot/sheets.ts` (D6, revisión B de ROB-008): `8b4ef35` para las láminas que no cambian;
+- `blender/build_t4_blend.py` y `t4/blender.ts`: `c1c5c6e`;
+- `apps/captures.ts`: `5963548`.
+
+**E2E.** No se repite la batería: el simulador no cambia.
+
 ## Commits
 
 | Commit | Contenido |
@@ -218,3 +323,4 @@ No se repite la batería E2E: el simulador no cambia. Las capturas nuevas se hic
 | D3 | Interfaces HTML: fichas, capturas de la versión final y cobertura 94/94 |
 | D4 | Coherencia: `ROBOT_SPECIFICATION.md` §5, TRACEABILITY, ROADMAP, DATA_DICTIONARY, auditoría, figuras del plano y notas para Claude Desktop |
 | D5 | Índices, referencias, adaptación de la regresión de C8, manifiesto, determinismo y este informe |
+| D6 | Corrección de los 28 hallazgos de la revisión independiente, regresiones antes/después, ROB-008 rev. B y matriz D6 (§8) |

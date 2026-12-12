@@ -9,6 +9,10 @@
 //   - figures: each number printed in a diagram is recomputed from the code or the data (FACTS below);
 //   - cases (ARQ-13): status of C01–C10 as in docs/TRACEABILITY.md §5 «Estado al cierre»; «solo 7976663» checked with git;
 //   - ARCHITECTURE.md: each embedded ```mermaid block is byte-identical to its .mmd; links, anchors and #Lnn lines resolve.
+// D6 (independent review of phase D): edge labels are checked LINE BY LINE — methods, events of the same code path and
+// qualifiers (C09 response kind, attempt outcome) must have produced that edge; transitions made by step() must be marked
+// «automática» and no other; the API-only transitions are computed per configuration and must equal the ARQ-OBS-1 rows;
+// bare identifiers and src paths with wildcards are checked; «no en 8a91a40, desde el bloque N» is checked with git.
 // Writes docs/technical/validation/architecture-verification.json. Exit 1 when any check fails.
 // Usage: node --no-warnings tools/docs/diagrams/verify-architecture.ts [--dir <diagrams>] [--doc <md>] [--out <json>]
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -17,9 +21,9 @@ import { abs, git, SOURCE_TAG, sourceCommit } from '../lib/env.ts';
 import { record } from '../lib/manifest.ts';
 import { checkMarkdownLinks } from '../lib/markdown.ts';
 import { loadPlan, loadScenarios, loadWizardScript } from '../lib/sources.ts';
-import { exploreMission, type ObservedEdge } from './explore-mission.ts';
+import { exploreMission, CONFIGS, type ObservedEdge } from './explore-mission.ts';
 import { ROBOT_STATES, KIOSK_SCREENS, DEFAULT_MISSION_PARAMS, SESSION_SCHEMA, MissionSim } from '../../../src/sim/mission/mission.ts';
-import { DEFAULT_ROBOT_MOTION } from '../../../src/sim/robot/robotController.ts';
+import { DEFAULT_ROBOT_MOTION, RobotController } from '../../../src/sim/robot/robotController.ts';
 import { DEFAULT_PASSENGER } from '../../../src/sim/passenger/passengerController.ts';
 import { buildGrid, DEFAULT_NAV_PARAMS } from '../../../src/sim/nav/grid.ts';
 import { FAITHFUL_TEXT_VERSIONS } from '../../../src/sim/replay/replay.ts';
@@ -49,6 +53,12 @@ const viewsAt = (main: string) => [...main.matchAll(/view === '([a-z-]+)'/g)].ma
 const VIEWS = viewsAt(src('src/main.tsx')), VIEWS_8A91A40 = viewsAt(git('show', '8a91a40:src/main.tsx'));
 const OUTCOMES = /Outcome = ([^;]+);/.exec(src('src/sim/mission/mission.ts'))![1]!.match(/'([a-z_]+)'/g)!.map((s) => s.slice(1, -1));
 const FIDELITY = /Fidelity = ([^;]+);/.exec(src('src/sim/replay/replay.ts'))![1]!.match(/'([a-z_]+)'/g)!.map((s) => s.slice(1, -1));
+const RESPONSE_KINDS = /kind: z\.enum\(\[([^\]]+)\]\)/.exec(src('src/sim/wizard/script.ts'))![1]!.match(/'([a-z_]+)'/g)!.map((s) => s.slice(1, -1));
+const QUALIFIERS = [...RESPONSE_KINDS, ...OUTCOMES];
+const ALL_SRC = Object.values(text).join('\n');
+const MERMAID_WORDS = new Set(['stateDiagram', 'sequenceDiagram', 'flowchart', 'subgraph']);
+/** git pathspec-like glob, strict: `*` does not cross `/`, `**` does */
+const globRe = (g: string) => new RegExp('^' + g.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*\//g, '(?:.*/)?').replace(/\*\*/g, '.*').replace(/(?<!\.)\*/g, '[^/]*') + '$');
 
 /** Is `name` defined in src? function/class/const, a method with its body, or a property holding a function. */
 const defIn = (t: string, name: string) => new RegExp(`\\b(?:function|class)\\s+${name}\\b|\\b(?:const|let)\\s+${name}\\b|^[ \\t]+(?:(?:private|public|protected|readonly|static|async|get|set)\\s+)*${name}\\s*\\([^\\n]*\\)[^\\n;]*\\{|\\b${name}\\s*:\\s*\\(`, 'm').test(t);
@@ -87,9 +97,14 @@ for (const [k, t0] of Object.entries(D)) {
   const calls = [...new Set([...t.matchAll(/(?<![\w.])([A-Za-z_][\w]*(?:\.[A-Za-z_][\w]*)*)\((?![\["(])/g)].map((m) => m[1]!))];
   const unresolved = calls.map((c) => ({ c, r: symbolDefined(c) })).filter((x) => !x.r.ok).map((x) => x.c);
   check('N-5', k, 'cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada', unresolved.length === 0, { named: calls.length, unresolved });
-  const paths = [...new Set([...t0.matchAll(/\bsrc\/[\w./-]*[\w]/g)].map((m) => m[0]))];
-  const missing = paths.filter((p) => !existsSync(abs(p)));
-  check('N-6', k, 'cada ruta src/… existe', missing.length === 0, { named: paths.length, missing });
+  // D6: a path with wildcards must match at least one tracked file (until D5 it was cut at the `*`)
+  const paths = [...new Set([...t0.matchAll(/\bsrc\/[\w./*-]*[\w*]/g)].map((m) => m[0]))];
+  const missing = paths.filter((p) => (p.includes('*') ? !SRC.some((f) => globRe(p).test(f)) : !existsSync(abs(p))));
+  check('N-6', k, 'cada ruta src/… existe (con comodines: corresponde al menos a un archivo)', missing.length === 0, { named: paths.length, missing });
+  // D6: names written WITHOUT parentheses (components, functions, variables in camelCase / PascalCase) must exist in src
+  const bare = [...new Set([...t.matchAll(/(?<![\w.\/-])([A-Za-z_$]*[a-z][A-Z][A-Za-z0-9_]*)(?![\w(])/g)].map((m) => m[1]!))].filter((x) => !MERMAID_WORDS.has(x));
+  const unknownBare = bare.filter((x) => !new RegExp(`\\b${x.replace(/\$/g, '\\$')}\\b`).test(ALL_SRC));
+  check('N-7', k, 'cada nombre de código sin paréntesis existe en src', unknownBare.length === 0, { named: bare.length, unknown: unknownBare });
 }
 
 // ---------------------------------------------------------------- figures (each printed value recomputed)
@@ -98,6 +113,19 @@ const rg = buildGrid(plan, DEFAULT_NAV_PARAMS), pg = buildGrid(plan, DEFAULT_MIS
 const P = DEFAULT_MISSION_PARAMS, M = DEFAULT_ROBOT_MOTION, F = P.following, C = P.collisions;
 const block = P.robotNav.footprintRadius + P.passengerNav.footprintRadius + C.frontMargin;
 const has = (f: string, re: RegExp) => re.test(src(f));
+// D6: deceleration MEASURED with the real RobotController (fixed 50 ms steps, straight 20 m path): the median rate while
+// braking to arrive, the largest rate of that approach, and the rate after pause(). Measurement tolerance ±0.05 m/s²
+// (10 % of accel) for the median of a discrete profile, fixed before measuring.
+const decel = (() => {
+  const dt = 0.05, rc = new RobotController({ x: 0, y: 0 }, 0); rc.setPath([{ x: 0, y: 0 }, { x: 20, y: 0 }]);
+  const rates: number[] = []; let v0 = 0;
+  for (let i = 0; i < 2000 && rc.state === 'moving'; i++) { rc.step(dt); if (rc.speed < v0 - 1e-9 && rc.state === 'moving') rates.push((v0 - rc.speed) / dt); v0 = rc.speed; }
+  const sorted = [...rates].sort((a, b) => a - b), median = sorted[Math.floor(sorted.length / 2)] ?? NaN;
+  const rp = new RobotController({ x: 0, y: 0 }, 0); rp.setPath([{ x: 0, y: 0 }, { x: 50, y: 0 }]); for (let i = 0; i < 80; i++) rp.step(dt);
+  const vBefore = rp.speed; rp.pause(); rp.step(dt);
+  return { arrivalMedian: Number(median.toFixed(3)), arrivalMax: Number(Math.max(...rates).toFixed(3)), pausedRate: Number(((vBefore - rp.speed) / dt).toFixed(3)), samples: rates.length };
+})();
+const acquire = Number(/tryAcquire\((\d+)\);/.exec(src('src/apps/passenger/PassengerApp.tsx'))?.[1] ?? NaN);
 const PA = 'src/apps/passenger/PassengerApp.tsx', RC = 'src/sim/robot/robotController.ts';
 const sample = new MissionSim(plan, scen.ab, {}, P, { wall: () => '2026-12-12T00:00:00.000Z', real: () => 0 });
 const exportKeys = Object.keys(sample.exportSession()).join(' · '), eventKeys = Object.keys(sample.events()[0]!).join(' · ');
@@ -114,13 +142,15 @@ const FACTS: Array<[string, string, boolean]> = [
   ['ARQ-08', 'como máximo π/2 rad/s', M.turnRate === Math.PI / 2],
   ['ARQ-08', `mínimo de ${es(M.cruiseSpeed, 1).replace(/^1$/, '1,0')} m/s × turnFactor`, true], ['ARQ-08', 'nunca menor que 0,2', has(RC, /Math\.max\(0\.2, Math\.cos\(Math\.min\(Math\.abs\(err\), Math\.PI \/ 2\)\)\)/)],
   ['ARQ-08', `raíz de 2 × ${es(M.accel)} × (distancia restante − ${es(M.arriveTolerance * 0.5)})`, has(RC, /Math\.sqrt\(2 \* this\.params\.accel \* Math\.max\(0, remaining - this\.params\.arriveTolerance \* 0\.5\)\)/)],
-  ['ARQ-08', `acelera a ${es(M.accel)} m/s² y frena a ${es(M.accel * 2, 1).replace(/^1$/, '1,0')} m/s²`, has(RC, /this\.params\.accel \* 2 \* dt/)],
+  ['ARQ-08', `acelera a ${es(M.accel)} m/s² · al llegar frena con el perfil brake: ${es(M.accel)} m/s²`, Math.abs(decel.arrivalMedian - M.accel) <= 0.05],
+  ['ARQ-08', `la velocidad baja como mucho ${es(M.accel * 2, 1).replace(/^1$/, '1,0')} m/s² por segundo`, has(RC, /this\.params\.accel \* 2 \* dt/) && decel.arrivalMax <= M.accel * 2 + 1e-6 && Math.abs(decel.pausedRate - M.accel * 2) <= 1e-6],
+  ['ARQ-08', 'si lo rechaza, la velocidad pasa a 0 en ese paso', has(RC, /this\.moveRefused = true; this\.speed = 0;/)],
   ['ARQ-08', `a menos de ${es(block)} m`, true], ['ARQ-08', `o de ${es(block + C.releaseMargin)} m si ya está bloqueado`, true],
   ['ARQ-08', `a ${es(M.arriveTolerance)} m por debajo de 0,05 m/s`, has(RC, /this\.speed < 0\.05/)],
   ['ARQ-08', `mayor que ${es(F.lostDistance)} m durante ${es(F.lostSeconds)} s`, true], ['ARQ-08', `${es(F.recoverDistance)} m o menos durante ${es(F.recoverSeconds)} s`, true],
   ['ARQ-08', `se aleja de nuevo de ${es(F.recoverDistance)} m`, true], ['ARQ-05', `(${es(F.recoverDistance)} m durante ${es(F.recoverSeconds)} s)`, true],
   ['ARQ-06', `más de ${es(P.kioskRange)} m`, true],
-  ['ARQ-04', '8 intentos de 250 ms', has(PA, /tryAcquire\(8\)/) && has(PA, /tryAcquire\(left - 1\), 250\)/)],
+  ['ARQ-04', `${acquire + 1} intentos (${acquire} reintentos cada 250 ms)`, has(PA, /if \(left > 0\) window\.setTimeout\(\(\) => tryAcquire\(left - 1\), 250\)/)],
   ['ARQ-04', `STALE_MS = ${STALE_MS} ms`, true], ['ARQ-04', CHANNEL_NAME, true], ['ARQ-04', PASSENGER_LOCK.split('/')[1]!, true],
   ['ARQ-04', 'cada 100 ms como mínimo', has(PA, /now - lastPub\.current < 100\)/)], ['ARQ-03', 'cada 100 ms como mínimo', has(PA, /now - lastPub\.current < 100\)/)],
   ['ARQ-04', 'lotes de 100 ms', has(PA, /setTimeout\(flushNow, 100\)/)], ['ARQ-03', 'lotes de 100 ms', has(PA, /setTimeout\(flushNow, 100\)/)],
@@ -135,7 +165,7 @@ const FACTS: Array<[string, string, boolean]> = [
   ['ARQ-11', `(${script.categories.map((c) => c.id).join(', ')})`, true], ['ARQ-11', `guion ${script.id}`, true],
   ['ARQ-12', `${FAITHFUL_TEXT_VERSIONS.join(' y ')}`, true], ['ARQ-12', FIDELITY.join(' · '), true],
   ['ARQ-12', 'velocidad ×0,5 ×1 ×2 ×4', has('src/apps/replay/ReplayApp.tsx', /const SPEEDS = \[0\.5, 1, 2, 4\];/)],
-  ['ARQ-12', 'session@0.1 o @0.2', has('src/apps/replay/ReplayApp.tsx', /session@0\.1 or 0\.2/)],
+  ['ARQ-12', 'exige que schema empiece por airport-hri-lab/session@', has('src/apps/replay/ReplayApp.tsx', /s\.schema\.startsWith\('airport-hri-lab\/session@'\)/)],
   ['ARQ-13', `${(src('src/apps/inspect/stateCatalogue.ts').match(/id: 'ST-/g) ?? []).length} estados`, true],
   ['ARQ-13', 'guion c09-v2', script.id === 'c09-v2'],
 ];
@@ -179,17 +209,27 @@ function compareFsm(id: string, k: string, observed: ObservedEdge[], states: rea
   const obs = resetTo ? observed.filter((e) => e.from !== e.to && !(resetOnly(e) && e.to === resetTo)) : observed;
   const cmp = eqSet(edges.map((e) => `${e.from}->${e.to}`), obs.map((e) => `${e.from}->${e.to}`));
   check(`${id}-2`, k, 'aristas del diagrama = aristas observadas al ejecutar la misión real con los botones del panel', cmp.ok, cmp);
-  const byPair = new Map<string, string[]>(); for (const e of edges) byPair.set(`${e.from}->${e.to}`, [...(byPair.get(`${e.from}->${e.to}`) ?? []), e.label]);
+  // D6: each label LINE on its own (until D5 the lines of one pair were concatenated and the events were those of the
+  // whole action batch): its methods produced the edge; its events were emitted by the same code path in the same
+  // instant as the transition under one of those methods; its qualifiers were observed with those methods; a line
+  // naming step() is marked «automática» and only those
+  const methodsOf = (label: string) => [...label.matchAll(/([A-Za-z_]\w*)\(\)/g)].map((m) => m[1]!).filter((x) => x !== 'MissionSim');
   const bad: unknown[] = [];
-  for (const [pair, labels] of byPair) {
-    const o = obs.find((e) => `${e.from}->${e.to}` === pair); if (!o) continue;
-    const label = labels.join(' '), methods = [...label.matchAll(/([A-Za-z_]\w*)\(\)/g)].map((m) => m[1]!).filter((x) => x !== 'MissionSim');
-    const events = [...label.matchAll(/(?<![\w.])(participant|robot|moderator|operator|system)\.[a-z_]+/g)].map((m) => m[0]);
-    const wrongM = methods.filter((x) => !o.methods.includes(x)), wrongE = events.filter((x) => !o.events.includes(x) && x !== 'robot.state_changed' && x !== 'robot.screen_changed');
-    const missingM = o.methods.filter((x) => x !== 'resetAttempt' && !methods.includes(x));
-    if (wrongM.length || wrongE.length || missingM.length) bad.push({ pair, wrongMethods: wrongM, wrongEvents: wrongE, methodsNotNamed: missingM, observed: { methods: o.methods, events: o.events } });
+  for (const e of edges) {
+    const pair = `${e.from}->${e.to}`, o = obs.find((x) => `${x.from}->${x.to}` === pair); if (!o) continue;
+    const methods = methodsOf(e.label);
+    const events = [...e.label.matchAll(/(?<![\w.])(participant|robot|moderator|operator|system)\.[a-z_]+/g)].map((m) => m[0]);
+    const quals = QUALIFIERS.filter((q) => new RegExp(`(?<![\\w])${q}(?![\\w])`).test(e.label));
+    const seenE = new Set(methods.flatMap((m) => o.byMethod[m]?.events ?? [])), seenQ = new Set(methods.flatMap((m) => o.byMethod[m]?.qualifiers ?? []));
+    const wrongM = methods.filter((m) => !o.byMethod[m]), wrongE = events.filter((x) => !seenE.has(x) && x !== 'robot.state_changed' && x !== 'robot.screen_changed'), wrongQ = quals.filter((q) => !seenQ.has(q));
+    const auto = /(?<![\w])automática(?![\w])/.test(e.label), stepLine = methods.includes('step');
+    const problems = [...(methods.length ? [] : ['la línea no nombra ningún método']), ...(auto !== stepLine ? [stepLine ? 'transición de step() sin marcar «automática»' : '«automática» en una transición que hace una acción'] : [])];
+    if (wrongM.length || wrongE.length || wrongQ.length || problems.length) bad.push({ pair, line: e.label, wrongMethods: wrongM, wrongEvents: wrongE, wrongQualifiers: wrongQ, problems, observed: Object.fromEntries(methods.filter((m) => o.byMethod[m]).map((m) => [m, o.byMethod[m]])) });
   }
-  check(`${id}-3`, k, 'cada método y evento de una arista la produjo en la ejecución, y la etiqueta nombra todos los métodos que la producen', bad.length === 0, bad);
+  // every method that produces the edge is named on one of its lines (reset edges of robot/panel: in the note)
+  const notNamed = obs.flatMap((o) => { const named = new Set(edges.filter((e) => e.from === o.from && e.to === o.to).flatMap((e) => methodsOf(e.label))); return o.methods.filter((m) => !(resetTo && m === 'resetAttempt') && !named.has(m)).map((m) => `${o.from}->${o.to}: ${m}`); });
+  check(`${id}-3`, k, 'cada línea de etiqueta: sus métodos producen la arista, sus eventos y calificadores salen del mismo camino de código, y «automática» marca exactamente las de step()', bad.length === 0, bad);
+  check(`${id}-6`, k, 'las etiquetas nombran todos los métodos que producen cada arista', notNamed.length === 0, notNamed);
   if (resetTo) {
     const resets = observed.filter((e) => e.methods.includes('resetAttempt') && e.from !== e.to);
     check(`${id}-4`, k, `resetAttempt() lleva a ${resetTo} desde cualquier estado, sin evento de cambio (nota del diagrama)`, resets.every((e) => e.to === resetTo) && notes(k).includes('resetAttempt()'), resets.map((e) => `${e.from}->${e.to}`));
@@ -204,13 +244,24 @@ check('R-5', 'ARQ-05/06/09', 'estado inicial: robot idle, panel welcome, intento
   && stateEdges('ARQ-05').some((e) => e.from === '[*]' && e.to === 'idle') && stateEdges('ARQ-06').some((e) => e.from === '[*]' && e.to === 'welcome'));
 check('A-5', 'ARQ-09', 'los tres desenlaces del código aparecen y se observaron', OUTCOMES.every((o) => body('ARQ-09').includes(o)) && eqSet(ui.attempt.find((e) => e.from === 'open')?.outcomes ?? [], OUTCOMES).ok, { code: OUTCOMES, observed: ui.attempt.find((e) => e.from === 'open')?.outcomes });
 const key = (e: ObservedEdge) => `${e.from}->${e.to}`;
-const apiOnly = [...api.robot, ...api.kiosk].filter((e) => e.from !== e.to && !e.methods.every((m) => m === 'resetAttempt')).flatMap((e) => {
-  const u = [...ui.robot, ...ui.kiosk].find((x) => key(x) === key(e));
-  const extra = e.methods.filter((m) => !(u?.methods ?? []).includes(m));
-  return extra.length ? [{ edge: key(e), methods: extra }] : [];
-});
+// D6: API-only = (edge, method) observed with direct calls in a configuration where the interface never produced it — per
+// configuration (until D5 the configurations were merged, which hid the C09 openDestinations() transitions)
+type ApiOnly = { edge: string; method: string; configs: string[] };
+const apiOnly: ApiOnly[] = [];
+for (const kind of ['robot', 'kiosk', 'attempt'] as const) for (const e of api[kind]) {
+  if (e.from === e.to) continue;
+  for (const [m, o] of Object.entries(e.byMethod)) {
+    const u = ui[kind].find((x) => key(x) === key(e))?.byMethod[m], cs = o.configs.filter((c) => !u?.configs.includes(c));
+    if (cs.length) apiOnly.push({ edge: key(e), method: m, configs: cs });
+  }
+}
 const doc = existsSync(abs(DOC)) ? readFileSync(abs(DOC), 'utf8') : '';
-check('X-1', DOC, 'las transiciones que solo admite la API (no el panel) están listadas en ARCHITECTURE.md', apiOnly.every((x) => { const [f, t] = x.edge.split('->'); return doc.includes(`\`${f}\` → \`${t}\``) && x.methods.every((m) => doc.includes(`\`${m}()\``)); }), apiOnly);
+const obsSection = doc.split('**ARQ-OBS-1')[1]?.split('\n\n').slice(0, 3).join('\n\n') ?? '';
+const obsRows = [...obsSection.matchAll(/^\| `(\w+)` → `(\w+)`( \(C09\))? \| `(\w+)\(\)` \|/gm)].map((m) => ({ edge: `${m[1]}->${m[2]}`, method: m[4]!, c09: !!m[3] }));
+const C09_ID = CONFIGS.find((c) => c.wizard)!.id;
+const xs = eqSet(obsRows.map((r) => `${r.edge} ${r.method}`), apiOnly.map((a) => `${a.edge} ${a.method}`));
+const c09Mismatch = obsRows.filter((r) => { const a = apiOnly.find((x) => x.edge === r.edge && x.method === r.method); return a && (a.configs.length === 1 && a.configs[0] === C09_ID) !== r.c09; });
+check('X-1', DOC, 'las filas de ARQ-OBS-1 son exactamente las transiciones que solo admite la API (por configuración), con «(C09)» cuando solo ocurren en C09', xs.ok && obsRows.length > 0 && c09Mismatch.length === 0, { ...xs, c09Mismatch, apiOnly });
 
 // ---------------------------------------------------------------- coverage of the protocol and of the C09 turn
 const kinds4 = [...body('ARQ-04').matchAll(/«([a-z_]+)»/g)].map((m) => m[1]!);
@@ -218,6 +269,32 @@ check('P-1', 'ARQ-04', 'ARQ-04 muestra los nueve kinds de ChannelMsg', eqSet(kin
 check('P-2', 'ARQ-04', 'ARQ-04 nombra las cuatro órdenes del moderador', MOD_CMDS.every((c) => new RegExp(`\\b${c}\\b`).test(body('ARQ-04'))), MOD_CMDS);
 const ops11 = [...body('ARQ-11').matchAll(/\bop=([a-z_]+)/g)].map((m) => m[1]!);
 check('P-3', 'ARQ-11', 'ARQ-11 muestra las siete operaciones del operador', eqSet(ops11, WIZARD_OPS).ok, eqSet(ops11, WIZARD_OPS));
+// D6: who sends and who receives each «kind» — every view named as the SENDER of a message must post that kind in its source
+// (`post({ kind: '…'`), and every view named as a RECEIVER must handle it (`m.kind === '…'`). Sequence diagrams: by the
+// participant's component; flowcharts: by the components named in the node labels (a node naming two views requires both).
+const appFile = (name: string) => CODE.find((f) => new RegExp(`export function ${name}\\(`).test(text[f]!));
+const posts = (app: string, kind: string) => { const f = appFile(app); return !!f && new RegExp(`post\\(\\{ kind: '${kind}'`).test(text[f]!); };
+const handles = (app: string, kind: string) => { const f = appFile(app); return !!f && new RegExp(`m\\.kind === '${kind}'`).test(text[f]!); };
+const appsIn = (label: string) => [...new Set([...label.matchAll(/\b([A-Z]\w*App)\b/g)].map((m) => m[1]!))];
+const roleProblems: string[] = []; let roleChecks = 0;
+for (const [k] of Object.entries(D)) {
+  const t = body(k);
+  if (/^\s*sequenceDiagram/m.test(t)) {
+    const part = Object.fromEntries([...t.matchAll(/^\s*(?:participant|actor) (\w+) as (.*)$/gm)].map((m) => [m[1]!, appsIn(m[2]!)]));
+    for (const m of t.matchAll(/^\s*(\w+)-{1,2}>>(\w+): (.*)$/gm)) for (const kind of [...m[3]!.matchAll(/«([a-z_]+)»/g)].map((x) => x[1]!)) {
+      for (const app of part[m[1]!] ?? []) { roleChecks++; if (!posts(app, kind)) roleProblems.push(`${k}: ${app} no envía «${kind}»`); }
+      for (const app of part[m[2]!] ?? []) { roleChecks++; if (!handles(app, kind)) roleProblems.push(`${k}: ${app} no atiende «${kind}»`); }
+    }
+  } else if (/^\s*flowchart/m.test(t)) {
+    // node labels are defined on their own line OR inline on an edge (`A -->|"…"| B["label"]`)
+    const label = Object.fromEntries([...t.matchAll(/(?<![\w|])(\w+)\[\(?"([^"]*)"\)?\]/g)].map((m) => [m[1]!, m[2]!]));
+    for (const m of t.matchAll(/^\s*(\w+)(?:\[\(?"[^"]*"\)?\])? -->\|"([^"]*)"\| (\w+)/gm)) for (const kind of [...m[2]!.matchAll(/«([a-z_]+)»/g)].map((x) => x[1]!)) {
+      for (const app of appsIn(label[m[1]!] ?? '')) { roleChecks++; if (!posts(app, kind)) roleProblems.push(`${k}: ${app} no envía «${kind}»`); }
+      for (const app of appsIn(label[m[3]!] ?? '')) { roleChecks++; if (!handles(app, kind)) roleProblems.push(`${k}: ${app} no atiende «${kind}»`); }
+    }
+  }
+}
+check('P-5', 'ARQ-03/04', 'cada vista nombrada como emisora de un mensaje lo envía en su código y cada receptora lo atiende', roleProblems.length === 0, { checked: roleChecks, problems: roleProblems });
 const wizEv = [...EVENT_TYPES.keys()].filter((e) => e.startsWith('operator.') && e !== 'operator.command_rejected');
 check('P-4', 'ARQ-11', 'ARQ-11 nombra los eventos del operador de un turno', wizEv.filter((e) => e !== 'operator.error').every((e) => body('ARQ-11').includes(e)), wizEv);
 
@@ -229,10 +306,17 @@ const caseEdges = [...body('ARQ-13').matchAll(/^\s*(C\d\d) -->\|"([^"]+)"\| (\w+
 const caseBad = Object.entries(caseRows).filter(([c, row]) => !caseEdges.some((e) => e.c === c && e.label.startsWith(expected(row))));
 check('C-1', 'ARQ-13', 'el estado de cada caso coincide con docs/TRACEABILITY.md §5 «Estado al cierre»', Object.keys(caseRows).length === 10 && caseBad.length === 0, { cases: Object.keys(caseRows), mismatches: caseBad.map(([c, r]) => ({ case: c, expected: expected(r) })) });
 const nodeLabel = (id: string) => new RegExp(`^\\s*${id}\\["([^"]+)"\\]`, 'm').exec(body('ARQ-13'))?.[1] ?? '';
-const only = caseEdges.filter((e) => e.label.includes('solo 7976663')).map((e) => ({ ...e, view: /\?view=([a-z-]+)/.exec(nodeLabel(e.to))?.[1] ?? null }));
-check('C-2', 'ARQ-13', '«solo 7976663»: la vista existe en 7976663 y no en 8a91a40', only.length > 0 && only.every((e) => e.view && VIEWS.includes(e.view) && !VIEWS_8A91A40.includes(e.view)), { claims: only.map((e) => `${e.c} → ?view=${e.view}`), views8a91a40: VIEWS_8A91A40 });
+// D6: «no en 8a91a40, desde el bloque N» (until D5 «solo 7976663», which was wrong: these views were added in blocks 8–10,
+// before the final version). Checked with git: the view is absent from 8a91a40/src/main.tsx, and the commit that ADDED the
+// component file of the view is «Block N: …», an ancestor of the tag and not of 8a91a40.
+const MAIN = src('src/main.tsx');
+const fileOfView = (v: string) => { const comp = new RegExp(`view === '${v}' \\? <(\\w+) />`).exec(MAIN)?.[1]; const imp = comp ? new RegExp(`import \\{[^}]*\\b${comp}\\b[^}]*\\} from '\\./([^']+)'`).exec(MAIN)?.[1] : undefined; return imp ? `src/${imp}` : null; };
+const addedIn = (f: string) => { const log = git('log', '--diff-filter=A', '--format=%h %s', SOURCE_TAG, '--', f).split('\n').filter(Boolean); const last = log.at(-1) ?? ''; const sha = last.split(' ')[0] ?? ''; let ancestorOf8a = true; try { git('merge-base', '--is-ancestor', sha, '8a91a40'); } catch { ancestorOf8a = false; } return { sha, subject: last.slice(sha.length + 1), block: Number(/^Block (\d+):/.exec(last.slice(sha.length + 1))?.[1] ?? NaN), ancestorOf8a }; };
+const chrono = caseEdges.filter((e) => /no en 8a91a40, desde el bloque \d+/.test(e.label)).map((e) => { const view = /\?view=([a-z-]+)/.exec(nodeLabel(e.to))?.[1] ?? null, f = view ? fileOfView(view) : null, a = f ? addedIn(f) : null; return { case: e.c, view, file: f, claimedBlock: Number(/desde el bloque (\d+)/.exec(e.label)![1]), added: a }; });
+check('C-2', 'ARQ-13', '«no en 8a91a40, desde el bloque N»: la vista no está en 8a91a40 y el commit que añadió su componente es del bloque N, posterior a 8a91a40', chrono.length > 0 && chrono.every((c) => c.view && VIEWS.includes(c.view) && !VIEWS_8A91A40.includes(c.view) && c.added && c.added.block === c.claimedBlock && !c.added.ancestorOf8a), { claims: chrono, views8a91a40: VIEWS_8A91A40 });
 const newViews = VIEWS.filter((v) => !VIEWS_8A91A40.includes(v) && ['inspect', 'operator', 'replay'].includes(v));
-check('C-3', 'ARQ-13', 'toda vista de un caso ausente en 8a91a40 está marcada «solo 7976663»', newViews.every((v) => only.some((e) => e.view === v)), newViews);
+check('C-3', 'ARQ-13', 'toda vista de un caso ausente en 8a91a40 lleva su bloque de origen', newViews.every((v) => chrono.some((c) => c.view === v)), newViews);
+check('C-4', 'ARQ-13', 'ningún diagrama afirma «solo 7976663»', Object.keys(D).every((k) => !body(k).includes('solo 7976663')));
 
 // ---------------------------------------------------------------- ARCHITECTURE.md
 check('M-0', DOC, 'ARCHITECTURE.md existe', doc.length > 0);
@@ -248,14 +332,14 @@ check('M-5', DOC, 'cada ruta src/… citada en ARCHITECTURE.md existe', docPaths
 
 // ---------------------------------------------------------------- result
 const failed = checks.filter((c) => !c.ok);
-const summarizeExp = (x: typeof ui) => ({ mode: x.mode, seed: x.seed, episodes: x.episodes, actionsPerEpisode: x.actionsPerEpisode, actions: x.actions, configs: x.configs.map((c) => c.id), eventTypesObserved: x.eventTypes.length, robot: x.robot.map((e) => ({ edge: key(e), methods: e.methods, count: e.count })), kiosk: x.kiosk.map((e) => ({ edge: key(e), methods: e.methods, count: e.count })), attempt: x.attempt.map((e) => ({ edge: key(e), methods: e.methods, outcomes: e.outcomes, count: e.count })) });
+const summarizeExp = (x: typeof ui) => ({ mode: x.mode, seed: x.seed, episodes: x.episodes, actionsPerEpisode: x.actionsPerEpisode, actions: x.actions, configs: x.configs.map((c) => c.id), eventTypesObserved: x.eventTypes.length, robot: x.robot.map((e) => ({ edge: key(e), byMethod: e.byMethod, count: e.count })), kiosk: x.kiosk.map((e) => ({ edge: key(e), byMethod: e.byMethod, count: e.count })), attempt: x.attempt.map((e) => ({ edge: key(e), byMethod: e.byMethod, count: e.count })) });
 writeFileSync(abs(OUT), JSON.stringify({
   note: 'Verificación de los diagramas de arquitectura (ARQ-01…ARQ-13) y de docs/ARCHITECTURE.md contra el código de la versión etiquetada. Las máquinas de estados se comparan con las transiciones observadas al ejecutar la misión real (explore-mission.ts, semilla fija): modo ui = solo los botones que muestra el panel; modo api = los métodos públicos llamados en cualquier estado.',
   sourceTag: SOURCE_TAG, sourceCommit: sourceCommit(), eventTypes: EVENT_TYPES.size, channelKinds: CHANNEL_KINDS, wizardOps: WIZARD_OPS, views: VIEWS, views8a91a40: VIEWS_8A91A40,
-  apiOnlyTransitions: apiOnly, exploration: { ui: summarizeExp(ui), api: summarizeExp(api) },
+  apiOnlyTransitions: apiOnly, deceleration: decel, exploration: { ui: summarizeExp(ui), api: summarizeExp(api) },
   checks, passed: checks.length - failed.length, failed: failed.length,
 }, null, 2) + '\n');
 if (OUT.startsWith('docs/')) record(OUT, { format: 'json', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/diagrams/verify-architecture.ts', sources: [DOC, ...files.map((f) => join(DIR, f)), 'tools/docs/diagrams/verify-architecture.ts', 'tools/docs/diagrams/explore-mission.ts', 'docs/TRACEABILITY.md'] });
 for (const c of failed) console.log('FALLA', c.id, c.diagram, c.claim, JSON.stringify(c.detail ?? '').slice(0, 600));
-console.log(`${checks.length - failed.length}/${checks.length} comprobaciones · ${EVENT_TYPES.size} tipos de evento · transiciones solo API: ${apiOnly.map((x) => `${x.edge} [${x.methods.join(', ')}]`).join('; ') || '—'}`);
+console.log(`${checks.length - failed.length}/${checks.length} comprobaciones · ${EVENT_TYPES.size} tipos de evento · transiciones solo API: ${apiOnly.map((x) => `${x.edge} [${x.method}] (${x.configs.length} conf.)`).join('; ') || '—'} · deceleración medida: llegada ${decel.arrivalMedian} m/s² (máx. ${decel.arrivalMax}), pausa ${decel.pausedRate}`);
 if (failed.length) process.exit(1);
