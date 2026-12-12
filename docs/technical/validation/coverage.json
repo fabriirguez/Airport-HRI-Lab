@@ -18,6 +18,7 @@
         "docs/technical/models/robot/companero_geometry.glb",
         "docs/technical/models/robot/companero.blend"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
@@ -41,6 +42,7 @@
         "docs/technical/models/robot/companero_geometry.glb",
         "docs/technical/models/robot/companero.blend"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
@@ -65,6 +67,7 @@
         "docs/technical/models/robot/companero_geometry.glb",
         "docs/technical/models/robot/companero.blend"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
@@ -89,6 +92,7 @@
         "docs/technical/models/robot/companero_geometry.glb",
         "docs/technical/models/robot/companero.blend"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
@@ -113,6 +117,7 @@
         "docs/technical/models/robot/companero_geometry.glb",
         "docs/technical/models/robot/companero.blend"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
@@ -137,6 +142,7 @@
         "docs/technical/models/robot/companero_geometry.glb",
         "docs/technical/models/robot/companero.blend"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
@@ -161,6 +167,7 @@
         "docs/technical/models/robot/companero_geometry.glb",
         "docs/technical/models/robot/companero.blend"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
@@ -185,6 +192,7 @@
         "docs/technical/models/robot/companero_geometry.glb",
         "docs/technical/models/robot/companero.blend"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
@@ -209,6 +217,7 @@
         "docs/technical/models/robot/companero_geometry.glb",
         "docs/technical/models/robot/companero.blend"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json",
@@ -234,6 +243,7 @@
         "docs/technical/models/robot/companero_geometry.glb",
         "docs/technical/models/robot/companero.blend"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
@@ -259,6 +269,7 @@
         "docs/technical/models/robot/companero_geometry.glb",
         "docs/technical/models/robot/companero.blend"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json"
@@ -284,6 +295,7 @@
         "docs/technical/models/robot/companero_geometry.glb",
         "docs/technical/models/robot/companero.blend"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/validation/robot/comparison.json",
@@ -307,6 +319,7 @@
         "docs/technical/models/robot/companero_geometry.glb",
         "docs/technical/models/robot/companero.blend"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/COMPONENTS.md"
       ],
@@ -328,6 +341,7 @@
         "docs/technical/models/robot/companero_geometry.glb",
         "docs/technical/models/robot/companero.blend"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/COMPONENTS.md",
         "docs/technical/robot/STATES.md"
@@ -346,6 +360,7 @@
         "docs/technical/robot/sheets/ROB-001.pdf"
       ],
       "models": [],
+      "modelsNotApplicable": true,
       "evidence": [
         "docs/technical/robot/README.md"
       ],
@@ -365,6 +380,7 @@
       "models": [
         "docs/technical/models/robot/companero_idle.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/STATES.md",
         "docs/technical/renders/webgl/companero_idle_front.jpg",
@@ -386,6 +402,7 @@
       "models": [
         "docs/technical/models/robot/companero_help.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/STATES.md",
         "docs/technical/renders/webgl/companero_help_front.jpg",
@@ -407,6 +424,7 @@
       "models": [
         "docs/technical/models/robot/companero_guiding.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/STATES.md",
         "docs/technical/renders/webgl/companero_guiding_front.jpg",
@@ -428,6 +446,7 @@
       "models": [
         "docs/technical/models/robot/companero_paused.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/STATES.md",
         "docs/technical/renders/webgl/companero_paused_front.jpg",
@@ -449,6 +468,7 @@
       "models": [
         "docs/technical/models/robot/companero_follow_wait.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/STATES.md",
         "docs/technical/renders/webgl/companero_follow_wait_front.jpg",
@@ -470,6 +490,7 @@
       "models": [
         "docs/technical/models/robot/companero_blocked.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/STATES.md",
         "docs/technical/renders/webgl/companero_blocked_front.jpg",
@@ -491,6 +512,7 @@
       "models": [
         "docs/technical/models/robot/companero_waiting.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/STATES.md",
         "docs/technical/renders/webgl/companero_waiting_front.jpg",
@@ -512,6 +534,7 @@
       "models": [
         "docs/technical/models/robot/companero_arrived.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/STATES.md",
         "docs/technical/renders/webgl/companero_arrived_front.jpg",
@@ -534,6 +557,7 @@
       "models": [
         "docs/technical/models/robot/companero_idle-oral.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/STATES.md",
         "docs/technical/renders/webgl/companero_idle-oral_front.jpg"
@@ -555,6 +579,7 @@
         "docs/technical/models/robot/companero_guiding.glb",
         "docs/technical/models/robot/companero_arrived.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/robot/textures/index.json"
       ],
@@ -574,6 +599,7 @@
       "models": [
         "docs/technical/models/t4/passenger_avatar.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/OBSERVATIONS.md"
       ],
@@ -596,6 +622,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -619,6 +646,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -642,6 +670,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -665,6 +694,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -688,6 +718,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -711,6 +742,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -734,6 +766,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -757,6 +790,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -780,6 +814,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -803,6 +838,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -824,6 +860,7 @@
       "models": [
         "docs/technical/models/t4/terminal_ab_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/NAVIGATION.md"
@@ -845,6 +882,7 @@
       "models": [
         "docs/technical/models/t4/terminal_ab_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/NAVIGATION.md"
@@ -865,6 +903,7 @@
       "models": [
         "docs/technical/models/t4/terminal_ab_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/NAVIGATION.md"
@@ -888,6 +927,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -911,6 +951,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
@@ -934,6 +975,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
@@ -957,6 +999,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
@@ -980,6 +1023,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
@@ -1003,6 +1047,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
@@ -1026,6 +1071,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1052,6 +1098,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1075,6 +1122,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1098,6 +1146,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1119,6 +1168,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json"
       ],
@@ -1141,6 +1191,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/data/scene-ab.inventory.json",
         "docs/technical/t4/data/t12-schematic.json"
@@ -1160,6 +1211,7 @@
         "docs/technical/t4/sheets/T4-009.pdf"
       ],
       "models": [],
+      "modelsNotApplicable": true,
       "evidence": [
         "docs/technical/t4/data/navigation.json",
         "docs/technical/t4/NAVIGATION.md"
@@ -1183,6 +1235,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/NAVIGATION.md"
@@ -1205,6 +1258,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/NAVIGATION.md"
@@ -1226,6 +1280,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/NAVIGATION.md"
@@ -1249,6 +1304,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1272,6 +1328,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1295,6 +1352,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1315,6 +1373,7 @@
       "models": [
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1335,6 +1394,7 @@
       "models": [
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1357,6 +1417,7 @@
       "models": [
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1377,6 +1438,7 @@
       "models": [
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1397,6 +1459,7 @@
       "models": [
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1417,6 +1480,7 @@
       "models": [
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1437,6 +1501,7 @@
       "models": [
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1457,6 +1522,7 @@
       "models": [
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1479,6 +1545,7 @@
       "models": [
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
@@ -1500,6 +1567,7 @@
       "models": [
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
@@ -1521,6 +1589,7 @@
       "models": [
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/data/scene-facturacion.inventory.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1543,6 +1612,7 @@
       "models": [
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/NAVIGATION.md"
@@ -1565,6 +1635,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json"
       ],
@@ -1587,6 +1658,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/DIMENSIONS.md"
       ],
@@ -1607,6 +1679,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/DIMENSIONS.md",
         "docs/technical/t4/data/scene-ab.inventory.json"
@@ -1628,6 +1701,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/DIMENSIONS.md",
         "docs/technical/t4/data/scene-ab.inventory.json"
@@ -1649,6 +1723,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/DIMENSIONS.md",
         "docs/technical/t4/data/scene-ab.inventory.json"
@@ -1671,6 +1746,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/DIMENSIONS.md",
         "docs/technical/t4/OBSERVATIONS.md"
@@ -1694,6 +1770,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1714,6 +1791,7 @@
       "models": [
         "docs/technical/models/t4/terminal_ab_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json"
       ],
@@ -1735,6 +1813,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json"
       ],
@@ -1756,6 +1835,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/DIMENSIONS.md"
@@ -1777,6 +1857,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json",
         "docs/technical/t4/OBSERVATIONS.md"
@@ -1799,6 +1880,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json"
       ],
@@ -1819,6 +1901,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/validation/t4/comparison.json"
       ],
@@ -1840,6 +1923,7 @@
         "docs/technical/models/t4/terminal_ab_geometry.glb",
         "docs/technical/models/t4/terminal_facturacion_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/data/scene-ab.inventory.json"
       ],
@@ -1859,6 +1943,7 @@
       "models": [
         "docs/technical/models/t4/terminal_ab_geometry.glb"
       ],
+      "modelsNotApplicable": false,
       "evidence": [
         "docs/technical/t4/data/scene-ab.inventory.json"
       ],
@@ -1876,6 +1961,7 @@
         "docs/technical/t4/sheets/T4-007.pdf"
       ],
       "models": [],
+      "modelsNotApplicable": true,
       "evidence": [
         "docs/technical/t4/data/scene-ab.inventory.json",
         "docs/technical/t4/README.md"
@@ -1890,11 +1976,18 @@
       "scenario": "ambos",
       "source": "src/apps/passenger/PassengerApp.tsx:131",
       "commit": "7976663",
-      "sheets": [],
+      "sheets": [
+        "docs/technical/interfaces/README.md#uikiosk--pantalla-del-robot-panel-html"
+      ],
       "models": [],
-      "evidence": [],
-      "status": "pendiente D",
-      "limitation": ""
+      "modelsNotApplicable": true,
+      "evidence": [
+        "docs/technical/interfaces/captures/ui_kiosk_welcome.jpg",
+        "docs/technical/interfaces/captures/ui_kiosk_confirm.jpg",
+        "docs/technical/interfaces/captures/ui_passenger_c09_confirm.jpg"
+      ],
+      "status": "cubierto",
+      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
     },
     {
       "id": "UI.taskCard",
@@ -1903,11 +1996,18 @@
       "scenario": "ambos",
       "source": "src/apps/passenger/PassengerApp.tsx:233",
       "commit": "7976663",
-      "sheets": [],
+      "sheets": [
+        "docs/technical/interfaces/README.md#uitaskcard--tarjeta-de-tarea"
+      ],
       "models": [],
-      "evidence": [],
-      "status": "pendiente D",
-      "limitation": ""
+      "modelsNotApplicable": true,
+      "evidence": [
+        "docs/technical/interfaces/captures/ui_taskcard_ab.jpg",
+        "docs/technical/interfaces/captures/ui_taskcard_facturacion_boarding.jpg",
+        "docs/technical/interfaces/captures/ui_passenger_c09_oral_request.jpg"
+      ],
+      "status": "cubierto",
+      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
     },
     {
       "id": "UI.disclaimer",
@@ -1916,11 +2016,17 @@
       "scenario": "ambos",
       "source": "src/apps/passenger/PassengerApp.tsx:428",
       "commit": "7976663",
-      "sheets": [],
+      "sheets": [
+        "docs/technical/interfaces/README.md#uidisclaimer--franja-de-aviso"
+      ],
       "models": [],
-      "evidence": [],
-      "status": "pendiente D",
-      "limitation": ""
+      "modelsNotApplicable": true,
+      "evidence": [
+        "docs/technical/interfaces/captures/ui_taskcard_ab.jpg",
+        "docs/technical/interfaces/captures/ui_passenger_c09_confirm.jpg"
+      ],
+      "status": "cubierto",
+      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
     },
     {
       "id": "UI.controls",
@@ -1929,11 +2035,18 @@
       "scenario": "ambos",
       "source": "src/apps/passenger/PassengerApp.tsx:433",
       "commit": "7976663",
-      "sheets": [],
+      "sheets": [
+        "docs/technical/interfaces/README.md#uicontrols--controles-del-pasajero"
+      ],
       "models": [],
-      "evidence": [],
-      "status": "pendiente D",
-      "limitation": ""
+      "modelsNotApplicable": true,
+      "evidence": [
+        "docs/technical/interfaces/captures/ui_controls_board_overlay.jpg",
+        "docs/technical/interfaces/captures/ui_controls_observe_mode.jpg",
+        "docs/technical/interfaces/captures/ui_taskcard_ab.jpg"
+      ],
+      "status": "cubierto",
+      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
     },
     {
       "id": "UI.researcher",
@@ -1942,11 +2055,18 @@
       "scenario": "ambos",
       "source": "src/apps/researcher/ResearcherApp.tsx:55",
       "commit": "7976663",
-      "sheets": [],
+      "sheets": [
+        "docs/technical/interfaces/README.md#uiresearcher--vista-del-investigador"
+      ],
       "models": [],
-      "evidence": [],
-      "status": "pendiente D",
-      "limitation": ""
+      "modelsNotApplicable": true,
+      "evidence": [
+        "docs/technical/interfaces/captures/ui_researcher_facturacion_start.jpg",
+        "docs/technical/interfaces/captures/ui_researcher_attempt_closed.jpg",
+        "docs/technical/interfaces/captures/ui_researcher_c09.jpg"
+      ],
+      "status": "cubierto",
+      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
     },
     {
       "id": "UI.operator",
@@ -1955,11 +2075,18 @@
       "scenario": "ambos",
       "source": "src/apps/operator/OperatorApp.tsx:24",
       "commit": "7976663",
-      "sheets": [],
+      "sheets": [
+        "docs/technical/interfaces/README.md#uioperator--vista-del-operador-c09"
+      ],
       "models": [],
-      "evidence": [],
-      "status": "pendiente D",
-      "limitation": ""
+      "modelsNotApplicable": true,
+      "evidence": [
+        "docs/technical/interfaces/captures/ui_operator_c09.jpg",
+        "docs/technical/interfaces/captures/ui_passenger_c09_oral_request.jpg",
+        "docs/technical/interfaces/captures/ui_passenger_c09_confirm.jpg"
+      ],
+      "status": "cubierto",
+      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
     },
     {
       "id": "UI.replay",
@@ -1968,11 +2095,16 @@
       "scenario": "ambos",
       "source": "src/apps/replay/ReplayApp.tsx:35",
       "commit": "7976663",
-      "sheets": [],
+      "sheets": [
+        "docs/technical/interfaces/README.md#uireplay--reproductor-de-sesiones-c10"
+      ],
       "models": [],
-      "evidence": [],
-      "status": "pendiente D",
-      "limitation": ""
+      "modelsNotApplicable": true,
+      "evidence": [
+        "docs/technical/interfaces/captures/ui_replay_isometric.jpg"
+      ],
+      "status": "cubierto",
+      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
     },
     {
       "id": "UI.inspect",
@@ -1981,11 +2113,17 @@
       "scenario": "ambos",
       "source": "src/apps/inspect/InspectApp.tsx:88",
       "commit": "7976663",
-      "sheets": [],
+      "sheets": [
+        "docs/technical/interfaces/README.md#uiinspect--modo-de-inspección-c01"
+      ],
       "models": [],
-      "evidence": [],
-      "status": "pendiente D",
-      "limitation": ""
+      "modelsNotApplicable": true,
+      "evidence": [
+        "docs/technical/interfaces/captures/ui_inspect_index.jpg",
+        "docs/technical/interfaces/captures/ui_inspect_st29.jpg"
+      ],
+      "status": "cubierto",
+      "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
     }
   ]
 }

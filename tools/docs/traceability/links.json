@@ -1234,5 +1234,113 @@
       "docs/technical/t4/OBSERVATIONS.md"
     ],
     "limitation": "La cápsula empieza a 0,08 m del suelo (T4-OBS-4)"
+  },
+  "UI.kiosk": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uikiosk--pantalla-del-robot-panel-html"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_kiosk_welcome.jpg",
+      "docs/technical/interfaces/captures/ui_kiosk_confirm.jpg",
+      "docs/technical/interfaces/captures/ui_passenger_c09_confirm.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+  },
+  "UI.taskCard": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uitaskcard--tarjeta-de-tarea"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_taskcard_ab.jpg",
+      "docs/technical/interfaces/captures/ui_taskcard_facturacion_boarding.jpg",
+      "docs/technical/interfaces/captures/ui_passenger_c09_oral_request.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+  },
+  "UI.disclaimer": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uidisclaimer--franja-de-aviso"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_taskcard_ab.jpg",
+      "docs/technical/interfaces/captures/ui_passenger_c09_confirm.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+  },
+  "UI.controls": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uicontrols--controles-del-pasajero"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_controls_board_overlay.jpg",
+      "docs/technical/interfaces/captures/ui_controls_observe_mode.jpg",
+      "docs/technical/interfaces/captures/ui_taskcard_ab.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+  },
+  "UI.researcher": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uiresearcher--vista-del-investigador"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_researcher_facturacion_start.jpg",
+      "docs/technical/interfaces/captures/ui_researcher_attempt_closed.jpg",
+      "docs/technical/interfaces/captures/ui_researcher_c09.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+  },
+  "UI.operator": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uioperator--vista-del-operador-c09"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_operator_c09.jpg",
+      "docs/technical/interfaces/captures/ui_passenger_c09_oral_request.jpg",
+      "docs/technical/interfaces/captures/ui_passenger_c09_confirm.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+  },
+  "UI.replay": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uireplay--reproductor-de-sesiones-c10"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_replay_isometric.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
+  },
+  "UI.inspect": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uiinspect--modo-de-inspección-c01"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_inspect_index.jpg",
+      "docs/technical/interfaces/captures/ui_inspect_st29.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "Interfaz HTML sin modelo 3D: la «vista» es su ficha funcional; la evidencia, capturas reales de la versión final"
   }
 }
