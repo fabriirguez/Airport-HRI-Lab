@@ -687,14 +687,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "861663105115b85d711f602f6d7109c06e03e457",
+      "toolsCommit": "f8be4533fc4ad335a1f6d973a9750e10e0051ebf",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/release.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T15:18:39.331Z"
+      "generatedAt": "2026-12-12T15:20:40.104Z"
     },
     "docs/technical/models/t4/terminal_ab_geometry.glb": {
       "path": "docs/technical/models/t4/terminal_ab_geometry.glb",
@@ -11018,8 +11018,8 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "861663105115b85d711f602f6d7109c06e03e457",
-      "toolsTreeClean": false,
+      "toolsCommit": "f8be4533fc4ad335a1f6d973a9750e10e0051ebf",
+      "toolsTreeClean": true,
       "command": "node --no-warnings tools/docs/t4/browser.ts",
       "tools": {
         "node": "v23.7.0",
@@ -11034,7 +11034,7 @@
         "tag": "docs-t4-models-c1",
         "asset": "terminal_ab_textured.glb"
       },
-      "generatedAt": "2026-12-12T15:18:39.185Z"
+      "generatedAt": "2026-12-12T15:20:39.956Z"
     },
     "tools/docs/.cache/release/terminal_facturacion_textured.glb": {
       "path": "tools/docs/.cache/release/terminal_facturacion_textured.glb",
@@ -11078,7 +11078,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "861663105115b85d711f602f6d7109c06e03e457",
+      "toolsCommit": "f8be4533fc4ad335a1f6d973a9750e10e0051ebf",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/browser.ts",
       "tools": {
@@ -11094,7 +11094,7 @@
         "tag": "docs-t4-models-c1",
         "asset": "terminal_facturacion_textured.glb"
       },
-      "generatedAt": "2026-12-12T15:18:39.231Z"
+      "generatedAt": "2026-12-12T15:20:40.001Z"
     },
     "tools/docs/.cache/release/terminal_t4.blend": {
       "path": "tools/docs/.cache/release/terminal_t4.blend",
@@ -11114,7 +11114,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "861663105115b85d711f602f6d7109c06e03e457",
+      "toolsCommit": "f8be4533fc4ad335a1f6d973a9750e10e0051ebf",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/t4/blender.ts",
       "tools": {
@@ -11130,7 +11130,7 @@
         "tag": "docs-t4-models-c1",
         "asset": "terminal_t4.blend"
       },
-      "generatedAt": "2026-12-12T15:18:39.274Z"
+      "generatedAt": "2026-12-12T15:20:40.047Z"
     }
   }
 }
