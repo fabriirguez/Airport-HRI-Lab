@@ -1,0 +1,45 @@
+flowchart LR
+  subgraph IMP["IMPLEMENTADO en el simulador · commit 7976663"]
+    direction TB
+    MIS["Misión · MissionSim<br/>estados idle · interact · guide · paused<br/>arrived · waiting_passenger · blocked"]
+    KIN["Cinemática · RobotController<br/>1,0 m/s · 0,5 m/s² (frenado 1,0) · π/2 rad/s<br/>llegada a 0,2 m · paso fijo de 50 ms"]
+    NAV["Navegación · rejilla A* de 0,25 m<br/>huella r 0,275 m + holgura 0,15 m"]
+    ORA["Percepción por oráculo<br/>distancias exactas entre centros del plano<br/>alcance del panel 4 m<br/>seguimiento adaptativo opcional 6 m / 3 m"]
+    HRI["Interfaz HRI<br/>panel HTML (lo que se pulsa)<br/>pantallas 3D frontal y trasera (informativas)"]
+    SIG["Señales visuales del cuerpo<br/>anillo 360° · asidero · banderín · arco de suelo"]
+    WOZ["C09 Mago de Oz<br/>un operador humano escucha y elige<br/>la respuesta escrita del guion"]
+    GEO["Geometría visual · buildConceptB<br/>12 mallas · 480 × 450 × 1950 mm"]
+    MIS --> KIN --> NAV
+    ORA --> MIS
+    MIS --> HRI
+    MIS --> SIG
+    WOZ --> HRI
+    GEO --- SIG
+  end
+  subgraph NOM["NO MODELADO (no existe en el prototipo)"]
+    direction TB
+    N1["Sensores: lidar, cámaras,<br/>micrófonos, ultrasonidos"]
+    N2["Ruedas, motores, tracción, frenos"]
+    N3["Batería, electrónica,<br/>chasis y estructura interna"]
+    N4["Reconocimiento de voz automático · LLM"]
+  end
+  subgraph DOC["DOCUMENTADO del robot real de Incheon · ROBOT_SPECIFICATION.md §1"]
+    direction TB
+    D1["Guía y patrulla · IIAC · mayo 2026<br/>19 unidades (S-02, S-03)"]
+    D2["Conversación por voz con IA generativa<br/>4 idiomas de servicio (S-02)"]
+    D3["Modo patrulla: vídeo en tiempo real<br/>al centro de control · 5G (S-02)"]
+    D4["No publicados: fabricante, dimensiones,<br/>sensores, velocidad, tracción (§2)"]
+  end
+  subgraph FUT["PROPUESTAS FUTURAS · sin especificación · no implementadas"]
+    direction TB
+    F1["Detección de personas real<br/>en lugar del oráculo"]
+    F2["Entrada de voz real con<br/>evaluación de su comprensión"]
+    F3["Plataforma física para<br/>pruebas con participantes"]
+  end
+  ORA -. "sustituye a" .-> N1
+  KIN -. "abstrae" .-> N2
+  WOZ -. "simula" .-> N4
+  D2 -. "referente funcional (D-024)" .-> WOZ
+  N1 -.-> F1
+  N4 -.-> F2
+  N3 -.-> F3

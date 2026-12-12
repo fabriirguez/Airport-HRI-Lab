@@ -14,7 +14,7 @@ const page = (svg: string) => `<!doctype html><html><head><meta charset="utf-8">
 export async function exportSheet(svgPath: string, opts: { pngWidth?: number } = {}): Promise<{ pdf: string; png: string; mediaBox: number[] | null }> {
   const svg = readFileSync(abs(svgPath), 'utf8');
   const b = await getBrowser();
-  const ctx = await b.newContext({ viewport: { width: 1587, height: 1123 }, deviceScaleFactor: (opts.pngWidth ?? 2400) / 1587 });
+  const ctx = await b.newContext({ viewport: { width: 1587, height: 1123 }, deviceScaleFactor: (opts.pngWidth ?? 2000) / 1587 });
   const p = await ctx.newPage();
   await p.setContent(page(svg), { waitUntil: 'load' });
   const base = svgPath.replace(/\.svg$/, '');

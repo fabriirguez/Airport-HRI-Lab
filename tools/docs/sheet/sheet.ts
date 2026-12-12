@@ -89,22 +89,24 @@ function titleBlock(m: SheetMeta): string {
 function notesBlock(m: SheetMeta): string {
   const notes = [...(m.notes ?? [])];
   if (notes.length === 0) return '';
-  const lineH = 3.3, h = 7 + notes.reduce((n, t) => n + wrap(t, 98).length, 0) * lineH;
+  const lineH = 3.3, h = 7 + notes.reduce((n, t, i) => n + wrap(`${i + 1}. ${t}`, NOTE_CHARS).length, 0) * lineH;
   const x = TB.x, y = TB.y - h - 2;
   let s = `<g data-role="notes">${rect(x, y, TB.w, h, LW.narrow, '#ffffff')}` + text(x + 2, y + 4.4, 'NOTAS / NOTES', { size: 2.4, weight: 700 });
   let cy = y + 8.6;
-  notes.forEach((t, i) => { wrap(`${i + 1}. ${t}`, 98).forEach((ln, j) => { s += text(x + (j ? 5 : 2), cy, ln, { size: 2.2 }); cy += lineH; }); });
+  notes.forEach((t, i) => { wrap(`${i + 1}. ${t}`, NOTE_CHARS).forEach((ln, j) => { s += text(x + (j ? 5 : 2), cy, ln, { size: 2.2 }); cy += lineH; }); });
   return s + '</g>';
 }
 
-/** Naive word wrap by character count (monospace-agnostic; 2.2 mm lettering ≈ 98 characters across 180 mm). */
+/** Characters per note line: 2.2 mm Helvetica averages ≈ 1.2 mm per character across the 176 mm of the notes box. */
+export const NOTE_CHARS = 128;
+/** Naive word wrap by character count. */
 export function wrap(t: string, n: number): string[] {
   const out: string[] = []; let cur = '';
   for (const w of t.split(' ')) { if ((cur + ' ' + w).trim().length > n) { out.push(cur.trim()); cur = w; } else cur += ' ' + w; }
   if (cur.trim()) out.push(cur.trim());
   return out;
 }
-export const notesHeight = (m: SheetMeta) => (m.notes?.length ? 7 + m.notes.reduce((n, t) => n + wrap(t, 98).length, 0) * 3.3 + 2 : 0);
+export const notesHeight = (m: SheetMeta) => (m.notes?.length ? 7 + m.notes.reduce((n, t, i) => n + wrap(`${i + 1}. ${t}`, NOTE_CHARS).length, 0) * 3.3 + 2 : 0);
 
 /** Complete A3 sheet: frame, centring marks, optional disclaimer band, notes, title block and the drawing content. */
 export function sheet(m: SheetMeta, content: string): string {
