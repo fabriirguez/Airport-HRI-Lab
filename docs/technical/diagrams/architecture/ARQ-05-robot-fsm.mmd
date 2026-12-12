@@ -1,0 +1,19 @@
+%% ARQ-05 · Máquina de estados del robot (MissionSim, ROBOT_STATES). Aristas observadas al ejecutar la misión real con los botones
+%% del panel (tools/docs/diagrams/explore-mission.ts) y comprobadas contra este archivo por verify-architecture.ts.
+stateDiagram-v2
+  direction TB
+  [*] --> idle : MissionSim() · system.session_created
+  idle --> interact : openDestinations() «Pedir ayuda» · C09 wizardRespond()
+  interact --> guide : requestGuide() «Guíame» · robot.guide_started
+  guide --> paused : stopRobot() «Detener»
+  paused --> guide : resumeRobot() «Reanudar» · requestGuide()
+  guide --> waiting_passenger : step() · robot.follow_lost
+  waiting_passenger --> guide : resumeRobot() «Reanudar» · requestGuide()
+  guide --> blocked : step() · robot.blocked
+  blocked --> guide : step() · robot.unblocked
+  blocked --> paused : stopRobot() «Detener» · robot.unblocked
+  guide --> arrived : step() · robot.arrived
+  arrived --> guide : requestGuide()
+  note right of waiting_passenger : Solo con seguimiento adaptativo. «Reanudar» aparece tras robot.follow_recovered (3 m durante 1 s)
+  note right of blocked : Solo con colisiones activadas. Sin replanificación
+  note left of idle : resetAttempt() devuelve cualquier estado a idle sin robot.state_changed

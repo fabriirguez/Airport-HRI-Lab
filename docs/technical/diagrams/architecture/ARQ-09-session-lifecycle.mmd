@@ -1,0 +1,19 @@
+%% ARQ-09 · Ciclo de vida de la sesión experimental y de cada intento (PassengerApp.tsx, mission.ts, session.ts).
+%% Estados del intento: AttemptStatus not_started · open · closed. Aristas observadas y comprobadas por verify-architecture.ts.
+stateDiagram-v2
+  direction TB
+  state "PassengerGate" as gate
+  state "Aviso de segunda ventana" as busy
+  state "Configuración C09 no válida" as cfgerr
+  [*] --> gate
+  gate --> cfgerr : mode=wizard fuera de A/B, T-A, guiado fijo y colisiones off
+  gate --> busy : Web Lock ocupado
+  gate --> not_started : Web Lock concedido · MissionSim() · system.session_created
+  not_started --> open : acceptTask() «Empezar» · participant.task_accepted
+  open --> closed : step() · success_independent o success_assisted · system.attempt_closed
+  open --> closed : abandon() «Marcar abandono» o reinicio · abandoned · moderator.abandon_marked
+  closed --> not_started : resetAttempt() «Reiniciar intento» · moderator.attempt_reset
+  not_started --> not_started : resetAttempt() · moderator.attempt_reset
+  note right of open : Éxito si el pasajero permanece 3 s en la zona de la tarea y el último «Guíame» pidió ese destino. success_assisted si hubo markHelp()
+  note right of closed : El cierre no detiene al robot. Cada reinicio abre el intento siguiente y conserva el registro
+  note left of gate : En cualquier estado, pagehide envía «bye» con exportSession() y «export» la entrega bajo demanda

@@ -1,0 +1,38 @@
+%% ARQ-04 · Comunicación entre ventanas (7976663). Derivado de src/apps/shared/channel.ts, src/apps/shared/session.ts y de las vistas.
+%% Entre «» van los nueve tipos de mensaje de ChannelMsg. No hay red: BroadcastChannel solo une pestañas del mismo origen y perfil.
+sequenceDiagram
+  autonumber
+  participant P as Pasajero · PassengerApp
+  participant L as Web Lock
+  participant C as BroadcastChannel airport-hri-lab/v2
+  participant I as Investigador · ResearcherApp
+  participant O as Operador · OperatorApp
+  P->>L: navigator.locks.request(passenger-session, ifAvailable)
+  alt cerrojo concedido
+    L-->>P: crea MissionSim con un sessionId nuevo
+  else ocupado tras 8 intentos de 250 ms
+    L-->>P: BusyNotice · esta pestaña ni simula ni emite
+  end
+  P->>C: «events» con todo el registro y «snapshot»
+  I->>C: «hello» (también OperatorApp al abrirse)
+  C->>P: «hello»
+  P->>C: «events» con todo el registro y «snapshot»
+  loop mientras la sesión vive
+    P->>C: «snapshot» (sessionId, snap, sentAt) cada 100 ms como mínimo
+    P->>C: «events» en lotes de 100 ms
+  end
+  Note over C,O: bindingReducer() vincula cada vista a UNA sesión<br/>y cambia si esta envía «bye» o calla más de STALE_MS = 3000 ms
+  I->>C: «command» (cmd help, abandon, reset o export · sessionId · attempt)
+  C->>P: «command»
+  P->>P: applyCommand() comprueba sesión e intento
+  P->>C: «command_result» (applied o rejected con reason)
+  opt cmd export
+    P->>C: «export» con exportSession()
+    C->>I: «export» → descarga JSON o un CSV
+  end
+  O->>C: «wizard» (op, sessionId, attempt, turn, commandId)
+  C->>P: «wizard» (solo una sesión C09 lo atiende)
+  P->>P: applyWizardCommand() comprueba sesión, id repetido, intento y turno
+  P->>C: «wizard_result» (applied o rejected con reason)
+  P->>C: «bye» en pagehide (cierre o recarga) con exportSession()
+  C->>I: «bye» → la sesión queda archivada y descargable

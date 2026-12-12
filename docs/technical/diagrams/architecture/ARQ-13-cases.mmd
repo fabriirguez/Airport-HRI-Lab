@@ -1,0 +1,39 @@
+%% ARQ-13 · Correspondencia de los casos C01–C10 con la implementación de 7976663 (estado al cierre de docs/TRACEABILITY.md §5).
+%% «solo 7976663»: la vista no existe en 8a91a40, la versión de las capturas de la memoria (comprobado con git por verify-architecture.ts).
+flowchart LR
+  subgraph CASOS["Casos de la Parte 2"]
+    direction TB
+    C01["C01 · Evaluación heurística"]
+    C02["C02 · Recorrido cognitivo"]
+    C03["C03 · Inspección de estándares"]
+    C04["C04 · Entrevista"]
+    C05["C05 · Cuestionarios SUS"]
+    C06["C06 · Rendimiento"]
+    C07["C07 · Pensamiento en voz alta"]
+    C08["C08 · Co-descubrimiento"]
+    C09["C09 · Mago de Oz"]
+    C10["C10 · Test retrospectivo"]
+  end
+  subgraph IMPL["Implementación"]
+    direction TB
+    INS["InspectApp + stateCatalogue<br/>32 estados · ?view=inspect"]
+    KIO["Panel del pasajero · kioskModel<br/>Pedir ayuda, elegir, confirmar, Guíame"]
+    ACC["Teclado, foco, role=status<br/>atajos de una tecla desactivables"]
+    RES["ResearcherApp<br/>sesión, participante, condiciones, exportación"]
+    MET["summarize() · métricas por intento<br/>tiempo, errores, ayudas, desenlace"]
+    OPE["OperatorApp + guion c09-v2<br/>?view=operator"]
+    REP["ReplayApp + SessionReplay<br/>?view=replay"]
+    FUE["Fuera del simulador<br/>cuestionarios, entrevista, conversación"]
+  end
+  C01 -->|"Implementado · solo 7976663"| INS
+  C02 -->|"Implementado"| KIO
+  C03 -->|"Implementado · revisión de accesibilidad acotada"| ACC
+  C04 -->|"Fuera del simulador · aporta el registro"| RES
+  C05 -->|"Fuera del simulador · identificadores para asociarlo"| RES
+  C06 -->|"Implementado"| MET
+  C06 -->|"latencias y equivocaciones del operador"| OPE
+  C07 -->|"Parcial · sin condición táctil ni notas con marca temporal"| KIO
+  C08 -->|"Sin funciones específicas para parejas"| FUE
+  C09 -->|"Implementado · solo 7976663"| OPE
+  C10 -->|"Implementado · solo 7976663"| REP
+  C04 & C05 -.-> FUE

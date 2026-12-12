@@ -1,0 +1,227 @@
+{
+  "note": "Regresión negativa del verificador de arquitectura: cada caso introduce un único error en una copia de los diagramas (o del documento) y exige salida 1 con la comprobación esperada; el control sin cambios exige salida 0. M-1 (copia incrustada distinta) acompaña a toda alteración de un diagrama.",
+  "cases": [
+    {
+      "id": "control",
+      "what": "copia sin cambios (control positivo)",
+      "expected": [],
+      "exit": 0,
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": "fsm-invented-edge",
+      "what": "ARQ-05: transición idle → guide que no existe",
+      "expected": [
+        "R-2"
+      ],
+      "exit": 1,
+      "failed": [
+        "M-1",
+        "R-2"
+      ],
+      "ok": true
+    },
+    {
+      "id": "fsm-missing-edge",
+      "what": "ARQ-05: falta blocked → paused",
+      "expected": [
+        "R-2"
+      ],
+      "exit": 1,
+      "failed": [
+        "M-1",
+        "R-2"
+      ],
+      "ok": true
+    },
+    {
+      "id": "fsm-invented-state",
+      "what": "ARQ-05: estado patrol que no existe",
+      "expected": [
+        "R-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "M-1",
+        "R-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "fsm-wrong-method",
+      "what": "ARQ-05: arrived → guide atribuida a resumeRobot()",
+      "expected": [
+        "R-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "M-1",
+        "R-3"
+      ],
+      "ok": true
+    },
+    {
+      "id": "panel-api-only-edge",
+      "what": "ARQ-06: choose → guiding por resumeRobot() (solo la API la admite)",
+      "expected": [
+        "K-2"
+      ],
+      "exit": 1,
+      "failed": [
+        "K-2",
+        "M-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "attempt-invented-edge",
+      "what": "ARQ-09: closed → open que no existe",
+      "expected": [
+        "A-2"
+      ],
+      "exit": 1,
+      "failed": [
+        "A-2",
+        "M-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "unknown-event",
+      "what": "ARQ-06: robot.follow_lost cambiado por robot.follow_started",
+      "expected": [
+        "N-1",
+        "K-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "K-3",
+        "M-1",
+        "N-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "unknown-message",
+      "what": "ARQ-04: «hello» cambiado por «ping»",
+      "expected": [
+        "N-2",
+        "P-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "M-1",
+        "N-2",
+        "P-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "unknown-op",
+      "what": "ARQ-11: op=debrief cambiado por op=finish",
+      "expected": [
+        "N-3",
+        "P-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "M-1",
+        "N-3",
+        "P-3"
+      ],
+      "ok": true
+    },
+    {
+      "id": "unknown-view",
+      "what": "ARQ-13: vista ?view=patrol",
+      "expected": [
+        "N-4"
+      ],
+      "exit": 1,
+      "failed": [
+        "M-1",
+        "N-4"
+      ],
+      "ok": true
+    },
+    {
+      "id": "invented-call",
+      "what": "ARQ-01: llamada startPatrol() inexistente",
+      "expected": [
+        "N-5"
+      ],
+      "exit": 1,
+      "failed": [
+        "M-1",
+        "N-5"
+      ],
+      "ok": true
+    },
+    {
+      "id": "wrong-figure",
+      "what": "ARQ-08: umbral de pérdida 5 m en vez de 6 m",
+      "expected": [
+        "F-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "F-1",
+        "M-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "wrong-import-count",
+      "what": "ARQ-02: apps → scene con 16 imports de valor",
+      "expected": [
+        "L-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "L-1",
+        "M-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "wrong-case-status",
+      "what": "ARQ-13: C07 marcado como Implementado",
+      "expected": [
+        "C-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "C-1",
+        "M-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "wrong-version-claim",
+      "what": "ARQ-13: C04 «solo 7976663» hacia ?view=researcher, que ya existe en 8a91a40",
+      "expected": [
+        "C-2"
+      ],
+      "exit": 1,
+      "failed": [
+        "C-2",
+        "M-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "broken-code-line",
+      "what": "ARCHITECTURE.md: requestGuide() enlazado a una línea que no lo contiene",
+      "expected": [
+        "M-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "M-3"
+      ],
+      "ok": true
+    }
+  ],
+  "result": "REGRESIÓN OK"
+}

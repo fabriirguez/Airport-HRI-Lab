@@ -1,0 +1,19 @@
+%% ARQ-07 · Representación del entorno y navegación A* (src/sim/nav/grid.ts, src/sim/nav/astar.ts, src/sim/world/checkin.ts).
+%% Las rejillas se construyen una vez, en el constructor de MissionSim; la ruta se calcula solo en requestGuide().
+flowchart TB
+  P["Plano src/data/floorplans/t4-p2-checkin.json<br/>144 × 80 m · 32 elementos · celda 0,25 m"]
+  Q{"¿el escenario declara checkinId?"}
+  P --> Q
+  Q -->|"sí · facturación"| PF["planWithFurniture()<br/>cintas y quioscos pasan a ser obstáculos"]
+  Q -->|"no · misión A/B"| G
+  PF --> G["buildGrid() · 576 × 320 celdas<br/>celda bloqueada fuera de la huella del sector<br/>o con su centro a menos de inflation de un obstáculo"]
+  G --> GR["Rejilla del robot · inflation 0,602 m<br/>huella 0,275 + holgura 0,15 + media diagonal 0,177"]
+  G --> GP["Rejilla del pasajero · inflation 0,427 m<br/>huella 0,25 + holgura 0 + media diagonal 0,177"]
+  GR --> RQ["requestGuide() con la pantalla en confirm"]
+  RQ --> FP["findPath() desde la posición del robot<br/>hasta robotStop de la zona de espera del destino"]
+  FP --> AS["findPathCells() · A* de 8 vecinos<br/>coste 1 o √2 · heurística octil<br/>sin cortar esquinas · desempate por índice de celda"]
+  AS -->|"camino de celdas"| SM["smoothPath() con lineOfSight()<br/>solo tramos con visibilidad completa: conservan la holgura"]
+  SM --> EP["extremos exactos: posición del robot y robotStop"]
+  EP --> RC["RobotController.setPath()<br/>robot.guide_started"]
+  AS -->|"sin camino"| NR["robot.no_route · la pantalla sigue en confirm"]
+  GP --> PC["PassengerController.step()<br/>avanza si la celda de destino está libre<br/>o se desliza por un eje"]

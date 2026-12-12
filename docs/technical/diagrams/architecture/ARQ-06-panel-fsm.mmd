@@ -1,0 +1,28 @@
+%% ARQ-06 · Pantallas del panel del pasajero (MissionSim, KIOSK_SCREENS) con los botones que muestra kioskModel.
+%% Aristas observadas con los botones reales del panel y las órdenes del operador C09; comprobadas por verify-architecture.ts.
+stateDiagram-v2
+  direction TB
+  [*] --> welcome
+  welcome --> choose : openDestinations() «Pedir ayuda»
+  choose --> confirm : selectDestination()
+  confirm --> choose : openDestinations() «Cambiar»
+  confirm --> guiding : requestGuide() «Guíame»
+  guiding --> paused : stopRobot() «Detener»
+  paused --> guiding : resumeRobot() «Reanudar»
+  paused --> choose : openDestinations() «Cambiar destino»
+  guiding --> follow_wait : step() · robot.follow_lost
+  follow_wait --> guiding : resumeRobot() «Reanudar»
+  follow_wait --> choose : openDestinations() «Cambiar destino»
+  guiding --> arrived : step() · robot.arrived
+  arrived --> choose : openDestinations() «Elegir otro mostrador»
+  welcome --> confirm : C09 wizardRespond() route
+  welcome --> wizard_reply : C09 wizardRespond()
+  welcome --> choose : C09 wizardRespond() screen_choice
+  choose --> confirm : C09 wizardRespond() route
+  choose --> wizard_reply : C09 wizardRespond()
+  confirm --> choose : C09 wizardRespond() screen_choice
+  confirm --> wizard_reply : C09 wizardRespond()
+  wizard_reply --> confirm : C09 wizardRespond() route
+  wizard_reply --> choose : C09 wizardRespond() screen_choice
+  note right of welcome : En C09 la bienvenida no tiene botón. resetAttempt() vuelve a welcome sin robot.screen_changed
+  note right of guiding : Vista del panel (kioskModel) por precedencia success, standby, out_of_range (más de 4 m), pantalla

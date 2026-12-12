@@ -1,0 +1,2711 @@
+{
+  "note": "Verificación de los diagramas de arquitectura (ARQ-01…ARQ-13) y de docs/ARCHITECTURE.md contra el código de la versión etiquetada. Las máquinas de estados se comparan con las transiciones observadas al ejecutar la misión real (explore-mission.ts, semilla fija): modo ui = solo los botones que muestra el panel; modo api = los métodos públicos llamados en cualquier estado.",
+  "sourceTag": "final-2026-12-11",
+  "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
+  "eventTypes": 45,
+  "channelKinds": [
+    "snapshot",
+    "events",
+    "hello",
+    "bye",
+    "command",
+    "command_result",
+    "export",
+    "wizard",
+    "wizard_result"
+  ],
+  "wizardOps": [
+    "turn_start",
+    "turn_end",
+    "transcribe",
+    "classify",
+    "respond",
+    "note",
+    "debrief"
+  ],
+  "views": [
+    "researcher",
+    "robot-concepts",
+    "inspect",
+    "operator",
+    "replay",
+    "researcher",
+    "robot-concepts",
+    "inspect",
+    "operator",
+    "replay"
+  ],
+  "views8a91a40": [
+    "researcher",
+    "researcher"
+  ],
+  "apiOnlyTransitions": [
+    {
+      "edge": "choose->guiding",
+      "methods": [
+        "resumeRobot"
+      ]
+    },
+    {
+      "edge": "confirm->guiding",
+      "methods": [
+        "resumeRobot"
+      ]
+    }
+  ],
+  "exploration": {
+    "ui": {
+      "mode": "ui",
+      "seed": 20261212,
+      "episodes": 150,
+      "actionsPerEpisode": 45,
+      "actions": 54000,
+      "configs": [
+        "ab · guiado fijo · colisiones off",
+        "ab · adaptativo · colisiones off",
+        "ab · guiado fijo · colisiones on",
+        "ab · adaptativo · colisiones on",
+        "facturación · adaptativo · colisiones on",
+        "ab · C09 Mago de Oz"
+      ],
+      "eventTypesObserved": 42,
+      "robot": [
+        {
+          "edge": "arrived->guide",
+          "methods": [
+            "requestGuide"
+          ],
+          "count": 155
+        },
+        {
+          "edge": "arrived->idle",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 36
+        },
+        {
+          "edge": "blocked->guide",
+          "methods": [
+            "step"
+          ],
+          "count": 29
+        },
+        {
+          "edge": "blocked->idle",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 1
+        },
+        {
+          "edge": "blocked->paused",
+          "methods": [
+            "stopRobot"
+          ],
+          "count": 38
+        },
+        {
+          "edge": "guide->arrived",
+          "methods": [
+            "step"
+          ],
+          "count": 365
+        },
+        {
+          "edge": "guide->blocked",
+          "methods": [
+            "step"
+          ],
+          "count": 72
+        },
+        {
+          "edge": "guide->idle",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 37
+        },
+        {
+          "edge": "guide->paused",
+          "methods": [
+            "stopRobot"
+          ],
+          "count": 1118
+        },
+        {
+          "edge": "guide->waiting_passenger",
+          "methods": [
+            "step"
+          ],
+          "count": 76
+        },
+        {
+          "edge": "idle->interact",
+          "methods": [
+            "openDestinations",
+            "wizardRespond"
+          ],
+          "count": 1098
+        },
+        {
+          "edge": "interact->guide",
+          "methods": [
+            "requestGuide"
+          ],
+          "count": 725
+        },
+        {
+          "edge": "interact->idle",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 164
+        },
+        {
+          "edge": "paused->guide",
+          "methods": [
+            "requestGuide",
+            "resumeRobot"
+          ],
+          "count": 795
+        },
+        {
+          "edge": "paused->idle",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 71
+        },
+        {
+          "edge": "waiting_passenger->guide",
+          "methods": [
+            "requestGuide",
+            "resumeRobot"
+          ],
+          "count": 42
+        },
+        {
+          "edge": "waiting_passenger->idle",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 8
+        }
+      ],
+      "kiosk": [
+        {
+          "edge": "arrived->choose",
+          "methods": [
+            "openDestinations"
+          ],
+          "count": 291
+        },
+        {
+          "edge": "arrived->welcome",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 16
+        },
+        {
+          "edge": "choose->confirm",
+          "methods": [
+            "selectDestination",
+            "wizardRespond"
+          ],
+          "count": 2473
+        },
+        {
+          "edge": "choose->welcome",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 88
+        },
+        {
+          "edge": "choose->wizard_reply",
+          "methods": [
+            "wizardRespond"
+          ],
+          "count": 23
+        },
+        {
+          "edge": "confirm->choose",
+          "methods": [
+            "openDestinations",
+            "wizardRespond"
+          ],
+          "count": 1211
+        },
+        {
+          "edge": "confirm->guiding",
+          "methods": [
+            "requestGuide"
+          ],
+          "count": 1179
+        },
+        {
+          "edge": "confirm->welcome",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 95
+        },
+        {
+          "edge": "confirm->wizard_reply",
+          "methods": [
+            "wizardRespond"
+          ],
+          "count": 85
+        },
+        {
+          "edge": "follow_wait->choose",
+          "methods": [
+            "openDestinations"
+          ],
+          "count": 37
+        },
+        {
+          "edge": "follow_wait->guiding",
+          "methods": [
+            "resumeRobot"
+          ],
+          "count": 22
+        },
+        {
+          "edge": "follow_wait->welcome",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 6
+        },
+        {
+          "edge": "guiding->arrived",
+          "methods": [
+            "step"
+          ],
+          "count": 365
+        },
+        {
+          "edge": "guiding->follow_wait",
+          "methods": [
+            "step"
+          ],
+          "count": 76
+        },
+        {
+          "edge": "guiding->paused",
+          "methods": [
+            "stopRobot"
+          ],
+          "count": 1156
+        },
+        {
+          "edge": "guiding->welcome",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 38
+        },
+        {
+          "edge": "paused->choose",
+          "methods": [
+            "openDestinations"
+          ],
+          "count": 487
+        },
+        {
+          "edge": "paused->guiding",
+          "methods": [
+            "resumeRobot"
+          ],
+          "count": 516
+        },
+        {
+          "edge": "paused->welcome",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 32
+        },
+        {
+          "edge": "welcome->choose",
+          "methods": [
+            "openDestinations",
+            "wizardRespond"
+          ],
+          "count": 725
+        },
+        {
+          "edge": "welcome->confirm",
+          "methods": [
+            "wizardRespond"
+          ],
+          "count": 141
+        },
+        {
+          "edge": "welcome->wizard_reply",
+          "methods": [
+            "wizardRespond"
+          ],
+          "count": 232
+        },
+        {
+          "edge": "wizard_reply->choose",
+          "methods": [
+            "wizardRespond"
+          ],
+          "count": 22
+        },
+        {
+          "edge": "wizard_reply->confirm",
+          "methods": [
+            "wizardRespond"
+          ],
+          "count": 171
+        },
+        {
+          "edge": "wizard_reply->welcome",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 42
+        }
+      ],
+      "attempt": [
+        {
+          "edge": "closed->not_started",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 388
+        },
+        {
+          "edge": "not_started->not_started",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 92
+        },
+        {
+          "edge": "not_started->open",
+          "methods": [
+            "acceptTask"
+          ],
+          "count": 1
+        },
+        {
+          "edge": "open->closed",
+          "methods": [
+            "abandon",
+            "step"
+          ],
+          "outcomes": [
+            "abandoned",
+            "success_assisted",
+            "success_independent"
+          ],
+          "count": 662
+        }
+      ]
+    },
+    "api": {
+      "mode": "api",
+      "seed": 20261212,
+      "episodes": 150,
+      "actionsPerEpisode": 45,
+      "actions": 54000,
+      "configs": [
+        "ab · guiado fijo · colisiones off",
+        "ab · adaptativo · colisiones off",
+        "ab · guiado fijo · colisiones on",
+        "ab · adaptativo · colisiones on",
+        "facturación · adaptativo · colisiones on",
+        "ab · C09 Mago de Oz"
+      ],
+      "eventTypesObserved": 43,
+      "robot": [
+        {
+          "edge": "arrived->guide",
+          "methods": [
+            "requestGuide"
+          ],
+          "count": 82
+        },
+        {
+          "edge": "arrived->idle",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 40
+        },
+        {
+          "edge": "blocked->guide",
+          "methods": [
+            "step"
+          ],
+          "count": 46
+        },
+        {
+          "edge": "blocked->paused",
+          "methods": [
+            "stopRobot"
+          ],
+          "count": 10
+        },
+        {
+          "edge": "guide->arrived",
+          "methods": [
+            "step"
+          ],
+          "count": 387
+        },
+        {
+          "edge": "guide->blocked",
+          "methods": [
+            "step"
+          ],
+          "count": 59
+        },
+        {
+          "edge": "guide->idle",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 41
+        },
+        {
+          "edge": "guide->paused",
+          "methods": [
+            "stopRobot"
+          ],
+          "count": 181
+        },
+        {
+          "edge": "guide->waiting_passenger",
+          "methods": [
+            "step"
+          ],
+          "count": 59
+        },
+        {
+          "edge": "idle->interact",
+          "methods": [
+            "openDestinations",
+            "wizardRespond"
+          ],
+          "count": 1013
+        },
+        {
+          "edge": "interact->guide",
+          "methods": [
+            "requestGuide"
+          ],
+          "count": 591
+        },
+        {
+          "edge": "interact->idle",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 120
+        },
+        {
+          "edge": "paused->guide",
+          "methods": [
+            "requestGuide",
+            "resumeRobot"
+          ],
+          "count": 91
+        },
+        {
+          "edge": "paused->idle",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 14
+        },
+        {
+          "edge": "waiting_passenger->guide",
+          "methods": [
+            "requestGuide",
+            "resumeRobot"
+          ],
+          "count": 19
+        },
+        {
+          "edge": "waiting_passenger->idle",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 6
+        }
+      ],
+      "kiosk": [
+        {
+          "edge": "arrived->choose",
+          "methods": [
+            "openDestinations"
+          ],
+          "count": 209
+        },
+        {
+          "edge": "arrived->welcome",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 27
+        },
+        {
+          "edge": "choose->confirm",
+          "methods": [
+            "selectDestination",
+            "wizardRespond"
+          ],
+          "count": 1094
+        },
+        {
+          "edge": "choose->guiding",
+          "methods": [
+            "resumeRobot"
+          ],
+          "count": 11
+        },
+        {
+          "edge": "choose->welcome",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 64
+        },
+        {
+          "edge": "choose->wizard_reply",
+          "methods": [
+            "wizardRespond"
+          ],
+          "count": 62
+        },
+        {
+          "edge": "confirm->choose",
+          "methods": [
+            "openDestinations",
+            "wizardRespond"
+          ],
+          "count": 345
+        },
+        {
+          "edge": "confirm->guiding",
+          "methods": [
+            "requestGuide",
+            "resumeRobot"
+          ],
+          "count": 710
+        },
+        {
+          "edge": "confirm->welcome",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 38
+        },
+        {
+          "edge": "confirm->wizard_reply",
+          "methods": [
+            "wizardRespond"
+          ],
+          "count": 104
+        },
+        {
+          "edge": "follow_wait->choose",
+          "methods": [
+            "openDestinations"
+          ],
+          "count": 23
+        },
+        {
+          "edge": "follow_wait->guiding",
+          "methods": [
+            "resumeRobot"
+          ],
+          "count": 9
+        },
+        {
+          "edge": "follow_wait->welcome",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 5
+        },
+        {
+          "edge": "guiding->arrived",
+          "methods": [
+            "step"
+          ],
+          "count": 387
+        },
+        {
+          "edge": "guiding->follow_wait",
+          "methods": [
+            "step"
+          ],
+          "count": 59
+        },
+        {
+          "edge": "guiding->paused",
+          "methods": [
+            "stopRobot"
+          ],
+          "count": 191
+        },
+        {
+          "edge": "guiding->welcome",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 41
+        },
+        {
+          "edge": "paused->choose",
+          "methods": [
+            "openDestinations"
+          ],
+          "count": 78
+        },
+        {
+          "edge": "paused->guiding",
+          "methods": [
+            "resumeRobot"
+          ],
+          "count": 53
+        },
+        {
+          "edge": "paused->welcome",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 10
+        },
+        {
+          "edge": "welcome->choose",
+          "methods": [
+            "openDestinations",
+            "wizardRespond"
+          ],
+          "count": 751
+        },
+        {
+          "edge": "welcome->confirm",
+          "methods": [
+            "wizardRespond"
+          ],
+          "count": 111
+        },
+        {
+          "edge": "welcome->wizard_reply",
+          "methods": [
+            "wizardRespond"
+          ],
+          "count": 151
+        },
+        {
+          "edge": "wizard_reply->choose",
+          "methods": [
+            "wizardRespond"
+          ],
+          "count": 23
+        },
+        {
+          "edge": "wizard_reply->confirm",
+          "methods": [
+            "wizardRespond"
+          ],
+          "count": 154
+        },
+        {
+          "edge": "wizard_reply->welcome",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 36
+        }
+      ],
+      "attempt": [
+        {
+          "edge": "closed->not_started",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 335
+        },
+        {
+          "edge": "not_started->not_started",
+          "methods": [
+            "resetAttempt"
+          ],
+          "count": 62
+        },
+        {
+          "edge": "not_started->open",
+          "methods": [
+            "acceptTask"
+          ],
+          "count": 1
+        },
+        {
+          "edge": "open->closed",
+          "methods": [
+            "abandon",
+            "step"
+          ],
+          "outcomes": [
+            "abandoned",
+            "success_assisted",
+            "success_independent"
+          ],
+          "count": 623
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "D-0",
+      "diagram": "*",
+      "claim": "13 diagramas ARQ-01…ARQ-13",
+      "ok": true,
+      "detail": [
+        "ARQ-01-general.mmd",
+        "ARQ-02-layers.mmd",
+        "ARQ-03-information-flow.mmd",
+        "ARQ-04-windows.mmd",
+        "ARQ-05-robot-fsm.mmd",
+        "ARQ-06-panel-fsm.mmd",
+        "ARQ-07-navigation.mmd",
+        "ARQ-08-kinematics-following.mmd",
+        "ARQ-09-session-lifecycle.mmd",
+        "ARQ-10-events-export.mmd",
+        "ARQ-11-c09-sequence.mmd",
+        "ARQ-12-c10-replay.mmd",
+        "ARQ-13-cases.mmd"
+      ]
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-01",
+      "claim": "cada tipo de evento nombrado existe en el código",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-01",
+      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-01",
+      "claim": "cada op= es un WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-01",
+      "claim": "cada ?view= existe en src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [
+          "researcher",
+          "operator",
+          "replay",
+          "inspect",
+          "robot-concepts"
+        ],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-01",
+      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "ok": true,
+      "detail": {
+        "named": 4,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-01",
+      "claim": "cada ruta src/… existe",
+      "ok": true,
+      "detail": {
+        "named": 5,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-02",
+      "claim": "cada tipo de evento nombrado existe en el código",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-02",
+      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-02",
+      "claim": "cada op= es un WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-02",
+      "claim": "cada ?view= existe en src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-02",
+      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-02",
+      "claim": "cada ruta src/… existe",
+      "ok": true,
+      "detail": {
+        "named": 5,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-03",
+      "claim": "cada tipo de evento nombrado existe en el código",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-03",
+      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "ok": true,
+      "detail": {
+        "named": [
+          "snapshot",
+          "events",
+          "command",
+          "wizard",
+          "export",
+          "bye"
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-03",
+      "claim": "cada op= es un WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-03",
+      "claim": "cada ?view= existe en src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-03",
+      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "ok": true,
+      "detail": {
+        "named": 16,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-03",
+      "claim": "cada ruta src/… existe",
+      "ok": true,
+      "detail": {
+        "named": 4,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-04",
+      "claim": "cada tipo de evento nombrado existe en el código",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-04",
+      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "ok": true,
+      "detail": {
+        "named": [
+          "events",
+          "snapshot",
+          "hello",
+          "bye",
+          "command",
+          "command_result",
+          "export",
+          "wizard",
+          "wizard_result"
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-04",
+      "claim": "cada op= es un WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-04",
+      "claim": "cada ?view= existe en src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-04",
+      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "ok": true,
+      "detail": {
+        "named": 5,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-04",
+      "claim": "cada ruta src/… existe",
+      "ok": true,
+      "detail": {
+        "named": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-05",
+      "claim": "cada tipo de evento nombrado existe en el código",
+      "ok": true,
+      "detail": {
+        "named": 8,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-05",
+      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-05",
+      "claim": "cada op= es un WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-05",
+      "claim": "cada ?view= existe en src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-05",
+      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "ok": true,
+      "detail": {
+        "named": 8,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-05",
+      "claim": "cada ruta src/… existe",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-06",
+      "claim": "cada tipo de evento nombrado existe en el código",
+      "ok": true,
+      "detail": {
+        "named": 3,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-06",
+      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-06",
+      "claim": "cada op= es un WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-06",
+      "claim": "cada ?view= existe en src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-06",
+      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "ok": true,
+      "detail": {
+        "named": 8,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-06",
+      "claim": "cada ruta src/… existe",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-07",
+      "claim": "cada tipo de evento nombrado existe en el código",
+      "ok": true,
+      "detail": {
+        "named": 2,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-07",
+      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-07",
+      "claim": "cada op= es un WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-07",
+      "claim": "cada ?view= existe en src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-07",
+      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "ok": true,
+      "detail": {
+        "named": 9,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-07",
+      "claim": "cada ruta src/… existe",
+      "ok": true,
+      "detail": {
+        "named": 4,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-08",
+      "claim": "cada tipo de evento nombrado existe en el código",
+      "ok": true,
+      "detail": {
+        "named": 4,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-08",
+      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-08",
+      "claim": "cada op= es un WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-08",
+      "claim": "cada ?view= existe en src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-08",
+      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "ok": true,
+      "detail": {
+        "named": 12,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-08",
+      "claim": "cada ruta src/… existe",
+      "ok": true,
+      "detail": {
+        "named": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-09",
+      "claim": "cada tipo de evento nombrado existe en el código",
+      "ok": true,
+      "detail": {
+        "named": 5,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-09",
+      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "ok": true,
+      "detail": {
+        "named": [
+          "bye",
+          "export"
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-09",
+      "claim": "cada op= es un WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-09",
+      "claim": "cada ?view= existe en src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-09",
+      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "ok": true,
+      "detail": {
+        "named": 7,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-09",
+      "claim": "cada ruta src/… existe",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-10",
+      "claim": "cada tipo de evento nombrado existe en el código",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-10",
+      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-10",
+      "claim": "cada op= es un WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-10",
+      "claim": "cada ?view= existe en src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-10",
+      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "ok": true,
+      "detail": {
+        "named": 6,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-10",
+      "claim": "cada ruta src/… existe",
+      "ok": true,
+      "detail": {
+        "named": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-11",
+      "claim": "cada tipo de evento nombrado existe en el código",
+      "ok": true,
+      "detail": {
+        "named": 10,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-11",
+      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "ok": true,
+      "detail": {
+        "named": [
+          "wizard",
+          "wizard_result"
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-11",
+      "claim": "cada op= es un WizardOp",
+      "ok": true,
+      "detail": {
+        "named": [
+          "turn_start",
+          "turn_end",
+          "transcribe",
+          "classify",
+          "respond",
+          "note",
+          "debrief"
+        ]
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-11",
+      "claim": "cada ?view= existe en src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-11",
+      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "ok": true,
+      "detail": {
+        "named": 10,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-11",
+      "claim": "cada ruta src/… existe",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-12",
+      "claim": "cada tipo de evento nombrado existe en el código",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-12",
+      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-12",
+      "claim": "cada op= es un WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-12",
+      "claim": "cada ?view= existe en src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-12",
+      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "ok": true,
+      "detail": {
+        "named": 4,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-12",
+      "claim": "cada ruta src/… existe",
+      "ok": true,
+      "detail": {
+        "named": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-13",
+      "claim": "cada tipo de evento nombrado existe en el código",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-13",
+      "claim": "cada «tipo» de mensaje es un kind de ChannelMsg",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-13",
+      "claim": "cada op= es un WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-13",
+      "claim": "cada ?view= existe en src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [
+          "inspect",
+          "operator",
+          "replay"
+        ],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-13",
+      "claim": "cada símbolo llamado (name()) está definido en src o es una llamada de plataforma registrada",
+      "ok": true,
+      "detail": {
+        "named": 1,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-13",
+      "claim": "cada ruta src/… existe",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«144 × 80 m» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "144 × 80 m",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«32 elementos» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "32 elementos",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«celda 0,25 m» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "celda 0,25 m",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«576 × 320 celdas» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "576 × 320 celdas",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«inflation 0,602 m» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "inflation 0,602 m",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«huella 0,275 + holgura 0,15 + media diagonal 0,177» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "huella 0,275 + holgura 0,15 + media diagonal 0,177",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«inflation 0,427 m» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "inflation 0,427 m",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«huella 0,25 + holgura 0 + media diagonal 0,177» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "huella 0,25 + holgura 0 + media diagonal 0,177",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«checkinId» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "checkinId",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«1,4 m/s · giro 1,6 rad/s» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "1,4 m/s · giro 1,6 rad/s",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«MissionSim.step(0,05 s)» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "MissionSim.step(0,05 s)",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-03",
+      "claim": "«step(0,05 s)» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "step(0,05 s)",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«samplePose() cada 200 ms» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "samplePose() cada 200 ms",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«cada 200 ms (5 Hz)» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "cada 200 ms (5 Hz)",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«como máximo π/2 rad/s» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "como máximo π/2 rad/s",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«mínimo de 1,0 m/s × turnFactor» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "mínimo de 1,0 m/s × turnFactor",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«nunca menor que 0,2» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "nunca menor que 0,2",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«raíz de 2 × 0,5 × (distancia restante − 0,1)» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "raíz de 2 × 0,5 × (distancia restante − 0,1)",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«acelera a 0,5 m/s² y frena a 1,0 m/s²» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "acelera a 0,5 m/s² y frena a 1,0 m/s²",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«a menos de 0,825 m» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "a menos de 0,825 m",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«o de 1,025 m si ya está bloqueado» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "o de 1,025 m si ya está bloqueado",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«a 0,2 m por debajo de 0,05 m/s» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "a 0,2 m por debajo de 0,05 m/s",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«mayor que 6 m durante 2 s» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "mayor que 6 m durante 2 s",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«3 m o menos durante 1 s» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "3 m o menos durante 1 s",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«se aleja de nuevo de 3 m» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "se aleja de nuevo de 3 m",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-05",
+      "claim": "«(3 m durante 1 s)» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "(3 m durante 1 s)",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-06",
+      "claim": "«más de 4 m» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "más de 4 m",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-04",
+      "claim": "«8 intentos de 250 ms» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "8 intentos de 250 ms",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-04",
+      "claim": "«STALE_MS = 3000 ms» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "STALE_MS = 3000 ms",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-04",
+      "claim": "«airport-hri-lab/v2» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "airport-hri-lab/v2",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-04",
+      "claim": "«passenger-session» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "passenger-session",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-04",
+      "claim": "«cada 100 ms como mínimo» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "cada 100 ms como mínimo",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-03",
+      "claim": "«cada 100 ms como mínimo» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "cada 100 ms como mínimo",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-04",
+      "claim": "«lotes de 100 ms» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "lotes de 100 ms",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-03",
+      "claim": "«lotes de 100 ms» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "lotes de 100 ms",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-03",
+      "claim": "«temporizador de 100 ms» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "temporizador de 100 ms",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-09",
+      "claim": "«permanece 3 s» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "permanece 3 s",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«airport-hri-lab/session@0.2» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "airport-hri-lab/session@0.2",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«schema · meta · params · robotHome · attempts · events · poses · exportedAt» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "schema · meta · params · robotHome · attempts · events · poses · exportedAt",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«seq · attempt · t_elapsed · t_real · t_wall · actor · type · data» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "seq · attempt · t_elapsed · t_real · t_wall · actor · type · data",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«participant · 13 tipos» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "participant · 13 tipos",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«robot · 14 tipos» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "robot · 14 tipos",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«moderator · 4 tipos» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "moderator · 4 tipos",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«operator · 9 tipos» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "operator · 9 tipos",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«system · 5 tipos» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "system · 5 tipos",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«_eventos.csv · origin = actor» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "_eventos.csv · origin = actor",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«_poses.csv · origin = sim» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "_poses.csv · origin = sim",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«_intentos.csv · origin = derived» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "_intentos.csv · origin = derived",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«_turnos.csv · origin = operator · solo C09» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "_turnos.csv · origin = operator · solo C09",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-11",
+      "claim": "«(clear_A, clear_B, ambiguous, out_of_catalogue, off_task)» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "(clear_A, clear_B, ambiguous, out_of_catalogue, off_task)",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-11",
+      "claim": "«guion c09-v2» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "guion c09-v2",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-12",
+      "claim": "«0.3.0-b8 y 0.4.0-b9» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "0.3.0-b8 y 0.4.0-b9",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-12",
+      "claim": "«exact · interpolated · held · estimated · missing» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "exact · interpolated · held · estimated · missing",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-12",
+      "claim": "«velocidad ×0,5 ×1 ×2 ×4» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "velocidad ×0,5 ×1 ×2 ×4",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-12",
+      "claim": "«session@0.1 o @0.2» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "session@0.1 o @0.2",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-13",
+      "claim": "«32 estados» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "32 estados",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-13",
+      "claim": "«guion c09-v2» aparece y coincide con el código",
+      "ok": true,
+      "detail": {
+        "text": "guion c09-v2",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "L-1",
+      "diagram": "ARQ-02",
+      "claim": "aristas entre capas = sentencias import reales (valor/tipo)",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": []
+      }
+    },
+    {
+      "id": "L-2",
+      "diagram": "ARQ-02",
+      "claim": "dependencias externas por capa = imports reales",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": []
+      }
+    },
+    {
+      "id": "L-3",
+      "diagram": "ARQ-02",
+      "claim": "src/sim no importa React, Three.js ni otras capas (solo zod)",
+      "ok": true
+    },
+    {
+      "id": "R-1",
+      "diagram": "ARQ-05",
+      "claim": "los estados del diagrama son exactamente los del código",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": [],
+        "foreign": []
+      }
+    },
+    {
+      "id": "R-2",
+      "diagram": "ARQ-05",
+      "claim": "aristas del diagrama = aristas observadas al ejecutar la misión real con los botones del panel",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": []
+      }
+    },
+    {
+      "id": "R-3",
+      "diagram": "ARQ-05",
+      "claim": "cada método y evento de una arista la produjo en la ejecución, y la etiqueta nombra todos los métodos que la producen",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "R-4",
+      "diagram": "ARQ-05",
+      "claim": "resetAttempt() lleva a idle desde cualquier estado, sin evento de cambio (nota del diagrama)",
+      "ok": true,
+      "detail": [
+        "arrived->idle",
+        "blocked->idle",
+        "guide->idle",
+        "interact->idle",
+        "paused->idle",
+        "waiting_passenger->idle"
+      ]
+    },
+    {
+      "id": "K-1",
+      "diagram": "ARQ-06",
+      "claim": "los estados del diagrama son exactamente los del código",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": [],
+        "foreign": []
+      }
+    },
+    {
+      "id": "K-2",
+      "diagram": "ARQ-06",
+      "claim": "aristas del diagrama = aristas observadas al ejecutar la misión real con los botones del panel",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": []
+      }
+    },
+    {
+      "id": "K-3",
+      "diagram": "ARQ-06",
+      "claim": "cada método y evento de una arista la produjo en la ejecución, y la etiqueta nombra todos los métodos que la producen",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "K-4",
+      "diagram": "ARQ-06",
+      "claim": "resetAttempt() lleva a welcome desde cualquier estado, sin evento de cambio (nota del diagrama)",
+      "ok": true,
+      "detail": [
+        "arrived->welcome",
+        "choose->welcome",
+        "confirm->welcome",
+        "follow_wait->welcome",
+        "guiding->welcome",
+        "paused->welcome",
+        "wizard_reply->welcome"
+      ]
+    },
+    {
+      "id": "A-1",
+      "diagram": "ARQ-09",
+      "claim": "los estados del diagrama son exactamente los del código",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": [],
+        "foreign": []
+      }
+    },
+    {
+      "id": "A-2",
+      "diagram": "ARQ-09",
+      "claim": "aristas del diagrama = aristas observadas al ejecutar la misión real con los botones del panel",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": []
+      }
+    },
+    {
+      "id": "A-3",
+      "diagram": "ARQ-09",
+      "claim": "cada método y evento de una arista la produjo en la ejecución, y la etiqueta nombra todos los métodos que la producen",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "R-5",
+      "diagram": "ARQ-05/06/09",
+      "claim": "estado inicial: robot idle, panel welcome, intento not_started",
+      "ok": true
+    },
+    {
+      "id": "A-5",
+      "diagram": "ARQ-09",
+      "claim": "los tres desenlaces del código aparecen y se observaron",
+      "ok": true,
+      "detail": {
+        "code": [
+          "success_independent",
+          "success_assisted",
+          "abandoned"
+        ],
+        "observed": [
+          "abandoned",
+          "success_assisted",
+          "success_independent"
+        ]
+      }
+    },
+    {
+      "id": "X-1",
+      "diagram": "docs/ARCHITECTURE.md",
+      "claim": "las transiciones que solo admite la API (no el panel) están listadas en ARCHITECTURE.md",
+      "ok": true,
+      "detail": [
+        {
+          "edge": "choose->guiding",
+          "methods": [
+            "resumeRobot"
+          ]
+        },
+        {
+          "edge": "confirm->guiding",
+          "methods": [
+            "resumeRobot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P-1",
+      "diagram": "ARQ-04",
+      "claim": "ARQ-04 muestra los nueve kinds de ChannelMsg",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": []
+      }
+    },
+    {
+      "id": "P-2",
+      "diagram": "ARQ-04",
+      "claim": "ARQ-04 nombra las cuatro órdenes del moderador",
+      "ok": true,
+      "detail": [
+        "help",
+        "abandon",
+        "reset",
+        "export"
+      ]
+    },
+    {
+      "id": "P-3",
+      "diagram": "ARQ-11",
+      "claim": "ARQ-11 muestra las siete operaciones del operador",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": []
+      }
+    },
+    {
+      "id": "P-4",
+      "diagram": "ARQ-11",
+      "claim": "ARQ-11 nombra los eventos del operador de un turno",
+      "ok": true,
+      "detail": [
+        "operator.turn_started",
+        "operator.turn_ended",
+        "operator.request_transcribed",
+        "operator.request_classified",
+        "operator.response_selected",
+        "operator.error",
+        "operator.note",
+        "operator.debrief_shown"
+      ]
+    },
+    {
+      "id": "C-1",
+      "diagram": "ARQ-13",
+      "claim": "el estado de cada caso coincide con docs/TRACEABILITY.md §5 «Estado al cierre»",
+      "ok": true,
+      "detail": {
+        "cases": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "C07",
+          "C08",
+          "C09",
+          "C10"
+        ],
+        "mismatches": []
+      }
+    },
+    {
+      "id": "C-2",
+      "diagram": "ARQ-13",
+      "claim": "«solo 7976663»: la vista existe en 7976663 y no en 8a91a40",
+      "ok": true,
+      "detail": {
+        "claims": [
+          "C01 → ?view=inspect",
+          "C09 → ?view=operator",
+          "C10 → ?view=replay"
+        ],
+        "views8a91a40": [
+          "researcher",
+          "researcher"
+        ]
+      }
+    },
+    {
+      "id": "C-3",
+      "diagram": "ARQ-13",
+      "claim": "toda vista de un caso ausente en 8a91a40 está marcada «solo 7976663»",
+      "ok": true,
+      "detail": [
+        "inspect",
+        "operator",
+        "replay",
+        "inspect",
+        "operator",
+        "replay"
+      ]
+    },
+    {
+      "id": "M-0",
+      "diagram": "docs/ARCHITECTURE.md",
+      "claim": "ARCHITECTURE.md existe",
+      "ok": true
+    },
+    {
+      "id": "M-1",
+      "diagram": "docs/ARCHITECTURE.md",
+      "claim": "los 13 diagramas están incrustados y son idénticos a sus .mmd",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "M-2",
+      "diagram": "docs/ARCHITECTURE.md",
+      "claim": "cada diagrama tiene su SVG generado",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "M-3",
+      "diagram": "docs/ARCHITECTURE.md",
+      "claim": "enlaces, anclas y líneas de código de ARCHITECTURE.md resuelven",
+      "ok": true,
+      "detail": {
+        "links": 89,
+        "problems": []
+      }
+    },
+    {
+      "id": "M-4",
+      "diagram": "docs/ARCHITECTURE.md",
+      "claim": "cada tipo de evento citado en ARCHITECTURE.md existe",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "M-5",
+      "diagram": "docs/ARCHITECTURE.md",
+      "claim": "cada ruta src/… citada en ARCHITECTURE.md existe",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "passed": 166,
+  "failed": 0
+}
