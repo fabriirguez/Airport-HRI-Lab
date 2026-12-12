@@ -78,3 +78,14 @@ Puntos de control: (a) núcleo `sim/` + floorplan + tests; (b) escena + misión 
 | F4-1, F4-2 Patrulla y supervisión | Pospuestos (maestro) | — |
 | F5-1 Suite E2E, build estático, ensayo | Implementado | `npm run e2e`, `npm run build`, `tools/bench/defense-rehearsal.ts` |
 | F5-2 Materiales para la memoria | Parcial | Arquitectura, diccionario, catálogo, supuestos (DECISIONS), limitaciones (`docs/LIMITATIONS.md`), capturas por modo; **faltan** instrucciones de moderador y operador como documento propio |
+
+### Notas de la fase D de documentación (2026-12-12)
+No se cambia ningún estado; los cambios de estado se proponen a Work. La redacción de algunos criterios de la Fase 1 describe la propuesta inicial y no coincide literalmente con la implementación efectiva de `7976663`. La implementación se documenta en [ARCHITECTURE.md](ARCHITECTURE.md).
+
+| Criterio | Redacción original | Implementación efectiva |
+|---|---|---|
+| F1-1 | Comando `lint` y regla de capas comprobada por lint | `package.json` no tiene script `lint` ni ESLint. La regla «`sim/` sin React ni Three» se cumple y la comprueba `tools/docs/diagrams/verify-architecture.ts` (L-3) |
+| F1-4 | Kiosco en español con «idioma» | El kiosco está solo en español; no hay selección de idioma |
+| F1-5 | Máquina de estados `idle/approach/interact/guide/wait/return/error` | Los estados son `idle/interact/guide/paused/arrived/waiting_passenger/blocked` ([ARCHITECTURE.md §6](ARCHITECTURE.md#6-máquina-de-estados-del-robot)) |
+| F1-8 | Sesión con `taskId`, `destinationId`, `attempt`, `seed` y `robotParams` | `meta` lleva `seed`, que vale siempre 0. La tarea, el intento y el destino van en `attempts[]` y en los eventos. Los parámetros del robot van en `params` (`robotMotion`, `robotNav`), sin campo `robotParams` |
+| F1-9 | `t_elapsed` como reloj monotónico; actores `participant/robot/moderator/system` | `t_elapsed` es el reloj de la simulación; el reloj real monotónico es `t_real`. Desde el bloque 9 existe también el actor `operator` (C09) |

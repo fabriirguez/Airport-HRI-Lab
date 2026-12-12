@@ -25,12 +25,12 @@ Este documento recoge el diagnóstico aprobado por Fabricio antes de empezar la 
 
 **Lo que falta o está desactualizado:**
 - El README tiene 55 líneas, sin imágenes ni diagramas. Su «Estado» se quedó en el bloque 3, da 246 pruebas en vez de 252 y no menciona la etiqueta final.
-- No hay ningún bloque Mermaid en el repositorio.
-- `docs/ARCHITECTURE.md` es la v0.1 de la fase 0 y cita carpetas que no existen.
-- `ROBOT_SPECIFICATION.md` §5 (líneas 73 y 76) dice 0,35 m de huella y estados antiguos. El código usa 0,275 m y otros estados (ver §5).
+- No hay ningún bloque Mermaid en el repositorio. *Corregido en la fase D: 13 diagramas en `docs/ARCHITECTURE.md`.*
+- `docs/ARCHITECTURE.md` es la v0.1 de la fase 0 y cita carpetas que no existen. *Corregido en la fase D: v1.0 con 13 diagramas verificados; la v0.1 se conserva en `docs/technical/history/`.*
+- `ROBOT_SPECIFICATION.md` §5 (líneas 73 y 76) dice 0,35 m de huella y estados antiguos. El código usa 0,275 m y otros estados (ver §5). *Corregido en la fase D: el texto inicial se conserva en §5.1 y §5.2 recoge la implementación efectiva.*
 - No hay LICENSE ni CITATION.
-- Los PNG de `docs/floorplans/` se generaron fuera del repositorio sin dejar el paso registrado.
-- D-001 a D-012 siguen como «propuesta». D-015 figura «abierta» en `DECISIONS.md` y «aplicada» en `assets/MANIFEST.md`. `docs/TRACEABILITY.md` tiene dos apartados numerados «4».
+- Los PNG de `docs/floorplans/` se generaron fuera del repositorio sin dejar el paso registrado. *Fase D: se ha medido que cada PNG corresponde a su SVG (`docs/technical/validation/floorplan-previews.json`), sin regenerarlos.*
+- D-001 a D-012 siguen como «propuesta». D-015 figura «abierta» en `DECISIONS.md` y «aplicada» en `assets/MANIFEST.md`. `docs/TRACEABILITY.md` tiene dos apartados numerados «4» *(renumerado en la fase D; los estados de `DECISIONS.md` se proponen a Work)*.
 
 Estas correcciones corresponden a las fases D y E. Los cambios de estado en `DECISIONS.md` se proponen a Work; no se aplican sin revisión.
 

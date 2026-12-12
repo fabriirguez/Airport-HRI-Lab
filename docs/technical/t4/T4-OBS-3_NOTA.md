@@ -16,7 +16,9 @@ El marco es opaco, así que tapa el texto por los dos lados. Código: `src/scene
 
 - **Sí:** el escenario de facturación desde que existe (commit `d63cb71`, 2026-12-03, decisión D-028) hasta la versión final `7976663` (etiqueta `final-2026-12-11`, `appVersion` 0.4.0-b9). La geometría del rótulo no ha cambiado desde `d63cb71`.
 - **No:** el escenario A/B, que no tiene mobiliario de facturación.
-- **No:** la versión `8a91a40` de los diez casos de la memoria, que no tiene ningún mobiliario de facturación.
+- **No:** la versión `8a91a40` que usa la memoria para sus casos, que no tiene ningún mobiliario de facturación.
+  - *Precisión de la fase D (2026-12-12):* en `8a91a40` solo existen las vistas de pasajero e investigador. Las vistas de inspección (C01), operador (C09) y reproducción (C10) solo existen en `7976663`; se comprueba con `git show 8a91a40:src/main.tsx` ([docs/ARCHITECTURE.md §14](../../ARCHITECTURE.md#14-correspondencia-de-los-casos-c01c10)).
+  - Por eso, las capturas de esas tres vistas no pueden proceder de `8a91a40`.
 
 ## Qué sí se ve
 

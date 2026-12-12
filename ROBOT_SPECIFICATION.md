@@ -62,7 +62,18 @@ Son requisitos del equipo, no datos del referente:
 
 ## 5. Arquetipo provisional de la misión (SUPUESTOS DE SIMULACIÓN)
 
+> **Nota de la fase D de documentación (2026-12-12).** Esta sección distingue tres cosas:
+> - la especificación inicial de la Fase 0 (§5.1), que se conserva sin cambios como registro;
+> - la implementación efectiva de la versión final `7976663` (§5.2), comprobada en el código;
+> - las limitaciones (§5.3).
+>
+> Si §5.1 y §5.2 no coinciden, vale §5.2. Ningún valor de esta sección es un dato del robot real de Incheon.
+
+### 5.1 Especificación inicial (Fase 0, conservada)
+
 Parámetros iniciales del robot simulado. Todos son ajustables desde Researcher Mode y se registran en cada sesión exportada (`sim.robot.params`). No representan al robot real.
+
+*(Texto original de la Fase 0. Ni el ajuste desde Researcher Mode ni el campo `sim.robot.params` existen en la versión final: ver §5.2.)*
 
 | Parámetro | Valor inicial | Justificación | Decisión |
 |---|---|---|---|
@@ -77,6 +88,38 @@ Parámetros iniciales del robot simulado. Todos son ajustables desde Researcher 
 | Transición guía → patrulla | Disparada por evento "emergencia" desde Control Room o guion | Documentado funcionalmente (S-02); el mecanismo real no se conoce | D-006 |
 | Idiomas simulados | ES, EN (base); KO, ZH, JA, FR como extensión | Fase 3; ver D-009 | D-009 |
 | Respuestas | Guion (árbol de diálogo) o Wizard of Oz | Sin LLM real (no-objetivo) | D-007 |
+
+### 5.2 Implementación efectiva en `7976663` (`final-2026-12-11`)
+
+Comprobado en el código de la versión etiquetada. Los diagramas y la verificación automática están en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); las cotas del modelo visual, en [docs/technical/robot/DIMENSIONS.md](docs/technical/robot/DIMENSIONS.md). Todo sigue siendo **supuesto de simulación**.
+
+| Parámetro | Especificación inicial (§5.1) | Implementación efectiva | Dónde | Decisión |
+|---|---|---|---|---|
+| Envolvente | 0,55 × 1,40 × 0,55 m | Robot B «Compañero»: 480 mm de ancho × 450 mm de fondo (asidero incluido) × 1950 mm de alto (mástil y banderín incluidos). El arco de llegada del suelo sobresale de esa envolvente | `B_DIMENSIONS` en `src/scene/robot/concepts/conceptB.ts`; DIMENSIONS.md | D-024, D-025 |
+| Masa | no modelada | No modelada: el modelo es cinemático, sin dinámica | `src/sim/robot/robotController.ts` | D-005 |
+| Velocidad de crucero | 1,0 m/s (rango configurable 0,5–1,5) | 1,0 m/s, sin control para cambiarla en la aplicación. `?speed=` acelera el reloj de la simulación, no al robot | `DEFAULT_ROBOT_MOTION` | D-005 |
+| Aceleración / deceleración | 0,5 m/s² | Acelera a 0,5 m/s² y frena a 1,0 m/s², el doble, también al detenerse | `src/sim/robot/robotController.ts` | D-005 |
+| Huella de navegación | 0,35 m | Radio de 0,275 m más 0,15 m de holgura. La rejilla se infla 0,602 m porque suma la media diagonal de la celda de 0,25 m | `DEFAULT_NAV_PARAMS` en `src/sim/nav/grid.ts` | D-005, D-010 |
+| Distancia de aproximación social | 1,2 m (configurable) | **No implementada**: el robot no se aproxima al pasajero. Las distancias que sí existen son: alcance del panel, 4 m; seguimiento adaptativo opcional, 6 m y 3 m; distancia de bloqueo con colisiones opcionales, 0,825 m | `DEFAULT_MISSION_PARAMS` en `src/sim/mission/mission.ts` | D-018, D-031 |
+| Pantalla | Frontal, vertical, grande | Pantalla frontal **apaisada** de 280 × 200 mm, centrada a 1,03 m, y pantalla trasera centrada a 1,0 m. Ambas son informativas: lo que se pulsa es el panel HTML «Pantalla del robot» | `conceptB.ts`; `src/apps/shared/kioskModel.ts` | D-024, D-025 |
+| Estados | idle, approach, interact, guide, patrol, return, error | idle, interact, guide, paused, arrived, waiting_passenger, blocked. No existen approach, patrol, return ni error | `ROBOT_STATES` en `src/sim/mission/mission.ts`; [ARCHITECTURE.md §6](docs/ARCHITECTURE.md#6-máquina-de-estados-del-robot) | D-006 (inicial), D-019, D-031 |
+| Transición guía → patrulla | Disparada por un evento «emergencia» | **No implementada.** No hay modo patrulla ni sala de control | — | [TRACEABILITY §3](docs/TRACEABILITY.md#3-funciones-previstas-en-fase-0-que-el-maestro-pospone) |
+| Idiomas simulados | ES y EN como base | La interfaz solo está en español. Los JSON traen textos en inglés que la interfaz no usa | `src/apps/shared/kioskCopy.ts` | D-009 |
+| Respuestas | Guion (árbol de diálogo) o Wizard of Oz | Flujo fijo de pantallas del panel. En C09, un operador humano presenta respuestas escritas de un guion cerrado (`c09-v2`). Sin modelo de lenguaje ni reconocimiento de voz | `kioskModel.ts`; `src/data/wizard/c09.script.json` | D-007, D-033 |
+| Ajuste y registro de parámetros | Ajustables desde Researcher Mode; `sim.robot.params` | No se ajustan desde la vista del investigador. Las condiciones se eligen en la URL: `following`, `collisions` y `mode=wizard`. Los parámetros se exportan en `params` del JSON de sesión y su hash en `meta.config.paramsHash` | `src/apps/passenger/PassengerApp.tsx`; `src/sim/mission/mission.ts` | D-030, D-031 |
+
+### 5.3 Limitaciones del robot simulado
+
+**Percepción.** El robot no tiene sensores físicos ni simulados: ni lidar, ni cámaras, ni micrófonos, ni ultrasonidos. Su «percepción» es un oráculo de distancias exactas entre los centros del robot y del pasajero en el plano. Tampoco reconoce la voz: la voz de C09 la escucha una persona.
+
+**Movimiento.** No modela ruedas, motores, batería, masa ni fricción. La velocidad no se adapta a la distancia del pasajero. La ruta se calcula solo al pulsar «Guíame», sin replanificar. No hay otros agentes ni multitud.
+
+**Modelo visual.** El modelo es un diseño propio (D-024), no el robot de Incheon. Sus defectos medidos están documentados sin corregir en [docs/technical/robot/OBSERVATIONS.md](docs/technical/robot/OBSERVATIONS.md):
+- hueco entre el mástil y la carcasa;
+- arco de llegada detrás del robot;
+- panel frontal sin inclinación pese a lo que dice el comentario del código.
+
+La lista completa de lo que no existe está en [ARCHITECTURE.md §15](docs/ARCHITECTURE.md#15-lo-que-no-existe-en-el-código).
 
 ## 6. Representación visual
 - **En la misión:** B «Compañero» (`src/scene/robot/concepts/conceptB.ts`), integrado en las dos vistas (D-025). La correspondencia entre la misión y el aspecto del robot está en D-025.

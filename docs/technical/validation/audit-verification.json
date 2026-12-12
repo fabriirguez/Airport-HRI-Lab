@@ -565,12 +565,15 @@
       "id": "D-1",
       "claim": "ROBOT_SPECIFICATION.md §5 desactualizado (huella 0,35 m; estados approach/patrol/return)",
       "measured": {
-        "footprintLine": 73,
-        "statesLine": 76
+        "footprintLine": 84,
+        "statesLine": 87,
+        "historicalSection": "§5.1 (conservada)",
+        "correctedInPhaseD": true,
+        "effectiveLine": 92
       },
       "ok": true,
       "source": "ROBOT_SPECIFICATION.md",
-      "note": "Se corrige con notas trazables en la fase D (sin borrar)."
+      "note": "Corregido en la fase D sin borrar: los valores iniciales quedan en §5.1 como registro y §5.2 da los efectivos (huella 0,275 + 0,15 m; siete estados reales)."
     },
     {
       "id": "D-2",

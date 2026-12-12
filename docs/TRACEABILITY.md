@@ -2,6 +2,13 @@
 
 Versión 0.1 · 2026-12-01 · Fuente de los casos y fichas: `docs/academic/Airport_HRI_Lab_Maestro_v1.md` (§4–§6). Fuente de R1–R15: `docs/academic/AIRPORT_HRI_LAB_CONTEXTO.md` §6. IDs F01–F29 / R01–R04: Excel del equipo de investigación (`docs/academic/Registro_de_fuentes_Airport_HRI_Lab.xlsx`). IDs S-/T-/A-/D-/M-/F1-…: documentos técnicos de este repositorio.
 
+> **Anotaciones de la fase D de documentación (2026-12-12).** Solo correcciones editoriales y de hechos comprobados en el código; no se cambia ningún estado:
+> - el segundo apartado «4» pasa a ser el 5;
+> - nota sobre la patrulla en §3;
+> - correspondencia de nombres de eventos en §5.
+>
+> Los cambios de estado que se proponen a Work están en el informe `docs/phases/DOCS_PHASE_D_REPORT.md` y no se aplican aquí.
+
 Regla (Contexto §1): **cada función del simulador debe servir a una técnica concreta**. Una fila sin técnica ni caso no se implementa.
 
 ## 1. Casos de la Parte 2 → qué necesita el simulador → dónde se entrega
@@ -41,7 +48,7 @@ Regla (Contexto §1): **cada función del simulador debe servir a una técnica c
 | Función | Decisión del maestro (§6 "Secuencia de defensa") | Tratamiento |
 |---|---|---|
 | Control Room Mode (sala de control de flota) | "puede esperar" | Fase 4 opcional; se conserva el minimapa como apoyo a C10 |
-| Modo patrulla del robot | "puede esperar" | Queda en el catálogo de estados como estado documentado (S-01, S-10) pero no se implementa hasta Fase 4 |
+| Modo patrulla del robot | "puede esperar" | Queda en el catálogo de estados como estado documentado (S-01, S-10) pero no se implementa hasta Fase 4. *Nota D (2026-12-12): el catálogo de la versión final (`docs/STATE_CATALOGUE.md`, 32 estados) no incluye la patrulla, y el código no tiene ese estado. La patrulla solo figura como función del robot real, en las fuentes que cita esta fila* |
 | Reconocimiento de voz / LLM | fuera de alcance (R12) | No se implementa; voz = operador WoZ (C09) |
 | Multitud dinámica | "puede esperar" | Figurantes estáticos por nivel de afluencia (R2) en Fase 2; prueba de carga separada |
 | Segunda planta | "puede esperar" | No |
@@ -58,7 +65,8 @@ Regla (Contexto §1): **cada función del simulador debe servir a una técnica c
 | F16 Godspeed · F17 RoSAS · F15 SUS · F18 NASA-TLX · F07 Steinfeld · F08 Riek · F05 Bartneck 2024 | B-04 · B-05 · B-06 · B-07 · B-09 · B-10 · B-11 | Para la memoria se usa siempre el ID del Excel; el ID B-* es solo interno. |
 Las fuentes T-* (T4), A-* (assets) y el resto de S-* no tienen equivalente académico y no se citan en la memoria salvo T-02/T-12 como referencia del escenario.
 
-## 4. Estado al cierre (bloque 10, 2026-12-11)
+## 5. Estado al cierre (bloque 10, 2026-12-11)
+*(En la versión de la etiqueta este apartado también estaba numerado «4»; se renumera en la fase D.)*
 La columna «Estado» de las tablas anteriores conserva el valor con el que se propuso cada fila. Este es el estado real al cierre del simulador:
 
 | Req. | Estado | Evidencia |
@@ -91,3 +99,9 @@ La columna «Estado» de las tablas anteriores conserva el valor con el que se p
 | C08 Co-descubrimiento | **Sin funciones específicas para parejas** (campo `controller`, hoja de pareja, F2-6). Puede realizarse con dos personas ante un dispositivo, una de ellas como controlador identificado por el moderador, y registro externo de la conversación; el simulador registra solo las acciones del controlador |
 | C09 Mago de Oz | Implementado (bloque 9) |
 | C10 Retrospectivo | Implementado (bloque 10): reproductor con pausa y salto a instante; comparación original/reconstruido documentada |
+
+**Correspondencia de nombres (nota D, 2026-12-12).** La tabla §2 nombra `sim.pose` y `sim.follow.lost`, pero en la versión final no existe el espacio `sim.*`. Sus equivalentes son:
+- las poses: `poses[]` del JSON, a 5 Hz, con `origin = sim` en el CSV;
+- la pérdida de seguimiento: el evento `robot.follow_lost`, que solo aparece con el seguimiento adaptativo.
+
+Ver [ARCHITECTURE.md §11](ARCHITECTURE.md#11-registro-de-eventos-métricas-y-exportación-json).

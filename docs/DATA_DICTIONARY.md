@@ -45,7 +45,7 @@ Convenciones:
 | `meta.sessionType` | texto | `demo`, `pilot` o `study` (R13); una velocidad distinta de ×1 fuerza `demo` |
 | `meta.automatedTest` | — | `true` en sesiones generadas por pruebas automáticas (`?test=automated`; fuerza `sessionType=demo`). **No son datos de participantes.** Bloque 9 |
 | `meta.participantCode` | texto | Código del participante; nunca un nombre (R11) |
-| `meta.condition` | texto | Condición experimental (`screen-only` en la misión actual) |
+| `meta.condition` | texto | Condición experimental: `screen-only` en la misión por pantalla y `wizard-oral-request-written-response` en C09 (bloque 9). *Corregido en la fase D de documentación; antes solo citaba `screen-only`* |
 | `meta.seed` | número | Semilla; hoy no hay azar y vale 0 (F1-12) |
 | `meta.simSpeed` | número | Multiplicador del reloj de simulación (1 en sesiones reales) |
 | `meta.createdAt` | texto ISO | Hora de pared de creación de la sesión |
@@ -84,7 +84,7 @@ Convenciones:
 | `params.passengerNav.footprintRadius` | m | Radio del pasajero para colisionar con el entorno |
 | `params.passengerNav.clearance` | m | Holgura del pasajero |
 | `params.robotMotion.cruiseSpeed` | m/s | Velocidad de crucero del robot |
-| `params.robotMotion.accel` | m/s² | Aceleración y deceleración |
+| `params.robotMotion.accel` | m/s² | Aceleración del robot. La deceleración es el doble (`2 × accel`), también al detenerse (`src/sim/robot/robotController.ts`). *Corregido en la fase D de documentación; antes decía «aceleración y deceleración»* |
 | `params.robotMotion.turnRate` | rad/s | Velocidad de giro del robot |
 | `params.robotMotion.arriveTolerance` | m | Tolerancia de llegada a la parada |
 | `params.passenger.walkSpeed` | m/s | Velocidad de marcha del pasajero |
@@ -192,7 +192,7 @@ Convenciones:
 | `operator.turn_started` | `turn`, `boundary` | C09: el operador marca el inicio de un turno del participante. `boundary: manual`: **marca manual, no un tiempo de habla detectado** |
 | `operator.turn_ended` | `turn`, `boundary`, `durationMs` (ms, simulación), `durationRealMs` (ms, real) | C09: marca manual del fin del turno |
 | `operator.request_transcribed` | `turn`, `text`, `origin`, `revision` | C09: transcripción manual de lo que el operador oyó (`origin: manual_transcription`). Cada guardado es una revisión. **Nunca se muestra al participante** |
-| `operator.request_classified` | `turn`, `category`, `destination`, `expectedResponseId`, `reclassified` | C09: clasificación de la petición (`clear_A`, `clear_B`, `ambiguous`, `out_of_catalogue`) y respuesta que prescribe el guion |
+| `operator.request_classified` | `turn`, `category`, `destination`, `expectedResponseId`, `reclassified` | C09: clasificación de la petición (`clear_A`, `clear_B`, `ambiguous`, `out_of_catalogue`, `off_task`) y respuesta que prescribe el guion |
 | `operator.response_selected` | `turn`, `responseId`, `expectedResponseId`, `followsScript`, `category`, `kind`, `text`, `destination`, `screen`, `decisionLatencyFromTurnEndMs` (ms, simulación), `decisionLatencyFromTurnEndRealMs` (ms, real) | C09: **decisión del operador y su aplicación** al estado de la pantalla, en el mismo instante dentro del simulador. Solo respuestas del guion; `followsScript: false` si no es la prescrita. `kind`: `route` (confirmación del destino), `clarification`, `screen_choice` (lista en pantalla), `information` (fuera del catálogo) o `redirect` (petición ajena a la tarea). La latencia va desde la marca manual del fin del turno hasta esta decisión; **no** hasta su aparición en pantalla |
 | `operator.error` | `turn`, `kind`, `expectedResponseId`, `chosenResponseId`, `category` | C09: equivocación del operador (`kind: script_deviation`). Separada de `participant.error` |
 | `operator.note` | `turn`, `text` | C09: nota libre del operador; no se muestra al participante |
