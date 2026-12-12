@@ -9,10 +9,20 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:31",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-001.pdf",
+        "docs/technical/robot/sheets/ROB-002.pdf",
+        "docs/technical/robot/sheets/ROB-003.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_geometry.glb",
+        "docs/technical/models/robot/companero.blend"
+      ],
+      "evidence": [
+        "docs/technical/robot/COMPONENTS.md",
+        "docs/technical/validation/robot/comparison.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -22,10 +32,20 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:32",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-001.pdf",
+        "docs/technical/robot/sheets/ROB-002.pdf",
+        "docs/technical/robot/sheets/ROB-003.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_geometry.glb",
+        "docs/technical/models/robot/companero.blend"
+      ],
+      "evidence": [
+        "docs/technical/robot/COMPONENTS.md",
+        "docs/technical/validation/robot/comparison.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -35,10 +55,21 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:39",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-001.pdf",
+        "docs/technical/robot/sheets/ROB-002.pdf",
+        "docs/technical/robot/sheets/ROB-003.pdf",
+        "docs/technical/robot/sheets/ROB-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_geometry.glb",
+        "docs/technical/models/robot/companero.blend"
+      ],
+      "evidence": [
+        "docs/technical/robot/COMPONENTS.md",
+        "docs/technical/validation/robot/comparison.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -48,10 +79,21 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:43",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-001.pdf",
+        "docs/technical/robot/sheets/ROB-002.pdf",
+        "docs/technical/robot/sheets/ROB-003.pdf",
+        "docs/technical/robot/sheets/ROB-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_geometry.glb",
+        "docs/technical/models/robot/companero.blend"
+      ],
+      "evidence": [
+        "docs/technical/robot/COMPONENTS.md",
+        "docs/technical/validation/robot/comparison.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -61,11 +103,22 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:44",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-001.pdf",
+        "docs/technical/robot/sheets/ROB-002.pdf",
+        "docs/technical/robot/sheets/ROB-003.pdf",
+        "docs/technical/robot/sheets/ROB-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_geometry.glb",
+        "docs/technical/models/robot/companero.blend"
+      ],
+      "evidence": [
+        "docs/technical/robot/COMPONENTS.md",
+        "docs/technical/validation/robot/comparison.json"
+      ],
+      "status": "cubierto",
+      "limitation": "Informativa; lo pulsable es el panel HTML."
     },
     {
       "id": "ROB-B.helpGrip",
@@ -74,11 +127,22 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:45",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-001.pdf",
+        "docs/technical/robot/sheets/ROB-002.pdf",
+        "docs/technical/robot/sheets/ROB-003.pdf",
+        "docs/technical/robot/sheets/ROB-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_geometry.glb",
+        "docs/technical/models/robot/companero.blend"
+      ],
+      "evidence": [
+        "docs/technical/robot/COMPONENTS.md",
+        "docs/technical/validation/robot/comparison.json"
+      ],
+      "status": "cubierto",
+      "limitation": "Rótulo luminoso sin función física."
     },
     {
       "id": "ROB-B.helpLabel",
@@ -87,10 +151,21 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:47",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-001.pdf",
+        "docs/technical/robot/sheets/ROB-002.pdf",
+        "docs/technical/robot/sheets/ROB-003.pdf",
+        "docs/technical/robot/sheets/ROB-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_geometry.glb",
+        "docs/technical/models/robot/companero.blend"
+      ],
+      "evidence": [
+        "docs/technical/robot/COMPONENTS.md",
+        "docs/technical/validation/robot/comparison.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -100,10 +175,21 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:51",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-001.pdf",
+        "docs/technical/robot/sheets/ROB-002.pdf",
+        "docs/technical/robot/sheets/ROB-003.pdf",
+        "docs/technical/robot/sheets/ROB-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_geometry.glb",
+        "docs/technical/models/robot/companero.blend"
+      ],
+      "evidence": [
+        "docs/technical/robot/COMPONENTS.md",
+        "docs/technical/validation/robot/comparison.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -113,11 +199,23 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:53",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-001.pdf",
+        "docs/technical/robot/sheets/ROB-002.pdf",
+        "docs/technical/robot/sheets/ROB-003.pdf",
+        "docs/technical/robot/sheets/ROB-005.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_geometry.glb",
+        "docs/technical/models/robot/companero.blend"
+      ],
+      "evidence": [
+        "docs/technical/robot/COMPONENTS.md",
+        "docs/technical/validation/robot/comparison.json",
+        "docs/technical/robot/OBSERVATIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "OBS-1: no toca la carcasa (hueco 24,4–32,8 mm)."
     },
     {
       "id": "ROB-B.flagBack",
@@ -126,11 +224,22 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:66",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-001.pdf",
+        "docs/technical/robot/sheets/ROB-002.pdf",
+        "docs/technical/robot/sheets/ROB-003.pdf",
+        "docs/technical/robot/sheets/ROB-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_geometry.glb",
+        "docs/technical/models/robot/companero.blend"
+      ],
+      "evidence": [
+        "docs/technical/robot/COMPONENTS.md",
+        "docs/technical/validation/robot/comparison.json"
+      ],
+      "status": "cubierto",
+      "limitation": "Visible solo en guiado, parada, espera y llegada."
     },
     {
       "id": "ROB-B.flagFront",
@@ -139,11 +248,23 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:67",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-001.pdf",
+        "docs/technical/robot/sheets/ROB-002.pdf",
+        "docs/technical/robot/sheets/ROB-003.pdf",
+        "docs/technical/robot/sheets/ROB-006.pdf",
+        "docs/technical/robot/sheets/ROB-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_geometry.glb",
+        "docs/technical/models/robot/companero.blend"
+      ],
+      "evidence": [
+        "docs/technical/robot/COMPONENTS.md",
+        "docs/technical/validation/robot/comparison.json"
+      ],
+      "status": "cubierto",
+      "limitation": "Visible solo en guiado, parada, espera y llegada."
     },
     {
       "id": "ROB-B.arrivalArc",
@@ -152,11 +273,24 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:70",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-001.pdf",
+        "docs/technical/robot/sheets/ROB-002.pdf",
+        "docs/technical/robot/sheets/ROB-003.pdf",
+        "docs/technical/robot/sheets/ROB-005.pdf",
+        "docs/technical/robot/sheets/ROB-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_geometry.glb",
+        "docs/technical/models/robot/companero.blend"
+      ],
+      "evidence": [
+        "docs/technical/robot/COMPONENTS.md",
+        "docs/technical/validation/robot/comparison.json",
+        "docs/technical/robot/OBSERVATIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "OBS-2: queda detrás del robot. Solo visible en espera y llegada."
     },
     {
       "id": "ROB-B.panel",
@@ -165,11 +299,19 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:42",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-003.pdf",
+        "docs/technical/robot/sheets/ROB-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_geometry.glb",
+        "docs/technical/models/robot/companero.blend"
+      ],
+      "evidence": [
+        "docs/technical/robot/COMPONENTS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "OBS-3: vertical; el comentario del código dice «slightly tilted»."
     },
     {
       "id": "ROB-B.flag",
@@ -178,10 +320,19 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:64",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-003.pdf",
+        "docs/technical/robot/sheets/ROB-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_geometry.glb",
+        "docs/technical/models/robot/companero.blend"
+      ],
+      "evidence": [
+        "docs/technical/robot/COMPONENTS.md",
+        "docs/technical/robot/STATES.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -191,11 +342,15 @@
       "scenario": "ambos",
       "source": "src/scene/Actors.tsx:10",
       "commit": "7976663",
-      "sheets": [],
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-001.pdf"
+      ],
       "models": [],
-      "evidence": [],
-      "status": "pendiente B",
-      "limitation": ""
+      "evidence": [
+        "docs/technical/robot/README.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Transformación de colocación en la escena (rumbo del plano → rotación Y), no es geometría."
     },
     {
       "id": "ROB-B.estado.idle",
@@ -204,10 +359,18 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_idle.glb"
+      ],
+      "evidence": [
+        "docs/technical/robot/STATES.md",
+        "docs/technical/renders/webgl/companero_idle_front.jpg",
+        "docs/technical/renders/webgl/companero_idle_back.jpg"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -217,10 +380,18 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_help.glb"
+      ],
+      "evidence": [
+        "docs/technical/robot/STATES.md",
+        "docs/technical/renders/webgl/companero_help_front.jpg",
+        "docs/technical/renders/webgl/companero_help_back.jpg"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -230,10 +401,18 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_guiding.glb"
+      ],
+      "evidence": [
+        "docs/technical/robot/STATES.md",
+        "docs/technical/renders/webgl/companero_guiding_front.jpg",
+        "docs/technical/renders/webgl/companero_guiding_back.jpg"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -243,10 +422,18 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_paused.glb"
+      ],
+      "evidence": [
+        "docs/technical/robot/STATES.md",
+        "docs/technical/renders/webgl/companero_paused_front.jpg",
+        "docs/technical/renders/webgl/companero_paused_back.jpg"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -256,10 +443,18 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_follow_wait.glb"
+      ],
+      "evidence": [
+        "docs/technical/robot/STATES.md",
+        "docs/technical/renders/webgl/companero_follow_wait_front.jpg",
+        "docs/technical/renders/webgl/companero_follow_wait_back.jpg"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -269,10 +464,18 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_blocked.glb"
+      ],
+      "evidence": [
+        "docs/technical/robot/STATES.md",
+        "docs/technical/renders/webgl/companero_blocked_front.jpg",
+        "docs/technical/renders/webgl/companero_blocked_back.jpg"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -282,10 +485,18 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_waiting.glb"
+      ],
+      "evidence": [
+        "docs/technical/robot/STATES.md",
+        "docs/technical/renders/webgl/companero_waiting_front.jpg",
+        "docs/technical/renders/webgl/companero_waiting_back.jpg"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -295,10 +506,18 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:83",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_arrived.glb"
+      ],
+      "evidence": [
+        "docs/technical/robot/STATES.md",
+        "docs/technical/renders/webgl/companero_arrived_front.jpg",
+        "docs/technical/renders/webgl/companero_arrived_back.jpg"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -308,10 +527,18 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/conceptB.ts:86",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-006.pdf",
+        "docs/technical/robot/sheets/ROB-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_idle-oral.glb"
+      ],
+      "evidence": [
+        "docs/technical/robot/STATES.md",
+        "docs/technical/renders/webgl/companero_idle-oral_front.jpg"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -321,11 +548,18 @@
       "scenario": "ambos",
       "source": "src/scene/robot/concepts/common.ts:29",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente B",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/robot/sheets/ROB-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/robot/companero_guiding.glb",
+        "docs/technical/models/robot/companero_arrived.glb"
+      ],
+      "evidence": [
+        "docs/technical/robot/textures/index.json"
+      ],
+      "status": "cubierto",
+      "limitation": "Rasterizadas con fuentes del sistema: reproducibilidad visual."
     },
     {
       "id": "PAX.avatar",
@@ -337,7 +571,7 @@
       "sheets": [],
       "models": [],
       "evidence": [],
-      "status": "pendiente B",
+      "status": "pendiente C",
       "limitation": ""
     },
     {

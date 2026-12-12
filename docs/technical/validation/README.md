@@ -2,9 +2,12 @@
 
 | Archivo | Contenido |
 |---|---|
-| [manifest.json](manifest.json) | Manifiesto de generación: cada recurso con sus entradas, commit, comando, versiones y SHA-256 |
-| [COVERAGE.md](COVERAGE.md) · [coverage.json](coverage.json) · [coverage.csv](coverage.csv) | Matriz de cobertura documental. El estado de cada elemento se calcula a partir de los archivos existentes |
-| [audit-verification.json](audit-verification.json) | Salida de la verificación del diagnóstico (fase A) |
-| [TPL-000-plantilla.pdf](TPL-000-plantilla.pdf) · [.svg](TPL-000-plantilla.svg) · [.png](TPL-000-plantilla.png) | Estándar de láminas A3 con cuadrado de calibración de 100 mm |
-
-Las comparaciones entre simulador, planos y modelos de Blender se añaden en la fase B (robot) y en la C (terminal).
+| [manifest.json](manifest.json) | Manifiesto de generación: cada recurso con sus entradas, commit, comando, versiones, clase de reproducibilidad y SHA-256 |
+| [COVERAGE.md](COVERAGE.md) · [coverage.json](coverage.json) · [coverage.csv](coverage.csv) | Matriz de cobertura documental. El estado se calcula a partir de los archivos existentes |
+| [determinism.json](determinism.json) | Recursos de clase `geometric` regenerados con hash idéntico |
+| [audit-verification.json](audit-verification.json) | Verificación del diagnóstico (fase A) |
+| [TPL-000-plantilla.pdf](TPL-000-plantilla.pdf) · [TPL-000-scale-check.json](TPL-000-scale-check.json) | Estándar de láminas A3 y calibración de la escala impresa |
+| [robot/VAL-ROB-001.pdf](robot/VAL-ROB-001.pdf) | Lámina de correspondencia simulador / plano / Blender |
+| [robot/comparison.json](robot/comparison.json) | Envolventes por pieza (fuente, GLB y Blender), IoU de siluetas, líneas del plano frente a la geometría y validador glTF |
+| [robot/pdf-scale.json](robot/pdf-scale.json) | Escala impresa medida en ROB-001, ROB-002, ROB-005 y ROB-009 |
+| `robot/webgl_*`, `robot/blender_*` | Siluetas y vistas ortográficas a 1 px = 1 mm (WebGL y Blender), con las envolventes de Blender |

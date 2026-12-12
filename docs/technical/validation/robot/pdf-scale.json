@@ -1,0 +1,45 @@
+{
+  "method": "PDF rasterizado con macOS sips a 4961 px de ancho (≈ 11,8 px/mm); se mide la escala gráfica de borde a borde y se descuenta el contorno de 0,18 mm.",
+  "rows": [
+    {
+      "sheet": "ROB-001",
+      "scale": "1:10",
+      "modelLength": "500 mm",
+      "nominalPaperMm": 50,
+      "measuredPaperMm": 50.048,
+      "errorMm": 0.048,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "ROB-002",
+      "scale": "1:20",
+      "modelLength": "1000 mm",
+      "nominalPaperMm": 50,
+      "measuredPaperMm": 50.048,
+      "errorMm": 0.048,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "ROB-005",
+      "scale": "1:10",
+      "modelLength": "500 mm",
+      "nominalPaperMm": 50,
+      "measuredPaperMm": 50.048,
+      "errorMm": 0.048,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "ROB-009",
+      "scale": "1:10",
+      "modelLength": "500 mm",
+      "nominalPaperMm": 50,
+      "measuredPaperMm": 50.048,
+      "errorMm": 0.048,
+      "resolutionMm": 0.085,
+      "ok": true
+    }
+  ]
+}

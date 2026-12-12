@@ -1,0 +1,600 @@
+{
+  "units": "mm (1 px = 1 mm in the silhouettes)",
+  "source": "src/scene/robot/concepts/conceptB.ts @ 7976663",
+  "boundingBoxes": {
+    "tolerance": 0.1,
+    "blender": "5.3.1",
+    "maxGlbDiff": 0.0363459587097168,
+    "maxBlenderDiff": 0.0363459587097168,
+    "parts": [
+      {
+        "part": "plinth",
+        "sourceMm": {
+          "min": [
+            -220,
+            0,
+            -190
+          ],
+          "max": [
+            220,
+            140,
+            190
+          ],
+          "size": [
+            440,
+            140,
+            380
+          ],
+          "centre": [
+            0,
+            70,
+            0
+          ]
+        },
+        "glbMaxDiffMm": 0.000002384185791015625,
+        "blenderMaxDiffMm": 0.000002384185791015625,
+        "inGlb": true,
+        "inBlender": true
+      },
+      {
+        "part": "body",
+        "sourceMm": {
+          "min": [
+            -230,
+            120,
+            -200
+          ],
+          "max": [
+            230,
+            1220,
+            200
+          ],
+          "size": [
+            460,
+            1100,
+            400
+          ],
+          "centre": [
+            0,
+            670,
+            0
+          ]
+        },
+        "glbMaxDiffMm": 0.000011920928955078125,
+        "blenderMaxDiffMm": 0.0000286102294921875,
+        "inGlb": true,
+        "inBlender": true
+      },
+      {
+        "part": "band",
+        "sourceMm": {
+          "min": [
+            -240,
+            655,
+            -210
+          ],
+          "max": [
+            240,
+            705,
+            210
+          ],
+          "size": [
+            480,
+            50,
+            420
+          ],
+          "centre": [
+            0,
+            680,
+            0
+          ]
+        },
+        "glbMaxDiffMm": 0.000006556510925292969,
+        "blenderMaxDiffMm": 0.0000286102294921875,
+        "inGlb": true,
+        "inBlender": true
+      },
+      {
+        "part": "bezel",
+        "sourceMm": {
+          "min": [
+            -155,
+            910,
+            201
+          ],
+          "max": [
+            155,
+            1150,
+            231
+          ],
+          "size": [
+            310,
+            240,
+            30
+          ],
+          "centre": [
+            0,
+            1030,
+            216
+          ]
+        },
+        "glbMaxDiffMm": 0.000002682209014892578,
+        "blenderMaxDiffMm": 0.00003337860107421875,
+        "inGlb": true,
+        "inBlender": true
+      },
+      {
+        "part": "frontScreen",
+        "sourceMm": {
+          "min": [
+            -140,
+            930,
+            232.5
+          ],
+          "max": [
+            140,
+            1130,
+            232.5
+          ],
+          "size": [
+            280,
+            200,
+            0
+          ],
+          "centre": [
+            0,
+            1030,
+            232.5
+          ]
+        },
+        "glbMaxDiffMm": 0.0000014901161193847656,
+        "blenderMaxDiffMm": 0.00005245208740234375,
+        "inGlb": true,
+        "inBlender": true
+      },
+      {
+        "part": "helpGrip",
+        "sourceMm": {
+          "min": [
+            -120,
+            835,
+            190
+          ],
+          "max": [
+            120,
+            885,
+            240
+          ],
+          "size": [
+            240,
+            50,
+            50
+          ],
+          "centre": [
+            0,
+            860,
+            215
+          ]
+        },
+        "glbMaxDiffMm": 0.000002682209014892578,
+        "blenderMaxDiffMm": 0.00003814697265625,
+        "inGlb": true,
+        "inBlender": true
+      },
+      {
+        "part": "helpLabel",
+        "sourceMm": {
+          "min": [
+            -110,
+            779.5,
+            211
+          ],
+          "max": [
+            110,
+            824.5,
+            211
+          ],
+          "size": [
+            220,
+            45,
+            0
+          ],
+          "centre": [
+            0,
+            802,
+            211
+          ]
+        },
+        "glbMaxDiffMm": 8.940697853176971e-7,
+        "blenderMaxDiffMm": 0.00003528594970703125,
+        "inGlb": true,
+        "inBlender": true
+      },
+      {
+        "part": "rearDisplay",
+        "sourceMm": {
+          "min": [
+            -160,
+            895,
+            -202
+          ],
+          "max": [
+            160,
+            1105,
+            -202
+          ],
+          "size": [
+            320,
+            210,
+            0
+          ],
+          "centre": [
+            0,
+            1000,
+            -202
+          ]
+        },
+        "glbMaxDiffMm": 0.0000035762786865234375,
+        "blenderMaxDiffMm": 0.000019073486328125,
+        "inGlb": true,
+        "inBlender": true
+      },
+      {
+        "part": "pole",
+        "sourceMm": {
+          "min": [
+            108.6,
+            1240,
+            -132
+          ],
+          "max": [
+            131.4,
+            1950,
+            -108
+          ],
+          "size": [
+            22.8,
+            710,
+            24
+          ],
+          "centre": [
+            120,
+            1595,
+            -120
+          ]
+        },
+        "glbMaxDiffMm": 0.012678286433214225,
+        "blenderMaxDiffMm": 0.012682831287378349,
+        "inGlb": true,
+        "inBlender": true
+      },
+      {
+        "part": "flagBack",
+        "sourceMm": {
+          "min": [
+            -60,
+            1710,
+            -122
+          ],
+          "max": [
+            120,
+            1950,
+            -122
+          ],
+          "size": [
+            180,
+            240,
+            0
+          ],
+          "centre": [
+            30,
+            1830,
+            -122
+          ]
+        },
+        "glbMaxDiffMm": 0.000007152557380152302,
+        "blenderMaxDiffMm": 0.0000476837158203125,
+        "inGlb": true,
+        "inBlender": true
+      },
+      {
+        "part": "flagFront",
+        "sourceMm": {
+          "min": [
+            -60,
+            1710,
+            -118
+          ],
+          "max": [
+            120,
+            1950,
+            -118
+          ],
+          "size": [
+            180,
+            240,
+            0
+          ],
+          "centre": [
+            30,
+            1830,
+            -118
+          ]
+        },
+        "glbMaxDiffMm": 0.000007152557380152302,
+        "blenderMaxDiffMm": 0.0000476837158203125,
+        "inGlb": true,
+        "inBlender": true
+      },
+      {
+        "part": "arrivalArc",
+        "sourceMm": {
+          "min": [
+            -499,
+            12,
+            -560
+          ],
+          "max": [
+            499,
+            12,
+            -204.3
+          ],
+          "size": [
+            997.9,
+            0,
+            355.7
+          ],
+          "centre": [
+            0,
+            12,
+            -382.1
+          ]
+        },
+        "glbMaxDiffMm": 0.0363459587097168,
+        "blenderMaxDiffMm": 0.0363459587097168,
+        "inGlb": true,
+        "inBlender": true
+      }
+    ]
+  },
+  "silhouettes": {
+    "thresholds": {
+      "iou": 0.98,
+      "drawnLinesOnGeometry": 0.99,
+      "renderedOutlineDrawn": 0.98
+    },
+    "views": {
+      "front": {
+        "iouWebglBlender": 0.999459886509072,
+        "webglBboxPx": {
+          "x0": 360,
+          "x1": 839,
+          "y0": 50,
+          "y1": 1999
+        },
+        "blenderBboxPx": {
+          "x0": 360,
+          "x1": 839,
+          "y0": 50,
+          "y1": 1999
+        },
+        "drawnLinesOnGeometry": 1,
+        "renderedOutlineDrawn": 0.9925762439807384,
+        "samples": {
+          "drawn": 8903,
+          "outline": 4984
+        }
+      },
+      "leftSide": {
+        "iouWebglBlender": 0.9993088161209068,
+        "webglBboxPx": {
+          "x0": 440,
+          "x1": 889,
+          "y0": 50,
+          "y1": 1999
+        },
+        "blenderBboxPx": {
+          "x0": 440,
+          "x1": 889,
+          "y0": 50,
+          "y1": 1999
+        },
+        "drawnLinesOnGeometry": 1,
+        "renderedOutlineDrawn": 0.9952839457653763,
+        "samples": {
+          "drawn": 6174,
+          "outline": 5089
+        }
+      },
+      "top": {
+        "iouWebglBlender": 0.9984166350516239,
+        "webglBboxPx": {
+          "x0": 101,
+          "x1": 1098,
+          "y0": 90,
+          "y1": 889
+        },
+        "blenderBboxPx": {
+          "x0": 101,
+          "x1": 1098,
+          "y0": 90,
+          "y1": 889
+        },
+        "drawnLinesOnGeometry": 1,
+        "renderedOutlineDrawn": 1,
+        "samples": {
+          "drawn": 4000,
+          "outline": 3695
+        }
+      }
+    }
+  },
+  "gltfValidator": {
+    "companero_arrived.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 11,
+      "codes": {
+        "info:UNUSED_OBJECT": 7,
+        "info:IMAGE_NPOT_DIMENSIONS": 4
+      },
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 13576,
+      "totalTriangleCount": 4612
+    },
+    "companero_blocked.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 10,
+      "codes": {
+        "info:UNUSED_OBJECT": 6,
+        "info:IMAGE_NPOT_DIMENSIONS": 4
+      },
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 13478,
+      "totalTriangleCount": 4516
+    },
+    "companero_follow_wait.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 10,
+      "codes": {
+        "info:UNUSED_OBJECT": 6,
+        "info:IMAGE_NPOT_DIMENSIONS": 4
+      },
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 13478,
+      "totalTriangleCount": 4516
+    },
+    "companero_geometry.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 12,
+      "codes": {
+        "info:UNUSED_OBJECT": 12
+      },
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 13576,
+      "totalTriangleCount": 4612
+    },
+    "companero_guiding.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 10,
+      "codes": {
+        "info:UNUSED_OBJECT": 6,
+        "info:IMAGE_NPOT_DIMENSIONS": 4
+      },
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 13478,
+      "totalTriangleCount": 4516
+    },
+    "companero_help-confirm.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 9,
+      "codes": {
+        "info:UNUSED_OBJECT": 6,
+        "info:IMAGE_NPOT_DIMENSIONS": 3
+      },
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 13468,
+      "totalTriangleCount": 4510
+    },
+    "companero_help.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 9,
+      "codes": {
+        "info:UNUSED_OBJECT": 6,
+        "info:IMAGE_NPOT_DIMENSIONS": 3
+      },
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 13468,
+      "totalTriangleCount": 4510
+    },
+    "companero_idle-oral.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 9,
+      "codes": {
+        "info:UNUSED_OBJECT": 6,
+        "info:IMAGE_NPOT_DIMENSIONS": 3
+      },
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 13468,
+      "totalTriangleCount": 4510
+    },
+    "companero_idle.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 9,
+      "codes": {
+        "info:UNUSED_OBJECT": 6,
+        "info:IMAGE_NPOT_DIMENSIONS": 3
+      },
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 13468,
+      "totalTriangleCount": 4510
+    },
+    "companero_paused.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 10,
+      "codes": {
+        "info:UNUSED_OBJECT": 6,
+        "info:IMAGE_NPOT_DIMENSIONS": 4
+      },
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 13478,
+      "totalTriangleCount": 4516
+    },
+    "companero_waiting.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 11,
+      "codes": {
+        "info:UNUSED_OBJECT": 7,
+        "info:IMAGE_NPOT_DIMENSIONS": 4
+      },
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 13576,
+      "totalTriangleCount": 4612
+    },
+    "faro_geometry.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 14,
+      "codes": {
+        "info:UNUSED_OBJECT": 14
+      },
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 2224,
+      "totalTriangleCount": 2204
+    },
+    "provisional_8a91a40.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 9,
+      "codes": {
+        "info:UNUSED_OBJECT": 9
+      },
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 2734,
+      "totalTriangleCount": 4174
+    }
+  }
+}

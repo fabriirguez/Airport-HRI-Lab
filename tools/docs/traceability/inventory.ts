@@ -55,7 +55,7 @@ export function checkinItems(): InventoryItem[] {
 
 const T = PATHS.terminal;
 export function sceneItems(): InventoryItem[] {
-  const i = (id: string, element: string, needle: string, scenario: Scenario = 'ambos', layer: Layer = 'terminal', file: string = T, note?: string): InventoryItem => ({ id, element, layer, scenario, file, needle, phase: layer === 'interfaz-html' ? 'D' : layer === 'pasajero' ? 'B' : 'C', ...(note ? { note } : {}) });
+  const i = (id: string, element: string, needle: string, scenario: Scenario = 'ambos', layer: Layer = 'terminal', file: string = T, note?: string): InventoryItem => ({ id, element, layer, scenario, file, needle, phase: layer === 'interfaz-html' ? 'D' : 'C', ...(note ? { note } : {}) });
   return [
     i('T4.scene.floor', 'Suelo de losas (textura)', 'function Floor'),
     i('T4.scene.roof', 'Cubierta ondulada de bambú (13 ± 1,4 m, periodo 18 m)', 'function Roof'),

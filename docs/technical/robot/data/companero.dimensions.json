@@ -1,0 +1,202 @@
+{
+  "schema": "airport-hri-lab/robot-dimensions@1",
+  "units": "mm",
+  "source": "src/scene/robot/concepts/conceptB.ts @ 7976663",
+  "method": "Box3 de las mallas reales, parámetros de geometría y raycast (tools/docs/robot/dimensions.ts)",
+  "dims": [
+    {
+      "id": "H",
+      "label": "Altura total (suelo → extremo del mástil y del banderín)",
+      "valueMm": 1950,
+      "from": "max(Box3) de pole y flag",
+      "declaredMm": 1950
+    },
+    {
+      "id": "W",
+      "label": "Anchura total sin arco (anillo luminoso)",
+      "valueMm": 480,
+      "from": "Box3 de todas las piezas salvo arrivalArc",
+      "declaredMm": 480
+    },
+    {
+      "id": "Dp",
+      "label": "Fondo total sin arco (anillo trasero → frente del asidero)",
+      "valueMm": 450,
+      "from": "Box3 de todas las piezas salvo arrivalArc",
+      "declaredMm": 420,
+      "note": "El asidero sobresale 3 cm del anillo: el fondo efectivo es 450 mm, no 420 mm."
+    },
+    {
+      "id": "body.top",
+      "label": "Altura de la carcasa (cara superior del cuerpo)",
+      "valueMm": 1220,
+      "from": "Box3(body).max.y",
+      "declaredMm": 1240,
+      "note": "La constante bodyTop (1240) define el arranque del mástil; el cuerpo modelado termina en 1220."
+    },
+    {
+      "id": "body.size",
+      "label": "Cuerpo (ancho × fondo × alto)",
+      "valueMm": 460,
+      "from": "Box3(body): 460 × 400 × 1100"
+    },
+    {
+      "id": "body.bottom",
+      "label": "Arranque del cuerpo sobre el suelo",
+      "valueMm": 120,
+      "from": "Box3(body).min.y"
+    },
+    {
+      "id": "plinth.h",
+      "label": "Altura del zócalo",
+      "valueMm": 140,
+      "from": "Box3(plinth).max.y"
+    },
+    {
+      "id": "plinth.size",
+      "label": "Zócalo (ancho × fondo)",
+      "valueMm": 440,
+      "from": "Box3(plinth): 440 × 380"
+    },
+    {
+      "id": "band.y",
+      "label": "Anillo luminoso: cara inferior / superior",
+      "valueMm": 655,
+      "from": "Box3(band).y: 655–705",
+      "declaredMm": 655
+    },
+    {
+      "id": "band.size",
+      "label": "Anillo luminoso (ancho × fondo exteriores)",
+      "valueMm": 480,
+      "from": "Box3(band): 480 × 420"
+    },
+    {
+      "id": "screen.c",
+      "label": "Centro de la pantalla frontal",
+      "valueMm": 1030,
+      "from": "centro de Box3(frontScreen).y",
+      "declaredMm": 1030
+    },
+    {
+      "id": "screen.size",
+      "label": "Pantalla frontal visible (ancho × alto)",
+      "valueMm": 280,
+      "from": "Box3(frontScreen): 280 × 200"
+    },
+    {
+      "id": "bezel.size",
+      "label": "Marco de la pantalla (ancho × alto × espesor)",
+      "valueMm": 310,
+      "from": "Box3(bezel): 310 × 240 × 30"
+    },
+    {
+      "id": "grip.c",
+      "label": "Centro del asidero «Pedir ayuda»",
+      "valueMm": 860,
+      "from": "centro de Box3(helpGrip).y",
+      "declaredMm": 860
+    },
+    {
+      "id": "grip.size",
+      "label": "Asidero (ancho × alto × fondo)",
+      "valueMm": 240,
+      "from": "Box3(helpGrip): 240 × 50 × 50"
+    },
+    {
+      "id": "label.c",
+      "label": "Centro del rótulo impreso",
+      "valueMm": 802,
+      "from": "centro de Box3(helpLabel).y"
+    },
+    {
+      "id": "label.size",
+      "label": "Rótulo (ancho × alto)",
+      "valueMm": 220,
+      "from": "Box3(helpLabel): 220 × 45"
+    },
+    {
+      "id": "rear.c",
+      "label": "Centro de la pantalla trasera",
+      "valueMm": 1000,
+      "from": "centro de Box3(rearDisplay).y",
+      "declaredMm": 1000
+    },
+    {
+      "id": "rear.size",
+      "label": "Pantalla trasera (ancho × alto)",
+      "valueMm": 320,
+      "from": "Box3(rearDisplay): 320 × 210"
+    },
+    {
+      "id": "pole.len",
+      "label": "Mástil: longitud",
+      "valueMm": 710,
+      "from": "Box3(pole).y: 1240–1950",
+      "declaredMm": 710
+    },
+    {
+      "id": "pole.d",
+      "label": "Mástil: diámetro inferior / superior",
+      "valueMm": 24,
+      "from": "CylinderGeometry radiusBottom 0.012, radiusTop 0.009"
+    },
+    {
+      "id": "pole.axis",
+      "label": "Mástil: eje (x, z) respecto al centro de la huella",
+      "valueMm": 120,
+      "from": "centro de Box3(pole): x 120, z -120"
+    },
+    {
+      "id": "flag.size",
+      "label": "Banderín (ancho × alto)",
+      "valueMm": 180,
+      "from": "Box3(flagFront): 180 × 240"
+    },
+    {
+      "id": "arc.r",
+      "label": "Arco de llegada: radio interior / exterior",
+      "valueMm": 450,
+      "from": "RingGeometry 0.45–0.56 m, sector 126°"
+    },
+    {
+      "id": "arc.y",
+      "label": "Arco de llegada: altura sobre el suelo",
+      "valueMm": 12,
+      "from": "centro de Box3(arrivalArc).y"
+    },
+    {
+      "id": "arc.z",
+      "label": "Arco de llegada: extensión en z (negativo = detrás)",
+      "valueMm": -560,
+      "from": "Box3(arrivalArc).z: -560 … -204.3",
+      "note": "OBS-2: queda detrás del robot."
+    },
+    {
+      "id": "gap.mast",
+      "label": "Hueco entre la base del mástil y la carcasa (raycast)",
+      "valueMm": 24.4,
+      "from": "rayos verticales desde la base del mástil (17 puntos): mín. 24.4, máx. 32.8",
+      "note": "OBS-1: el mástil no toca la carcasa."
+    },
+    {
+      "id": "nav.r",
+      "label": "Huella de navegación (radio, colisión simulada)",
+      "valueMm": 275,
+      "from": "DEFAULT_NAV_PARAMS.footprintRadius (src/sim/nav/grid.ts)"
+    },
+    {
+      "id": "nav.clear",
+      "label": "Holgura de navegación",
+      "valueMm": 150,
+      "from": "DEFAULT_NAV_PARAMS.clearance (src/sim/nav/grid.ts)"
+    },
+    {
+      "id": "r.max",
+      "label": "Radio máximo de la geometría en planta (sin arco)",
+      "valueMm": 273.6,
+      "from": "máx. √(x² + z²) de todos los vértices salvo arrivalArc",
+      "note": "Dentro de la huella de navegación de 275 mm."
+    }
+  ]
+}

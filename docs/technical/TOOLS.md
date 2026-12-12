@@ -11,9 +11,9 @@ Documentación de ingeniería de Airport HRI Lab (rama `docs/presentacion-ingeni
 | Playwright + Google Chrome | 1.65.2 + Chrome 158 | dependencia de desarrollo existente | PDF A3 (`page.pdf`), vistas previas PNG, texturas canvas, GLB con texturas, renders WebGL |
 | macOS `sips` | 316 | sistema | Rasteriza el PDF para comprobar su escala impresa |
 | Blender | 5.3.1 | `brew install --cask blender` (externo, `/Applications/Blender.app`) | Importa los GLB (glTF-Blender-IO incluido), guarda `.blend` y renderiza con Cycles. Uso sin interfaz: `Blender -b --factory-startup -P script.py` |
-| gltf-validator (Khronos) | se fija en la fase B | `npm install` dentro de `tools/docs/` (aislado) | Valida los GLB |
-| mermaid | se fija en la fase B | `npm install` dentro de `tools/docs/` (aislado) | Dibuja diagramas a SVG para las láminas. En Markdown, GitHub dibuja Mermaid de forma nativa |
-| Python 3 + ezdxf | 3.13.1 + se fija si se usa | entorno virtual temporal **fuera** del repositorio | Comprobación opcional (`audit`) de los DXF de evaluación. Los DXF se escriben sin dependencias |
+| gltf-validator (Khronos) | 2.0.0-dev.3.10 | `npm install` dentro de `tools/docs/` (aislado) | Valida los GLB |
+| mermaid | 12.4.1 | `npm install` dentro de `tools/docs/` (aislado) | Dibuja diagramas a SVG para las láminas. En Markdown, GitHub dibuja Mermaid de forma nativa |
+| Python 3 + ezdxf | 3.13.1 + ezdxf 1.4.5 | entorno virtual temporal **fuera** del repositorio | Comprobación opcional (`audit`) de los DXF de evaluación. Los DXF se escriben sin dependencias |
 
 ## 2. Convenciones
 
@@ -74,4 +74,6 @@ node --no-warnings tools/docs/sheet/template.ts           # fase A: plantilla TP
 node --no-warnings tools/docs/traceability/build-coverage.ts  # matriz de cobertura (estado calculado)
 ```
 
-Los comandos de las fases B a F se añaden a este documento y a `tools/docs/README.md` cuando existen. La orden única `npm run docs:build` llega en la fase F. Los pasos de Blender se documentan aparte porque necesitan la aplicación instalada.
+Fase B (robot): ver [robot/README.md](robot/README.md#regenerar). Blender en modo sin interfaz: `node --no-warnings tools/docs/robot/blender.ts [--samples 128] [--gpu]`. Por defecto Cycles usa la **CPU**: en este Mac (M2, Blender 5.3.1, sin interfaz), el dispositivo Metal se quedó bloqueado esperando la compilación de kernels; el render en CPU tarda unos 340 s para el `.blend`, las siluetas y 5 renders.
+
+Los comandos de las fases C a F se añaden a este documento y a `tools/docs/README.md` cuando existen. La orden única `npm run docs:build` llega en la fase F. Los pasos de Blender se documentan aparte porque necesitan la aplicación instalada.

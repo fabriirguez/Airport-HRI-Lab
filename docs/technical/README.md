@@ -8,8 +8,8 @@ Documentación de ingeniería de **Airport HRI Lab**: planos, modelos 3D, render
 
 | Fase | Contenido | Estado |
 |---|---|---|
-| A | Estructura, auditoría verificada, estándar de láminas, manifiesto, matriz de cobertura | entregada para revisión |
-| B | Robot: láminas ROB-0xx, GLB, `.blend`, renders WebGL y Cycles, robot provisional y evolución | pendiente |
+| A | Estructura, auditoría verificada, estándar de láminas, manifiesto, matriz de cobertura | entregada |
+| B | Robot: láminas ROB-001 a ROB-010, GLB, `.blend`, renders WebGL y Cycles, robot provisional, evolución y validación | entregada para revisión |
 | C | Terminal T4: láminas T4-0xx, mapas de ocupación y rutas A*, comparación con referencias, GLB y `.blend` si son viables | pendiente (tras la revisión de B) |
 | D | Diagramas de arquitectura y actualización de documentos desactualizados | pendiente |
 | E | README bilingüe, identidad visual, `CITATION.cff` | pendiente |

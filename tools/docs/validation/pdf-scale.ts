@@ -27,3 +27,11 @@ export function measureSpan(pdf: string, pageWidthMm: number, yMm: number, fromM
   let t = 0; while (first + t < r.w && r.dark(first + t, y)) t++;
   return { pxPerMm, spanMm: (last - first + 1 - t) / pxPerMm };
 }
+
+/** Outer extent (first to last dark pixel) along a row, in paper mm: for filled references such as scale bars. */
+export function measureOuter(pdf: string, pageWidthMm: number, yMm: number, fromMm: number, toMm: number, widthPx = 4961): { pxPerMm: number; spanMm: number } {
+  const r = rasterisePdf(pdf, widthPx), pxPerMm = r.w / pageWidthMm, y = Math.round(yMm * pxPerMm);
+  let first = -1, last = -1;
+  for (let x = Math.round(fromMm * pxPerMm); x <= Math.round(toMm * pxPerMm); x++) if (r.dark(x, y)) { if (first < 0) first = x; last = x; }
+  return { pxPerMm, spanMm: (last - first + 1) / pxPerMm };
+}
