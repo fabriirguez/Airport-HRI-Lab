@@ -367,7 +367,7 @@ if (run('ROB-010')) {
 
 // ------------------------------------------------------------------------------------------------ VAL-ROB-001 (validation sheet)
 if (run('VAL-ROB-001')) {
-  const cmp = JSON.parse(readFileSync(abs('docs/technical/validation/robot/comparison.json'), 'utf8')) as { boundingBoxes: { maxGlbDiff: number; maxBlenderDiff: number; tolerance: number }; silhouettes: { views: Record<string, { iouWebglBlender: number; drawnLinesOnGeometry: number; drawnLinesOnGeometryAll?: number; renderedOutlineDrawn: number }> } };
+  const cmp = JSON.parse(readFileSync(abs('docs/technical/validation/robot/comparison.json'), 'utf8')) as { boundingBoxes: { maxGlbDiff: number; maxBlenderDiff: number; tolerance: number }; silhouettes: { views: Record<string, { iouWebglBlender: number; drawnLinesOnGeometry: number; drawnLinesOnGeometryAll?: number; renderedOutlineDrawn: number; edgeOnSamplesByPart?: Record<string, number> }> } };
   const EXT = { front: { l: -0.6, r: 0.6, b: -0.05, t: 2.0 }, leftSide: { l: -0.65, r: 0.35, b: -0.05, t: 2.0 } } as const;
   let c = '';
   for (const [row, v] of (['front', 'leftSide'] as const).entries()) {
@@ -383,17 +383,18 @@ if (run('VAL-ROB-001')) {
   const app = 'docs/technical/renders/app/app_robot-concepts_board-B.jpg';
   c += image(232, 24, 176, 105.6, embed(app, 1400)) + text(232, 133.5, 'Captura de la aplicación real: ?view=robot-concepts&board=B (src/ idéntico a 7976663)', { size: 2.2 });
   const sv = cmp.silhouettes.views; const pct = (n: number) => `${(100 * n).toFixed(2).replace('.', ',')} %`;
+  const edgeOn = ['front', 'leftSide', 'top'].map((v) => { const p = Object.entries(cmp.silhouettes.views[v]!.edgeOnSamplesByPart ?? {}); return p.length ? `${{ front: 'alzado', leftSide: 'lateral', top: 'planta' }[v]}: ${p.map(([k, n]) => `${k} ${n}`).join(', ')}` : null; }).filter(Boolean).join('; ') || 'ninguna';
   const rows = [['Comprobación', 'Alzado', 'Lateral', 'Planta', 'Umbral'],
     ['IoU silueta WebGL / Blender', ...['front', 'leftSide', 'top'].map((v) => sv[v]!.iouWebglBlender.toFixed(4).replace('.', ',')), '≥ 0,98'],
-    ['Líneas del plano sobre la geometría ¹', ...['front', 'leftSide', 'top'].map((v) => pct(sv[v]!.drawnLinesOnGeometry)), '≥ 99 %'],
-    ['  ídem con piezas planas de canto', ...['front', 'leftSide', 'top'].map((v) => pct(sv[v]!.drawnLinesOnGeometryAll ?? sv[v]!.drawnLinesOnGeometry)), '—'],
+    ['Líneas del plano sobre la geometría (todas)', ...['front', 'leftSide', 'top'].map((v) => pct(sv[v]!.drawnLinesOnGeometryAll ?? sv[v]!.drawnLinesOnGeometry)), '—'],
+    ['  sin piezas planas de canto ¹', ...['front', 'leftSide', 'top'].map((v) => pct(sv[v]!.drawnLinesOnGeometry)), '≥ 99 %'],
     ['Contorno renderizado dibujado', ...['front', 'leftSide', 'top'].map((v) => pct(sv[v]!.renderedOutlineDrawn)), '≥ 98 %']];
   const t = table(232, 145, [62, 26, 26, 26, 22], rows, { size: 2.2 });
   c += text(232, 142, 'CORRESPONDENCIA SIMULADOR · PLANO · BLENDER', { size: 2.8, weight: 700 }) + t.svg;
   c += text(232, 145 + t.h + 6, `Envolventes por pieza (12): GLB máx. ${cmp.boundingBoxes.maxGlbDiff.toFixed(3).replace('.', ',')} mm · Blender máx. ${cmp.boundingBoxes.maxBlenderDiff.toFixed(3).replace('.', ',')} mm`, { size: 2.3 }) + text(232, 145 + t.h + 10, `respecto a la fuente (tolerancia ${String(cmp.boundingBoxes.tolerance).replace('.', ',')} mm; el JSON fuente redondea a 0,1 mm).`, { size: 2.3 });
   await writeSheet(meta('VAL-ROB-001', 'Validación · simulador, plano y Blender', 'Validation · simulator, drawing and Blender', 1, {
     scale: 'sin escala', projection: null, sheetCount: 1,
-    notes: ['Siluetas ortográficas a 1 px = 1 mm de la misma geometría: WebGL con los ajustes de la aplicación y Blender (Workbench) a partir del GLB exportado. Datos: validation/robot/comparison.json.', 'Las líneas del plano (en rojo) se superponen a la silueta WebGL con la misma transformación; el banderín y el arco aparecen con trazo y doble punto.', 'La silueta no distingue texturas: la equivalencia visual de pantallas y rótulos se verifica en ROB-006 (texturas exportadas por el mismo código).', '¹ Sin las piezas planas vistas exactamente de canto (pantallas, rótulo): se dibujan como línea, pero WebGL no las rasteriza. Revisión A regenerada en la fase C tras corregir el encadenado de líneas de lib/hlr.ts.'],
+    notes: ['Siluetas ortográficas a 1 px = 1 mm de la misma geometría: WebGL con los ajustes de la aplicación y Blender (Workbench) a partir del GLB exportado. Datos: validation/robot/comparison.json.', 'Las líneas del plano (en rojo) se superponen a la silueta WebGL con la misma transformación; el banderín y el arco aparecen con trazo y doble punto.', 'La silueta no distingue texturas: la equivalencia visual de pantallas y rótulos se verifica en ROB-006 (texturas exportadas por el mismo código).', `¹ Cifra filtrada, no una cobertura total: excluye las muestras de las piezas planas vistas exactamente de canto (${edgeOn}), que se dibujan como línea pero WebGL no rasteriza. Criterio cambiado en la fase C tras corregir el encadenado de lib/hlr.ts; en B la cifra era 100 % porque el error perdía esas aristas.`],
   }), c, ['docs/technical/validation/robot/comparison.json']);
 }
 

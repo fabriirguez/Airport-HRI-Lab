@@ -66,8 +66,8 @@
       "scale": "1:500",
       "modelLength": "50 m",
       "nominalPaperMm": 100,
-      "measuredPaperMm": 100.021,
-      "errorMm": 0.021,
+      "measuredPaperMm": 99.936,
+      "errorMm": -0.064,
       "resolutionMm": 0.085,
       "ok": true
     },

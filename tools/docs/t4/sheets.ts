@@ -294,16 +294,19 @@ if (run('T4-004')) {
   }
   const d785 = checkin.deskByNumber(785)!, wz785 = checkin.deskWaitZones.find((w) => w.counterId === 'DESK-785')!;
   if (wz785.shape.kind === 'circle') c += `<circle cx="${f(px(wz785.shape.cx))}" cy="${f(py(wz785.shape.cy))}" r="${f(wz785.shape.r * k)}" fill="none" stroke="#c2410c" stroke-width="0.35" stroke-dasharray="1.2 0.8"/>`;
-  c += cross(px(wz785.robotStop.x), py(wz785.robotStop.y), 1.2) + leader(px(d785.position.x), py(d785.position.y), px(30), py(33), 'Mostrador 785 · destino por número (zona de espera no dibujada en la escena)', 'end');
+  // left-hand callouts end in the margin WEST of the plan (paper x < px(0)), short text plus a second line: no text runs
+  // over the plan; the details are in the notes
+  const note2 = (x: number, y: number, t: string) => text(x - 4, y + 4.1, t, { size: 2.1, anchor: 'end' });
+  c += cross(px(wz785.robotStop.x), py(wz785.robotStop.y), 1.2) + leader(px(d785.position.x), py(d785.position.y), px(0) - 2, py(33), 'Mostrador 785', 'end') + note2(px(0) - 2, py(33), 'destino por número');
   for (const w of plan.waitZones) if (w.shape.kind === 'circle' && checkin.blocks.some((b) => b.queueZone.id === w.id)) c += cross(px(w.robotStop.x), py(w.robotStop.y), 1.2);
   const board = checkin.config.board, bb = groupBox('facturacion', (m) => m.path.startsWith('checkin/board'));
-  c += leader(px(board.position.x), py(board.position.y), px(30), py(40), `Panel de salidas · ${m2(board.width)} m de ancho, borde inferior a ${m2(board.height)} m (hasta ${m2(bb.max.y)} m con postes)`, 'end');
-  c += leader(px(checkin.kiosks[0]!.x), py(checkin.kiosks[0]!.y), px(30), py(47.5), `${checkin.kiosks.length} quioscos de autofacturación 0,55 × 0,55`, 'end');
-  c += leader(px(checkin.blocks[0]!.barriers[0]!.x0), py(checkin.blocks[0]!.barriers[0]!.y), px(30), py(12), 'cintas de fila (obstáculo de navegación)', 'end');
+  c += leader(px(board.position.x), py(board.position.y), px(0) - 2, py(39.5), 'Panel de salidas', 'end') + note2(px(0) - 2, py(39.5), `${m2(board.width)} m · borde a ${m2(board.height)} m`);
+  c += leader(px(checkin.kiosks[0]!.x), py(checkin.kiosks[0]!.y), px(0) - 2, py(46.5), `${checkin.kiosks.length} quioscos`, 'end') + note2(px(0) - 2, py(46.5), '0,55 × 0,55 m');
+  c += leader(px(checkin.blocks[0]!.barriers[0]!.x0), py(checkin.blocks[0]!.barriers[0]!.y), px(0) - 2, py(13), 'Cintas de fila', 'end') + note2(px(0) - 2, py(13), 'obstáculo de navegación');
   const st = plan.start.position; c += dot(px(st.x), py(st.y), 0.8) + text(px(st.x) + 2, py(st.y) + 0.8, 'START-1', { size: 2 });
   c += cross(px(nav.facturacion.home.x), py(nav.facturacion.home.y), 1.4);
   const rows = [['Destino (pantalla del robot)', 'Tipo', 'Lugar al que guía', 'Parada robot'], ...nav.facturacion.routes.map((r) => [r.label, r.kind === 'flight' ? 'vuelo' : r.kind === 'desk' ? 'mostrador' : 'mostrador', r.place, `(${m1(r.robotStop.x)}; ${m1(r.robotStop.y)})`])];
-  c += table(62, 206, [62, 20, 62, 26], rows, { size: 2, rowH: 4.1 }).svg;
+  c += table(62, 208, [62, 20, 62, 26], rows, { size: 2, rowH: 4.1 }).svg; // below the title band, left of the scale bar
   c += fixSym(legend(358, 60, [
     [swatch('#f3b27a'), 'Mobiliario obstáculo'],
     [lineSym(0.6, '', '#c2410c'), 'Bloque de mostradores'],
@@ -312,15 +315,15 @@ if (run('T4-004')) {
   ], 'LEYENDA'));
   c += text(358, 86, '780 → 799: numeración', { size: 2 }) + text(358, 89, 'creciente hacia el norte', { size: 2 }) + text(358, 92, '(paso 1,80 m, 20 por cara)', { size: 2 });
   c += northArrow(FRAME.x1 - 14, 34);
-  c += viewLabel(px(72), py(80) + 9, `PLANTA DE FACTURACIÓN · ESCENARIO FACTURACIÓN · CORTE A ${m2(CUT_H)} m · 1:500`);
-  c += scaleBar(px(80), py(80) + 13, 50, 500, 'm');
+  c += viewLabel(px(72), py(80) + 5.5, `PLANTA DE FACTURACIÓN · ESCENARIO FACTURACIÓN · CORTE A ${m2(CUT_H)} m · 1:500`);
+  c += scaleBar(244, 216, 50, 500, 'm');
   await writeSheet(meta('T4-004', 'T4 P2 · planta de facturación', 'T4 level 2 · check-in plan', 4, {
     scale: '1:500', sourceGeometry: ['src/scene/Terminal.tsx + Checkin.tsx (<Terminal checkin>)', 'src/data/checkin/t4-p2.checkin.json'],
     notes: [
       'Escenario facturación: la misma terminal con el mobiliario de la configuración de facturación (D-028): frentes de mostrador y tiras de números en las 8 caras, rótulos elevados de bloque, cintas de fila, quioscos y panel de salidas. Corte a 1,50 m con eliminación de líneas ocultas.',
       'Numeración de mostradores, aerolíneas (Aerovías Meridiano ZM, Línea Cantábrica ZK) y vuelos: ficticios y didácticos (configuración de facturación), no los de Barajas.',
       'Las cintas de fila y los quioscos son obstáculos de navegación solo en este escenario (planWithFurniture, mission.ts); en el escenario A/B no existen (ver T4-008 y T4-009).',
-      'Cruces: parada del robot de cada destino; START-1 y reposo del robot como en A/B. Dimensiones del mobiliario: supuestos de simulación (Checkin.tsx, DESK).',
+      `Cruces: parada del robot de cada destino; START-1 y reposo del robot como en A/B. Mostrador 785: destino por número, cuya zona de espera (círculo discontinuo) no se dibuja en la escena. Panel de salidas: ${m2(board.width)} m de ancho, borde inferior a ${m2(board.height)} m y postes hasta ${m2(bb.max.y)} m. Dimensiones del mobiliario: supuestos de simulación (Checkin.tsx, DESK).`,
     ],
   }), c, [...SCENE_SRC, 'src/data/checkin/t4-p2.checkin.json', 'src/data/scenarios/t4-p2-facturacion.scenario.json', 'docs/technical/models/t4/terminal_facturacion_geometry.glb'], { cutHeight: CUT_H });
 }

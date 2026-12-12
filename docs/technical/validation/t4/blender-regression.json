@@ -1,0 +1,27 @@
+{
+  "test": "t4-compare.ts debe fallar (código 1) y nombrar el grupo si falta en la importación de Blender cualquier grupo esperado, con o sin nombre; con el archivo publicado debe pasar (código 0)",
+  "cases": [
+    {
+      "name": "sin cubierta",
+      "drop": "roof",
+      "expectedExit": 1,
+      "exit": 1,
+      "line": "escena ↔ Blender ab: 32/33 grupos esperados emparejados (28 con nombre, 5 sin nombre por Node_<índice>) · FALTAN: roof"
+    },
+    {
+      "name": "sin un grupo sin nombre (Node_198)",
+      "drop": "Node_198",
+      "expectedExit": 1,
+      "exit": 1,
+      "line": "escena ↔ Blender ab: 32/33 grupos esperados emparejados (28 con nombre, 5 sin nombre por Node_<índice>) · FALTAN: Node_198"
+    },
+    {
+      "name": "archivo publicado",
+      "drop": null,
+      "expectedExit": 0,
+      "exit": 0,
+      "line": "escena ↔ Blender ab: 33/33 grupos esperados emparejados (28 con nombre, 5 sin nombre por Node_<índice>)"
+    }
+  ],
+  "passed": true
+}

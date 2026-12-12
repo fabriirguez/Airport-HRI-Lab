@@ -148,6 +148,8 @@ La versión entregada (\`final-2026-12-11\`, \`7976663\`) **no se modifica**. Es
 | T4-OBS-3 | El rótulo elevado de bloque se ve **en blanco**: sus dos caras con textura quedan dentro de la caja del marco | ${signs.map((s) => `${s.id}: caras en z = ${m3(s.plane.min.z)} y ${m3(s.twin.min.z)}; marco de z ${m3(s.frame.min.z)} a ${m3(s.frame.max.z)}`).join('; ')} | ${code(CK, 'boxGeometry args={[w + 0.08, h + 0.08, 0.04]}')} | Solo se ve el marco oscuro, en WebGL y en Cycles ([T4-007](sheets/T4-007.pdf)). La señalización del destino sigue presente en el panel de salidas y en las tiras de números | Separar las caras ±0,021 m del plano del marco, o reducir el grosor del marco |
 | T4-OBS-4 | El avatar del pasajero **no toca el suelo**: la cápsula (radio 0,22, largo 1,10) está centrada a 0,85 m | Punto más bajo de la cápsula a ${m3(av[0]!.min.y)} m; cabeza hasta ${m3(av[1]!.max.y)} m | ${code('src/scene/Actors.tsx', 'capsuleGeometry args={[0.22, 1.1, 6, 12]}')} | Solo en las vistas de observación e investigador (la vista del pasajero es en primera persona) | Centrar la cápsula a 0,77 m |
 
+Nota sobre T4-OBS-3 para la memoria, la presentación y las capturas de facturación: [T4-OBS-3_NOTA.md](T4-OBS-3_NOTA.md).
+
 Otras diferencias de modelado, que no son defectos, están en [DIMENSIONS.md](DIMENSIONS.md) §«Diferencias conocidas».
 `);
 record(`${D}/OBSERVATIONS.md`, { format: 'markdown', reproducibility: 'geometric', command: cmd, sources: ['docs/technical/models/t4/terminal_ab_geometry.glb', 'docs/technical/models/t4/terminal_facturacion_geometry.glb', 'docs/technical/models/t4/passenger_avatar.glb', T, CK, 'src/scene/Actors.tsx', 'tools/docs/t4/docs-md.ts'] });

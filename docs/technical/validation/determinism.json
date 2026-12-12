@@ -1,7 +1,7 @@
 {
   "note": "Recursos de clase geometric regenerados con los comandos documentados; se exige SHA-256 idéntico. Solo cuentan los que se han reescrito en esta ejecución; los demás se listan como no regenerados.",
-  "withBlender": true,
-  "withBrowser": true,
+  "withBlender": false,
+  "withBrowser": false,
   "commands": [
     "node --no-warnings tools/docs/audit/verify-audit.ts",
     "node --no-warnings tools/docs/robot/extract.ts",
@@ -10,17 +10,51 @@
     "node --no-warnings tools/docs/robot/docs-md.ts",
     "node --no-warnings tools/docs/robot/sheets.ts ROB-001 ROB-002 ROB-003 ROB-005 ROB-008 ROB-009 ROB-010",
     "node --no-warnings tools/docs/sheet/template.ts",
-    "node --no-warnings tools/docs/t4/browser.ts",
     "node --no-warnings tools/docs/t4/data.ts",
     "node --no-warnings tools/docs/t4/sheets.ts",
     "node --no-warnings tools/docs/t4/docs-md.ts",
-    "node --no-warnings tools/docs/robot/blender.ts --samples 128",
-    "node --no-warnings tools/docs/t4/blender.ts --samples 64",
     "node --no-warnings tools/docs/traceability/build-coverage.ts"
   ],
-  "regenerated": 47,
-  "identical": 47,
-  "notRegenerated": [],
+  "regenerated": 40,
+  "identical": 40,
+  "notRegenerated": [
+    {
+      "path": "docs/technical/models/t4/passenger_avatar.glb",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/models/t4/terminal_facturacion_geometry.glb",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/t4/data/scene-ab.inventory.json",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/validation/gltf-regression.json",
+      "generator": "tools/docs/validation/tests/gltf-validation.regression.ts"
+    },
+    {
+      "path": "docs/technical/validation/hlr-chain-regression.json",
+      "generator": "tools/docs/validation/tests/hlr-chain.regression.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/blender_bboxes.json",
+      "generator": "tools/docs/robot/blender.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/blender_bboxes.json",
+      "generator": "tools/docs/t4/blender.ts"
+    }
+  ],
   "rows": [
     {
       "path": "docs/technical/models/robot/companero_geometry.glb",
@@ -49,7 +83,7 @@
     {
       "path": "docs/technical/models/t4/passenger_avatar.glb",
       "generator": "tools/docs/t4/browser.ts",
-      "regenerated": true,
+      "regenerated": false,
       "before": "02ada60e0dc84c17",
       "after": "02ada60e0dc84c17",
       "identical": true
@@ -57,7 +91,7 @@
     {
       "path": "docs/technical/models/t4/terminal_ab_geometry.glb",
       "generator": "tools/docs/t4/browser.ts",
-      "regenerated": true,
+      "regenerated": false,
       "before": "384cf9476df900ba",
       "after": "384cf9476df900ba",
       "identical": true
@@ -65,7 +99,7 @@
     {
       "path": "docs/technical/models/t4/terminal_facturacion_geometry.glb",
       "generator": "tools/docs/t4/browser.ts",
-      "regenerated": true,
+      "regenerated": false,
       "before": "c82675123bcb6768",
       "after": "c82675123bcb6768",
       "identical": true
@@ -234,8 +268,8 @@
       "path": "docs/technical/t4/OBSERVATIONS.md",
       "generator": "tools/docs/t4/docs-md.ts",
       "regenerated": true,
-      "before": "6e0fb9b1dec21806",
-      "after": "6e0fb9b1dec21806",
+      "before": "d714fb1991b549d6",
+      "after": "d714fb1991b549d6",
       "identical": true
     },
     {
@@ -249,7 +283,7 @@
     {
       "path": "docs/technical/t4/data/scene-ab.inventory.json",
       "generator": "tools/docs/t4/browser.ts",
-      "regenerated": true,
+      "regenerated": false,
       "before": "41a04c9a0d8cc4a0",
       "after": "41a04c9a0d8cc4a0",
       "identical": true
@@ -257,7 +291,7 @@
     {
       "path": "docs/technical/t4/data/scene-facturacion.inventory.json",
       "generator": "tools/docs/t4/browser.ts",
-      "regenerated": true,
+      "regenerated": false,
       "before": "b059dbf3d861f132",
       "after": "b059dbf3d861f132",
       "identical": true
@@ -306,8 +340,8 @@
       "path": "docs/technical/t4/sheets/T4-004.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "f43be6edaf1c91d6",
-      "after": "f43be6edaf1c91d6",
+      "before": "2bde2e039b7e15de",
+      "after": "2bde2e039b7e15de",
       "identical": true
     },
     {
@@ -383,9 +417,25 @@
       "identical": true
     },
     {
+      "path": "docs/technical/validation/gltf-regression.json",
+      "generator": "tools/docs/validation/tests/gltf-validation.regression.ts",
+      "regenerated": false,
+      "before": "bc8370ddffea97cd",
+      "after": "bc8370ddffea97cd",
+      "identical": true
+    },
+    {
+      "path": "docs/technical/validation/hlr-chain-regression.json",
+      "generator": "tools/docs/validation/tests/hlr-chain.regression.ts",
+      "regenerated": false,
+      "before": "c99b317e55d2c1d4",
+      "after": "c99b317e55d2c1d4",
+      "identical": true
+    },
+    {
       "path": "docs/technical/validation/robot/blender_bboxes.json",
       "generator": "tools/docs/robot/blender.ts",
-      "regenerated": true,
+      "regenerated": false,
       "before": "339e7415dbcc4859",
       "after": "339e7415dbcc4859",
       "identical": true
@@ -393,7 +443,7 @@
     {
       "path": "docs/technical/validation/t4/blender_bboxes.json",
       "generator": "tools/docs/t4/blender.ts",
-      "regenerated": true,
+      "regenerated": false,
       "before": "002762984fd913fb",
       "after": "002762984fd913fb",
       "identical": true

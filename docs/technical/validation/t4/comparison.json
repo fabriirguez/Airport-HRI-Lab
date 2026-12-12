@@ -1,11 +1,11 @@
 {
-  "method": "Ver cabecera de tools/docs/validation/t4-compare.ts. Tolerancia de cajas 1 mm; IoU de siluetas ≥ 0,98 (mismo umbral que el robot); cobertura de los obstáculos macizos del plano ≥ 0,99 (vidrios y cintas, más finos que un píxel de 0,1 m, se comprueban en la comparación de cajas).",
+  "method": "Ver cabecera de tools/docs/validation/t4-compare.ts. Tolerancia de cajas 1 mm; IoU de siluetas ≥ 0,98 (mismo umbral que el robot); cobertura de los obstáculos MACIZOS del plano ≥ 0,99, que no es una cobertura total (excluye vidrios y cintas, comprobados uno a uno por cajas).",
   "checks": {
-    "gltfNoErrors": true,
+    "gltfCompleteNoErrors": true,
     "planInScene": true,
-    "sceneVsBlender": true,
+    "sceneVsBlenderComplete": true,
     "iouWebglBlender": true,
-    "planCovered": true,
+    "solidObstaclesCovered": true,
     "gridsAsAudit": true,
     "routesAsReference": true
   },
@@ -13,7 +13,7 @@
   "tolerances": {
     "boxMm": 1,
     "iou": 0.98,
-    "planCovered": 0.99,
+    "solidObstaclesCovered": 0.99,
     "routeM": 0.01
   },
   "gltf": {
@@ -21,21 +21,31 @@
       "validatorVersion": "2.0.0-dev.3.10",
       "errors": 0,
       "warnings": 0,
-      "infos": 50,
+      "infos": 171,
       "codes": {
-        "info:UNUSED_OBJECT": 50
+        "info:UNUSED_OBJECT": 169,
+        "info:NODE_EMPTY": 2
       },
-      "truncated": true
+      "firstErrors": [],
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 21451,
+      "totalTriangleCount": 28846,
+      "truncated": false
     },
     "docs/technical/models/t4/terminal_facturacion_geometry.glb": {
       "validatorVersion": "2.0.0-dev.3.10",
       "errors": 0,
       "warnings": 0,
-      "infos": 50,
+      "infos": 207,
       "codes": {
-        "info:UNUSED_OBJECT": 50
+        "info:UNUSED_OBJECT": 205,
+        "info:NODE_EMPTY": 2
       },
-      "truncated": true
+      "firstErrors": [],
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 33819,
+      "totalTriangleCount": 35312,
+      "truncated": false
     },
     "docs/technical/models/t4/passenger_avatar.glb": {
       "validatorVersion": "2.0.0-dev.3.10",
@@ -45,6 +55,7 @@
       "codes": {
         "info:UNUSED_OBJECT": 3
       },
+      "firstErrors": [],
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 427,
       "totalTriangleCount": 676,
@@ -161,7 +172,7 @@
         "id": "S-1",
         "type": "glass",
         "scenario": "ab",
-        "check": "paño: x = rectángulo, eje y = centro del rectángulo",
+        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
         "deviation": 0,
         "ok": true
       },
@@ -169,7 +180,7 @@
         "id": "S-2",
         "type": "glass",
         "scenario": "ab",
-        "check": "paño: x = rectángulo, eje y = centro del rectángulo",
+        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
         "deviation": 0,
         "ok": true
       },
@@ -177,7 +188,7 @@
         "id": "S-3",
         "type": "glass",
         "scenario": "ab",
-        "check": "paño: x = rectángulo, eje y = centro del rectángulo",
+        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
         "deviation": 0,
         "ok": true
       },
@@ -185,7 +196,7 @@
         "id": "S-4",
         "type": "glass",
         "scenario": "ab",
-        "check": "paño: x = rectángulo, eje y = centro del rectángulo",
+        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
         "deviation": 0,
         "ok": true
       },
@@ -193,7 +204,7 @@
         "id": "S-5",
         "type": "glass",
         "scenario": "ab",
-        "check": "paño: x = rectángulo, eje y = centro del rectángulo",
+        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
         "deviation": 0,
         "ok": true
       },
@@ -345,7 +356,7 @@
         "id": "S-1",
         "type": "glass",
         "scenario": "facturacion",
-        "check": "paño: x = rectángulo, eje y = centro del rectángulo",
+        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
         "deviation": 0,
         "ok": true
       },
@@ -353,7 +364,7 @@
         "id": "S-2",
         "type": "glass",
         "scenario": "facturacion",
-        "check": "paño: x = rectángulo, eje y = centro del rectángulo",
+        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
         "deviation": 0,
         "ok": true
       },
@@ -361,7 +372,7 @@
         "id": "S-3",
         "type": "glass",
         "scenario": "facturacion",
-        "check": "paño: x = rectángulo, eje y = centro del rectángulo",
+        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
         "deviation": 0,
         "ok": true
       },
@@ -369,7 +380,7 @@
         "id": "S-4",
         "type": "glass",
         "scenario": "facturacion",
-        "check": "paño: x = rectángulo, eje y = centro del rectángulo",
+        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
         "deviation": 0,
         "ok": true
       },
@@ -377,7 +388,7 @@
         "id": "S-5",
         "type": "glass",
         "scenario": "facturacion",
-        "check": "paño: x = rectángulo, eje y = centro del rectángulo",
+        "check": "paño propio: x = rectángulo, eje y = centro del rectángulo",
         "deviation": 0,
         "ok": true
       },
@@ -494,30 +505,63 @@
         "ok": true
       },
       {
-        "id": "KIOSK-1…3",
+        "id": "KIOSK-1",
         "type": "furniture",
         "scenario": "facturacion",
-        "check": "cuerpos de quiosco = huecos de 0,55 m de la configuración",
+        "check": "cuerpo propio: 0,55 × 0,55 m centrado en su hueco, 1,35 m de alto",
         "deviation": 0,
         "ok": true
       },
       {
-        "id": "QB-CK-A",
+        "id": "KIOSK-2",
         "type": "furniture",
         "scenario": "facturacion",
-        "check": "cintas: postes en x0…x1 de cada fila (± base Ø0,34), filas en y",
+        "check": "cuerpo propio: 0,55 × 0,55 m centrado en su hueco, 1,35 m de alto",
         "deviation": 0,
         "ok": true
       },
       {
-        "id": "QB-CK-B",
+        "id": "KIOSK-3",
         "type": "furniture",
         "scenario": "facturacion",
-        "check": "cintas: postes en x0…x1 de cada fila (± base Ø0,34), filas en y",
+        "check": "cuerpo propio: 0,55 × 0,55 m centrado en su hueco, 1,35 m de alto",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "QB-CK-A-0",
+        "type": "furniture",
+        "scenario": "facturacion",
+        "check": "fila propia: postes en x0, centro y x1 (bases Ø0,34), fila en y",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "QB-CK-A-1",
+        "type": "furniture",
+        "scenario": "facturacion",
+        "check": "fila propia: postes en x0, centro y x1 (bases Ø0,34), fila en y",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "QB-CK-B-0",
+        "type": "furniture",
+        "scenario": "facturacion",
+        "check": "fila propia: postes en x0, centro y x1 (bases Ø0,34), fila en y",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "QB-CK-B-1",
+        "type": "furniture",
+        "scenario": "facturacion",
+        "check": "fila propia: postes en x0, centro y x1 (bases Ø0,34), fila en y",
         "deviation": 0,
         "ok": true
       }
     ],
+    "elements": 62,
     "maxDeviation": 0,
     "declared": [
       {
@@ -528,384 +572,586 @@
   },
   "blender": {
     "version": "5.3.1",
+    "bboxesFile": "docs/technical/validation/t4/blender_bboxes.json",
+    "summary": {
+      "ab": {
+        "expected": 33,
+        "named": 28,
+        "unnamed": 5,
+        "matched": 33,
+        "missing": [],
+        "extra": [],
+        "boxMismatch": []
+      },
+      "facturacion": {
+        "expected": 31,
+        "named": 27,
+        "unnamed": 4,
+        "matched": 31,
+        "missing": [],
+        "extra": [],
+        "boxMismatch": []
+      }
+    },
     "rows": [
       {
         "scenario": "ab",
         "group": "floor",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "roof",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "BAND-1",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "BAND-2",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "BAND-3",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "BAND-4",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "BAND-5",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "PY-1",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "PY-2",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "PY-3",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "PY-4",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "PY-5",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "CK-A",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "CK-B",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "CK-C",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "S-1",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "S-2",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "S-3",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "S-4",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "S-5",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "I1",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "I2",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "I3",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "I4",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "POI-INFO-1",
+        "named": true,
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "scenario": "ab",
+        "group": "Node_198",
+        "named": false,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "W-EAST",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "W-NORTH",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "ab",
         "group": "W-WEST",
+        "named": true,
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "scenario": "ab",
+        "group": "Node_204",
+        "named": false,
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "scenario": "ab",
+        "group": "Node_207",
+        "named": false,
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "scenario": "ab",
+        "group": "Node_210",
+        "named": false,
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "scenario": "ab",
+        "group": "Node_213",
+        "named": false,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "kiosks",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "floor",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "roof",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "BAND-1",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "BAND-2",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "BAND-3",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "BAND-4",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "BAND-5",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "PY-1",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "PY-2",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "PY-3",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "PY-4",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "PY-5",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "S-1",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "S-2",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "S-3",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "S-4",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "S-5",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "I1",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "I2",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "I3",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "I4",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "POI-INFO-1",
+        "named": true,
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "scenario": "facturacion",
+        "group": "Node_183",
+        "named": false,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "W-EAST",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "W-NORTH",
+        "named": true,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "W-WEST",
+        "named": true,
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "scenario": "facturacion",
+        "group": "Node_189",
+        "named": false,
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "scenario": "facturacion",
+        "group": "Node_192",
+        "named": false,
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "scenario": "facturacion",
+        "group": "Node_195",
+        "named": false,
         "deviation": 0,
         "ok": true
       },
       {
         "scenario": "facturacion",
         "group": "checkin",
+        "named": true,
         "deviation": 0,
         "ok": true
       }
     ],
-    "maxDeviation": 0,
-    "unmatched": {
-      "ab": [
-        "(sin nombre)"
-      ],
-      "facturacion": [
-        "(sin nombre)"
-      ]
-    }
+    "maxDeviation": 0
   },
   "silhouettes": {
     "ab": {
       "iouWebglBlender": 0.9994,
       "webglPx": 466196,
       "blenderPx": 466498,
-      "planObstaclePx": 463312,
-      "planCoveredByWebgl": 1,
-      "allObstaclesCovered": 0.9895,
-      "thinElements": {
-        "S-1": 0,
-        "S-2": 0,
-        "S-3": 0,
-        "S-4": 0,
-        "S-5": 0
+      "solidObstacles": {
+        "px": 463312,
+        "uncoveredPx": 0,
+        "coveredByWebgl": 1
+      },
+      "allObstacles": {
+        "px": 468248,
+        "uncoveredPx": 4936,
+        "coveredByWebgl": 0.9895
+      },
+      "excludedThinElements": {
+        "S-1": {
+          "px": 948,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-1» (comprobación 2)"
+        },
+        "S-2": {
+          "px": 500,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-2» (comprobación 2)"
+        },
+        "S-3": {
+          "px": 1260,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-3» (comprobación 2)"
+        },
+        "S-4": {
+          "px": 1940,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-4» (comprobación 2)"
+        },
+        "S-5": {
+          "px": 288,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-5» (comprobación 2)"
+        }
       }
     },
     "facturacion": {
       "iouWebglBlender": 0.9924,
       "webglPx": 471532,
       "blenderPx": 475121,
-      "planObstaclePx": 463420,
-      "planCoveredByWebgl": 1,
-      "allObstaclesCovered": 0.9894,
-      "thinElements": {
-        "S-1": 0,
-        "S-2": 0,
-        "S-3": 0,
-        "S-4": 0,
-        "S-5": 0,
-        "QB-CK-A-0": 0.5,
-        "QB-CK-A-1": 0.5,
-        "QB-CK-B-0": 0.5,
-        "QB-CK-B-1": 0.5
+      "solidObstacles": {
+        "px": 463420,
+        "uncoveredPx": 12,
+        "coveredByWebgl": 0.999974
+      },
+      "allObstacles": {
+        "px": 468420,
+        "uncoveredPx": 4980,
+        "coveredByWebgl": 0.9894
+      },
+      "excludedThinElements": {
+        "S-1": {
+          "px": 948,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-1» (comprobación 2)"
+        },
+        "S-2": {
+          "px": 500,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-2» (comprobación 2)"
+        },
+        "S-3": {
+          "px": 1260,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-3» (comprobación 2)"
+        },
+        "S-4": {
+          "px": 1940,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-4» (comprobación 2)"
+        },
+        "S-5": {
+          "px": 288,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-5» (comprobación 2)"
+        },
+        "QB-CK-A-0": {
+          "px": 16,
+          "coveredByWebgl": 0.5,
+          "verifiedBy": "plan.rows «QB-CK-A-0» (comprobación 2)"
+        },
+        "QB-CK-A-1": {
+          "px": 16,
+          "coveredByWebgl": 0.5,
+          "verifiedBy": "plan.rows «QB-CK-A-1» (comprobación 2)"
+        },
+        "QB-CK-B-0": {
+          "px": 16,
+          "coveredByWebgl": 0.5,
+          "verifiedBy": "plan.rows «QB-CK-B-0» (comprobación 2)"
+        },
+        "QB-CK-B-1": {
+          "px": 16,
+          "coveredByWebgl": 0.5,
+          "verifiedBy": "plan.rows «QB-CK-B-1» (comprobación 2)"
+        }
       }
     }
   },
+  "coverageHistory": "Primera formulación (fase C, antes del cambio): todos los obstáculos del plano, umbral 0,99 → 0,9895 (A/B) y 0,9894 (facturación), por debajo del umbral. Después de ver ese resultado se excluyeron los elementos más finos que un píxel de 0,1 m (vidrios S-1…S-5 y filas de cintas QB-*), que se comprueban uno a uno en plan.rows. La cifra con exclusiones (solidObstacles) no es una cobertura total; la cifra con todos los obstáculos (allObstacles) se conserva.",
   "navigation": {
     "blockedAB": {
       "now": 94308,

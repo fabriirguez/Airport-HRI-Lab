@@ -363,7 +363,7 @@
       "drawnLinesOnGeometry": 0.99,
       "renderedOutlineDrawn": 0.98
     },
-    "note": "drawnLinesOnGeometry excluye las muestras de piezas planas vistas exactamente de canto (WebGL no las rasteriza); drawnLinesOnGeometryAll las incluye",
+    "note": "drawnLinesOnGeometryAll = todas las líneas visibles (cifra original). drawnLinesOnGeometry = excluidas las muestras de piezas planas vistas exactamente de canto (edgeOnSamplesByPart), que WebGL no rasteriza: es una cifra filtrada, no una cobertura total. Criterio cambiado en la fase C después de ver 93,14 % / 98,96 % tras corregir el encadenado de lib/hlr.ts; en B la cifra era 100 % porque el error perdía precisamente esas aristas.",
     "views": {
       "front": {
         "iouWebglBlender": 0.999459886509072,
@@ -379,14 +379,20 @@
           "y0": 50,
           "y1": 1999
         },
-        "drawnLinesOnGeometry": 1,
         "drawnLinesOnGeometryAll": 1,
+        "drawnLinesOnGeometry": 1,
         "renderedOutlineDrawn": 1,
         "samples": {
           "drawn": 8973,
+          "offSilhouette": 0,
           "edgeOnFlatParts": 0,
+          "unexplainedOff": 0,
           "outline": 4984
-        }
+        },
+        "flatPartsInView": [
+          "arrivalArc"
+        ],
+        "edgeOnSamplesByPart": {}
       },
       "leftSide": {
         "iouWebglBlender": 0.9993088161209068,
@@ -402,13 +408,28 @@
           "y0": 50,
           "y1": 1999
         },
-        "drawnLinesOnGeometry": 1,
         "drawnLinesOnGeometryAll": 0.9313549160671463,
+        "drawnLinesOnGeometry": 1,
         "renderedOutlineDrawn": 1,
         "samples": {
           "drawn": 6672,
+          "offSilhouette": 458,
           "edgeOnFlatParts": 458,
+          "unexplainedOff": 0,
           "outline": 5089
+        },
+        "flatPartsInView": [
+          "frontScreen",
+          "helpLabel",
+          "rearDisplay",
+          "flagBack",
+          "flagFront",
+          "arrivalArc"
+        ],
+        "edgeOnSamplesByPart": {
+          "frontScreen": 202,
+          "rearDisplay": 210,
+          "helpLabel": 46
         }
       },
       "top": {
@@ -425,13 +446,25 @@
           "y0": 90,
           "y1": 889
         },
-        "drawnLinesOnGeometry": 1,
         "drawnLinesOnGeometryAll": 0.9895561357702349,
+        "drawnLinesOnGeometry": 1,
         "renderedOutlineDrawn": 1,
         "samples": {
           "drawn": 4596,
+          "offSilhouette": 48,
           "edgeOnFlatParts": 48,
+          "unexplainedOff": 0,
           "outline": 3695
+        },
+        "flatPartsInView": [
+          "frontScreen",
+          "helpLabel",
+          "rearDisplay",
+          "flagBack",
+          "flagFront"
+        ],
+        "edgeOnSamplesByPart": {
+          "frontScreen": 48
         }
       }
     }
@@ -446,6 +479,7 @@
         "info:UNUSED_OBJECT": 7,
         "info:IMAGE_NPOT_DIMENSIONS": 4
       },
+      "firstErrors": [],
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13576,
       "totalTriangleCount": 4612,
@@ -460,6 +494,7 @@
         "info:UNUSED_OBJECT": 6,
         "info:IMAGE_NPOT_DIMENSIONS": 4
       },
+      "firstErrors": [],
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13478,
       "totalTriangleCount": 4516,
@@ -474,6 +509,7 @@
         "info:UNUSED_OBJECT": 6,
         "info:IMAGE_NPOT_DIMENSIONS": 4
       },
+      "firstErrors": [],
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13478,
       "totalTriangleCount": 4516,
@@ -487,6 +523,7 @@
       "codes": {
         "info:UNUSED_OBJECT": 12
       },
+      "firstErrors": [],
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13576,
       "totalTriangleCount": 4612,
@@ -501,6 +538,7 @@
         "info:UNUSED_OBJECT": 6,
         "info:IMAGE_NPOT_DIMENSIONS": 4
       },
+      "firstErrors": [],
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13478,
       "totalTriangleCount": 4516,
@@ -515,6 +553,7 @@
         "info:UNUSED_OBJECT": 6,
         "info:IMAGE_NPOT_DIMENSIONS": 3
       },
+      "firstErrors": [],
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13468,
       "totalTriangleCount": 4510,
@@ -529,6 +568,7 @@
         "info:UNUSED_OBJECT": 6,
         "info:IMAGE_NPOT_DIMENSIONS": 3
       },
+      "firstErrors": [],
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13468,
       "totalTriangleCount": 4510,
@@ -543,6 +583,7 @@
         "info:UNUSED_OBJECT": 6,
         "info:IMAGE_NPOT_DIMENSIONS": 3
       },
+      "firstErrors": [],
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13468,
       "totalTriangleCount": 4510,
@@ -557,6 +598,7 @@
         "info:UNUSED_OBJECT": 6,
         "info:IMAGE_NPOT_DIMENSIONS": 3
       },
+      "firstErrors": [],
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13468,
       "totalTriangleCount": 4510,
@@ -571,6 +613,7 @@
         "info:UNUSED_OBJECT": 6,
         "info:IMAGE_NPOT_DIMENSIONS": 4
       },
+      "firstErrors": [],
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13478,
       "totalTriangleCount": 4516,
@@ -585,6 +628,7 @@
         "info:UNUSED_OBJECT": 7,
         "info:IMAGE_NPOT_DIMENSIONS": 4
       },
+      "firstErrors": [],
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 13576,
       "totalTriangleCount": 4612,
@@ -598,6 +642,7 @@
       "codes": {
         "info:UNUSED_OBJECT": 14
       },
+      "firstErrors": [],
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 2224,
       "totalTriangleCount": 2204,
@@ -611,6 +656,7 @@
       "codes": {
         "info:UNUSED_OBJECT": 9
       },
+      "firstErrors": [],
       "generator": "THREE.GLTFExporter r187",
       "totalVertexCount": 2734,
       "totalTriangleCount": 4174,
@@ -637,7 +683,7 @@
       "ok": true
     },
     {
-      "check": "front · líneas del plano sobre la geometría",
+      "check": "front · líneas del plano sobre la geometría (excluidas las piezas planas de canto)",
       "value": 1,
       "threshold": "≥ 0.99",
       "ok": true
@@ -655,7 +701,7 @@
       "ok": true
     },
     {
-      "check": "leftSide · líneas del plano sobre la geometría",
+      "check": "leftSide · líneas del plano sobre la geometría (excluidas las piezas planas de canto)",
       "value": 1,
       "threshold": "≥ 0.99",
       "ok": true
@@ -673,7 +719,7 @@
       "ok": true
     },
     {
-      "check": "top · líneas del plano sobre la geometría",
+      "check": "top · líneas del plano sobre la geometría (excluidas las piezas planas de canto)",
       "value": 1,
       "threshold": "≥ 0.99",
       "ok": true

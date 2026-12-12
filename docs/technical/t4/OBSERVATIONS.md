@@ -9,4 +9,6 @@ La versión entregada (`final-2026-12-11`, `7976663`) **no se modifica**. Estas 
 | T4-OBS-3 | El rótulo elevado de bloque se ve **en blanco**: sus dos caras con textura quedan dentro de la caja del marco | CK-A: caras en z = 14,850 y 14,850; marco de z 14,830 a 14,870; CK-B: caras en z = 43,650 y 43,650; marco de z 43,630 a 43,670 | [Checkin.tsx L70](../../../src/scene/Checkin.tsx#L70) | Solo se ve el marco oscuro, en WebGL y en Cycles ([T4-007](sheets/T4-007.pdf)). La señalización del destino sigue presente en el panel de salidas y en las tiras de números | Separar las caras ±0,021 m del plano del marco, o reducir el grosor del marco |
 | T4-OBS-4 | El avatar del pasajero **no toca el suelo**: la cápsula (radio 0,22, largo 1,10) está centrada a 0,85 m | Punto más bajo de la cápsula a 0,080 m; cabeza hasta 1,750 m | [Actors.tsx L27](../../../src/scene/Actors.tsx#L27) | Solo en las vistas de observación e investigador (la vista del pasajero es en primera persona) | Centrar la cápsula a 0,77 m |
 
+Nota sobre T4-OBS-3 para la memoria, la presentación y las capturas de facturación: [T4-OBS-3_NOTA.md](T4-OBS-3_NOTA.md).
+
 Otras diferencias de modelado, que no son defectos, están en [DIMENSIONS.md](DIMENSIONS.md) §«Diferencias conocidas».

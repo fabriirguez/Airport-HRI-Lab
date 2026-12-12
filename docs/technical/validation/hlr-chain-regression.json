@@ -1,0 +1,46 @@
+{
+  "test": "El encadenado de polilíneas conserva las aristas de los recorridos A→B→A y todas las siguientes; el algoritmo anterior las perdía",
+  "rows": [
+    {
+      "case": "A→B, B→A y después B→C, C→D",
+      "inputSegments": 4,
+      "keptBefore": 2,
+      "keptNow": 4,
+      "pointsNow": 6,
+      "ok": true
+    },
+    {
+      "case": "vuelta atrás en mitad de una cadena: E→D, D→A, A→B, B→A, A→D",
+      "inputSegments": 5,
+      "keptBefore": 3,
+      "keptNow": 5,
+      "pointsNow": 5,
+      "ok": true
+    },
+    {
+      "case": "control: el mismo cuadrado recorrido dos veces en el mismo sentido (sin vuelta atrás)",
+      "inputSegments": 8,
+      "keptBefore": 8,
+      "keptNow": 8,
+      "pointsNow": 9,
+      "ok": true
+    },
+    {
+      "case": "control: tramo colineal hacia delante (se sigue simplificando a dos puntos)",
+      "inputSegments": 2,
+      "keptBefore": 2,
+      "keptNow": 2,
+      "pointsNow": 2,
+      "ok": true
+    },
+    {
+      "case": "caja 14 × 1,1 × 36,5 m vista desde arriba (isla): cuatro aristas superiores",
+      "inputSegments": 4,
+      "keptBefore": null,
+      "keptNow": 4,
+      "pointsNow": 10,
+      "ok": true
+    }
+  ],
+  "passed": true
+}

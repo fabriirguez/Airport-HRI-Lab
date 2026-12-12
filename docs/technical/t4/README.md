@@ -20,7 +20,7 @@ Planos, modelos y datos del sector de facturación simulado de la T4, **obtenido
 | T4-010 | Comparación del modelo con las mediciones propias de T-12 (medidas y accesos) | 1:1000 | [PDF](sheets/T4-010.pdf) · [SVG](sheets/T4-010.svg) · [PNG](sheets/T4-010.png) |
 | T4-011 | Detalle del bloque 796–799 (destino de la tarea de facturación) y avatar del pasajero | 1:100 · 1:50 | [PDF](sheets/T4-011.pdf) · [SVG](sheets/T4-011.svg) · [PNG](sheets/T4-011.png) |
 
-Validación plano / escena / Blender: [../validation/t4/comparison.json](../validation/t4/comparison.json).
+Validación plano / escena / Blender: [../validation/t4/comparison.json](../validation/t4/comparison.json), con sus regresiones [blender-regression.json](../validation/t4/blender-regression.json) y [../validation/gltf-regression.json](../validation/gltf-regression.json).
 
 ## Documentos
 
@@ -29,6 +29,7 @@ Validación plano / escena / Blender: [../validation/t4/comparison.json](../vali
 | [DIMENSIONS.md](DIMENSIONS.md) | 28 cotas medidas sobre las mallas, con su clase (documentada, inferida, didáctica, supuesto, implementada), su base y su rango de referencia (generado) |
 | [NAVIGATION.md](NAVIGATION.md) | Rejillas y rutas A* de los dos escenarios y efecto del mobiliario (generado) |
 | [OBSERVATIONS.md](OBSERVATIONS.md) | T4-OBS-1 a T4-OBS-4, medidas sobre la geometría, sin corregir (generado) |
+| [T4-OBS-3_NOTA.md](T4-OBS-3_NOTA.md) | Nota para la memoria, la presentación y las capturas de facturación: rótulos elevados de bloque sin texto (versiones afectadas, qué sí se ve, posible efecto en la orientación) |
 | [SOURCES.md](SOURCES.md) | Fuentes usadas, qué se toma de cada una y permisos de reproducción |
 | [data/](data/) | Inventarios de mallas de la escena ([A/B](data/scene-ab.inventory.json), [facturación](data/scene-facturacion.inventory.json)), [navegación](data/navigation.json), [esquema de T-12 en metros](data/t12-schematic.json) y [cotas](data/t4.dimensions.json) |
 
