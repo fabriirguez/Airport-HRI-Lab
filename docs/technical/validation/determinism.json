@@ -1,5 +1,6 @@
 {
-  "note": "Recursos de clase geometric regenerados con los comandos documentados; se exige SHA-256 idéntico.",
+  "note": "Recursos de clase geometric regenerados con los comandos documentados; se exige SHA-256 idéntico. Solo cuentan los que se han reescrito en esta ejecución; los demás se listan como no regenerados.",
+  "withBlender": true,
   "commands": [
     "node --no-warnings tools/docs/audit/verify-audit.ts",
     "node --no-warnings tools/docs/robot/extract.ts",
@@ -8,169 +9,225 @@
     "node --no-warnings tools/docs/robot/docs-md.ts",
     "node --no-warnings tools/docs/robot/sheets.ts ROB-001 ROB-002 ROB-003 ROB-005 ROB-008 ROB-009 ROB-010",
     "node --no-warnings tools/docs/sheet/template.ts",
-    "node --no-warnings tools/docs/traceability/build-coverage.ts"
+    "node --no-warnings tools/docs/traceability/build-coverage.ts",
+    "node --no-warnings tools/docs/robot/blender.ts --samples 128"
   ],
-  "checked": 27,
+  "regenerated": 27,
   "identical": 27,
+  "notRegenerated": [],
   "rows": [
     {
       "path": "docs/technical/models/robot/companero_geometry.glb",
+      "generator": "tools/docs/robot/export-glb.ts",
+      "regenerated": true,
       "before": "61bfa2e8da761047",
       "after": "61bfa2e8da761047",
       "identical": true
     },
     {
       "path": "docs/technical/models/robot/faro_geometry.glb",
+      "generator": "tools/docs/robot/export-glb.ts",
+      "regenerated": true,
       "before": "49e1d3d1650ae6ee",
       "after": "49e1d3d1650ae6ee",
       "identical": true
     },
     {
       "path": "docs/technical/models/robot/provisional_8a91a40.glb",
+      "generator": "tools/docs/robot/export-glb.ts",
+      "regenerated": true,
       "before": "108cec38948a920b",
       "after": "108cec38948a920b",
       "identical": true
     },
     {
       "path": "docs/technical/robot/COMPONENTS.md",
+      "generator": "tools/docs/robot/docs-md.ts",
+      "regenerated": true,
       "before": "ae3474f45f2f29d5",
       "after": "ae3474f45f2f29d5",
       "identical": true
     },
     {
       "path": "docs/technical/robot/DIMENSIONS.md",
+      "generator": "tools/docs/robot/docs-md.ts",
+      "regenerated": true,
       "before": "5a6f92bf239672a4",
       "after": "5a6f92bf239672a4",
       "identical": true
     },
     {
       "path": "docs/technical/robot/STATES.md",
+      "generator": "tools/docs/robot/docs-md.ts",
+      "regenerated": true,
       "before": "f316280869a5db51",
       "after": "f316280869a5db51",
       "identical": true
     },
     {
       "path": "docs/technical/robot/data/companero.dimensions.json",
+      "generator": "tools/docs/robot/docs-md.ts",
+      "regenerated": true,
       "before": "2bac02e0f71164d0",
       "after": "2bac02e0f71164d0",
       "identical": true
     },
     {
       "path": "docs/technical/robot/data/companero.exploded.json",
+      "generator": "tools/docs/robot/sheets.ts",
+      "regenerated": true,
       "before": "a9d73431f89cbc32",
       "after": "a9d73431f89cbc32",
       "identical": true
     },
     {
       "path": "docs/technical/robot/data/companero.geometry.json",
+      "generator": "tools/docs/robot/extract.ts",
+      "regenerated": true,
       "before": "364ba480b31b7e43",
       "after": "364ba480b31b7e43",
       "identical": true
     },
     {
       "path": "docs/technical/robot/data/companero.states.json",
+      "generator": "tools/docs/robot/extract.ts",
+      "regenerated": true,
       "before": "22512a0bf59d3c2b",
       "after": "22512a0bf59d3c2b",
       "identical": true
     },
     {
       "path": "docs/technical/robot/data/faro.geometry.json",
+      "generator": "tools/docs/robot/extract.ts",
+      "regenerated": true,
       "before": "5351952071c37ae3",
       "after": "5351952071c37ae3",
       "identical": true
     },
     {
       "path": "docs/technical/robot/data/proto.geometry.json",
+      "generator": "tools/docs/robot/extract.ts",
+      "regenerated": true,
       "before": "59774447f109ab5e",
       "after": "59774447f109ab5e",
       "identical": true
     },
     {
       "path": "docs/technical/robot/data/provisional.geometry.json",
+      "generator": "tools/docs/robot/extract.ts",
+      "regenerated": true,
       "before": "1b05d76e71d86925",
       "after": "1b05d76e71d86925",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-001.svg",
+      "generator": "tools/docs/robot/sheets.ts",
+      "regenerated": true,
       "before": "cc1e0b45c68249e9",
       "after": "cc1e0b45c68249e9",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-002.dxf",
+      "generator": "tools/docs/robot/dxf.ts",
+      "regenerated": true,
       "before": "4fa8e8315d7dd513",
       "after": "4fa8e8315d7dd513",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-002.svg",
+      "generator": "tools/docs/robot/sheets.ts",
+      "regenerated": true,
       "before": "051c555f342c6592",
       "after": "051c555f342c6592",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-003.svg",
+      "generator": "tools/docs/robot/sheets.ts",
+      "regenerated": true,
       "before": "0f1778609b4e5bb9",
       "after": "0f1778609b4e5bb9",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-005.svg",
+      "generator": "tools/docs/robot/sheets.ts",
+      "regenerated": true,
       "before": "fc115f92c7ffe0b8",
       "after": "fc115f92c7ffe0b8",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-008.svg",
+      "generator": "tools/docs/robot/sheets.ts",
+      "regenerated": true,
       "before": "adfdd3ed38f91702",
       "after": "adfdd3ed38f91702",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-009.svg",
+      "generator": "tools/docs/robot/sheets.ts",
+      "regenerated": true,
       "before": "db34b135894a15bd",
       "after": "db34b135894a15bd",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-010.svg",
+      "generator": "tools/docs/robot/sheets.ts",
+      "regenerated": true,
       "before": "facda0a6aba943a5",
       "after": "facda0a6aba943a5",
       "identical": true
     },
     {
       "path": "docs/technical/validation/COVERAGE.md",
+      "generator": "tools/docs/traceability/build-coverage.ts",
+      "regenerated": true,
       "before": "4345ddf7a51e50bb",
       "after": "4345ddf7a51e50bb",
       "identical": true
     },
     {
       "path": "docs/technical/validation/TPL-000-plantilla.svg",
+      "generator": "tools/docs/sheet/template.ts",
+      "regenerated": true,
       "before": "ae5099b9210e7d49",
       "after": "ae5099b9210e7d49",
       "identical": true
     },
     {
       "path": "docs/technical/validation/audit-verification.json",
+      "generator": "tools/docs/audit/verify-audit.ts",
+      "regenerated": true,
       "before": "215a0896c8332f74",
       "after": "215a0896c8332f74",
       "identical": true
     },
     {
       "path": "docs/technical/validation/coverage.csv",
+      "generator": "tools/docs/traceability/build-coverage.ts",
+      "regenerated": true,
       "before": "8fc1d6162c9a9324",
       "after": "8fc1d6162c9a9324",
       "identical": true
     },
     {
       "path": "docs/technical/validation/coverage.json",
+      "generator": "tools/docs/traceability/build-coverage.ts",
+      "regenerated": true,
       "before": "756c94b5a92146f1",
       "after": "756c94b5a92146f1",
       "identical": true
     },
     {
       "path": "docs/technical/validation/robot/blender_bboxes.json",
+      "generator": "tools/docs/robot/blender.ts",
+      "regenerated": true,
       "before": "339e7415dbcc4859",
       "after": "339e7415dbcc4859",
       "identical": true

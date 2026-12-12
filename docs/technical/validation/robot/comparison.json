@@ -596,5 +596,152 @@
       "totalVertexCount": 2734,
       "totalTriangleCount": 4174
     }
-  }
+  },
+  "checks": [
+    {
+      "check": "envolventes GLB (máx. mm)",
+      "value": 0.0363459587097168,
+      "threshold": "≤ 0.1",
+      "ok": true
+    },
+    {
+      "check": "envolventes Blender (máx. mm)",
+      "value": 0.0363459587097168,
+      "threshold": "≤ 0.1",
+      "ok": true
+    },
+    {
+      "check": "front · IoU WebGL/Blender",
+      "value": 0.999459886509072,
+      "threshold": "≥ 0.98",
+      "ok": true
+    },
+    {
+      "check": "front · líneas del plano sobre la geometría",
+      "value": 1,
+      "threshold": "≥ 0.99",
+      "ok": true
+    },
+    {
+      "check": "front · contorno renderizado dibujado",
+      "value": 0.9925762439807384,
+      "threshold": "≥ 0.98",
+      "ok": true
+    },
+    {
+      "check": "leftSide · IoU WebGL/Blender",
+      "value": 0.9993088161209068,
+      "threshold": "≥ 0.98",
+      "ok": true
+    },
+    {
+      "check": "leftSide · líneas del plano sobre la geometría",
+      "value": 1,
+      "threshold": "≥ 0.99",
+      "ok": true
+    },
+    {
+      "check": "leftSide · contorno renderizado dibujado",
+      "value": 0.9952839457653763,
+      "threshold": "≥ 0.98",
+      "ok": true
+    },
+    {
+      "check": "top · IoU WebGL/Blender",
+      "value": 0.9984166350516239,
+      "threshold": "≥ 0.98",
+      "ok": true
+    },
+    {
+      "check": "top · líneas del plano sobre la geometría",
+      "value": 1,
+      "threshold": "≥ 0.99",
+      "ok": true
+    },
+    {
+      "check": "top · contorno renderizado dibujado",
+      "value": 1,
+      "threshold": "≥ 0.98",
+      "ok": true
+    },
+    {
+      "check": "glTF companero_arrived.glb",
+      "value": "0 errores · 0 avisos",
+      "threshold": "0 errores · 0 avisos",
+      "ok": true
+    },
+    {
+      "check": "glTF companero_blocked.glb",
+      "value": "0 errores · 0 avisos",
+      "threshold": "0 errores · 0 avisos",
+      "ok": true
+    },
+    {
+      "check": "glTF companero_follow_wait.glb",
+      "value": "0 errores · 0 avisos",
+      "threshold": "0 errores · 0 avisos",
+      "ok": true
+    },
+    {
+      "check": "glTF companero_geometry.glb",
+      "value": "0 errores · 0 avisos",
+      "threshold": "0 errores · 0 avisos",
+      "ok": true
+    },
+    {
+      "check": "glTF companero_guiding.glb",
+      "value": "0 errores · 0 avisos",
+      "threshold": "0 errores · 0 avisos",
+      "ok": true
+    },
+    {
+      "check": "glTF companero_help-confirm.glb",
+      "value": "0 errores · 0 avisos",
+      "threshold": "0 errores · 0 avisos",
+      "ok": true
+    },
+    {
+      "check": "glTF companero_help.glb",
+      "value": "0 errores · 0 avisos",
+      "threshold": "0 errores · 0 avisos",
+      "ok": true
+    },
+    {
+      "check": "glTF companero_idle-oral.glb",
+      "value": "0 errores · 0 avisos",
+      "threshold": "0 errores · 0 avisos",
+      "ok": true
+    },
+    {
+      "check": "glTF companero_idle.glb",
+      "value": "0 errores · 0 avisos",
+      "threshold": "0 errores · 0 avisos",
+      "ok": true
+    },
+    {
+      "check": "glTF companero_paused.glb",
+      "value": "0 errores · 0 avisos",
+      "threshold": "0 errores · 0 avisos",
+      "ok": true
+    },
+    {
+      "check": "glTF companero_waiting.glb",
+      "value": "0 errores · 0 avisos",
+      "threshold": "0 errores · 0 avisos",
+      "ok": true
+    },
+    {
+      "check": "glTF faro_geometry.glb",
+      "value": "0 errores · 0 avisos",
+      "threshold": "0 errores · 0 avisos",
+      "ok": true
+    },
+    {
+      "check": "glTF provisional_8a91a40.glb",
+      "value": "0 errores · 0 avisos",
+      "threshold": "0 errores · 0 avisos",
+      "ok": true
+    }
+  ],
+  "passed": true
 }

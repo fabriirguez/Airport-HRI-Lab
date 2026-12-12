@@ -4,7 +4,7 @@
 |---|---|
 | [manifest.json](manifest.json) | Manifiesto de generación: cada recurso con sus entradas, commit, comando, versiones, clase de reproducibilidad y SHA-256 |
 | [COVERAGE.md](COVERAGE.md) · [coverage.json](coverage.json) · [coverage.csv](coverage.csv) | Matriz de cobertura documental. El estado se calcula a partir de los archivos existentes |
-| [determinism.json](determinism.json) | Recursos de clase `geometric` regenerados con hash idéntico |
+| [determinism.json](determinism.json) | Recursos de clase `geometric` regenerados con hash idéntico. Solo cuentan los reescritos en esa ejecución; con `--with-blender` se incluye Blender |
 | [audit-verification.json](audit-verification.json) | Verificación del diagnóstico (fase A) |
 | [TPL-000-plantilla.pdf](TPL-000-plantilla.pdf) · [TPL-000-scale-check.json](TPL-000-scale-check.json) | Estándar de láminas A3 y calibración de la escala impresa |
 | [robot/VAL-ROB-001.pdf](robot/VAL-ROB-001.pdf) | Lámina de correspondencia simulador / plano / Blender |

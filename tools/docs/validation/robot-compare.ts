@@ -76,8 +76,25 @@ const conf: Record<string, unknown> = {};
 for (const f of readdirSync(abs('docs/technical/models/robot')).filter((x) => x.endsWith('.glb'))) conf[f] = await validateGlb(`docs/technical/models/robot/${f}`);
 result['gltfValidator'] = conf;
 
+// 5. thresholds ENFORCED: the command fails (exit 1) if any check is not met
+const TH = { iou: 0.98, drawnLinesOnGeometry: 0.99, renderedOutlineDrawn: 0.98 } as const;
+const checks: Array<{ check: string; value: number | string; threshold: string; ok: boolean }> = [];
+const bb = result['boundingBoxes'] as { maxGlbDiff: number; maxBlenderDiff: number; parts: Array<{ inGlb: boolean; inBlender: boolean }> };
+checks.push({ check: 'envolventes GLB (máx. mm)', value: bb.maxGlbDiff, threshold: `≤ ${TOL_BOX}`, ok: bb.maxGlbDiff <= TOL_BOX && bb.parts.every((p) => p.inGlb) });
+checks.push({ check: 'envolventes Blender (máx. mm)', value: bb.maxBlenderDiff, threshold: `≤ ${TOL_BOX}`, ok: bb.maxBlenderDiff <= TOL_BOX && bb.parts.every((p) => p.inBlender) });
+for (const [v, r] of Object.entries(views) as Array<[string, { iouWebglBlender: number; drawnLinesOnGeometry: number; renderedOutlineDrawn: number }]>) {
+  checks.push({ check: `${v} · IoU WebGL/Blender`, value: r.iouWebglBlender, threshold: `≥ ${TH.iou}`, ok: r.iouWebglBlender >= TH.iou });
+  checks.push({ check: `${v} · líneas del plano sobre la geometría`, value: r.drawnLinesOnGeometry, threshold: `≥ ${TH.drawnLinesOnGeometry}`, ok: r.drawnLinesOnGeometry >= TH.drawnLinesOnGeometry });
+  checks.push({ check: `${v} · contorno renderizado dibujado`, value: r.renderedOutlineDrawn, threshold: `≥ ${TH.renderedOutlineDrawn}`, ok: r.renderedOutlineDrawn >= TH.renderedOutlineDrawn });
+}
+for (const [f, r] of Object.entries(conf) as Array<[string, { errors: number; warnings: number }]>) checks.push({ check: `glTF ${f}`, value: `${r.errors} errores · ${r.warnings} avisos`, threshold: '0 errores · 0 avisos', ok: r.errors === 0 && r.warnings === 0 });
+result['checks'] = checks; result['passed'] = checks.every((c) => c.ok);
+
 const OUT = `${VAL}/comparison.json`;
 writeFileSync(abs(OUT), JSON.stringify(result, null, 2) + '\n');
 record(OUT, { format: 'json', reproducibility: 'visual', command: 'node --no-warnings tools/docs/validation/robot-compare.ts', sources: ['tools/docs/validation/robot-compare.ts', 'tools/docs/validation/glb.ts', 'docs/technical/robot/data/companero.geometry.json', 'docs/technical/models/robot/companero_geometry.glb', `${VAL}/blender_bboxes.json`], tools: { 'gltf-validator': '2.0.0-dev.3.10' } });
 const bbx = result['boundingBoxes'] as { maxGlbDiff: number; maxBlenderDiff: number };
 console.log(`envolventes: GLB máx. ${bbx.maxGlbDiff.toFixed(3)} mm · Blender máx. ${bbx.maxBlenderDiff.toFixed(3)} mm (tolerancia ${TOL_BOX} mm)`);
+for (const c of checks.filter((x) => !x.ok)) console.error(`FALLA ${c.check}: ${c.value} (umbral ${c.threshold})`);
+console.log(`${checks.filter((c) => c.ok).length}/${checks.length} comprobaciones dentro de umbral`);
+if (!result['passed']) process.exitCode = 1;

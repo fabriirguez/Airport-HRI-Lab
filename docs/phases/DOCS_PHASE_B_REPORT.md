@@ -46,6 +46,9 @@ front    IoU 0.9995 · líneas del plano sobre la geometría 100.00 % · contorn
 leftSide IoU 0.9993 · líneas del plano sobre la geometría 100.00 % · contorno dibujado 99.53 %
 top      IoU 0.9984 · líneas del plano sobre la geometría 100.00 % · contorno dibujado 100.00 %
 envolventes: GLB máx. 0.036 mm · Blender máx. 0.036 mm (tolerancia 0.1 mm)
+24/24 comprobaciones dentro de umbral          (B7: los umbrales se aplican; código de salida 1 si alguno falla)
+prueba negativa (copia temporal con tolerancia 0,001 mm): código de salida 1 ·
+  «FALLA envolventes GLB (máx. mm): 0.0363… (umbral ≤ 0.001)»
 
 gltf-validator 2.0.0-dev.3.10 sobre los 13 GLB: 0 errores, 0 avisos
   (notas informativas: UNUSED_OBJECT e IMAGE_NPOT_DIMENSIONS, texturas de 512 × 352 px)
@@ -59,8 +62,11 @@ ROB-002 1:20: escala gráfica 50.048 mm (nominal 50, error 0.048, ±0.085) OK
 ROB-005 1:10: escala gráfica 50.048 mm (nominal 50, error 0.048, ±0.085) OK
 ROB-009 1:10: escala gráfica 50.048 mm (nominal 50, error 0.048, ±0.085) OK
 
-$ node --no-warnings tools/docs/validation/determinism.ts
-27/27 recursos geométricos idénticos tras regenerar
+$ node --no-warnings tools/docs/validation/determinism.ts --with-blender      (B7, tras la revisión de Codex)
+27/27 recursos geométricos regenerados e idénticos · 0 no regenerados
+$ node --no-warnings tools/docs/validation/determinism.ts                     (sin Blender)
+NO REGENERADO docs/technical/validation/robot/blender_bboxes.json (tools/docs/robot/blender.ts)
+26/26 recursos geométricos regenerados e idénticos · 1 no regenerados
 
 $ node --no-warnings tools/docs/traceability/build-coverage.ts
 94 elementos · cubierto 25 · pendiente C 61 · pendiente D 8
@@ -80,6 +86,19 @@ $ npm test            → Test Files 22 passed (22) · Tests 252 passed (252)
 - **Contorno dibujado:** porcentaje de píxeles del contorno renderizado cubiertos por una línea del plano (≤ 2 px).
 
 No se ejecutaron las pruebas E2E: el código de la aplicación es idéntico a la etiqueta. Se ejecutarán en la fase F.
+
+## 3b. Revisión de Codex (codex review --base main)
+
+Codex (`codex-cli 0.174.0`, modelo `gpt-6.1-sol`, sandbox de solo lectura) devolvió **dos hallazgos P2**, ambos confirmados en el código y corregidos en B7:
+
+| Hallazgo | Verificación | Corrección |
+|---|---|---|
+| `robot-compare.ts` registraba los umbrales pero no los aplicaba: una regeneración fuera de tolerancia habría terminado con éxito | Confirmado: no había comprobación de salida | Cada umbral se evalúa (envolventes ≤ 0,1 mm, IoU ≥ 0,98, líneas ≥ 99 %, contorno ≥ 98 %, glTF con 0 errores y 0 avisos), se guarda en `checks` y `passed` de `comparison.json`, y el script termina con código 1 si alguno falla. Demostrado con una prueba negativa |
+| `determinism.ts` contaba `blender_bboxes.json` como idéntico sin regenerarlo (necesita Blender) | Confirmado: la cifra «27/27» del primer informe era inexacta (eran 26/26 más 1 sin regenerar) | Solo cuentan los recursos cuyo generador se ha ejecutado y cuyo archivo se ha reescrito; los demás se listan como no regenerados. Nueva opción `--with-blender`: 27/27 regenerados e idénticos |
+
+Codex no señaló problemas en los planos, la geometría, las cotas ni los documentos. Confirmó que `typecheck` pasa y que el código del simulador no cambia.
+
+**Archivos visuales regenerados que no se vuelven a versionar.** Al repetir las validaciones se regeneraron PDF, PNG, `.blend` y siluetas de Blender, de reproducibilidad visual. Esas copias no se suben para no añadir unos 4 MB de historial sin cambio de contenido; el manifiesto apunta a los archivos versionados (0 discrepancias de hash). Las comprobaciones con tolerancia (24/24 y escala impresa) se ejecutaron sobre las copias regeneradas. Los renders Cycles y `blender_bboxes.json` salieron idénticos byte a byte.
 
 ## 4. Decisiones adoptadas (convenciones de la documentación, sin entradas en `DECISIONS.md`)
 
