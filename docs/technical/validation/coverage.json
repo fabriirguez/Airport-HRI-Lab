@@ -568,11 +568,17 @@
       "scenario": "ambos",
       "source": "src/scene/Actors.tsx:22",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-011.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/passenger_avatar.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/OBSERVATIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "La cápsula empieza a 0,08 m del suelo (T4-OBS-4)"
     },
     {
       "id": "T4.BAND-1",
@@ -581,10 +587,20 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:52",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-010.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -594,10 +610,20 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:53",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-010.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -607,10 +633,20 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:54",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-010.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -620,10 +656,20 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:55",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-010.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -633,10 +679,20 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:56",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-010.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -646,11 +702,21 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:29",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-003.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Los brazos salen del sector (T4-OBS-1)"
     },
     {
       "id": "T4.PY-2",
@@ -659,10 +725,20 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:30",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-003.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -672,10 +748,20 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:31",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-003.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -685,10 +771,20 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:32",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-003.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -698,11 +794,21 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:33",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-003.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Los brazos salen del sector (T4-OBS-1)"
     },
     {
       "id": "T4.CK-A",
@@ -711,11 +817,19 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:42",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-009.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/NAVIGATION.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Solo en A/B: en facturación el marcador se sustituye por la señalización de bloque"
     },
     {
       "id": "T4.CK-B",
@@ -724,11 +838,19 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:43",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-009.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/NAVIGATION.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Solo en A/B: en facturación el marcador se sustituye por la señalización de bloque"
     },
     {
       "id": "T4.CK-C",
@@ -737,11 +859,18 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:44",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/NAVIGATION.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Solo en A/B: en facturación el marcador se sustituye por la señalización de bloque; CK-C existe pero no es destino seleccionable (M-14)"
     },
     {
       "id": "T4.SECTOR",
@@ -750,11 +879,21 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:14",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-001.pdf",
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-010.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "El suelo cubre el rectángulo 144 × 80 m, no solo el polígono del sector"
     },
     {
       "id": "T4.S-1",
@@ -763,11 +902,21 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:22",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/OBSERVATIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Altura constante por paño (T4-OBS-2)"
     },
     {
       "id": "T4.S-2",
@@ -776,11 +925,21 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:23",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/OBSERVATIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Altura constante por paño (T4-OBS-2)"
     },
     {
       "id": "T4.S-3",
@@ -789,11 +948,21 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:24",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/OBSERVATIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Altura constante por paño (T4-OBS-2)"
     },
     {
       "id": "T4.S-4",
@@ -802,11 +971,21 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:25",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/OBSERVATIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Altura constante por paño (T4-OBS-2)"
     },
     {
       "id": "T4.S-5",
@@ -815,11 +994,21 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:26",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/OBSERVATIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Altura constante por paño (T4-OBS-2)"
     },
     {
       "id": "T4.I1",
@@ -828,10 +1017,20 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:36",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-004.pdf",
+        "docs/technical/t4/sheets/T4-010.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -841,10 +1040,23 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:37",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-004.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf",
+        "docs/technical/t4/sheets/T4-010.pdf",
+        "docs/technical/t4/sheets/T4-011.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -854,10 +1066,20 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:38",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-004.pdf",
+        "docs/technical/t4/sheets/T4-010.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -867,10 +1089,20 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:39",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-004.pdf",
+        "docs/technical/t4/sheets/T4-010.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -880,10 +1112,17 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:59",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -893,11 +1132,21 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:60",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/data/scene-ab.inventory.json",
+        "docs/technical/t4/data/t12-schematic.json"
+      ],
+      "status": "cubierto",
+      "limitation": "Solo un rótulo colgado de referencia; el control está fuera del sector"
     },
     {
       "id": "T4.START-1",
@@ -906,11 +1155,17 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:63",
       "commit": "7976663",
-      "sheets": [],
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-009.pdf"
+      ],
       "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "evidence": [
+        "docs/technical/t4/data/navigation.json",
+        "docs/technical/t4/NAVIGATION.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Punto de inicio sin malla"
     },
     {
       "id": "T4.WZ-CK-A",
@@ -919,10 +1174,20 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:47",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-009.pdf",
+        "docs/technical/t4/sheets/T4-011.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/NAVIGATION.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -932,10 +1197,19 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:48",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-009.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/NAVIGATION.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -945,10 +1219,18 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:49",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/NAVIGATION.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -958,11 +1240,21 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:19",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Tabique de corte del sector modelado, no un muro real"
     },
     {
       "id": "T4.W-NORTH",
@@ -971,10 +1263,20 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:17",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -984,11 +1286,21 @@
       "scenario": "ambos",
       "source": "floorplans/t4-p2-checkin.svg:18",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Tabique de corte del sector modelado, no un muro real"
     },
     {
       "id": "CK.desks.R2-west",
@@ -997,11 +1309,18 @@
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-004.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/data/scene-facturacion.inventory.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
     },
     {
       "id": "CK.desks.R2-east",
@@ -1010,11 +1329,18 @@
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-004.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/data/scene-facturacion.inventory.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
     },
     {
       "id": "CK.desks.R3-west",
@@ -1023,11 +1349,20 @@
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-004.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-011.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/data/scene-facturacion.inventory.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
     },
     {
       "id": "CK.desks.R3-east",
@@ -1036,11 +1371,18 @@
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-004.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/data/scene-facturacion.inventory.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
     },
     {
       "id": "CK.desks.R4-west",
@@ -1049,11 +1391,18 @@
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-004.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/data/scene-facturacion.inventory.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
     },
     {
       "id": "CK.desks.R4-east",
@@ -1062,11 +1411,18 @@
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-004.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/data/scene-facturacion.inventory.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
     },
     {
       "id": "CK.desks.R5-west",
@@ -1075,11 +1431,18 @@
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-004.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/data/scene-facturacion.inventory.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
     },
     {
       "id": "CK.desks.R5-east",
@@ -1088,11 +1451,18 @@
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:15",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-004.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/data/scene-facturacion.inventory.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
     },
     {
       "id": "CK.block.CK-A",
@@ -1101,11 +1471,20 @@
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:52",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-004.pdf",
+        "docs/technical/t4/sheets/T4-007.pdf",
+        "docs/technical/t4/sheets/T4-011.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/OBSERVATIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "El rótulo se ve en blanco (T4-OBS-3)"
     },
     {
       "id": "CK.block.CK-B",
@@ -1114,11 +1493,19 @@
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:52",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-004.pdf",
+        "docs/technical/t4/sheets/T4-009.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/OBSERVATIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "El rótulo se ve en blanco (T4-OBS-3)"
     },
     {
       "id": "CK.board",
@@ -1127,11 +1514,19 @@
       "scenario": "facturacion",
       "source": "src/scene/Checkin.tsx:79",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-004.pdf",
+        "docs/technical/t4/sheets/T4-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/data/scene-facturacion.inventory.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Contenido del panel solo en el GLB texturizado (release) y en la captura de la aplicación"
     },
     {
       "id": "CK.kiosks",
@@ -1140,10 +1535,19 @@
       "scenario": "facturacion",
       "source": "src/scene/Terminal.tsx:243",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-004.pdf",
+        "docs/technical/t4/sheets/T4-008.pdf",
+        "docs/technical/t4/sheets/T4-009.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/NAVIGATION.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -1153,11 +1557,19 @@
       "scenario": "ambos",
       "source": "src/scene/Terminal.tsx:31",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-007.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json"
+      ],
+      "status": "cubierto",
+      "limitation": "Textura de losas solo en el GLB texturizado (release)"
     },
     {
       "id": "T4.scene.roof",
@@ -1166,11 +1578,20 @@
       "scenario": "ambos",
       "source": "src/scene/Terminal.tsx:47",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-003.pdf",
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Superficie procedural que solo varía con x (D-029)"
     },
     {
       "id": "T4.scene.skylights",
@@ -1179,10 +1600,18 @@
       "scenario": "ambos",
       "source": "src/scene/Terminal.tsx:58",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-003.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/DIMENSIONS.md",
+        "docs/technical/t4/data/scene-ab.inventory.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -1192,10 +1621,18 @@
       "scenario": "ambos",
       "source": "src/scene/Terminal.tsx:63",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-003.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/DIMENSIONS.md",
+        "docs/technical/t4/data/scene-ab.inventory.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -1205,10 +1642,18 @@
       "scenario": "ambos",
       "source": "src/scene/Terminal.tsx:41",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-003.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/DIMENSIONS.md",
+        "docs/technical/t4/data/scene-ab.inventory.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -1218,10 +1663,19 @@
       "scenario": "ambos",
       "source": "src/scene/Terminal.tsx:87",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-003.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/DIMENSIONS.md",
+        "docs/technical/t4/OBSERVATIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -1231,10 +1685,20 @@
       "scenario": "ambos",
       "source": "src/scene/Terminal.tsx:111",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf",
+        "docs/technical/t4/sheets/T4-011.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -1244,10 +1708,16 @@
       "scenario": "ab",
       "source": "src/scene/Terminal.tsx:127",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -1257,10 +1727,18 @@
       "scenario": "ambos",
       "source": "src/scene/Terminal.tsx:142",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf",
+        "docs/technical/t4/sheets/T4-011.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -1270,10 +1748,19 @@
       "scenario": "ambos",
       "source": "src/scene/Terminal.tsx:153",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/DIMENSIONS.md"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -1283,11 +1770,19 @@
       "scenario": "ambos",
       "source": "src/scene/Terminal.tsx:197",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "sheets": [
+        "docs/technical/t4/sheets/T4-005.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json",
+        "docs/technical/t4/OBSERVATIONS.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Translúcido en el simulador; se dibuja como superficie (T4-OBS-2)"
     },
     {
       "id": "T4.scene.wall",
@@ -1296,10 +1791,18 @@
       "scenario": "ambos",
       "source": "src/scene/Terminal.tsx:212",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -1309,10 +1812,17 @@
       "scenario": "ambos",
       "source": "src/scene/Terminal.tsx:227",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-002.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/validation/t4/comparison.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -1322,10 +1832,18 @@
       "scenario": "ambos",
       "source": "src/scene/Terminal.tsx:229",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-005.pdf",
+        "docs/technical/t4/sheets/T4-006.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb",
+        "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/data/scene-ab.inventory.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -1335,10 +1853,16 @@
       "scenario": "ab",
       "source": "src/scene/Terminal.tsx:282",
       "commit": "7976663",
-      "sheets": [],
-      "models": [],
-      "evidence": [],
-      "status": "pendiente C",
+      "sheets": [
+        "docs/technical/t4/sheets/T4-005.pdf"
+      ],
+      "models": [
+        "docs/technical/models/t4/terminal_ab_geometry.glb"
+      ],
+      "evidence": [
+        "docs/technical/t4/data/scene-ab.inventory.json"
+      ],
+      "status": "cubierto",
       "limitation": ""
     },
     {
@@ -1348,11 +1872,16 @@
       "scenario": "ambos",
       "source": "src/scene/Terminal.tsx:261",
       "commit": "7976663",
-      "sheets": [],
+      "sheets": [
+        "docs/technical/t4/sheets/T4-007.pdf"
+      ],
       "models": [],
-      "evidence": [],
-      "status": "pendiente C",
-      "limitation": ""
+      "evidence": [
+        "docs/technical/t4/data/scene-ab.inventory.json",
+        "docs/technical/t4/README.md"
+      ],
+      "status": "cubierto",
+      "limitation": "Las luces hemisférica y ambiental no existen en glTF; en Cycles se usan soles con la misma dirección"
     },
     {
       "id": "UI.kiosk",

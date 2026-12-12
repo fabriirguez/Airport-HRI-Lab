@@ -1,0 +1,193 @@
+{
+  "method": "PDF rasterizado con macOS sips a 4961 px de ancho (≈ 11,8 px/mm); se mide la escala gráfica de borde a borde y se descuenta el contorno de 0,18 mm; tolerancia 2 píxeles; falla también si la barra sigue más allá de su longitud nominal.",
+  "passed": true,
+  "rows": [
+    {
+      "sheet": "T4-001",
+      "pdf": "docs/technical/t4/sheets/T4-001.pdf",
+      "scale": "1:1000",
+      "modelLength": "100 m",
+      "nominalPaperMm": 100,
+      "measuredPaperMm": 99.936,
+      "errorMm": -0.064,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "T4-002",
+      "pdf": "docs/technical/t4/sheets/T4-002.pdf",
+      "scale": "1:500",
+      "modelLength": "50 m",
+      "nominalPaperMm": 100,
+      "measuredPaperMm": 100.021,
+      "errorMm": 0.021,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "T4-003",
+      "pdf": "docs/technical/t4/sheets/T4-003.pdf",
+      "bar": 1,
+      "scale": "1:1000",
+      "modelLength": "50 m",
+      "nominalPaperMm": 50,
+      "measuredPaperMm": 50.048,
+      "errorMm": 0.048,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "T4-003",
+      "pdf": "docs/technical/t4/sheets/T4-003.pdf",
+      "bar": 2,
+      "scale": "1:500",
+      "modelLength": "20 m",
+      "nominalPaperMm": 40,
+      "measuredPaperMm": 40.053,
+      "errorMm": 0.053,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "T4-003",
+      "pdf": "docs/technical/t4/sheets/T4-003.pdf",
+      "bar": 3,
+      "scale": "1:200",
+      "modelLength": "5 m",
+      "nominalPaperMm": 25,
+      "measuredPaperMm": 24.976,
+      "errorMm": -0.024,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "T4-004",
+      "pdf": "docs/technical/t4/sheets/T4-004.pdf",
+      "scale": "1:500",
+      "modelLength": "50 m",
+      "nominalPaperMm": 100,
+      "measuredPaperMm": 100.021,
+      "errorMm": 0.021,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "T4-005",
+      "pdf": "docs/technical/t4/sheets/T4-005.pdf",
+      "bar": 1,
+      "scale": "1:500",
+      "modelLength": "20 m",
+      "nominalPaperMm": 40,
+      "measuredPaperMm": 39.968,
+      "errorMm": -0.032,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "T4-005",
+      "pdf": "docs/technical/t4/sheets/T4-005.pdf",
+      "bar": 2,
+      "scale": "1:200",
+      "modelLength": "5 m",
+      "nominalPaperMm": 25,
+      "measuredPaperMm": 24.976,
+      "errorMm": -0.024,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "T4-006",
+      "pdf": "docs/technical/t4/sheets/T4-006.pdf",
+      "bar": 1,
+      "scale": "1:250",
+      "modelLength": "20 m",
+      "nominalPaperMm": 80,
+      "measuredPaperMm": 79.947,
+      "errorMm": -0.053,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "T4-006",
+      "pdf": "docs/technical/t4/sheets/T4-006.pdf",
+      "bar": 2,
+      "scale": "1:500",
+      "modelLength": "20 m",
+      "nominalPaperMm": 40,
+      "measuredPaperMm": 39.968,
+      "errorMm": -0.032,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "T4-008",
+      "pdf": "docs/technical/t4/sheets/T4-008.pdf",
+      "bar": 1,
+      "scale": "1:1000",
+      "modelLength": "50 m",
+      "nominalPaperMm": 50,
+      "measuredPaperMm": 50.048,
+      "errorMm": 0.048,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "T4-008",
+      "pdf": "docs/technical/t4/sheets/T4-008.pdf",
+      "bar": 2,
+      "scale": "1:250",
+      "modelLength": "10 m",
+      "nominalPaperMm": 40,
+      "measuredPaperMm": 39.968,
+      "errorMm": -0.032,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "T4-009",
+      "pdf": "docs/technical/t4/sheets/T4-009.pdf",
+      "scale": "1:500",
+      "modelLength": "20 m",
+      "nominalPaperMm": 40,
+      "measuredPaperMm": 39.968,
+      "errorMm": -0.032,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "T4-010",
+      "pdf": "docs/technical/t4/sheets/T4-010.pdf",
+      "scale": "1:1000",
+      "modelLength": "50 m",
+      "nominalPaperMm": 50,
+      "measuredPaperMm": 50.048,
+      "errorMm": 0.048,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "T4-011",
+      "pdf": "docs/technical/t4/sheets/T4-011.pdf",
+      "bar": 1,
+      "scale": "1:100",
+      "modelLength": "5 m",
+      "nominalPaperMm": 50,
+      "measuredPaperMm": 50.048,
+      "errorMm": 0.048,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "T4-011",
+      "pdf": "docs/technical/t4/sheets/T4-011.pdf",
+      "bar": 2,
+      "scale": "1:50",
+      "modelLength": "1 m",
+      "nominalPaperMm": 20,
+      "measuredPaperMm": 20.063,
+      "errorMm": 0.063,
+      "resolutionMm": 0.085,
+      "ok": true
+    }
+  ]
+}

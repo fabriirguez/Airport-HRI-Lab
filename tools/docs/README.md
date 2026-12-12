@@ -21,7 +21,11 @@ Scripts of the documentation branch (`docs/presentacion-ingenieria`). They **rea
 | `robot/export-glb.ts`, `robot/browser.ts`, `web/` | Geometry GLB in Node; per-state GLB, textures, WebGL renders and app capture in Chrome (Playwright) |
 | `robot/blender.ts`, `blender/build_robot_blend.py` | Blender 5.3.1 (external): .blend, bounding boxes, silhouettes, Cycles renders |
 | `diagrams/render-mermaid.ts` | Mermaid → SVG with the docs page (mermaid is a tools/docs devDependency) |
-| `validation/glb.ts`, `validation/robot-compare.ts`, `validation/robot-pdf-scale.ts`, `validation/determinism.ts` | glTF validation, simulator/drawing/Blender correspondence, printed scale, byte-identical regeneration |
+| `t4/browser.ts`, `web/terminal.html`, `web/terminal.tsx`, `web/vite.config.ts` | C: mounts the real `<Terminal>` in Chrome; inventories, geometry/textured GLBs, passenger avatar, WebGL renders, plan silhouettes, app captures |
+| `t4/scene.ts`, `t4/data.ts`, `t4/common.ts`, `t4/sheets.ts`, `t4/docs-md.ts` | C: GLB → world meshes; destinations, grids and A* routes with the simulator's code, T-12 own measurements in metres; sheets T4-001…011; generated Markdown |
+| `t4/blender.ts`, `blender/build_t4_blend.py`, `t4/release.ts` | C: Blender (.blend, boxes, silhouettes, Cycles); heavy models recorded and published as private release assets |
+| `lib/raster.ts` | PNG masks via `sips` (temporary BMPs removed), IoU |
+| `validation/glb.ts`, `validation/robot-compare.ts`, `validation/t4-compare.ts`, `validation/robot-pdf-scale.ts`, `validation/determinism.ts`, `validation/manifest-check.ts` | glTF validation, simulator/drawing/Blender correspondence (robot, T4), printed scale of every scale bar, byte-identical regeneration, manifest hashes |
 
 Isolated dependencies: `tools/docs/package.json` (`npm install` inside `tools/docs`). Scratch and historical sources go to
 `tools/docs/.cache/` (ignored).

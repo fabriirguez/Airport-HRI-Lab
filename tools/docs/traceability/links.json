@@ -368,5 +368,871 @@
       "docs/technical/robot/textures/index.json"
     ],
     "limitation": "Rasterizadas con fuentes del sistema: reproducibilidad visual."
+  },
+  "T4.BAND-1": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.BAND-2": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.BAND-3": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.BAND-4": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.BAND-5": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.PY-1": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-003.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Los brazos salen del sector (T4-OBS-1)"
+  },
+  "T4.PY-2": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-003.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.PY-3": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-003.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.PY-4": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-003.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.PY-5": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-003.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Los brazos salen del sector (T4-OBS-1)"
+  },
+  "T4.CK-A": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-009.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ],
+    "limitation": "Solo en A/B: en facturación el marcador se sustituye por la señalización de bloque"
+  },
+  "T4.CK-B": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-009.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ],
+    "limitation": "Solo en A/B: en facturación el marcador se sustituye por la señalización de bloque"
+  },
+  "T4.CK-C": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ],
+    "limitation": "Solo en A/B: en facturación el marcador se sustituye por la señalización de bloque; CK-C existe pero no es destino seleccionable (M-14)"
+  },
+  "T4.SECTOR": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-001.pdf",
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "El suelo cubre el rectángulo 144 × 80 m, no solo el polígono del sector"
+  },
+  "T4.S-1": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "Altura constante por paño (T4-OBS-2)"
+  },
+  "T4.S-2": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "Altura constante por paño (T4-OBS-2)"
+  },
+  "T4.S-3": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "Altura constante por paño (T4-OBS-2)"
+  },
+  "T4.S-4": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "Altura constante por paño (T4-OBS-2)"
+  },
+  "T4.S-5": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "Altura constante por paño (T4-OBS-2)"
+  },
+  "T4.I1": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.I2": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf",
+      "docs/technical/t4/sheets/T4-011.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.I3": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.I4": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.POI-INFO-1": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json"
+    ]
+  },
+  "T4.POI-SECURITY-1": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-ab.inventory.json",
+      "docs/technical/t4/data/t12-schematic.json"
+    ],
+    "limitation": "Solo un rótulo colgado de referencia; el control está fuera del sector"
+  },
+  "T4.START-1": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-009.pdf"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/navigation.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ],
+    "limitation": "Punto de inicio sin malla"
+  },
+  "T4.WZ-CK-A": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-009.pdf",
+      "docs/technical/t4/sheets/T4-011.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ]
+  },
+  "T4.WZ-CK-B": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-009.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ]
+  },
+  "T4.WZ-CK-C": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ]
+  },
+  "T4.W-EAST": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Tabique de corte del sector modelado, no un muro real"
+  },
+  "T4.W-NORTH": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.W-WEST": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Tabique de corte del sector modelado, no un muro real"
+  },
+  "CK.desks.R2-west": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+  },
+  "CK.desks.R2-east": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+  },
+  "CK.desks.R3-west": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-011.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+  },
+  "CK.desks.R3-east": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+  },
+  "CK.desks.R4-west": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+  },
+  "CK.desks.R4-east": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+  },
+  "CK.desks.R5-west": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+  },
+  "CK.desks.R5-east": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Numeración ficticia; textura de la tira de números solo en el GLB texturizado (release)"
+  },
+  "CK.block.CK-A": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-007.pdf",
+      "docs/technical/t4/sheets/T4-011.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "El rótulo se ve en blanco (T4-OBS-3)"
+  },
+  "CK.block.CK-B": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-009.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "El rótulo se ve en blanco (T4-OBS-3)"
+  },
+  "CK.board": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Contenido del panel solo en el GLB texturizado (release) y en la captura de la aplicación"
+  },
+  "CK.kiosks": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-008.pdf",
+      "docs/technical/t4/sheets/T4-009.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ]
+  },
+  "T4.scene.floor": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json"
+    ],
+    "limitation": "Textura de losas solo en el GLB texturizado (release)"
+  },
+  "T4.scene.roof": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-003.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Superficie procedural que solo varía con x (D-029)"
+  },
+  "T4.scene.skylights": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-003.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/DIMENSIONS.md",
+      "docs/technical/t4/data/scene-ab.inventory.json"
+    ]
+  },
+  "T4.scene.ribs": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-003.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/DIMENSIONS.md",
+      "docs/technical/t4/data/scene-ab.inventory.json"
+    ]
+  },
+  "T4.scene.lightStrips": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-003.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/DIMENSIONS.md",
+      "docs/technical/t4/data/scene-ab.inventory.json"
+    ]
+  },
+  "T4.scene.column": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-003.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/DIMENSIONS.md",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ]
+  },
+  "T4.scene.island": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf",
+      "docs/technical/t4/sheets/T4-011.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.scene.counterMarker": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json"
+    ]
+  },
+  "T4.scene.waitZoneMark": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-011.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json"
+    ]
+  },
+  "T4.scene.band": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.scene.glass": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-005.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "Translúcido en el simulador; se dibuja como superficie (T4-OBS-2)"
+  },
+  "T4.scene.wall": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json"
+    ]
+  },
+  "T4.scene.poiInfo": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json"
+    ]
+  },
+  "T4.scene.securitySign": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-ab.inventory.json"
+    ]
+  },
+  "T4.scene.fallbackSign": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-005.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-ab.inventory.json"
+    ]
+  },
+  "T4.scene.lights": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-007.pdf"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-ab.inventory.json",
+      "docs/technical/t4/README.md"
+    ],
+    "limitation": "Las luces hemisférica y ambiental no existen en glTF; en Cycles se usan soles con la misma dirección"
+  },
+  "PAX.avatar": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-011.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/passenger_avatar.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "La cápsula empieza a 0,08 m del suelo (T4-OBS-4)"
   }
 }
