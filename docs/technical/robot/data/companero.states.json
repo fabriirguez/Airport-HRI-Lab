@@ -1,0 +1,582 @@
+{
+  "schema": "airport-hri-lab/robot-states@1",
+  "source": "src/scene/robot/concepts/conceptB.ts setState()",
+  "mapping": "src/apps/shared/robotLook.ts robotLookFor()",
+  "states": [
+    {
+      "id": "idle",
+      "state": "idle",
+      "label": "En espera (pantalla con «Pedir ayuda»)",
+      "args": {
+        "destination": "A",
+        "choices": null,
+        "detail": null
+      },
+      "band": {
+        "color": "#ffe0d6",
+        "emissive": "#ffe0d6",
+        "intensity": 0.25
+      },
+      "helpGrip": {
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 1.2
+      },
+      "arrivalArc": {
+        "visible": false,
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.9
+      },
+      "flag": {
+        "visible": false,
+        "letter": null,
+        "emissive": "#ff6a4d"
+      },
+      "helpLabel": "Pedir ayuda",
+      "frontScreen": {
+        "title": "Hola. ¿Te acompaño?",
+        "big": null,
+        "sub": null,
+        "buttons": [
+          "Pedir ayuda"
+        ],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#ff6a4d",
+          "button": "#c23f25"
+        }
+      },
+      "rearScreen": {
+        "title": "Asistente de guía",
+        "big": null,
+        "sub": "Airport HRI Lab",
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#ff6a4d",
+          "button": "#c23f25"
+        }
+      }
+    },
+    {
+      "id": "idle-oral",
+      "state": "idle",
+      "label": "En espera · C09 petición oral",
+      "args": {
+        "destination": "A",
+        "choices": null,
+        "detail": {
+          "oral": true
+        }
+      },
+      "band": {
+        "color": "#ffe0d6",
+        "emissive": "#ffe0d6",
+        "intensity": 0.25
+      },
+      "helpGrip": {
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 1.2
+      },
+      "arrivalArc": {
+        "visible": false,
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.9
+      },
+      "flag": {
+        "visible": false,
+        "letter": null,
+        "emissive": "#ff6a4d"
+      },
+      "helpLabel": "Pide ayuda hablando",
+      "frontScreen": {
+        "title": "Hola. ¿Te acompaño?",
+        "big": null,
+        "sub": null,
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#ff6a4d",
+          "button": "#c23f25"
+        }
+      },
+      "rearScreen": {
+        "title": "Asistente de guía",
+        "big": null,
+        "sub": "Airport HRI Lab",
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#ff6a4d",
+          "button": "#c23f25"
+        }
+      }
+    },
+    {
+      "id": "help",
+      "state": "help",
+      "label": "Pedir ayuda · elegir destino",
+      "args": {
+        "destination": "A",
+        "choices": [
+          "Mostrador A",
+          "Mostrador B"
+        ],
+        "detail": null
+      },
+      "band": {
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.9
+      },
+      "helpGrip": {
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 1.2
+      },
+      "arrivalArc": {
+        "visible": false,
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.9
+      },
+      "flag": {
+        "visible": false,
+        "letter": null,
+        "emissive": "#ff6a4d"
+      },
+      "helpLabel": "Pedir ayuda",
+      "frontScreen": {
+        "title": "¿A qué mostrador vas?",
+        "big": null,
+        "sub": null,
+        "buttons": [
+          "Mostrador A",
+          "Mostrador B"
+        ],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#ff6a4d",
+          "button": "#c23f25"
+        }
+      },
+      "rearScreen": {
+        "title": "Atendiendo",
+        "big": null,
+        "sub": "Un momento",
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#ff6a4d",
+          "button": "#c23f25"
+        }
+      }
+    },
+    {
+      "id": "help-confirm",
+      "state": "help",
+      "label": "Pedir ayuda · confirmar destino",
+      "args": {
+        "destination": "A",
+        "choices": [
+          "Mostrador A",
+          "Mostrador B"
+        ],
+        "detail": {
+          "confirming": "A"
+        }
+      },
+      "band": {
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.9
+      },
+      "helpGrip": {
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 1.2
+      },
+      "arrivalArc": {
+        "visible": false,
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.9
+      },
+      "flag": {
+        "visible": false,
+        "letter": null,
+        "emissive": "#ff6a4d"
+      },
+      "helpLabel": "Pedir ayuda",
+      "frontScreen": {
+        "title": "¿Te acompaño a este mostrador?",
+        "big": "A",
+        "sub": "Mostrador A · pulsa «Guíame»",
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#ff6a4d",
+          "button": "#c23f25"
+        }
+      },
+      "rearScreen": {
+        "title": "Atendiendo",
+        "big": null,
+        "sub": "Un momento",
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#ff6a4d",
+          "button": "#c23f25"
+        }
+      }
+    },
+    {
+      "id": "guiding",
+      "state": "guiding",
+      "label": "guiding",
+      "args": {
+        "destination": "A",
+        "choices": null,
+        "detail": null
+      },
+      "band": {
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 1.2
+      },
+      "helpGrip": {
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.15
+      },
+      "arrivalArc": {
+        "visible": false,
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.9
+      },
+      "flag": {
+        "visible": true,
+        "letter": "A",
+        "emissive": "#ff6a4d"
+      },
+      "helpLabel": "Pedir ayuda",
+      "frontScreen": {
+        "title": "Vamos al Mostrador A",
+        "big": null,
+        "sub": "Pulsa «Detener» en la pantalla",
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#ff6a4d",
+          "button": "#c23f25"
+        }
+      },
+      "rearScreen": {
+        "title": "Sígueme",
+        "big": "A",
+        "sub": "Mostrador A",
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#ff6a4d",
+          "button": "#c23f25"
+        }
+      }
+    },
+    {
+      "id": "paused",
+      "state": "paused",
+      "label": "paused",
+      "args": {
+        "destination": "A",
+        "choices": null,
+        "detail": null
+      },
+      "band": {
+        "color": "#f2b134",
+        "emissive": "#f2b134",
+        "intensity": 1.2
+      },
+      "helpGrip": {
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.15
+      },
+      "arrivalArc": {
+        "visible": false,
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.9
+      },
+      "flag": {
+        "visible": true,
+        "letter": "A",
+        "emissive": "#ff6a4d"
+      },
+      "helpLabel": "Pedir ayuda",
+      "frontScreen": {
+        "title": "Me he detenido",
+        "big": null,
+        "sub": "Pulsa «Reanudar» para seguir",
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#f2b134",
+          "button": "#c23f25"
+        }
+      },
+      "rearScreen": {
+        "title": "Parado",
+        "big": "A",
+        "sub": "Mostrador A",
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#f2b134",
+          "button": "#c23f25"
+        }
+      }
+    },
+    {
+      "id": "follow_wait",
+      "state": "follow_wait",
+      "label": "follow_wait",
+      "args": {
+        "destination": "A",
+        "choices": null,
+        "detail": null
+      },
+      "band": {
+        "color": "#f2b134",
+        "emissive": "#f2b134",
+        "intensity": 1.2
+      },
+      "helpGrip": {
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.15
+      },
+      "arrivalArc": {
+        "visible": false,
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.9
+      },
+      "flag": {
+        "visible": true,
+        "letter": "A",
+        "emissive": "#ff6a4d"
+      },
+      "helpLabel": "Pedir ayuda",
+      "frontScreen": {
+        "title": "Te espero aquí",
+        "big": "A",
+        "sub": "Acércate para continuar",
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#f2b134",
+          "button": "#c23f25"
+        }
+      },
+      "rearScreen": {
+        "title": "Te espero aquí",
+        "big": "A",
+        "sub": "Mostrador A",
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#f2b134",
+          "button": "#c23f25"
+        }
+      }
+    },
+    {
+      "id": "blocked",
+      "state": "blocked",
+      "label": "blocked",
+      "args": {
+        "destination": "A",
+        "choices": null,
+        "detail": null
+      },
+      "band": {
+        "color": "#f2b134",
+        "emissive": "#f2b134",
+        "intensity": 1.2
+      },
+      "helpGrip": {
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.15
+      },
+      "arrivalArc": {
+        "visible": false,
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.9
+      },
+      "flag": {
+        "visible": true,
+        "letter": "A",
+        "emissive": "#ff6a4d"
+      },
+      "helpLabel": "Pedir ayuda",
+      "frontScreen": {
+        "title": "Hay alguien delante",
+        "big": null,
+        "sub": "Me detengo hasta que quede libre",
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#f2b134",
+          "button": "#c23f25"
+        }
+      },
+      "rearScreen": {
+        "title": "Parado",
+        "big": "A",
+        "sub": "Mostrador A",
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#f2b134",
+          "button": "#c23f25"
+        }
+      }
+    },
+    {
+      "id": "waiting",
+      "state": "waiting",
+      "label": "waiting",
+      "args": {
+        "destination": "A",
+        "choices": null,
+        "detail": null
+      },
+      "band": {
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 1.2
+      },
+      "helpGrip": {
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.15
+      },
+      "arrivalArc": {
+        "visible": true,
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.9
+      },
+      "flag": {
+        "visible": true,
+        "letter": "A",
+        "emissive": "#ff6a4d"
+      },
+      "helpLabel": "Pedir ayuda",
+      "frontScreen": {
+        "title": "Mostrador A · Te espero aquí",
+        "big": "A",
+        "sub": null,
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#ff6a4d",
+          "button": "#c23f25"
+        }
+      },
+      "rearScreen": {
+        "title": "Mostrador A · Te espero aquí",
+        "big": "A",
+        "sub": null,
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#ff6a4d",
+          "button": "#c23f25"
+        }
+      }
+    },
+    {
+      "id": "arrived",
+      "state": "arrived",
+      "label": "arrived",
+      "args": {
+        "destination": "A",
+        "choices": null,
+        "detail": null
+      },
+      "band": {
+        "color": "#3bb273",
+        "emissive": "#3bb273",
+        "intensity": 1.2
+      },
+      "helpGrip": {
+        "color": "#ff6a4d",
+        "emissive": "#ff6a4d",
+        "intensity": 0.15
+      },
+      "arrivalArc": {
+        "visible": true,
+        "color": "#3bb273",
+        "emissive": "#3bb273",
+        "intensity": 0.9
+      },
+      "flag": {
+        "visible": true,
+        "letter": "✓",
+        "emissive": "#3bb273"
+      },
+      "helpLabel": "Pedir ayuda",
+      "frontScreen": {
+        "title": "Has llegado ✓",
+        "big": null,
+        "sub": "Mostrador A",
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#3bb273",
+          "button": "#c23f25"
+        }
+      },
+      "rearScreen": {
+        "title": "Has llegado ✓",
+        "big": null,
+        "sub": "Mostrador A",
+        "buttons": [],
+        "colours": {
+          "bg": "#1d1f24",
+          "fg": "#ffffff",
+          "accent": "#3bb273",
+          "button": "#c23f25"
+        }
+      }
+    }
+  ]
+}
