@@ -16,6 +16,8 @@ const COMMANDS: string[][] = [
   ...(withBrowser ? [['tools/docs/t4/browser.ts']] : []), ['tools/docs/t4/data.ts'], ['tools/docs/t4/sheets.ts'], ['tools/docs/t4/docs-md.ts'],
   ...(withBlender ? [['tools/docs/robot/blender.ts', '--samples', '128'], ['tools/docs/t4/blender.ts', '--samples', '64']] : []),
   ['tools/docs/traceability/build-coverage.ts'],
+  // D · architecture verification (runs the real mission with a fixed seed) and its negative regression
+  ['tools/docs/diagrams/verify-architecture.ts'], ['tools/docs/validation/tests/architecture-diagrams.regression.ts'], ['tools/docs/validation/references.ts'],
 ];
 const executedScripts = new Set(COMMANDS.map((c) => c[0]!));
 const scriptOf = (command: string) => command.split(' ').find((t) => t.endsWith('.ts')) ?? '';

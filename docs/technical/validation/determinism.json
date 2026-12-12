@@ -13,10 +13,13 @@
     "node --no-warnings tools/docs/t4/data.ts",
     "node --no-warnings tools/docs/t4/sheets.ts",
     "node --no-warnings tools/docs/t4/docs-md.ts",
-    "node --no-warnings tools/docs/traceability/build-coverage.ts"
+    "node --no-warnings tools/docs/traceability/build-coverage.ts",
+    "node --no-warnings tools/docs/diagrams/verify-architecture.ts",
+    "node --no-warnings tools/docs/validation/tests/architecture-diagrams.regression.ts",
+    "node --no-warnings tools/docs/validation/references.ts"
   ],
-  "regenerated": 40,
-  "identical": 40,
+  "regenerated": 43,
+  "identical": 43,
   "notRegenerated": [
     {
       "path": "docs/technical/models/t4/passenger_avatar.glb",
@@ -380,8 +383,8 @@
       "path": "docs/technical/validation/COVERAGE.md",
       "generator": "tools/docs/traceability/build-coverage.ts",
       "regenerated": true,
-      "before": "b9ce9b6b15395ae1",
-      "after": "b9ce9b6b15395ae1",
+      "before": "91301a1e2e7e469d",
+      "after": "91301a1e2e7e469d",
       "identical": true
     },
     {
@@ -393,27 +396,43 @@
       "identical": true
     },
     {
+      "path": "docs/technical/validation/architecture-regression.json",
+      "generator": "tools/docs/validation/tests/architecture-diagrams.regression.ts",
+      "regenerated": true,
+      "before": "535dd273d748850e",
+      "after": "535dd273d748850e",
+      "identical": true
+    },
+    {
+      "path": "docs/technical/validation/architecture-verification.json",
+      "generator": "tools/docs/diagrams/verify-architecture.ts",
+      "regenerated": true,
+      "before": "1aaad152213807da",
+      "after": "1aaad152213807da",
+      "identical": true
+    },
+    {
       "path": "docs/technical/validation/audit-verification.json",
       "generator": "tools/docs/audit/verify-audit.ts",
       "regenerated": true,
-      "before": "215a0896c8332f74",
-      "after": "215a0896c8332f74",
+      "before": "2f60dd2a9b35c5d3",
+      "after": "2f60dd2a9b35c5d3",
       "identical": true
     },
     {
       "path": "docs/technical/validation/coverage.csv",
       "generator": "tools/docs/traceability/build-coverage.ts",
       "regenerated": true,
-      "before": "88342dffaf44488a",
-      "after": "88342dffaf44488a",
+      "before": "11797d1249def9eb",
+      "after": "11797d1249def9eb",
       "identical": true
     },
     {
       "path": "docs/technical/validation/coverage.json",
       "generator": "tools/docs/traceability/build-coverage.ts",
       "regenerated": true,
-      "before": "a65134e8a7b2bc38",
-      "after": "a65134e8a7b2bc38",
+      "before": "23189a51d57bdd2d",
+      "after": "23189a51d57bdd2d",
       "identical": true
     },
     {
@@ -433,6 +452,14 @@
       "identical": true
     },
     {
+      "path": "docs/technical/validation/references.json",
+      "generator": "tools/docs/validation/references.ts",
+      "regenerated": true,
+      "before": "307e3182c3805d29",
+      "after": "307e3182c3805d29",
+      "identical": true
+    },
+    {
       "path": "docs/technical/validation/robot/blender_bboxes.json",
       "generator": "tools/docs/robot/blender.ts",
       "regenerated": false,
@@ -444,8 +471,8 @@
       "path": "docs/technical/validation/t4/blender_bboxes.json",
       "generator": "tools/docs/t4/blender.ts",
       "regenerated": false,
-      "before": "002762984fd913fb",
-      "after": "002762984fd913fb",
+      "before": "33ae895e8008393c",
+      "after": "33ae895e8008393c",
       "identical": true
     }
   ]

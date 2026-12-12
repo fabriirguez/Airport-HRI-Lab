@@ -41,7 +41,8 @@ const REUSE: Array<[string, string, string]> = [
 ];
 for (const [src, out, what] of REUSE) {
   const p = `${MEDIA}/${src}`; if (!existsSync(p)) { console.error(`Falta ${p}`); process.exit(2); }
-  record(toJpeg(p, `${OUT}/${out}`), { format: 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/apps/captures.ts', variant: `reutilizada · ${what}`, sources: [{ path: `medios-7976663-facturacion/capturas/${src} (paquete de entrega, fuera del repositorio)`, sha256: sha256File(p) }, 'tools/docs/apps/captures.ts'], params: { origin: 'paquete de medios del 2026-12-11, compilación 7976663 con árbol limpio', width: 1280 } });
+  // the media-pack file is outside the repository: its SHA-256 goes in params (sources are repository paths checked by manifest-check)
+  record(toJpeg(p, `${OUT}/${out}`), { format: 'jpeg', reproducibility: 'visual', command: 'node --no-warnings tools/docs/apps/captures.ts', variant: `reutilizada · ${what}`, sources: ['tools/docs/apps/captures.ts'], params: { origin: 'paquete de medios del 2026-12-11, compilación 7976663 con árbol limpio', width: 1280, externalSource: { path: `medios-7976663-facturacion/capturas/${src} (paquete de entrega, fuera del repositorio)`, sha256: sha256File(p) } } });
   console.log('reutilizada', out);
 }
 

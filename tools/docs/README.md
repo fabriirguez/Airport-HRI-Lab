@@ -26,6 +26,11 @@ Scripts of the documentation branch (`docs/presentacion-ingenieria`). They **rea
 | `t4/blender.ts`, `blender/build_t4_blend.py`, `t4/release.ts` | C: Blender (.blend, boxes, silhouettes, Cycles); heavy models recorded and published as private release assets |
 | `lib/raster.ts` | PNG masks via `sips` (temporary BMPs removed), IoU |
 | `validation/glb.ts`, `validation/robot-compare.ts`, `validation/t4-compare.ts`, `validation/robot-pdf-scale.ts`, `validation/determinism.ts`, `validation/manifest-check.ts` | glTF validation, simulator/drawing/Blender correspondence (robot, T4), printed scale of every scale bar, byte-identical regeneration, manifest hashes |
+| `lib/markdown.ts`, `validation/references.ts` | D: GitHub heading slugs, link / anchor / `#Lnn` checks of every Markdown file |
+| `validation/tests/t4-integrity.regression.ts` | D: duplicate identifiers and missing glass, panes, belt rows, posts, kiosks and merged meshes must be detected (structured `ok: false`, exit 1) |
+| `apps/captures.ts` | D: interface captures of the final build (reused media-pack images + new Playwright captures of the 7976663 dist) |
+| `diagrams/explore-mission.ts`, `diagrams/verify-architecture.ts`, `diagrams/embed-architecture.ts`, `validation/tests/architecture-diagrams.regression.ts` | D: runs the real MissionSim (seeded, panel buttons / API) to observe every transition; verifies the ARQ diagrams and ARCHITECTURE.md against the code; embeds the diagrams; negative regression |
+| `audit/floorplan-previews.ts` | D: committed PNG previews of `docs/floorplans/` compared with their SVG rasterised in Chrome |
 
 Isolated dependencies: `tools/docs/package.json` (`npm install` inside `tools/docs`). Scratch and historical sources go to
 `tools/docs/.cache/` (ignored).

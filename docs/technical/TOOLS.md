@@ -79,4 +79,19 @@ Fase B (robot): ver [robot/README.md](robot/README.md#regenerar). Blender en mod
 
 Fase C (terminal): ver [t4/README.md](t4/README.md#cómo-se-regenera). La página documental `tools/docs/web/terminal.html` monta el componente real `<Terminal>` en el servidor de Vite de `tools/docs/web/vite.config.ts` (puerto 5199, con React); la aplicación se construye sin cambios en `tools/docs/.cache/app-dist` para las capturas. Validación: `node --no-warnings tools/docs/validation/t4-compare.ts` y `node --no-warnings tools/docs/validation/robot-pdf-scale.ts --sheets <svg,…> --out <json>`. Determinismo completo: `node --no-warnings tools/docs/validation/determinism.ts --with-blender --with-browser`.
 
-Los comandos de las fases D a F se añadirán a este documento y a `tools/docs/README.md` cuando existan. La orden única `npm run docs:build` llega en la fase F. Los pasos de Blender se documentan aparte porque necesitan la aplicación instalada.
+Fase D:
+
+```bash
+node --no-warnings tools/docs/validation/t4-compare.ts                              # identificadores únicos, ausencias y correspondencia
+node --no-warnings tools/docs/validation/tests/t4-integrity.regression.ts            # 10 alteraciones del GLB y de Blender detectadas
+node --no-warnings tools/docs/t4/blender.ts --bboxes-only                            # solo cajas y objetos de Blender (no toca la release)
+node --no-warnings tools/docs/apps/captures.ts                                       # capturas de las interfaces (dist de 7976663, Chrome)
+node --no-warnings tools/docs/diagrams/embed-architecture.ts                         # ARQ-*.mmd → docs/ARCHITECTURE.md
+node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-*.mmd
+node --no-warnings tools/docs/diagrams/verify-architecture.ts                        # diagramas y ARCHITECTURE.md contra el código
+node --no-warnings tools/docs/validation/tests/architecture-diagrams.regression.ts   # 16 errores introducidos: todos detectados
+node --no-warnings tools/docs/audit/floorplan-previews.ts                            # PNG de docs/floorplans frente a su SVG
+node --no-warnings tools/docs/validation/references.ts                               # enlaces, anclas y líneas #Lnn de todo el Markdown
+```
+
+Los comandos de las fases E y F se añadirán a este documento y a `tools/docs/README.md` cuando existan. La orden única `npm run docs:build` llega en la fase F. Los pasos de Blender se documentan aparte porque necesitan la aplicación instalada.
