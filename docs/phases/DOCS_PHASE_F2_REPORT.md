@@ -77,7 +77,9 @@ At `bfbf928` it found exactly the problems of the audit, in ROB-005 and T4-011, 
 - **F-E02.** A code fence is only a fence that opens a line, and its lines are kept. A code span of any length keeps its text.
 - **F-E03.** Consecutive quote lines form one paragraph.
 - **F-E04.** `lib/before.ts` also recognizes an uncaught exception without a stack trace (`throw "boom"`). The reader of the old README checker requires the exit code to agree with its report.
-- **Regression.** `final-validation.regression.ts` adds 9 cases. The rules of `bfbf928` failed on them: they threw an exception, let the defect through, or rejected a valid text.
+- **Regression.** `final-validation.regression.ts` adds 7 cases, 54 in total.
+  - **Five F-E cases**, each also run with the `claims.ts` of `bfbf928`. That version threw an exception on the unresolved alias, let the inline span and the fenced block through, and rejected the wrapped approved statement. The wrapped misreading is a control that both versions detect.
+  - **Two self-tests of the harness:** a fresh passing report followed by `throw "boom"`, and a passing report with exit code 1. Both are classified as «error».
 
 ### 3.3 Documentation
 
@@ -235,7 +237,8 @@ Working tree against `bfbf928`, with an estimate of the compressed blobs that Gi
 | Commit | Content |
 |---|---|
 | `f8deb33` | `docs(F.2): consolidated audit corrections` — generators, regenerated sheets, tools, evidence, decisions and documents |
-| this commit | `docs(F.2): report and consolidated matrix` — this report and `DOCS_PHASE_F2_FINDINGS.md` |
+| `3026d88` | `docs(F.2): report and consolidated matrix` — this report and `DOCS_PHASE_F2_FINDINGS.md` |
+| this commit | `docs(F.2): correct the count of new regression cases` — §3.2 said 9 new cases; there are 7, and the `bfbf928` rules fail on 4 of them |
 
 - Each commit leaves the manifest consistent: `manifest-check.ts` reported 0 discrepancies on `f8deb33`.
 - The report and the matrix are not inputs or outputs of the manifest.
