@@ -1,5 +1,5 @@
 {
-  "note": "E3 · negative regression of the hardened checks (originals inventory, every author of CITATION.cff, reading of the draw-call maximum). «before» is the tool of bad4ddf run for real on the same alteration in a copy of that tree; «passes» there means the defect was not caught then.",
+  "note": "E3/E4 · negative regression of the hardened checks: originals inventory, every author of CITATION.cff (read as YAML, then as CFF), the approved statements about the draw-call maximum, and the harness that runs earlier tools. «before» is the earlier tool on the same alteration: for E3 cases the tools of bad4ddf, run for real in a copy of that tree through runOld() (fresh report required; exit code and exceptions recorded); for E4 cases claims.ts of aaf1898. Results: «detected» = the defect was rejected by the checks; «passes» = accepted; «error» = the tool failed (exception, no fresh report), never counted as a pass.",
   "cases": [
     {
       "finding": "E3-1",
@@ -33,6 +33,8 @@
         "result": "passes",
         "detail": {
           "exit": 0,
+          "exception": false,
+          "freshReport": true,
           "passed": true,
           "originals": 73,
           "identical": 73
@@ -55,6 +57,8 @@
         "result": "detected",
         "detail": {
           "exit": 1,
+          "exception": false,
+          "freshReport": true,
           "passed": false,
           "originals": 74,
           "identical": 73
@@ -77,6 +81,8 @@
         "result": "detected",
         "detail": {
           "exit": 1,
+          "exception": false,
+          "freshReport": true,
           "passed": false,
           "originals": 75,
           "identical": 74
@@ -99,6 +105,8 @@
         "result": "passes",
         "detail": {
           "exit": 0,
+          "exception": false,
+          "freshReport": true,
           "passed": true,
           "originals": 74,
           "identical": 74
@@ -172,21 +180,26 @@
       "detail": [
         "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
         "no «**Authors:**» line in the citation section",
-        "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Authors:** line",
-        "author «Second Author» (Test affiliation) is not on the **Authors:** line",
+        "author «Fabricio Andree Rodriguez Laura» is not on the **Authors:** line",
+        "author «Second Author» is not on the **Authors:** line",
         "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
         "no «**Autores:**» line in the citation section",
-        "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Autores:** line",
-        "author «Second Author» (Test affiliation) is not on the **Autores:** line"
+        "author «Fabricio Andree Rodriguez Laura» is not on the **Autores:** line",
+        "author «Second Author» is not on the **Autores:** line"
       ],
       "before": {
         "tool": "check-readme.ts at bad4ddf (C-1)",
         "expected": "passes",
         "result": "passes",
-        "detail": [
-          "C-1 ok · README.md: the APA citation is built from CITATION.cff (auth",
-          "C-1 ok · README.es.md: the APA citation is built from CITATION.cff (a"
-        ]
+        "detail": {
+          "exit": 0,
+          "exception": false,
+          "freshReport": true,
+          "checks": [
+            "C-1 ok · README.md: the APA citation is built from CITATION.cff (auth",
+            "C-1 ok · README.es.md: the APA citation is built from CITATION.cff (a"
+          ]
+        }
       },
       "ok": true
     },
@@ -236,18 +249,23 @@
       "expected": "detected",
       "result": "detected",
       "detail": [
-        "reads 49 as a peak over the run («peak over the whole»): «The peak over the whole rehearsal was 49 draw calls in the last frame of each run.»"
+        "not an approved statement about the draw calls: «The peak over the whole rehearsal was 49 draw calls in the last frame of each run.»"
       ],
       "before": {
         "tool": "check-readme.ts at bad4ddf (F-2, F-5)",
         "expected": "passes",
         "result": "passes",
-        "detail": [
-          "F-2 ok · README.md: the figures with a label are the values of facts.",
-          "F-2 ok · README.es.md: the figures with a label are the values of fac",
-          "F-5 ok · README.md: none of the claims corrected in E2 comes back",
-          "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
-        ]
+        "detail": {
+          "exit": 0,
+          "exception": false,
+          "freshReport": true,
+          "checks": [
+            "F-2 ok · README.md: the figures with a label are the values of facts.",
+            "F-2 ok · README.es.md: the figures with a label are the values of fac",
+            "F-5 ok · README.md: none of the claims corrected in E2 comes back",
+            "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
+          ]
+        }
       },
       "ok": true
     },
@@ -258,19 +276,23 @@
       "expected": "detected",
       "result": "detected",
       "detail": [
-        "«49 draw calls» without «in the last frame of each run»: «49 draw calls was the maximum over the two minutes. - **Documentation coverage: 94/94 visible elemen»",
-        "reads 49 as a peak over the run («maximum over the two minutes»): «49 draw calls was the maximum over the two minutes.»"
+        "not an approved statement about the draw calls: «49 draw calls was the maximum over the two minutes.»"
       ],
       "before": {
         "tool": "check-readme.ts at bad4ddf (F-2, F-5)",
         "expected": "passes",
         "result": "passes",
-        "detail": [
-          "F-2 ok · README.md: the figures with a label are the values of facts.",
-          "F-2 ok · README.es.md: the figures with a label are the values of fac",
-          "F-5 ok · README.md: none of the claims corrected in E2 comes back",
-          "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
-        ]
+        "detail": {
+          "exit": 0,
+          "exception": false,
+          "freshReport": true,
+          "checks": [
+            "F-2 ok · README.md: the figures with a label are the values of facts.",
+            "F-2 ok · README.es.md: the figures with a label are the values of fac",
+            "F-5 ok · README.md: none of the claims corrected in E2 comes back",
+            "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
+          ]
+        }
       },
       "ok": true
     },
@@ -281,19 +303,23 @@
       "expected": "detected",
       "result": "detected",
       "detail": [
-        "«49 calls» without «in the last frame of each run»: «49 calls were drawn in every frame of the two minutes. - **Documentation coverage: 94/94 visible ele»",
-        "reads 49 as a peak over the run («most 49 calls were drawn in every frame»): «At most 49 calls were drawn in every frame of the two minutes.»"
+        "not an approved statement about the draw calls: «At most 49 calls were drawn in every frame of the two minutes.»"
       ],
       "before": {
         "tool": "check-readme.ts at bad4ddf (F-2, F-5)",
         "expected": "passes",
         "result": "passes",
-        "detail": [
-          "F-2 ok · README.md: the figures with a label are the values of facts.",
-          "F-2 ok · README.es.md: the figures with a label are the values of fac",
-          "F-5 ok · README.md: none of the claims corrected in E2 comes back",
-          "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
-        ]
+        "detail": {
+          "exit": 0,
+          "exception": false,
+          "freshReport": true,
+          "checks": [
+            "F-2 ok · README.md: the figures with a label are the values of facts.",
+            "F-2 ok · README.es.md: the figures with a label are the values of fac",
+            "F-5 ok · README.md: none of the claims corrected in E2 comes back",
+            "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
+          ]
+        }
       },
       "ok": true
     },
@@ -304,18 +330,24 @@
       "expected": "detected",
       "result": "detected",
       "detail": [
-        "«49 draw calls» without «in the last frame of each run»: «49 draw calls.** Two-minute rehearsals on a MacBook Air M2 at `4a850bf`, whose code equals the tag: »"
+        "not an approved statement about the draw calls: «Performance rehearsal: p95 17.6–17.7 ms; at most 49 draw calls.»",
+        "approved statement missing: «Performance rehearsal: p95 17.6–17.7 ms; at most 49 draw calls in the last frame of each run.»"
       ],
       "before": {
         "tool": "check-readme.ts at bad4ddf (F-2, F-5)",
         "expected": "detected",
         "result": "detected",
-        "detail": [
-          "F-2 FAIL · README.md: the figures with a label are the values of facts.",
-          "F-2 ok · README.es.md: the figures with a label are the values of fac",
-          "F-5 ok · README.md: none of the claims corrected in E2 comes back",
-          "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
-        ]
+        "detail": {
+          "exit": 1,
+          "exception": false,
+          "freshReport": true,
+          "checks": [
+            "F-2 FAIL · README.md: the figures with a label are the values of facts.",
+            "F-2 ok · README.es.md: the figures with a label are the values of fac",
+            "F-5 ok · README.md: none of the claims corrected in E2 comes back",
+            "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
+          ]
+        }
       },
       "ok": true
     },
@@ -326,18 +358,23 @@
       "expected": "detected",
       "result": "detected",
       "detail": [
-        "reads 49 as a peak over the run («pico de todo el ensayo»): «El pico de todo el ensayo fue de 49 llamadas de dibujo en el último fotograma de cada ensayo.»"
+        "not an approved statement about the draw calls: «El pico de todo el ensayo fue de 49 llamadas de dibujo en el último fotograma de cada ensayo.»"
       ],
       "before": {
         "tool": "check-readme.ts at bad4ddf (F-2, F-5)",
         "expected": "passes",
         "result": "passes",
-        "detail": [
-          "F-2 ok · README.md: the figures with a label are the values of facts.",
-          "F-2 ok · README.es.md: the figures with a label are the values of fac",
-          "F-5 ok · README.md: none of the claims corrected in E2 comes back",
-          "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
-        ]
+        "detail": {
+          "exit": 0,
+          "exception": false,
+          "freshReport": true,
+          "checks": [
+            "F-2 ok · README.md: the figures with a label are the values of facts.",
+            "F-2 ok · README.es.md: the figures with a label are the values of fac",
+            "F-5 ok · README.md: none of the claims corrected in E2 comes back",
+            "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
+          ]
+        }
       },
       "ok": true
     },
@@ -348,19 +385,569 @@
       "expected": "detected",
       "result": "detected",
       "detail": [
-        "«49 llamadas de dibujo» without «en el último fotograma de cada ensayo»: «49 llamadas de dibujo fue el máximo de los dos minutos. - **Cobertura documental: 94/94 elementos vi»",
-        "reads 49 as a peak over the run («máximo de los dos minutos»): «49 llamadas de dibujo fue el máximo de los dos minutos.»"
+        "not an approved statement about the draw calls: «49 llamadas de dibujo fue el máximo de los dos minutos.»"
       ],
       "before": {
         "tool": "check-readme.ts at bad4ddf (F-2, F-5)",
         "expected": "passes",
         "result": "passes",
-        "detail": [
-          "F-2 ok · README.md: the figures with a label are the values of facts.",
-          "F-2 ok · README.es.md: the figures with a label are the values of fac",
-          "F-5 ok · README.md: none of the claims corrected in E2 comes back",
-          "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
+        "detail": {
+          "exit": 0,
+          "exception": false,
+          "freshReport": true,
+          "checks": [
+            "F-2 ok · README.md: the figures with a label are the values of facts.",
+            "F-2 ok · README.es.md: the figures with a label are the values of fac",
+            "F-5 ok · README.md: none of the claims corrected in E2 comes back",
+            "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
+          ]
+        }
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-3",
+      "id": "harness-crash-over-stale-report",
+      "what": "check-readme.ts of bad4ddf throws (facts.json missing) while an old, passing readme-check.json is in place",
+      "expected": "error",
+      "result": "error",
+      "detail": {
+        "exit": 1,
+        "exception": true,
+        "freshReport": false,
+        "stderr": "oader (node:internal/modules/run_main:98:5) {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'open',\n  path: '/Users/fabriirguez/Projects/Airport-HRI-Lab-publish/tools/docs/.cache/before-bad4ddf/docs/assets/readme/facts.json'\n}\n\nNode.js v23.7.0\n",
+        "reason": "exception"
+      },
+      "before": {
+        "tool": "harness of aaf1898",
+        "expected": "passes",
+        "result": "passes"
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-3",
+      "id": "harness-no-report",
+      "what": "a run that exits 0 and writes no report",
+      "expected": "error",
+      "result": "error",
+      "detail": {
+        "exit": 0,
+        "exception": false,
+        "freshReport": false,
+        "reason": "no report written by this run"
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-control-en",
+      "what": "README.md against CITATION.cff as committed",
+      "expected": "passes",
+      "result": "passes",
+      "detail": [],
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-control-es",
+      "what": "README.es.md against CITATION.cff as committed",
+      "expected": "passes",
+      "result": "passes",
+      "detail": [],
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-flow-second-author",
+      "what": "a second author in YAML flow syntax; the READMEs cite one",
+      "expected": "detected",
+      "result": "detected",
+      "detail": {
+        "problems": [
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "no «**Authors:**» line in the citation section",
+          "author «Fabricio Andree Rodriguez Laura» is not on the **Authors:** line",
+          "author «Second Author» is not on the **Authors:** line",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "no «**Autores:**» line in the citation section",
+          "author «Fabricio Andree Rodriguez Laura» is not on the **Autores:** line",
+          "author «Second Author» is not on the **Autores:** line"
         ]
+      },
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-comment-then-author",
+      "what": "a column-zero comment, then a second author in block syntax; the READMEs cite one",
+      "expected": "detected",
+      "result": "detected",
+      "detail": {
+        "problems": [
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "no «**Authors:**» line in the citation section",
+          "author «Fabricio Andree Rodriguez Laura» is not on the **Authors:** line",
+          "author «Second Author» is not on the **Authors:** line",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "no «**Autores:**» line in the citation section",
+          "author «Fabricio Andree Rodriguez Laura» is not on the **Autores:** line",
+          "author «Second Author» is not on the **Autores:** line"
+        ]
+      },
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-entity-second-author",
+      "what": "a second author that is an entity («name»); the READMEs cite one",
+      "expected": "detected",
+      "result": "detected",
+      "detail": {
+        "problems": [
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Test Organization. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "no «**Authors:**» line in the citation section",
+          "author «Fabricio Andree Rodriguez Laura» is not on the **Authors:** line",
+          "author «Test Organization» is not on the **Authors:** line",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Test Organization. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "no «**Autores:**» line in the citation section",
+          "author «Fabricio Andree Rodriguez Laura» is not on the **Autores:** line",
+          "author «Test Organization» is not on the **Autores:** line"
+        ]
+      },
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "detected",
+        "result": "detected",
+        "detail": [
+          "CITATION.cff: authors missing or incomplete",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & ,  (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "no «**Authors:**» line in the citation section",
+          "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Authors:** line",
+          "author « » () is not on the **Authors:** line",
+          "CITATION.cff: authors missing or incomplete",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & ,  (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "no «**Autores:**» line in the citation section",
+          "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Autores:** line",
+          "author « » () is not on the **Autores:** line"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-single-quoted",
+      "what": "the author's names in single quotes (same author; positive control)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": {
+        "problems": []
+      },
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "detected",
+        "result": "detected",
+        "detail": [
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «'Rodriguez Laura', '. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "author «'Fabricio Andree' 'Rodriguez Laura'» (UCJC · Ingeniería en Robótica e IA) is not on the **Author:** line",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «'Rodriguez Laura', '. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "author «'Fabricio Andree' 'Rodriguez Laura'» (UCJC · Ingeniería en Robótica e IA) is not on the **Autor:** line"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-double-quoted",
+      "what": "the author's names in double quotes (same author; positive control)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": {
+        "problems": []
+      },
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-flow-two-consistent",
+      "what": "two authors, the second in flow syntax with an affiliation, and READMEs that cite both in order (positive control)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": {
+        "problems": []
+      },
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "detected",
+        "result": "detected",
+        "detail": [
+          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "no «**Author:**» line in the citation section",
+          "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Author:** line",
+          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "no «**Autor:**» line in the citation section",
+          "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Autor:** line"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-entity-consistent",
+      "what": "a person and an entity, and READMEs that cite both in order (positive control)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": {
+        "problems": []
+      },
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "detected",
+        "result": "detected",
+        "detail": [
+          "CITATION.cff: authors missing or incomplete",
+          "citation «Rodriguez Laura, F. A., & Test Organization. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & ,  (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "CITATION.cff: authors missing or incomplete",
+          "citation «Rodriguez Laura, F. A., & Test Organization. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & ,  (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-order-swapped",
+      "what": "two authors whose order in CITATION.cff is the reverse of the READMEs",
+      "expected": "detected",
+      "result": "detected",
+      "detail": {
+        "problems": [
+          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Author, S., & Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "author «Fabricio Andree Rodriguez Laura» is not on the **Authors:** line in the order of CITATION.cff",
+          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Author, S., & Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "author «Fabricio Andree Rodriguez Laura» is not on the **Autores:** line in the order of CITATION.cff"
+        ]
+      },
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "detected",
+        "result": "detected",
+        "detail": [
+          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Author, S., & Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Author, S., & Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-yaml-unclosed-flow",
+      "what": "invalid YAML: an unclosed flow mapping",
+      "expected": "detected",
+      "result": "detected",
+      "detail": {
+        "problems": [
+          "CITATION.cff, YAML: BAD_INDENT: Flow map in block collection must be sufficiently indented and end with a } at line 21, column 1:",
+          "CITATION.cff, YAML: BAD_INDENT: Flow map in block collection must be sufficiently indented and end with a } at line 21, column 1:"
+        ],
+        "stage": "YAML",
+        "stageOk": true
+      },
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-yaml-duplicate-key",
+      "what": "invalid YAML: «title» twice",
+      "expected": "detected",
+      "result": "detected",
+      "detail": {
+        "problems": [
+          "CITATION.cff, YAML: DUPLICATE_KEY: Map keys must be unique at line 7, column 1:",
+          "CITATION.cff, YAML: DUPLICATE_KEY: Map keys must be unique at line 7, column 1:"
+        ],
+        "stage": "YAML",
+        "stageOk": true
+      },
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "detected",
+        "result": "detected",
+        "detail": [
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A. (2026). *Another title* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A. (2026). *Another title* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-yaml-two-documents",
+      "what": "two YAML documents in the file",
+      "expected": "detected",
+      "result": "detected",
+      "detail": {
+        "problems": [
+          "CITATION.cff, YAML: 2 YAML documents; CITATION.cff must hold exactly one",
+          "CITATION.cff, YAML: 2 YAML documents; CITATION.cff must hold exactly one"
+        ],
+        "stage": "YAML",
+        "stageOk": true
+      },
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-structure-author-string",
+      "what": "valid YAML, invalid CFF: an author written as a plain string",
+      "expected": "detected",
+      "result": "detected",
+      "detail": {
+        "problems": [
+          "CITATION.cff, structure: authors[1] is not a mapping (person or entity)",
+          "CITATION.cff, structure: authors[1] is not a mapping (person or entity)"
+        ],
+        "stage": "structure",
+        "stageOk": true
+      },
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-structure-no-name",
+      "what": "valid YAML, invalid CFF: an author with «given-names» only (neither person nor entity)",
+      "expected": "detected",
+      "result": "detected",
+      "detail": {
+        "problems": [
+          "CITATION.cff, structure: authors[1] is neither a person («family-names») nor an entity («name»)",
+          "CITATION.cff, structure: authors[1] is neither a person («family-names») nor an entity («name»)"
+        ],
+        "stage": "structure",
+        "stageOk": true
+      },
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "detected",
+        "result": "detected",
+        "detail": [
+          "CITATION.cff: authors missing or incomplete",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & , S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "no «**Authors:**» line in the citation section",
+          "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Authors:** line",
+          "author «Second » () is not on the **Authors:** line",
+          "CITATION.cff: authors missing or incomplete",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & , S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "no «**Autores:**» line in the citation section",
+          "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Autores:** line",
+          "author «Second » () is not on the **Autores:** line"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-1",
+      "id": "cff-structure-wrong-type",
+      "what": "valid YAML, invalid CFF: «family-names» given as a list",
+      "expected": "detected",
+      "result": "detected",
+      "detail": {
+        "problems": [
+          "CITATION.cff, structure: authors[0]: «family-names» is a list, not a string",
+          "CITATION.cff, structure: authors[0]: «family-names» is a list, not a string"
+        ],
+        "stage": "structure",
+        "stageOk": true
+      },
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "detected",
+        "result": "detected",
+        "detail": [
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «[Rodriguez, Laura], F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "author «Fabricio Andree [Rodriguez, Laura]» (UCJC · Ingeniería en Robótica e IA) is not on the **Author:** line",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «[Rodriguez, Laura], F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "author «Fabricio Andree [Rodriguez, Laura]» (UCJC · Ingeniería en Robótica e IA) is not on the **Autor:** line"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-2",
+      "id": "calls-peak-over-run-en",
+      "what": "README.md: «The peak over the run was 49 draw calls in the last frame of each run.»",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "not an approved statement about the draw calls: «The peak over the run was 49 draw calls in the last frame of each run.»"
+      ],
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-2",
+      "id": "calls-time-before-pico-es",
+      "what": "README.es.md: «En todo el ensayo, el pico fue de 49 llamadas de dibujo en el último fotograma de cada ensayo.»",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "not an approved statement about the draw calls: «En todo el ensayo, el pico fue de 49 llamadas de dibujo en el último fotograma de cada ensayo.»"
+      ],
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-2",
+      "id": "calls-bold-figure-en",
+      "what": "README.md: «We measured **49** draw calls.» (Markdown bold on the figure)",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "not an approved statement about the draw calls: «We measured 49 draw calls.»"
+      ],
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-2",
+      "id": "calls-bold-figure-es",
+      "what": "README.es.md: «Medimos **49** llamadas de dibujo.»",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "not an approved statement about the draw calls: «Medimos 49 llamadas de dibujo.»"
+      ],
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-2",
+      "id": "calls-figure-in-words-en",
+      "what": "README.md: «The draw calls peaked at forty-nine over the run.» (no digits)",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "not an approved statement about the draw calls: «The draw calls peaked at forty-nine over the run.»"
+      ],
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-2",
+      "id": "calls-approved-missing-es",
+      "what": "README.es.md: the second approved statement removed",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "approved statement missing: «El p95 se calcula sobre los fotogramas de cada ensayo; las llamadas de dibujo se leyeron una vez por ensayo y vista, en »"
+      ],
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-2",
+      "id": "calls-approved-reformatted-en",
+      "what": "README.md: the first approved statement with the figure in bold, a double space and a soft line break (positive control)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": [],
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "E4-2",
+      "id": "calls-approved-reformatted-es",
+      "what": "README.es.md: the first approved Spanish statement with a soft line break and a non-breaking space (positive control)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": [],
+      "before": {
+        "tool": "claims.ts of aaf1898",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
       },
       "ok": true
     }

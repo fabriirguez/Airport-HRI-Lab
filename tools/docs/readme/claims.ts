@@ -1,53 +1,100 @@
-// E2/E3 · Checks of the READMEs that came out of the reviews of phase E, as pure functions on texts, so that
+// E2/E3/E4 · Checks of the READMEs that came out of the reviews of phase E, as pure functions on texts, so that
 // check-readme.ts applies them to the files and tools/docs/validation/tests/final-validation.regression.ts to altered
-// copies in memory:
-//   - citation (C-1): the APA citation and the author line are built from EVERY author of CITATION.cff (E3: the first
-//     version read only the first author), plus year, title, version and repository-code;
-//   - corrected claims (F-5): no phrase corrected in E2 comes back; and (E3) every mention of the maximum draw-call figure
-//     carries its qualifier («in the last frame of each run») and no sentence that mentions it reads it as a peak over
-//     the two minutes, the whole run or every frame (the only allowed form is the negation the READMEs use).
-export type Lang = 'en' | 'es';
-export interface CffAuthor { given: string; family: string; affiliation: string }
+// copies in memory.
+//   - Citation (C-1). E4: CITATION.cff is read in two stages that are kept apart:
+//       1. YAML: the file is parsed by the `yaml` package (2.9.1, a tools/docs dependency; YAML 1.2, core schema, unique
+//          keys, strict), so block and flow syntax, comments and single or double quotes are read as YAML defines them.
+//          A parse error, a warning or more than one document is a failure;
+//       2. CFF structure: only what the citation uses is checked here: `authors` is a non-empty list, in its order, and
+//          each entry is a person (`family-names`, optional `given-names`, `name-particle`, `name-suffix`,
+//          `affiliation`) or an entity (`name`, optional `affiliation`); title, version, date-released and
+//          repository-code are present. An entry that is neither, or a field of the wrong type, is a failure: no author
+//          is ever skipped. The full CFF schema is validated by cffconvert, not here.
+//     The APA citation and the author line of both READMEs must name every author, in order.
+//   - Corrected claims (F-5): no phrase corrected in E2 comes back; and, for the draw-call maximum (E4), every sentence
+//     of a README that mentions the figure or the term «draw calls» / «llamadas de dibujo» must be one of the APPROVED
+//     statements below, compared after normalizing the Markdown (emphasis, code spans, links, spaces and line breaks),
+//     and every approved statement must be present. This protects the approved wording; it is NOT a general semantic
+//     check of what any sentence means: a new sentence about the figure fails until it is reviewed and added here.
+import { parseAllDocuments } from 'yaml';
 
-/** a top-level scalar of a flat CFF file */
-export function cffField(cff: string, key: string): string {
-  return (new RegExp(`^${key}:\\s*"?([^"\\n]+?)"?\\s*$`, 'm').exec(cff)?.[1] ?? '').trim();
+export type Lang = 'en' | 'es';
+export type CffAuthor =
+  | { kind: 'person'; given: string; particle: string; family: string; suffix: string; affiliation: string }
+  | { kind: 'entity'; name: string; affiliation: string };
+export interface CffRead { data: Record<string, unknown> | null; authors: CffAuthor[]; yamlErrors: string[]; cffErrors: string[] }
+
+const isMap = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+/** stage 1 (YAML) and stage 2 (the CFF structure the citation needs) */
+export function readCff(text: string): CffRead {
+  const yamlErrors: string[] = [], cffErrors: string[] = [];
+  const docs = parseAllDocuments(text, { version: '1.2', schema: 'core', uniqueKeys: true, strict: true, prettyErrors: true });
+  const list = Array.isArray(docs) ? docs : [];
+  if (!Array.isArray(docs)) yamlErrors.push('no YAML document');
+  else if (list.length !== 1) yamlErrors.push(`${list.length} YAML documents; CITATION.cff must hold exactly one`);
+  for (const d of list) { for (const e of d.errors) yamlErrors.push(`${e.code}: ${e.message.split('\n')[0]}`); for (const w of d.warnings) yamlErrors.push(`warning ${w.code}: ${w.message.split('\n')[0]}`); }
+  if (yamlErrors.length) return { data: null, authors: [], yamlErrors, cffErrors };
+  const data = list[0]!.toJS() as unknown;
+  if (!isMap(data)) return { data: null, authors: [], yamlErrors, cffErrors: ['the document is not a mapping'] };
+  const str = (o: Record<string, unknown>, k: string, where: string, required: boolean): string => {
+    const v = o[k];
+    if (v === undefined || v === null) { if (required) cffErrors.push(`${where}: «${k}» missing`); return ''; }
+    if (typeof v === 'string') { if (required && v.trim() === '') cffErrors.push(`${where}: «${k}» empty`); return v.trim(); }
+    if (k === 'version' && typeof v === 'number') return String(v);
+    cffErrors.push(`${where}: «${k}» is a ${Array.isArray(v) ? 'list' : typeof v}, not a string`); return '';
+  };
+  for (const k of ['title', 'version', 'date-released', 'repository-code']) str(data, k, 'CITATION.cff', true);
+  const authors: CffAuthor[] = [];
+  const raw = data['authors'];
+  if (!Array.isArray(raw) || raw.length === 0) cffErrors.push('«authors» must be a non-empty list');
+  else raw.forEach((a, i) => {
+    const where = `authors[${i}]`;
+    if (!isMap(a)) { cffErrors.push(`${where} is not a mapping (person or entity)`); return; }
+    const hasName = 'name' in a, hasFamily = 'family-names' in a;
+    if (hasName && hasFamily) { cffErrors.push(`${where} has both «name» (entity) and «family-names» (person)`); return; }
+    if (hasFamily) authors.push({ kind: 'person', family: str(a, 'family-names', where, true), given: str(a, 'given-names', where, false), particle: str(a, 'name-particle', where, false), suffix: str(a, 'name-suffix', where, false), affiliation: str(a, 'affiliation', where, false) });
+    else if (hasName) authors.push({ kind: 'entity', name: str(a, 'name', where, true), affiliation: str(a, 'affiliation', where, false) });
+    else cffErrors.push(`${where} is neither a person («family-names») nor an entity («name»)`);
+  });
+  return { data, authors, yamlErrors, cffErrors };
 }
-/** every entry of `authors:` (the list ends at the next top-level key) */
-export function cffAuthors(cff: string): CffAuthor[] {
-  const lines = cff.split('\n'), start = lines.findIndex((l) => /^authors:\s*$/.test(l));
-  if (start < 0) return [];
-  const items: Array<Record<string, string>> = [];
-  for (const l of lines.slice(start + 1)) {
-    if (/^\S/.test(l)) break;
-    const m = /^\s*(-\s+)?([\w-]+):\s*"?(.*?)"?\s*$/.exec(l);
-    if (!m) continue;
-    if (m[1]) items.push({});
-    if (items.length) items[items.length - 1]![m[2]!] = m[3]!;
-  }
-  return items.map((a) => ({ given: a['given-names'] ?? '', family: a['family-names'] ?? '', affiliation: a['affiliation'] ?? '' }));
-}
-/** APA 7 author list: «Family, G. G.», two joined by «, &», more with commas and «, &» before the last */
+/** the value of a top-level string field, or '' */
+export function cffField(text: string, key: string): string { const r = readCff(text); const v = r.data?.[key]; return typeof v === 'string' ? v.trim() : typeof v === 'number' ? String(v) : ''; }
+export const cffAuthors = (text: string): CffAuthor[] => readCff(text).authors;
+/** the name of an author as the README's author line writes it */
+export const displayName = (a: CffAuthor) => (a.kind === 'entity' ? a.name : [a.given, a.particle, a.family].filter(Boolean).join(' ') + (a.suffix ? `, ${a.suffix}` : ''));
+/** APA 7 author list: «Family, G. G.» for a person, the name for an entity; two joined by «, &», more with commas */
 export function apaAuthors(authors: CffAuthor[]): string {
-  const one = (a: CffAuthor) => `${a.family}, ${a.given.split(/\s+/).filter(Boolean).map((g) => `${g[0]}.`).join(' ')}`;
+  const one = (a: CffAuthor) => (a.kind === 'entity' ? a.name : `${[a.particle, a.family].filter(Boolean).join(' ')}${a.given ? `, ${a.given.split(/\s+/).filter(Boolean).map((g) => `${g[0]}.`).join(' ')}` : ''}${a.suffix ? `, ${a.suffix}` : ''}`);
   const n = authors.map(one);
   return n.length <= 1 ? (n[0] ?? '') : `${n.slice(0, -1).join(', ')}, & ${n[n.length - 1]}`;
 }
-export function apaCitation(cff: string): string {
-  return `${apaAuthors(cffAuthors(cff))} (${cffField(cff, 'date-released').slice(0, 4)}). *${cffField(cff, 'title')}* (Version ${cffField(cff, 'version')}) [Computer software]. ${cffField(cff, 'repository-code')}`;
+/** the APA citation from CITATION.cff, or null when the file cannot be read */
+export function apaCitation(text: string): string | null {
+  const r = readCff(text);
+  if (r.yamlErrors.length || r.cffErrors.length) return null;
+  const who = apaAuthors(r.authors), f = (k: string) => cffField(text, k);
+  return `${who}${who.endsWith('.') ? '' : '.'} (${f('date-released').slice(0, 4)}). *${f('title')}* (Version ${f('version')}) [Computer software]. ${f('repository-code')}`;
 }
 /** C-1 · problems of the citation section of a README against CITATION.cff (empty = consistent) */
 export function citationProblems(readme: string, cff: string, lang: Lang): string[] {
-  const p: string[] = [], authors = cffAuthors(cff);
-  if (authors.length === 0 || authors.some((a) => !a.given || !a.family)) p.push('CITATION.cff: authors missing or incomplete');
-  for (const k of ['title', 'version', 'date-released', 'repository-code']) if (!cffField(cff, k)) p.push(`CITATION.cff: ${k} missing`);
+  const r = readCff(cff);
+  if (r.yamlErrors.length || r.cffErrors.length) return [...r.yamlErrors.map((e) => `CITATION.cff, YAML: ${e}`), ...r.cffErrors.map((e) => `CITATION.cff, structure: ${e}`)];
+  const p: string[] = [], apa = apaCitation(cff)!;
   const section = readme.split(/^## (?:Citation and references|Cita y referencias)\s*$/m)[1] ?? '';
-  const quoted = /^> (.+)$/m.exec(section)?.[1] ?? '', apa = apaCitation(cff);
+  const quoted = /^> (.+)$/m.exec(section)?.[1] ?? '';
   if (quoted !== apa) p.push(`citation «${quoted}» is not «${apa}»`);
-  const label = lang === 'en' ? (authors.length > 1 ? '**Authors:**' : '**Author:**') : (authors.length > 1 ? '**Autores:**' : '**Autor:**');
+  const many = r.authors.length > 1;
+  const label = lang === 'en' ? (many ? '**Authors:**' : '**Author:**') : (many ? '**Autores:**' : '**Autor:**');
   const line = section.split('\n').find((l) => l.startsWith(label)) ?? '';
   if (!line) p.push(`no «${label}» line in the citation section`);
-  for (const a of authors) if (!line.includes(`${a.given} ${a.family}`) || (a.affiliation !== '' && !line.includes(a.affiliation))) p.push(`author «${a.given} ${a.family}» (${a.affiliation}) is not on the ${label} line`);
+  let from = 0;
+  for (const a of r.authors) {
+    const name = displayName(a), at = line.indexOf(name, from);
+    if (at < 0) { p.push(`author «${name}» is not on the ${label} line${line.includes(name) ? ' in the order of CITATION.cff' : ''}`); continue; }
+    if (a.affiliation && !line.slice(at).includes(a.affiliation)) p.push(`affiliation «${a.affiliation}» of «${name}» is not on the ${label} line`);
+    from = at + name.length;
+  }
   return p;
 }
 
@@ -58,25 +105,45 @@ export const STALE: Record<Lang, string[]> = {
 };
 export const staleClaims = (readme: string, lang: Lang) => STALE[lang].filter((s) => readme.includes(s));
 
-/** F-5 (E3, C-5) · the maximum draw-call figure is a reading of the last frame of each run, never a peak over the run */
+// ---------------------------------------------------------------- draw-call statements (E4)
 export const DRAW_CALL_QUALIFIER: Record<Lang, string> = { en: 'in the last frame of each run', es: 'en el último fotograma de cada ensayo' };
-const ALLOWED_NEGATION: Record<Lang, RegExp> = { en: /not the peak over the two minutes/gi, es: /no el pico de los dos minutos/gi };
-const WRONG_READING: Record<Lang, RegExp> = {
-  en: /\b(?:peak|peaked|peaks|maximum|max|highest|most)\b[^.;]*?\b(?:two minutes|2 minutes|two-minute|2-minute|whole|entire|throughout|all (?:the )?frames|every frame|any frame)\b/i,
-  es: /(?:pico|máximo|máxima|mayor|más alto)[^.;]*?(?:dos minutos|2 minutos|todo el ensayo|todos los ensayos|todos los fotogramas|cada fotograma|cualquier fotograma|durante todo)/i,
+/** the approved statements that mention the draw-call maximum: the 49 calls are the largest of 16 readings of the last
+ *  frame (one per run and view), not the peak over the two-minute rehearsals. Any change needs review. */
+export const APPROVED_DRAW_CALL_STATEMENTS: Record<Lang, string[]> = {
+  en: [
+    'Performance rehearsal: p95 17.6–17.7 ms; at most 49 draw calls in the last frame of each run.',
+    'The p95 is computed over the frames of each run; the draw calls were read once per run and view, on its last frame, so 49 is the largest of those 16 readings, not the peak over the two minutes.',
+  ],
+  es: [
+    'Ensayo de rendimiento: p95 de 17,6–17,7 ms; como máximo 49 llamadas de dibujo en el último fotograma de cada ensayo.',
+    'El p95 se calcula sobre los fotogramas de cada ensayo; las llamadas de dibujo se leyeron una vez por ensayo y vista, en su último fotograma, así que 49 es el mayor de esas 16 lecturas, no el pico de los dos minutos.',
+  ],
 };
-const CALLS: Record<Lang, (n: number) => RegExp> = { en: (n) => new RegExp(`\\b${n} (?:draw )?calls?\\b`, 'gi'), es: (n) => new RegExp(`\\b${n} llamadas(?: de dibujo)?`, 'gi') };
-export function drawCallProblems(readme: string, lang: Lang, callsMax: number): string[] {
-  const t = readme.replace(/```[\s\S]*?```/g, ''), p: string[] = [], q = ` ${DRAW_CALL_QUALIFIER[lang]}`;
-  for (const m of t.matchAll(CALLS[lang](callsMax))) {
-    const at = m.index! + m[0].length;
-    if (t.slice(at, at + q.length) !== q) p.push(`«${m[0]}» without «${DRAW_CALL_QUALIFIER[lang]}»: «${t.slice(m.index!, m.index! + 100).replace(/\n/g, ' ')}»`);
+/** inline Markdown reduced to its text: HTML tags, images and links, code spans, emphasis (also nested), non-breaking spaces, runs of spaces */
+export function normalizeInline(s: string): string {
+  return s.replace(/<[^>]+>/g, ' ').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/`([^`]*)`/g, '$1')
+    // strong emphasis delimiters carry no text, so every «**» and «__» is removed (this also undoes nested bold);
+    // single «*» or «_» only when they wrap text, so that «A*» or «QB-*» keep their asterisk
+    .replace(/\*\*|__/g, '').replace(/(?<![\w*])\*(?=\S)([^*]*?\S)\*(?![\w*])/g, '$1').replace(/(?<![\w_])_(?=\S)([^_]*?\S)_(?![\w_])/g, '$1')
+    .replace(/[  ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+/** the sentences of a Markdown text: a paragraph that continues on the next line is joined (soft line breaks), list
+ *  markers, headings and quote markers are removed, the inline Markdown is normalized, and the text is cut after . ! ? */
+export function markdownSentences(md: string): string[] {
+  const blocks: string[] = [];
+  for (const line of md.replace(/```[\s\S]*?```/g, '\n').split('\n')) {
+    const starts = /^\s*$|^\s*(?:[-*+]\s|\d+\.\s|#{1,6}\s|>|\||<)/.test(line);
+    if (starts || blocks.length === 0) blocks.push(line); else blocks[blocks.length - 1] += ` ${line}`;
   }
-  // every sentence that mentions the figure, whatever else it says, must not read it as a peak over the run
-  for (const s of t.split(/(?<=[.;!?])\s+|\n+/)) {
-    if (!new RegExp(`(?<![\\d.,])${callsMax}(?![\\d.,]\\d)`).test(s)) continue;
-    const w = WRONG_READING[lang].exec(s.replace(ALLOWED_NEGATION[lang], ''));
-    if (w) p.push(`reads ${callsMax} as a peak over the run («${w[0]}»): «${s.trim().slice(0, 160)}»`);
-  }
+  return blocks.flatMap((b) => { const t = normalizeInline(b.replace(/^\s*(?:[-*+]\s+|\d+\.\s+|#{1,6}\s+|>\s*(?:\[!\w+\]\s*)?)/, '')); return t ? t.split(/(?<=[.!?])\s+(?=\S)/) : []; });
+}
+const TERM: Record<Lang, RegExp> = { en: /\bdraw[- ]?calls?\b/i, es: /llamadas? de dibujo/i };
+/** F-5 (E4) · sentences that mention the figure or the term and are not approved, and approved statements that are missing */
+export function drawCallStatementProblems(readme: string, lang: Lang, callsMax: number): string[] {
+  const sentences = markdownSentences(readme), approved = APPROVED_DRAW_CALL_STATEMENTS[lang].map(normalizeInline);
+  const figure = new RegExp(`(?<![\\d.,])${callsMax}(?![\\d]|[.,]\\d)`);
+  const p: string[] = [];
+  for (const s of sentences) if ((figure.test(s) || TERM[lang].test(s)) && !approved.includes(s)) p.push(`not an approved statement about the draw calls: «${s.slice(0, 180)}»`);
+  for (const a of approved) if (!sentences.includes(a)) p.push(`approved statement missing: «${a.slice(0, 120)}»`);
   return p;
 }

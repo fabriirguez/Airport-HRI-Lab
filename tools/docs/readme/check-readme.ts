@@ -13,6 +13,9 @@
 // fictitious numbering, unpublished form, «without a server»…). E3 (Codex review of E2): every author of CITATION.cff is
 // checked, in the citation and in the author line; every mention of the draw-call maximum must carry «in the last frame of
 // each run» and no sentence may read it as a peak over the run. Both rules live in claims.ts.
+// E4 (Codex review of E3): CITATION.cff is parsed as YAML (the `yaml` package) and then checked as CFF, failing on any
+// author it cannot read; the draw-call rule is an allowlist of approved statements, compared after normalizing the
+// Markdown. It protects the approved wording; it is not a general semantic check (see claims.ts).
 // Writes docs/technical/validation/readme-check.json. Exit 1 on any failure.
 // Usage: node --no-warnings tools/docs/readme/check-readme.ts
 import { execFileSync } from 'node:child_process';
@@ -21,7 +24,7 @@ import { dirname, join, normalize } from 'node:path';
 import { abs, REPO, sha256File } from '../lib/env.ts';
 import { record } from '../lib/manifest.ts';
 import { checkMarkdownLinks, headingSlugs } from '../lib/markdown.ts';
-import { apaCitation, cffAuthors, cffField, citationProblems, drawCallProblems, staleClaims } from './claims.ts';
+import { apaCitation, cffAuthors, cffField, citationProblems, drawCallStatementProblems, staleClaims } from './claims.ts';
 
 const OUT = 'docs/technical/validation/readme-check.json', FACTS = 'docs/assets/readme/facts.json', ASSETS = 'docs/assets/readme';
 const DOCS = { en: 'README.md', es: 'README.es.md' } as const;
@@ -40,7 +43,7 @@ const checks: Check[] = [];
 const check = (id: string, claim: string, ok: boolean, detail?: unknown) => checks.push({ id, claim, ok, ...(detail === undefined ? {} : { detail }) });
 const strip = (t: string) => t.replace(/```[\s\S]*?```/g, '');
 const num = (v: number, lang: Lang) => (lang === 'es' ? String(v).replace('.', ',') : String(v));
-// CITATION.cff: read by claims.ts, every author included (E3); cffconvert validates the file against the schema
+// CITATION.cff: read by claims.ts as YAML, then as CFF, every author included (E3, E4); cffconvert validates the full schema
 const cffText = readFileSync(abs('CITATION.cff'), 'utf8'), CFF_REPOSITORY = cffField(cffText, 'repository-code');
 
 // ---------------------------------------------------------------- 1. correspondence
@@ -96,8 +99,8 @@ for (const lang of ['en', 'es'] as const) {
 for (const lang of ['en', 'es'] as const) {
   const cite = citationProblems(text[lang], cffText, lang);
   check('C-1', `${DOCS[lang]}: the APA citation and the author line are built from every author of CITATION.cff, with year, title, version and repository`, cite.length === 0, { expected: apaCitation(cffText), authors: cffAuthors(cffText).length, problems: cite });
-  const back = staleClaims(text[lang], lang), calls = drawCallProblems(text[lang], lang, F.performance.callsMax);
-  check('F-5', `${DOCS[lang]}: none of the claims corrected in E2 comes back; every mention of ${F.performance.callsMax} draw calls says it is the last frame of each run and none reads it as a peak over the run`, back.length === 0 && calls.length === 0, { stale: back, drawCalls: calls });
+  const back = staleClaims(text[lang], lang), calls = drawCallStatementProblems(text[lang], lang, F.performance.callsMax);
+  check('F-5', `${DOCS[lang]}: none of the claims corrected in E2 comes back; every sentence that mentions the ${F.performance.callsMax} draw calls is an approved statement (last frame of each run, not a peak over the run) and every approved statement is present`, back.length === 0 && calls.length === 0, { stale: back, drawCalls: calls });
 }
 
 // ---------------------------------------------------------------- 3. images, captions, badges

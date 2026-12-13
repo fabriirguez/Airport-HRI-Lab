@@ -365,7 +365,7 @@
     },
     {
       "id": "F-5",
-      "claim": "README.md: none of the claims corrected in E2 comes back; every mention of 49 draw calls says it is the last frame of each run and none reads it as a peak over the run",
+      "claim": "README.md: none of the claims corrected in E2 comes back; every sentence that mentions the 49 draw calls is an approved statement (last frame of each run, not a peak over the run) and every approved statement is present",
       "ok": true,
       "detail": {
         "stale": [],
@@ -384,7 +384,7 @@
     },
     {
       "id": "F-5",
-      "claim": "README.es.md: none of the claims corrected in E2 comes back; every mention of 49 draw calls says it is the last frame of each run and none reads it as a peak over the run",
+      "claim": "README.es.md: none of the claims corrected in E2 comes back; every sentence that mentions the 49 draw calls is an approved statement (last frame of each run, not a peak over the run) and every approved statement is present",
       "ok": true,
       "detail": {
         "stale": [],

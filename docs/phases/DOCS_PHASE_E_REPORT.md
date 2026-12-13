@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-12.
 
-**Status:** submitted for review, then corrected in **E2** (§11), as Fabricio authorized after the Codex review of phase E, and hardened in **E3** (§12) after the Codex review of E2. Phase F (independent audit by Work and Fabricio) has not started, and neither has phase G (improved Blender models in the simulator).
+**Status:** submitted for review, then corrected in **E2** (§11), as Fabricio authorized after the Codex review of phase E, hardened in **E3** (§12) after the Codex review of E2, and closed in **E4** (§13) after the Codex review of E3. Phase F (independent audit by Work and Fabricio) has not started, and neither has phase G (improved Blender models in the simulator).
 
 **Branch and PR:** `docs/presentacion-ingenieria`, PR #21 as a draft, not merged. The repository stays private.
 
@@ -274,8 +274,8 @@ Run on the final state of the correction, generators first:
 |---|---|---|
 | 1 | `check-originals.ts` checked only the originals that existed: a deleted original passed | The expected originals are derived from `b98294b` (every Markdown file of that commit except the frozen Spanish ones and those already in English: 74). The check fails on an original that is missing, modified or without its English translation, and on any file of the archive, of any extension, that is neither expected nor the registered addendum. The functions are pure and are run with each failure in memory |
 | 2 | The C-4 regression called the comparison function, not the guard of the write path | `retext-json.ts` writes through one function, `retextFile()`, which checks everything before writing. The regression runs it on scratch copies: every altered copy is rejected and stays byte-identical (also with its Spanish fields back, so that the tool would rewrite it), and a valid copy is rewritten to the committed file. A copy of the tool without the guard writes the altered file, and the regression catches it. The three committed targets stay untouched |
-| 3 | The citation check read only the first author of `CITATION.cff` | `tools/docs/readme/claims.ts` reads every author. The APA citation (APA 7 author list) and the author line («Author»/«Authors», «Autor»/«Autores») of both READMEs must name each of them with their affiliation |
-| 4 | F-5 did not check the draw-call figure, although the matrix said so | In both READMEs, F-5 requires every mention of the 49 draw calls to carry «in the last frame of each run» / «en el último fotograma de cada ensayo». It also rejects any sentence with that figure that reads it as a peak over the two minutes, the whole rehearsal or every frame; the only allowed form is the negation the READMEs use. The C-5 row of the matrix now says exactly what each check does |
+| 3 | The citation check read only the first author of `CITATION.cff` | `tools/docs/readme/claims.ts` reads every author. The APA citation (APA 7 author list) and the author line («Author»/«Authors», «Autor»/«Autores») of both READMEs must name each of them with their affiliation *E4:* in E3 the reader still skipped an author written in YAML flow syntax or after a comment line, and rejected names in single quotes and authors that are entities; since E4 the file is parsed as YAML and then checked as CFF (§13) |
+| 4 | F-5 did not check the draw-call figure, although the matrix said so | In both READMEs, F-5 requires every mention of the 49 draw calls to carry «in the last frame of each run» / «en el último fotograma de cada ensayo». It also rejects any sentence with that figure that reads it as a peak over the two minutes, the whole rehearsal or every frame; the only allowed form is the negation the READMEs use. The C-5 row of the matrix now says exactly what each check does *E4:* that rule listed misreadings and missed others (a peak «over the run», a time phrase before «pico», the figure in bold); since E4 it is an allowlist of approved statements (§13) |
 | 5 | §11.5 said 80 files; E2 changed 81 | Corrected, and the size measured again on the git objects (§11.5) |
 
 ### 12.2 Checks run (E3)
@@ -288,7 +288,7 @@ Run on the final state of the correction, generators first:
 | Originals | `i18n/check-originals.ts` | **74/74** expected originals identical to `b98294b`; 75 files in the archive (the 74 and the addendum); missing 0, modified 0, unexpected 0, without translation 0; the addendum keeps its 14 lines |
 | Translation | `i18n/check-translation.ts` | **74/74** without structural failures |
 | READMEs | `readme/check-readme.ts` | **25/25**: C-1 now covers every author of `CITATION.cff`, and F-5 the reading of the draw-call maximum, in both languages. The README texts did not change, so the rendering preview was not repeated |
-| Regression E3 | `tests/final-validation.regression.ts` | REGRESSION OK, 21 cases: 14 defects detected and 7 valid cases pass. The tools of `bad4ddf`, run for real on the same alterations in a copy of that tree, let 8 of them through (a missing original, a non-Markdown file in the archive, a second author, five readings of the 49 calls as a peak) and caught 3 |
+| Regression E3 | `tests/final-validation.regression.ts` | REGRESSION OK, 21 cases: 14 defects detected and 7 valid cases pass. The tools of `bad4ddf`, run for real on the same alterations in a copy of that tree, let 8 of them through (a missing original, a non-Markdown file in the archive, a second author, five readings of the 49 calls as a peak) and caught 3 *E4:* the harness read whatever report was in the old tree, so a crash could have counted as a pass; the cases were run again in E4 with a fresh report and the exit code required, with the same results (§13) |
 | Regression C-1, C-2, C-4 | `tests/readme-evidence.regression.ts` | REGRESSION OK, 21 cases (10 of them C-4 through the real write path, including the copy without the guard) |
 | Links | `validation/references.ts` | 83 Markdown files, 1,310 links, **0 broken** |
 | Manifest | `validation/manifest-check.ts` | 288 outputs, 1,469 inputs with a hash, 133 by git reference, **0 discrepancies** |
@@ -302,9 +302,58 @@ Run on the final state of the correction, generators first:
 | Tree | about +0.06 MiB |
 | History (new blobs) | about 0.7 MiB raw, 0.1 MiB compressed; no binary file |
 
+## 13. E4 · Final closure
+
+**Authorization.** Fabricio approved the three findings of the focused Codex review of E3 (`aaf1898`) and the update of this report and of the matrix, as E4 on top of `aaf1898`, without regenerating sheets, models, renders or other binaries. Matrix: [E2 matrix §7](DOCS_PHASE_E2_FINDINGS.md#7-e4-codex-review-of-e3).
+
+### 13.1 What changed
+
+1. **Authors of `CITATION.cff`: a YAML parser, then a CFF check.**
+   - No YAML parser was installed: the root lockfile only names `yaml` as an optional peer dependency, not installed. The `yaml` package 2.9.1 (exact version, no dependencies of its own) was added as a devDependency of `tools/docs` only; the root `package.json` and lockfile are unchanged.
+   - `claims.ts` reads the file in two stages that are kept apart.
+     - **YAML:** YAML 1.2, core schema, unique keys, strict. Block and flow syntax, comments, single and double quotes are read as YAML defines them. A parse error, a warning, or more than one document fails as «CITATION.cff, YAML: …».
+     - **CFF structure:** only what the citation uses. `authors` must be a non-empty list, in its order, and each entry a person (`family-names`, optional `given-names`, `name-particle`, `name-suffix`, `affiliation`) or an entity (`name`). Title, version, date-released and repository-code must be present. An entry that is neither, or a field of the wrong type, fails as «CITATION.cff, structure: …».
+   - No author is ever skipped. The APA citation and the author line of both READMEs must name every author, in order.
+   - The full CFF schema is still validated by cffconvert, not by this check. The authorship of `CITATION.cff` is unchanged.
+2. **Draw calls: an allowlist of approved statements.**
+   - Every sentence of a README that mentions the figure 49, or the term «draw calls» / «llamadas de dibujo», must be one of two approved statements per language: the 49 calls are the largest of the 16 readings of the last frame (one per run and view), not the peak over the two minutes. Every approved statement must be present.
+   - Sentences are compared after normalizing the Markdown: HTML tags, links, code spans, emphasis (also nested bold), non-breaking spaces, runs of spaces and soft line breaks.
+   - **Scope:** this protects the approved wording, and it is **not** a general semantic check. A misreading that mentions neither the figure nor the term is outside its reach. Any new sentence about the figure fails until it is reviewed and added to the list in `claims.ts`.
+3. **Earlier tools in the regression.**
+   - `runOld()` deletes the old tool's report before each run and requires a report written by that run. It records the exit code and any exception, and checks that the report agrees with the exit code.
+   - There are three results: «detected» (the checks rejected the defect), «passes» (accepted) and «error» (exception, no fresh report, unreadable or contradictory report). An error is never counted as a pass.
+   - The 21 E3 cases were run again this way. Their results are the same as recorded in E3, now with the exit code of each old run.
+   - Two cases test the harness itself:
+     - a crash of the old README check over a stale, passing report: «error», where the E3 harness said «passes»;
+     - a run that writes no report: «error».
+4. **This report and the matrix:** the statements of E3 that overstated the coverage carry an «E4» note (§12, matrix §6). E2 and E3 are kept as they were, and E4 is recorded separately here and in matrix §7.
+
+### 13.2 Checks run (E4)
+
+| Check | Command | Result |
+|---|---|---|
+| Regression E3/E4 | `tests/final-validation.regression.ts` | REGRESSION OK, **47 cases**: 30 defects detected, 15 valid cases pass, and 2 harness self-tests give «error» as required. E4-1 (16 cases): the E3 parser let 5 of the defects through (flow syntax, comment, unclosed flow, two documents, author as a string) and failed 3 valid files (single quotes, a flow-syntax second author, an entity). E4-2 (8 cases): the E3 rule let the 6 defects through |
+| READMEs | `readme/check-readme.ts` | **25/25** (C-1 and F-5 with the E4 rules); the README texts did not change, so the rendering preview was not repeated |
+| Citation | `cffconvert` 2.0.0 (isolated environment) · `claims.ts` | «Citation metadata are valid according to schema version 1.2.0»; 1 author read, the same citation |
+| Frozen version | `tools/docs/lib/invariants.ts` | tag → `7976663`; diff of `src`, `tests` and the frozen configuration empty; no private reference tracked |
+| Typecheck | `npm run typecheck` | no errors (`yaml` resolved from `tools/docs`) |
+| Unit tests | `npm test` · and inside `facts.ts` | **252/252** in 22 files |
+| Links | `validation/references.ts` | 83 Markdown files, 1,311 links, **0 broken** |
+| Manifest | `validation/manifest-check.ts` | 288 outputs, 1,470 inputs with a hash, 134 by git reference, **0 discrepancies** |
+| Not run | — | `readme-evidence.regression.ts` (none of its inputs changed), the determinism run, the sheet, model and render generators, and the end-to-end tests: E4 changes none of their inputs, and no binary was regenerated |
+
+### 13.3 Size
+
+| Measure | Value |
+|---|---|
+| Files | 13 changed against `aaf1898`, none new; `tools/docs/node_modules/` is not versioned |
+| Tree | about +0.06 MiB |
+| History (new blobs) | about 0.8 MiB raw, 0.1 MiB compressed; no binary file |
+
 ## Commits
 
 - `9a99557` · docs(E): repository in English (D-035), visual identity, bilingual README and citation. An intermediate commit `fe56462` (E1, the translation) was folded into it before the push, so that the history keeps only the final version of each regenerated sheet.
 - `5d02ab8` · docs(E): phase E report, with the link check and manifest entries that include it.
 - `bad4ddf` · docs(E2): corrections of the Codex review of phase E (§11).
-- The E3 commit: the hardening of §12, with this updated report.
+- `aaf1898` · docs(E3): final validation hardening (§12).
+- The E4 commit: the closure of §13, with this updated report.
