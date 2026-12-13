@@ -9,7 +9,9 @@ import { sheet, type SheetMeta } from '../sheet/sheet.ts';
 import { buildModel, type ModelId } from './models.ts';
 
 export const SHEETS_DIR = 'docs/technical/robot/sheets';
-export const REVISION = 'A', REVISION_DATE = '2026-12-12', SHEET_COUNT = 10;
+// F.2 (2026-12-13): revision B of every robot sheet (title block captions 2.2 mm; ROB-005 scale cell and OBS-1 label);
+// ROB-008 goes to C. History in docs/technical/robot/README.md.
+export const REVISION = 'B', REVISION_DATE = '2026-12-13', SHEET_COUNT = 10;
 /** Parts drawn with the phantom line type: visible only in some states (pennant: guiding/stopped/waiting/arrived;
  *  floor arc: waiting/arrived). They are drawn whole and do not hide other lines. */
 export const STATE_DEPENDENT = new Set(['flagBack', 'flagFront', 'arrivalArc']);

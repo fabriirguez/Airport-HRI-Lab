@@ -147,7 +147,7 @@ if (run('T4-002')) {
   for (const id of ['I1', 'I2', 'I3', 'I4']) { const r = R(id); c += lab(r.x + 3.6, r.y + r.h / 2 - 2, id, { size: 3, weight: 700 }) + lab(r.x + 3.6, r.y + r.h / 2 + 2.5, `= ${el(id).attrs['ref']}`); }
   for (const id of ['PY-1', 'PY-2', 'PY-3', 'PY-4', 'PY-5']) { const s = C(id); c += lab(s.cx + (s.cx < 2 ? 2.2 : s.cx > 142 ? -2.2 : 0), s.cy + 4.2, id, { anchor: s.cx < 2 ? 'start' : s.cx > 142 ? 'end' : 'middle' }); }
   for (const id of ['CK-A', 'CK-B', 'CK-C']) { const s = R(id), down = id === 'CK-B'; c += leader(px(s.x), py(s.y + s.h / 2), px(s.x + (down ? 6 : -9)), py(s.y + s.h / 2 + (down ? 7 : -5)), `${id} (${el(id).attrs['face'] === 'west' ? 'west' : 'east'} face)`, down ? 'start' : 'end'); }
-  for (const w of plan.waitZones) { const s = w.shape; if (s.kind !== 'circle') continue; c += cross(px(w.robotStop.x), py(w.robotStop.y), 1.2) + text(px(s.cx), py(s.cy) + 5.4, w.id, { size: 1.8, anchor: 'middle' }); }
+  for (const w of plan.waitZones) { const s = w.shape; if (s.kind !== 'circle') continue; c += cross(px(w.robotStop.x), py(w.robotStop.y), 1.2) + text(px(s.cx), py(s.cy) + 5.4, w.id, { size: 2, anchor: 'middle' }); }
   const st = plan.start.position, home = nav.ab.home;
   c += dot(px(st.x), py(st.y), 0.8) + text(px(st.x) + 2, py(st.y) + 0.8, 'START-1 (44; 54)', { size: 2 });
   c += cross(px(home.x), py(home.y), 1.4) + text(px(home.x) + 2, py(home.y) - 0.8, `robot at rest (${m1(home.x)}; ${m1(home.y)})`, { size: 2 });
@@ -165,7 +165,7 @@ if (run('T4-002')) {
     [lineSym(LW.narrow), 'Visible edge below the cut'],
     [`<path d="M{x},{y}" data-cross="1"/>`, 'Robot stop / rest position'],
   ], 'PROVENANCE (JSON)')).replace(/<path d="M([\d.]+),([\d.]+)" data-cross="1"\/>/g, (_m, x, y) => cross(Number(x) + 3.5, Number(y) + 1.8, 1.4));
-  c += text(358, 101, 'documented-relative, didactic,', { size: 1.9, italic: true }) + text(358, 104, 'mixed = provenance field', { size: 1.9, italic: true });
+  c += text(358, 101, 'documented-relative, didactic,', { size: 2, italic: true }) + text(358, 104, 'mixed = provenance field', { size: 2, italic: true });
   c += viewLabel(px(72), py(80) + 18, `GENERAL PLAN · A/B SCENARIO · CUT AT ${m2(CUT_H)} m`, 'geometry of <Terminal> exported as GLB; dimensions in m');
   c += scaleBar(px(0), py(80) + 24, 50, 500, 'm');
   await writeSheet(meta('T4-002', 'T4 level 2 · dimensioned general plan', 2, {
@@ -321,7 +321,7 @@ if (run('T4-004')) {
     scale: '1:500', sourceGeometry: ['src/scene/Terminal.tsx + Checkin.tsx (<Terminal checkin>)', 'src/data/checkin/t4-p2.checkin.json'],
     notes: [
       'Check-in scenario: the same terminal with the furniture of the check-in configuration (D-028): counter fronts and number strips on the 8 faces, raised block signs, queue belts, kiosks and departures board. Cut at 1.50 m with hidden-line removal.',
-      'Counter numbering, airlines (Aerovías Meridiano ZM, Línea Cantábrica ZK) and flights: fictitious and didactic (check-in configuration), not those of Barajas.',
+      'Counter numbering: didactic, built from the ranges of Aena\'s location tags (D-028); airlines (Aerovías Meridiano ZM, Línea Cantábrica ZK) and flights: fictitious. Neither is the real allocation of Barajas.',
       'The queue belts and the kiosks are navigation obstacles only in this scenario (planWithFurniture, mission.ts); they do not exist in the A/B scenario (see T4-008 and T4-009).',
       `Crosses: robot stop of each destination; START-1 and robot rest position as in A/B. Counter 785: destination by number, whose wait zone (dashed circle) is not drawn in the scene. Departures board: ${m2(board.width)} m wide, bottom edge at ${m2(board.height)} m and posts up to ${m2(bb.max.y)} m. Furniture dimensions: simulation assumptions (Checkin.tsx, DESK).`,
     ],
@@ -447,7 +447,7 @@ if (run('T4-007')) {
   const P = place(iso, 26 - iso.bounds.minX * k, 24 + iso.bounds.maxY * k, k);
   c += drawView(P, { hidden: false, lw: 0.2 });
   c += viewLabel(26 + bw / 2, 24 + bh + 8, 'AXONOMETRIC VIEW FROM THE SOUTH-WEST · CHECK-IN SCENARIO · WITHOUT ROOF', 'visible lines of the real geometry; not to scale');
-  const img = (x: number, y: number, w: number, h: number, p: string, title: string, sub: string) => image(x, y, w, h, jpegUri(p, 1000, 80)) + text(x, y + h + 3.4, title, { size: 2.3, weight: 700 }) + text(x, y + h + 6.6, sub, { size: 1.9, italic: true });
+  const img = (x: number, y: number, w: number, h: number, p: string, title: string, sub: string) => image(x, y, w, h, jpegUri(p, 1000, 80)) + text(x, y + h + 3.4, title, { size: 2.3, weight: 700 }) + text(x, y + h + 6.6, sub, { size: 2, italic: true });
   c += img(254, 22, 150, 93.75, 'docs/technical/renders/webgl/t4_facturacion_cutaway.jpg', 'WebGL · real component <Terminal checkin>', 'same oblique camera (−30; 55; 110) → (72; 0; 28), fov 40°, roof hidden');
   c += img(254, 128, 150, 93.75, 'docs/technical/renders/cycles/t4_facturacion_cutaway_cycles.jpg', 'Blender Cycles · imported textured GLB', 'same camera; suns with the direction of the scene lights; presentation render');
   c += img(26, 176, 72, 45, 'docs/technical/renders/webgl/t4_facturacion_ck-a.jpg', 'WebGL · eye at 1.60 m', 'towards block 796–799');
@@ -478,7 +478,7 @@ if (run('T4-008')) {
     c += `<path d="${shapePath(el('SECTOR').shape, x, y, 1)}" fill="none" stroke="${INK}" stroke-width="0.2"/>`;
     c += dot(x + n.start.x, y + n.start.y, 0.6) + cross(x + n.home.x, y + n.home.y, 1);
     c += text(x, y + 84, `${who === 'robot' ? 'ROBOT' : 'PASSENGER'} · ${sc === 'ab' ? 'A/B' : 'CHECK-IN'} SCENARIO`, { size: 2.6, weight: 700 });
-    c += text(x, y + 87.6, `${nf(st.blocked)} of ${nf(st.cells)} cells blocked (${pct(st.blocked, st.cells)}) · footprint ${m3(who === 'robot' ? DEFAULT_MISSION_PARAMS.robotNav.footprintRadius : DEFAULT_MISSION_PARAMS.passengerNav.footprintRadius)} + clearance ${m3(who === 'robot' ? DEFAULT_MISSION_PARAMS.robotNav.clearance : DEFAULT_MISSION_PARAMS.passengerNav.clearance)} + discretization ${m3(st.discretisationMargin)} = inflation ${m3(st.inflation)} m`, { size: 1.9 });
+    c += text(x, y + 87.6, `${nf(st.blocked)} of ${nf(st.cells)} cells blocked (${pct(st.blocked, st.cells)}) · footprint ${m3(who === 'robot' ? DEFAULT_MISSION_PARAMS.robotNav.footprintRadius : DEFAULT_MISSION_PARAMS.passengerNav.footprintRadius)} + clearance ${m3(who === 'robot' ? DEFAULT_MISSION_PARAMS.robotNav.clearance : DEFAULT_MISSION_PARAMS.passengerNav.clearance)} + discretization ${m3(st.discretisationMargin)} = inflation ${m3(st.inflation)} m`, { size: 2 });
   }
   c += scaleBar(30, 222, 50, 1000, 'm');
   const fe = JSON.parse(JSON.stringify({ r: gridDiffs.robot, p: gridDiffs.passenger })) as { r: { newlyBlocked: number }; p: { newlyBlocked: number } };
@@ -528,10 +528,10 @@ if (run('T4-009')) {
       if (r.robot) s += `<polyline points="${r.robot.points.map((p) => `${f(X(p.x))},${f(Y(p.y))}`).join(' ')}" fill="none" stroke="${col}" stroke-width="0.55" stroke-linejoin="round"/>`;
       if (r.passenger) s += `<polyline points="${r.passenger.points.map((p) => `${f(X(p.x))},${f(Y(p.y))}`).join(' ')}" fill="none" stroke="${col}" stroke-width="0.35" stroke-dasharray="1.6 0.9"/>`;
       const first = n.routes.findIndex((q) => q.robotStop.x === r.robotStop.x && q.robotStop.y === r.robotStop.y);
-      if (first === i) s += cross(X(r.robotStop.x), Y(r.robotStop.y), 1.1) + text(X(r.robotStop.x) - 1.4, Y(r.robotStop.y) - 1.4, n.routes.filter((q) => q.robotStop.x === r.robotStop.x && q.robotStop.y === r.robotStop.y).map((q) => q.id).join(' / '), { size: 1.9, anchor: 'end', fill: col, weight: 700 });
+      if (first === i) s += cross(X(r.robotStop.x), Y(r.robotStop.y), 1.1) + text(X(r.robotStop.x) - 1.4, Y(r.robotStop.y) - 1.4, n.routes.filter((q) => q.robotStop.x === r.robotStop.x && q.robotStop.y === r.robotStop.y).map((q) => q.id).join(' / '), { size: 2, anchor: 'end', fill: col, weight: 700 });
     });
     s += '</g>' + rect(x, y, W, H, LW.narrow);
-    s += dot(X(n.start.x), Y(n.start.y), 0.7) + text(X(n.start.x) + 1.5, Y(n.start.y) + 2.6, 'START-1', { size: 1.9 }) + cross(X(n.home.x), Y(n.home.y), 1.2) + text(X(n.home.x) + 1.5, Y(n.home.y) - 0.8, 'rest', { size: 1.9 });
+    s += dot(X(n.start.x), Y(n.start.y), 0.7) + text(X(n.start.x) + 1.5, Y(n.start.y) + 2.6, 'START-1', { size: 2 }) + cross(X(n.home.x), Y(n.home.y), 1.2) + text(X(n.home.x) + 1.5, Y(n.home.y) - 0.8, 'rest', { size: 2 });
     s += text(x, y + H + 4, `${sc === 'ab' ? 'A/B SCENARIO (without furniture)' : 'CHECK-IN SCENARIO (with furniture)'} · 1:500`, { size: 2.6, weight: 700 });
     return s;
   };
@@ -551,7 +551,7 @@ if (run('T4-009')) {
   await writeSheet(meta('T4-009', 'T4 level 2 · A* navigation (A/B vs check-in)', 9, {
     scale: '1:500', sourceGeometry: ['src/sim/nav/astar.ts (findPath) · src/sim/nav/grid.ts', 'src/sim/world/scenario.ts (resolveDestinations)'],
     notes: [
-      'Routes computed with findPath of the simulator (8-neighbour A* with line-of-sight smoothing) on the grids of T4-008: robot from its rest position to the stop of each destination; passenger from START-1 to the center of the wait zone (reference; the real passenger is driven by the participant).',
+      'Routes computed with findPath of the simulator (8-neighbor A* with line-of-sight smoothing) on the grids of T4-008: robot from its rest position to the stop of each destination; passenger from START-1 to the center of the wait zone (reference; the real passenger is driven by the participant).',
       'A/B: two counters (CK-A, CK-B) without furniture; the lengths match docs/floorplans/t4-p2-checkin-routes.json (D-022). Check-in: three flights (two share the queue of CK-A) and counter 785, with belts and kiosks as obstacles.',
       'Same physical destination, different route: the passenger reference route to the CK-A queue goes from 38.37 m (A/B) to 38.77 m (check-in) because of the queue belts; the robot route does not change (35.87 m).',
       'Plan window: x 28–104 m, y 6–58 m (rest of the sector in T4-002/T4-004).',
@@ -595,12 +595,12 @@ if (run('T4-010')) {
   const inR = (v: number, r: [number, number] | null) => (r ? (v >= r[0] - 0.005 && v <= r[1] + 0.005 ? 'yes' : 'no') : '—');
   const rows = [['Measurement', 'Definition in the model', 'T-12', 'Range (scales)', 'Range + reading', 'Model', 'Δ', 'In range'],
     ...rowsData.map(([n, d, v, ra, rr, mv]) => [n, d, v === null ? '—' : m2(v), ra ? `${m2(ra[0])}–${m2(ra[1])}` : '—', rr ? `${m2(rr[0])}–${m2(rr[1])}` : '—', m2(mv), v === null ? '—' : (mv - v >= 0 ? '+' : '') + m2(mv - v), `${inR(mv, ra)} / ${inR(mv, rr)}`])];
-  c += table(186, 30, [30, 44, 13, 23, 23, 14, 13, 16], rows, { size: 1.95, rowH: 4.3 }).svg;
+  c += table(186, 30, [30, 44, 13, 23, 23, 14, 13, 16], rows, { size: 2, rowH: 4.3 }).svg;
   // accesses: own measurement in section coordinates vs the gaps between the band floors of the model
   const bands = ['BAND-1', 'BAND-2', 'BAND-3', 'BAND-4', 'BAND-5'].map((id) => ab(id));
   const gaps = bands.slice(0, -1).map((b, i) => ({ x0: b.max.x, x1: bands[i + 1]!.min.x }));
   const arows = [['Access', 'T-12 x (m)', 'width', 'Model: gap x (m)', 'width', 'Δ edges (m)'], ...accIn.map((a) => { const g = gaps.reduce((best, q) => (Math.abs((q.x0 + q.x1) / 2 - (a.x0 + a.x1) / 2) < Math.abs((best.x0 + best.x1) / 2 - (a.x0 + a.x1) / 2) ? q : best)); return [a.id, `${m2(a.x0)}–${m2(a.x1)}`, m2(a.x1 - a.x0), `${m2(g.x0)}–${m2(g.x1)}`, m2(g.x1 - g.x0), `${m2(g.x0 - a.x0)} / ${m2(g.x1 - a.x1)}`]; })];
-  c += text(186, 82, 'BAND ACCESSES WITHIN THE SECTOR', { size: 2.4, weight: 700 }) + table(186, 84, [16, 34, 14, 40, 14, 30], arows, { size: 1.95, rowH: 4.3 }).svg;
+  c += text(186, 82, 'BAND ACCESSES WITHIN THE SECTOR', { size: 2.4, weight: 700 }) + table(186, 84, [16, 34, 14, 40, 14, 30], arows, { size: 2, rowH: 4.3 }).svg;
   c += text(186, 112, `The four gaps of the model (5.00 m) match the measured AC-1…AC-4 (${m2(Math.min(...accIn.map((a) => a.x1 - a.x0)))}–${m2(Math.max(...accIn.map((a) => a.x1 - a.x0)))} m) with edge offsets below 0.5 m (reading ±0.54 m).`, { size: 2 });
   await writeSheet(meta('T4-010', 'T4 level 2 · comparison with the references', 10, {
     scale: '1:1000', sourceGeometry: ['docs/floorplans/comparison/t12-p14-measurements.json · t4-p2-scale.json', '<Terminal> scene (A/B GLB)'],
@@ -679,14 +679,14 @@ if (run('T4-011')) {
   c += leader(AS.X(0), AS.Y(body.min.y), AS.X(0.4), AS.Y(0.5), `capsule at ${m2(body.min.y)} above the floor`);
   c += dimH(AF.X(body.min.x), AF.X(body.max.x), AF.Y(0) + 4, AF.Y(0), AF.Y(0), `Ø${m2(body.max.x - body.min.x)}`, { textSide: 'below' });
   c += dimH(AS.X(-pr), AS.X(pr), AS.Y(0) + 4, AS.Y(0), AS.Y(0), `footprint Ø${m2(2 * pr)}`, { textSide: 'below' });
-  c += text(318, 212 - 1.9 * 20 - 3, 'PASSENGER AVATAR · 1:50', { size: 2.4, weight: 700 }) + text(318, 212 - 1.9 * 20 + 0.4, 'front and profile (nose to the right) · Actors.tsx', { size: 1.9, italic: true });
-  c += scaleBar(318, 222, 1, 50, 'm', 4);
+  c += text(318, 212 - 1.9 * 20 - 3, 'PASSENGER AVATAR · 1:50', { size: 2.4, weight: 700 }) + text(318, 212 - 1.9 * 20 + 0.4, 'front and profile (nose to the right) · Actors.tsx', { size: 2, italic: true });
+  c += scaleBar(318, 228, 1, 50, 'm', 4); // F.2 (F-V01): below the Ø dimension of the front view (it was at 222, over «Ø0.44»)
   void nose;
   await writeSheet(meta('T4-011', 'T4 level 2 · detail of counters 796–799', 11, {
     scale: '1:100 · 1:50', sourceGeometry: ['src/scene/Checkin.tsx (DeskFace, BlockSignage)', 'src/data/checkin/t4-p2.checkin.json'],
     notes: [
       'Detail of the destination of the check-in task (flights ZM2041 and ZM2043 → queue WZ-CK-A, west face of I2 = R3): plan, elevation from the aisle and section through counter 797, of the real scene with hidden-line removal. Dimensions measured on the meshes.',
-      'Dimensions of counters, gantries, strips, signs and belts: simulation assumptions (D-028); fictitious numbering. They do not represent the real furniture of Barajas.',
+      'Dimensions of counters, gantries, strips, signs and belts: simulation assumptions (D-028); didactic counter numbering, fictitious airlines and flights. They do not represent the real furniture of Barajas.',
       'The robot footprint (r 0.275 m) and the clearance (0.15 m) are the navigation model (D-005), not the shape of the robot (ROB-005). The robot stops at the stop point (robotStop) and the participant waits in the zone.',
       'Block sign: its textured faces lie inside the 0.04 m frame and are not visible in the scene (T4-OBS-3). Passenger avatar (observation and researcher views only): the capsule starts 0.08 m above the floor (T4-OBS-4).',
     ],

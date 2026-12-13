@@ -191,7 +191,9 @@ if (run('ROB-005')) {
   c += `<defs><clipPath id="det1"><circle cx="345" cy="72" r="26"/></clipPath></defs><g clip-path="url(#det1)">${drawView(S1, { hidden: false, lw: 0.35 })}</g><circle cx="345" cy="72" r="26" fill="none" stroke="${INK}" stroke-width="${LW.narrow}"/>`;
   c += leader(S1.X(-0.12), S1.Y(1.228), 318, 104, `Gap ${n0(D('gap.mast'))}–32.8 mm`, 'end') + text(314, 108, 'vertical raycast below the mast base', { size: 2.1, anchor: 'end' });
   c += viewLabel(345, 40, 'DETAIL OBS-1 · 1:1', 'mast base · side view');
-  c += `<circle cx="${F.X(0.12)}" cy="${F.Y(1.24)}" r="3" fill="none" stroke="${INK}" stroke-width="${LW.narrow}"/>` + text(F.X(0.12) + 4, F.Y(1.24) - 2.5, 'OBS-1', { size: 2.4, weight: 700 });
+  // F.2 (F-V02): the label sits outside the dashed envelope, with a leader to the marked mast base (it used to lie across
+  // the envelope's edge)
+  c += `<circle cx="${F.X(0.12)}" cy="${F.Y(1.24)}" r="3" fill="none" stroke="${INK}" stroke-width="${LW.narrow}"/>` + line(F.X(0.12) + 2.1, F.Y(1.24) - 2.1, F.X(0.24) + 4, F.Y(1.24) - 7, LW.thin) + text(F.X(0.24) + 5, F.Y(1.24) - 6.2, 'OBS-1', { size: 2.4, weight: 700 });
   const obs = table(FRAME.x0 + 8, FRAME.y1 - 50, [16, 110, 60], [
     ['ID', 'Observation (delivered version, not corrected)', 'Measured on the geometry'],
     ['OBS-1', 'The mast does not touch the shell: gap above the rounded corner', `${n0(D('gap.mast'))}–32.8 mm (raycast)`],
@@ -304,10 +306,11 @@ if (run('ROB-008')) {
   c += text(22, 26 + H + 6, 'Solid arrows: data or control flow inside the simulator. Dashed arrows: relation to what is not modeled, the real reference robot or a proposal.', { size: 2.3 });
   await writeSheet(meta('ROB-008', 'Compañero · functional architecture', 8, {
     // D6: revision B — the only content change is the deceleration of the kinematics box (independent review of phase D)
-    revision: 'B',
+    // F.2: revision C — title block captions 2.2 mm; the labels «what can be pressed» and «drive type (§2)» of E2
+    revision: 'C',
     scale: 'not to scale', projection: null, units: 'mm',
     sourceGeometry: ['docs/technical/diagrams/robot-functional-architecture.mmd'],
-    notes: ['Rev. B (2026-12-12, D6): corrected the deceleration of the kinematics. On arrival, the robot brakes at 0.5 m/s² (profile √(2·a·d)); 1.0 m/s² is only the cap for speed reduction (pause, wait or tight turn). Rev. A said «braking 1.0».', 'IMPLEMENTED: what exists in the code of 7976663 (sources in robot/CAPABILITIES.md). NOT MODELED: does not exist in the prototype and is not represented as existing.', 'DOCUMENTED: facts about the Incheon robot with a source in SOURCE_REGISTER.md; its sensors, dimensions and drive are not published (ROBOT_SPECIFICATION.md §2).', 'FUTURE PROPOSALS: possible lines of work, without specification or commitment; they are not features of the prototype.'],
+    notes: ['Rev. C (2026-12-13, F.2): title block captions enlarged to 2.2 mm; the diagram labels «what can be pressed» and «drive type (§2)» (E2) are kept.', 'Rev. B (2026-12-12, D6): corrected the deceleration of the kinematics. On arrival, the robot brakes at 0.5 m/s² (profile √(2·a·d)); 1.0 m/s² is only the cap for speed reduction (pause, wait or tight turn). Rev. A said «braking 1.0».', 'IMPLEMENTED: what exists in the code of 7976663 (sources in robot/CAPABILITIES.md). NOT MODELED: does not exist in the prototype and is not represented as existing.', 'DOCUMENTED: facts about the Incheon robot with a source in SOURCE_REGISTER.md; its sensors, dimensions and drive are not published (ROBOT_SPECIFICATION.md §2).', 'FUTURE PROPOSALS: possible lines of work, without specification or commitment; they are not features of the prototype.'],
   }), c, ['docs/technical/diagrams/robot-functional-architecture.mmd', 'ROBOT_SPECIFICATION.md']);
 }
 

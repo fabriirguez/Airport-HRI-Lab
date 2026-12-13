@@ -440,6 +440,35 @@
       "ok": true
     },
     {
+      "finding": "F-E04",
+      "id": "harness-throw-string-after-report",
+      "what": "a run that writes a fresh passing report and then throws \"boom\" (no stack trace)",
+      "expected": "error",
+      "result": "error",
+      "detail": {
+        "exit": 1,
+        "exception": true,
+        "freshReport": true,
+        "stderr": "\nnode:internal/modules/run_main:104\n    triggerUncaughtException(\n    ^\nboom\n(Use `node --trace-uncaught ...` to show where the exception was thrown)\n\nNode.js v23.7.0\n",
+        "reason": "exception"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F-E04",
+      "id": "harness-exit-1-passing-report",
+      "what": "a run that writes a fresh report with 0 failed checks and exits 1",
+      "expected": "error",
+      "result": "error",
+      "detail": {
+        "exit": 1,
+        "exception": false,
+        "freshReport": true,
+        "reason": "exit code 1 and report (failed 0) disagree"
+      },
+      "ok": true
+    },
+    {
       "finding": "E4-1",
       "id": "cff-control-en",
       "what": "README.md against CITATION.cff as committed",
@@ -948,6 +977,94 @@
         "expected": "passes",
         "result": "passes",
         "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "F-E01",
+      "id": "cff-yaml-unresolved-alias",
+      "what": "CITATION.cff with «authors: [*missing]» (an alias without its anchor): an explicit YAML error, not an exception",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "CITATION.cff, YAML: construction: Unresolved alias (the anchor must be set before the alias): missing",
+        "CITATION.cff, YAML: construction: Unresolved alias (the anchor must be set before the alias): missing"
+      ],
+      "before": {
+        "tool": "claims.ts of bfbf928",
+        "expected": "error",
+        "result": "error",
+        "detail": "Unresolved alias (the anchor must be set before the alias): missing"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F-E02",
+      "id": "calls-inline-triple-backticks-en",
+      "what": "README.md: a sentence with the figure inside an inline span of three backticks",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "not an approved statement about the draw calls: «The maximum was 49 draw calls throughout the run.»"
+      ],
+      "before": {
+        "tool": "claims.ts of bfbf928",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "F-E02",
+      "id": "calls-fenced-block-en",
+      "what": "README.md: a fenced code block (``` at the start of a line) that reads 49 as the peak of the rehearsal",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "not an approved statement about the draw calls: «peak over the rehearsal: 49 draw calls»"
+      ],
+      "before": {
+        "tool": "claims.ts of bfbf928",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "F-E03",
+      "id": "calls-wrapped-quote-approved-en",
+      "what": "README.md: the first approved statement repeated as a quote wrapped over two «>» lines (positive control)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": [],
+      "before": {
+        "tool": "claims.ts of bfbf928",
+        "expected": "detected",
+        "result": "detected",
+        "detail": [
+          "not an approved statement about the draw calls: «Performance rehearsal: p95 17.6–17.7 ms; at most 49 draw calls»"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "F-E03",
+      "id": "calls-wrapped-quote-misreading-es",
+      "what": "README.es.md: una lectura errónea repartida en dos líneas de cita",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "not an approved statement about the draw calls: «El pico de todo el ensayo fue de 49 llamadas de dibujo.»"
+      ],
+      "before": {
+        "tool": "claims.ts of bfbf928",
+        "expected": "detected",
+        "result": "detected",
+        "detail": [
+          "not an approved statement about the draw calls: «49 llamadas de dibujo.»"
+        ]
       },
       "ok": true
     }

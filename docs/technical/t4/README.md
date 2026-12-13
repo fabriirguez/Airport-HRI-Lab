@@ -60,3 +60,12 @@ node --no-warnings tools/docs/validation/t4-compare.ts
 ```
 
 The sheet SVGs without embedded images, the geometry GLBs, the inventories and the navigation data are **geometric** (identical bytes on regeneration); the PDFs, PNGs, renders and Blender files are **visual**.
+
+## Revision history (F.2)
+
+| Revision | Date | Sheets | Change |
+|---|---|---|---|
+| A | 2026-12-12 | all | first release (phase C, English in phase E) |
+| B | 2026-12-13 | all | F.2: title-block captions 2.2 mm; drawing and table texts of 1.8–1.95 mm raised to 2.0 mm (T4-002, T4-007, T4-008, T4-009, T4-010, T4-011). T4-004 and T4-011, note 2: the counter numbering is didactic (D-028), the airlines and flights are fictitious (it said «fictitious» for all). T4-009: «8-neighbor». T4-011: the 1:50 scale bar of the avatar moves down 6 mm, out of the «Ø0.44» dimension. No dimension or drawn line changes |
+
+Checked with `tools/docs/validation/sheet-layout.ts` (`../validation/sheet-layout.json`): no overlap, no crossed cell, no text out of its box; smallest text 2.0 mm (5.7 pt).

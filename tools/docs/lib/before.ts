@@ -23,6 +23,9 @@ export interface BeforeRun { exit: number | null; stdout: string; stderr: string
 export function runBefore(script: string, args: string[], sha = BEFORE): BeforeRun {
   const dir = beforeTree(sha);
   const r = spawnSync('node', ['--no-warnings', join(dir, script), ...args], { cwd: dir, encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, GIT_DIR: abs('.git'), GIT_WORK_TREE: dir } });
-  // an uncaught exception prints a stack («    at …») to stderr and exits 1 without a structured result
-  return { exit: r.status, stdout: r.stdout ?? '', stderr: (r.stderr ?? '').slice(-600), uncaught: /\n\s+at /.test(r.stderr ?? '') };
+  // an uncaught exception prints a stack («    at …») to stderr and exits 1 without a structured result. F.2 (F-E04): a
+  // thrown value that is not an Error (throw "boom") prints no stack; Node then ends stderr with its «Node.js vX.Y.Z» line
+  // and the «--trace-uncaught» hint, which are taken as an uncaught exception too
+  const err = r.stderr ?? '';
+  return { exit: r.status, stdout: r.stdout ?? '', stderr: err.slice(-600), uncaught: /\n\s+at /.test(err) || /--trace-uncaught/.test(err) || /(^|\n)Node\.js v\d+\.\d+\.\d+\s*$/.test(err) };
 }

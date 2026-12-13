@@ -34,7 +34,10 @@ export function readCff(text: string): CffRead {
   else if (list.length !== 1) yamlErrors.push(`${list.length} YAML documents; CITATION.cff must hold exactly one`);
   for (const d of list) { for (const e of d.errors) yamlErrors.push(`${e.code}: ${e.message.split('\n')[0]}`); for (const w of d.warnings) yamlErrors.push(`warning ${w.code}: ${w.message.split('\n')[0]}`); }
   if (yamlErrors.length) return { data: null, authors: [], yamlErrors, cffErrors };
-  const data = list[0]!.toJS() as unknown;
+  // F.2 (F-E01): building the JavaScript value can still fail on input the parser accepted (an alias whose anchor is not
+  // defined, an alias count over the limit); that is a YAML error of the file, reported as such, never an exception
+  let data: unknown;
+  try { data = list[0]!.toJS(); } catch (e) { return { data: null, authors: [], yamlErrors: [`construction: ${(e as Error).message.split('\n')[0]}`], cffErrors }; }
   if (!isMap(data)) return { data: null, authors: [], yamlErrors, cffErrors: ['the document is not a mapping'] };
   const str = (o: Record<string, unknown>, k: string, where: string, required: boolean): string => {
     const v = o[k];
@@ -119,23 +122,37 @@ export const APPROVED_DRAW_CALL_STATEMENTS: Record<Lang, string[]> = {
     'El p95 se calcula sobre los fotogramas de cada ensayo; las llamadas de dibujo se leyeron una vez por ensayo y vista, en su último fotograma, así que 49 es el mayor de esas 16 lecturas, no el pico de los dos minutos.',
   ],
 };
-/** inline Markdown reduced to its text: HTML tags, images and links, code spans, emphasis (also nested), non-breaking spaces, runs of spaces */
+/** inline Markdown reduced to its text: HTML tags, images and links, code spans of any number of backticks (their text is
+ *  kept, F-E02), emphasis (also nested), non-breaking spaces, runs of spaces */
 export function normalizeInline(s: string): string {
-  return s.replace(/<[^>]+>/g, ' ').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/`([^`]*)`/g, '$1')
+  return s.replace(/<[^>]+>/g, ' ').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/(`+)(?!`)([\s\S]*?[^`])\1(?!`)/g, (_m, _b: string, code: string) => code.trim())
     // strong emphasis delimiters carry no text, so every «**» and «__» is removed (this also undoes nested bold);
     // single «*» or «_» only when they wrap text, so that «A*» or «QB-*» keep their asterisk
     .replace(/\*\*|__/g, '').replace(/(?<![\w*])\*(?=\S)([^*]*?\S)\*(?![\w*])/g, '$1').replace(/(?<![\w_])_(?=\S)([^_]*?\S)_(?![\w_])/g, '$1')
     .replace(/[  ]/g, ' ').replace(/\s+/g, ' ').trim();
 }
-/** the sentences of a Markdown text: a paragraph that continues on the next line is joined (soft line breaks), list
- *  markers, headings and quote markers are removed, the inline Markdown is normalized, and the text is cut after . ! ? */
+/** the sentences of a Markdown text. F.2 (F-E02, F-E03):
+ *  - a fenced code block is only a fence that OPENS a line (``` or ~~~); its lines are kept, each one a block of its own,
+ *    so that nothing visible is removed (three backticks inside a line are an inline code span, not a block);
+ *  - a paragraph that continues on the next line is joined (soft line breaks), also inside a quote: consecutive «>» lines
+ *    form one paragraph, and a quote line with no text separates paragraphs;
+ *  - list markers, headings, quote markers and callout labels are removed, the inline Markdown is normalized, and the text
+ *    is cut after . ! ? */
 export function markdownSentences(md: string): string[] {
   const blocks: string[] = [];
-  for (const line of md.replace(/```[\s\S]*?```/g, '\n').split('\n')) {
-    const starts = /^\s*$|^\s*(?:[-*+]\s|\d+\.\s|#{1,6}\s|>|\||<)/.test(line);
-    if (starts || blocks.length === 0) blocks.push(line); else blocks[blocks.length - 1] += ` ${line}`;
+  let prev: 'text' | 'quote' | 'fence' | null = null, fence: string | null = null;
+  for (const raw of md.split('\n')) {
+    const open = /^ {0,3}(`{3,}|~{3,})/.exec(raw);
+    if (fence) { if (open && open[1]![0] === fence[0] && open[1]!.length >= fence.length && raw.trim() === open[1]) { fence = null; prev = null; } else blocks.push(raw); continue; }
+    if (open) { fence = open[1]!; prev = null; continue; }
+    const quote = /^\s*>/.test(raw), line = quote ? raw.replace(/^\s*>\s?/, '') : raw;
+    if (line.trim() === '') { prev = null; continue; }
+    const starts = /^\s*(?:[-*+]\s|\d+\.\s|#{1,6}\s|\||<)/.test(line);
+    if (!starts && prev !== null && (quote ? prev === 'quote' : prev === 'text' || prev === 'quote')) blocks[blocks.length - 1] += ` ${line}`;
+    else blocks.push(line);
+    prev = quote ? 'quote' : 'text';
   }
-  return blocks.flatMap((b) => { const t = normalizeInline(b.replace(/^\s*(?:[-*+]\s+|\d+\.\s+|#{1,6}\s+|>\s*(?:\[!\w+\]\s*)?)/, '')); return t ? t.split(/(?<=[.!?])\s+(?=\S)/) : []; });
+  return blocks.flatMap((b) => { const t = normalizeInline(b.replace(/^\s*(?:[-*+]\s+|\d+\.\s+|#{1,6}\s+)/, '').replace(/^\s*\[!\w+\]\s*/, '')); return t ? t.split(/(?<=[.!?])\s+(?=\S)/) : []; });
 }
 const TERM: Record<Lang, RegExp> = { en: /\bdraw[- ]?calls?\b/i, es: /llamadas? de dibujo/i };
 /** F-5 (E4) · sentences that mention the figure or the term and are not approved, and approved statements that are missing */

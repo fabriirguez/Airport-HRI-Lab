@@ -53,6 +53,13 @@ Reproducibility classes:
 - **`visual`**: PDF (embedded fonts), PNG, WebGL and Cycles renders, GLB with canvas textures (system fonts rasterize differently on each machine). Binary equality is not required; it is checked with geometric tolerances: envelopes, silhouette IoU and measurements on the PDF.
 - **`documentary`**: hand-written indexes and reports.
 
+**Checking the manifest in a fresh clone or an audit copy (F.2, F-REP01).** `tools/docs/validation/manifest-check.ts` checks every output and every input it can reach. Three kinds of input live outside Git, and the check never treats their absence as a pass:
+- **Private release** (`tools/docs/.cache/release/`): `gh release download docs-t4-models-c1 --dir tools/docs/.cache/release`. Until then, the check counts the three assets and their inputs as «not downloaded» and does not verify them.
+- **Production build of `7976663`** (`tools/docs/.cache/final-dist/`, input of the 8 interface captures made in phase D). It cannot be rebuilt byte for byte: the frozen `vite.config.ts` stamps the build time (`builtAtUtc`) into the bundle, so a new `vite build` of the tag gives a different `index-*.js`. The exact build is the one of the delivery (`dist/` of the reference copy of `7976663`, SHA-256 of `assets/index-DWjMSljD.js` = `ca505511…5b47f39`). Copy it to `tools/docs/.cache/final-dist/` to verify those 8 entries. Without it, the check reports them as «INPUT absent» and fails.
+- **Historical trees** (`{path, ref}` inputs): checked with `git cat-file` and resolved in any clone with the full history.
+
+An audit copy without `.git` or without these folders cannot run the full check. It must say which inputs it could not verify, and why, instead of reporting the manifest as checked.
+
 ## 5. Storage
 
 - **Indicative budget:** 25 MB of new content in Git for all the documentation (Work, review of `6f84474`). Drawings, sources, scripts and compact models go into Git as long as they fit.

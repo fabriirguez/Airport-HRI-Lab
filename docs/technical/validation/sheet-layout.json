@@ -1,0 +1,1583 @@
+{
+  "note": "Layout and legibility of the A3 sheets measured in Chrome on their SVG (tools/docs/validation/sheet-layout.ts). Heights are effective text heights in mm (font-size × scale); 1 mm = 2.835 pt. «diagram» = an embedded diagram (ROB-008).",
+  "sheets": 23,
+  "failing": [],
+  "rows": [
+    {
+      "sheet": "ROB-001",
+      "file": "docs/technical/robot/sheets/ROB-001.svg",
+      "texts": 64,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "dimension": 2.5,
+        "leader": 2.4,
+        "drawing": 2.2,
+        "ref-arrow": 3.2,
+        "scale-bar": 2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "dimension": 0,
+        "leader": 0,
+        "drawing": 0,
+        "ref-arrow": 0,
+        "scale-bar": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "dimension": 0,
+        "leader": 5,
+        "drawing": 4,
+        "ref-arrow": 0,
+        "scale-bar": 7,
+        "notes": 9,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "0",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "100",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "200",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "300",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "400",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "500",
+          "role": "scale-bar",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "ROB-002",
+      "file": "docs/technical/robot/sheets/ROB-002.svg",
+      "texts": 48,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "drawing": 2.2,
+        "scale-bar": 2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "drawing": 0,
+        "scale-bar": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "drawing": 6,
+        "scale-bar": 7,
+        "notes": 7,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "0",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "200",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "400",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "600",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "800",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "1000",
+          "role": "scale-bar",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "ROB-003",
+      "file": "docs/technical/robot/sheets/ROB-003.svg",
+      "texts": 137,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "balloon": 3,
+        "table": 2,
+        "drawing": 2.1,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "balloon": 0,
+        "table": 0,
+        "drawing": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "balloon": 0,
+        "table": 91,
+        "drawing": 3,
+        "notes": 7,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "No.",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Part",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Geometry",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Parameters (mm)",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Envelope x×y×z",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Material",
+          "role": "table",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "ROB-004",
+      "file": "docs/technical/robot/sheets/ROB-004.svg",
+      "texts": 35,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "drawing": 2.2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "drawing": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "drawing": 3,
+        "notes": 6,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "projection of the real meshes · no hidden lines",
+          "role": "drawing",
+          "mm": 2.2
+        },
+        {
+          "s": "«guiding» state · RobotConceptsApp 3/4 camera",
+          "role": "drawing",
+          "mm": 2.2
+        },
+        {
+          "s": "same GLB, studio lighting",
+          "role": "drawing",
+          "mm": 2.2
+        },
+        {
+          "s": "1. Isometric axonometric view (view direction (1, ",
+          "role": "notes",
+          "mm": 2.2
+        },
+        {
+          "s": "pennant and the floor arc, which depend on the sta",
+          "role": "notes",
+          "mm": 2.2
+        },
+        {
+          "s": "2. WebGL render: same settings as the robot view o",
+          "role": "notes",
+          "mm": 2.2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "ROB-005",
+      "file": "docs/technical/robot/sheets/ROB-005.svg",
+      "texts": 66,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "leader": 2.4,
+        "dimension": 2.5,
+        "drawing": 2.1,
+        "table": 2.2,
+        "scale-bar": 2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "leader": 0,
+        "dimension": 0,
+        "drawing": 0,
+        "table": 0,
+        "scale-bar": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "leader": 4,
+        "dimension": 0,
+        "drawing": 7,
+        "table": 12,
+        "scale-bar": 7,
+        "notes": 6,
+        "title-block": 14
+      },
+      "smallest": [
+        {
+          "s": "0",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "100",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "200",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "300",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "400",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "500",
+          "role": "scale-bar",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "ROB-006",
+      "file": "docs/technical/robot/sheets/ROB-006.svg",
+      "texts": 65,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "dimension": 2.5,
+        "leader": 2.4,
+        "drawing": 2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "dimension": 0,
+        "leader": 0,
+        "drawing": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "dimension": 0,
+        "leader": 4,
+        "drawing": 22,
+        "notes": 8,
+        "title-block": 14
+      },
+      "smallest": [
+        {
+          "s": "Idle (idle)",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "Idle · C09 (idle-oral)",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "Choose destination (help)",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "Confirm (help-confirm)",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "Guiding (guiding)",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "Stopped (paused)",
+          "role": "drawing",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "ROB-007",
+      "file": "docs/technical/robot/sheets/ROB-007.svg",
+      "texts": 150,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "drawing": 2.4,
+        "table": 2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "drawing": 0,
+        "table": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "drawing": 12,
+        "table": 108,
+        "notes": 6,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "Variant",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Ring (color · intensity)",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Grip",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Pennant",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Floor arc",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Front screen (title)",
+          "role": "table",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "ROB-008",
+      "file": "docs/technical/robot/sheets/ROB-008.svg",
+      "texts": 62,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "diagram": 2.051080299149939,
+        "drawing": 2.3,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "diagram": 0,
+        "drawing": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "diagram": 27,
+        "drawing": 1,
+        "notes": 10,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "FUTURE PROPOSALS · no specification · not implemen",
+          "role": "diagram",
+          "mm": 2.05
+        },
+        {
+          "s": "DOCUMENTED for the real Incheon robot · ROBOT_SPEC",
+          "role": "diagram",
+          "mm": 2.05
+        },
+        {
+          "s": "NOT MODELED (does not exist in the prototype)",
+          "role": "diagram",
+          "mm": 2.05
+        },
+        {
+          "s": "IMPLEMENTED in the simulator · commit 7976663",
+          "role": "diagram",
+          "mm": 2.05
+        },
+        {
+          "s": "replaces",
+          "role": "diagram",
+          "mm": 2.05
+        },
+        {
+          "s": "abstracts",
+          "role": "diagram",
+          "mm": 2.05
+        }
+      ],
+      "diagram": {
+        "areaShareOfDrawing": 0.444,
+        "minTextMm": 2.05
+      },
+      "problems": 0
+    },
+    {
+      "sheet": "ROB-009",
+      "file": "docs/technical/robot/sheets/ROB-009.svg",
+      "texts": 99,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "dimension": 2.5,
+        "leader": 2.4,
+        "drawing": 2.1,
+        "table": 2.1,
+        "scale-bar": 2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "dimension": 0,
+        "leader": 0,
+        "drawing": 0,
+        "table": 0,
+        "scale-bar": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "dimension": 0,
+        "leader": 1,
+        "drawing": 3,
+        "table": 50,
+        "scale-bar": 7,
+        "notes": 7,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "0",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "100",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "200",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "300",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "400",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "500",
+          "role": "scale-bar",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "ROB-010",
+      "file": "docs/technical/robot/sheets/ROB-010.svg",
+      "texts": 61,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "drawing": 2.2,
+        "table": 2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "drawing": 0,
+        "table": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "drawing": 4,
+        "table": 24,
+        "notes": 6,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "Phase 0 prototype",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Provisional robot",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Concept A «Faro»",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Concept B «Compañero»",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Envelope x × z × y (mm)",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "550 × 550 × 1400",
+          "role": "table",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "T4-001",
+      "file": "docs/technical/t4/sheets/T4-001.svg",
+      "texts": 138,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "disclaimer": 2.4,
+        "drawing": 2,
+        "dimension": 2.5,
+        "leader": 2.4,
+        "north": 3,
+        "legend": 2.1,
+        "scale-bar": 2,
+        "table": 2.2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "disclaimer": 0,
+        "drawing": 0,
+        "dimension": 0,
+        "leader": 0,
+        "north": 0,
+        "legend": 0,
+        "scale-bar": 0,
+        "table": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "disclaimer": 1,
+        "drawing": 21,
+        "dimension": 0,
+        "leader": 1,
+        "north": 0,
+        "legend": 4,
+        "scale-bar": 7,
+        "table": 60,
+        "notes": 9,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "AC-1",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "AC-2",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "AC-3",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "AC-4",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "AC-5",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "AC-6",
+          "role": "drawing",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "T4-002",
+      "file": "docs/technical/t4/sheets/T4-002.svg",
+      "texts": 101,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "disclaimer": 2.4,
+        "dimension": 2.5,
+        "drawing": 2,
+        "leader": 2.4,
+        "north": 3,
+        "legend": 2.1,
+        "scale-bar": 2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "disclaimer": 0,
+        "dimension": 0,
+        "drawing": 0,
+        "leader": 0,
+        "north": 0,
+        "legend": 0,
+        "scale-bar": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "disclaimer": 1,
+        "dimension": 0,
+        "drawing": 24,
+        "leader": 3,
+        "north": 0,
+        "legend": 7,
+        "scale-bar": 7,
+        "notes": 9,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "WZ-CK-A",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "WZ-CK-B",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "WZ-CK-C",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "START-1 (44; 54)",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "robot at rest (44.0; 51.5)",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "documented-relative, didactic,",
+          "role": "drawing",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "T4-003",
+      "file": "docs/technical/t4/sheets/T4-003.svg",
+      "texts": 101,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "disclaimer": 2.4,
+        "drawing": 2,
+        "scale-bar": 2,
+        "dimension": 2.5,
+        "leader": 2.4,
+        "table": 2.1,
+        "north": 3,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "disclaimer": 0,
+        "drawing": 0,
+        "scale-bar": 0,
+        "dimension": 0,
+        "leader": 0,
+        "table": 0,
+        "north": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "disclaimer": 1,
+        "drawing": 6,
+        "scale-bar": 21,
+        "dimension": 0,
+        "leader": 2,
+        "table": 24,
+        "north": 0,
+        "notes": 9,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "crest 14.40",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "trough 11.60",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "0",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "10",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "20",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "30",
+          "role": "scale-bar",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "T4-004",
+      "file": "docs/technical/t4/sheets/T4-004.svg",
+      "texts": 90,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "disclaimer": 2.4,
+        "drawing": 2,
+        "leader": 2.4,
+        "table": 2,
+        "legend": 2.1,
+        "north": 3,
+        "scale-bar": 2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "disclaimer": 0,
+        "drawing": 0,
+        "leader": 0,
+        "table": 0,
+        "legend": 0,
+        "north": 0,
+        "scale-bar": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "disclaimer": 1,
+        "drawing": 16,
+        "leader": 6,
+        "table": 20,
+        "legend": 5,
+        "north": 0,
+        "scale-bar": 7,
+        "notes": 10,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "START-1",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "Destination (robot screen)",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Type",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Place it guides to",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "Robot stop",
+          "role": "table",
+          "mm": 2
+        },
+        {
+          "s": "ZM 2041 · Londres",
+          "role": "table",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "T4-005",
+      "file": "docs/technical/t4/sheets/T4-005.svg",
+      "texts": 66,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "disclaimer": 2.4,
+        "dimension": 2.5,
+        "drawing": 2.2,
+        "scale-bar": 2,
+        "leader": 2.4,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "disclaimer": 0,
+        "dimension": 0,
+        "drawing": 0,
+        "scale-bar": 0,
+        "leader": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "disclaimer": 1,
+        "dimension": 0,
+        "drawing": 7,
+        "scale-bar": 14,
+        "leader": 3,
+        "notes": 7,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "0",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "4",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "8",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "12",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "16",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "20",
+          "role": "scale-bar",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "T4-006",
+      "file": "docs/technical/t4/sheets/T4-006.svg",
+      "texts": 58,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "disclaimer": 2.4,
+        "dimension": 2.5,
+        "drawing": 2,
+        "scale-bar": 2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "disclaimer": 0,
+        "dimension": 0,
+        "drawing": 0,
+        "scale-bar": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "disclaimer": 1,
+        "dimension": 0,
+        "drawing": 5,
+        "scale-bar": 14,
+        "notes": 7,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "0",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "4",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "8",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "12",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "16",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "20",
+          "role": "scale-bar",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "T4-007",
+      "file": "docs/technical/t4/sheets/T4-007.svg",
+      "texts": 44,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "disclaimer": 2.4,
+        "drawing": 2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "disclaimer": 0,
+        "drawing": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "disclaimer": 1,
+        "drawing": 10,
+        "notes": 9,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "same oblique camera (−30; 55; 110) → (72; 0; 28), ",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "same camera; suns with the direction of the scene ",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "towards block 796–799",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "build of unchanged src/",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "visible lines of the real geometry; not to scale",
+          "role": "drawing",
+          "mm": 2.2
+        },
+        {
+          "s": "1. Axonometric view: parallel projection from the ",
+          "role": "notes",
+          "mm": 2.2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "T4-008",
+      "file": "docs/technical/t4/sheets/T4-008.svg",
+      "texts": 67,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "disclaimer": 2.4,
+        "drawing": 2,
+        "scale-bar": 2,
+        "legend": 2.1,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "disclaimer": 0,
+        "drawing": 0,
+        "scale-bar": 0,
+        "legend": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "disclaimer": 1,
+        "drawing": 10,
+        "scale-bar": 13,
+        "legend": 7,
+        "notes": 9,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "94,308 of 184,320 cells blocked (51.2 %) · footpri",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "94,644 of 184,320 cells blocked (51.3 %) · footpri",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "92,692 of 184,320 cells blocked (50.3 %) · footpri",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "92,926 of 184,320 cells blocked (50.4 %) · footpri",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "0",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "10",
+          "role": "scale-bar",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "T4-009",
+      "file": "docs/technical/t4/sheets/T4-009.svg",
+      "texts": 106,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "disclaimer": 2.4,
+        "drawing": 2,
+        "table": 2,
+        "legend": 2.1,
+        "north": 3,
+        "scale-bar": 2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "disclaimer": 0,
+        "drawing": 0,
+        "table": 0,
+        "legend": 0,
+        "north": 0,
+        "scale-bar": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "disclaimer": 1,
+        "drawing": 9,
+        "table": 49,
+        "legend": 5,
+        "north": 0,
+        "scale-bar": 7,
+        "notes": 9,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "CK-A",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "CK-B",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "START-1",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "rest",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "ZM2041 / ZM2043",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "ZK1187",
+          "role": "drawing",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "T4-010",
+      "file": "docs/technical/t4/sheets/T4-010.svg",
+      "texts": 166,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "disclaimer": 2.4,
+        "drawing": 2,
+        "scale-bar": 2,
+        "legend": 2.1,
+        "table": 2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "disclaimer": 0,
+        "drawing": 0,
+        "scale-bar": 0,
+        "legend": 0,
+        "table": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "disclaimer": 1,
+        "drawing": 11,
+        "scale-bar": 7,
+        "legend": 4,
+        "table": 110,
+        "notes": 9,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "AC-1",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "AC-2",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "AC-3",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "AC-4",
+          "role": "drawing",
+          "mm": 2
+        },
+        {
+          "s": "0",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "10",
+          "role": "scale-bar",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "T4-011",
+      "file": "docs/technical/t4/sheets/T4-011.svg",
+      "texts": 96,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "disclaimer": 2.4,
+        "leader": 2.4,
+        "drawing": 2,
+        "dimension": 2.5,
+        "scale-bar": 2,
+        "table": 2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "disclaimer": 0,
+        "leader": 0,
+        "drawing": 0,
+        "dimension": 0,
+        "scale-bar": 0,
+        "table": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "disclaimer": 1,
+        "leader": 2,
+        "drawing": 3,
+        "dimension": 0,
+        "scale-bar": 13,
+        "table": 18,
+        "notes": 9,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "0",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "1",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "2",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "3",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "4",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "5",
+          "role": "scale-bar",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "TPL-000",
+      "file": "docs/technical/validation/TPL-000-plantilla.svg",
+      "texts": 47,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "drawing": 2.3,
+        "scale-bar": 2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "drawing": 0,
+        "scale-bar": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "drawing": 5,
+        "scale-bar": 7,
+        "notes": 4,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "0",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "100",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "200",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "300",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "400",
+          "role": "scale-bar",
+          "mm": 2
+        },
+        {
+          "s": "500",
+          "role": "scale-bar",
+          "mm": 2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    },
+    {
+      "sheet": "VAL-ROB-001",
+      "file": "docs/technical/validation/robot/VAL-ROB-001.svg",
+      "texts": 70,
+      "outOfPage": [],
+      "outOfFrame": [],
+      "overlaps": [],
+      "titleCellCrossings": [],
+      "boxOverflow": [],
+      "minHeightMm": {
+        "drawing": 2.2,
+        "table": 2.2,
+        "notes": 2.2,
+        "title-block": 2.2
+      },
+      "below2mm": {
+        "drawing": 0,
+        "table": 0,
+        "notes": 0,
+        "title-block": 0
+      },
+      "below2_5mm": {
+        "drawing": 9,
+        "table": 25,
+        "notes": 10,
+        "title-block": 13
+      },
+      "smallest": [
+        {
+          "s": "WebGL (application)",
+          "role": "drawing",
+          "mm": 2.2
+        },
+        {
+          "s": "Blender (silhouette)",
+          "role": "drawing",
+          "mm": 2.2
+        },
+        {
+          "s": "Drawing (lines) over the silhouette",
+          "role": "drawing",
+          "mm": 2.2
+        },
+        {
+          "s": "WebGL (application)",
+          "role": "drawing",
+          "mm": 2.2
+        },
+        {
+          "s": "Blender (silhouette)",
+          "role": "drawing",
+          "mm": 2.2
+        },
+        {
+          "s": "Drawing (lines) over the silhouette",
+          "role": "drawing",
+          "mm": 2.2
+        }
+      ],
+      "diagram": null,
+      "problems": 0
+    }
+  ]
+}

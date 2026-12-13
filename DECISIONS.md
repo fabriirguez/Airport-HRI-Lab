@@ -2,61 +2,85 @@
 
 Format: ID · date · status (proposed / accepted / superseded) · context · decision · alternatives · consequences. Phase 0 decisions remain in **proposed** status until the user's review.
 
-## D-001 · 2026-12-01 · proposed · Independent repository and phase-based workflow
+## D-001 · 2026-12-01 · proposed → **applied** (F.2 closure, 2026-12-13) · Independent repository and phase-based workflow
 Context: the project must coexist with WorldLore without touching it and follow a similar phase-based validation system.
 Decision: folder `~/Projects/Airport-HRI-Lab` with its own git repository (branch `main`), root documents (`CLAUDE.md`, `PROJECT_SCOPE.md`, `SOURCE_REGISTER.md`, `ROBOT_SPECIFICATION.md`, `DECISIONS.md`), a roadmap with acceptance criteria and one report per phase. No phase starts without a review of the previous one.
 Alternatives: monorepo with WorldLore (discarded: unnecessary coupling).
 Consequences: explicit traceability; documentation cost accepted.
 
-## D-002 · 2026-12-01 · proposed · Stack and versions
+*F.2 closure (2026-12-13):* status applied. Evidence: own repository (private GitHub repository fabriirguez/Airport-HRI-Lab) and a report per phase in docs/phases (phase 0, blocks 1–10, documentation phases A–E).
+
+## D-002 · 2026-12-01 · proposed → **applied, with TypeScript 5** (F.2 closure, 2026-12-13) · Stack and versions
 Context: stack set by the user (React, TypeScript, Vite, Three.js, R3F, Zustand, Vitest, Playwright). Current versions on npm (A-05).
 Decision: React 19 + @react-three/fiber 9 (R3F 9 requires React 19), three 0.187, Vite 8, TypeScript 7, Zustand 5, Vitest 5, Playwright 1.65. They will be installed in Phase 1 and pinned with a lockfile; if any combination fails, the specific major version is downgraded and noted here.
 Alternatives: Vite 7 / TS 5 (more conservative). To be decided in Phase 1 with installation and build evidence.
 Consequences: modern ecosystem; risk of early incompatibilities mitigated by the Phase 1 gate.
 
-## D-003 · 2026-12-01 · proposed · No backend; local persistence and client-side export
+*F.2 closure (2026-12-13):* status applied, with TypeScript 5. Evidence: installed versions (package-lock.json): React 19.3.1, @react-three/fiber 9.8.2, three 0.187.0, Vite 8.4.0, Zustand 5.1.0, Vitest 5.1.2, Playwright 1.65.2 and TypeScript 5.9.3, not 7.
+
+## D-003 · 2026-12-01 · proposed → **partly applied** (F.2 closure, 2026-12-13) · No backend; local persistence and client-side export
 Decision: all state lives in the browser (Zustand + IndexedDB/localStorage for sessions); CSV/JSON export generated on the client. No external services.
 Consequences: static deployment; participant data are downloaded at the end of each session and kept in the researcher's custody.
 
-## D-004 · 2026-12-01 · proposed · Scenario: Floor 2 (Departures/check-in) of T4, schematic section
+*F.2 closure (2026-12-13):* status partly applied. Evidence: no backend, and the session is exported from the client (JSON and CSV), but there is no local persistence: src/ uses neither IndexedDB nor localStorage, so the session lives in memory until it is downloaded.
+
+## D-004 · 2026-12-01 · proposed → **superseded** (F.2 closure, 2026-12-13) · Scenario: Floor 2 (Departures/check-in) of T4, schematic section
 Context: Aena does not publish PDF drawings (T-01); the CRTM drawing (T-02) gives the floor-level schema without dimensions; the architectural press (T-05) describes three linear modules, skylights of the "cañón" type (the term of the source), Y-shaped pillars colored by zone and a bamboo ceiling; the hall dimension "72 m wide" is unverified (T-07).
 Decision: model a rectangular section of Floor 2 of approximately 180 × 72 m (length × width) with: a row of check-in islands with counters numbered in the 800–900 range (T-04), a retail area, information points, vertical circulation cores (stairs/elevators) and access to security control as a final "destination". The width is parameterized (`floor.width`) so it can be adjusted once T-07 is verified. The geometry will be schematic (volumes, simplified signage, colored Y-shaped pillars as orientation references).
 Alternatives: Floor 0 (arrivals; fewer robot use cases), Floor 1 (boarding; sterile area, less variety of tasks).
 Consequences: natural experimental tasks (finding a counter, reaching security, locating information); verticality is lost (elevators only as a destination).
 
-## D-005 · 2026-12-01 · proposed · Robot as a parameterized archetype, not a replica
+*F.2 closure (2026-12-13):* status superseded. Evidence: the modeled sector is 144 × 80 m (D-014, D-017 and D-021), not about 180 × 72 m.
+
+## D-005 · 2026-12-01 · proposed → **applied, with other values** (F.2 closure, 2026-12-13) · Robot as a parameterized archetype, not a replica
 Context: there are no published specifications of the 2026 robot (ROBOT_SPECIFICATION §2).
 Decision: simulated robot = "service guide robot" archetype with initial order-of-magnitude physical parameters (envelope 0.55 × 1.40 × 0.55 m; 1.0 m/s) taken from the category (S-06) and declared as assumptions. All parameters are exported with each session. Visible "schematic representation" label.
 Consequences: methodological honesty; possibility of parametric studies (height, speed, social distance).
 
-## D-006 · 2026-12-01 · proposed · Robot state machine and guide/patrol model
+*F.2 closure (2026-12-13):* status applied, with other values. Evidence: the robot is a parameterized archetype; its final values are in ROBOT_SPECIFICATION.md §5.2.
+
+## D-006 · 2026-12-01 · proposed → **superseded** (F.2 closure, 2026-12-13) · Robot state machine and guide/patrol model
 Decision: states `idle | approach | interact | guide | patrol | return | error`, with a `guide → patrol` transition triggered by an emergency event (Control Room or script), implemented as a pure state machine in `src/sim/robot/` without React/Three dependencies, testable in Vitest.
 Consequences: the "conceptual" Control Room representation is a direct reflection of the state.
 
-## D-007 · 2026-12-01 · proposed · Scripted dialogue + Wizard of Oz, no LLM
+*F.2 closure (2026-12-13):* status superseded. Evidence: the final states are those of the mission (ROBOT_STATES in src/sim/mission/mission.ts), without patrol (D-031).
+
+## D-007 · 2026-12-01 · proposed → **partly applied** (F.2 closure, 2026-12-13) · Scripted dialogue + Wizard of Oz, no LLM
 Decision: the robot responds through a multilingual dialogue tree (JSON) and/or manual responses from the researcher (WoZ). No LLM or speech recognition is integrated.
 Consequences: experimental control and reproducibility; documented as a difference from the real system (which uses an LLM).
 
-## D-008 · 2026-12-01 · proposed · Separation of `sim.*` / `participant.*` data
+*F.2 closure (2026-12-13):* status partly applied. Evidence: fixed screen flow, and C09 Wizard of Oz with the closed script c09-v2 (D-033); there is no multilingual dialogue tree.
+
+## D-008 · 2026-12-01 · proposed → **superseded by the actor model** (F.2 closure, 2026-12-13) · Separation of `sim.*` / `participant.*` data
 Decision: event schema with mandatory fields `source ∈ {sim, participant, researcher}`, `t_sim` (simulation clock, ms) and `t_wall` (ISO 8601). CSV exports include the `source` column. `participant.*` data are never generated automatically.
 Consequences: any analysis can filter by origin; this avoids confusing internal metrics with human data.
 
-## D-009 · 2026-12-01 · proposed · Languages
+*F.2 closure (2026-12-13):* status superseded by the actor model. Evidence: events carry an actor (participant, robot, moderator, operator, system) and the clock t_elapsed instead of t_sim; the CSV files carry an origin column (D-030).
+
+## D-009 · 2026-12-01 · proposed → **not applied** (F.2 closure, 2026-12-13) · Languages
 Decision: ES/EN base in Phase 3 with i18n via JSON files; KO/ZH/JA/FR as an extension if the protocol requires it (the real system offers KO/EN/ZH/JA + FR/ES through interpretation, S-02).
 Consequences: translation cost deferred; structure ready.
 
-## D-010 · 2026-12-01 · proposed · Grid navigation + in-house A*
+*F.2 closure (2026-12-13):* status not applied. Evidence: the interface is in Spanish only; English labels exist in the data only as a fallback.
+
+## D-010 · 2026-12-01 · proposed → **applied, with 0.25 m cells** (F.2 closure, 2026-12-13) · Grid navigation + in-house A*
 Decision: 2D occupancy map (0.5 m cell) derived from the floor plan schema; deterministic A* implemented in `src/sim/nav/` with tests. A navmesh (three-pathfinding / recast) is evaluated only if the grid proves insufficient.
 Alternatives: three-pathfinding (navmesh; requires mesh authoring), yuka (steering; adds complexity).
 Consequences: reproducible and testable trajectories; less realistic smoothing (mitigated with path smoothing).
 
-## D-011 · 2026-12-01 · proposed · Robot 3D model: procedural in code, Blender optional
+*F.2 closure (2026-12-13):* status applied, with 0.25 m cells. Evidence: own deterministic A* (src/sim/nav) on a grid of 0.25 m cells (cellSize of the floor plan), not 0.5 m.
+
+## D-011 · 2026-12-01 · proposed → **applied; design superseded** (F.2 closure, 2026-12-13) · Robot 3D model: procedural in code, Blender optional
 Context: Blender is not installed on the development machine; study in `docs/research/ROBOT_MODELING_STUDY.md`.
 Decision: the robot is built from parameterized primitives in Three.js (`src/scene/robot/`), with a prototype verifiable in Node (`tools/robot-proto/`). An equivalent Blender script (`tools/blender/robot_procedural.py`) is kept to produce a higher-quality glTF when Blender is available; until then it is unverified.
 Consequences: zero dependency on external assets for the robot; parametric consistency between simulation and model.
 
-## D-012 · 2026-12-01 · proposed · Documentation language
+*F.2 closure (2026-12-13):* status applied; design superseded. Evidence: the robot is built procedurally in code; its design is concept B «Compañero» (D-024, D-025).
+
+## D-012 · 2026-12-01 · proposed → **applied (historical)** (F.2 closure, 2026-12-13) · Documentation language
 Decision: project documentation in Spanish; code, identifiers, tests and commits in English (same convention as WorldLore).
+
+*F.2 closure (2026-12-13):* status applied (historical). Evidence: documentation in Spanish and code in English until 2026-12-12; D-035 made the documentation English and keeps the Spanish originals in docs/history/es/.
 
 ## D-013 · 2026-12-01 · proposed v0.2 (revised after Work's adjustments; closure pending authorization) · Modeling pipeline: semantic SVG → JSON as the single geometric source; Blender subject to approval
 Context: request to reconstruct a recognizable sector of T4 from public references and to study scripted Blender from TRAE. Full proposal in `docs/research/MODELING_PIPELINE_PROPOSAL.md`.
@@ -70,8 +94,10 @@ Revision v0.2 (2026-12-01): incorporates T-12 and S-01 as sources for P2 and for
 Decision: Madrid-Barajas T4, **P2 check-in area**, a single floor, a single main mission (asking to be accompanied to a counter). At least two didactic counters with the simulator's own identifiers (`CK-A`, `CK-B`); destination catalog extensible through configuration (test: `CK-C`). Start zone `START-1` and a visible landmark. Check-in, flights, checkpoints and floor changes are not simulated. Reference robot: Incheon guide/patrol robot, May 2026 generation; permanent notice «Prototipo académico · escenario hipotético T4-P2» ("Academic prototype · hypothetical scenario T4-P2"). Dimensions, speeds and distances remain configurable assumptions.
 Supersedes the "proposed" part of D-004 (section ≈180 × 72 m): the section and its scale become `data-assumption` in the SVG and are fixed when it is drawn.
 
-## D-015 · 2026-12-01 · open (Fabricio's decision) · Policy on third-party material in the repository
+## D-015 · 2026-12-01 · open (Fabricio's decision) → **applied** (F.2 closure, 2026-12-13) · Policy on third-party material in the repository
 Context: press photos © IIAC/media outlets already in the history (ebc55b5); Aena's legal notice (T-11). Options in `assets/MANIFEST.md`. In the meantime: all new third-party material goes to `assets/reference-private/` (ignored), and no third-party material enters `public/`.
+
+*F.2 closure (2026-12-13):* status applied. Evidence: assets/MANIFEST.md records the rule as applied («the remote only receives links, provenance and observations of third-party references, never the files»); assets/reference-private/ is ignored by Git and has no tracked file (checked by tools/docs/lib/invariants.ts); Fabricio kept this rule as a standing instruction in every documentation phase.
 
 ## D-016 · 2026-12-01 · proposed · Minimum attempt contract (Maestro §6)
 Decision: session with `appVersion`, `scenarioId`, `floorplanHash`, `sessionType` (demo/pilot/study), `participantCode`, `condition`, `taskId`, `destinationId`, `attempt`, `seed`, `robotParams`; events with `seq`, `t_elapsed` (monotonic), `t_wall`, `actor` (participant/robot/moderator/system), `type`, `data`; passenger and robot poses at a declared interval (5 Hz by default, assumption). Time starts when the instruction is accepted; success = the passenger enters the `waitZone` of the correct counter after having requested guidance and stays there for `dwellSeconds` (assumption); the attempt also ends by abandonment or by a preset limit, with a reason. Outcomes: independent arrival, assisted arrival, wrong destination, abandonment. The experiment pause is counted separately from the robot stop requested in the task. Measurement at ×1; auto-follow is a marked illustrative view. Adjusts D-008 (actor instead of only `source`; the sim/participant/researcher separation is kept as `actor`).
@@ -119,6 +145,8 @@ Update 2026-12-02 (Work's review of 671eed7):
 ## D-022 · 2026-12-02 · proposed (block 3) · Activation of floor plan v2 and exact route endpoints
 1. The active floor plan becomes v2 (proposal C of D-021), with hash `1c6707e1dba8…`. v1 is frozen for the historical comparator. The scenario places the robot at (44, 51.5). The robot's design does not change in this block.
 2. `findPath` starts at the exact origin position and ends at the exact destination point, not at the center of the cell. The added segments stay within the free start and end cells, so the guaranteed clearance is maintained. Final routes: robot 35.87 m to A and 35.95 m to B; passenger 38.37 and 38.43 m.
+
+*F.2 closure (2026-12-13):* the route lengths recorded with proposal C (35.51 / 35.60 m robot, 38.01 / 38.08 m passenger) were measured before this decision changed src/sim/nav/astar.ts. On the same plan and the same cells, the exact origin and goal add 0.1768 m each, which gives 35.87 / 35.95 m and 38.37 / 38.43 m. The recorded figures are kept; evidence in docs/technical/validation/t4/ef1-routes.json (E-F1). The status of this heading is left as written.
 
 ## D-023 · 2026-12-02 · record (Work's review of c941946) · Result of the defense rehearsal on the M2
 - **M-9:** meets the rehearsal's smoothness threshold (p95 ≤ 33 ms) in all five runs, at 1920 × 1080 / DPR 1 and at native resolution / DPR 2, with the passenger and researcher views open.
@@ -226,6 +254,8 @@ Update 2026-12-02 (Work's review of 671eed7):
 - **Attempt of each pose (Work's review of `bd24dcd`):** each pose records the attempt current when it was captured (`poses[].attempt`) and the CSV uses it as is. The previous event-based derivation assigned the pose captured at the instant of a restart to the new attempt. For files without that data, the reconstruction from restarts and the `unknown` cases are in `docs/DATA_DICTIONARY.md` §3.1.
 - **Startup without external access (F1-13):** an E2E test that blocks any host other than the local server and runs through the mission and exports in both scenarios; it requires that no external request be attempted.
 
+*F.2 closure (2026-12-13):* the figure of 23 event types is kept as written. It could not be reproduced: at the commit of its acceptance (46b0fee) the push calls of src/ use 25 distinct types (counted with the rule of the architecture verifier) and the data dictionary names 24. The final version has 45 (architecture-verification.json).
+
 ## D-031 · 2026-12-08 · **accepted** (Work, 2026-12-08; PR #16 merged at `f8b3ee5`, head `ed2e313`) · Adaptive following and collisions as optional conditions
 - **Context:** Work's decisions of 2026-12-08 (`docs/phases/PLAN_CIERRE.md` §7). Fixed guiding is the historical behavior and remains the default.
 - **Two independent settings** in `params` (and therefore in `config.paramsHash`, in `meta.conditions` and in all exports). In the passenger view they are selected with `?following=adaptive` and `?collisions=on`:
@@ -283,6 +313,8 @@ Update 2026-12-02 (Work's review of 671eed7):
   - **Correction:** the controls end before the robot panel and grow upward. At 1280 × 720 in check-in, the panel covered the shortcuts checkbox. Full-visibility test between 641 and 1920 px.
   - **VoiceOver:** pending a manual check by Fabricio before the defense. «región de estado actualizada y verificada automáticamente» ("status region updated and automatically verified") is distinguished from «mensaje escuchado con VoiceOver» ("message heard with VoiceOver"), and no accessibility conformance is claimed.
 
+*F.2 closure (2026-12-13):* 23 catalogue entries was the figure of its block (14855a7 has 23 ST entries); the final version has 32 (src/apps/inspect/stateCatalogue.ts).
+
 ## D-033 · 2026-12-10 · **accepted** (Work, 2026-12-10; PR #19 merged at `8feea4f`, head `cdbe5e5`) · C09 «Mago de Oz» ("Wizard of Oz") mode: operator in another window, closed script and mixed interaction
 - **Context:** Work's authorization of 2026-12-10 for block 9 (C09; F3-1…F3-3; R6, R12; D-007). The academic version `8a91a40` and the default mission do not change.
 - **Scope:** C09 mode is optional (`?mode=wizard`) and exists only for the A/B mission, task T-A, fixed guiding and collisions off. Any other combination is rejected **before** the session is created: a notice in the passenger view and an error in the simulation.
@@ -338,6 +370,8 @@ Update 2026-12-02 (Work's review of 671eed7):
   - **Names and counts:** the on-screen way out is counted separately from clarifications; «turnos posteriores a una aclaración» ("turns following a clarification") replaces «reformulaciones» ("rephrasings"), which is reserved for a coding of what was said.
   - **C09 welcome:** without «Pedir ayuda» (accepted). Robot B's printed label says «Pide ayuda hablando» ("Ask for help by speaking") only in C09, and the initial card does not invite touching the screen before speaking.
   - **Version label** `0.4.0-b9`, approved by Work; commit, hashes and export compatibility unchanged.
+
+*F.2 closure (2026-12-13):* erratum. «Four categories» describes the first script, c09-v1 (58df637). The script accepted with this decision (cdbe5e5) is c09-v2, with five categories: clear_A, clear_B, ambiguous, out_of_catalogue, off_task.
 
 ## D-034 · 2026-12-11 · **accepted** (Work, 2026-12-11, technical sign-off on `2b70b6c`; replayer limits and the estimated nature of the finish retained) · Session replayer and scoped visual finish
 - **Context:** closure of the simulator (Work, 2026-12-10): block 10 grouped with the replayer (C10; F3-4, F3-5; R8), scoped visual finish, documentation for Claude Desktop and final validation. The default mission and the academic reference `8a91a40` do not change.

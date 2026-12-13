@@ -54,3 +54,20 @@ Provenance: **documented-relative** = relative position taken from a source (ID 
 ## Start
 
 `START-1` at (44, 54), radius 1 m.
+
+## Historical context and traceability (F.2, 2026-12-13)
+
+This section was added after the fact. The inventory above, its heading, the figure `t4-p2-proposal-C-figure.svg` and `t4-p2-proposal-C.compiled.json` stay as they were recorded on 2026-12-02 (commit `33b6186`); nothing in them is rewritten.
+
+- **Heading.** «Didactic section … with no island-to-island correspondence and no scale calibration (D-017)» is the description of floor plan v1, carried by the compiler when this proposal was produced. It does not describe proposal C: its islands are R2–R5 of T-12 p. 14 at the estimated documentary scale C (D-021, accepted on 2026-12-02), as the table shows in its sources. «(not active)» was true on that date. Proposal C then became the active floor plan v2 (D-022, `src/data/floorplans/t4-p2-checkin.json`). The two plans have the same geometry and differ only in id, version, title and description, which is why their hashes differ (`ea196438…` here, `1c6707e1…` active).
+- **Route lengths (E-F1).** The lengths recorded here were measured with the navigation of `33b6186`, where a path joins the centers of the cells. D-022 (`8a91a40`, `src/sim/nav/astar.ts`) made the path start at the exact origin and end at the exact goal. On the same plan and the same cells, the final lengths are the recorded ones plus those two segments, 0.1768 m each (half the diagonal of a 0.25 m cell):
+
+  | Route | Recorded (2026-12-02) | Final (D-022) |
+  |---|---:|---:|
+  | Robot to A | 35.51 m | 35.87 m |
+  | Robot to B | 35.60 m | 35.95 m |
+  | Passenger to A | 38.01 m | 38.37 m |
+  | Passenger to B | 38.08 m | 38.43 m |
+
+  Evidence: [`ef1-routes.json`](../../technical/validation/t4/ef1-routes.json) (`tools/docs/validation/ef1-routes.ts`). It runs the proposal tool of `33b6186` as it was, and again with only `astar.ts` of `8a91a40`, and checks that the first run reproduces these recorded figures and the second gives those of `docs/technical/t4/data/navigation.json`.
+

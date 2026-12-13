@@ -71,11 +71,11 @@
     },
     {
       "src": "docs/technical/t4/sheets/T4-001.png",
-      "bytes": 210403
+      "bytes": 212763
     },
     {
       "src": "docs/technical/t4/sheets/T4-007.png",
-      "bytes": 836282
+      "bytes": 839267
     },
     {
       "src": "docs/technical/renders/cycles/companero_states_lineup_cycles.jpg",
@@ -83,11 +83,11 @@
     },
     {
       "src": "docs/technical/robot/sheets/ROB-001.png",
-      "bytes": 140752
+      "bytes": 144113
     },
     {
       "src": "docs/technical/robot/sheets/ROB-010.png",
-      "bytes": 106042
+      "bytes": 108980
     },
     {
       "src": "docs/assets/readme/logo-light.es.svg",
@@ -130,7 +130,7 @@
       "bytes": 751
     }
   ],
-  "imageBytes": 2851133,
+  "imageBytes": 2862777,
   "assets": [
     {
       "path": "docs/assets/readme/README.md",

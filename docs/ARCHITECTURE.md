@@ -641,7 +641,7 @@ flowchart TB
 <!-- ARQ-13 -->
 ```mermaid
 %% ARQ-13 · Correspondence of cases C01–C10 with the implementation of 7976663 (status at closure in docs/TRACEABILITY.md §5).
-%% «not in 8a91a40, since block N»: the view does not exist in 8a91a40 (the version of the screenshots of the academic report) and was added in block N,
+%% «not in 8a91a40, since block N»: the view does not exist in 8a91a40 (the version the academic report describes) and was added in block N,
 %% before the final version 7976663 (checked with git by verify-architecture.ts).
 flowchart LR
   subgraph CASES["Cases of Part 2"]
@@ -686,7 +686,7 @@ flowchart LR
 
 The status of each case is the one in [TRACEABILITY.md §5 "Status at closure"](TRACEABILITY.md#5-status-at-closure-block-10-2026-12-11).
 
-**Version distinction.** The academic report uses screenshots of `8a91a40`, a version that only has the passenger and researcher views. Inspection (C01), the operator (C09) and replay (C10) **do not exist in `8a91a40`**: they were added in blocks 8, 9 and 10 (`c3346df`, `58df637`, `16f146e`) and are in the final version `7976663`. The verifier checks both things with Git: that the view is not in `git show 8a91a40:src/main.tsx`, and the block of the commit that added its component.
+**Version distinction.** The academic report describes `8a91a40`, a version that only has the passenger and researcher views (F.2: the report contains no screenshots of the simulator; it was written on 2026-12-03, before blocks 6–10). Inspection (C01), the operator (C09) and replay (C10) **do not exist in `8a91a40`**: they were added in blocks 8, 9 and 10 (`c3346df`, `58df637`, `16f146e`) and are in the final version `7976663`. The verifier checks both things with Git: that the view is not in `git show 8a91a40:src/main.tsx`, and the block of the commit that added its component.
 
 ## 15. What does not exist in the code
 

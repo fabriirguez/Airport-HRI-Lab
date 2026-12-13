@@ -142,6 +142,10 @@
       "generator": "tools/docs/i18n/retext-json.ts"
     },
     {
+      "path": "docs/technical/validation/blender-inspection.json",
+      "generator": "tools/docs/validation/blender-inspect.ts"
+    },
+    {
       "path": "docs/technical/validation/gltf-regression.json",
       "generator": "tools/docs/validation/tests/gltf-validation.regression.ts"
     },
@@ -160,6 +164,14 @@
     {
       "path": "docs/technical/validation/t4/blender_bboxes.json",
       "generator": "tools/docs/t4/blender.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/blender_bboxes_from_blend.json",
+      "generator": "tools/docs/validation/blender-inspect.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/ef1-routes.json",
+      "generator": "tools/docs/validation/ef1-routes.ts"
     }
   ],
   "rows": [
@@ -311,8 +323,8 @@
       "path": "docs/assets/readme/facts.json",
       "generator": "tools/docs/readme/facts.ts",
       "regenerated": false,
-      "before": "bcf0477619b72443",
-      "after": "bcf0477619b72443",
+      "before": "c887eba2e0dc463b",
+      "after": "c887eba2e0dc463b",
       "identical": true
     },
     {
@@ -495,8 +507,8 @@
       "path": "docs/technical/robot/sheets/ROB-001.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "8127846f6f8f4e1e",
-      "after": "8127846f6f8f4e1e",
+      "before": "3d925eec842c21ff",
+      "after": "3d925eec842c21ff",
       "identical": true
     },
     {
@@ -511,56 +523,56 @@
       "path": "docs/technical/robot/sheets/ROB-002.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "f5b2d748fce977d2",
-      "after": "f5b2d748fce977d2",
+      "before": "2ef2d70d41ac4214",
+      "after": "2ef2d70d41ac4214",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-003.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "4ecf569d1591fead",
-      "after": "4ecf569d1591fead",
+      "before": "c0081eeaa5287f6b",
+      "after": "c0081eeaa5287f6b",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-005.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "8ec1da7af230290e",
-      "after": "8ec1da7af230290e",
+      "before": "8591d864e79fe309",
+      "after": "8591d864e79fe309",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-008.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "de54f2575165687c",
-      "after": "de54f2575165687c",
+      "before": "b6a52fa983e552ad",
+      "after": "b6a52fa983e552ad",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-009.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "b491f0b8b6d2a3af",
-      "after": "b491f0b8b6d2a3af",
+      "before": "11df84ad900bf2ca",
+      "after": "11df84ad900bf2ca",
       "identical": true
     },
     {
       "path": "docs/technical/robot/sheets/ROB-010.svg",
       "generator": "tools/docs/robot/sheets.ts",
       "regenerated": true,
-      "before": "8be04f213086fd5a",
-      "after": "8be04f213086fd5a",
+      "before": "977f5910a4b31196",
+      "after": "977f5910a4b31196",
       "identical": true
     },
     {
       "path": "docs/technical/t4/DIMENSIONS.md",
       "generator": "tools/docs/t4/docs-md.ts",
       "regenerated": true,
-      "before": "15acc301d76183e0",
-      "after": "15acc301d76183e0",
+      "before": "35bd417caf984611",
+      "after": "35bd417caf984611",
       "identical": true
     },
     {
@@ -623,64 +635,64 @@
       "path": "docs/technical/t4/sheets/T4-001.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "26833a8577d6e993",
-      "after": "26833a8577d6e993",
+      "before": "9a655f3bd4fd5785",
+      "after": "9a655f3bd4fd5785",
       "identical": true
     },
     {
       "path": "docs/technical/t4/sheets/T4-002.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "54d81c5e10015845",
-      "after": "54d81c5e10015845",
+      "before": "8dec6740ffae2968",
+      "after": "8dec6740ffae2968",
       "identical": true
     },
     {
       "path": "docs/technical/t4/sheets/T4-003.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "6db2405c295b1f89",
-      "after": "6db2405c295b1f89",
+      "before": "4f5e6c01b33c54d1",
+      "after": "4f5e6c01b33c54d1",
       "identical": true
     },
     {
       "path": "docs/technical/t4/sheets/T4-004.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "0d50e85956734fc1",
-      "after": "0d50e85956734fc1",
+      "before": "993f104b2d3667a1",
+      "after": "993f104b2d3667a1",
       "identical": true
     },
     {
       "path": "docs/technical/t4/sheets/T4-005.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "45974146f2e10385",
-      "after": "45974146f2e10385",
+      "before": "2dcae041b4b9b57d",
+      "after": "2dcae041b4b9b57d",
       "identical": true
     },
     {
       "path": "docs/technical/t4/sheets/T4-006.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "d4ee518bac932805",
-      "after": "d4ee518bac932805",
+      "before": "eab11f0c012aa216",
+      "after": "eab11f0c012aa216",
       "identical": true
     },
     {
       "path": "docs/technical/t4/sheets/T4-010.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "0ca88de8d88d353e",
-      "after": "0ca88de8d88d353e",
+      "before": "eb650eacb3e75be6",
+      "after": "eb650eacb3e75be6",
       "identical": true
     },
     {
       "path": "docs/technical/t4/sheets/T4-011.svg",
       "generator": "tools/docs/t4/sheets.ts",
       "regenerated": true,
-      "before": "b26035ede8023472",
-      "after": "b26035ede8023472",
+      "before": "6f77f1bc1f8e65c9",
+      "after": "6f77f1bc1f8e65c9",
       "identical": true
     },
     {
@@ -695,8 +707,8 @@
       "path": "docs/technical/validation/TPL-000-plantilla.svg",
       "generator": "tools/docs/sheet/template.ts",
       "regenerated": true,
-      "before": "8536d5b1df487717",
-      "after": "8536d5b1df487717",
+      "before": "2d82c17f87838c0e",
+      "after": "2d82c17f87838c0e",
       "identical": true
     },
     {
@@ -721,6 +733,14 @@
       "regenerated": true,
       "before": "cf9985f526ce434c",
       "after": "cf9985f526ce434c",
+      "identical": true
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection.json",
+      "generator": "tools/docs/validation/blender-inspect.ts",
+      "regenerated": false,
+      "before": "6fa38f034eb96649",
+      "after": "6fa38f034eb96649",
       "identical": true
     },
     {
@@ -759,16 +779,16 @@
       "path": "docs/technical/validation/readme-check.json",
       "generator": "tools/docs/readme/check-readme.ts",
       "regenerated": false,
-      "before": "f8677a794cca5857",
-      "after": "f8677a794cca5857",
+      "before": "e32def8714d0e1f7",
+      "after": "e32def8714d0e1f7",
       "identical": true
     },
     {
       "path": "docs/technical/validation/references.json",
       "generator": "tools/docs/validation/references.ts",
       "regenerated": true,
-      "before": "d6f53ffad1b62bd7",
-      "after": "d6f53ffad1b62bd7",
+      "before": "f8d9f5419726f6fe",
+      "after": "f8d9f5419726f6fe",
       "identical": true
     },
     {
@@ -785,6 +805,22 @@
       "regenerated": false,
       "before": "9c396f26f246116f",
       "after": "9c396f26f246116f",
+      "identical": true
+    },
+    {
+      "path": "docs/technical/validation/t4/blender_bboxes_from_blend.json",
+      "generator": "tools/docs/validation/blender-inspect.ts",
+      "regenerated": false,
+      "before": "65c532a0524a7a3d",
+      "after": "65c532a0524a7a3d",
+      "identical": true
+    },
+    {
+      "path": "docs/technical/validation/t4/ef1-routes.json",
+      "generator": "tools/docs/validation/ef1-routes.ts",
+      "regenerated": false,
+      "before": "119b7525209f8086",
+      "after": "119b7525209f8086",
       "identical": true
     }
   ]

@@ -63,3 +63,14 @@ node --no-warnings tools/docs/robot/sheets.ts       # sheets ROB-001…010 and V
 node --no-warnings tools/docs/robot/dxf.ts          # evaluation DXF
 node --no-warnings tools/docs/robot/docs-md.ts      # COMPONENTS, STATES, DIMENSIONS
 ```
+
+## Revision history (F.2)
+
+| Revision | Date | Sheets | Change |
+|---|---|---|---|
+| A | 2026-12-12 | all | first release (phase B, English in phase E) |
+| B | 2026-12-12 | ROB-008 | D6: deceleration of the kinematics box |
+| B | 2026-12-13 | all except ROB-008 | F.2: title-block captions and provenance lines raised from 1.8–1.9 mm to 2.2 mm. ROB-005: the long scale value keeps «1:10» in bold and its qualifier in regular text inside its cell (it crossed the divider), and the «OBS-1» label sits outside the dashed envelope with a leader. No dimension or drawn line changes |
+| C | 2026-12-13 | ROB-008 | F.2: the same title block; its notes record the E2 labels «what can be pressed» and «drive type (§2)» |
+
+Checked with `tools/docs/validation/sheet-layout.ts` (`../validation/sheet-layout.json`): no overlap, no crossed cell, no text out of its box; smallest text 2.0 mm (5.7 pt).

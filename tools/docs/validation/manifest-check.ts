@@ -19,7 +19,8 @@ for (const e of entries()) {
     if (!s.sha256) continue;
     if (s.path.startsWith(RELEASE_DIR) && !existsSync(abs(s.path))) { notDownloaded++; continue; }
     inputs++;
-    if (!existsSync(abs(s.path))) problems.push(`INPUT absent: ${s.path} ← ${e.path}`);
+    // F.2 (F-REP01): an absent input stays a discrepancy; the message only says where an input of the ignored cache comes from
+    if (!existsSync(abs(s.path))) problems.push(`INPUT absent: ${s.path} ← ${e.path}${s.path.startsWith('tools/docs/.cache/') ? ' (an ignored cache input; how to restore it: docs/technical/TOOLS.md §4)' : ''}`);
     else if (sha256File(s.path) !== s.sha256) problems.push(`INPUT different: ${s.path} ← ${e.path}`);
   }
 }

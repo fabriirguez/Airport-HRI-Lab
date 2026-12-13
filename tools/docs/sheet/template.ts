@@ -29,7 +29,7 @@ c += scaleBar(x + 130, y + 120, 500, 10, 'mm');
 c += text(x + 130, y + 110, 'Sample scale bar (1:10, 500 mm of model = 50 mm of paper)', { size: 2.6 });
 
 const svg = sheet({
-  id: 'TPL-000', title: 'A3 sheet template', revision: 'A', revisionDate: '2026-12-12',
+  id: 'TPL-000', title: 'A3 sheet template', revision: 'B', revisionDate: '2026-12-13', // F.2: title block captions 2.2 mm
   scale: '1:1 (calibration)', units: 'mm', projection: 'first-angle', sourceGeometry: ['tools/docs/sheet/sheet.ts'],
   sourceCommit: sourceCommit().slice(0, 7), script: 'tools/docs/sheet/template.ts', sheetNo: 1, sheetCount: 1,
   notes: ['A3 landscape format 420 × 297 mm; ISO 5457 frame (20 mm filing margin on the left).', 'The calibration square must measure 100 mm on the PDF printed at 100 % (no fit to page).', 'PNG previews do not replace the technical SVG/PDF files.'],

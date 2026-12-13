@@ -76,12 +76,17 @@ function oldOriginals(): { result: Result; detail: unknown } {
     return { result: !consistent ? 'error' : passed ? 'passes' : 'detected', detail: { passed: j['passed'], originals: j['originals'], identical: j['identical'], ...(consistent ? {} : { reason: 'exit code and report disagree' }) } };
   });
 }
+/** how a report of the old README checker is read: the checks asked for, and the exit code against the report's «failed» */
+const readmeRead = (ids: string[]) => (j: Record<string, unknown>, exit: number | null): { result: Result; detail: unknown } => {
+  const checks = ((j['checks'] ?? []) as Array<{ id: string; claim: string; ok: boolean }>).filter((c) => ids.includes(c.id));
+  if (checks.length === 0) return { result: 'error', detail: { reason: `no check ${ids.join(', ')} in the report` } };
+  // F.2 (F-E04): the README checker exits 0 exactly when its report has no failed check; anything else is an error
+  const failed = typeof j['failed'] === 'number' ? (j['failed'] as number) : NaN;
+  if (!Number.isFinite(failed) || (exit === 0) !== (failed === 0)) return { result: 'error', detail: { reason: `exit code ${String(exit)} and report (failed ${String(j['failed'])}) disagree` } };
+  return { result: checks.every((c) => c.ok) ? 'passes' : 'detected', detail: { checks: checks.map((c) => `${c.id} ${c.ok ? 'ok' : 'FAIL'} · ${c.claim.slice(0, 60)}`) } };
+};
 function oldReadmeChecks(ids: string[]): { result: Result; detail: unknown } {
-  return runOld('tools/docs/readme/check-readme.ts', 'docs/technical/validation/readme-check.json', (j) => {
-    const checks = ((j['checks'] ?? []) as Array<{ id: string; claim: string; ok: boolean }>).filter((c) => ids.includes(c.id));
-    if (checks.length === 0) return { result: 'error', detail: { reason: `no check ${ids.join(', ')} in the report` } };
-    return { result: checks.every((c) => c.ok) ? 'passes' : 'detected', detail: { checks: checks.map((c) => `${c.id} ${c.ok ? 'ok' : 'FAIL'} · ${c.claim.slice(0, 60)}`) } };
-  });
+  return runOld('tools/docs/readme/check-readme.ts', 'docs/technical/validation/readme-check.json', readmeRead(ids));
 }
 
 // ---------------------------------------------------------------- E3-1 · inventory of the Spanish originals
@@ -192,11 +197,24 @@ for (const c of CASES) {
   const noop = 'tools/docs/e4-noop.ts'; // written only in the copy of the old tree
   const r = withOldFile(noop, 'process.exitCode = 0;\n', () => runOld(noop, 'docs/technical/validation/readme-check.json', () => ({ result: 'passes', detail: {} })));
   add({ finding: 'E4-3', id: 'harness-no-report', what: 'a run that exits 0 and writes no report', expected: 'error', result: r.result, detail: r.detail });
+  // F.2 (F-E04): a run that writes a fresh, passing report and then throws a value that is not an Error (no stack trace)
+  const writeStale = `import { writeFileSync } from 'node:fs';\nwriteFileSync(${JSON.stringify(report)}, ${JSON.stringify(stale.toString('utf8'))});\n`;
+  const t1 = 'tools/docs/e4-throw-string.ts';
+  const r1 = withOldFile(t1, `${writeStale}throw "boom";\n`, () => runOld(t1, 'docs/technical/validation/readme-check.json', readmeRead(['C-1'])));
+  add({ finding: 'F-E04', id: 'harness-throw-string-after-report', what: 'a run that writes a fresh passing report and then throws "boom" (no stack trace)', expected: 'error', result: r1.result, detail: r1.detail });
+  // a run that writes a fresh report with no failed check but exits 1: the README reader must call it an error
+  const t2 = 'tools/docs/e4-exit-1.ts';
+  const r2 = withOldFile(t2, `${writeStale}process.exitCode = 1;\n`, () => runOld(t2, 'docs/technical/validation/readme-check.json', readmeRead(['C-1'])));
+  add({ finding: 'F-E04', id: 'harness-exit-1-passing-report', what: 'a run that writes a fresh report with 0 failed checks and exits 1', expected: 'error', result: r2.result, detail: r2.detail });
 }
 
 // ---------------------------------------------------------------- E4-1 · CITATION.cff read as YAML, then as CFF
 const OLD_CLAIMS = abs(join(WORK, `claims.${E3}.ts`));
 writeFileSync(OLD_CLAIMS, execFileSync('git', ['show', `${E3}:tools/docs/readme/claims.ts`], { cwd: abs('.') }));
+const E4 = 'bfbf928', E4_CLAIMS = abs(join(WORK, `claims.${E4}.ts`));
+writeFileSync(E4_CLAIMS, execFileSync('git', ['show', `${E4}:tools/docs/readme/claims.ts`], { cwd: abs('.') }));
+const e4 = (await import(pathToFileURL(E4_CLAIMS).href)) as { citationProblems: (r: string, c: string, l: Lang) => string[]; drawCallStatementProblems: (r: string, l: Lang, n: number) => string[] };
+const guard = <T>(f: () => T[]): { out: T[] | null; error: string | null } => { try { return { out: f(), error: null }; } catch (e) { return { out: null, error: (e as Error).message.split('\n')[0]! }; } };
 const e3 = (await import(pathToFileURL(OLD_CLAIMS).href)) as { citationProblems: (r: string, c: string, l: Lang) => string[]; drawCallProblems: (r: string, l: Lang, n: number) => string[] };
 const FIRST = '    affiliation: "UCJC · Ingeniería en Robótica e IA"\n';
 if (!cff.includes(FIRST)) throw new Error('CITATION.cff: the affiliation line of the author was not found');
@@ -259,9 +277,29 @@ for (const c of CALL_CASES) {
   add({ finding: 'E4-2', id: c.id, what: `${DOCS[c.lang]}: ${c.what}`, expected: c.expected, result: p.length ? 'detected' : 'passes', detail: p, before: { tool: `claims.ts of ${E3}`, expected: c.e3Expected, result: o.length ? 'detected' : 'passes', detail: o } });
 }
 
+// ---------------------------------------------------------------- F.2 · F-E01…F-E03 (E4 rules of bfbf928 as «before»)
+{
+  const alias = cff.replace(/authors:\n(?: {2}.*\n| {4}.*\n)+/, 'authors: [*missing]\n');
+  if (alias === cff) throw new Error('CITATION.cff: the authors block was not found');
+  const p = (['en', 'es'] as const).flatMap((l) => citationProblems(readme[l], alias, l)), o = guard(() => (['en', 'es'] as const).flatMap((l) => e4.citationProblems(readme[l], alias, l)));
+  add({ finding: 'F-E01', id: 'cff-yaml-unresolved-alias', what: 'CITATION.cff with «authors: [*missing]» (an alias without its anchor): an explicit YAML error, not an exception', expected: 'detected', result: p.length > 0 && p.every((x) => x.startsWith('CITATION.cff, YAML:')) ? 'detected' : p.length ? 'error' : 'passes', detail: p, before: { tool: `claims.ts of ${E4}`, expected: 'error', result: o.error ? 'error' : o.out!.length ? 'detected' : 'passes', detail: o.error ?? o.out } });
+}
+const FE_CALLS: Array<{ id: string; finding: string; lang: Lang; what: string; text: () => string; expected: Result; e4Expected: Result }> = [
+  { id: 'calls-inline-triple-backticks-en', finding: 'F-E02', lang: 'en', what: 'a sentence with the figure inside an inline span of three backticks', text: () => insert('en', 'The maximum was ```49 draw calls``` throughout the run.'), expected: 'detected', e4Expected: 'passes' },
+  { id: 'calls-fenced-block-en', finding: 'F-E02', lang: 'en', what: 'a fenced code block (``` at the start of a line) that reads 49 as the peak of the rehearsal', text: () => readme.en.replace('## Getting started\n', '```\npeak over the rehearsal: 49 draw calls\n```\n\n## Getting started\n'), expected: 'detected', e4Expected: 'passes' },
+  { id: 'calls-wrapped-quote-approved-en', finding: 'F-E03', lang: 'en', what: 'the first approved statement repeated as a quote wrapped over two «>» lines (positive control)', text: () => readme.en.replace('## Getting started\n', '> Performance rehearsal: p95 17.6–17.7 ms; at most 49 draw calls\n> in the last frame of each run.\n\n## Getting started\n'), expected: 'passes', e4Expected: 'detected' },
+  { id: 'calls-wrapped-quote-misreading-es', finding: 'F-E03', lang: 'es', what: 'una lectura errónea repartida en dos líneas de cita', text: () => readme.es.replace('## Puesta en marcha\n', '> El pico de todo el ensayo fue de\n> 49 llamadas de dibujo.\n\n## Puesta en marcha\n'), expected: 'detected', e4Expected: 'detected' },
+];
+for (const c of FE_CALLS) {
+  const t = c.text();
+  if (t === readme[c.lang]) throw new Error(`${c.id}: the alteration was not applied`);
+  const p = drawCallStatementProblems(t, c.lang, CALLS), o = guard(() => e4.drawCallStatementProblems(t, c.lang, CALLS));
+  add({ finding: c.finding, id: c.id, what: `${DOCS[c.lang]}: ${c.what}`, expected: c.expected, result: p.length ? 'detected' : 'passes', detail: p, before: { tool: `claims.ts of ${E4}`, expected: c.e4Expected, result: o.error ? 'error' : o.out!.length ? 'detected' : 'passes', detail: o.error ?? o.out } });
+}
+
 const allOk = rows.every((r) => r.ok);
 rmSync(abs(WORK), { recursive: true, force: true });
 writeFileSync(abs(OUT), JSON.stringify({ note: `E3/E4 · negative regression of the hardened checks: originals inventory, every author of CITATION.cff (read as YAML, then as CFF), the approved statements about the draw-call maximum, and the harness that runs earlier tools. «before» is the earlier tool on the same alteration: for E3 cases the tools of ${PREV}, run for real in a copy of that tree through runOld() (fresh report required; exit code and exceptions recorded); for E4 cases claims.ts of ${E3}. Results: «detected» = the defect was rejected by the checks; «passes» = accepted; «error» = the tool failed (exception, no fresh report), never counted as a pass.`, cases: rows, result: allOk ? 'REGRESSION OK' : 'REGRESSION FAILED' }, null, 2) + '\n');
-record(OUT, { format: 'json', reproducibility: 'documentary', command: 'node --no-warnings tools/docs/validation/tests/final-validation.regression.ts', sources: ['tools/docs/validation/tests/final-validation.regression.ts', 'tools/docs/i18n/check-originals.ts', 'tools/docs/readme/claims.ts', 'tools/docs/lib/before.ts', 'tools/docs/package-lock.json', 'README.md', 'README.es.md', 'CITATION.cff', { path: 'tools/docs/i18n/check-originals.ts', ref: PREV }, { path: 'tools/docs/readme/check-readme.ts', ref: PREV }, { path: 'tools/docs/readme/claims.ts', ref: E3 }] });
+record(OUT, { format: 'json', reproducibility: 'documentary', command: 'node --no-warnings tools/docs/validation/tests/final-validation.regression.ts', sources: ['tools/docs/validation/tests/final-validation.regression.ts', 'tools/docs/i18n/check-originals.ts', 'tools/docs/readme/claims.ts', 'tools/docs/lib/before.ts', 'tools/docs/package-lock.json', 'README.md', 'README.es.md', 'CITATION.cff', { path: 'tools/docs/i18n/check-originals.ts', ref: PREV }, { path: 'tools/docs/readme/check-readme.ts', ref: PREV }, { path: 'tools/docs/readme/claims.ts', ref: E3 }, { path: 'tools/docs/readme/claims.ts', ref: 'bfbf928' }] });
 console.log(allOk ? 'REGRESSION OK' : 'REGRESSION FAILED');
 if (!allOk) process.exitCode = 1;

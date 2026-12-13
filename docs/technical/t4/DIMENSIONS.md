@@ -47,3 +47,12 @@ Classes:
 - **Facade.** Mullions every ≈ 3 m (`Math.round(w / 3)` per pane); T-13 gives a facade module of 9 m. The height of each pane is that of the roof at its west end − 1 m (T4-OBS-2).
 - **Pillar color.** It changes from yellow to orange with x within the sector (`COLUMN_FROM` → `COLUMN_TO`); it is a visual device of the model, not a measurement of the real gradient.
 - **Clearances.** The island width (14.00) and the south clearance (9.50) fall outside the range by scales and inside the range with reading: the width was rounded and the south clearance was adjusted so that the depth adds up to 57 m (D-021). Full comparison in sheet [T4-010](sheets/T4-010.pdf).
+
+## Bounding-box conventions (F.2)
+
+Two conventions coexist, and both are valid when they are named:
+
+- **Inventory box** (`data/scene-*.inventory.json`, written in the browser with `Box3.setFromObject`): the local box of each mesh, transformed to the scene. It is conservative.
+- **Vertex box** (sheets, GLB measurements and this document): the extremes of the transformed vertices.
+
+They coincide except for rotated meshes. In the A/B scene, 20 of 169 meshes have an inventory box 60.7–70.5 mm wider than their vertices, all of them the inclined arms of PY-1, PY-2, PY-3, PY-4, PY-5; the other meshes differ by at most 0.0067 mm. In the check-in scene, 20 of 205 meshes have an inventory box 60.7–70.5 mm wider than their vertices, all of them the inclined arms of PY-1, PY-2, PY-3, PY-4, PY-5; the other meshes differ by at most 0.0067 mm. The difference is the convention, not a loss of geometry: the dimensions of the pillars in T4-003 are those of the vertices.

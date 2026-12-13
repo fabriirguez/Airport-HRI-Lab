@@ -14,7 +14,9 @@ import { hlrInput, loadSceneGlb, type SceneMesh } from './scene.ts';
 import type { Shape } from '../../../src/sim/world/geometry.ts';
 
 export const SHEETS_DIR = 'docs/technical/t4/sheets';
-export const REVISION = 'A', REVISION_DATE = '2026-12-12', SHEET_COUNT = 11;
+// F.2 (2026-12-13): revision B of every T4 sheet (title block captions 2.2 mm; texts of 1.8–1.95 mm raised to 2.0 mm;
+// T4-004 and T4-011 numbering notes, T4-009 spelling, T4-011 scale bar). History in docs/technical/t4/README.md.
+export const REVISION = 'B', REVISION_DATE = '2026-12-13', SHEET_COUNT = 11;
 export const DISCLAIMER = `Own didactic reconstruction · not an official Aena drawing · commit ${sourceCommit().slice(0, 7)}`;
 export const GLB = { ab: 'docs/technical/models/t4/terminal_ab_geometry.glb', facturacion: 'docs/technical/models/t4/terminal_facturacion_geometry.glb' } as const;
 export const SCENE_SRC = ['src/scene/Terminal.tsx', 'src/scene/Checkin.tsx', 'src/data/floorplans/t4-p2-checkin.json'];

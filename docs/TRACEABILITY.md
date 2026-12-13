@@ -79,7 +79,7 @@ The "Status" column of the tables above keeps the value with which each row was 
 | R6 | Implemented (D-033) | Separate operator view, closed responses, turn marks, operator mistakes and latencies |
 | R7 | Implemented (D-030) | `meta.build`, `meta.config` (hashes), fixed seed |
 | R8 | Implemented (D-034) | Player with pause and jump to an instant; fidelity declared per data item |
-| R9 | Implemented | `moderator` actor separated from the participant |
+| R9 | **Partial** (F.2 closure, 2026-12-13; it said «Implemented») | The `moderator` actor is separate from the participant; the researcher view marks help (intervention) and abandonment, restarts the attempt and exports. Missing: a time-stamped free note, a task start by the moderator (the participant starts with «Empezar») and the jump to a mark (F2-4, Partial). Nothing is added to the frozen simulator |
 | R10 | Implemented (D-032) | Catalog of 32 states and inspection mode |
 | R11 | Implemented | No network (E2E with external access blocked), no audio or video |
 | R12 | Implemented (D-033) | Simulated voice declared in the operator view, the researcher view, the data and the final explanation |
