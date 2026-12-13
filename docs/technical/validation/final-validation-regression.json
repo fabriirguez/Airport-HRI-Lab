@@ -1,0 +1,369 @@
+{
+  "note": "E3 · negative regression of the hardened checks (originals inventory, every author of CITATION.cff, reading of the draw-call maximum). «before» is the tool of bad4ddf run for real on the same alteration in a copy of that tree; «passes» there means the defect was not caught then.",
+  "cases": [
+    {
+      "finding": "E3-1",
+      "id": "originals-control",
+      "what": "the archive as committed: 74 expected originals from b98294b",
+      "expected": "passes",
+      "result": "passes",
+      "detail": {
+        "missing": [],
+        "modified": [],
+        "unexpected": [],
+        "withoutTranslation": [],
+        "identical": 74,
+        "expected": 74,
+        "archived": 75
+      },
+      "ok": true
+    },
+    {
+      "finding": "E3-1",
+      "id": "original-missing",
+      "what": "docs/history/es/DECISIONS.md missing from the archive",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "DECISIONS.md"
+      ],
+      "before": {
+        "tool": "check-originals.ts at bad4ddf",
+        "expected": "passes",
+        "result": "passes",
+        "detail": {
+          "exit": 0,
+          "passed": true,
+          "originals": 73,
+          "identical": 73
+        }
+      },
+      "ok": true
+    },
+    {
+      "finding": "E3-1",
+      "id": "original-modified",
+      "what": "docs/history/es/DECISIONS.md with one byte added",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "DECISIONS.md"
+      ],
+      "before": {
+        "tool": "check-originals.ts at bad4ddf",
+        "expected": "detected",
+        "result": "detected",
+        "detail": {
+          "exit": 1,
+          "passed": false,
+          "originals": 74,
+          "identical": 73
+        }
+      },
+      "ok": true
+    },
+    {
+      "finding": "E3-1",
+      "id": "archive-unexpected:EXTRA.md",
+      "what": "an unexpected file docs/history/es/docs/EXTRA.md in the archive",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "docs/EXTRA.md"
+      ],
+      "before": {
+        "tool": "check-originals.ts at bad4ddf",
+        "expected": "detected",
+        "result": "detected",
+        "detail": {
+          "exit": 1,
+          "passed": false,
+          "originals": 75,
+          "identical": 74
+        }
+      },
+      "ok": true
+    },
+    {
+      "finding": "E3-1",
+      "id": "archive-unexpected:notes.txt",
+      "what": "an unexpected file docs/history/es/docs/notes.txt in the archive",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "docs/notes.txt"
+      ],
+      "before": {
+        "tool": "check-originals.ts at bad4ddf",
+        "expected": "passes",
+        "result": "passes",
+        "detail": {
+          "exit": 0,
+          "passed": true,
+          "originals": 74,
+          "identical": 74
+        }
+      },
+      "ok": true
+    },
+    {
+      "finding": "E3-1",
+      "id": "translation-missing",
+      "what": "the English DECISIONS.md missing while its original is archived",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "DECISIONS.md"
+      ],
+      "ok": true
+    },
+    {
+      "finding": "E3-1",
+      "id": "addendum-control",
+      "what": "docs/history/es/docs/phases/DOCS_PHASE_D_REPORT.addendum-E.md as committed",
+      "expected": "passes",
+      "result": "passes",
+      "detail": {
+        "linesAddedInE": 14,
+        "nonBlank": 10,
+        "keptInOrder": true,
+        "baseConsumed": true
+      },
+      "ok": true
+    },
+    {
+      "finding": "E3-1",
+      "id": "addendum-line-lost",
+      "what": "docs/history/es/docs/phases/DOCS_PHASE_D_REPORT.addendum-E.md without its «Limitación registrada» line",
+      "expected": "detected",
+      "result": "detected",
+      "detail": {
+        "linesAddedInE": 14,
+        "nonBlank": 10,
+        "keptInOrder": false,
+        "baseConsumed": true
+      },
+      "ok": true
+    },
+    {
+      "finding": "E3-3",
+      "id": "citation-control-en",
+      "what": "README.md against CITATION.cff as committed",
+      "expected": "passes",
+      "result": "passes",
+      "detail": [],
+      "ok": true
+    },
+    {
+      "finding": "E3-3",
+      "id": "citation-control-es",
+      "what": "README.es.md against CITATION.cff as committed",
+      "expected": "passes",
+      "result": "passes",
+      "detail": [],
+      "ok": true
+    },
+    {
+      "finding": "E3-3",
+      "id": "citation-second-author",
+      "what": "CITATION.cff with a second author; the READMEs still cite one",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+        "no «**Authors:**» line in the citation section",
+        "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Authors:** line",
+        "author «Second Author» (Test affiliation) is not on the **Authors:** line",
+        "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+        "no «**Autores:**» line in the citation section",
+        "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Autores:** line",
+        "author «Second Author» (Test affiliation) is not on the **Autores:** line"
+      ],
+      "before": {
+        "tool": "check-readme.ts at bad4ddf (C-1)",
+        "expected": "passes",
+        "result": "passes",
+        "detail": [
+          "C-1 ok · README.md: the APA citation is built from CITATION.cff (auth",
+          "C-1 ok · README.es.md: the APA citation is built from CITATION.cff (a"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "E3-3",
+      "id": "citation-family-changed",
+      "what": "CITATION.cff with the family name changed",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+        "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»"
+      ],
+      "ok": true
+    },
+    {
+      "finding": "E3-3",
+      "id": "citation-two-authors-consistent",
+      "what": "CITATION.cff with two authors and both READMEs cite both (positive control)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": [],
+      "ok": true
+    },
+    {
+      "finding": "E3-4",
+      "id": "calls-control-en",
+      "what": "README.md as committed",
+      "expected": "passes",
+      "result": "passes",
+      "detail": [],
+      "ok": true
+    },
+    {
+      "finding": "E3-4",
+      "id": "calls-control-es",
+      "what": "README.es.md as committed",
+      "expected": "passes",
+      "result": "passes",
+      "detail": [],
+      "ok": true
+    },
+    {
+      "finding": "E3-4",
+      "id": "calls-peak-qualified-en",
+      "what": "README.md: a sentence that calls the qualified figure the peak over the whole rehearsal",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "reads 49 as a peak over the run («peak over the whole»): «The peak over the whole rehearsal was 49 draw calls in the last frame of each run.»"
+      ],
+      "before": {
+        "tool": "check-readme.ts at bad4ddf (F-2, F-5)",
+        "expected": "passes",
+        "result": "passes",
+        "detail": [
+          "F-2 ok · README.md: the figures with a label are the values of facts.",
+          "F-2 ok · README.es.md: the figures with a label are the values of fac",
+          "F-5 ok · README.md: none of the claims corrected in E2 comes back",
+          "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "E3-4",
+      "id": "calls-max-two-minutes-en",
+      "what": "README.md: a sentence that gives 49 draw calls, unqualified, as the maximum over the two minutes",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "«49 draw calls» without «in the last frame of each run»: «49 draw calls was the maximum over the two minutes. - **Documentation coverage: 94/94 visible elemen»",
+        "reads 49 as a peak over the run («maximum over the two minutes»): «49 draw calls was the maximum over the two minutes.»"
+      ],
+      "before": {
+        "tool": "check-readme.ts at bad4ddf (F-2, F-5)",
+        "expected": "passes",
+        "result": "passes",
+        "detail": [
+          "F-2 ok · README.md: the figures with a label are the values of facts.",
+          "F-2 ok · README.es.md: the figures with a label are the values of fac",
+          "F-5 ok · README.md: none of the claims corrected in E2 comes back",
+          "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "E3-4",
+      "id": "calls-every-frame-en",
+      "what": "README.md: a sentence that says no frame of the run exceeded 49 calls",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "«49 calls» without «in the last frame of each run»: «49 calls were drawn in every frame of the two minutes. - **Documentation coverage: 94/94 visible ele»",
+        "reads 49 as a peak over the run («most 49 calls were drawn in every frame»): «At most 49 calls were drawn in every frame of the two minutes.»"
+      ],
+      "before": {
+        "tool": "check-readme.ts at bad4ddf (F-2, F-5)",
+        "expected": "passes",
+        "result": "passes",
+        "detail": [
+          "F-2 ok · README.md: the figures with a label are the values of facts.",
+          "F-2 ok · README.es.md: the figures with a label are the values of fac",
+          "F-5 ok · README.md: none of the claims corrected in E2 comes back",
+          "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "E3-4",
+      "id": "calls-unqualified-en",
+      "what": "README.md: the qualifier removed from the only mention",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "«49 draw calls» without «in the last frame of each run»: «49 draw calls.** Two-minute rehearsals on a MacBook Air M2 at `4a850bf`, whose code equals the tag: »"
+      ],
+      "before": {
+        "tool": "check-readme.ts at bad4ddf (F-2, F-5)",
+        "expected": "detected",
+        "result": "detected",
+        "detail": [
+          "F-2 FAIL · README.md: the figures with a label are the values of facts.",
+          "F-2 ok · README.es.md: the figures with a label are the values of fac",
+          "F-5 ok · README.md: none of the claims corrected in E2 comes back",
+          "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "E3-4",
+      "id": "calls-peak-qualified-es",
+      "what": "README.es.md: una frase que llama a la cifra matizada el pico de todo el ensayo",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "reads 49 as a peak over the run («pico de todo el ensayo»): «El pico de todo el ensayo fue de 49 llamadas de dibujo en el último fotograma de cada ensayo.»"
+      ],
+      "before": {
+        "tool": "check-readme.ts at bad4ddf (F-2, F-5)",
+        "expected": "passes",
+        "result": "passes",
+        "detail": [
+          "F-2 ok · README.md: the figures with a label are the values of facts.",
+          "F-2 ok · README.es.md: the figures with a label are the values of fac",
+          "F-5 ok · README.md: none of the claims corrected in E2 comes back",
+          "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "E3-4",
+      "id": "calls-max-two-minutes-es",
+      "what": "README.es.md: una frase que da 49 llamadas de dibujo, sin matiz, como el máximo de los dos minutos",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "«49 llamadas de dibujo» without «en el último fotograma de cada ensayo»: «49 llamadas de dibujo fue el máximo de los dos minutos. - **Cobertura documental: 94/94 elementos vi»",
+        "reads 49 as a peak over the run («máximo de los dos minutos»): «49 llamadas de dibujo fue el máximo de los dos minutos.»"
+      ],
+      "before": {
+        "tool": "check-readme.ts at bad4ddf (F-2, F-5)",
+        "expected": "passes",
+        "result": "passes",
+        "detail": [
+          "F-2 ok · README.md: the figures with a label are the values of facts.",
+          "F-2 ok · README.es.md: the figures with a label are the values of fac",
+          "F-5 ok · README.md: none of the claims corrected in E2 comes back",
+          "F-5 ok · README.es.md: none of the claims corrected in E2 comes back"
+        ]
+      },
+      "ok": true
+    }
+  ],
+  "result": "REGRESSION OK"
+}

@@ -10,7 +10,9 @@
 //   6. duplicates: no file of docs/assets/readme is a byte copy of another tracked file.
 // E2 (Codex review of E and independent README review): 7. the APA citation is built from CITATION.cff (authors, year of
 // date-released, title, version, repository-code); 8. none of the claims corrected in E2 comes back (proposal C pending,
-// fictitious numbering, unpublished form, «at most 49 draw calls» without saying how they were read, «without a server»).
+// fictitious numbering, unpublished form, «without a server»…). E3 (Codex review of E2): every author of CITATION.cff is
+// checked, in the citation and in the author line; every mention of the draw-call maximum must carry «in the last frame of
+// each run» and no sentence may read it as a peak over the run. Both rules live in claims.ts.
 // Writes docs/technical/validation/readme-check.json. Exit 1 on any failure.
 // Usage: node --no-warnings tools/docs/readme/check-readme.ts
 import { execFileSync } from 'node:child_process';
@@ -19,6 +21,7 @@ import { dirname, join, normalize } from 'node:path';
 import { abs, REPO, sha256File } from '../lib/env.ts';
 import { record } from '../lib/manifest.ts';
 import { checkMarkdownLinks, headingSlugs } from '../lib/markdown.ts';
+import { apaCitation, cffAuthors, cffField, citationProblems, drawCallProblems, staleClaims } from './claims.ts';
 
 const OUT = 'docs/technical/validation/readme-check.json', FACTS = 'docs/assets/readme/facts.json', ASSETS = 'docs/assets/readme';
 const DOCS = { en: 'README.md', es: 'README.es.md' } as const;
@@ -37,9 +40,8 @@ const checks: Check[] = [];
 const check = (id: string, claim: string, ok: boolean, detail?: unknown) => checks.push({ id, claim, ok, ...(detail === undefined ? {} : { detail }) });
 const strip = (t: string) => t.replace(/```[\s\S]*?```/g, '');
 const num = (v: number, lang: Lang) => (lang === 'es' ? String(v).replace('.', ',') : String(v));
-// CITATION.cff, read field by field (the file is flat YAML; cffconvert validates it against the schema)
-const cffText = readFileSync(abs('CITATION.cff'), 'utf8'), cffField = (k: string) => (new RegExp(`^\\s*-?\\s*${k}:\\s*"?([^"\\n]+?)"?\\s*$`, 'm').exec(cffText)?.[1] ?? '').trim();
-const CFF = { title: cffField('title'), version: cffField('version'), date: cffField('date-released'), repository: cffField('repository-code'), family: cffField('family-names'), given: cffField('given-names') };
+// CITATION.cff: read by claims.ts, every author included (E3); cffconvert validates the file against the schema
+const cffText = readFileSync(abs('CITATION.cff'), 'utf8'), CFF_REPOSITORY = cffField(cffText, 'repository-code');
 
 // ---------------------------------------------------------------- 1. correspondence
 const shape = (t: string) => ({
@@ -90,18 +92,12 @@ for (const lang of ['en', 'es'] as const) {
   check('F-4', `${DOCS[lang]}: no figure of an earlier state (246 unit tests, 186 checks)`, stale.length === 0, stale);
 }
 
-// ---------------------------------------------------------------- 7. citation (E2, R-5) and 8. corrected claims (E2)
-const initials = CFF.given.split(/\s+/).map((g) => `${g[0]}.`).join(' ');
-const apa = `${CFF.family}, ${initials} (${CFF.date.slice(0, 4)}). *${CFF.title}* (Version ${CFF.version}) [Computer software]. ${CFF.repository}`;
-const STALE: Record<Lang, string[]> = {
-  en: ['is still pending', 'fictitious flights and numbering', 'check-in numbering, airlines and flights are fictitious', 'Their form, manufacturer, sensors and dimensions are not published', 'without a server', 'separates three things', 'recomputes them', 'GitHub shows it', 'UCJC · Ingeniería en Robótica e IA.\n', 'at least every 100 ms', 'Experimental results'],
-  es: ['sigue pendiente', 'vuelos y numeración ficticios', 'La numeración de los mostradores, las compañías y los vuelos son ficticios', 'Su forma, su fabricante, sus sensores y sus dimensiones no están publicados', 'sin servidor', 'separa tres cosas', 'los recalcula', 'GitHub lo muestra', 'UCJC · Ingeniería en Robótica e IA.\n', 'como mínimo cada 100 ms', 'Resultados experimentales'],
-};
+// ---------------------------------------------------------------- 7. citation (E2, R-5) and 8. corrected claims (E2, E3)
 for (const lang of ['en', 'es'] as const) {
-  const quoted = /^> (.+)$/m.exec(text[lang].split(/^## (?:Citation and references|Cita y referencias)/m)[1] ?? '')?.[1] ?? '';
-  check('C-1', `${DOCS[lang]}: the APA citation is built from CITATION.cff (authors, year, title, version, repository)`, CFF.title !== '' && CFF.repository !== '' && quoted === apa, { expected: apa, found: quoted });
-  const back = STALE[lang].filter((s) => text[lang].includes(s));
-  check('F-5', `${DOCS[lang]}: none of the claims corrected in E2 comes back`, back.length === 0, back);
+  const cite = citationProblems(text[lang], cffText, lang);
+  check('C-1', `${DOCS[lang]}: the APA citation and the author line are built from every author of CITATION.cff, with year, title, version and repository`, cite.length === 0, { expected: apaCitation(cffText), authors: cffAuthors(cffText).length, problems: cite });
+  const back = staleClaims(text[lang], lang), calls = drawCallProblems(text[lang], lang, F.performance.callsMax);
+  check('F-5', `${DOCS[lang]}: none of the claims corrected in E2 comes back; every mention of ${F.performance.callsMax} draw calls says it is the last frame of each run and none reads it as a peak over the run`, back.length === 0 && calls.length === 0, { stale: back, drawCalls: calls });
 }
 
 // ---------------------------------------------------------------- 3. images, captions, badges
@@ -133,7 +129,7 @@ for (const lang of ['en', 'es'] as const) {
   const badHtml = html.filter((h) => { const [p, frag] = h.split('#') as [string, string | undefined]; const target = p ? normalize(join(dirname(DOCS[lang]), p)) : DOCS[lang]; return !existsSync(abs(target)) || (!!frag && target.endsWith('.md') && !headingSlugs(target).includes(decodeURIComponent(frag))); });
   check('L-1', `${DOCS[lang]}: relative links, anchors and HTML references resolve`, md.problems.length === 0 && badHtml.length === 0, { markdownLinks: md.links, problems: md.problems, html: html.length, badHtml });
   const external = [...strip(text[lang]).matchAll(/https?:\/\/[^\s)"'>]+/g)].map((m) => m[0]);
-  check('L-2', `${DOCS[lang]}: the only external links are the private release of this repository and its address in the citation`, external.every((u) => u.startsWith('https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/') || u === CFF.repository), external);
+  check('L-2', `${DOCS[lang]}: the only external links are the private release of this repository and its address in the citation`, external.every((u) => u.startsWith('https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/') || u === CFF_REPOSITORY), external);
 }
 
 // ---------------------------------------------------------------- 5. sizes

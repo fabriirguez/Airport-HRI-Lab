@@ -1,5 +1,5 @@
 {
-  "note": "Negative regression of the tool findings C-1, C-2 and C-4 of the Codex review of phase E (E2). «before» records how the logic of 5d02ab8 treated the same defective input: «passes» means the defect was not caught then.",
+  "note": "Negative regression of the tool findings C-1, C-2 and C-4 of the Codex review of phase E (E2; C-4 through the real write path since E3). «before» records how the logic of 5d02ab8 treated the same defective input: «passes» means the defect was not caught then.",
   "cases": [
     {
       "finding": "C-1",
@@ -108,7 +108,7 @@
       "what": "the listing of 5d02ab8 (`playwright test --list`, reporters of the configuration) over an existing report",
       "expected": "detected",
       "result": "detected",
-      "detail": "listing the e2e tests changed test-results/e2e-report.json (before {\"exists\":true,\"sha256\":\"936ad2af961155f01deffe92459e85aae117be4c6035552707799c53ef918d0c\",\"bytes\":53,\"mtimeMs\":1797112536388}, after {\"exists\":true,\"sha256\":\"300c5249aa29578110b54184d0d2468fa8907102f43f0a66d4f49b2c2ee70165\",\"bytes\":81574,\"mtimeMs\":1797116138080.0554})",
+      "detail": "listing the e2e tests changed test-results/e2e-report.json (before {\"exists\":true,\"sha256\":\"936ad2af961155f01deffe92459e85aae117be4c6035552707799c53ef918d0c\",\"bytes\":53,\"mtimeMs\":1797116378382}, after {\"exists\":true,\"sha256\":\"93c251037a9b20257fd1bbc04b4faf0c12df144f5fc347c3c8efabc1f1c6a361\",\"bytes\":81564,\"mtimeMs\":1797119979249.6152})",
       "before": {
         "logic": "facts.ts at 5d02ab8: no check of the report",
         "result": "passes"
@@ -128,7 +128,7 @@
           "exists": true,
           "sha256": "936ad2af961155f01deffe92459e85aae117be4c6035552707799c53ef918d0c",
           "bytes": 53,
-          "mtimeMs": 1797112538095
+          "mtimeMs": 1797116379260
         }
       },
       "ok": true
@@ -153,38 +153,77 @@
     {
       "finding": "C-4",
       "id": "retext-control:scene-ab.inventory.json",
-      "what": "docs/technical/t4/data/scene-ab.inventory.json: the committed file against b98294b (positive control)",
+      "what": "docs/technical/t4/data/scene-ab.inventory.json: copy of the committed file through retextFile() (positive control: accepted, nothing to rewrite)",
       "expected": "passes",
       "result": "passes",
-      "detail": null,
+      "detail": {
+        "error": null,
+        "untouched": true
+      },
       "ok": true
     },
     {
       "finding": "C-4",
       "id": "retext-control:scene-facturacion.inventory.json",
-      "what": "docs/technical/t4/data/scene-facturacion.inventory.json: the committed file against b98294b (positive control)",
+      "what": "docs/technical/t4/data/scene-facturacion.inventory.json: copy of the committed file through retextFile() (positive control: accepted, nothing to rewrite)",
       "expected": "passes",
       "result": "passes",
-      "detail": null,
+      "detail": {
+        "error": null,
+        "untouched": true
+      },
       "ok": true
     },
     {
       "finding": "C-4",
       "id": "retext-control:index.json",
-      "what": "docs/technical/robot/textures/index.json: the committed file against b98294b (positive control)",
+      "what": "docs/technical/robot/textures/index.json: copy of the committed file through retextFile() (positive control: accepted, nothing to rewrite)",
       "expected": "passes",
       "result": "passes",
-      "detail": null,
+      "detail": {
+        "error": null,
+        "untouched": true
+      },
+      "ok": true
+    },
+    {
+      "finding": "C-4",
+      "id": "retext-valid-spanish",
+      "what": "docs/technical/t4/data/scene-ab.inventory.json: copy with the Spanish descriptive fields of b98294b and every other field unchanged (positive control: rewritten to the committed English file)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": {
+        "error": null,
+        "untouched": false,
+        "rewrittenToCommitted": true
+      },
       "ok": true
     },
     {
       "finding": "C-4",
       "id": "retext-floor-width-999",
-      "what": "docs/technical/t4/data/scene-ab.inventory.json: meshes[0].bbox max x changed in memory from 144 to 999",
+      "what": "docs/technical/t4/data/scene-ab.inventory.json: a mesh bbox max x changed from 144 to 999; retextFile() must reject it and leave the copy byte-identical",
       "expected": "detected",
       "result": "detected",
       "detail": {
-        "mesh": 0
+        "error": "docs/technical/t4/data/scene-ab.inventory.json: a field other than axes, note differs from b98294b",
+        "untouched": true
+      },
+      "before": {
+        "logic": "retext-json.ts at 5d02ab8: compared with a copy of itself",
+        "result": "passes"
+      },
+      "ok": true
+    },
+    {
+      "finding": "C-4",
+      "id": "retext-floor-width-999+spanish",
+      "what": "docs/technical/t4/data/scene-ab.inventory.json: a mesh bbox max x changed from 144 to 999, with the Spanish descriptive fields back (the tool would rewrite it); retextFile() must reject it and leave the copy byte-identical",
+      "expected": "detected",
+      "result": "detected",
+      "detail": {
+        "error": "docs/technical/t4/data/scene-ab.inventory.json: a field other than axes, note differs from b98294b",
+        "untouched": true
       },
       "before": {
         "logic": "retext-json.ts at 5d02ab8: compared with a copy of itself",
@@ -195,13 +234,55 @@
     {
       "finding": "C-4",
       "id": "retext-top-level-field",
-      "what": "docs/technical/t4/data/scene-ab.inventory.json: the top-level field «scenario» changed in memory",
+      "what": "docs/technical/t4/data/scene-ab.inventory.json: the top-level field «scenario» changed; retextFile() must reject it and leave the copy byte-identical",
       "expected": "detected",
       "result": "detected",
-      "detail": null,
+      "detail": {
+        "error": "docs/technical/t4/data/scene-ab.inventory.json: a field other than axes, note differs from b98294b",
+        "untouched": true
+      },
       "before": {
         "logic": "retext-json.ts at 5d02ab8: compared with a copy of itself",
         "result": "passes"
+      },
+      "ok": true
+    },
+    {
+      "finding": "C-4",
+      "id": "retext-top-level-field+spanish",
+      "what": "docs/technical/t4/data/scene-ab.inventory.json: the top-level field «scenario» changed, with the Spanish descriptive fields back (the tool would rewrite it); retextFile() must reject it and leave the copy byte-identical",
+      "expected": "detected",
+      "result": "detected",
+      "detail": {
+        "error": "docs/technical/t4/data/scene-ab.inventory.json: a field other than axes, note differs from b98294b",
+        "untouched": true
+      },
+      "before": {
+        "logic": "retext-json.ts at 5d02ab8: compared with a copy of itself",
+        "result": "passes"
+      },
+      "ok": true
+    },
+    {
+      "finding": "C-4",
+      "id": "retext-without-guard",
+      "what": "docs/technical/t4/data/scene-ab.inventory.json: the defective copy (width 999, Spanish fields) through a copy of retext-json.ts without the guard; the C-4 expectation (rejected and untouched) must fail on it",
+      "expected": "detected",
+      "result": "detected",
+      "detail": {
+        "error": null,
+        "untouched": false
+      },
+      "ok": true
+    },
+    {
+      "finding": "C-4",
+      "id": "retext-repository-untouched",
+      "what": "the three committed targets of the repository are byte-identical after every C-4 case",
+      "expected": "passes",
+      "result": "passes",
+      "detail": {
+        "changed": []
       },
       "ok": true
     }

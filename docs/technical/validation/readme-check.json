@@ -355,33 +355,41 @@
     },
     {
       "id": "C-1",
-      "claim": "README.md: the APA citation is built from CITATION.cff (authors, year, title, version, repository)",
+      "claim": "README.md: the APA citation and the author line are built from every author of CITATION.cff, with year, title, version and repository",
       "ok": true,
       "detail": {
         "expected": "Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab",
-        "found": "Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab"
+        "authors": 1,
+        "problems": []
       }
     },
     {
       "id": "F-5",
-      "claim": "README.md: none of the claims corrected in E2 comes back",
+      "claim": "README.md: none of the claims corrected in E2 comes back; every mention of 49 draw calls says it is the last frame of each run and none reads it as a peak over the run",
       "ok": true,
-      "detail": []
+      "detail": {
+        "stale": [],
+        "drawCalls": []
+      }
     },
     {
       "id": "C-1",
-      "claim": "README.es.md: the APA citation is built from CITATION.cff (authors, year, title, version, repository)",
+      "claim": "README.es.md: the APA citation and the author line are built from every author of CITATION.cff, with year, title, version and repository",
       "ok": true,
       "detail": {
         "expected": "Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab",
-        "found": "Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab"
+        "authors": 1,
+        "problems": []
       }
     },
     {
       "id": "F-5",
-      "claim": "README.es.md: none of the claims corrected in E2 comes back",
+      "claim": "README.es.md: none of the claims corrected in E2 comes back; every mention of 49 draw calls says it is the last frame of each run and none reads it as a peak over the run",
       "ok": true,
-      "detail": []
+      "detail": {
+        "stale": [],
+        "drawCalls": []
+      }
     },
     {
       "id": "I-1",

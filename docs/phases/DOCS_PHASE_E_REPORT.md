@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-12.
 
-**Status:** submitted for review, then corrected in **E2** (§11), as Fabricio authorized after the Codex review of phase E. Phase F (independent audit by Work and Fabricio) has not started, and neither has phase G (improved Blender models in the simulator).
+**Status:** submitted for review, then corrected in **E2** (§11), as Fabricio authorized after the Codex review of phase E, and hardened in **E3** (§12) after the Codex review of E2. Phase F (independent audit by Work and Fabricio) has not started, and neither has phase G (improved Blender models in the simulator).
 
 **Branch and PR:** `docs/presentacion-ingenieria`, PR #21 as a draft, not merged. The repository stays private.
 
@@ -260,12 +260,51 @@ Run on the final state of the correction, generators first:
 
 | Measure | Value |
 |---|---|
-| Tree | **+0.17 MiB** (about 71.7 MiB) |
-| Files | 80 changed or new, of which 7 new (the matrix, the addendum, three tools, two validation outputs) |
-| History (new blobs) | 3.31 MiB raw, about 1.65 MiB compressed: mostly the manifest, the five README captures that show the changed sections, and ROB-008 (SVG, PDF, PNG); 7 binary files in all |
+| Tree | **+0.17 MiB** (71.59 → 71.76 MiB) |
+| Files | **81** changed or new: 74 modified and 7 new (the matrix, the addendum, three tools, two validation outputs). *E3:* this row said 80 until E3; the 81st file, `tools/docs/README.md`, was edited after the first measurement. The figures of this table were measured again on the git objects of `5d02ab8` and `bad4ddf` |
+| History (new blobs) | 3.31 MiB raw, about 1.66 MiB compressed (zlib): mostly the manifest, the five README captures that show the changed sections, and ROB-008 (SVG, PDF, PNG); 7 binary files in all |
+
+## 12. E3 · Final validation hardening
+
+**Authorization.** Fabricio approved the five findings of the Codex review of E2 (standard review of `bad4ddf` and focused review) and authorized E3 on top of `bad4ddf`, without regenerating sheets, models or renders that are not affected, and without repeating the end-to-end tests. Matrix: [E2 matrix §6](DOCS_PHASE_E2_FINDINGS.md#6-e3-codex-review-of-e2).
+
+### 12.1 What changed
+
+| # | Finding (Codex, E2) | Correction |
+|---|---|---|
+| 1 | `check-originals.ts` checked only the originals that existed: a deleted original passed | The expected originals are derived from `b98294b` (every Markdown file of that commit except the frozen Spanish ones and those already in English: 74). The check fails on an original that is missing, modified or without its English translation, and on any file of the archive, of any extension, that is neither expected nor the registered addendum. The functions are pure and are run with each failure in memory |
+| 2 | The C-4 regression called the comparison function, not the guard of the write path | `retext-json.ts` writes through one function, `retextFile()`, which checks everything before writing. The regression runs it on scratch copies: every altered copy is rejected and stays byte-identical (also with its Spanish fields back, so that the tool would rewrite it), and a valid copy is rewritten to the committed file. A copy of the tool without the guard writes the altered file, and the regression catches it. The three committed targets stay untouched |
+| 3 | The citation check read only the first author of `CITATION.cff` | `tools/docs/readme/claims.ts` reads every author. The APA citation (APA 7 author list) and the author line («Author»/«Authors», «Autor»/«Autores») of both READMEs must name each of them with their affiliation |
+| 4 | F-5 did not check the draw-call figure, although the matrix said so | In both READMEs, F-5 requires every mention of the 49 draw calls to carry «in the last frame of each run» / «en el último fotograma de cada ensayo». It also rejects any sentence with that figure that reads it as a peak over the two minutes, the whole rehearsal or every frame; the only allowed form is the negation the READMEs use. The C-5 row of the matrix now says exactly what each check does |
+| 5 | §11.5 said 80 files; E2 changed 81 | Corrected, and the size measured again on the git objects (§11.5) |
+
+### 12.2 Checks run (E3)
+
+| Check | Command | Result |
+|---|---|---|
+| Frozen version | `tools/docs/lib/invariants.ts` | tag → `7976663`; diff of `src`, `tests` and the frozen configuration empty; no private reference tracked |
+| Typecheck | `npm run typecheck` | no errors |
+| Unit tests | `npm test` · and inside `facts.ts` | **252/252** in 22 files, in both runs |
+| Originals | `i18n/check-originals.ts` | **74/74** expected originals identical to `b98294b`; 75 files in the archive (the 74 and the addendum); missing 0, modified 0, unexpected 0, without translation 0; the addendum keeps its 14 lines |
+| Translation | `i18n/check-translation.ts` | **74/74** without structural failures |
+| READMEs | `readme/check-readme.ts` | **25/25**: C-1 now covers every author of `CITATION.cff`, and F-5 the reading of the draw-call maximum, in both languages. The README texts did not change, so the rendering preview was not repeated |
+| Regression E3 | `tests/final-validation.regression.ts` | REGRESSION OK, 21 cases: 14 defects detected and 7 valid cases pass. The tools of `bad4ddf`, run for real on the same alterations in a copy of that tree, let 8 of them through (a missing original, a non-Markdown file in the archive, a second author, five readings of the 49 calls as a peak) and caught 3 |
+| Regression C-1, C-2, C-4 | `tests/readme-evidence.regression.ts` | REGRESSION OK, 21 cases (10 of them C-4 through the real write path, including the copy without the guard) |
+| Links | `validation/references.ts` | 83 Markdown files, 1,310 links, **0 broken** |
+| Manifest | `validation/manifest-check.ts` | 288 outputs, 1,469 inputs with a hash, 133 by git reference, **0 discrepancies** |
+| Not run | — | the end-to-end tests (the simulator does not change); the determinism run and the sheet, model and render generators, because E3 changes none of their inputs (no regenerated binary) |
+
+### 12.3 Size
+
+| Measure | Value |
+|---|---|
+| Files | 16 changed or new against `bad4ddf`: 13 modified and 3 new (`readme/claims.ts`, `tests/final-validation.regression.ts`, `final-validation-regression.json`) |
+| Tree | about +0.06 MiB |
+| History (new blobs) | about 0.7 MiB raw, 0.1 MiB compressed; no binary file |
 
 ## Commits
 
 - `9a99557` · docs(E): repository in English (D-035), visual identity, bilingual README and citation. An intermediate commit `fe56462` (E1, the translation) was folded into it before the push, so that the history keeps only the final version of each regenerated sheet.
 - `5d02ab8` · docs(E): phase E report, with the link check and manifest entries that include it.
-- The E2 commit: the corrections of §11, with this updated report.
+- `bad4ddf` · docs(E2): corrections of the Codex review of phase E (§11).
+- The E3 commit: the hardening of §12, with this updated report.
