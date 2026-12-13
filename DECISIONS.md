@@ -142,11 +142,13 @@ Update 2026-12-02 (Work's review of 671eed7):
 - Before closure, the claim about the ±0.7% was corrected and reading and identification were separated; the access width uses the specific reading of AC-2 (19 px).
 - Activation of the new floor plan is done in a separate PR.
 
-## D-022 · 2026-12-02 · proposed (block 3) · Activation of floor plan v2 and exact route endpoints
+## D-022 · 2026-12-02 · proposed (block 3) → **accepted; incorporated into the active floor plan v2** (F.3 annotation, 2026-12-13) · Activation of floor plan v2 and exact route endpoints
 1. The active floor plan becomes v2 (proposal C of D-021), with hash `1c6707e1dba8…`. v1 is frozen for the historical comparator. The scenario places the robot at (44, 51.5). The robot's design does not change in this block.
 2. `findPath` starts at the exact origin position and ends at the exact destination point, not at the center of the cell. The added segments stay within the free start and end cells, so the guaranteed clearance is maintained. Final routes: robot 35.87 m to A and 35.95 m to B; passenger 38.37 and 38.43 m.
 
 *F.2 closure (2026-12-13):* the route lengths recorded with proposal C (35.51 / 35.60 m robot, 38.01 / 38.08 m passenger) were measured before this decision changed src/sim/nav/astar.ts. On the same plan and the same cells, the exact origin and goal add 0.1768 m each, which gives 35.87 / 35.95 m and 38.37 / 38.43 m. The recorded figures are kept; evidence in docs/technical/validation/t4/ef1-routes.json (E-F1). The status of this heading is left as written.
+
+*F.3 annotation (2026-12-13):* the proposal was accepted and incorporated into the active floor plan v2. Commit 8a91a40 (2026-12-02) activated the plan (src/data/floorplans/t4-p2-checkin.json, version 2, hash 1c6707e1dba8…) and the exact endpoints (src/sim/nav/astar.ts); neither file changed again up to 7976663. D-024 and D-025, both accepted, keep «the approved map and routes (D-021, D-022)». The geometry of the active plan equals that of proposal C (docs/technical/validation/t4/ef1-routes.json, check proposal-c-equals-active-geometry). The original status «proposed (block 3)» stays in the heading; the F.2 note above is kept as written then.
 
 ## D-023 · 2026-12-02 · record (Work's review of c941946) · Result of the defense rehearsal on the M2
 - **M-9:** meets the rehearsal's smoothness threshold (p95 ≤ 33 ms) in all five runs, at 1920 × 1080 / DPR 1 and at native resolution / DPR 2, with the passenger and researcher views open.

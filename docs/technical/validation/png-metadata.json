@@ -1,0 +1,136 @@
+{
+  "note": "Text chunks of the PNG files tracked by Git. «normalized» = files whose text chunks were removed by this tool, with their decoded pixels checked identical (lib/png.ts: IDAT inflated and unfiltered, plus PLTE/tRNS). Values that hold a local path are not copied.",
+  "tracked": 200,
+  "withTextChunks": 0,
+  "withBlenderMetadata": [],
+  "withLocalPath": [],
+  "passed": true,
+  "normalized": [
+    {
+      "path": "docs/technical/validation/robot/blender_front_mask.png",
+      "bytesBefore": 54012,
+      "bytesAfter": 53809,
+      "sha256Before": "257c20da578aed50b9781f1b8c8e8936d0664def138ff95876be017c67548aea",
+      "sha256After": "401ad39acccd0cadafb1633ebec706df1b09785ba8a3c0e87f2868cf999e8eb0",
+      "removed": [
+        "File",
+        "Date",
+        "Time",
+        "Frame",
+        "Camera",
+        "Scene",
+        "RenderTime"
+      ],
+      "localPathRemoved": false,
+      "pixels": {
+        "width": 1200,
+        "height": 2050,
+        "colorType": 6,
+        "bitDepth": 8,
+        "sha256": "8032700a990ca44f222e9b0f8d65c9d06604f682f49853843a04cd7e71db857a",
+        "identical": true
+      }
+    },
+    {
+      "path": "docs/technical/validation/robot/blender_leftSide_mask.png",
+      "bytesBefore": 46984,
+      "bytesAfter": 46781,
+      "sha256Before": "a5470b4e116a0cec9746f8535dd8fd4952eca4328d2cb086fc66a5e8dd5483d4",
+      "sha256After": "c31ba21fad1ae134bacbc65dd7808909842b504941be8ec14108a8342faf7309",
+      "removed": [
+        "File",
+        "Date",
+        "Time",
+        "Frame",
+        "Camera",
+        "Scene",
+        "RenderTime"
+      ],
+      "localPathRemoved": false,
+      "pixels": {
+        "width": 1000,
+        "height": 2050,
+        "colorType": 6,
+        "bitDepth": 8,
+        "sha256": "b930d650bbacbdd89b21fef1a8836b5522c5375b595b63282756ebad227b7589",
+        "identical": true
+      }
+    },
+    {
+      "path": "docs/technical/validation/robot/blender_top_mask.png",
+      "bytesBefore": 31618,
+      "bytesAfter": 31416,
+      "sha256Before": "a47ff1be9c98db1c53fb8b38758638690e028fd0bb214e0cc2e0b15e91089c41",
+      "sha256After": "02f1e44324590e00139d7a9570ac32fdb17d1e3d95d9cb6dea2ac066bed3b0aa",
+      "removed": [
+        "File",
+        "Date",
+        "Time",
+        "Frame",
+        "Camera",
+        "Scene",
+        "RenderTime"
+      ],
+      "localPathRemoved": false,
+      "pixels": {
+        "width": 1200,
+        "height": 950,
+        "colorType": 6,
+        "bitDepth": 8,
+        "sha256": "c25150f30106b061b5bc5e0858ea9d8e00cc1b8d07c10cdda34b074c61941653",
+        "identical": true
+      }
+    },
+    {
+      "path": "docs/technical/validation/t4/blender_ab_top_mask.png",
+      "bytesBefore": 25676,
+      "bytesAfter": 25474,
+      "sha256Before": "ef46d7066e334aa265b111062a8cb5c022831134cf5155877169c3138f8c2244",
+      "sha256After": "34dfea11e99d13504fcab94561e3e42a1a2f116f92422c8dea86e0b5aae315e6",
+      "removed": [
+        "File",
+        "Date",
+        "Time",
+        "Frame",
+        "Camera",
+        "Scene",
+        "RenderTime"
+      ],
+      "localPathRemoved": false,
+      "pixels": {
+        "width": 1440,
+        "height": 800,
+        "colorType": 6,
+        "bitDepth": 8,
+        "sha256": "0e6770ac68fffac56642c871c535a02063262dfb5630b830b52959a767753cb7",
+        "identical": true
+      }
+    },
+    {
+      "path": "docs/technical/validation/t4/blender_facturacion_top_mask.png",
+      "bytesBefore": 27607,
+      "bytesAfter": 27405,
+      "sha256Before": "186a9f29abd14907d90bfc2b612ec0502877fd39261fe136f66e84ce7dc73ba5",
+      "sha256After": "6af97affb48432826ed6842796f6ba14599dcf0cd11f71eaef56983d534160be",
+      "removed": [
+        "File",
+        "Date",
+        "Time",
+        "Frame",
+        "Camera",
+        "Scene",
+        "RenderTime"
+      ],
+      "localPathRemoved": false,
+      "pixels": {
+        "width": 1440,
+        "height": 800,
+        "colorType": 6,
+        "bitDepth": 8,
+        "sha256": "503019884091ea579feeef85cbec070329e7321d566f6f1ce7e8264a2eb6dd37",
+        "identical": true
+      }
+    }
+  ],
+  "rows": []
+}

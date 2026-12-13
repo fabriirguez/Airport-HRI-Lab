@@ -86,6 +86,9 @@ scene = bpy.context.scene
 scene.render.engine = 'BLENDER_WORKBENCH'
 sh = scene.display.shading; sh.light = 'STUDIO'; sh.color_type = 'MATERIAL'; sh.show_cavity = False; sh.show_object_outline = True
 scene.render.film_transparent = False; scene.render.resolution_percentage = 100; scene.render.image_settings.file_format = 'PNG'
+# F.3: no metadata in the PNG. Blender would write the render date and time, the render time and the path of the copy
+# (which includes the local user folder), so the bytes would change on every run while the pixels do not
+for k in [p for p in dir(scene.render) if p.startswith('use_stamp')]: setattr(scene.render, k, False)
 def layer_of(coll, lc=None):
     lc = lc or bpy.context.view_layer.layer_collection
     if lc.collection == coll: return lc

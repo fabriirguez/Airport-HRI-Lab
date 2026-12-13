@@ -35,3 +35,9 @@
 | [t4/blender_bboxes_from_blend.json](t4/blender_bboxes_from_blend.json) · [t4/comparison-from-blend.json](t4/comparison-from-blend.json) | The full T4 comparison run again with the Blender boxes measured in F.2 from the `.blend` itself |
 | [t4/ef1-routes.json](t4/ef1-routes.json) | E-F1: the recorded route lengths of proposal C and the final ones, explained by D-022 on the same plan |
 | [final-validation-regression.json](final-validation-regression.json) | E3/E4/F.2 and the Codex review of F.2: negative regression of the README and originals checks, and of the harness that runs earlier tools |
+
+## Phase F.3 (final validation)
+
+| File | Content |
+|---|---|
+| [png-metadata.json](png-metadata.json) | Text chunks of every tracked PNG; the 12 Blender PNGs normalized (metadata removed, decoded pixels identical); no PNG keeps Blender metadata or a local path |

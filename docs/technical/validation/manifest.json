@@ -31,12 +31,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -47,7 +47,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.369Z"
+      "generatedAt": "2026-12-13T14:53:24.213Z"
     },
     "docs/assets/readme/badges/doc-coverage.svg": {
       "path": "docs/assets/readme/badges/doc-coverage.svg",
@@ -78,12 +78,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -94,7 +94,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.267Z"
+      "generatedAt": "2026-12-13T14:53:24.104Z"
     },
     "docs/assets/readme/badges/e2e-tests.svg": {
       "path": "docs/assets/readme/badges/e2e-tests.svg",
@@ -125,12 +125,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -141,7 +141,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.050Z"
+      "generatedAt": "2026-12-13T14:53:23.889Z"
     },
     "docs/assets/readme/badges/es/architecture.svg": {
       "path": "docs/assets/readme/badges/es/architecture.svg",
@@ -172,12 +172,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -188,7 +188,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.418Z"
+      "generatedAt": "2026-12-13T14:53:24.264Z"
     },
     "docs/assets/readme/badges/es/doc-coverage.svg": {
       "path": "docs/assets/readme/badges/es/doc-coverage.svg",
@@ -219,12 +219,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -235,7 +235,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.318Z"
+      "generatedAt": "2026-12-13T14:53:24.157Z"
     },
     "docs/assets/readme/badges/es/e2e-tests.svg": {
       "path": "docs/assets/readme/badges/es/e2e-tests.svg",
@@ -266,12 +266,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -282,7 +282,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.105Z"
+      "generatedAt": "2026-12-13T14:53:23.941Z"
     },
     "docs/assets/readme/badges/es/license.svg": {
       "path": "docs/assets/readme/badges/es/license.svg",
@@ -313,12 +313,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -329,7 +329,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.725Z"
+      "generatedAt": "2026-12-13T14:53:24.573Z"
     },
     "docs/assets/readme/badges/es/participants.svg": {
       "path": "docs/assets/readme/badges/es/participants.svg",
@@ -360,12 +360,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -376,7 +376,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.625Z"
+      "generatedAt": "2026-12-13T14:53:24.466Z"
     },
     "docs/assets/readme/badges/es/performance.svg": {
       "path": "docs/assets/readme/badges/es/performance.svg",
@@ -407,12 +407,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -423,7 +423,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.217Z"
+      "generatedAt": "2026-12-13T14:53:24.050Z"
     },
     "docs/assets/readme/badges/es/sheets.svg": {
       "path": "docs/assets/readme/badges/es/sheets.svg",
@@ -454,12 +454,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -470,7 +470,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.523Z"
+      "generatedAt": "2026-12-13T14:53:24.364Z"
     },
     "docs/assets/readme/badges/es/unit-tests.svg": {
       "path": "docs/assets/readme/badges/es/unit-tests.svg",
@@ -501,12 +501,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -517,7 +517,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.001Z"
+      "generatedAt": "2026-12-13T14:53:23.840Z"
     },
     "docs/assets/readme/badges/es/version.svg": {
       "path": "docs/assets/readme/badges/es/version.svg",
@@ -548,12 +548,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -564,7 +564,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:18.892Z"
+      "generatedAt": "2026-12-13T14:53:23.735Z"
     },
     "docs/assets/readme/badges/license.svg": {
       "path": "docs/assets/readme/badges/license.svg",
@@ -595,12 +595,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -611,7 +611,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.674Z"
+      "generatedAt": "2026-12-13T14:53:24.520Z"
     },
     "docs/assets/readme/badges/participants.svg": {
       "path": "docs/assets/readme/badges/participants.svg",
@@ -642,12 +642,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -658,7 +658,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.575Z"
+      "generatedAt": "2026-12-13T14:53:24.414Z"
     },
     "docs/assets/readme/badges/performance.svg": {
       "path": "docs/assets/readme/badges/performance.svg",
@@ -689,12 +689,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -705,7 +705,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.161Z"
+      "generatedAt": "2026-12-13T14:53:23.997Z"
     },
     "docs/assets/readme/badges/sheets.svg": {
       "path": "docs/assets/readme/badges/sheets.svg",
@@ -736,12 +736,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -752,7 +752,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.471Z"
+      "generatedAt": "2026-12-13T14:53:24.312Z"
     },
     "docs/assets/readme/badges/unit-tests.svg": {
       "path": "docs/assets/readme/badges/unit-tests.svg",
@@ -783,12 +783,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -799,7 +799,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:18.944Z"
+      "generatedAt": "2026-12-13T14:53:23.789Z"
     },
     "docs/assets/readme/badges/version.svg": {
       "path": "docs/assets/readme/badges/version.svg",
@@ -830,12 +830,12 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -846,13 +846,13 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:18.838Z"
+      "generatedAt": "2026-12-13T14:53:23.685Z"
     },
     "docs/assets/readme/facts.json": {
       "path": "docs/assets/readme/facts.json",
       "format": "json",
       "bytes": 3919,
-      "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50",
+      "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868",
       "reproducibility": "geometric",
       "sources": [
         {
@@ -893,7 +893,7 @@
         },
         {
           "path": "docs/technical/validation/references.json",
-          "sha256": "b9c913345b7e8f49ba72c666020e2e94106efb1ba06209c7fede66d930be149f"
+          "sha256": "1e075d653a68124616f143996a5e69dffb46a9a6b056d24380633772613f0b18"
         },
         {
           "path": "docs/TRACEABILITY.md",
@@ -901,7 +901,7 @@
         },
         {
           "path": "DECISIONS.md",
-          "sha256": "2c2713dceac9fa1d432cbd51050955c7bc5ffbd0e164c518f71980b7d93f67e4"
+          "sha256": "aad811f6a073326132a2d55ca5f34973af2f44a07505908bcb6ae48e406d8f43"
         },
         {
           "path": "SOURCE_REGISTER.md",
@@ -910,14 +910,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/facts.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-13T14:17:00.541Z"
+      "generatedAt": "2026-12-13T14:53:23.249Z"
     },
     "docs/assets/readme/logo-dark.es.svg": {
       "path": "docs/assets/readme/logo-dark.es.svg",
@@ -949,7 +949,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -960,7 +960,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:18.789Z"
+      "generatedAt": "2026-12-13T14:53:23.636Z"
     },
     "docs/assets/readme/logo-dark.svg": {
       "path": "docs/assets/readme/logo-dark.svg",
@@ -992,7 +992,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1003,7 +1003,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:18.689Z"
+      "generatedAt": "2026-12-13T14:53:23.528Z"
     },
     "docs/assets/readme/logo-light.es.svg": {
       "path": "docs/assets/readme/logo-light.es.svg",
@@ -1035,7 +1035,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1046,7 +1046,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:18.740Z"
+      "generatedAt": "2026-12-13T14:53:23.584Z"
     },
     "docs/assets/readme/logo-light.svg": {
       "path": "docs/assets/readme/logo-light.svg",
@@ -1078,7 +1078,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1089,7 +1089,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:18.633Z"
+      "generatedAt": "2026-12-13T14:53:23.471Z"
     },
     "docs/assets/readme/mark.svg": {
       "path": "docs/assets/readme/mark.svg",
@@ -1121,7 +1121,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1132,7 +1132,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:18.570Z"
+      "generatedAt": "2026-12-13T14:53:23.413Z"
     },
     "docs/assets/readme/palette.svg": {
       "path": "docs/assets/readme/palette.svg",
@@ -1164,7 +1164,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1175,7 +1175,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-13T14:17:19.778Z"
+      "generatedAt": "2026-12-13T14:53:24.630Z"
     },
     "docs/floorplans/comparison/t4-p2-comparison.png": {
       "path": "docs/floorplans/comparison/t4-p2-comparison.png",
@@ -11430,14 +11430,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "bfbf928952789b2b10d0d9fe076b3884a8d6768c",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/traceability/build-coverage.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-13T12:35:27.286Z"
+      "generatedAt": "2026-12-13T14:51:30.165Z"
     },
     "docs/technical/validation/TPL-000-plantilla.pdf": {
       "path": "docs/technical/validation/TPL-000-plantilla.pdf",
@@ -11594,14 +11594,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/architecture-diagrams.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-13T14:12:34.490Z"
+      "generatedAt": "2026-12-13T14:49:41.909Z"
     },
     "docs/technical/validation/architecture-verification.json": {
       "path": "docs/technical/validation/architecture-verification.json",
@@ -11689,14 +11689,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "bfbf928952789b2b10d0d9fe076b3884a8d6768c",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/verify-architecture.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-13T12:35:38.325Z"
+      "generatedAt": "2026-12-13T14:42:09.585Z"
     },
     "docs/technical/validation/audit-verification.json": {
       "path": "docs/technical/validation/audit-verification.json",
@@ -11745,17 +11745,21 @@
     "docs/technical/validation/blender-inspection.json": {
       "path": "docs/technical/validation/blender-inspection.json",
       "format": "json",
-      "bytes": 23639,
-      "sha256": "dce2d1a9620dd1d5b1b455a170c1b4c7a5e08469d252ce6d893ab03fbaada378",
+      "bytes": 24847,
+      "sha256": "a26e76d6321255d39bf955b238b59d1d764f8d91b06dc428450d4a90cf976561",
       "reproducibility": "geometric",
       "sources": [
         {
           "path": "tools/docs/validation/blender-inspect.ts",
-          "sha256": "3290e8e0822d01700ab72e68e4db5660aa26b6abd79900dc9b76e7f9c5069598"
+          "sha256": "6bb13ba23c3c80ab043315be81414871bd6564957b16b4a454698e7372452e26"
+        },
+        {
+          "path": "tools/docs/lib/png.ts",
+          "sha256": "97f14988e2245f4f75dd7da4abd4ac185ffc73ccd0fe76ad9c1f4a9ef95edddf"
         },
         {
           "path": "tools/docs/blender/inspect_blend.py",
-          "sha256": "745c891b3f75515a45d9763b974dec4e54ee11c0d64049283c410a9e9c1555ef"
+          "sha256": "27f199b4183331e93c8a04fa38c027fe7e6ab9ef48b9abdd7fc6ee8677d7c0eb"
         },
         {
           "path": "docs/technical/models/robot/companero.blend",
@@ -11796,7 +11800,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/blender-inspect.ts",
       "tools": {
@@ -11804,18 +11808,18 @@
         "three": "0.187.0",
         "blender": "5.3.1"
       },
-      "generatedAt": "2026-12-13T14:16:16.269Z"
+      "generatedAt": "2026-12-13T14:52:18.779Z"
     },
     "docs/technical/validation/blender-inspection/robot_front.png": {
       "path": "docs/technical/validation/blender-inspection/robot_front.png",
       "format": "png",
-      "bytes": 52152,
-      "sha256": "a30dbd1191368c7578986638b43487b1441b004833c662e4ddb999ff76763b98",
+      "bytes": 51853,
+      "sha256": "6382c6fb219c63065e90bf4f5d3599322f811bb7e6c4987dcba9a87ce4d6c442",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/blender/inspect_blend.py",
-          "sha256": "745c891b3f75515a45d9763b974dec4e54ee11c0d64049283c410a9e9c1555ef"
+          "sha256": "27f199b4183331e93c8a04fa38c027fe7e6ab9ef48b9abdd7fc6ee8677d7c0eb"
         },
         {
           "path": "docs/technical/models/robot/companero.blend",
@@ -11824,7 +11828,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/blender-inspect.ts",
       "tools": {
@@ -11835,18 +11839,18 @@
       "limitations": [
         "Workbench render of a copy of the .blend from a new orthographic camera; evidence that the file opens and holds this geometry, not a presentation render."
       ],
-      "generatedAt": "2026-12-13T14:16:16.381Z"
+      "generatedAt": "2026-12-13T14:52:18.891Z"
     },
     "docs/technical/validation/blender-inspection/robot_left.png": {
       "path": "docs/technical/validation/blender-inspection/robot_left.png",
       "format": "png",
-      "bytes": 48772,
-      "sha256": "e8baf8e71cc15facd36449d094ccf0523d9b3b26394f8cc08cfb021f66f7ab40",
+      "bytes": 48474,
+      "sha256": "a7db13c794b1e66e4572e5ea423cd2606d3e18cad17f19de6c98a7119e3f4084",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/blender/inspect_blend.py",
-          "sha256": "745c891b3f75515a45d9763b974dec4e54ee11c0d64049283c410a9e9c1555ef"
+          "sha256": "27f199b4183331e93c8a04fa38c027fe7e6ab9ef48b9abdd7fc6ee8677d7c0eb"
         },
         {
           "path": "docs/technical/models/robot/companero.blend",
@@ -11855,7 +11859,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/blender-inspect.ts",
       "tools": {
@@ -11866,18 +11870,18 @@
       "limitations": [
         "Workbench render of a copy of the .blend from a new orthographic camera; evidence that the file opens and holds this geometry, not a presentation render."
       ],
-      "generatedAt": "2026-12-13T14:16:16.432Z"
+      "generatedAt": "2026-12-13T14:52:18.938Z"
     },
     "docs/technical/validation/blender-inspection/robot_top.png": {
       "path": "docs/technical/validation/blender-inspection/robot_top.png",
       "format": "png",
-      "bytes": 103754,
-      "sha256": "6b7a6c2b4136007d2f358aed6901bdd95dfb1c399a4f7914dd6c7c9315d6ffcc",
+      "bytes": 103457,
+      "sha256": "62cd569d6faab768fc162cfc6fbad5990ca271d800cf3fdd6e40535d16ffb8c2",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/blender/inspect_blend.py",
-          "sha256": "745c891b3f75515a45d9763b974dec4e54ee11c0d64049283c410a9e9c1555ef"
+          "sha256": "27f199b4183331e93c8a04fa38c027fe7e6ab9ef48b9abdd7fc6ee8677d7c0eb"
         },
         {
           "path": "docs/technical/models/robot/companero.blend",
@@ -11886,7 +11890,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/blender-inspect.ts",
       "tools": {
@@ -11897,18 +11901,18 @@
       "limitations": [
         "Workbench render of a copy of the .blend from a new orthographic camera; evidence that the file opens and holds this geometry, not a presentation render."
       ],
-      "generatedAt": "2026-12-13T14:16:16.482Z"
+      "generatedAt": "2026-12-13T14:52:18.985Z"
     },
     "docs/technical/validation/blender-inspection/t4_ab_plan.png": {
       "path": "docs/technical/validation/blender-inspection/t4_ab_plan.png",
       "format": "png",
-      "bytes": 38863,
-      "sha256": "2bcaa0eccd899d3a92c43ee7d331711a4aefee97e484f60dd23f1d005561c1c3",
+      "bytes": 38568,
+      "sha256": "a1120fb8d501dcf29eacd2106d8040d518a565d6cbec9b4feff6d38772270ef1",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/blender/inspect_blend.py",
-          "sha256": "745c891b3f75515a45d9763b974dec4e54ee11c0d64049283c410a9e9c1555ef"
+          "sha256": "27f199b4183331e93c8a04fa38c027fe7e6ab9ef48b9abdd7fc6ee8677d7c0eb"
         },
         {
           "path": "tools/docs/.cache/release/terminal_t4.blend",
@@ -11917,7 +11921,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/blender-inspect.ts",
       "tools": {
@@ -11928,18 +11932,18 @@
       "limitations": [
         "Workbench render of a copy of the .blend from a new orthographic camera; evidence that the file opens and holds this geometry, not a presentation render."
       ],
-      "generatedAt": "2026-12-13T14:16:16.535Z"
+      "generatedAt": "2026-12-13T14:52:19.034Z"
     },
     "docs/technical/validation/blender-inspection/t4_ab_south.png": {
       "path": "docs/technical/validation/blender-inspection/t4_ab_south.png",
       "format": "png",
-      "bytes": 37527,
-      "sha256": "9d5baf7d438dc2cba7f3def064438af7a5be47fefc4735246368bcce9457a56d",
+      "bytes": 37231,
+      "sha256": "1bf65f2cbf1d5b204eac6df6877a594289afdf30d2e50878bc0b3d03a37c81b1",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/blender/inspect_blend.py",
-          "sha256": "745c891b3f75515a45d9763b974dec4e54ee11c0d64049283c410a9e9c1555ef"
+          "sha256": "27f199b4183331e93c8a04fa38c027fe7e6ab9ef48b9abdd7fc6ee8677d7c0eb"
         },
         {
           "path": "tools/docs/.cache/release/terminal_t4.blend",
@@ -11948,7 +11952,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/blender-inspect.ts",
       "tools": {
@@ -11959,18 +11963,18 @@
       "limitations": [
         "Workbench render of a copy of the .blend from a new orthographic camera; evidence that the file opens and holds this geometry, not a presentation render."
       ],
-      "generatedAt": "2026-12-13T14:16:16.587Z"
+      "generatedAt": "2026-12-13T14:52:19.084Z"
     },
     "docs/technical/validation/blender-inspection/t4_facturacion_plan.png": {
       "path": "docs/technical/validation/blender-inspection/t4_facturacion_plan.png",
       "format": "png",
-      "bytes": 44332,
-      "sha256": "759083b6bc2ea2f37322f7cc3af40f63684c59942c98c2e3c86b04dc39bea218",
+      "bytes": 44028,
+      "sha256": "21419b78dc5f65cc415ee00cd900855720b102a34662e8a62012582450aefcfb",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/blender/inspect_blend.py",
-          "sha256": "745c891b3f75515a45d9763b974dec4e54ee11c0d64049283c410a9e9c1555ef"
+          "sha256": "27f199b4183331e93c8a04fa38c027fe7e6ab9ef48b9abdd7fc6ee8677d7c0eb"
         },
         {
           "path": "tools/docs/.cache/release/terminal_t4.blend",
@@ -11979,7 +11983,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/blender-inspect.ts",
       "tools": {
@@ -11990,18 +11994,18 @@
       "limitations": [
         "Workbench render of a copy of the .blend from a new orthographic camera; evidence that the file opens and holds this geometry, not a presentation render."
       ],
-      "generatedAt": "2026-12-13T14:16:16.642Z"
+      "generatedAt": "2026-12-13T14:52:19.131Z"
     },
     "docs/technical/validation/blender-inspection/t4_facturacion_south.png": {
       "path": "docs/technical/validation/blender-inspection/t4_facturacion_south.png",
       "format": "png",
-      "bytes": 38105,
-      "sha256": "5c06b651b80239ac4b6ec742d7aa195c327869e5949b171b3c662fbd9fe45490",
+      "bytes": 37800,
+      "sha256": "894872f283a83f0962fd049089c9579da6a98d07b4d3639d9abc6298467467f1",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/blender/inspect_blend.py",
-          "sha256": "745c891b3f75515a45d9763b974dec4e54ee11c0d64049283c410a9e9c1555ef"
+          "sha256": "27f199b4183331e93c8a04fa38c027fe7e6ab9ef48b9abdd7fc6ee8677d7c0eb"
         },
         {
           "path": "tools/docs/.cache/release/terminal_t4.blend",
@@ -12010,7 +12014,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/blender-inspect.ts",
       "tools": {
@@ -12021,7 +12025,7 @@
       "limitations": [
         "Workbench render of a copy of the .blend from a new orthographic camera; evidence that the file opens and holds this geometry, not a presentation render."
       ],
-      "generatedAt": "2026-12-13T14:16:16.697Z"
+      "generatedAt": "2026-12-13T14:52:19.185Z"
     },
     "docs/technical/validation/coverage.csv": {
       "path": "docs/technical/validation/coverage.csv",
@@ -12045,14 +12049,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "bfbf928952789b2b10d0d9fe076b3884a8d6768c",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/traceability/build-coverage.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-13T12:35:27.226Z"
+      "generatedAt": "2026-12-13T14:51:30.107Z"
     },
     "docs/technical/validation/coverage.json": {
       "path": "docs/technical/validation/coverage.json",
@@ -12076,14 +12080,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "bfbf928952789b2b10d0d9fe076b3884a8d6768c",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/traceability/build-coverage.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-13T12:35:27.125Z"
+      "generatedAt": "2026-12-13T14:51:30.052Z"
     },
     "docs/technical/validation/determinism.json": {
       "path": "docs/technical/validation/determinism.json",
@@ -12170,14 +12174,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/final-validation.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-13T14:03:10.952Z"
+      "generatedAt": "2026-12-13T14:50:00.615Z"
     },
     "docs/technical/validation/floorplan-previews.json": {
       "path": "docs/technical/validation/floorplan-previews.json",
@@ -12259,7 +12263,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/gltf-validation.regression.ts",
       "tools": {
@@ -12267,7 +12271,7 @@
         "three": "0.187.0",
         "gltf-validator": "2.0.0-dev.3.10"
       },
-      "generatedAt": "2026-12-12T20:41:03.030Z"
+      "generatedAt": "2026-12-13T14:50:00.931Z"
     },
     "docs/technical/validation/hlr-chain-regression.json": {
       "path": "docs/technical/validation/hlr-chain-regression.json",
@@ -12287,14 +12291,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/hlr-chain.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:41:03.201Z"
+      "generatedAt": "2026-12-13T14:50:01.127Z"
     },
     "docs/technical/validation/originals-integrity.json": {
       "path": "docs/technical/validation/originals-integrity.json",
@@ -12318,14 +12322,41 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "bfbf928952789b2b10d0d9fe076b3884a8d6768c",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/i18n/check-originals.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-13T12:43:50.879Z"
+      "generatedAt": "2026-12-13T14:51:29.587Z"
+    },
+    "docs/technical/validation/png-metadata.json": {
+      "path": "docs/technical/validation/png-metadata.json",
+      "format": "json",
+      "bytes": 4094,
+      "sha256": "8d118eacb4648d49ed0e490499fa8c91743baacf92d520e394c69bee8811e7cf",
+      "reproducibility": "documentary",
+      "sources": [
+        {
+          "path": "tools/docs/validation/png-metadata.ts",
+          "sha256": "7972443a6fb440813d1f7051940fe6ecebf571a6cf23311cb80eaecc7e16836a"
+        },
+        {
+          "path": "tools/docs/lib/png.ts",
+          "sha256": "97f14988e2245f4f75dd7da4abd4ac185ffc73ccd0fe76ad9c1f4a9ef95edddf"
+        }
+      ],
+      "sourceTag": "final-2026-12-11",
+      "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
+      "toolsTreeClean": false,
+      "command": "node --no-warnings tools/docs/validation/png-metadata.ts",
+      "tools": {
+        "node": "v23.7.0",
+        "three": "0.187.0"
+      },
+      "generatedAt": "2026-12-13T14:51:30.867Z"
     },
     "docs/technical/validation/readme-check.json": {
       "path": "docs/technical/validation/readme-check.json",
@@ -12348,7 +12379,7 @@
         },
         {
           "path": "docs/assets/readme/facts.json",
-          "sha256": "ff90e0c906efdeec4be603dba3123fe82ab383312181b77d9e218d014eda1d50"
+          "sha256": "3a10c7487009a64c83cfed33556f3677e9ded114cb01a6cf271204cf51c98868"
         },
         {
           "path": "CITATION.cff",
@@ -12357,20 +12388,20 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/check-readme.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-13T14:17:20.034Z"
+      "generatedAt": "2026-12-13T14:53:24.872Z"
     },
     "docs/technical/validation/readme-evidence-regression.json": {
       "path": "docs/technical/validation/readme-evidence-regression.json",
       "format": "json",
       "bytes": 9966,
-      "sha256": "01b7b61e3ef90552c0f52495540bef03e5c2a063f4434fb489ecc4656000002b",
+      "sha256": "1754e0606d464d69ecfe0530c10484ab917fc1c8bc8a1fd106dc0fe79e9d9725",
       "reproducibility": "documentary",
       "sources": [
         {
@@ -12412,14 +12443,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "bad4ddf6ec96a7180eef3f00d17479e94e49a46f",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/readme-evidence.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T23:59:40.880Z"
+      "generatedAt": "2026-12-13T14:50:34.550Z"
     },
     "docs/technical/validation/readme-preview.json": {
       "path": "docs/technical/validation/readme-preview.json",
@@ -12953,7 +12984,7 @@
       "path": "docs/technical/validation/references.json",
       "format": "json",
       "bytes": 213,
-      "sha256": "b9c913345b7e8f49ba72c666020e2e94106efb1ba06209c7fede66d930be149f",
+      "sha256": "1e075d653a68124616f143996a5e69dffb46a9a6b056d24380633772613f0b18",
       "reproducibility": "geometric",
       "sources": [
         {
@@ -12967,14 +12998,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/references.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-13T14:17:41.578Z"
+      "generatedAt": "2026-12-13T14:52:49.622Z"
     },
     "docs/technical/validation/robot/VAL-ROB-001.pdf": {
       "path": "docs/technical/validation/robot/VAL-ROB-001.pdf",
@@ -13158,8 +13189,8 @@
     "docs/technical/validation/robot/blender_front_mask.png": {
       "path": "docs/technical/validation/robot/blender_front_mask.png",
       "format": "png",
-      "bytes": 54012,
-      "sha256": "257c20da578aed50b9781f1b8c8e8936d0664def138ff95876be017c67548aea",
+      "bytes": 53809,
+      "sha256": "401ad39acccd0cadafb1633ebec706df1b09785ba8a3c0e87f2868cf999e8eb0",
       "reproducibility": "visual",
       "sources": [
         {
@@ -13173,13 +13204,17 @@
         {
           "path": "docs/technical/models/robot/companero_geometry.glb",
           "sha256": "61bfa2e8da761047989c2096321c362b8a3e06a8c33f01918e4eb626595d098c"
+        },
+        {
+          "path": "tools/docs/validation/png-metadata.ts",
+          "sha256": "7972443a6fb440813d1f7051940fe6ecebf571a6cf23311cb80eaecc7e16836a"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
       "toolsCommit": "861663105115b85d711f602f6d7109c06e03e457",
       "toolsTreeClean": false,
-      "command": "node --no-warnings tools/docs/robot/blender.ts",
+      "command": "node --no-warnings tools/docs/robot/blender.ts && node --no-warnings tools/docs/validation/png-metadata.ts --normalize docs/technical/validation/robot/blender_front_mask.png",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0",
@@ -13188,13 +13223,16 @@
       },
       "units": "1 px = 1 mm",
       "variant": "orthographic silhouette front (Workbench)",
-      "generatedAt": "2026-12-12T14:53:26.241Z"
+      "generatedAt": "2026-12-12T14:53:26.241Z",
+      "limitations": [
+        "F.3: the text metadata written by the renderer (File, Date, Time, Frame, Camera, Scene, RenderTime) was removed by tools/docs/validation/png-metadata.ts; the decoded pixels are identical (SHA-256 8032700a990ca44f…)."
+      ]
     },
     "docs/technical/validation/robot/blender_leftSide_mask.png": {
       "path": "docs/technical/validation/robot/blender_leftSide_mask.png",
       "format": "png",
-      "bytes": 46984,
-      "sha256": "a5470b4e116a0cec9746f8535dd8fd4952eca4328d2cb086fc66a5e8dd5483d4",
+      "bytes": 46781,
+      "sha256": "c31ba21fad1ae134bacbc65dd7808909842b504941be8ec14108a8342faf7309",
       "reproducibility": "visual",
       "sources": [
         {
@@ -13208,13 +13246,17 @@
         {
           "path": "docs/technical/models/robot/companero_geometry.glb",
           "sha256": "61bfa2e8da761047989c2096321c362b8a3e06a8c33f01918e4eb626595d098c"
+        },
+        {
+          "path": "tools/docs/validation/png-metadata.ts",
+          "sha256": "7972443a6fb440813d1f7051940fe6ecebf571a6cf23311cb80eaecc7e16836a"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
       "toolsCommit": "861663105115b85d711f602f6d7109c06e03e457",
       "toolsTreeClean": false,
-      "command": "node --no-warnings tools/docs/robot/blender.ts",
+      "command": "node --no-warnings tools/docs/robot/blender.ts && node --no-warnings tools/docs/validation/png-metadata.ts --normalize docs/technical/validation/robot/blender_leftSide_mask.png",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0",
@@ -13223,13 +13265,16 @@
       },
       "units": "1 px = 1 mm",
       "variant": "orthographic silhouette leftSide (Workbench)",
-      "generatedAt": "2026-12-12T14:53:26.287Z"
+      "generatedAt": "2026-12-12T14:53:26.287Z",
+      "limitations": [
+        "F.3: the text metadata written by the renderer (File, Date, Time, Frame, Camera, Scene, RenderTime) was removed by tools/docs/validation/png-metadata.ts; the decoded pixels are identical (SHA-256 b930d650bbacbdd8…)."
+      ]
     },
     "docs/technical/validation/robot/blender_top_mask.png": {
       "path": "docs/technical/validation/robot/blender_top_mask.png",
       "format": "png",
-      "bytes": 31618,
-      "sha256": "a47ff1be9c98db1c53fb8b38758638690e028fd0bb214e0cc2e0b15e91089c41",
+      "bytes": 31416,
+      "sha256": "02f1e44324590e00139d7a9570ac32fdb17d1e3d95d9cb6dea2ac066bed3b0aa",
       "reproducibility": "visual",
       "sources": [
         {
@@ -13243,13 +13288,17 @@
         {
           "path": "docs/technical/models/robot/companero_geometry.glb",
           "sha256": "61bfa2e8da761047989c2096321c362b8a3e06a8c33f01918e4eb626595d098c"
+        },
+        {
+          "path": "tools/docs/validation/png-metadata.ts",
+          "sha256": "7972443a6fb440813d1f7051940fe6ecebf571a6cf23311cb80eaecc7e16836a"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
       "toolsCommit": "861663105115b85d711f602f6d7109c06e03e457",
       "toolsTreeClean": false,
-      "command": "node --no-warnings tools/docs/robot/blender.ts",
+      "command": "node --no-warnings tools/docs/robot/blender.ts && node --no-warnings tools/docs/validation/png-metadata.ts --normalize docs/technical/validation/robot/blender_top_mask.png",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0",
@@ -13258,7 +13307,10 @@
       },
       "units": "1 px = 1 mm",
       "variant": "orthographic silhouette top (Workbench)",
-      "generatedAt": "2026-12-12T14:53:26.340Z"
+      "generatedAt": "2026-12-12T14:53:26.340Z",
+      "limitations": [
+        "F.3: the text metadata written by the renderer (File, Date, Time, Frame, Camera, Scene, RenderTime) was removed by tools/docs/validation/png-metadata.ts; the decoded pixels are identical (SHA-256 c25150f30106b061…)."
+      ]
     },
     "docs/technical/validation/robot/comparison.json": {
       "path": "docs/technical/validation/robot/comparison.json",
@@ -13290,7 +13342,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/robot-compare.ts",
       "tools": {
@@ -13298,7 +13350,7 @@
         "three": "0.187.0",
         "gltf-validator": "2.0.0-dev.3.10"
       },
-      "generatedAt": "2026-12-12T20:40:07.955Z"
+      "generatedAt": "2026-12-13T14:41:41.809Z"
     },
     "docs/technical/validation/robot/pdf-scale-regression.json": {
       "path": "docs/technical/validation/robot/pdf-scale-regression.json",
@@ -13322,14 +13374,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "bfbf928952789b2b10d0d9fe076b3884a8d6768c",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/pdf-scale.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-13T12:44:05.540Z"
+      "generatedAt": "2026-12-13T14:50:06.467Z"
     },
     "docs/technical/validation/robot/pdf-scale.json": {
       "path": "docs/technical/validation/robot/pdf-scale.json",
@@ -13357,7 +13409,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "bfbf928952789b2b10d0d9fe076b3884a8d6768c",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/robot-pdf-scale.ts",
       "tools": {
@@ -13365,7 +13417,7 @@
         "three": "0.187.0",
         "sips": "macOS sips"
       },
-      "generatedAt": "2026-12-13T12:43:24.616Z"
+      "generatedAt": "2026-12-13T14:41:48.140Z"
     },
     "docs/technical/validation/robot/webgl_front_mask.png": {
       "path": "docs/technical/validation/robot/webgl_front_mask.png",
@@ -13761,7 +13813,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/sheet-layout.ts",
       "tools": {
@@ -13771,7 +13823,7 @@
       "limitations": [
         "Text boxes come from the font Chrome uses on this machine; the PDF uses the same browser."
       ],
-      "generatedAt": "2026-12-13T14:04:08.577Z"
+      "generatedAt": "2026-12-13T14:41:58.849Z"
     },
     "docs/technical/validation/t4/blender-regression.json": {
       "path": "docs/technical/validation/t4/blender-regression.json",
@@ -13799,20 +13851,20 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/t4-blender.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-12T20:41:02.730Z"
+      "generatedAt": "2026-12-13T14:50:39.403Z"
     },
     "docs/technical/validation/t4/blender_ab_top_mask.png": {
       "path": "docs/technical/validation/t4/blender_ab_top_mask.png",
       "format": "png",
-      "bytes": 25676,
-      "sha256": "ef46d7066e334aa265b111062a8cb5c022831134cf5155877169c3138f8c2244",
+      "bytes": 25474,
+      "sha256": "34dfea11e99d13504fcab94561e3e42a1a2f116f92422c8dea86e0b5aae315e6",
       "reproducibility": "visual",
       "sources": [
         {
@@ -13830,13 +13882,17 @@
         {
           "path": "tools/docs/.cache/release/terminal_facturacion_textured.glb",
           "sha256": "2dd17bbd33013b321d288f30d31ebf3d9b1b5e4189e54fc0a1bf1b72df9c73e1"
+        },
+        {
+          "path": "tools/docs/validation/png-metadata.ts",
+          "sha256": "7972443a6fb440813d1f7051940fe6ecebf571a6cf23311cb80eaecc7e16836a"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
       "toolsCommit": "861663105115b85d711f602f6d7109c06e03e457",
       "toolsTreeClean": false,
-      "command": "node --no-warnings tools/docs/t4/blender.ts",
+      "command": "node --no-warnings tools/docs/t4/blender.ts && node --no-warnings tools/docs/validation/png-metadata.ts --normalize docs/technical/validation/t4/blender_ab_top_mask.png",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0",
@@ -13853,7 +13909,10 @@
           "t": 0
         }
       },
-      "generatedAt": "2026-12-12T15:04:02.780Z"
+      "generatedAt": "2026-12-12T15:04:02.780Z",
+      "limitations": [
+        "F.3: the text metadata written by the renderer (File, Date, Time, Frame, Camera, Scene, RenderTime) was removed by tools/docs/validation/png-metadata.ts; the decoded pixels are identical (SHA-256 0e6770ac68fffac5…)."
+      ]
     },
     "docs/technical/validation/t4/blender_bboxes.json": {
       "path": "docs/technical/validation/t4/blender_bboxes.json",
@@ -13903,11 +13962,11 @@
       "sources": [
         {
           "path": "tools/docs/validation/blender-inspect.ts",
-          "sha256": "3290e8e0822d01700ab72e68e4db5660aa26b6abd79900dc9b76e7f9c5069598"
+          "sha256": "6bb13ba23c3c80ab043315be81414871bd6564957b16b4a454698e7372452e26"
         },
         {
           "path": "tools/docs/blender/inspect_blend.py",
-          "sha256": "745c891b3f75515a45d9763b974dec4e54ee11c0d64049283c410a9e9c1555ef"
+          "sha256": "27f199b4183331e93c8a04fa38c027fe7e6ab9ef48b9abdd7fc6ee8677d7c0eb"
         },
         {
           "path": "tools/docs/.cache/release/terminal_t4.blend",
@@ -13920,7 +13979,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/blender-inspect.ts",
       "tools": {
@@ -13931,13 +13990,13 @@
       "limitations": [
         "Measured on a copy of terminal_t4.blend opened in Blender; the file built in phase C recorded validation/t4/blender_bboxes.json with the same rules."
       ],
-      "generatedAt": "2026-12-13T14:16:16.330Z"
+      "generatedAt": "2026-12-13T14:52:18.845Z"
     },
     "docs/technical/validation/t4/blender_facturacion_top_mask.png": {
       "path": "docs/technical/validation/t4/blender_facturacion_top_mask.png",
       "format": "png",
-      "bytes": 27607,
-      "sha256": "186a9f29abd14907d90bfc2b612ec0502877fd39261fe136f66e84ce7dc73ba5",
+      "bytes": 27405,
+      "sha256": "6af97affb48432826ed6842796f6ba14599dcf0cd11f71eaef56983d534160be",
       "reproducibility": "visual",
       "sources": [
         {
@@ -13955,13 +14014,17 @@
         {
           "path": "tools/docs/.cache/release/terminal_facturacion_textured.glb",
           "sha256": "2dd17bbd33013b321d288f30d31ebf3d9b1b5e4189e54fc0a1bf1b72df9c73e1"
+        },
+        {
+          "path": "tools/docs/validation/png-metadata.ts",
+          "sha256": "7972443a6fb440813d1f7051940fe6ecebf571a6cf23311cb80eaecc7e16836a"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
       "toolsCommit": "861663105115b85d711f602f6d7109c06e03e457",
       "toolsTreeClean": false,
-      "command": "node --no-warnings tools/docs/t4/blender.ts",
+      "command": "node --no-warnings tools/docs/t4/blender.ts && node --no-warnings tools/docs/validation/png-metadata.ts --normalize docs/technical/validation/t4/blender_facturacion_top_mask.png",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0",
@@ -13978,7 +14041,10 @@
           "t": 0
         }
       },
-      "generatedAt": "2026-12-12T15:04:02.822Z"
+      "generatedAt": "2026-12-12T15:04:02.822Z",
+      "limitations": [
+        "F.3: the text metadata written by the renderer (File, Date, Time, Frame, Camera, Scene, RenderTime) was removed by tools/docs/validation/png-metadata.ts; the decoded pixels are identical (SHA-256 503019884091ea57…)."
+      ]
     },
     "docs/technical/validation/t4/comparison-from-blend.json": {
       "path": "docs/technical/validation/t4/comparison-from-blend.json",
@@ -14021,11 +14087,11 @@
         },
         {
           "path": "docs/technical/validation/t4/blender_ab_top_mask.png",
-          "sha256": "ef46d7066e334aa265b111062a8cb5c022831134cf5155877169c3138f8c2244"
+          "sha256": "34dfea11e99d13504fcab94561e3e42a1a2f116f92422c8dea86e0b5aae315e6"
         },
         {
           "path": "docs/technical/validation/t4/blender_facturacion_top_mask.png",
-          "sha256": "186a9f29abd14907d90bfc2b612ec0502877fd39261fe136f66e84ce7dc73ba5"
+          "sha256": "6af97affb48432826ed6842796f6ba14599dcf0cd11f71eaef56983d534160be"
         },
         {
           "path": "docs/technical/t4/data/navigation.json",
@@ -14046,7 +14112,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/t4-compare.ts",
       "tools": {
@@ -14054,7 +14120,7 @@
         "three": "0.187.0",
         "gltf-validator": "2.0.0-dev.3.10"
       },
-      "generatedAt": "2026-12-13T14:16:23.834Z"
+      "generatedAt": "2026-12-13T14:41:45.102Z"
     },
     "docs/technical/validation/t4/comparison.json": {
       "path": "docs/technical/validation/t4/comparison.json",
@@ -14097,11 +14163,11 @@
         },
         {
           "path": "docs/technical/validation/t4/blender_ab_top_mask.png",
-          "sha256": "ef46d7066e334aa265b111062a8cb5c022831134cf5155877169c3138f8c2244"
+          "sha256": "34dfea11e99d13504fcab94561e3e42a1a2f116f92422c8dea86e0b5aae315e6"
         },
         {
           "path": "docs/technical/validation/t4/blender_facturacion_top_mask.png",
-          "sha256": "186a9f29abd14907d90bfc2b612ec0502877fd39261fe136f66e84ce7dc73ba5"
+          "sha256": "6af97affb48432826ed6842796f6ba14599dcf0cd11f71eaef56983d534160be"
         },
         {
           "path": "docs/technical/t4/data/navigation.json",
@@ -14122,7 +14188,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fe56462ef2a21fef2d8c39588bbf1bd80d712099",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/t4-compare.ts",
       "tools": {
@@ -14130,7 +14196,7 @@
         "three": "0.187.0",
         "gltf-validator": "2.0.0-dev.3.10"
       },
-      "generatedAt": "2026-12-12T20:40:52.836Z"
+      "generatedAt": "2026-12-13T14:41:43.463Z"
     },
     "docs/technical/validation/t4/ef1-routes.json": {
       "path": "docs/technical/validation/t4/ef1-routes.json",
@@ -14170,14 +14236,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/ef1-routes.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-13T14:04:32.341Z"
+      "generatedAt": "2026-12-13T14:41:46.229Z"
     },
     "docs/technical/validation/t4/grid_passenger_ab.png": {
       "path": "docs/technical/validation/t4/grid_passenger_ab.png",
@@ -14493,14 +14559,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8dc8e4bd073688e98470da46420eeb479ef4cf32",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/t4-integrity.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-13T14:13:21.847Z"
+      "generatedAt": "2026-12-13T14:51:28.351Z"
     },
     "docs/technical/validation/t4/pdf-scale.json": {
       "path": "docs/technical/validation/t4/pdf-scale.json",
@@ -14576,7 +14642,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "bfbf928952789b2b10d0d9fe076b3884a8d6768c",
+      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/robot-pdf-scale.ts",
       "tools": {
@@ -14584,7 +14650,7 @@
         "three": "0.187.0",
         "sips": "macOS sips"
       },
-      "generatedAt": "2026-12-13T12:43:29.714Z"
+      "generatedAt": "2026-12-13T14:41:54.791Z"
     },
     "docs/technical/validation/t4/webgl_ab_top_mask.png": {
       "path": "docs/technical/validation/t4/webgl_ab_top_mask.png",

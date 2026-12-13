@@ -975,13 +975,48 @@
     ]
   },
   "renders": [
-    "docs/technical/validation/blender-inspection/robot_front.png",
-    "docs/technical/validation/blender-inspection/robot_left.png",
-    "docs/technical/validation/blender-inspection/robot_top.png",
-    "docs/technical/validation/blender-inspection/t4_ab_plan.png",
-    "docs/technical/validation/blender-inspection/t4_ab_south.png",
-    "docs/technical/validation/blender-inspection/t4_facturacion_plan.png",
-    "docs/technical/validation/blender-inspection/t4_facturacion_south.png"
+    {
+      "path": "docs/technical/validation/blender-inspection/robot_front.png",
+      "width": 614,
+      "height": 1200,
+      "pixelSha256": "b7dd653af3b79a91f953a1084351fd68cd66bbd0cb908bd7aed48438e3e21881"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/robot_left.png",
+      "width": 492,
+      "height": 1200,
+      "pixelSha256": "a54b5a278b2841ed3777a7c3ea71d00931631682a8f5640efd5f97918481dfdf"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/robot_top.png",
+      "width": 1200,
+      "height": 961,
+      "pixelSha256": "15975388471dbfc960b14e74f36ace63d305ba984f94857746df35cc5840abc8"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/t4_ab_plan.png",
+      "width": 1600,
+      "height": 851,
+      "pixelSha256": "b72e847798f28dfb0477993900ba1c2c99d7050e72186f50f84dd355ff1cad37"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/t4_ab_south.png",
+      "width": 1600,
+      "height": 153,
+      "pixelSha256": "dd83b8be0497ce933f6604737106d5bb8f96ff2bf73a9ce61a90872a297d351b"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/t4_facturacion_plan.png",
+      "width": 1600,
+      "height": 851,
+      "pixelSha256": "461cdb0042d9c2bb66c8b54b1d936ee82d49140fd81c01510a0e780a161e37a6"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/t4_facturacion_south.png",
+      "width": 1600,
+      "height": 153,
+      "pixelSha256": "e0f1c2c268e21791f143f1c9c229580353251a93cc1feb0ed746e5366822a179"
+    }
   ],
   "checks": [
     {
@@ -1073,6 +1108,11 @@
         "robot": "75e501313661dfd8e6918743fe436e36a6d172b3ff995053c3487b46de04b0ef",
         "t4": "451a76f36634867759a178ce564358a455a176828db1bc748b6f573275ca67f7"
       }
+    },
+    {
+      "id": "the renders carry no text metadata (no date, render time or local path)",
+      "ok": true,
+      "detail": []
     }
   ],
   "passed": true

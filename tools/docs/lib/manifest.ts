@@ -53,3 +53,14 @@ export function record(path: string, o: RecordOptions): ManifestEntry {
 }
 
 export function entries(): ManifestEntry[] { return Object.values(load().entries); }
+
+/** F.3 · changes an existing entry in place (e.g. after a post-processing step that keeps the generator and its inputs):
+ *  `fn` receives the entry and returns the new one; size and SHA-256 of the output are always taken from the file now */
+export function amend(path: string, fn: (e: ManifestEntry) => ManifestEntry): ManifestEntry {
+  const m = load(), p = rel(path), e = m.entries[p];
+  if (!e) throw new Error(`${p}: no manifest entry to amend`);
+  const next = { ...fn(e), path: p, bytes: statSync(abs(p)).size, sha256: sha256File(p) };
+  m.entries[p] = next;
+  writeFileSync(abs(MANIFEST), JSON.stringify(m, null, 2) + '\n');
+  return next;
+}

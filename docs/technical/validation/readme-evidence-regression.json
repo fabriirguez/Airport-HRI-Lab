@@ -108,7 +108,7 @@
       "what": "the listing of 5d02ab8 (`playwright test --list`, reporters of the configuration) over an existing report",
       "expected": "detected",
       "result": "detected",
-      "detail": "listing the e2e tests changed test-results/e2e-report.json (before {\"exists\":true,\"sha256\":\"936ad2af961155f01deffe92459e85aae117be4c6035552707799c53ef918d0c\",\"bytes\":53,\"mtimeMs\":1797116378382}, after {\"exists\":true,\"sha256\":\"93c251037a9b20257fd1bbc04b4faf0c12df144f5fc347c3c8efabc1f1c6a361\",\"bytes\":81564,\"mtimeMs\":1797119979249.6152})",
+      "detail": "listing the e2e tests changed test-results/e2e-report.json (before {\"exists\":true,\"sha256\":\"936ad2af961155f01deffe92459e85aae117be4c6035552707799c53ef918d0c\",\"bytes\":53,\"mtimeMs\":1797169831579}, after {\"exists\":true,\"sha256\":\"4ab6cf00dcbb3caf88da81d0c91e08c79d3452cd77d2f2ad07c7e6028a7ca5e1\",\"bytes\":81564,\"mtimeMs\":1797173432710.6472})",
       "before": {
         "logic": "facts.ts at 5d02ab8: no check of the report",
         "result": "passes"
@@ -128,7 +128,7 @@
           "exists": true,
           "sha256": "936ad2af961155f01deffe92459e85aae117be4c6035552707799c53ef918d0c",
           "bytes": 53,
-          "mtimeMs": 1797116379260
+          "mtimeMs": 1797169832721
         }
       },
       "ok": true

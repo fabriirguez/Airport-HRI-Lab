@@ -60,6 +60,11 @@ Reproducibility classes:
 
 An audit copy without `.git` or without these folders cannot run the full check. It must say which inputs it could not verify, and why, instead of reporting the manifest as checked.
 
+**Metadata of the PNG renders (F.3).** Blender writes into every PNG it renders the date and time, the render time, the frame, the camera, the scene and the path of the `.blend`, which includes the local user folder. So the bytes change on every run, while the pixels do not.
+- `validation/blender-inspect.ts` turns that metadata off in Blender (`blender/inspect_blend.py`). Its PNGs are byte-identical from one run to the next.
+- The masks of `robot/blender.ts` and `t4/blender.ts` are normalized after rendering: `node --no-warnings tools/docs/validation/png-metadata.ts --normalize <png…>`. Run it after those two generators. It removes only the text chunks, requires the decoded pixels to be identical (`lib/png.ts`), and records the step in the manifest entry, whose generator and inputs are kept.
+- Without arguments, the tool checks that no tracked PNG keeps Blender metadata or a local path (`validation/png-metadata.json`).
+
 ## 5. Storage
 
 - **Indicative budget:** 25 MB of new content in Git for all the documentation (Work, review of `6f84474`). Drawings, sources, scripts and compact models go into Git as long as they fit.
