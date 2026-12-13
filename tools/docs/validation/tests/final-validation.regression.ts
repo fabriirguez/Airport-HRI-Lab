@@ -21,6 +21,9 @@
 //     their own stage. «before» is claims.ts of aaf1898 (the E3 parser) on the same input;
 //   - E4-2 · the draw-call statements: an allowlist of approved sentences, compared after normalizing the Markdown;
 //     misreadings Codex found and reformatted approved sentences (bold, spaces, line breaks). «before» is the E3 rule.
+// F.2 (audit F-E01…F-E04) and the Codex review of F.2 (F2R-1…F2R-5): a code span at the start of a line is not a fence,
+//   code spans keep text between angle brackets, a fenced block is read as one text; an uncaught exception never exits 0,
+//   and a run ended by a signal is an error whatever report it left.
 // Nothing under docs/ is modified: the altered copies live in memory or in the ignored copy of bad4ddf, restored after
 // each case. Writes docs/technical/validation/final-validation-regression.json. Exit 1 if any case does not behave as expected.
 // Usage: node --no-warnings tools/docs/validation/tests/final-validation.regression.ts
@@ -66,15 +69,19 @@ function runOld(script: string, outRel: string, read: (j: Record<string, unknown
   let j: Record<string, unknown> | null = null;
   if (fresh) try { j = JSON.parse(readFileSync(out, 'utf8')) as Record<string, unknown>; } catch { j = null; }
   const run = { exit: r.exit, exception: r.uncaught, freshReport: fresh, ...(r.uncaught ? { stderr: r.stderr.slice(-240) } : {}) };
+  // F.2 review (F2R-5): a run ended by a signal (exit code null) is an error, whatever report it left
+  if (r.exit === null) return { result: 'error', detail: { ...run, reason: 'terminated by a signal' } };
   if (r.uncaught || !fresh || !j) return { result: 'error', detail: { ...run, reason: r.uncaught ? 'exception' : !fresh ? 'no report written by this run' : 'unreadable report' } };
   const v = read(j, r.exit);
   return { result: v.result, detail: { ...run, ...(v.detail as object) } };
 }
+/** how a report of the old originals check is read: «passed» against the exit code */
+const originalsRead = (j: Record<string, unknown>, exit: number | null): { result: Result; detail: unknown } => {
+  const passed = j['passed'] === true, consistent = (exit === 0) === passed;
+  return { result: !consistent ? 'error' : passed ? 'passes' : 'detected', detail: { passed: j['passed'], originals: j['originals'], identical: j['identical'], ...(consistent ? {} : { reason: 'exit code and report disagree' }) } };
+};
 function oldOriginals(): { result: Result; detail: unknown } {
-  return runOld('tools/docs/i18n/check-originals.ts', 'docs/technical/validation/originals-integrity.json', (j, exit) => {
-    const passed = j['passed'] === true, consistent = (exit === 0) === passed;
-    return { result: !consistent ? 'error' : passed ? 'passes' : 'detected', detail: { passed: j['passed'], originals: j['originals'], identical: j['identical'], ...(consistent ? {} : { reason: 'exit code and report disagree' }) } };
-  });
+  return runOld('tools/docs/i18n/check-originals.ts', 'docs/technical/validation/originals-integrity.json', originalsRead);
 }
 /** how a report of the old README checker is read: the checks asked for, and the exit code against the report's «failed» */
 const readmeRead = (ids: string[]) => (j: Record<string, unknown>, exit: number | null): { result: Result; detail: unknown } => {
@@ -206,6 +213,20 @@ for (const c of CASES) {
   const t2 = 'tools/docs/e4-exit-1.ts';
   const r2 = withOldFile(t2, `${writeStale}process.exitCode = 1;\n`, () => runOld(t2, 'docs/technical/validation/readme-check.json', readmeRead(['C-1'])));
   add({ finding: 'F-E04', id: 'harness-exit-1-passing-report', what: 'a run that writes a fresh report with 0 failed checks and exits 1', expected: 'error', result: r2.result, detail: r2.detail });
+  // F.2 review (F2R-4): a run that exits 0 and only prints Node's version line to stderr is not an exception
+  const t3 = 'tools/docs/f2r-exit-0-footer.ts';
+  const r3 = withOldFile(t3, `${writeStale}console.error('Node.js ' + process.version);\n`, () => runOld(t3, 'docs/technical/validation/readme-check.json', readmeRead(['C-1'])));
+  add({ finding: 'F2R-4', id: 'harness-exit-0-node-version-line', what: 'a run that writes a fresh passing report, prints «Node.js vX.Y.Z» to stderr and exits 0 (positive control)', expected: 'passes', result: r3.result, detail: r3.detail });
+  // F.2 review (F2R-5): a run that writes a fresh FAILING report and is then killed (exit code null), for both readers
+  const failingReadme = JSON.parse(stale.toString('utf8')) as { failed: number; checks: Array<{ id: string; ok: boolean }> };
+  failingReadme.failed = 1; for (const c of failingReadme.checks) if (c.id === 'C-1') c.ok = false;
+  const kill = `process.kill(process.pid, 'SIGKILL');\n`;
+  const t4 = 'tools/docs/f2r-killed-readme.ts';
+  const r4 = withOldFile(t4, `import { writeFileSync } from 'node:fs';\nwriteFileSync(${JSON.stringify(report)}, ${JSON.stringify(JSON.stringify(failingReadme))});\n${kill}`, () => runOld(t4, 'docs/technical/validation/readme-check.json', readmeRead(['C-1'])));
+  add({ finding: 'F2R-5', id: 'harness-killed-after-failing-readme-report', what: 'a run that writes a fresh README report with C-1 failing (failed 1) and is then killed by SIGKILL', expected: 'error', result: r4.result, detail: r4.detail });
+  const origReport = join(tree, 'docs/technical/validation/originals-integrity.json'), t5 = 'tools/docs/f2r-killed-originals.ts';
+  const r5 = withOldFile(t5, `import { writeFileSync } from 'node:fs';\nwriteFileSync(${JSON.stringify(origReport)}, ${JSON.stringify(JSON.stringify({ passed: false, originals: 74, identical: 73 }))});\n${kill}`, () => runOld(t5, 'docs/technical/validation/originals-integrity.json', originalsRead));
+  add({ finding: 'F2R-5', id: 'harness-killed-after-failing-originals-report', what: 'a run that writes a fresh originals report with «passed: false» and is then killed by SIGKILL', expected: 'error', result: r5.result, detail: r5.detail });
 }
 
 // ---------------------------------------------------------------- E4-1 · CITATION.cff read as YAML, then as CFF
@@ -297,9 +318,27 @@ for (const c of FE_CALLS) {
   add({ finding: c.finding, id: c.id, what: `${DOCS[c.lang]}: ${c.what}`, expected: c.expected, result: p.length ? 'detected' : 'passes', detail: p, before: { tool: `claims.ts of ${E4}`, expected: c.e4Expected, result: o.error ? 'error' : o.out!.length ? 'detected' : 'passes', detail: o.error ?? o.out } });
 }
 
+// ---------------------------------------------------------------- F.2 review · F2R-1…F2R-3 (claims.ts of F.2 as «before»)
+const F2 = 'f8deb33', F2_CLAIMS = abs(join(WORK, `claims.${F2}.ts`));
+writeFileSync(F2_CLAIMS, execFileSync('git', ['show', `${F2}:tools/docs/readme/claims.ts`], { cwd: abs('.') }));
+const f2 = (await import(pathToFileURL(F2_CLAIMS).href)) as { drawCallStatementProblems: (r: string, l: Lang, n: number) => string[] };
+const APPROVED_1 = APPROVED_DRAW_CALL_STATEMENTS.en[0]!, cut = APPROVED_1.indexOf(' in the last frame');
+const F2R_CALLS: Array<{ id: string; finding: string; lang: Lang; what: string; text: () => string; expected: Result; f2Expected: Result }> = [
+  { id: 'calls-line-start-code-span-en', finding: 'F2R-1', lang: 'en', what: 'a paragraph that is an inline span of three backticks at the start of a line (not a fence: its info string has a backtick)', text: () => readme.en.replace('## Getting started\n', '```The maximum was 49 draw calls throughout the run.```\n\n## Getting started\n'), expected: 'detected', f2Expected: 'passes' },
+  { id: 'calls-angle-brackets-in-code-en', finding: 'F2R-2', lang: 'en', what: 'the figure and the term inside a code span between angle brackets', text: () => insert('en', 'The maximum was ```<49 draw calls>``` throughout the run.'), expected: 'detected', f2Expected: 'passes' },
+  { id: 'calls-fenced-wrapped-misreading-en', finding: 'F2R-3', lang: 'en', what: 'a misreading wrapped over two lines of a fenced code block', text: () => readme.en.replace('## Getting started\n', '```\nThe draw\ncalls peaked at forty-nine over the run.\n```\n\n## Getting started\n'), expected: 'detected', f2Expected: 'passes' },
+  { id: 'calls-fenced-wrapped-approved-en', finding: 'F2R-3', lang: 'en', what: 'the first approved statement repeated in a fenced code block, wrapped over two lines (positive control)', text: () => readme.en.replace('## Getting started\n', `\`\`\`\n${APPROVED_1.slice(0, cut)}\n${APPROVED_1.slice(cut + 1)}\n\`\`\`\n\n## Getting started\n`), expected: 'passes', f2Expected: 'detected' },
+];
+for (const c of F2R_CALLS) {
+  const t = c.text();
+  if (t === readme[c.lang]) throw new Error(`${c.id}: the alteration was not applied`);
+  const p = drawCallStatementProblems(t, c.lang, CALLS), o = guard(() => f2.drawCallStatementProblems(t, c.lang, CALLS));
+  add({ finding: c.finding, id: c.id, what: `${DOCS[c.lang]}: ${c.what}`, expected: c.expected, result: p.length ? 'detected' : 'passes', detail: p, before: { tool: `claims.ts of ${F2}`, expected: c.f2Expected, result: o.error ? 'error' : o.out!.length ? 'detected' : 'passes', detail: o.error ?? o.out } });
+}
+
 const allOk = rows.every((r) => r.ok);
 rmSync(abs(WORK), { recursive: true, force: true });
-writeFileSync(abs(OUT), JSON.stringify({ note: `E3/E4 · negative regression of the hardened checks: originals inventory, every author of CITATION.cff (read as YAML, then as CFF), the approved statements about the draw-call maximum, and the harness that runs earlier tools. «before» is the earlier tool on the same alteration: for E3 cases the tools of ${PREV}, run for real in a copy of that tree through runOld() (fresh report required; exit code and exceptions recorded); for E4 cases claims.ts of ${E3}. Results: «detected» = the defect was rejected by the checks; «passes» = accepted; «error» = the tool failed (exception, no fresh report), never counted as a pass.`, cases: rows, result: allOk ? 'REGRESSION OK' : 'REGRESSION FAILED' }, null, 2) + '\n');
-record(OUT, { format: 'json', reproducibility: 'documentary', command: 'node --no-warnings tools/docs/validation/tests/final-validation.regression.ts', sources: ['tools/docs/validation/tests/final-validation.regression.ts', 'tools/docs/i18n/check-originals.ts', 'tools/docs/readme/claims.ts', 'tools/docs/lib/before.ts', 'tools/docs/package-lock.json', 'README.md', 'README.es.md', 'CITATION.cff', { path: 'tools/docs/i18n/check-originals.ts', ref: PREV }, { path: 'tools/docs/readme/check-readme.ts', ref: PREV }, { path: 'tools/docs/readme/claims.ts', ref: E3 }, { path: 'tools/docs/readme/claims.ts', ref: 'bfbf928' }] });
+writeFileSync(abs(OUT), JSON.stringify({ note: `E3/E4 · negative regression of the hardened checks: originals inventory, every author of CITATION.cff (read as YAML, then as CFF), the approved statements about the draw-call maximum, and the harness that runs earlier tools. «before» is the earlier tool on the same alteration: for E3 cases the tools of ${PREV}, run for real in a copy of that tree through runOld() (fresh report required; exit code and exceptions recorded); for E4 cases claims.ts of ${E3}; for the F.2 cases (F-E01…F-E03) claims.ts of bfbf928; for the cases of the Codex review of F.2 (F2R-1…F2R-3) claims.ts of ${F2}; the harness cases (E4-3, F-E04, F2R-4, F2R-5) run small scripts written only in the copy of the old tree. Results: «detected» = the defect was rejected by the checks; «passes» = accepted; «error» = the tool failed (exception, no fresh report), never counted as a pass.`, cases: rows, result: allOk ? 'REGRESSION OK' : 'REGRESSION FAILED' }, null, 2) + '\n');
+record(OUT, { format: 'json', reproducibility: 'documentary', command: 'node --no-warnings tools/docs/validation/tests/final-validation.regression.ts', sources: ['tools/docs/validation/tests/final-validation.regression.ts', 'tools/docs/i18n/check-originals.ts', 'tools/docs/readme/claims.ts', 'tools/docs/lib/before.ts', 'tools/docs/package-lock.json', 'README.md', 'README.es.md', 'CITATION.cff', { path: 'tools/docs/i18n/check-originals.ts', ref: PREV }, { path: 'tools/docs/readme/check-readme.ts', ref: PREV }, { path: 'tools/docs/readme/claims.ts', ref: E3 }, { path: 'tools/docs/readme/claims.ts', ref: 'bfbf928' }, { path: 'tools/docs/readme/claims.ts', ref: 'f8deb33' }] });
 console.log(allOk ? 'REGRESSION OK' : 'REGRESSION FAILED');
 if (!allOk) process.exitCode = 1;

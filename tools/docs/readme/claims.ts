@@ -122,37 +122,51 @@ export const APPROVED_DRAW_CALL_STATEMENTS: Record<Lang, string[]> = {
     'El p95 se calcula sobre los fotogramas de cada ensayo; las llamadas de dibujo se leyeron una vez por ensayo y vista, en su último fotograma, así que 49 es el mayor de esas 16 lecturas, no el pico de los dos minutos.',
   ],
 };
+/** non-breaking spaces and runs of white space as one space */
+const spaces = (s: string) => s.replace(/[  ]/g, ' ').replace(/\s+/g, ' ').trim();
 /** inline Markdown reduced to its text: HTML tags, images and links, code spans of any number of backticks (their text is
- *  kept, F-E02), emphasis (also nested), non-breaking spaces, runs of spaces */
+ *  kept, F-E02), emphasis (also nested), non-breaking spaces, runs of spaces. F.2 review (F2R-2): code spans are set aside
+ *  first and put back last, so that their text (e.g. «<49 draw calls>») is never taken for HTML, a link or emphasis */
 export function normalizeInline(s: string): string {
-  return s.replace(/<[^>]+>/g, ' ').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/(`+)(?!`)([\s\S]*?[^`])\1(?!`)/g, (_m, _b: string, code: string) => code.trim())
+  const code: string[] = [];
+  const t = s.replace(/[]/g, '').replace(/(`+)(?!`)([\s\S]*?[^`])\1(?!`)/g, (_m, _b: string, c: string) => `${code.push(c.trim()) - 1}`)
+    .replace(/<[^>]+>/g, ' ').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
     // strong emphasis delimiters carry no text, so every «**» and «__» is removed (this also undoes nested bold);
     // single «*» or «_» only when they wrap text, so that «A*» or «QB-*» keep their asterisk
-    .replace(/\*\*|__/g, '').replace(/(?<![\w*])\*(?=\S)([^*]*?\S)\*(?![\w*])/g, '$1').replace(/(?<![\w_])_(?=\S)([^_]*?\S)_(?![\w_])/g, '$1')
-    .replace(/[  ]/g, ' ').replace(/\s+/g, ' ').trim();
+    .replace(/\*\*|__/g, '').replace(/(?<![\w*])\*(?=\S)([^*]*?\S)\*(?![\w*])/g, '$1').replace(/(?<![\w_])_(?=\S)([^_]*?\S)_(?![\w_])/g, '$1');
+  return spaces(t.replace(/(\d+)/g, (_m, i: string) => code[+i]!));
 }
-/** the sentences of a Markdown text. F.2 (F-E02, F-E03):
- *  - a fenced code block is only a fence that OPENS a line (``` or ~~~); its lines are kept, each one a block of its own,
- *    so that nothing visible is removed (three backticks inside a line are an inline code span, not a block);
+/** the sentences of a Markdown text. F.2 (F-E02, F-E03) and its review (F2R-1, F2R-3):
+ *  - a fenced code block is only a fence that OPENS a line (``` or ~~~) and, as in CommonMark, a backtick fence whose info
+ *    string contains a backtick is not a fence: «```49 draw calls```» at the start of a line is an inline code span;
+ *  - the content of a fenced block is kept as written (no HTML, link or emphasis removed) and read as one text, so that a
+ *    sentence wrapped over several of its lines is read whole; an unclosed fence runs to the end of the text;
  *  - a paragraph that continues on the next line is joined (soft line breaks), also inside a quote: consecutive «>» lines
  *    form one paragraph, and a quote line with no text separates paragraphs;
  *  - list markers, headings, quote markers and callout labels are removed, the inline Markdown is normalized, and the text
  *    is cut after . ! ? */
 export function markdownSentences(md: string): string[] {
-  const blocks: string[] = [];
-  let prev: 'text' | 'quote' | 'fence' | null = null, fence: string | null = null;
+  const blocks: Array<{ text: string; code: boolean }> = [];
+  let prev: 'text' | 'quote' | null = null, fence: string | null = null, code: string[] = [];
   for (const raw of md.split('\n')) {
-    const open = /^ {0,3}(`{3,}|~{3,})/.exec(raw);
-    if (fence) { if (open && open[1]![0] === fence[0] && open[1]!.length >= fence.length && raw.trim() === open[1]) { fence = null; prev = null; } else blocks.push(raw); continue; }
-    if (open) { fence = open[1]!; prev = null; continue; }
+    const open = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(raw);
+    if (fence) {
+      if (open && open[1]![0] === fence[0] && open[1]!.length >= fence.length && open[2]!.trim() === '') { blocks.push({ text: code.join('\n'), code: true }); fence = null; code = []; prev = null; } else code.push(raw);
+      continue;
+    }
+    if (open && !(open[1]![0] === '`' && open[2]!.includes('`'))) { fence = open[1]!; prev = null; continue; }
     const quote = /^\s*>/.test(raw), line = quote ? raw.replace(/^\s*>\s?/, '') : raw;
     if (line.trim() === '') { prev = null; continue; }
     const starts = /^\s*(?:[-*+]\s|\d+\.\s|#{1,6}\s|\||<)/.test(line);
-    if (!starts && prev !== null && (quote ? prev === 'quote' : prev === 'text' || prev === 'quote')) blocks[blocks.length - 1] += ` ${line}`;
-    else blocks.push(line);
+    if (!starts && prev !== null && (quote ? prev === 'quote' : prev === 'text' || prev === 'quote')) blocks[blocks.length - 1]!.text += ` ${line}`;
+    else blocks.push({ text: line, code: false });
     prev = quote ? 'quote' : 'text';
   }
-  return blocks.flatMap((b) => { const t = normalizeInline(b.replace(/^\s*(?:[-*+]\s+|\d+\.\s+|#{1,6}\s+)/, '').replace(/^\s*\[!\w+\]\s*/, '')); return t ? t.split(/(?<=[.!?])\s+(?=\S)/) : []; });
+  if (fence) blocks.push({ text: code.join('\n'), code: true });
+  return blocks.flatMap((b) => {
+    const t = b.code ? spaces(b.text) : normalizeInline(b.text.replace(/^\s*(?:[-*+]\s+|\d+\.\s+|#{1,6}\s+)/, '').replace(/^\s*\[!\w+\]\s*/, ''));
+    return t ? t.split(/(?<=[.!?])\s+(?=\S)/) : [];
+  });
 }
 const TERM: Record<Lang, RegExp> = { en: /\bdraw[- ]?calls?\b/i, es: /llamadas? de dibujo/i };
 /** F-5 (E4) · sentences that mention the figure or the term and are not approved, and approved statements that are missing */

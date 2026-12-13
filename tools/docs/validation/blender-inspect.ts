@@ -10,7 +10,10 @@
 //           number of mesh objects and the scene box of each scenario against the textured GLB of the release.
 // It also lists collections, materials, images (packed or not), cameras and lights, and renders new orthographic views
 // with Workbench (robot: front, left, top; T4: plan without the roof and south view of each scenario).
-// Writes docs/technical/validation/blender-inspection.json and docs/technical/validation/blender-inspection/*.png.
+// Writes docs/technical/validation/blender-inspection.json, docs/technical/validation/blender-inspection/*.png and
+// docs/technical/validation/t4/blender_bboxes_from_blend.json (the T4 boxes measured from the .blend, in the format of
+// validation/t4/blender_bboxes.json, for «t4-compare.ts --blender-bboxes»; written here since the Codex review of F.2,
+// it was derived from this inspection by hand before).
 // Usage: node --no-warnings tools/docs/validation/blender-inspect.ts
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -65,7 +68,9 @@ checks.push({ id: 'robot · envelope without the arc = W × D × H of companero.
 
 // ------------------------------------------------------------------ T4
 const T = inspect('t4');
-const archT = JSON.parse(readFileSync(abs('docs/technical/validation/t4/blender_bboxes.json'), 'utf8')) as { groups: Insp['groups']; topObjects: Insp['topObjects'] };
+const archT = JSON.parse(readFileSync(abs('docs/technical/validation/t4/blender_bboxes.json'), 'utf8')) as { axes: unknown; groups: Insp['groups']; topObjects: Insp['topObjects'] };
+const FROM_BLEND = 'docs/technical/validation/t4/blender_bboxes_from_blend.json';
+writeFileSync(abs(FROM_BLEND), JSON.stringify({ blender: T.blender, importer: '(read from the saved terminal_t4.blend, F.2 inspection)', axes: archT.axes, note: 'Boxes measured in F.2 by opening a copy of terminal_t4.blend (tools/docs/blender/inspect_blend.py), with the rules of build_t4_blend.py.', topObjects: T.topObjects, groups: T.groups }, null, 1) + '\n');
 const tRows: Array<Record<string, unknown>> = [];
 for (const sc of ['ab', 'facturacion'] as const) {
   const fg = T.groups[sc] ?? {}, ag = archT.groups[sc] ?? {};
@@ -82,7 +87,8 @@ for (const sc of ['ab', 'facturacion'] as const) {
   const sceneDev = Math.max(dev(bmin, box.min.toArray()), dev(bmax, box.max.toArray()));
   tRows.push({ scenario: sc, groups: Object.keys(fg).length, groupNamesEqual: gNames, groupMaxDevM: gDev, topObjects: ft.length, topObjectsEqual: tNames, topObjectMaxDevM: tDev, blendMeshObjects: meshes.length, glbPrimitives: glb.length, sceneBoxMaxDevM: sceneDev });
   checks.push({ id: `T4 ${sc} · groups and top-level objects equal to those recorded when the .blend was built (≤ 1e-6 m)`, ok: gNames && tNames && gDev <= 1e-6 && tDev <= 1e-6, detail: { groups: Object.keys(fg).length, topObjects: ft.length, groupMaxDevM: gDev, topObjectMaxDevM: tDev } });
-  checks.push({ id: `T4 ${sc} · scene box of the .blend = textured GLB of the release (≤ 1 mm)`, ok: sceneDev <= 0.001, detail: { sceneDev, blendMeshObjects: meshes.length, glbPrimitives: glb.length } });
+  // F.2 review (F2R-8): the number of mesh objects of the .blend must equal the meshes of the GLB, not only be recorded
+  checks.push({ id: `T4 ${sc} · same number of meshes as the textured GLB of the release, and the same scene box (≤ 1 mm)`, ok: meshes.length === glb.length && sceneDev <= 0.001, detail: { sceneDev, blendMeshObjects: meshes.length, glbPrimitives: glb.length } });
 }
 
 // ------------------------------------------------------------------ originals untouched, renders copied
@@ -94,6 +100,7 @@ const ok = checks.every((c) => c.ok);
 writeFileSync(abs(OUT), JSON.stringify({ note: 'Inspection of the original .blend files, opened from copies (originals hashed before and after; nothing saved). Boxes are world boxes of the evaluated vertices in glTF axes (x, y up, z), meters. «Recorded when built» = validation/robot/blender_bboxes.json and validation/t4/blender_bboxes.json, which robot-compare.ts and t4-compare.ts compare with the GLB.', files: { robot: { path: FILES.robot, sha256: after['robot'] }, t4: { path: `release docs-t4-models-c1 / terminal_t4.blend`, sha256: after['t4'] } }, robot: { summary: summary(R), meshes: rRows, envelopeWithoutArcMm: env }, t4: { summary: summary(T), scenarios: tRows }, renders, checks, passed: ok }, null, 2) + '\n');
 const tools = { blender: R.blender };
 record(OUT, { format: 'json', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/validation/blender-inspect.ts', sources: ['tools/docs/validation/blender-inspect.ts', SCRIPT, FILES.robot, 'docs/technical/validation/robot/blender_bboxes.json', 'docs/technical/validation/t4/blender_bboxes.json', 'docs/technical/robot/data/companero.geometry.json', 'docs/technical/robot/data/companero.dimensions.json', REL_JSON, `${REL}/terminal_t4.blend`, `${REL}/terminal_ab_textured.glb`, `${REL}/terminal_facturacion_textured.glb`], tools });
+record(FROM_BLEND, { format: 'json', reproducibility: 'geometric', command: 'node --no-warnings tools/docs/validation/blender-inspect.ts', sources: ['tools/docs/validation/blender-inspect.ts', SCRIPT, `${REL}/terminal_t4.blend`, 'docs/technical/validation/t4/blender_bboxes.json'], tools, limitations: ['Measured on a copy of terminal_t4.blend opened in Blender; the file built in phase C recorded validation/t4/blender_bboxes.json with the same rules.'] });
 for (const p of renders) record(p, { format: 'png', reproducibility: 'visual', command: 'node --no-warnings tools/docs/validation/blender-inspect.ts', sources: [SCRIPT, p.includes('robot_') ? FILES.robot : `${REL}/terminal_t4.blend`], tools, limitations: ['Workbench render of a copy of the .blend from a new orthographic camera; evidence that the file opens and holds this geometry, not a presentation render.'] });
 for (const c of checks) console.log(`${c.ok ? 'OK  ' : 'FAIL'} ${c.id} · ${JSON.stringify(c.detail).slice(0, 160)}`);
 console.log(ok ? 'BLENDER INSPECTION OK' : 'BLENDER INSPECTION FAILED');

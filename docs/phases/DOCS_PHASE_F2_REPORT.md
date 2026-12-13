@@ -54,6 +54,8 @@ The independent measurements of the audit were reproduced where they could be: r
 - texts that run out of their box;
 - the effective height of every text, embedded diagrams included.
 
+Since the Codex review of F.2 (F2R-6, §11), the other checks cover the text of embedded diagrams too. A synthetic sheet is also measured first, as a self-test.
+
 At `bfbf928` it found exactly the problems of the audit, in ROB-005 and T4-011, and a smallest text of 1.8 mm on every sheet.
 
 **Corrections, all made in the generators:**
@@ -189,21 +191,22 @@ The maquettes were not redesigned and the materials were not improved (G).
 | Frozen version | `tools/docs/lib/invariants.ts` | OK: the tag resolves to `7976663`; `git diff final-2026-12-11` over `src`, `tests`, the package files, `vite.config.ts` and `index.html` is empty; `assets/reference-private` has no tracked files |
 | Typecheck | `npm run typecheck` | no errors |
 | Unit tests | `npm test` · and inside `facts.ts` | **252/252** in 22 files |
-| Sheets | `validation/sheet-layout.ts` | **23/23** without problems; smallest text 2.0 mm |
+| Sheets | `validation/sheet-layout.ts` | **23/23** without problems, the 27 texts of the ROB-008 diagram included; self-test OK; smallest text 2.0 mm |
 | Printed scale | `validation/robot-pdf-scale.ts` (robot and T4) · `tests/pdf-scale.regression.ts` | robot 4/4 bars, T4 16/16 bars, error ≤ 0.064 mm (±0.085) · REGRESSION OK |
-| Architecture | `verify-architecture.ts` · `tests/architecture-diagrams.regression.ts` | **188/188** · REGRESSION OK, 34 cases |
-| Regression E3/E4/F.2 | `tests/final-validation.regression.ts` | REGRESSION OK, **54** cases (with the two new self-tests of the harness and the five F-E cases) |
+| Architecture | `verify-architecture.ts` · `tests/architecture-diagrams.regression.ts` | **188/188** · REGRESSION OK, 34 cases (run again after F2R-4) |
+| Regression E3/E4/F.2 | `tests/final-validation.regression.ts` | REGRESSION OK, **61** cases: 54 after the audit corrections, plus 7 from the Codex review (§11) |
 | Translations | `i18n/check-translation.ts` | **74/74** without structural failures |
 | Originals | `i18n/check-originals.ts` | **74/74** expected originals identical to `b98294b`; 75 files in the archive; 0 missing, modified, unexpected or untranslated |
 | READMEs | `readme/check-readme.ts` | **25/25** |
-| E-F1 | `validation/ef1-routes.ts` | 6/6 |
-| Blender | `validation/blender-inspect.ts` | 9/9 |
+| E-F1 | `validation/ef1-routes.ts` | 6/6, with the exact «only astar.ts» check (F2R-7) |
+| Blender | `validation/blender-inspect.ts` | 9/9, with the mesh counts required to agree (F2R-8) |
 | T4 | `validation/t4-compare.ts` (twice) | PASSED 8/8; PASSED 8/8 with the Blender boxes measured in F.2 |
 | Citation | `cffconvert` 2.0.0 | valid against schema 1.2.0; `CITATION.cff` unchanged |
-| Links | `validation/references.ts` | 85 files · 1322 links · **0 broken** |
+| Links | `validation/references.ts` | 85 files · 1323 links · **0 broken** |
 | Determinism | `validation/determinism.ts` | **43/43** identical hashes; 38 resources not regenerated (run without Blender and without the browser) |
-| Manifest | `validation/manifest-check.ts` | 300 outputs (3 in the private release, 0 not downloaded) · 1544 inputs with a hash · 138 inputs by git reference · **0 discrepancies** |
-| Not run | — | end-to-end tests (the simulator does not change); the browser and Cycles generators of models and renders (nothing changes in them) |
+| Manifest | `validation/manifest-check.ts` | 300 outputs (3 in the private release, 0 not downloaded) · 1545 inputs with a hash · 139 inputs by git reference · **0 discrepancies** |
+| T4 integrity | `tests/t4-integrity.regression.ts` | REGRESSION OK (run again after F2R-4) |
+| Not run | — | end-to-end tests (the simulator does not change); the browser and Cycles generators of models and renders (nothing changes in them). After the Codex review, unit tests, printed scale, originals, T4 comparison, citation and determinism were not run again: nothing they read changed |
 
 ## 9. Still open
 
@@ -212,6 +215,7 @@ The maquettes were not redesigned and the materials were not improved (G).
 - **The academic report against the final version** (F-M01).
 - **VoiceOver and participants:** not done, and not claimed.
 - **Printing on paper.**
+- **Metadata of the Blender renders:** Blender writes the render date and time and the path of the copied `.blend` into each PNG of `blender-inspection/`. That path includes the local user folder, so each run changes the bytes but not the pixels. Turning it off is for F.3.
 
 These are for F.3 or for Fabricio's decision.
 
@@ -231,6 +235,40 @@ Working tree against `bfbf928`, with an estimate of the compressed blobs that Gi
 - The working tree barely grows.
 - The history grows by about 9.5 MiB, mostly from the regenerated sheets.
 - Each sheet changes in its title block, so all 23 had to be regenerated.
+- The corrections of the Codex review (§11) change 25 files: +24.7 KiB in the tree and about 0.4 MiB of compressed blobs. Most of it is the manifest and the 7 Blender PNGs rendered again.
+
+## 11. Codex review of F.2
+
+Codex reviewed `bfbf928..8dc8e4b`: a focused, read-only review of seven areas. It confirmed the frozen paths and the tag, the F-E cases, the sheets whose drawing changed, the historical routes, the manifest, and the decision annotations and R9.
+
+It found **eight P2 problems** in the tools. Each one was reproduced in memory or read in the code before Fabricio approved the corrections. None changes a committed result. Detail: [matrix §6](DOCS_PHASE_F2_FINDINGS.md#6-codex-review-of-f2-f2r).
+
+- **README checks (F2R-1…F2R-3, `readme/claims.ts`):**
+  - a code span at the start of a line is no longer taken for a fence (CommonMark rule);
+  - text between angle brackets inside code is kept;
+  - a fenced block is read as one text, so a sentence wrapped over its lines is read whole.
+- **Harness (F2R-4, F2R-5):**
+  - a run that exits 0 is never taken for an uncaught exception;
+  - a run ended by a signal is an error whatever report it left. The originals reader had the same flaw.
+- **Sheets (F2R-6):**
+  - every check now covers the 27 texts of the ROB-008 diagram;
+  - a synthetic sheet is measured first as a self-test;
+  - 23/23 sheets are still without problems.
+- **E-F1 (F2R-7):**
+  - the check now requires that the two trees that are run differ only in `astar.ts`;
+  - it also requires that, in `src/sim/`, the range `33b6186..8a91a40` changes only that file;
+  - the full list of files the range changed is recorded.
+- **Blender (F2R-8):**
+  - the number of meshes must agree with the GLB (169 and 205);
+  - the inspection was run again: 9/9, originals unchanged;
+  - the PNGs keep the same pixels; only Blender's metadata changes.
+
+**Found while correcting (X-5):**
+- `t4/blender_bboxes_from_blend.json` had been derived by hand in F.2 and recorded under a command that did not write it. `blender-inspect.ts` now writes it, with the same content.
+- The T4 comparison from those boxes was run again and does not change.
+- The extra link of this report raised the link count from 1322 to 1323. So `facts.json` was generated again, and so were the badges that read it; their content does not change.
+
+The regression goes from 54 to 61 cases. The checks run again are those of §8 that mention it, plus the README check (25/25) and the typecheck.
 
 ## Commits
 
@@ -238,7 +276,8 @@ Working tree against `bfbf928`, with an estimate of the compressed blobs that Gi
 |---|---|
 | `f8deb33` | `docs(F.2): consolidated audit corrections` — generators, regenerated sheets, tools, evidence, decisions and documents |
 | `3026d88` | `docs(F.2): report and consolidated matrix` — this report and `DOCS_PHASE_F2_FINDINGS.md` |
-| this commit | `docs(F.2): correct the count of new regression cases` — §3.2 said 9 new cases; there are 7, and the `bfbf928` rules fail on 4 of them |
+| `8dc8e4b` | `docs(F.2): correct the count of new regression cases` — §3.2 said 9 new cases; there are 7, and the `bfbf928` rules fail on 4 of them |
+| this commit | `docs(F.2): corrections of the Codex review of F.2` — F2R-1…F2R-8 (§11): tools, regression, evidence run again, matrix §6 and this report |
 
-- Each commit leaves the manifest consistent: `manifest-check.ts` reported 0 discrepancies on `f8deb33`.
+- Each commit leaves the manifest consistent: `manifest-check.ts` reported 0 discrepancies on `f8deb33` and on the commit of the Codex review.
 - The report and the matrix are not inputs or outputs of the manifest.

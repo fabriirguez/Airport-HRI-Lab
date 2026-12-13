@@ -30,8 +30,8 @@
 
 | File | Content |
 |---|---|
-| [sheet-layout.json](sheet-layout.json) | Layout and legibility of the 22 sheets and the template, measured in Chrome on the SVG: overlaps, title-block cells crossed, text out of its box or frame, and the effective height of every text |
+| [sheet-layout.json](sheet-layout.json) | Layout and legibility of the 22 sheets and the template, measured in Chrome on the SVG: overlaps, title-block cells crossed, text out of its box or frame, and the effective height of every text. Every check covers the texts of the embedded diagram of ROB-008 (since the Codex review of F.2, F2R-6), and a synthetic sheet is measured first as a self-test |
 | [blender-inspection.json](blender-inspection.json) · [blender-inspection/](blender-inspection/) | The two original `.blend` files opened from copies: collections, objects, materials, images, cameras and lights; robot meshes and T4 groups against the boxes recorded when they were built, the real builder and the release GLBs; new Workbench views |
 | [t4/blender_bboxes_from_blend.json](t4/blender_bboxes_from_blend.json) · [t4/comparison-from-blend.json](t4/comparison-from-blend.json) | The full T4 comparison run again with the Blender boxes measured in F.2 from the `.blend` itself |
 | [t4/ef1-routes.json](t4/ef1-routes.json) | E-F1: the recorded route lengths of proposal C and the final ones, explained by D-022 on the same plan |
-| [final-validation-regression.json](final-validation-regression.json) | E3/E4/F.2: negative regression of the README and originals checks, and of the harness that runs earlier tools |
+| [final-validation-regression.json](final-validation-regression.json) | E3/E4/F.2 and the Codex review of F.2: negative regression of the README and originals checks, and of the harness that runs earlier tools |

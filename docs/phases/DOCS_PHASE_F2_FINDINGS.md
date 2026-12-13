@@ -83,6 +83,7 @@
 | X-2 | `ARCHITECTURE.md` and ARQ-13 said that the academic report uses screenshots of `8a91a40`; the PDF has no image | «The academic report describes `8a91a40`», with the fact noted; ARQ-13 comment | resolved |
 | X-3 | D-022 still says «proposed (block 3)», although later decisions call its routes approved | Not changed: not in the list authorized for F-D01. For Fabricio or Work | open, for decision |
 | X-4 | The E check of the sheets did not measure title-block cells (drawn with lines) | New `tools/docs/validation/sheet-layout.ts` | resolved |
+| X-5 | Found while correcting the Codex review. `t4/blender_bboxes_from_blend.json` had been derived by hand from the inspection and recorded under the command `blender-inspect.ts`, which did not write it. The manifest therefore pointed to a command that did not reproduce the file | `blender-inspect.ts` now writes it. Same content as before (only the JSON formatting changes); `comparison-from-blend.json` is unchanged | resolved |
 
 ## 5. Still open after F.2
 
@@ -92,3 +93,32 @@
 - **VoiceOver check** (C03) and **pilot with participants**: not done; nothing in this phase claims them.
 - **Printing on paper:** the PDFs were checked by geometry (A3 page, scale bars), not printed.
 - **End-to-end tests:** not run again; the simulator does not change.
+- **Metadata of the Blender renders:** Blender writes the render date and time and the path of the copied `.blend` into each PNG of `blender-inspection/`. That path includes the local user folder. Running the inspection again therefore changes the bytes of the PNG but not its pixels. Turning that metadata off is a decision for F.3.
+
+## 6. Codex review of F.2 (F2R)
+
+Codex reviewed `bfbf928..8dc8e4b`: a focused, read-only review of seven areas.
+
+- **Confirmed by Codex:**
+  - the frozen paths and the tag;
+  - the five F-E cases and the current README and `CITATION.cff`;
+  - the sheets whose drawing changed (only ROB-005, ROB-008 and T4-011);
+  - the historical routes and their decomposition;
+  - the manifest;
+  - the decision annotations and R9.
+- **Found:** eight problems, all P2 by Codex's rating.
+  - Each was reproduced in memory or read in the code before Fabricio approved the corrections.
+  - None changes a committed result. They are cases a tool could get wrong, or checks weaker than their name.
+
+| ID | Severity | Original evidence | Contrast | Correction | Files | Validation | Final state |
+|---|---|---|---|---|---|---|---|
+| F2R-1 | P2 | `claims.ts`: a line that opens with three backticks was always a fence. Probe: the paragraph «\`\`\`The maximum was 49 draw calls throughout the run.\`\`\`» gave 0 problems | **Confirmed** (reproduced, also at the top of the README) | As in CommonMark, a backtick fence whose info string has a backtick is not a fence; the line is an inline code span | `tools/docs/readme/claims.ts` | `calls-line-start-code-span-en`: detected; `claims.ts` of `f8deb33`: passes | resolved |
+| F2R-2 | P2 | `claims.ts`: HTML tags were removed before the code spans were read. Probe: «<49 draw calls>» inside a code span gave 0 problems | **Confirmed** (reproduced) | Code spans are set aside first and put back last. The content of a fenced block is not normalized as Markdown | `claims.ts` | `calls-angle-brackets-in-code-en`: detected; `f8deb33`: passes | resolved |
+| F2R-3 | P2 | `claims.ts`: each line of a fenced block was a sentence of its own. Probes: a misreading wrapped over two fenced lines passed; the approved statement wrapped the same way was rejected | **Confirmed** (both reproduced) | The content of a fenced block is read as one text, then cut into sentences. An unclosed fence runs to the end | `claims.ts` | `calls-fenced-wrapped-misreading-en`: detected (`f8deb33`: passes). `calls-fenced-wrapped-approved-en`: passes (`f8deb33`: detected). README check 25/25 | resolved |
+| F2R-4 | P2 (conservative: it turns a pass into an error, never into a pass) | `lib/before.ts`: a run that exits 0 and ends stderr with «Node.js vX.Y.Z» counted as an uncaught exception | **Confirmed** (the expression returns true for that stderr) | An uncaught exception never exits 0, so the three signs are read only when the exit code is not 0 | `tools/docs/lib/before.ts` | `harness-exit-0-node-version-line`: passes. The crash, «throw "boom"» and exit-1 cases are still errors. Architecture and T4 integrity regressions: OK | resolved |
+| F2R-5 | P2 | `final-validation.regression.ts`: the README reader took an exit code `null` (a signal) as consistent with a failing report, so a killed run counted as «detected» | **Confirmed.** The originals reader had the same pattern (`(exit === 0) === passed`); Codex did not report it | `runOld()`: a run ended by a signal is an error, whatever report it left, for every reader | `tools/docs/validation/tests/final-validation.regression.ts` | `harness-killed-after-failing-readme-report` and `harness-killed-after-failing-originals-report` (SIGKILL after a fresh failing report): error | resolved |
+| F2R-6 | P2 | `sheet-layout.ts` measured the height of the texts of an embedded diagram but left them out of the overlap, page, frame and box checks | **Confirmed in the code.** 27 of the 62 texts of ROB-008 are in its diagram, so «23/23 without problems» did not cover them | Every check covers every text, and the rectangles of the diagram too. Before the sheets, a synthetic sheet whose problems are all inside an embedded diagram is measured, and the run fails if one is missed | `tools/docs/validation/sheet-layout.ts` | Self-test: overlap, box overflow and text beyond the frame reported. **23/23** sheets still without problems with the 27 diagram texts included. No sheet uses `foreignObject` | resolved |
+| F2R-7 | P2 | `ef1-routes.ts`: «only-astar-changed» only required `astar.ts` and the absence of `grid.ts` in a diff | **Confirmed.** The real diff of `src/sim/nav/` has only `astar.ts`, so the conclusion stood. Between `33b6186` and `8a91a40` the plan, the scenario, `tools/floorplan/` and two UI files also changed. The experiment does not use them, since it runs the tree of `33b6186` | Exact check: the two trees that are run differ only in `src/sim/nav/astar.ts`, and in `src/sim/` the range changes only that file. The full list of the range is recorded | `tools/docs/validation/ef1-routes.ts` | `ef1-routes.json`: 6/6 | resolved |
+| F2R-8 | P2 | `blender-inspect.ts`: the number of meshes of the `.blend` and of the GLB was recorded but not required to agree | **Confirmed.** The counts agreed (169 and 205), but no check required it | The check requires the same number of meshes and the same scene box | `tools/docs/validation/blender-inspect.ts` | `blender-inspection.json`: 9/9. The originals are unchanged. The 7 PNGs were rendered again: same pixels; only the PNG metadata changes (render date and time, path of the copy) | resolved |
+
+The regression goes from 54 to **61** cases: 4 for F2R-1…F2R-3 and 3 for F2R-4…F2R-5.

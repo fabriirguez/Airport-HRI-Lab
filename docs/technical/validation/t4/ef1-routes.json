@@ -63,7 +63,27 @@
     {
       "id": "only-astar-changed",
       "ok": true,
-      "detail": "src/sim/nav/astar.ts | 5 ++++-\n 1 file changed, 4 insertions(+), 1 deletion(-)"
+      "detail": {
+        "filesThatDifferBetweenTheTwoTrees": [
+          "src/sim/nav/astar.ts"
+        ],
+        "srcSimChangedInRange": [
+          "src/sim/nav/astar.ts"
+        ],
+        "srcAndToolsFloorplanChangedInRange": [
+          "src/apps/researcher/ResearcherApp.tsx",
+          "src/data/floorplans/t4-p2-checkin.json",
+          "src/data/scenarios/t4-p2-checkin.scenario.json",
+          "src/scene/Terminal.tsx",
+          "src/sim/nav/astar.ts",
+          "tools/floorplan/compare.ts",
+          "tools/floorplan/compile.ts",
+          "tools/floorplan/figure.ts",
+          "tools/floorplan/proposal.ts",
+          "tools/floorplan/render.ts",
+          "tools/floorplan/scale.ts"
+        ]
+      }
     },
     {
       "id": "decomposition",

@@ -11,10 +11,10 @@
 // The historical figures are not changed anywhere; this is the traceability of the difference.
 // Writes docs/technical/validation/t4/ef1-routes.json. Exit 1 if any check fails.
 // Usage: node --no-warnings tools/docs/validation/ef1-routes.ts
-import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { isDeepStrictEqual } from 'node:util';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { beforeTree } from '../lib/before.ts';
 import { abs } from '../lib/env.ts';
 import { record } from '../lib/manifest.ts';
@@ -24,7 +24,13 @@ const OLD = beforeTree(HIST), NEW = abs(`tools/docs/.cache/ef1-${HIST}-astar-${D
 rmSync(NEW, { recursive: true, force: true }); cpSync(OLD, NEW, { recursive: true });
 const astar = execFileSync('git', ['show', `${D022}:src/sim/nav/astar.ts`], { cwd: abs('.') });
 writeFileSync(join(NEW, 'src/sim/nav/astar.ts'), astar);
-const diff = execFileSync('git', ['diff', '--stat', HIST, D022, '--', 'src/sim/nav/'], { cwd: abs('.'), encoding: 'utf8' }).trim();
+// F.2 review (F2R-7): «only astar.ts» is checked exactly, on the two trees that are run (every file compared) and on the
+// simulation code of the commit range (git diff --name-only over src/sim/, which also changed outside it: plan, scenario,
+// tools/floorplan; the experiment does not use those changes, since it runs the tree of HIST)
+const files = (d: string): string[] => readdirSync(d, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => relative(d, join(e.parentPath, e.name))).sort();
+const treeDiff = [...new Set([...files(OLD), ...files(NEW)])].filter((f) => !existsSync(join(OLD, f)) || !existsSync(join(NEW, f)) || !readFileSync(join(OLD, f)).equals(readFileSync(join(NEW, f)))).sort();
+const simDiff = execFileSync('git', ['diff', '--name-only', HIST, D022, '--', 'src/sim/'], { cwd: abs('.'), encoding: 'utf8' }).trim().split('\n').filter(Boolean);
+const rangeDiff = execFileSync('git', ['diff', '--name-only', HIST, D022, '--', 'src/', 'tools/floorplan/'], { cwd: abs('.'), encoding: 'utf8' }).trim().split('\n').filter(Boolean);
 
 type Build = { build: (y: number) => { plan: { floorplanHash: string } & Record<string, unknown>; scenario: { robotHome: { position: { x: number; y: number } } }; routes: Record<string, { robotM: number; passengerM: number }> } };
 const old = (await import(join(OLD, 'tools/floorplan/proposal.ts'))) as Build, neu = (await import(join(NEW, 'tools/floorplan/proposal.ts'))) as Build;
@@ -58,7 +64,7 @@ const checks = [
   { id: 'historical-reproduced', ok: isDeepStrictEqual(o.routes, recorded.routes) && o.plan.floorplanHash === recorded.floorplanHash, detail: { run: o.routes, recorded: recorded.routes } },
   { id: 'd022-gives-final', ok: isDeepStrictEqual(n.routes, final), detail: { run: n.routes, navigationJson: final } },
   { id: 'same-plan-in-both-runs', ok: o.plan.floorplanHash === n.plan.floorplanHash, detail: o.plan.floorplanHash },
-  { id: 'only-astar-changed', ok: /astar\.ts/.test(diff) && !/grid\.ts/.test(diff), detail: diff },
+  { id: 'only-astar-changed', ok: isDeepStrictEqual(treeDiff, ['src/sim/nav/astar.ts']) && isDeepStrictEqual(simDiff, ['src/sim/nav/astar.ts']), detail: { filesThatDifferBetweenTheTwoTrees: treeDiff, srcSimChangedInRange: simDiff, srcAndToolsFloorplanChangedInRange: rangeDiff } },
   { id: 'decomposition', ok: rows.every((r) => r['sameCells'] === true && r['decomposes'] === true), detail: rows },
   { id: 'proposal-c-equals-active-geometry', ok: isDeepStrictEqual(geom(active), geom(o.plan as Record<string, unknown>)) && metaDiff.every((k) => META.has(k)), detail: { differingFields: metaDiff, activeHash: active['floorplanHash'], proposalHash: o.plan.floorplanHash } },
 ];

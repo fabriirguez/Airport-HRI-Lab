@@ -1,5 +1,5 @@
 {
-  "note": "E3/E4 · negative regression of the hardened checks: originals inventory, every author of CITATION.cff (read as YAML, then as CFF), the approved statements about the draw-call maximum, and the harness that runs earlier tools. «before» is the earlier tool on the same alteration: for E3 cases the tools of bad4ddf, run for real in a copy of that tree through runOld() (fresh report required; exit code and exceptions recorded); for E4 cases claims.ts of aaf1898. Results: «detected» = the defect was rejected by the checks; «passes» = accepted; «error» = the tool failed (exception, no fresh report), never counted as a pass.",
+  "note": "E3/E4 · negative regression of the hardened checks: originals inventory, every author of CITATION.cff (read as YAML, then as CFF), the approved statements about the draw-call maximum, and the harness that runs earlier tools. «before» is the earlier tool on the same alteration: for E3 cases the tools of bad4ddf, run for real in a copy of that tree through runOld() (fresh report required; exit code and exceptions recorded); for E4 cases claims.ts of aaf1898; for the F.2 cases (F-E01…F-E03) claims.ts of bfbf928; for the cases of the Codex review of F.2 (F2R-1…F2R-3) claims.ts of f8deb33; the harness cases (E4-3, F-E04, F2R-4, F2R-5) run small scripts written only in the copy of the old tree. Results: «detected» = the defect was rejected by the checks; «passes» = accepted; «error» = the tool failed (exception, no fresh report), never counted as a pass.",
   "cases": [
     {
       "finding": "E3-1",
@@ -465,6 +465,51 @@
         "exception": false,
         "freshReport": true,
         "reason": "exit code 1 and report (failed 0) disagree"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F2R-4",
+      "id": "harness-exit-0-node-version-line",
+      "what": "a run that writes a fresh passing report, prints «Node.js vX.Y.Z» to stderr and exits 0 (positive control)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": {
+        "exit": 0,
+        "exception": false,
+        "freshReport": true,
+        "checks": [
+          "C-1 ok · README.md: the APA citation is built from CITATION.cff (auth",
+          "C-1 ok · README.es.md: the APA citation is built from CITATION.cff (a"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "F2R-5",
+      "id": "harness-killed-after-failing-readme-report",
+      "what": "a run that writes a fresh README report with C-1 failing (failed 1) and is then killed by SIGKILL",
+      "expected": "error",
+      "result": "error",
+      "detail": {
+        "exit": null,
+        "exception": false,
+        "freshReport": true,
+        "reason": "terminated by a signal"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F2R-5",
+      "id": "harness-killed-after-failing-originals-report",
+      "what": "a run that writes a fresh originals report with «passed: false» and is then killed by SIGKILL",
+      "expected": "error",
+      "result": "error",
+      "detail": {
+        "exit": null,
+        "exception": false,
+        "freshReport": true,
+        "reason": "terminated by a signal"
       },
       "ok": true
     },
@@ -1064,6 +1109,74 @@
         "result": "detected",
         "detail": [
           "not an approved statement about the draw calls: «49 llamadas de dibujo.»"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "F2R-1",
+      "id": "calls-line-start-code-span-en",
+      "what": "README.md: a paragraph that is an inline span of three backticks at the start of a line (not a fence: its info string has a backtick)",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "not an approved statement about the draw calls: «The maximum was 49 draw calls throughout the run.»"
+      ],
+      "before": {
+        "tool": "claims.ts of f8deb33",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "F2R-2",
+      "id": "calls-angle-brackets-in-code-en",
+      "what": "README.md: the figure and the term inside a code span between angle brackets",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "not an approved statement about the draw calls: «The maximum was <49 draw calls> throughout the run.»"
+      ],
+      "before": {
+        "tool": "claims.ts of f8deb33",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "F2R-3",
+      "id": "calls-fenced-wrapped-misreading-en",
+      "what": "README.md: a misreading wrapped over two lines of a fenced code block",
+      "expected": "detected",
+      "result": "detected",
+      "detail": [
+        "not an approved statement about the draw calls: «The draw calls peaked at forty-nine over the run.»"
+      ],
+      "before": {
+        "tool": "claims.ts of f8deb33",
+        "expected": "passes",
+        "result": "passes",
+        "detail": []
+      },
+      "ok": true
+    },
+    {
+      "finding": "F2R-3",
+      "id": "calls-fenced-wrapped-approved-en",
+      "what": "README.md: the first approved statement repeated in a fenced code block, wrapped over two lines (positive control)",
+      "expected": "passes",
+      "result": "passes",
+      "detail": [],
+      "before": {
+        "tool": "claims.ts of f8deb33",
+        "expected": "detected",
+        "result": "detected",
+        "detail": [
+          "not an approved statement about the draw calls: «Performance rehearsal: p95 17.6–17.7 ms; at most 49 draw calls»"
         ]
       },
       "ok": true

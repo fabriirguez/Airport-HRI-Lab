@@ -1,5 +1,18 @@
 {
-  "note": "Layout and legibility of the A3 sheets measured in Chrome on their SVG (tools/docs/validation/sheet-layout.ts). Heights are effective text heights in mm (font-size × scale); 1 mm = 2.835 pt. «diagram» = an embedded diagram (ROB-008).",
+  "note": "Layout and legibility of the A3 sheets measured in Chrome on their SVG (tools/docs/validation/sheet-layout.ts). Heights are effective text heights in mm (font-size × scale); 1 mm = 2.835 pt. «diagram» = an embedded diagram (ROB-008). Every check covers the texts of the embedded diagram (F2R-6); «selfTest» is a synthetic sheet whose problems, all inside an embedded diagram, must be reported.",
+  "selfTest": {
+    "overlaps": [
+      "«overlap A» × «overlap B» (10.7 × 2.9 mm)"
+    ],
+    "boxOverflow": [
+      "«a label wider than its box» ends 21.2 mm past its box",
+      "«beyond the frame» ends 10.0 mm past its box"
+    ],
+    "outOfFrame": [
+      "beyond the frame (385.0–420.0, 215.5–221.3)"
+    ],
+    "ok": true
+  },
   "sheets": 23,
   "failing": [],
   "rows": [

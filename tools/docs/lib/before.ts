@@ -25,7 +25,8 @@ export function runBefore(script: string, args: string[], sha = BEFORE): BeforeR
   const r = spawnSync('node', ['--no-warnings', join(dir, script), ...args], { cwd: dir, encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, GIT_DIR: abs('.git'), GIT_WORK_TREE: dir } });
   // an uncaught exception prints a stack («    at …») to stderr and exits 1 without a structured result. F.2 (F-E04): a
   // thrown value that is not an Error (throw "boom") prints no stack; Node then ends stderr with its «Node.js vX.Y.Z» line
-  // and the «--trace-uncaught» hint, which are taken as an uncaught exception too
+  // and the «--trace-uncaught» hint, which are taken as an uncaught exception too. F.2 review (F2R-4): an uncaught exception
+  // never exits 0, so a run that exits 0 is not one, whatever it printed to stderr
   const err = r.stderr ?? '';
-  return { exit: r.status, stdout: r.stdout ?? '', stderr: err.slice(-600), uncaught: /\n\s+at /.test(err) || /--trace-uncaught/.test(err) || /(^|\n)Node\.js v\d+\.\d+\.\d+\s*$/.test(err) };
+  return { exit: r.status, stdout: r.stdout ?? '', stderr: err.slice(-600), uncaught: r.status !== 0 && (/\n\s+at /.test(err) || /--trace-uncaught/.test(err) || /(^|\n)Node\.js v\d+\.\d+\.\d+\s*$/.test(err)) };
 }

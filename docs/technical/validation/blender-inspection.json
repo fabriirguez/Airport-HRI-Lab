@@ -1039,7 +1039,7 @@
       }
     },
     {
-      "id": "T4 ab · scene box of the .blend = textured GLB of the release (≤ 1 mm)",
+      "id": "T4 ab · same number of meshes as the textured GLB of the release, and the same scene box (≤ 1 mm)",
       "ok": true,
       "detail": {
         "sceneDev": 0.0000152587890625,
@@ -1058,7 +1058,7 @@
       }
     },
     {
-      "id": "T4 facturacion · scene box of the .blend = textured GLB of the release (≤ 1 mm)",
+      "id": "T4 facturacion · same number of meshes as the textured GLB of the release, and the same scene box (≤ 1 mm)",
       "ok": true,
       "detail": {
         "sceneDev": 0.0000152587890625,
