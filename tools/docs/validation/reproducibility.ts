@@ -1,5 +1,5 @@
 // F.3.3 · Full reproducibility check. Every generated resource of the manifest is produced again with the documented
-// commands, in an ISOLATED worktree of the committed state (tools/docs/.cache/repro/tree, ignored by Git), never over the
+// commands, in an ISOLATED worktree of the committed state (tools/docs/.cache/repro.noindex/tree, ignored by Git), never over the
 // files of the main tree; then each output is compared with the committed one and classified:
 //   - binary      identical SHA-256;
 //   - metadata    PDF identical once its creation/modification dates and document ID are blanked, or text identical once
@@ -22,7 +22,8 @@ import { entries, record } from '../lib/manifest.ts';
 import { pixelDiff, pixelHash } from '../lib/png.ts';
 import { glbBoxes } from './glb.ts';
 
-const BASE = 'tools/docs/.cache/repro', TREE = abs(`${BASE}/tree`), LOGS = abs(`${BASE}/logs`), OUT = 'docs/technical/validation/reproducibility.json';
+// «.noindex»: Spotlight does not index the folder (a worktree with two node_modules made the machine busy during F.3)
+const BASE = 'tools/docs/.cache/repro.noindex', TREE = abs(`${BASE}/tree`), LOGS = abs(`${BASE}/logs`), OUT = 'docs/technical/validation/reproducibility.json';
 const phases = ['--prepare', '--run', '--compare'].filter((p) => process.argv.includes(p));
 const all = phases.length === 0, has = (p: string) => all || phases.includes(p);
 const sh = (cmd: string, args: string[], cwd: string) => execFileSync(cmd, args, { cwd, encoding: 'utf8', maxBuffer: 1 << 28 }).trim();

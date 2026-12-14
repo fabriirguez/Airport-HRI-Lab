@@ -41,3 +41,4 @@
 | File | Content |
 |---|---|
 | [png-metadata.json](png-metadata.json) | Text chunks of every tracked PNG; the 12 Blender PNGs normalized (metadata removed, decoded pixels identical); no PNG keeps Blender metadata or a local path |
+| [f3/](f3/) | Evidence of the runs on clean clones of `7976663`: unit tests ([unit-vitest.json](f3/unit-vitest.json), JUnit), end-to-end report of the definitive run ([e2e-report.json](f3/e2e-report.json), 122/122) and per requested item ([e2e-by-item.json](f3/e2e-by-item.json)), [analysis of the failures under load](f3/e2e-failures-analysis.md), functional defense rehearsal ([rehearsal.json](f3/rehearsal.json)) and its [backup session](f3/defense-backup-session-ab.json), performance rehearsal (A/B and check-in), and the clean build against the delivery build ([build-vs-delivery.json](f3/build-vs-delivery.json)) |

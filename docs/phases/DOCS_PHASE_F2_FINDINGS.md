@@ -81,7 +81,7 @@
 |---|---|---|---|
 | X-1 | T4-009: «8-neighbour» (British spelling in the sheet generator, outside the E2 sweep) | «8-neighbor» | resolved |
 | X-2 | `ARCHITECTURE.md` and ARQ-13 said that the academic report uses screenshots of `8a91a40`; the PDF has no image | «The academic report describes `8a91a40`», with the fact noted; ARQ-13 comment | resolved |
-| X-3 | D-022 still says «proposed (block 3)», although later decisions call its routes approved | Not changed: not in the list authorized for F-D01. For Fabricio or Work | open, for decision |
+| X-3 | D-022 still says «proposed (block 3)», although later decisions call its routes approved | Not changed in F.2: not in the list authorized for F-D01. **F.3** (authorized by Fabricio): the heading is annotated «accepted; incorporated into the active floor plan v2», with its evidence (`8a91a40`, D-024, D-025, E-F1); the original status and the F.2 note are kept | resolved in F.3 |
 | X-4 | The E check of the sheets did not measure title-block cells (drawn with lines) | New `tools/docs/validation/sheet-layout.ts` | resolved |
 | X-5 | Found while correcting the Codex review. `t4/blender_bboxes_from_blend.json` had been derived by hand from the inspection and recorded under the command `blender-inspect.ts`, which did not write it. The manifest therefore pointed to a command that did not reproduce the file | `blender-inspect.ts` now writes it. Same content as before (only the JSON formatting changes); `comparison-from-blend.json` is unchanged | resolved |
 
@@ -122,3 +122,22 @@ Codex reviewed `bfbf928..8dc8e4b`: a focused, read-only review of seven areas.
 | F2R-8 | P2 | `blender-inspect.ts`: the number of meshes of the `.blend` and of the GLB was recorded but not required to agree | **Confirmed.** The counts agreed (169 and 205), but no check required it | The check requires the same number of meshes and the same scene box | `tools/docs/validation/blender-inspect.ts` | `blender-inspection.json`: 9/9. The originals are unchanged. The 7 PNGs were rendered again: same pixels; only the PNG metadata changes (render date and time, path of the copy) | resolved |
 
 The regression goes from 54 to **61** cases: 4 for F2R-1…F2R-3 and 3 for F2R-4…F2R-5.
+
+## 7. Final state after F.3
+
+F.3 (final validation and reproducibility) closed or re-checked every item above. Detail and evidence: [DOCS_PHASE_F3_REPORT.md](DOCS_PHASE_F3_REPORT.md).
+
+| ID | Final state | Where |
+|---|---|---|
+| X-1 | resolved (F.2); T4-009 still says «8-neighbor» | sheet T4-009 |
+| X-2 | resolved (F.2) | `docs/ARCHITECTURE.md`, ARQ-13 |
+| X-3 | resolved in F.3: D-022 heading annotated, history kept | `DECISIONS.md` |
+| X-4 | resolved (F.2); `sheet-layout.ts` run again in F.3, 23/23 | `validation/sheet-layout.json` |
+| X-5 | resolved (F.2 review); `blender-inspect.ts` writes the file, same content in three generations | `validation/t4/blender_bboxes_from_blend.json` |
+| Metadata of the Blender renders (§5) | resolved in F.3: 12 PNG normalized, pixels identical; no tracked PNG keeps Blender metadata or a local path | `validation/png-metadata.json` |
+| End-to-end tests (§5) | run in F.3 on a clean clone of `7976663` | F.3 report §3 |
+| Academic report against the final version (F-M01) | documented in F.3 in a separate note for Claude Desktop; the report is not modified | F.3 report §2 |
+| Real view on github.com and «Cite this repository» | still open: it needs Fabricio's authenticated session, and `CITATION.cff` on `main` | F.3 report §8 |
+| VoiceOver check and participant pilot | not done, and not claimed | `docs/LIMITATIONS.md` |
+| Printing on paper | still open: it needs a person and a printer | F.3 report §8 |
+

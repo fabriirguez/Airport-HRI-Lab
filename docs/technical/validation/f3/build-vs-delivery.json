@@ -1,0 +1,23 @@
+{
+  "note": "The production build made in F.3 from a clean clone of 7976663 (npm ci, npm run build) against the delivery build of the same commit. The frozen vite.config.ts stamps the build time (builtAtUtc) into the bundle, so the bytes and the hashed file name differ; once the ISO timestamps are blanked the bundles are identical.",
+  "delivery": {
+    "js": "index-DWjMSljD.js",
+    "sha256": "ca5055112d43daaa8f4f6013a8b8965c46ea73b16215069af41c3bce75b47f39",
+    "bytes": 1487085,
+    "stamps": [
+      "2026-12-11T22:46:18.011Z",
+      "2026-01-01T00:00:00.000Z"
+    ]
+  },
+  "clean": {
+    "js": "index-CWcyNiSk.js",
+    "sha256": "5060bd842beab1fc98a045ffda2aea1155bc06fd0e70380812b89c5e76291556",
+    "bytes": 1487085,
+    "stamps": [
+      "2026-12-13T14:37:40.598Z",
+      "2026-01-01T00:00:00.000Z"
+    ]
+  },
+  "identicalExceptBuildTime": true,
+  "cssIdentical": true
+}
