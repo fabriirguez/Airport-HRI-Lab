@@ -1,8 +1,8 @@
 # Phase F.3 report (engineering documentation): final validation and reproducibility
 
-**Date:** 2026-12-13 to 2026-12-14.
+**Date:** 2026-12-13 to 2026-12-14 (F.3.1: 2026-12-14).
 
-**Status:** submitted for review. F.4 (closure and academic delivery) and G have not started; the PR is not merged.
+**Status:** submitted for review, then corrected in **F.3.1 — Final Validation Corrections** (§11) after the Codex review of F.3. F.4 (closure and academic delivery) and G have not started; the PR is not merged.
 
 **Branch and PR:** `docs/presentacion-ingenieria`, PR #21 as a draft. The repository stays private.
 
@@ -20,8 +20,9 @@
 | F.3.4 | Defense rehearsal on the frozen version; performance rehearsal repeated on the same MacBook Air M2; guide; backup session | met; the performance rehearsal on battery, by decision, recorded as a different condition | §6 |
 | F.3.5 | Evidence package on the desktop | met | §7 |
 | F.3.6 | Restrictions kept; matrix, manifest and PR updated; human checks left pending | met | §8–§10 |
+| F.3.1 (corrections) | The 17 findings of the Codex review of F.3: P1 statements corrected, P2 checks strengthened, regressions, affected checks run again | met | §11 |
 
-## 2. Pending items (F.3.1)
+## 2. Pending items (step F.3.1 of the F.3 plan)
 
 ### 2.1 Metadata of the Blender PNG files
 
@@ -100,26 +101,27 @@ Final state in the consolidated matrix, [DOCS_PHASE_F2_FINDINGS.md §7](DOCS_PHA
   - The 3 s wait that the first run failed to sample was shown in all 16 attempts of the performance rehearsal (§6.2).
 - Analysis: [f3/e2e-failures-analysis.md](../technical/validation/f3/e2e-failures-analysis.md).
 
-**The items requested, and the evidence that ran them.** The suite ran every item on the production build; the table counts, for each item, the tests that exercised it in the definitive run.
+**The items requested, and the evidence that ran them.**
+- **Assignment (F.3.1, F3R-1):** each of the 122 tests of the definitive run is assigned explicitly to the items it really checks, with its reason ([`f3/e2e-by-item.json`](../technical/validation/f3/e2e-by-item.json), from the Playwright report [`f3/e2e-report.json`](../technical/validation/f3/e2e-report.json); rules in `tools/docs/validation/f3-e2e-map.ts`). A test counts for an item only if it exercises it.
+- **Outside the requested items:** 2 tests, the robot proposals view (`concepts.spec.ts:3`) and a pure helper (`robot-b.spec.ts:72`).
+- **What the functional rehearsal (§6.1) adds:** headed Chrome with the real GPU, as at the defense. It does not repeat every item: what it does not do is covered only by the end-to-end suite.
 
-Results of the definitive run ([`f3/e2e-by-item.json`](../technical/validation/f3/e2e-by-item.json), built from the Playwright report [`f3/e2e-report.json`](../technical/validation/f3/e2e-report.json)):
+| Item requested | End-to-end tests that check it (definitive run) | Functional rehearsal |
+|---|---|---|
+| Production server (every test: build + vite preview) | 122/122 | yes: both runs on `vite preview` of the clean clone |
+| Interface · passenger | 73/73 | yes: the main mission |
+| Interface · researcher | 15/15 | yes: attempt, metrics, build identity, export |
+| Interface · operator (C09) | 9/9 | recognized by its heading and its notice (F.3.1); no C09 session |
+| Interface · replay (C10) | 2/2 | yes: the exported file replayed; controls (F.3.1) |
+| Interface · inspection (C01) | 41/41 | index with its 32 links, and the state ST-07 by URL (F.3.1) |
+| Navigation · A/B scenario | 16/16 | yes: the main mission at ×1 |
+| Navigation · check-in scenario | 10/10 | start only: its destinations, apart from A/B (F.3.1); no guided route |
+| Adaptive following of the passenger | 5/5 | the wait, by behavior (F.3.1); not the recovery and «Reanudar» cycle |
+| Export of JSON sessions | 11/11 | yes: the backup session, checked field by field (F.3.1) |
+| Wizard of Oz (C09) | 14/14 | only `?mode=wizard` (control «wizard») and its refusal of another configuration (F.3.1); no C09 session |
+| Replay of sessions (C10) | 2/2 | yes: 8 moments rebuilt, the whole attempt compared (F.3.1) |
 
-| Item requested | Tests passed in the run |
-|---|---|
-| Production server (every test: build + vite preview) | 122/122 |
-| Interface · passenger | 47/47 |
-| Interface · researcher | 13/13 |
-| Interface · operator (C09) | 4/4 |
-| Interface · replay (C10) | 2/2 |
-| Interface · inspection (C01) | 35/35 |
-| Navigation · A/B scenario | 10/10 |
-| Navigation · check-in scenario | 14/14 |
-| Adaptive following of the passenger | 4/4 |
-| Export of JSON sessions | 8/8 |
-| Wizard of Oz (C09) | 14/14 |
-| Replay of sessions (C10) | 2/2 |
-
-The functional rehearsal (§6.1) checks the same items once more in headed Chrome with the real GPU.
+The first version of this table (`8685d1c`) counted by keywords. It counted the collision test and the fixed-guiding test as adaptive following, missed the two adaptive keyboard tests, and missed a JSON download (§11).
 
 ## 4. Geometric and documentary validation (F.3.3)
 
@@ -142,51 +144,73 @@ Every check was run again on the main tree, one log each (`registros_F3.3/`).
 | READMEs | `readme/check-readme.ts` | **25/25** |
 | Citation | `cffconvert` 2.0.0 (isolated environment) | valid against schema 1.2.0 |
 | PNG metadata | `validation/png-metadata.ts` | 200 PNG, 0 with text chunks |
-| Links | `validation/references.ts` | 88 files · 1348 links · **0 broken** |
-| Manifest | `validation/manifest-check.ts` | 312 outputs (3 in the private release) · 1560 inputs with a hash · 150 by git reference · **0 discrepancies** |
+| Links | `validation/references.ts` | 88 files · 1353 links · **0 broken** (after F.3.1) |
+| Manifest | `validation/manifest-check.ts` | 316 outputs (3 in the private release) · 1567 inputs with a hash · 161 by git reference · **0 discrepancies** (after F.3.1) |
 
 ## 5. Reproducibility (F.3.3)
 
-`tools/docs/validation/reproducibility.ts` produced again **every resource of the manifest**, with the documented commands, in an isolated worktree of `3d0af8b`. Nothing in the main tree was overwritten.
-- **Run:** 61 commands, all with exit 0, about 20 min (2026-12-14 13:32–13:52 UTC).
-  - The order is the documented one: phases A–F, the Blender masks normalized after their generators, Cycles with the samples of the manifest (robot 128, T4 64).
-  - The two clean-clone browser exports and the two Blender generators are included.
-- **Comparison:** each output against the committed one. Result: [`reproducibility.json`](../technical/validation/reproducibility.json).
+`tools/docs/validation/reproducibility.ts` produces again the resources of the manifest with the documented commands, in an isolated worktree of a commit, and compares each output with the committed file. It ran twice.
+- **First run:** on `3d0af8b`, with the rules of F.3. It is kept as [`f3/reproducibility-8685d1c.json`](../technical/validation/f3/reproducibility-8685d1c.json).
+- **Second run:** on `a049a08`, with the rules corrected in F.3.1 (F3R-11…F3R-14). It is the current [`reproducibility.json`](../technical/validation/reproducibility.json).
 
-| Result | Meaning | Outputs |
+**What the tool writes, and what it does not:**
+- **Worktree:** the regenerated outputs stay in `tools/docs/.cache/repro.noindex/tree`, ignored by Git; it was removed after each comparison.
+- **Main tree:** the tool writes only `reproducibility.json` and its own entry of the manifest (field `mainTreeWrites` of the result). No committed resource was replaced by a regenerated one.
+- **«not regenerated»:** not rewritten during the run, because it is the output of a run outside the generators (the F.3 evidence of the clean clones) or of a generator absent from the commands.
+
+**What each result means:**
+
+| Result | Meaning |
+|---|---|
+| binary | same SHA-256 |
+| metadata | identical once **only** the generation metadata is blanked: in a PDF, `/CreationDate` and `/ModDate` of the `/Info` dictionary and the trailer `/ID`, with the same number of pages; in JSON, `generatedAt` and `builtAtUtc` |
+| pixels | same resolved RGBA pixels (PNG; JPEG and single-page PDF rasterized by `sips`) |
+| geometric | GLB whose mesh nodes pair one to one by name and world box (≤ 1e-6 m, duplicates kept), or a `.blend` whose native inspection of the regenerated file equals the committed one |
+| differs | none of the above; explained below |
+| not regenerated | see above |
+
+**Results:**
+
+| | First run (`3d0af8b`, F.3 rules) | Second run (`a049a08`, F.3.1 rules) |
 |---|---|---|
-| binary | same SHA-256 | **235** |
-| metadata | PDF with the same bytes once `/CreationDate`, `/ModDate` and `/ID` are blanked | **23**: the 22 sheets and TPL-000 |
-| geometric | GLB with the same nodes and world boxes (deviation 0 m), or `.blend` with identical boxes | **3**: the textured GLBs of A/B (169 nodes) and check-in (205), and `terminal_t4.blend` |
-| differs | none of the above; explained below | **39** |
-| not regenerated | produced by the F.3 runs, not by a generator | **11**: the 10 files of `f3/` and `determinism.json` |
+| Commands | 61, all with exit 0, about 20 min | **62**: the 61 and `determinism.ts` (F3R-5); 61 with exit 0, `determinism.ts` exit 1 (below); about 27 min |
+| Outputs compared | 311 | 315 |
+| binary | 235 | **235** |
+| metadata | 23 PDF | **23 PDF**, page counts equal (1) |
+| geometric | 3: the two textured GLBs, `terminal_t4.blend` through its box file | **3**: textured GLB of check-in (205 nodes, none duplicated); `companero.blend` and `terminal_t4.blend` **through the native inspection of the regenerated files**; the A/B GLB is binary-identical this time |
+| differs | 39 | **40** |
+| not regenerated | 11 | **14**: the 13 files of `f3/` and `f3-tools-regression.json` |
+| By class: geometric · visual · documentary | 81 · **214** · **16** (§11: the first version of this report said 215 · 15) | 81 · 214 · 20 |
 
-**By reproducibility class:**
-- **`geometric` (81 outputs): 78 binary-identical.** The other 3 differ only in values that are not geometry:
-  - `blender-inspection.json`: only the SHA-256 of the two `.blend` files inspected, which in the worktree are the regenerated ones. Boxes, objects and materials are identical, which shows that the regenerated `.blend` files hold the same geometry.
-  - `readme-check.json`: only the byte size of the README previews, which are visual JPEGs rendered again.
-  - `robot/blender_bboxes.json`: only the label `axes` («metres» against «meters»); the numbers are identical. The committed file was produced by the generator as it was at `b98294b`, and the manifest records that input as `b98294b`. Phase E (D-035) changed the spelling in the generator without running Blender again.
-- **`visual` (215 outputs): 156 binary-identical**, among them every Cycles render, every WebGL render and the per-state GLBs; 23 PDFs with the same content; 3 geometrically equivalent. The 32 that differ:
-  - **14 Mermaid diagrams:**
-    - 9 are identical once the random identifier Mermaid gives each diagram is blanked;
-    - 5 (ARQ-02, 05, 06, 09, 11) have the same elements and structure, with other curve coordinates: up to 56 units in the control points of state shapes, and 5 units in ARQ-11.
-    - Mermaid's drawing is not deterministic; the content is checked by `verify-architecture.ts` (188/188).
-  - **9 sheet previews (PNG):** 0.06–0.42 % of the samples differ, with a largest difference of 88/255; ROB-007 differs by 1/255. Their SVG sources are byte-identical and their PDFs have the same content, so the variation comes from the rasterization in Chrome.
-  - **3 interface captures and 4 README previews (JPEG, screenshots of the running application):** 0.006–0.69 % of the samples.
-  - **`companero.blend`:** the compressed file differs byte for byte; its geometry is the same (see `blender-inspection.json` and `blender_bboxes.json` above).
-  - **`floorplan-previews.json`:** only the `lastCommit` field of two sources. The translation commit of phase E (`9a99557`) touched those SVG files after the previews were checked.
-- **`documentary` (15 outputs):** 1 binary; 11 not regenerated; 4 with run-specific values. These are:
-  - the hashes of the release assets rendered again (`release.json`);
-  - a path and modification times (`final-validation-regression.json`, `readme-evidence-regression.json`);
-  - the list of the last normalization (`png-metadata.json`).
+**Class `geometric` (81 outputs), second run: 77 binary-identical.** The other 4 differ only in values that are not geometry:
+- **`blender-inspection.json`:** only the SHA-256 of the two `.blend` files it inspected, which in the worktree are the regenerated ones.
+- **`readme-check.json`:** only the byte size of the README previews, visual JPEGs rendered again.
+- **`robot/blender_bboxes.json`:** only the label «metres» / «meters». The file was produced by the generator of `b98294b`, as the manifest records; phase E changed the spelling in the generator.
+- **`ROB-008.svg`** (new in this run, F31-4):
+  - The sheet embeds the Mermaid diagram of the robot architecture, whose rendering is not deterministic (random identifier, curve coordinates).
+  - In this run `determinism.ts` produced the sheet again after the diagram had been rendered again, so the sheet changed with it.
+  - What it draws is the same diagram; its content is checked by `verify-architecture.ts`.
+  - This is also why `determinism.ts` exits 1 (42 of 43 identical, the other one being ROB-008).
+
+**Class `visual`, second run: 157 binary-identical**, among them every Cycles and WebGL render and the per-state GLBs; 23 PDFs same once blanked; 3 geometrically equivalent. The 31 that differ:
+- **14 Mermaid diagrams:** random identifier and curve coordinates, as in the first run.
+- **11 sheet previews (PNG):** ROB-003, 004, 009, VAL-ROB-001, T4-001, 005, 006, 007, 008, 010 and 011.
+  - 0.004–0.4 % of the samples differ, by up to 88/255.
+  - The set changes from run to run (9 sheets in the first run), while their SVG sources are byte-identical and their PDFs the same: the rasterization of the preview in Chrome varies.
+- **Screenshots of the running application:** 2 interface captures and 3 README previews (JPEG).
+- **`floorplan-previews.json`:** only the `lastCommit` field, left by the phase-E translation.
+
+**Class `documentary`:** 1 binary, 14 not regenerated, and 5 with values of the run:
+- the hashes of the release assets rendered again (`release.json`);
+- a path and modification times (`final-validation-regression.json`, `readme-evidence-regression.json`);
+- the list of the last normalization (`png-metadata.json`);
+- the result of the determinism check (`determinism.json`, ROB-008 above).
 
 **Reading:**
-- Everything the class `geometric` promises is reproduced.
-- What varies is presentation:
-  - the rasterization of images by Chrome, Mermaid's curves and the bytes of a compressed `.blend`;
-  - the generation dates of the PDFs;
-  - two metadata fields left behind by the translation of phase E.
-- No regenerated output was copied into the main tree: the committed resources stay as they were.
+- The class `geometric` reproduces what it promises, except the dependence of ROB-008 on a non-deterministic diagram (F31-4, a limitation).
+- Every Cycles render, WebGL render and per-state GLB reproduces byte for byte.
+- The two `.blend` files are proven equivalent by opening the regenerated files themselves.
+- What varies is the presentation: Chrome's rasterization of previews and screenshots, Mermaid's identifiers and curves, compressed `.blend` bytes, and PDF generation dates.
 
 ## 6. Defense rehearsal (F.3.4)
 
@@ -201,6 +225,25 @@ Every check was run again on the main tree, one log each (`registros_F3.3/`).
 - **Replay:** the 8 live moments rebuilt from the file, with the same screen, view, title, robot state and attempt, and poses within 0.07 m; play at ×1, pause and «next event» work.
 - **The other interfaces:** operator and inspection load; the check-in scenario starts with its destinations.
 - **Evidence:** `rehearsal.json`, 13 screenshots, the exported session.
+
+**Repeated in F.3.1 with the corrected checks** (2026-12-14 16:52–16:55 UTC, battery, load average 5.6 at the start): **12/12** ([`f3/rehearsal-f3.1.json`](../technical/validation/f3/rehearsal-f3.1.json); the F.3 run stays in `rehearsal.json`).
+- **Stricter checks:**
+  - the export carries `meta.automatedTest = true`, the session schema and attempt 1 closed without errors or helps;
+  - the replayed attempt equals the live one field by field in the 8 moments;
+  - each interface is recognized by an element of its own: the operator heading and its notice, the 32 links of the inspection index, the replay controls, the outcome in the researcher view;
+  - the check-in destinations (flights ZM 2041, ZM 2043, ZK 1187, desk 785) are its own, and the A/B ones (CK-A, CK-B) stay apart.
+- **The 14 URLs of the guide, plus the wrong form it gave**, each opened and its effect read from the application:
+  - conditions, scenario and view;
+  - `?` and `&` combinations;
+  - `?mode=wizard` (control «wizard»), and its refusal of `&following=adaptive`;
+  - `/&following=adaptive` opens the mission with fixed guiding, because it is a path, not a query.
+- **Adaptive following, by behavior:** after «Guíame» the passenger stays still.
+  - With `?following=adaptive`, the robot stops in `waiting_passenger` with the «Te espero aquí» panel (`follow_wait`) at 7.97 m, about 7.9 s later.
+  - With fixed guiding it goes on without waiting, to 20.3 m in 20 s.
+- **Defects of the rehearsal script found while repeating it, and corrected:** the runs they affected were set aside, not kept as evidence.
+  - the play check of the replay had a fixed upper bound of 2.2 s that ignored the latency of the clicks (2217 ms played; now it is compared with the real time measured between the clicks, as `replay.spec.ts` does);
+  - the adaptive check read the robot panel before its redraw (≤ 100 ms after the state change; now it waits for it, as the end-to-end suite does);
+  - the first version waited 30 s for each absent element of a page; it was stopped and corrected.
 
 ### 6.2 Performance rehearsal
 
@@ -274,6 +317,8 @@ Resources identical to the F.0 package are not duplicated. The exceptions are th
   - `tools/docs/i18n/TRANSLATION_BRIEF.md`, in a usage line.
   - F.3 was authorized for the metadata of the PNG files, so they were not changed. Removing them means editing the brief, and making the harness replace the path before it stores the error text.
 - **Raw reports of the clean clones:** the copies in `f3/` have the scratch paths replaced by «<scratch>»; the originals, with the local path, are only in the evidence package.
+- **F31-4:** `ROB-008.svg` depends on a non-deterministic Mermaid render. Its bytes change if the diagram is rendered again before the sheet; it is a limitation.
+- **F31-5:** `f3-tools-regression.json` is not among the commands of the reproducibility check; it is a limitation.
 
 ## 9. Size
 
@@ -290,6 +335,7 @@ Working tree against `5968f7a`, with an estimate of the compressed blobs that Gi
 - The history grows by about 0.5 MiB; most of it is the 12 PNG files, whose pixel data is the same but whose files are new blobs.
 - The evidence package is not in Git.
 - Indicative budget of the documentation (TOOLS.md §5): 25 MB, not reached.
+- **F.3.1:** 23 files changed, 7 of them new; +344.8 KiB in the tree and about 160 KiB of compressed blobs, mostly the evidence of the second rehearsal and the first reproducibility check kept in `f3/`.
 
 ## 10. Commits
 
@@ -297,7 +343,48 @@ Working tree against `5968f7a`, with an estimate of the compressed blobs that Gi
 |---|---|
 | `066f939` | `docs(F.3): normalize Blender PNG metadata, annotate D-022, final-validation tools` — F.3.1, `lib/png.ts`, `png-metadata.ts`, `f3-rehearsal.ts`, `reproducibility.ts` |
 | `3d0af8b` | `docs(F.3): functional validation, defense rehearsal, guide and evidence` — F.3.2, F.3.4, `f3/`, `DEFENSE_GUIDE.md`, matrix §7, first version of this report |
-| this commit | `docs(F.3): reproducibility, final report and matrix` — §5, `reproducibility.json`, X-6, size and commits |
+| `8685d1c` | `docs(F.3): reproducibility, final report and matrix` — §5, `reproducibility.json`, X-6, size and commits |
+| `a049a08` | `docs(F.3.1): corrections of the Codex review of F.3 (tools, regression, rehearsal, guide)` — F3R-1…F3R-17 in the tools, the regression, the second rehearsal and the guide |
+| this commit | `docs(F.3.1): second reproducibility check, report and matrix` — §5, §11, matrix §8 |
 
-- Each commit leaves the manifest consistent (`manifest-check.ts`: 0 discrepancies).
-- The reproducibility check ran on `3d0af8b`. This commit adds only documents, the result of that check, and the outputs the link count feeds (`references.json`, `facts.json`).
+- Each commit leaves the manifest consistent (`manifest-check.ts`: 0 discrepancies), except `a049a08`, explained below.
+- The first reproducibility check ran on `3d0af8b`, the second on `a049a08`. The commits that follow each check add only documents, its result, and the outputs the link count feeds (`references.json`, `facts.json`).
+- `a049a08` leaves 2 discrepancies, the two inputs of `reproducibility.json` that it changed; the next commit regenerates that file.
+
+## 11. F.3.1 — Final Validation Corrections
+
+Codex reviewed F.3 (`5968f7a..8685d1c`) and found 17 problems, 6 P1 and 11 P2. Fabricio approved correcting all of them as **F.3.1 — Final Validation Corrections**, which is not to be confused with step F.3.1 of the F.3 plan (§2).
+
+- **Verification:** each finding was checked in the code or reproduced before correcting it.
+- **Effect:** none changes a measured result.
+  - The P1 were statements: the E2E table, what the rehearsal covers, the power in the manifest, the class counts, the description of the regeneration, and the URLs of the guide.
+  - The P2 were checks weaker than stated.
+- **Matrix with the correction and the evidence before and after of each:** [consolidated matrix §8](DOCS_PHASE_F2_FINDINGS.md#8-codex-review-of-f3-f3r-and-f31--final-validation-corrections).
+
+| ID | Sev. | Correction | Before → after |
+|---|---|---|---|
+| F3R-1 | P1 | E2E tests assigned explicitly to the items they check | Adaptive following 4 tests, 2 of them wrong → 5; export 8 → 11 |
+| F3R-2 | P1 | §3 separates what the functional rehearsal checks from what only the E2E suite covers | One sentence → table per item |
+| F3R-3 | P1 | Manifest of the performance files: battery | «Mains power» → «battery» |
+| F3R-4 | P1 | Class counts of the first reproducibility run | 215 / 15 → 214 / 16 |
+| F3R-5 | P1 | `determinism.ts` added to the regeneration; what the tool writes in the main tree is recorded | §5 |
+| F3R-6 | P1 | Guide: `?` for the first parameter, `&` for the next; full C09 URL | `/&following=adaptive` (no effect) → `/?following=adaptive`, read from the application with its behavior |
+| F3R-7…9 | P2 | PNG pixels resolved to RGBA before hash and difference | Collision, false difference, palette blindness → corrected (regression) |
+| F3R-10 | P2 | tEXt / zTXt / iTXt decoded; personal paths for macOS, Linux and Windows; a lone date is not Blender's | 1/5 → 5/5 paths; lone date «Blender» → not |
+| F3R-11…14 | P2 | Only generation metadata blanked; pages counted; GLB nodes as a multiset; `.blend` through the native inspection of the regenerated file | Each defect reproduced, then detected (regression); new run §5 |
+| F3R-15…17 | P2 | Rehearsal: automated flag and closed attempt, whole replayed attempt, own elements of each interface, check-in apart from A/B | Altered inputs pass → fail (regression); rerun 12/12 |
+
+**Checks of F.3.1:**
+- **Regression:** `tests/f3-tools.regression.ts`, **20/20**. In each case the earlier code fails where it runs on the same input.
+- **Functional rehearsal:** **12/12** (§6.1), with the 14 URLs and adaptive following by behavior.
+- **Code checks:** typecheck OK; unit tests **252/252**.
+- **Inspection and metadata:** Blender inspection 10/10 again, its PNG files byte-identical; PNG scan 200 files, 0 text chunks, and the 5 masks identical to `5968f7a` with the new pixel resolution.
+- **Documents:** links 0 broken; READMEs 25/25; translations 74/74.
+- **Regeneration and manifest:** the full regeneration and comparison run again (§5); manifest 0 discrepancies.
+- **Not repeated:** the 122 end-to-end tests. The simulator is unchanged, and the authentic report of the F.3 run is kept; only its classification changed.
+- **Found during F.3.1 and corrected** (matrix §8, F31-1…3):
+  - two defects of the rehearsal script, a fixed time bound and a read before the redraw;
+  - the user name written in a guard of `f3-collect.ts`.
+- **Found during F.3.1 and recorded as limitations** (F31-4, F31-5):
+  - `ROB-008.svg` depends on the non-deterministic Mermaid render;
+  - the F.3.1 regression is not among the commands of the reproducibility check.

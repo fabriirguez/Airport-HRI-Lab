@@ -142,3 +142,47 @@ F.3 (final validation and reproducibility) closed or re-checked every item above
 | Printing on paper | still open: it needs a person and a printer | F.3 report §8 |
 | X-6 (found in F.3) | Two text files of phase E still hold the local user folder in a path: `validation/final-validation-regression.json`, in the error text of one harness case, and `tools/docs/i18n/TRANSLATION_BRIEF.md`, in a usage line. Not changed in F.3, which was authorized for the PNG files; open, for Fabricio's decision | F.3 report §8 |
 
+## 8. Codex review of F.3 (F3R) and F.3.1 — Final Validation Corrections
+
+- **Review:** Codex reviewed `5968f7a..8685d1c`, a focused, read-only review of six areas.
+- **Confirmed by Codex:**
+  - the frozen paths and the tag;
+  - the manifest at the three F.3 commits;
+  - the Blender inspection, D-022, matrix §7 and the note in `TOOLS.md`;
+  - no local path in the files of F.3.
+- **Found:** 17 problems, 6 P1 and 11 P2.
+  - Each was verified in the code or reproduced before Fabricio approved the corrections as **F.3.1 — Final Validation Corrections**.
+  - None changes a measured result: the P1 are statements of the report, the guide or the manifest; the P2 are checks weaker than stated.
+- **Detail:** [DOCS_PHASE_F3_REPORT.md §11](DOCS_PHASE_F3_REPORT.md#11-f31--final-validation-corrections).
+- **Regression:** `tools/docs/validation/tests/f3-tools.regression.ts`, result in `validation/f3-tools-regression.json`. «Before» is the code of `066f939` / `8685d1c` on the same input.
+
+| ID | Severity | Finding | Verification | Correction | Files | Evidence before → after | State |
+|---|---|---|---|---|---|---|---|
+| F3R-1 | P1 | The E2E table counted tests by keywords | Read on the report: `following.spec.ts:92` (collisions) and `:107` (fixed guiding) counted as adaptive following; `keyboard.spec.ts:79/105` (adaptive) and `mission.spec.ts:180` (JSON download) missed; `robot-b.spec.ts:72` (a helper) counted as the passenger interface; `researcher-m7.spec.ts:65` (passenger view) as the researcher | Explicit assignment of each test, with its reason; a test without a rule, or with two, stops the tool | `tools/docs/validation/f3-e2e-map.ts`, `f3/e2e-by-item.json`, report §3 | Adaptive following 4 tests (2 wrong) → 5; export 8 → 11; 2 tests outside the items. Regression `e2e-explicit-assignment` | resolved |
+| F3R-2 | P1 | The report said the rehearsal repeats every item | Read in the script: default scripted session, no adaptive following, no C09, no check-in route | Report §3: a column of what the rehearsal checks, the rest covered only by the E2E. The rehearsal now also checks adaptive following by behavior and the guide URLs | report §3, §6.1 | One sentence → table per item | resolved |
+| F3R-3 | P1 | The manifest said «mains power» for the performance rehearsal | `f3-collect.ts` and the manifest said mains power; the JSON says battery | Text: measured on battery, Fabricio's decision; the rehearsal of 2026-12-11 was on mains power | `tools/docs/validation/f3-collect.ts`, manifest | Regression `manifest-performance-power` | resolved |
+| F3R-4 | P1 | §5 gave 215 visual and 16 documentary as 215 / 15 | Recount of `reproducibility.json` (8685d1c): 214 / 16 | Report §5: the first run with its correct counts, and the new run | report §5 | 215/15 → 214/16 | resolved |
+| F3R-5 | P1 | «Every resource regenerated», «nothing in the main tree overwritten», `determinism.json` «not a generator output» | `determinism.ts` was not among the commands; `record()` writes the main manifest | `determinism.ts` added to the commands; `reproducibility.json` lists what the tool writes in the main tree (`mainTreeWrites`) and what «not regenerated» means; report §5 describes exactly what was regenerated, what not, and what was written | `tools/docs/validation/reproducibility.ts`, report §5 | Second run: 62 commands, `determinism.ts` included (exit 1 because of ROB-008, F31-4). In the main tree the tool writes only `reproducibility.json` and its manifest entry (`mainTreeWrites`). «Not regenerated» = the 13 run files of `f3/` and `f3-tools-regression.json` (F31-5) | resolved |
+| F3R-6 | P1 | The guide told to append `&following=adaptive` to `http://localhost:4173/` | `new URL('http://localhost:4173/&following=adaptive').search` is empty; in the application the guiding stays fixed | Guide: `?following=adaptive`, `?collisions=on`, combinations with `?` and `&`, the full C09 URL | `docs/DEFENSE_GUIDE.md`, `f3-rehearsal.ts` | The 11 links of its tables and 3 more URLs read from the application (14/14); adaptive following by behavior (wait at 7.97 m; fixed: 20.3 m without wait). Regression `guide-query-strings` | resolved |
+| F3R-7 | P2 | PNG: two different images could hash the same (PLTE/tRNS concatenated) | Reproduced in the regression | Pixels resolved to RGBA (palette, transparency) before hashing | `tools/docs/lib/png.ts` | Same hash → different hash | resolved |
+| F3R-8 | P2 | PNG: the same pixels could hash differently (padding bits, unused palette entries) | Reproduced | Samples unpacked; only displayed colors hashed | `lib/png.ts` | Different hash → same hash (both cases); RGB = opaque RGBA | resolved |
+| F3R-9 | P2 | `pixelDiff` compared palette indices | Reproduced | Differences on resolved colors | `lib/png.ts` | Equal → differs | resolved |
+| F3R-10 | P2 | Metadata: iTXt and zTXt not read; Windows path missed; a lone «Date» taken for Blender | Reproduced | tEXt, zTXt and iTXt decoded; `LOCAL_PATH` for macOS, Linux and Windows; Blender = `RenderTime` or three of its keywords | `lib/png.ts`, `validation/png-metadata.ts` | Paths 1/5 → 5/5; lone date «Blender» → not. Scan: 200 PNG, 0 text chunks; the 5 masks checked again against `5968f7a`, identical | resolved |
+| F3R-11 | P2 | Blanking of dates could hide a real difference | Reproduced (a date shown on the page; a data timestamp in JSON) | Only `/CreationDate` and `/ModDate` of the `/Info` dictionary, the trailer `/ID`, and `generatedAt` / `builtAtUtc` | `tools/docs/lib/compare.ts`, `reproducibility.ts` | Same once blanked → differs (both); the Info dates still blanked | resolved |
+| F3R-12 | P2 | Only the first page of a PDF rasterized | Read in the code | Page counts compared; a multi-page PDF that differs beyond its metadata is «differs», not «pixels» | `lib/compare.ts` | Page counts 1 and 2 detected. The 23 PDFs of the repository have one page | resolved |
+| F3R-13 | P2 | GLB nodes keyed by name: duplicates lost | Reproduced | Mesh nodes compared as a multiset of (name, box) | `lib/compare.ts` | Equal → differs | resolved |
+| F3R-14 | P2 | `.blend` judged by a sidecar that can be rewritten from the GLB | Read in the code (`t4/blender.ts --bboxes-only`) | Equivalent only if the regenerated inspection opened that very file and equals the committed one | `lib/compare.ts`, `reproducibility.ts` | Regression 3 cases. Second run: `companero.blend` and `terminal_t4.blend` equivalent through the native inspection of the regenerated files (only the file hash differs) | resolved |
+| F3R-15 | P2 | The rehearsal did not check the automated-test flag nor the attempt | Read in the script | `exportOk`: schema, build, flag, attempt 1 closed without errors or helps, events | `tools/docs/validation/f3-checks.ts`, `f3-rehearsal.ts` | Flag false / no closing event: pass → fail | resolved |
+| F3R-16 | P2 | Replay compared status, outcome and errors only | Reproduced | The whole attempt object | `f3-checks.ts` | Attempt 99 / helps 50: same → different. Rerun: 8 moments equal | resolved |
+| F3R-17 | P2 | Interfaces «loaded» by text length; check-in by any destination | Reproduced | Own elements: operator heading and notice, 32 inspection links, replay controls; check-in destinations its own and apart from A/B | `f3-checks.ts`, `f3-rehearsal.ts` | Error page, 0 links, A/B destinations: pass → fail. Rerun 12/12 | resolved |
+
+**Found during F.3.1:**
+
+| ID | Finding | Correction | State |
+|---|---|---|---|
+| F31-1 | The play check of the rehearsal had a fixed upper bound of 2.2 s, which ignored the latency of the clicks (2217 ms played) | Compared with the real time measured between the clicks, as `replay.spec.ts` of `7976663` does | resolved |
+| F31-2 | The adaptive check read the robot panel before its redraw | It waits for the panel of the current state, as the E2E suite does | resolved |
+| F31-3 | The sanitizing guard of `f3-collect.ts` (committed in `3d0af8b`) had the local user name written in the code | Replaced by `LOCAL_PATH` and the user name read at run time | resolved |
+| F31-4 | `ROB-008.svg` is in the class `geometric` but embeds the Mermaid diagram, whose rendering is not deterministic. When the diagram is rendered again before the sheet, the sheet's bytes change (what it draws is the same) | Recorded as a limitation, not corrected: the drawn content is checked by `verify-architecture.ts`. A correction would be to classify the sheet `visual`, or to keep the committed diagram as its input | limitation |
+| F31-5 | `f3-tools-regression.json` is not among the commands of the reproducibility check, so it is «not regenerated» there | Recorded as a limitation; the regression runs directly (20/20) | limitation |
+
