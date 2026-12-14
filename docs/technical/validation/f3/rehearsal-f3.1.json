@@ -1,0 +1,1892 @@
+{
+  "note": "F.3.4 functional rehearsal (checks hardened in F.3.1) on the production build of a clean clone of 7976663 (vite preview), headed Google Chrome. The backup session was produced by this automated run (meta.automatedTest), not by a participant.",
+  "base": "http://127.0.0.1:4173",
+  "startedAt": "2026-12-14T16:52:54.915Z",
+  "finishedAt": "2026-12-14T16:55:26.546Z",
+  "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+  "robotStates": [
+    {
+      "t": 250,
+      "state": "idle"
+    },
+    {
+      "t": 700,
+      "state": "interact"
+    },
+    {
+      "t": 1100,
+      "state": "guide"
+    },
+    {
+      "t": 2150,
+      "state": "paused"
+    },
+    {
+      "t": 2350,
+      "state": "guide"
+    },
+    {
+      "t": 39850,
+      "state": "arrived"
+    }
+  ],
+  "researcherShown": {
+    "attempt-state": "Estado del intentocerrado · success_independentTiempo en tarea (sim.)0:43.900Último destino pedidoMostrador AErrores · ayudas0 · 0Robotarrived · 0.00 m/s · quedan 0.0 m · pantalla arrivedCondicionesseguimiento fijo · colisiones desactivadasControlguionizado por pantalla · prueba automáticaAtajos de una teclaactivadosPasajero(44.0, 17.1) · zona CK-ARobot ↔ pasajero1.4 mPasajero → zona objetivo0.0 m",
+    "robot-state": "arrived · 0.00 m/s · quedan 0.0 m · pantalla arrived",
+    "robot-passenger-distance": "1.4 m",
+    "arrival-notice": "",
+    "conditions": "seguimiento fijo · colisiones desactivadas",
+    "build-identity": "Compilación 79766630b437 · 2026-12-13 14:37 UTC · árbol limpio · configuración 39c75dc5cfb4…",
+    "app-version": "0.4.0-b9",
+    "follow-status": "",
+    "bound-session": "S-866a73d4"
+  },
+  "researcherEventRows": 22,
+  "researcherTimingEvents": 3,
+  "exported": {
+    "file": "defense-backup-session-ab.json",
+    "schema": "airport-hri-lab/session@0.2",
+    "sessionId": "S-866a73d4",
+    "appVersion": "0.4.0-b9",
+    "build": {
+      "commit": "79766630b437dded764d1add1495de146f78c172",
+      "builtAtUtc": "2026-12-13T14:37:40.598Z",
+      "treeClean": true,
+      "dirtyPaths": 0
+    },
+    "conditions": {
+      "following": "fixed",
+      "collisions": "off",
+      "control": "scripted",
+      "channel": "screen"
+    },
+    "automatedTest": true,
+    "events": 22
+  },
+  "replay": [
+    {
+      "moment": "bienvenida",
+      "t": 400,
+      "screen": [
+        "welcome",
+        "welcome"
+      ],
+      "view": [
+        "welcome",
+        "welcome"
+      ],
+      "title": [
+        "Hola. Puedo acompañarte a tu mostrador.",
+        "Hola. Puedo acompañarte a tu mostrador."
+      ],
+      "robot": [
+        "idle",
+        "idle"
+      ],
+      "attempt": [
+        {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": null,
+          "acceptedAtReal": 709,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": null,
+          "guideRequestedFor": null,
+          "guideRequestedAt": null,
+          "helps": 0,
+          "errors": 0
+        },
+        {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": null,
+          "acceptedAtReal": 709,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": null,
+          "guideRequestedFor": null,
+          "guideRequestedAt": null,
+          "helps": 0,
+          "errors": 0
+        }
+      ],
+      "robotDeltaM": 0,
+      "passengerDeltaM": 0,
+      "same": true
+    },
+    {
+      "moment": "elegir",
+      "t": 600,
+      "screen": [
+        "choose",
+        "choose"
+      ],
+      "view": [
+        "choose",
+        "choose"
+      ],
+      "title": [
+        "¿A qué mostrador vas?",
+        "¿A qué mostrador vas?"
+      ],
+      "robot": [
+        "interact",
+        "interact"
+      ],
+      "attempt": [
+        {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": null,
+          "acceptedAtReal": 709,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": null,
+          "guideRequestedFor": null,
+          "guideRequestedAt": null,
+          "helps": 0,
+          "errors": 0
+        },
+        {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": null,
+          "acceptedAtReal": 709,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": null,
+          "guideRequestedFor": null,
+          "guideRequestedAt": null,
+          "helps": 0,
+          "errors": 0
+        }
+      ],
+      "robotDeltaM": 0,
+      "passengerDeltaM": 0,
+      "same": true
+    },
+    {
+      "moment": "confirmar",
+      "t": 800,
+      "screen": [
+        "confirm",
+        "confirm"
+      ],
+      "view": [
+        "confirm",
+        "confirm"
+      ],
+      "title": [
+        "¿Te acompaño a este mostrador?",
+        "¿Te acompaño a este mostrador?"
+      ],
+      "robot": [
+        "interact",
+        "interact"
+      ],
+      "attempt": [
+        {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": null,
+          "acceptedAtReal": 709,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": null,
+          "guideRequestedAt": null,
+          "helps": 0,
+          "errors": 0
+        },
+        {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": null,
+          "acceptedAtReal": 709,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": null,
+          "guideRequestedAt": null,
+          "helps": 0,
+          "errors": 0
+        }
+      ],
+      "robotDeltaM": 0,
+      "passengerDeltaM": 0,
+      "same": true
+    },
+    {
+      "moment": "guiando",
+      "t": 1800,
+      "screen": [
+        "guiding",
+        "guiding"
+      ],
+      "view": [
+        "guiding",
+        "guiding"
+      ],
+      "title": [
+        "Sígueme.",
+        "Sígueme."
+      ],
+      "robot": [
+        "guide",
+        "guide"
+      ],
+      "attempt": [
+        {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": null,
+          "acceptedAtReal": 709,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 950,
+          "helps": 0,
+          "errors": 0
+        },
+        {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": null,
+          "acceptedAtReal": 709,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 950,
+          "helps": 0,
+          "errors": 0
+        }
+      ],
+      "robotDeltaM": 0,
+      "passengerDeltaM": 0,
+      "same": true
+    },
+    {
+      "moment": "pausa",
+      "t": 2050,
+      "screen": [
+        "paused",
+        "paused"
+      ],
+      "view": [
+        "paused",
+        "paused"
+      ],
+      "title": [
+        "Me he detenido.",
+        "Me he detenido."
+      ],
+      "robot": [
+        "paused",
+        "paused"
+      ],
+      "attempt": [
+        {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": null,
+          "acceptedAtReal": 709,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 950,
+          "helps": 0,
+          "errors": 0
+        },
+        {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": null,
+          "acceptedAtReal": 709,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 950,
+          "helps": 0,
+          "errors": 0
+        }
+      ],
+      "robotDeltaM": 0,
+      "passengerDeltaM": 0,
+      "same": true
+    },
+    {
+      "moment": "robot en destino",
+      "t": 39950,
+      "screen": [
+        "arrived",
+        "arrived"
+      ],
+      "view": [
+        "arrived",
+        "arrived"
+      ],
+      "title": [
+        "Mostrador A · Te espero aquí",
+        "Mostrador A · Te espero aquí"
+      ],
+      "robot": [
+        "arrived",
+        "arrived"
+      ],
+      "attempt": [
+        {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": null,
+          "acceptedAtReal": 709,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 950,
+          "helps": 0,
+          "errors": 0
+        },
+        {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": null,
+          "acceptedAtReal": 709,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 950,
+          "helps": 0,
+          "errors": 0
+        }
+      ],
+      "robotDeltaM": 0,
+      "passengerDeltaM": 0,
+      "same": true
+    },
+    {
+      "moment": "en la zona",
+      "t": 41250,
+      "screen": [
+        "arrived",
+        "arrived"
+      ],
+      "view": [
+        "arrived",
+        "arrived"
+      ],
+      "title": [
+        "Mostrador A · Te espero aquí",
+        "Mostrador A · Te espero aquí"
+      ],
+      "robot": [
+        "arrived",
+        "arrived"
+      ],
+      "attempt": [
+        {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": null,
+          "acceptedAtReal": 709,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 950,
+          "helps": 0,
+          "errors": 0
+        },
+        {
+          "attempt": 1,
+          "status": "open",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": null,
+          "acceptedAtReal": 709,
+          "closedAtReal": null,
+          "outcome": null,
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 950,
+          "helps": 0,
+          "errors": 0
+        }
+      ],
+      "robotDeltaM": 0,
+      "passengerDeltaM": 0.053,
+      "same": true
+    },
+    {
+      "moment": "éxito",
+      "t": 44300,
+      "screen": [
+        "arrived",
+        "arrived"
+      ],
+      "view": [
+        "success",
+        "success"
+      ],
+      "title": [
+        "Has llegado ✓",
+        "Has llegado ✓"
+      ],
+      "robot": [
+        "arrived",
+        "arrived"
+      ],
+      "attempt": [
+        {
+          "attempt": 1,
+          "status": "closed",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": 44250,
+          "acceptedAtReal": 709,
+          "closedAtReal": 44579,
+          "outcome": "success_independent",
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 950,
+          "helps": 0,
+          "errors": 0
+        },
+        {
+          "attempt": 1,
+          "status": "closed",
+          "taskId": "T-A",
+          "targetCounterId": "CK-A",
+          "acceptedAt": 350,
+          "closedAt": 44250,
+          "acceptedAtReal": 709,
+          "closedAtReal": 44579,
+          "outcome": "success_independent",
+          "selectedCounterId": "CK-A",
+          "guideRequestedFor": "CK-A",
+          "guideRequestedAt": 950,
+          "helps": 0,
+          "errors": 0
+        }
+      ],
+      "robotDeltaM": 0,
+      "passengerDeltaM": 0,
+      "same": true
+    }
+  ],
+  "guideUrls": [
+    {
+      "path": "/",
+      "status": 200,
+      "search": "",
+      "conditions": {
+        "following": "fixed",
+        "collisions": "off",
+        "control": "scripted",
+        "channel": "screen"
+      },
+      "destinations": [
+        "CK-A",
+        "CK-B"
+      ],
+      "views": {
+        "conn": 0,
+        "replayFile": 0,
+        "inspectIndex": 0,
+        "inspectBar": 0,
+        "operatorHeading": "Llega al Mostrador A con ayuda del robot.",
+        "wizardError": ""
+      },
+      "inspectState": null,
+      "ok": true
+    },
+    {
+      "path": "/?following=adaptive",
+      "status": 200,
+      "search": "?following=adaptive",
+      "conditions": {
+        "following": "adaptive",
+        "collisions": "off",
+        "control": "scripted",
+        "channel": "screen"
+      },
+      "destinations": [
+        "CK-A",
+        "CK-B"
+      ],
+      "views": {
+        "conn": 0,
+        "replayFile": 0,
+        "inspectIndex": 0,
+        "inspectBar": 0,
+        "operatorHeading": "Llega al Mostrador A con ayuda del robot.",
+        "wizardError": ""
+      },
+      "inspectState": null,
+      "ok": true
+    },
+    {
+      "path": "/?collisions=on",
+      "status": 200,
+      "search": "?collisions=on",
+      "conditions": {
+        "following": "fixed",
+        "collisions": "on",
+        "control": "scripted",
+        "channel": "screen"
+      },
+      "destinations": [
+        "CK-A",
+        "CK-B"
+      ],
+      "views": {
+        "conn": 0,
+        "replayFile": 0,
+        "inspectIndex": 0,
+        "inspectBar": 0,
+        "operatorHeading": "Llega al Mostrador A con ayuda del robot.",
+        "wizardError": ""
+      },
+      "inspectState": null,
+      "ok": true
+    },
+    {
+      "path": "/?following=adaptive&collisions=on",
+      "status": 200,
+      "search": "?following=adaptive&collisions=on",
+      "conditions": {
+        "following": "adaptive",
+        "collisions": "on",
+        "control": "scripted",
+        "channel": "screen"
+      },
+      "destinations": [
+        "CK-A",
+        "CK-B"
+      ],
+      "views": {
+        "conn": 0,
+        "replayFile": 0,
+        "inspectIndex": 0,
+        "inspectBar": 0,
+        "operatorHeading": "Llega al Mostrador A con ayuda del robot.",
+        "wizardError": ""
+      },
+      "inspectState": null,
+      "ok": true
+    },
+    {
+      "path": "/?scenario=facturacion",
+      "status": 200,
+      "search": "?scenario=facturacion",
+      "conditions": {
+        "following": "fixed",
+        "collisions": "off",
+        "control": "scripted",
+        "channel": "screen"
+      },
+      "destinations": [
+        "ZM2041",
+        "ZM2043",
+        "ZK1187",
+        "DESK-785"
+      ],
+      "views": {
+        "conn": 0,
+        "replayFile": 0,
+        "inspectIndex": 0,
+        "inspectBar": 0,
+        "operatorHeading": "Factura tu vuelo ZM 2041 a Londres: consulta el panel, localiza tus mostradores y llega a la entrada de su cola.",
+        "wizardError": ""
+      },
+      "inspectState": null,
+      "ok": true
+    },
+    {
+      "path": "/?scenario=facturacion&following=adaptive&collisions=on",
+      "status": 200,
+      "search": "?scenario=facturacion&following=adaptive&collisions=on",
+      "conditions": {
+        "following": "adaptive",
+        "collisions": "on",
+        "control": "scripted",
+        "channel": "screen"
+      },
+      "destinations": [
+        "ZM2041",
+        "ZM2043",
+        "ZK1187",
+        "DESK-785"
+      ],
+      "views": {
+        "conn": 0,
+        "replayFile": 0,
+        "inspectIndex": 0,
+        "inspectBar": 0,
+        "operatorHeading": "Factura tu vuelo ZM 2041 a Londres: consulta el panel, localiza tus mostradores y llega a la entrada de su cola.",
+        "wizardError": ""
+      },
+      "inspectState": null,
+      "ok": true
+    },
+    {
+      "path": "/?mode=wizard",
+      "status": 200,
+      "search": "?mode=wizard",
+      "conditions": {
+        "following": "fixed",
+        "collisions": "off",
+        "control": "wizard",
+        "channel": "oral_request_written_response"
+      },
+      "destinations": [
+        "CK-A",
+        "CK-B"
+      ],
+      "views": {
+        "conn": 0,
+        "replayFile": 0,
+        "inspectIndex": 0,
+        "inspectBar": 0,
+        "operatorHeading": "Tienes que facturar. Pídele al robot de viva voz que te ayude a llegar a tu mostrador.",
+        "wizardError": ""
+      },
+      "inspectState": null,
+      "ok": true
+    },
+    {
+      "path": "/?mode=wizard&following=adaptive",
+      "status": 200,
+      "search": "?mode=wizard&following=adaptive",
+      "conditions": null,
+      "destinations": null,
+      "views": {
+        "conn": 0,
+        "replayFile": 0,
+        "inspectIndex": 0,
+        "inspectBar": 0,
+        "operatorHeading": "Configuración no válida para el modo C09",
+        "wizardError": "Configuración no válida para el modo C09El modo C09 (Mago de Oz) solo funciona con la misión A/B, la tarea T-A, guiado fijo y colisiones desactivadas: el guiado debe ser fijo. No se ha iniciado ninguna sesión."
+      },
+      "inspectState": null,
+      "ok": true
+    },
+    {
+      "path": "/?view=researcher",
+      "status": 200,
+      "search": "?view=researcher",
+      "conditions": null,
+      "destinations": null,
+      "views": {
+        "conn": 1,
+        "replayFile": 0,
+        "inspectIndex": 0,
+        "inspectBar": 0,
+        "operatorHeading": "",
+        "wizardError": ""
+      },
+      "inspectState": null,
+      "ok": true
+    },
+    {
+      "path": "/?view=operator",
+      "status": 200,
+      "search": "?view=operator",
+      "conditions": null,
+      "destinations": null,
+      "views": {
+        "conn": 0,
+        "replayFile": 0,
+        "inspectIndex": 0,
+        "inspectBar": 0,
+        "operatorHeading": "Operador · C09 Mago de Oz",
+        "wizardError": ""
+      },
+      "inspectState": null,
+      "ok": true
+    },
+    {
+      "path": "/?view=replay",
+      "status": 200,
+      "search": "?view=replay",
+      "conditions": null,
+      "destinations": null,
+      "views": {
+        "conn": 0,
+        "replayFile": 1,
+        "inspectIndex": 0,
+        "inspectBar": 0,
+        "operatorHeading": "",
+        "wizardError": ""
+      },
+      "inspectState": null,
+      "ok": true
+    },
+    {
+      "path": "/?view=inspect",
+      "status": 200,
+      "search": "?view=inspect",
+      "conditions": null,
+      "destinations": null,
+      "views": {
+        "conn": 0,
+        "replayFile": 0,
+        "inspectIndex": 1,
+        "inspectBar": 0,
+        "operatorHeading": "Modo de inspección · catálogo de estados",
+        "wizardError": ""
+      },
+      "inspectState": null,
+      "ok": true
+    },
+    {
+      "path": "/?view=inspect&state=ST-07",
+      "status": 200,
+      "search": "?view=inspect&state=ST-07",
+      "conditions": {
+        "following": "fixed",
+        "collisions": "off",
+        "control": "scripted",
+        "channel": "screen"
+      },
+      "destinations": [
+        "CK-A",
+        "CK-B"
+      ],
+      "views": {
+        "conn": 0,
+        "replayFile": 0,
+        "inspectIndex": 0,
+        "inspectBar": 1,
+        "operatorHeading": "",
+        "wizardError": ""
+      },
+      "inspectState": "ST-07",
+      "ok": true
+    },
+    {
+      "path": "/&following=adaptive",
+      "status": 200,
+      "search": "",
+      "conditions": {
+        "following": "fixed",
+        "collisions": "off",
+        "control": "scripted",
+        "channel": "screen"
+      },
+      "destinations": [
+        "CK-A",
+        "CK-B"
+      ],
+      "views": {
+        "conn": 0,
+        "replayFile": 0,
+        "inspectIndex": 0,
+        "inspectBar": 0,
+        "operatorHeading": "Llega al Mostrador A con ayuda del robot.",
+        "wizardError": ""
+      },
+      "inspectState": null,
+      "ok": true
+    }
+  ],
+  "adaptiveBehavior": {
+    "adaptive": {
+      "query": "?following=adaptive",
+      "conditions": {
+        "following": "adaptive",
+        "collisions": "off",
+        "control": "scripted",
+        "channel": "screen"
+      },
+      "statesSeen": [
+        "guide",
+        "waiting_passenger"
+      ],
+      "waited": true,
+      "kioskScreen": "follow_wait",
+      "maxDistanceM": 7.97,
+      "observedMs": 7917
+    },
+    "fixed": {
+      "query": "",
+      "conditions": {
+        "following": "fixed",
+        "collisions": "off",
+        "control": "scripted",
+        "channel": "screen"
+      },
+      "statesSeen": [
+        "guide"
+      ],
+      "waited": false,
+      "kioskScreen": null,
+      "maxDistanceM": 20.32,
+      "observedMs": 20181
+    }
+  },
+  "checks": [
+    {
+      "id": "main mission: the attempt closes as success_independent with 0 errors",
+      "ok": true,
+      "detail": {
+        "attempt": 1,
+        "status": "closed",
+        "taskId": "T-A",
+        "targetCounterId": "CK-A",
+        "acceptedAt": 350,
+        "closedAt": 44250,
+        "acceptedAtReal": 709,
+        "closedAtReal": 44579,
+        "outcome": "success_independent",
+        "selectedCounterId": "CK-A",
+        "guideRequestedFor": "CK-A",
+        "guideRequestedAt": 950,
+        "helps": 0,
+        "errors": 0
+      }
+    },
+    {
+      "id": "robot behavior: guide → paused → guide → arrived, in this order, during the attempt",
+      "ok": true,
+      "detail": [
+        {
+          "t": 250,
+          "state": "idle"
+        },
+        {
+          "t": 700,
+          "state": "interact"
+        },
+        {
+          "t": 1100,
+          "state": "guide"
+        },
+        {
+          "t": 2150,
+          "state": "paused"
+        },
+        {
+          "t": 2350,
+          "state": "guide"
+        },
+        {
+          "t": 39850,
+          "state": "arrived"
+        }
+      ]
+    },
+    {
+      "id": "researcher view: attempt-state carries the outcome success_independent; build identity of 7976663",
+      "ok": true,
+      "detail": {
+        "shown": {
+          "attempt-state": "Estado del intentocerrado · success_independentTiempo en tarea (sim.)0:43.900Último destino pedidoMostrador AErrores · ayudas0 · 0Robotarrived · 0.00 m/s · quedan 0.0 m · pantalla arrivedCondicionesseguimiento fijo · colisiones desactivadasControlguionizado por pantalla · prueba automáticaAtajos de una teclaactivadosPasajero(44.0, 17.1) · zona CK-ARobot ↔ pasajero1.4 mPasajero → zona objetivo0.0 m",
+          "robot-state": "arrived · 0.00 m/s · quedan 0.0 m · pantalla arrived",
+          "robot-passenger-distance": "1.4 m",
+          "arrival-notice": "",
+          "conditions": "seguimiento fijo · colisiones desactivadas",
+          "build-identity": "Compilación 79766630b437 · 2026-12-13 14:37 UTC · árbol limpio · configuración 39c75dc5cfb4…",
+          "app-version": "0.4.0-b9",
+          "follow-status": "",
+          "bound-session": "S-866a73d4"
+        },
+        "eventRows": 22,
+        "outcomeAttr": "success_independent",
+        "commitAttr": "79766630b437dded764d1add1495de146f78c172"
+      }
+    },
+    {
+      "id": "export: schema session@0.2, build of 7976663 (clean tree), meta.automatedTest = true, attempt 1 closed success_independent with 0 errors and 0 helps, its events",
+      "ok": true,
+      "detail": {
+        "schema": "airport-hri-lab/session@0.2",
+        "meta": {
+          "sessionId": "S-866a73d4",
+          "appVersion": "0.4.0-b9",
+          "scenarioId": "t4-p2-checkin-mission-ab",
+          "floorplanId": "t4-p2-checkin",
+          "floorplanHash": "1c6707e1dba851d7ce690c01951356f78517b5d5d8f4dc7c6a8543eeefe525fa",
+          "sessionType": "demo",
+          "participantCode": "ENSAYO-F3",
+          "condition": "screen-only",
+          "seed": 0,
+          "simSpeed": 1,
+          "createdAt": "2026-12-14T16:52:56.583Z",
+          "timeModel": "t_elapsed = simulation clock (ms; fixed 50 ms steps at simSpeed x real time; catches up after background throttling); t_real = real monotonic ms since session start; t_wall = ISO wall clock (informative)",
+          "build": {
+            "commit": "79766630b437dded764d1add1495de146f78c172",
+            "builtAtUtc": "2026-12-13T14:37:40.598Z",
+            "treeClean": true,
+            "dirtyPaths": 0
+          },
+          "config": {
+            "scenarioId": "t4-p2-checkin-mission-ab",
+            "scenarioHash": "577ef152a2f08973d05a65dd267428d1ae6788800d1dcb3c74ead447164826f1",
+            "floorplanId": "t4-p2-checkin",
+            "floorplanHash": "1c6707e1dba851d7ce690c01951356f78517b5d5d8f4dc7c6a8543eeefe525fa",
+            "checkinId": null,
+            "checkinHash": null,
+            "paramsHash": "cd1a715baca6fd4fa810936360a4ae1cc516ab3931a861f538aa2de70a5f8630",
+            "wizardScriptId": null,
+            "wizardScriptHash": null,
+            "effectiveHash": "39c75dc5cfb475924867c75c32ea3204fd74ebd52fe8f6eca50735f35a6c47bb"
+          },
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off",
+            "control": "scripted",
+            "channel": "screen"
+          },
+          "input": {
+            "singleKeyShortcuts": "on"
+          },
+          "automatedTest": true
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "closed",
+            "taskId": "T-A",
+            "targetCounterId": "CK-A",
+            "acceptedAt": 350,
+            "closedAt": 44250,
+            "acceptedAtReal": 709,
+            "closedAtReal": 44579,
+            "outcome": "success_independent",
+            "selectedCounterId": "CK-A",
+            "guideRequestedFor": "CK-A",
+            "guideRequestedAt": 950,
+            "helps": 0,
+            "errors": 0
+          }
+        ],
+        "events": 22,
+        "file": "airport-hri-lab_ENSAYO-F3_S-866a73d4.json"
+      }
+    },
+    {
+      "id": "replay: the 8 live moments are rebuilt (screen, view, title, robot state, the whole attempt object; poses ≤ 0.3 m)",
+      "ok": true,
+      "detail": [
+        {
+          "moment": "bienvenida",
+          "t": 400,
+          "screen": [
+            "welcome",
+            "welcome"
+          ],
+          "view": [
+            "welcome",
+            "welcome"
+          ],
+          "title": [
+            "Hola. Puedo acompañarte a tu mostrador.",
+            "Hola. Puedo acompañarte a tu mostrador."
+          ],
+          "robot": [
+            "idle",
+            "idle"
+          ],
+          "attempt": [
+            {
+              "attempt": 1,
+              "status": "open",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": null,
+              "acceptedAtReal": 709,
+              "closedAtReal": null,
+              "outcome": null,
+              "selectedCounterId": null,
+              "guideRequestedFor": null,
+              "guideRequestedAt": null,
+              "helps": 0,
+              "errors": 0
+            },
+            {
+              "attempt": 1,
+              "status": "open",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": null,
+              "acceptedAtReal": 709,
+              "closedAtReal": null,
+              "outcome": null,
+              "selectedCounterId": null,
+              "guideRequestedFor": null,
+              "guideRequestedAt": null,
+              "helps": 0,
+              "errors": 0
+            }
+          ],
+          "robotDeltaM": 0,
+          "passengerDeltaM": 0,
+          "same": true
+        },
+        {
+          "moment": "elegir",
+          "t": 600,
+          "screen": [
+            "choose",
+            "choose"
+          ],
+          "view": [
+            "choose",
+            "choose"
+          ],
+          "title": [
+            "¿A qué mostrador vas?",
+            "¿A qué mostrador vas?"
+          ],
+          "robot": [
+            "interact",
+            "interact"
+          ],
+          "attempt": [
+            {
+              "attempt": 1,
+              "status": "open",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": null,
+              "acceptedAtReal": 709,
+              "closedAtReal": null,
+              "outcome": null,
+              "selectedCounterId": null,
+              "guideRequestedFor": null,
+              "guideRequestedAt": null,
+              "helps": 0,
+              "errors": 0
+            },
+            {
+              "attempt": 1,
+              "status": "open",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": null,
+              "acceptedAtReal": 709,
+              "closedAtReal": null,
+              "outcome": null,
+              "selectedCounterId": null,
+              "guideRequestedFor": null,
+              "guideRequestedAt": null,
+              "helps": 0,
+              "errors": 0
+            }
+          ],
+          "robotDeltaM": 0,
+          "passengerDeltaM": 0,
+          "same": true
+        },
+        {
+          "moment": "confirmar",
+          "t": 800,
+          "screen": [
+            "confirm",
+            "confirm"
+          ],
+          "view": [
+            "confirm",
+            "confirm"
+          ],
+          "title": [
+            "¿Te acompaño a este mostrador?",
+            "¿Te acompaño a este mostrador?"
+          ],
+          "robot": [
+            "interact",
+            "interact"
+          ],
+          "attempt": [
+            {
+              "attempt": 1,
+              "status": "open",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": null,
+              "acceptedAtReal": 709,
+              "closedAtReal": null,
+              "outcome": null,
+              "selectedCounterId": "CK-A",
+              "guideRequestedFor": null,
+              "guideRequestedAt": null,
+              "helps": 0,
+              "errors": 0
+            },
+            {
+              "attempt": 1,
+              "status": "open",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": null,
+              "acceptedAtReal": 709,
+              "closedAtReal": null,
+              "outcome": null,
+              "selectedCounterId": "CK-A",
+              "guideRequestedFor": null,
+              "guideRequestedAt": null,
+              "helps": 0,
+              "errors": 0
+            }
+          ],
+          "robotDeltaM": 0,
+          "passengerDeltaM": 0,
+          "same": true
+        },
+        {
+          "moment": "guiando",
+          "t": 1800,
+          "screen": [
+            "guiding",
+            "guiding"
+          ],
+          "view": [
+            "guiding",
+            "guiding"
+          ],
+          "title": [
+            "Sígueme.",
+            "Sígueme."
+          ],
+          "robot": [
+            "guide",
+            "guide"
+          ],
+          "attempt": [
+            {
+              "attempt": 1,
+              "status": "open",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": null,
+              "acceptedAtReal": 709,
+              "closedAtReal": null,
+              "outcome": null,
+              "selectedCounterId": "CK-A",
+              "guideRequestedFor": "CK-A",
+              "guideRequestedAt": 950,
+              "helps": 0,
+              "errors": 0
+            },
+            {
+              "attempt": 1,
+              "status": "open",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": null,
+              "acceptedAtReal": 709,
+              "closedAtReal": null,
+              "outcome": null,
+              "selectedCounterId": "CK-A",
+              "guideRequestedFor": "CK-A",
+              "guideRequestedAt": 950,
+              "helps": 0,
+              "errors": 0
+            }
+          ],
+          "robotDeltaM": 0,
+          "passengerDeltaM": 0,
+          "same": true
+        },
+        {
+          "moment": "pausa",
+          "t": 2050,
+          "screen": [
+            "paused",
+            "paused"
+          ],
+          "view": [
+            "paused",
+            "paused"
+          ],
+          "title": [
+            "Me he detenido.",
+            "Me he detenido."
+          ],
+          "robot": [
+            "paused",
+            "paused"
+          ],
+          "attempt": [
+            {
+              "attempt": 1,
+              "status": "open",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": null,
+              "acceptedAtReal": 709,
+              "closedAtReal": null,
+              "outcome": null,
+              "selectedCounterId": "CK-A",
+              "guideRequestedFor": "CK-A",
+              "guideRequestedAt": 950,
+              "helps": 0,
+              "errors": 0
+            },
+            {
+              "attempt": 1,
+              "status": "open",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": null,
+              "acceptedAtReal": 709,
+              "closedAtReal": null,
+              "outcome": null,
+              "selectedCounterId": "CK-A",
+              "guideRequestedFor": "CK-A",
+              "guideRequestedAt": 950,
+              "helps": 0,
+              "errors": 0
+            }
+          ],
+          "robotDeltaM": 0,
+          "passengerDeltaM": 0,
+          "same": true
+        },
+        {
+          "moment": "robot en destino",
+          "t": 39950,
+          "screen": [
+            "arrived",
+            "arrived"
+          ],
+          "view": [
+            "arrived",
+            "arrived"
+          ],
+          "title": [
+            "Mostrador A · Te espero aquí",
+            "Mostrador A · Te espero aquí"
+          ],
+          "robot": [
+            "arrived",
+            "arrived"
+          ],
+          "attempt": [
+            {
+              "attempt": 1,
+              "status": "open",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": null,
+              "acceptedAtReal": 709,
+              "closedAtReal": null,
+              "outcome": null,
+              "selectedCounterId": "CK-A",
+              "guideRequestedFor": "CK-A",
+              "guideRequestedAt": 950,
+              "helps": 0,
+              "errors": 0
+            },
+            {
+              "attempt": 1,
+              "status": "open",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": null,
+              "acceptedAtReal": 709,
+              "closedAtReal": null,
+              "outcome": null,
+              "selectedCounterId": "CK-A",
+              "guideRequestedFor": "CK-A",
+              "guideRequestedAt": 950,
+              "helps": 0,
+              "errors": 0
+            }
+          ],
+          "robotDeltaM": 0,
+          "passengerDeltaM": 0,
+          "same": true
+        },
+        {
+          "moment": "en la zona",
+          "t": 41250,
+          "screen": [
+            "arrived",
+            "arrived"
+          ],
+          "view": [
+            "arrived",
+            "arrived"
+          ],
+          "title": [
+            "Mostrador A · Te espero aquí",
+            "Mostrador A · Te espero aquí"
+          ],
+          "robot": [
+            "arrived",
+            "arrived"
+          ],
+          "attempt": [
+            {
+              "attempt": 1,
+              "status": "open",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": null,
+              "acceptedAtReal": 709,
+              "closedAtReal": null,
+              "outcome": null,
+              "selectedCounterId": "CK-A",
+              "guideRequestedFor": "CK-A",
+              "guideRequestedAt": 950,
+              "helps": 0,
+              "errors": 0
+            },
+            {
+              "attempt": 1,
+              "status": "open",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": null,
+              "acceptedAtReal": 709,
+              "closedAtReal": null,
+              "outcome": null,
+              "selectedCounterId": "CK-A",
+              "guideRequestedFor": "CK-A",
+              "guideRequestedAt": 950,
+              "helps": 0,
+              "errors": 0
+            }
+          ],
+          "robotDeltaM": 0,
+          "passengerDeltaM": 0.053,
+          "same": true
+        },
+        {
+          "moment": "éxito",
+          "t": 44300,
+          "screen": [
+            "arrived",
+            "arrived"
+          ],
+          "view": [
+            "success",
+            "success"
+          ],
+          "title": [
+            "Has llegado ✓",
+            "Has llegado ✓"
+          ],
+          "robot": [
+            "arrived",
+            "arrived"
+          ],
+          "attempt": [
+            {
+              "attempt": 1,
+              "status": "closed",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": 44250,
+              "acceptedAtReal": 709,
+              "closedAtReal": 44579,
+              "outcome": "success_independent",
+              "selectedCounterId": "CK-A",
+              "guideRequestedFor": "CK-A",
+              "guideRequestedAt": 950,
+              "helps": 0,
+              "errors": 0
+            },
+            {
+              "attempt": 1,
+              "status": "closed",
+              "taskId": "T-A",
+              "targetCounterId": "CK-A",
+              "acceptedAt": 350,
+              "closedAt": 44250,
+              "acceptedAtReal": 709,
+              "closedAtReal": 44579,
+              "outcome": "success_independent",
+              "selectedCounterId": "CK-A",
+              "guideRequestedFor": "CK-A",
+              "guideRequestedAt": 950,
+              "helps": 0,
+              "errors": 0
+            }
+          ],
+          "robotDeltaM": 0,
+          "passengerDeltaM": 0,
+          "same": true
+        }
+      ]
+    },
+    {
+      "id": "replay: play advances at ×1 (never ahead of the real clock), pause holds, «next mark» jumps forward",
+      "ok": true,
+      "detail": {
+        "tPlay": 2067,
+        "realMs": 2122,
+        "tPaused": 2067,
+        "tNext": 2250
+      }
+    },
+    {
+      "id": "replay view: its own controls (play, next and previous event, time) are present",
+      "ok": true,
+      "detail": {
+        "replayControls": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "operator view: heading «Operador · C09 Mago de Oz»; it reports that the connected session is not in C09 mode",
+      "ok": true,
+      "detail": {
+        "opHeading": "Operador · C09 Mago de Oz",
+        "opNotWizard": 1
+      }
+    },
+    {
+      "id": "inspection view: the catalogue index with its 32 state links",
+      "ok": true,
+      "detail": {
+        "insIndex": 1,
+        "insLinks": 32
+      }
+    },
+    {
+      "id": "check-in scenario: its own destinations (flights ZM 2041, ZM 2043, ZK 1187) and none of A/B; the A/B session has CK-A and CK-B and no flight",
+      "ok": true,
+      "detail": {
+        "checkin": [
+          "ZM2041",
+          "ZM2043",
+          "ZK1187",
+          "DESK-785"
+        ],
+        "ab": [
+          "CK-A",
+          "CK-B"
+        ]
+      }
+    },
+    {
+      "id": "guide URLs: 14 URLs opened, each with the effect read from the application (conditions, scenario, view)",
+      "ok": true,
+      "detail": [
+        {
+          "path": "/",
+          "status": 200,
+          "search": "",
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off",
+            "control": "scripted",
+            "channel": "screen"
+          },
+          "destinations": [
+            "CK-A",
+            "CK-B"
+          ],
+          "views": {
+            "conn": 0,
+            "replayFile": 0,
+            "inspectIndex": 0,
+            "inspectBar": 0,
+            "operatorHeading": "Llega al Mostrador A con ayuda del robot.",
+            "wizardError": ""
+          },
+          "inspectState": null,
+          "ok": true
+        },
+        {
+          "path": "/?following=adaptive",
+          "status": 200,
+          "search": "?following=adaptive",
+          "conditions": {
+            "following": "adaptive",
+            "collisions": "off",
+            "control": "scripted",
+            "channel": "screen"
+          },
+          "destinations": [
+            "CK-A",
+            "CK-B"
+          ],
+          "views": {
+            "conn": 0,
+            "replayFile": 0,
+            "inspectIndex": 0,
+            "inspectBar": 0,
+            "operatorHeading": "Llega al Mostrador A con ayuda del robot.",
+            "wizardError": ""
+          },
+          "inspectState": null,
+          "ok": true
+        },
+        {
+          "path": "/?collisions=on",
+          "status": 200,
+          "search": "?collisions=on",
+          "conditions": {
+            "following": "fixed",
+            "collisions": "on",
+            "control": "scripted",
+            "channel": "screen"
+          },
+          "destinations": [
+            "CK-A",
+            "CK-B"
+          ],
+          "views": {
+            "conn": 0,
+            "replayFile": 0,
+            "inspectIndex": 0,
+            "inspectBar": 0,
+            "operatorHeading": "Llega al Mostrador A con ayuda del robot.",
+            "wizardError": ""
+          },
+          "inspectState": null,
+          "ok": true
+        },
+        {
+          "path": "/?following=adaptive&collisions=on",
+          "status": 200,
+          "search": "?following=adaptive&collisions=on",
+          "conditions": {
+            "following": "adaptive",
+            "collisions": "on",
+            "control": "scripted",
+            "channel": "screen"
+          },
+          "destinations": [
+            "CK-A",
+            "CK-B"
+          ],
+          "views": {
+            "conn": 0,
+            "replayFile": 0,
+            "inspectIndex": 0,
+            "inspectBar": 0,
+            "operatorHeading": "Llega al Mostrador A con ayuda del robot.",
+            "wizardError": ""
+          },
+          "inspectState": null,
+          "ok": true
+        },
+        {
+          "path": "/?scenario=facturacion",
+          "status": 200,
+          "search": "?scenario=facturacion",
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off",
+            "control": "scripted",
+            "channel": "screen"
+          },
+          "destinations": [
+            "ZM2041",
+            "ZM2043",
+            "ZK1187",
+            "DESK-785"
+          ],
+          "views": {
+            "conn": 0,
+            "replayFile": 0,
+            "inspectIndex": 0,
+            "inspectBar": 0,
+            "operatorHeading": "Factura tu vuelo ZM 2041 a Londres: consulta el panel, localiza tus mostradores y llega a la entrada de su cola.",
+            "wizardError": ""
+          },
+          "inspectState": null,
+          "ok": true
+        },
+        {
+          "path": "/?scenario=facturacion&following=adaptive&collisions=on",
+          "status": 200,
+          "search": "?scenario=facturacion&following=adaptive&collisions=on",
+          "conditions": {
+            "following": "adaptive",
+            "collisions": "on",
+            "control": "scripted",
+            "channel": "screen"
+          },
+          "destinations": [
+            "ZM2041",
+            "ZM2043",
+            "ZK1187",
+            "DESK-785"
+          ],
+          "views": {
+            "conn": 0,
+            "replayFile": 0,
+            "inspectIndex": 0,
+            "inspectBar": 0,
+            "operatorHeading": "Factura tu vuelo ZM 2041 a Londres: consulta el panel, localiza tus mostradores y llega a la entrada de su cola.",
+            "wizardError": ""
+          },
+          "inspectState": null,
+          "ok": true
+        },
+        {
+          "path": "/?mode=wizard",
+          "status": 200,
+          "search": "?mode=wizard",
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off",
+            "control": "wizard",
+            "channel": "oral_request_written_response"
+          },
+          "destinations": [
+            "CK-A",
+            "CK-B"
+          ],
+          "views": {
+            "conn": 0,
+            "replayFile": 0,
+            "inspectIndex": 0,
+            "inspectBar": 0,
+            "operatorHeading": "Tienes que facturar. Pídele al robot de viva voz que te ayude a llegar a tu mostrador.",
+            "wizardError": ""
+          },
+          "inspectState": null,
+          "ok": true
+        },
+        {
+          "path": "/?mode=wizard&following=adaptive",
+          "status": 200,
+          "search": "?mode=wizard&following=adaptive",
+          "conditions": null,
+          "destinations": null,
+          "views": {
+            "conn": 0,
+            "replayFile": 0,
+            "inspectIndex": 0,
+            "inspectBar": 0,
+            "operatorHeading": "Configuración no válida para el modo C09",
+            "wizardError": "Configuración no válida para el modo C09El modo C09 (Mago de Oz) solo funciona con la misión A/B, la tarea T-A, guiado fijo y colisiones desactivadas: el guiado debe ser fijo. No se ha iniciado ninguna sesión."
+          },
+          "inspectState": null,
+          "ok": true
+        },
+        {
+          "path": "/?view=researcher",
+          "status": 200,
+          "search": "?view=researcher",
+          "conditions": null,
+          "destinations": null,
+          "views": {
+            "conn": 1,
+            "replayFile": 0,
+            "inspectIndex": 0,
+            "inspectBar": 0,
+            "operatorHeading": "",
+            "wizardError": ""
+          },
+          "inspectState": null,
+          "ok": true
+        },
+        {
+          "path": "/?view=operator",
+          "status": 200,
+          "search": "?view=operator",
+          "conditions": null,
+          "destinations": null,
+          "views": {
+            "conn": 0,
+            "replayFile": 0,
+            "inspectIndex": 0,
+            "inspectBar": 0,
+            "operatorHeading": "Operador · C09 Mago de Oz",
+            "wizardError": ""
+          },
+          "inspectState": null,
+          "ok": true
+        },
+        {
+          "path": "/?view=replay",
+          "status": 200,
+          "search": "?view=replay",
+          "conditions": null,
+          "destinations": null,
+          "views": {
+            "conn": 0,
+            "replayFile": 1,
+            "inspectIndex": 0,
+            "inspectBar": 0,
+            "operatorHeading": "",
+            "wizardError": ""
+          },
+          "inspectState": null,
+          "ok": true
+        },
+        {
+          "path": "/?view=inspect",
+          "status": 200,
+          "search": "?view=inspect",
+          "conditions": null,
+          "destinations": null,
+          "views": {
+            "conn": 0,
+            "replayFile": 0,
+            "inspectIndex": 1,
+            "inspectBar": 0,
+            "operatorHeading": "Modo de inspección · catálogo de estados",
+            "wizardError": ""
+          },
+          "inspectState": null,
+          "ok": true
+        },
+        {
+          "path": "/?view=inspect&state=ST-07",
+          "status": 200,
+          "search": "?view=inspect&state=ST-07",
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off",
+            "control": "scripted",
+            "channel": "screen"
+          },
+          "destinations": [
+            "CK-A",
+            "CK-B"
+          ],
+          "views": {
+            "conn": 0,
+            "replayFile": 0,
+            "inspectIndex": 0,
+            "inspectBar": 1,
+            "operatorHeading": "",
+            "wizardError": ""
+          },
+          "inspectState": "ST-07",
+          "ok": true
+        },
+        {
+          "path": "/&following=adaptive",
+          "status": 200,
+          "search": "",
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off",
+            "control": "scripted",
+            "channel": "screen"
+          },
+          "destinations": [
+            "CK-A",
+            "CK-B"
+          ],
+          "views": {
+            "conn": 0,
+            "replayFile": 0,
+            "inspectIndex": 0,
+            "inspectBar": 0,
+            "operatorHeading": "Llega al Mostrador A con ayuda del robot.",
+            "wizardError": ""
+          },
+          "inspectState": null,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "adaptive following by behavior: with ?following=adaptive the robot stops in waiting_passenger («Te espero aquí» screen) when the passenger stays behind; with fixed guiding it goes on beyond 6 m without waiting",
+      "ok": true,
+      "detail": {
+        "adaptive": {
+          "query": "?following=adaptive",
+          "conditions": {
+            "following": "adaptive",
+            "collisions": "off",
+            "control": "scripted",
+            "channel": "screen"
+          },
+          "statesSeen": [
+            "guide",
+            "waiting_passenger"
+          ],
+          "waited": true,
+          "kioskScreen": "follow_wait",
+          "maxDistanceM": 7.97,
+          "observedMs": 7917
+        },
+        "fixed": {
+          "query": "",
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off",
+            "control": "scripted",
+            "channel": "screen"
+          },
+          "statesSeen": [
+            "guide"
+          ],
+          "waited": false,
+          "kioskScreen": null,
+          "maxDistanceM": 20.32,
+          "observedMs": 20181
+        }
+      }
+    }
+  ],
+  "passed": true
+}

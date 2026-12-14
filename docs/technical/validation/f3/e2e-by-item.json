@@ -1,5 +1,5 @@
 {
-  "note": "F.3.2: end-to-end results of a real run of the frozen suite (Playwright JSON report of the clean clone of 7976663), grouped by the items requested for F.3. status «expected» = the test passed as written.",
+  "note": "F.3.2, classification corrected in F.3.1: end-to-end results of a real run of the frozen suite (Playwright JSON report of the clean clone of 7976663), each test assigned EXPLICITLY to the requested items it checks (tools/docs/validation/f3-e2e-map.ts, ASSIGN, with the reason of each). status «expected» = the test passed as written.",
   "report": "11-e2e-third-report.json",
   "playwright": "1.65.2",
   "webServer": "npx vite build && npx vite preview --port 5179 --strictPort",
@@ -15,78 +15,292 @@
   "passed": 122,
   "flaky": [],
   "failed": [],
+  "assignmentProblems": [],
+  "outsideTheItems": [
+    "concepts.spec.ts:3 · robot proposals view (?view=robot-concepts), not one of the requested items",
+    "robot-b.spec.ts:72 · pure helper (turn criterion of the capture), no interface"
+  ],
   "items": [
     {
       "item": "Production server (every test: build + vite preview)",
       "tests": 122,
       "passed": 122,
-      "notPassed": []
+      "specs": []
     },
     {
       "item": "Interface · passenger",
-      "tests": 47,
-      "passed": 47,
-      "notPassed": []
+      "tests": 73,
+      "passed": 73,
+      "specs": [
+        "checkin.spec.ts:49",
+        "checkin.spec.ts:70",
+        "checkin.spec.ts:94",
+        "checkin.spec.ts:106",
+        "checkin.spec.ts:122",
+        "checkin.spec.ts:147",
+        "checkin.spec.ts:170",
+        "checkin.spec.ts:189",
+        "checkin.spec.ts:211",
+        "checkin.spec.ts:211",
+        "checkin.spec.ts:211",
+        "checkin.spec.ts:234",
+        "concepts.spec.ts:16",
+        "following.spec.ts:40",
+        "following.spec.ts:92",
+        "following.spec.ts:107",
+        "following.spec.ts:123",
+        "keyboard.spec.ts:27",
+        "keyboard.spec.ts:79",
+        "keyboard.spec.ts:105",
+        "keyboard.spec.ts:165",
+        "keyboard.spec.ts:165",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:42",
+        "mission.spec.ts:52",
+        "mission.spec.ts:72",
+        "mission.spec.ts:143",
+        "mission.spec.ts:205",
+        "mission.spec.ts:236",
+        "mission.spec.ts:273",
+        "mission.spec.ts:284",
+        "offline.spec.ts:19",
+        "offline.spec.ts:19",
+        "reflow.spec.ts:13",
+        "reflow.spec.ts:13",
+        "reflow.spec.ts:36",
+        "replay.spec.ts:21",
+        "researcher-m7.spec.ts:65",
+        "robot-b.spec.ts:48",
+        "robot-b.spec.ts:86",
+        "robot-b.spec.ts:142",
+        "robot-b.spec.ts:155",
+        "robot-b.spec.ts:196",
+        "robot-b.spec.ts:230",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "screenreader.spec.ts:20",
+        "shortcuts.spec.ts:12",
+        "shortcuts.spec.ts:47",
+        "wizard.spec.ts:44",
+        "wizard.spec.ts:127",
+        "wizard.spec.ts:161",
+        "wizard.spec.ts:170",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:221"
+      ]
     },
     {
       "item": "Interface · researcher",
-      "tests": 13,
-      "passed": 13,
-      "notPassed": []
+      "tests": 15,
+      "passed": 15,
+      "specs": [
+        "checkin.spec.ts:170",
+        "checkin.spec.ts:189",
+        "concepts.spec.ts:16",
+        "following.spec.ts:40",
+        "mission.spec.ts:72",
+        "mission.spec.ts:143",
+        "mission.spec.ts:180",
+        "mission.spec.ts:252",
+        "reflow.spec.ts:49",
+        "reflow.spec.ts:49",
+        "replay.spec.ts:21",
+        "researcher-m7.spec.ts:12",
+        "researcher-m7.spec.ts:33",
+        "robot-b.spec.ts:155",
+        "shortcuts.spec.ts:47"
+      ]
     },
     {
       "item": "Interface · operator (C09)",
-      "tests": 4,
-      "passed": 4,
-      "notPassed": []
+      "tests": 9,
+      "passed": 9,
+      "specs": [
+        "wizard.spec.ts:44",
+        "wizard.spec.ts:116",
+        "wizard.spec.ts:127",
+        "wizard.spec.ts:136",
+        "wizard.spec.ts:144",
+        "wizard.spec.ts:170",
+        "wizard.spec.ts:190",
+        "wizard.spec.ts:221",
+        "wizard.spec.ts:230"
+      ]
     },
     {
       "item": "Interface · replay (C10)",
       "tests": 2,
       "passed": 2,
-      "notPassed": []
+      "specs": [
+        "replay.spec.ts:21",
+        "replay.spec.ts:90"
+      ]
     },
     {
       "item": "Interface · inspection (C01)",
-      "tests": 35,
-      "passed": 35,
-      "notPassed": []
+      "tests": 41,
+      "passed": 41,
+      "specs": [
+        "inspect.spec.ts:18",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:52",
+        "inspect.spec.ts:64",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12"
+      ]
     },
     {
       "item": "Navigation · A/B scenario",
-      "tests": 10,
-      "passed": 10,
-      "notPassed": []
+      "tests": 16,
+      "passed": 16,
+      "specs": [
+        "following.spec.ts:40",
+        "following.spec.ts:92",
+        "following.spec.ts:107",
+        "keyboard.spec.ts:27",
+        "keyboard.spec.ts:79",
+        "mission.spec.ts:52",
+        "mission.spec.ts:72",
+        "mission.spec.ts:252",
+        "offline.spec.ts:19",
+        "replay.spec.ts:21",
+        "robot-b.spec.ts:86",
+        "robot-b.spec.ts:142",
+        "robot-b.spec.ts:155",
+        "robot-b.spec.ts:196",
+        "robot-b.spec.ts:230",
+        "screenreader.spec.ts:20"
+      ]
     },
     {
       "item": "Navigation · check-in scenario",
-      "tests": 14,
-      "passed": 14,
-      "notPassed": []
+      "tests": 10,
+      "passed": 10,
+      "specs": [
+        "checkin.spec.ts:49",
+        "checkin.spec.ts:70",
+        "checkin.spec.ts:94",
+        "checkin.spec.ts:106",
+        "checkin.spec.ts:122",
+        "checkin.spec.ts:147",
+        "checkin.spec.ts:189",
+        "following.spec.ts:123",
+        "keyboard.spec.ts:105",
+        "offline.spec.ts:19"
+      ]
     },
     {
       "item": "Adaptive following of the passenger",
-      "tests": 4,
-      "passed": 4,
-      "notPassed": []
+      "tests": 5,
+      "passed": 5,
+      "specs": [
+        "following.spec.ts:40",
+        "following.spec.ts:123",
+        "keyboard.spec.ts:79",
+        "keyboard.spec.ts:105",
+        "screenreader.spec.ts:20"
+      ]
     },
     {
       "item": "Export of JSON sessions",
-      "tests": 8,
-      "passed": 8,
-      "notPassed": []
+      "tests": 11,
+      "passed": 11,
+      "specs": [
+        "following.spec.ts:123",
+        "keyboard.spec.ts:105",
+        "mission.spec.ts:72",
+        "mission.spec.ts:180",
+        "mission.spec.ts:205",
+        "offline.spec.ts:19",
+        "offline.spec.ts:19",
+        "reflow.spec.ts:49",
+        "reflow.spec.ts:49",
+        "replay.spec.ts:21",
+        "wizard.spec.ts:44"
+      ]
     },
     {
       "item": "Wizard of Oz (C09)",
       "tests": 14,
       "passed": 14,
-      "notPassed": []
+      "specs": [
+        "replay.spec.ts:90",
+        "wizard.spec.ts:44",
+        "wizard.spec.ts:116",
+        "wizard.spec.ts:127",
+        "wizard.spec.ts:136",
+        "wizard.spec.ts:144",
+        "wizard.spec.ts:161",
+        "wizard.spec.ts:170",
+        "wizard.spec.ts:190",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:230"
+      ]
     },
     {
       "item": "Replay of sessions (C10)",
       "tests": 2,
       "passed": 2,
-      "notPassed": []
+      "specs": [
+        "replay.spec.ts:21",
+        "replay.spec.ts:90"
+      ]
     }
   ],
   "tests": [
@@ -96,7 +310,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 8.3,
-      "retries": 0
+      "items": [
+        "pas",
+        "ck"
+      ],
+      "why": "boarding pass and board at the entrance of the check-in scenario"
     },
     {
       "spec": "checkin.spec.ts:70",
@@ -104,7 +322,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 10.7,
-      "retries": 0
+      "items": [
+        "pas",
+        "ck"
+      ],
+      "why": "robot confirms the flight and guides to the queue of block A"
     },
     {
       "spec": "checkin.spec.ts:94",
@@ -112,7 +334,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 9.2,
-      "retries": 0
+      "items": [
+        "pas",
+        "ck"
+      ],
+      "why": "guidance to the queue of block B"
     },
     {
       "spec": "checkin.spec.ts:106",
@@ -120,7 +346,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.4,
-      "retries": 0
+      "items": [
+        "pas",
+        "ck"
+      ],
+      "why": "a desk task guides to that desk"
     },
     {
       "spec": "checkin.spec.ts:122",
@@ -128,7 +358,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 4.1,
-      "retries": 0
+      "items": [
+        "pas",
+        "ck"
+      ],
+      "why": "wrong flight counted as an error, then guided"
     },
     {
       "spec": "checkin.spec.ts:147",
@@ -136,7 +370,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 53.4,
-      "retries": 0
+      "items": [
+        "pas",
+        "ck"
+      ],
+      "why": "the passenger follows to block A and succeeds"
     },
     {
       "spec": "checkin.spec.ts:170",
@@ -144,7 +382,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 20.3,
-      "retries": 0
+      "items": [
+        "pas",
+        "res"
+      ],
+      "why": "A/B: no check-in furniture in either view (scene content, no navigation)"
     },
     {
       "spec": "checkin.spec.ts:189",
@@ -152,7 +394,12 @@
       "status": "expected",
       "result": "passed",
       "seconds": 17.1,
-      "retries": 0
+      "items": [
+        "pas",
+        "res",
+        "ck"
+      ],
+      "why": "desk task: furniture in both views, minimap zone of desk 785"
     },
     {
       "spec": "checkin.spec.ts:211",
@@ -160,7 +407,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.2,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the enlarged check-in panel"
     },
     {
       "spec": "checkin.spec.ts:211",
@@ -168,7 +418,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.7,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the enlarged check-in panel"
     },
     {
       "spec": "checkin.spec.ts:211",
@@ -176,7 +429,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.1,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the enlarged check-in panel"
     },
     {
       "spec": "checkin.spec.ts:234",
@@ -184,7 +440,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.3,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "bounds of the 3D board"
     },
     {
       "spec": "concepts.spec.ts:3",
@@ -192,7 +451,8 @@
       "status": "expected",
       "result": "passed",
       "seconds": 5.7,
-      "retries": 0
+      "items": [],
+      "why": "robot proposals view (?view=robot-concepts), not one of the requested items"
     },
     {
       "spec": "concepts.spec.ts:16",
@@ -200,7 +460,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 6.7,
-      "retries": 0
+      "items": [
+        "pas",
+        "res"
+      ],
+      "why": "robot B in the passenger and researcher views"
     },
     {
       "spec": "following.spec.ts:40",
@@ -208,7 +472,13 @@
       "status": "expected",
       "result": "passed",
       "seconds": 36,
-      "retries": 0
+      "items": [
+        "pas",
+        "res",
+        "ab",
+        "fol"
+      ],
+      "why": "adaptive following: wait, recovery, «Reanudar», shown to the researcher"
     },
     {
       "spec": "following.spec.ts:92",
@@ -216,7 +486,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 7.1,
-      "retries": 0
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "collisions on (fixed guiding): not adaptive following"
     },
     {
       "spec": "following.spec.ts:107",
@@ -224,7 +498,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 7.6,
-      "retries": 0
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "fixed guiding is the default, no wait: the control of adaptive following, not the feature"
     },
     {
       "spec": "following.spec.ts:123",
@@ -232,7 +510,13 @@
       "status": "expected",
       "result": "passed",
       "seconds": 64,
-      "retries": 0
+      "items": [
+        "pas",
+        "ck",
+        "fol",
+        "exp"
+      ],
+      "why": "check-in with adaptive following and collisions; conditions in the downloaded JSON"
     },
     {
       "spec": "inspect.spec.ts:18",
@@ -240,7 +524,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 1.6,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -248,7 +535,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.9,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -256,7 +546,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -264,7 +557,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -272,7 +568,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.1,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -280,7 +579,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -288,7 +590,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.2,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -296,7 +601,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -304,7 +612,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.5,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -312,7 +623,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -320,7 +634,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -328,7 +645,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -336,7 +656,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.9,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -344,7 +667,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.9,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -352,7 +678,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -360,7 +689,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.1,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -368,7 +700,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.1,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -376,7 +711,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.1,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -384,7 +722,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.5,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -392,7 +733,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.2,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -400,7 +744,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -408,7 +755,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -416,7 +766,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.4,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -424,7 +777,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 0.8,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -432,7 +788,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -440,7 +799,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -448,7 +810,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -456,7 +821,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.2,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -464,7 +832,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.2,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -472,7 +843,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -480,7 +854,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -488,7 +865,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:32",
@@ -496,7 +876,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:52",
@@ -504,7 +887,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 9,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "inspect.spec.ts:64",
@@ -512,7 +898,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 8.4,
-      "retries": 0
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
     },
     {
       "spec": "keyboard.spec.ts:27",
@@ -520,7 +909,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 48.9,
-      "retries": 0
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "the whole A/B task by keyboard, fixed guiding"
     },
     {
       "spec": "keyboard.spec.ts:79",
@@ -528,7 +921,12 @@
       "status": "expected",
       "result": "passed",
       "seconds": 57,
-      "retries": 0
+      "items": [
+        "pas",
+        "ab",
+        "fol"
+      ],
+      "why": "A/B, adaptive following: wait and recovery by keyboard"
     },
     {
       "spec": "keyboard.spec.ts:105",
@@ -536,7 +934,13 @@
       "status": "expected",
       "result": "passed",
       "seconds": 77.5,
-      "retries": 0
+      "items": [
+        "pas",
+        "ck",
+        "fol",
+        "exp"
+      ],
+      "why": "check-in, adaptive following and collisions by keyboard; JSON exported"
     },
     {
       "spec": "keyboard.spec.ts:165",
@@ -544,7 +948,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.7,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "focus trap of the task card"
     },
     {
       "spec": "keyboard.spec.ts:165",
@@ -552,7 +959,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.2,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "focus trap of the task card"
     },
     {
       "spec": "layout.spec.ts:27",
@@ -560,7 +970,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
     },
     {
       "spec": "layout.spec.ts:27",
@@ -568,7 +981,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.5,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
     },
     {
       "spec": "layout.spec.ts:27",
@@ -576,7 +992,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.2,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
     },
     {
       "spec": "layout.spec.ts:27",
@@ -584,7 +1003,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.7,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
     },
     {
       "spec": "layout.spec.ts:27",
@@ -592,7 +1014,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.9,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
     },
     {
       "spec": "layout.spec.ts:27",
@@ -600,7 +1025,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.9,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
     },
     {
       "spec": "layout.spec.ts:27",
@@ -608,7 +1036,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.7,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
     },
     {
       "spec": "layout.spec.ts:27",
@@ -616,7 +1047,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.3,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
     },
     {
       "spec": "layout.spec.ts:27",
@@ -624,7 +1058,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.4,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
     },
     {
       "spec": "layout.spec.ts:27",
@@ -632,7 +1069,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.5,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
     },
     {
       "spec": "layout.spec.ts:27",
@@ -640,7 +1080,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.4,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
     },
     {
       "spec": "layout.spec.ts:27",
@@ -648,7 +1091,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.5,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
     },
     {
       "spec": "layout.spec.ts:42",
@@ -656,7 +1102,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.4,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "layout with the shortcuts off"
     },
     {
       "spec": "mission.spec.ts:52",
@@ -664,7 +1113,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 8.3,
-      "retries": 0
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "the robot arrives alone, the attempt stays open"
     },
     {
       "spec": "mission.spec.ts:72",
@@ -672,7 +1125,13 @@
       "status": "expected",
       "result": "passed",
       "seconds": 69.5,
-      "retries": 0
+      "items": [
+        "pas",
+        "res",
+        "ab",
+        "exp"
+      ],
+      "why": "full A/B route at ×1; JSON and CSV downloaded from the researcher view"
     },
     {
       "spec": "mission.spec.ts:143",
@@ -680,7 +1139,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 17.2,
-      "retries": 0
+      "items": [
+        "pas",
+        "res"
+      ],
+      "why": "one passenger session per researcher, rebinding"
     },
     {
       "spec": "mission.spec.ts:180",
@@ -688,7 +1151,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 15.5,
-      "retries": 0
+      "items": [
+        "res",
+        "exp"
+      ],
+      "why": "the researcher downloads the last session after the passenger window closes"
     },
     {
       "spec": "mission.spec.ts:205",
@@ -696,7 +1163,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 15.5,
-      "retries": 0
+      "items": [
+        "pas",
+        "exp"
+      ],
+      "why": "hidden window catches up; both clocks exported"
     },
     {
       "spec": "mission.spec.ts:236",
@@ -704,7 +1175,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 6.3,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "observing the robot does not move the passenger"
     },
     {
       "spec": "mission.spec.ts:252",
@@ -712,7 +1186,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 24.6,
-      "retries": 0
+      "items": [
+        "res",
+        "ab"
+      ],
+      "why": "researcher view of robot, passenger and the open attempt"
     },
     {
       "spec": "mission.spec.ts:273",
@@ -720,7 +1198,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 9.6,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "view from the AC-2 bridge"
     },
     {
       "spec": "mission.spec.ts:284",
@@ -728,7 +1209,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 9.1,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "the kiosk is unusable from far away"
     },
     {
       "spec": "offline.spec.ts:19",
@@ -736,7 +1220,12 @@
       "status": "expected",
       "result": "passed",
       "seconds": 30.9,
-      "retries": 0
+      "items": [
+        "pas",
+        "ab",
+        "exp"
+      ],
+      "why": "offline A/B mission with JSON and CSV export"
     },
     {
       "spec": "offline.spec.ts:19",
@@ -744,7 +1233,12 @@
       "status": "expected",
       "result": "passed",
       "seconds": 27.5,
-      "retries": 0
+      "items": [
+        "pas",
+        "ck",
+        "exp"
+      ],
+      "why": "offline check-in mission with JSON and CSV export"
     },
     {
       "spec": "reflow.spec.ts:13",
@@ -752,7 +1246,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.6,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "reflow at 320 px"
     },
     {
       "spec": "reflow.spec.ts:13",
@@ -760,7 +1257,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.5,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "reflow at 320 px"
     },
     {
       "spec": "reflow.spec.ts:36",
@@ -768,7 +1268,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "reflow at 400 % zoom"
     },
     {
       "spec": "reflow.spec.ts:49",
@@ -776,7 +1279,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 5.8,
-      "retries": 0
+      "items": [
+        "res",
+        "exp"
+      ],
+      "why": "researcher view at 320 px; «Exportar JSON» pressed by keyboard"
     },
     {
       "spec": "reflow.spec.ts:49",
@@ -784,7 +1291,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 9.1,
-      "retries": 0
+      "items": [
+        "res",
+        "exp"
+      ],
+      "why": "researcher view at 320 px; «Exportar JSON» pressed by keyboard"
     },
     {
       "spec": "replay.spec.ts:21",
@@ -792,7 +1303,15 @@
       "status": "expected",
       "result": "passed",
       "seconds": 86.4,
-      "retries": 0
+      "items": [
+        "pas",
+        "res",
+        "ab",
+        "exp",
+        "rpi",
+        "rep"
+      ],
+      "why": "live A/B session, its downloaded JSON replayed and compared moment by moment"
     },
     {
       "spec": "replay.spec.ts:90",
@@ -800,7 +1319,12 @@
       "status": "expected",
       "result": "passed",
       "seconds": 4.4,
-      "retries": 0
+      "items": [
+        "rpi",
+        "rep",
+        "woz"
+      ],
+      "why": "the C09 sample session replayed; another floor plan refused"
     },
     {
       "spec": "researcher-m7.spec.ts:12",
@@ -808,7 +1332,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 13.3,
-      "retries": 0
+      "items": [
+        "res"
+      ],
+      "why": "draw calls of the researcher view"
     },
     {
       "spec": "researcher-m7.spec.ts:33",
@@ -816,7 +1343,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 17,
-      "retries": 0
+      "items": [
+        "res"
+      ],
+      "why": "batched and unbatched researcher image"
     },
     {
       "spec": "researcher-m7.spec.ts:65",
@@ -824,7 +1354,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 1.2,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "the passenger view keeps its unbatched scene"
     },
     {
       "spec": "robot-b.spec.ts:48",
@@ -832,7 +1365,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.6,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "first contact with robot B"
     },
     {
       "spec": "robot-b.spec.ts:72",
@@ -840,7 +1376,8 @@
       "status": "expected",
       "result": "passed",
       "seconds": 0,
-      "retries": 0
+      "items": [],
+      "why": "pure helper (turn criterion of the capture), no interface"
     },
     {
       "spec": "robot-b.spec.ts:86",
@@ -848,7 +1385,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 42.1,
-      "retries": 0
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "following while the robot turns, route to B"
     },
     {
       "spec": "robot-b.spec.ts:142",
@@ -856,7 +1397,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 50.5,
-      "retries": 0
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "arrival at A, «Has llegado ✓»"
     },
     {
       "spec": "robot-b.spec.ts:155",
@@ -864,7 +1409,12 @@
       "status": "expected",
       "result": "passed",
       "seconds": 18.2,
-      "retries": 0
+      "items": [
+        "pas",
+        "res",
+        "ab"
+      ],
+      "why": "robot arrives alone, «Te espero aquí», researcher view"
     },
     {
       "spec": "robot-b.spec.ts:196",
@@ -872,7 +1422,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 50.5,
-      "retries": 0
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "rectification at B"
     },
     {
       "spec": "robot-b.spec.ts:230",
@@ -880,7 +1434,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 10.9,
-      "retries": 0
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "rectification during a pause"
     },
     {
       "spec": "robotScreen.spec.ts:12",
@@ -888,7 +1446,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "pas",
+        "ins"
+      ],
+      "why": "robot screen colors, opened through ?view=inspect&state=…"
     },
     {
       "spec": "robotScreen.spec.ts:12",
@@ -896,7 +1458,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.8,
-      "retries": 0
+      "items": [
+        "pas",
+        "ins"
+      ],
+      "why": "robot screen colors, opened through ?view=inspect&state=…"
     },
     {
       "spec": "robotScreen.spec.ts:12",
@@ -904,7 +1470,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "pas",
+        "ins"
+      ],
+      "why": "robot screen colors, opened through ?view=inspect&state=…"
     },
     {
       "spec": "robotScreen.spec.ts:12",
@@ -912,7 +1482,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.9,
-      "retries": 0
+      "items": [
+        "pas",
+        "ins"
+      ],
+      "why": "robot screen colors, opened through ?view=inspect&state=…"
     },
     {
       "spec": "robotScreen.spec.ts:12",
@@ -920,7 +1494,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.9,
-      "retries": 0
+      "items": [
+        "pas",
+        "ins"
+      ],
+      "why": "robot screen colors, opened through ?view=inspect&state=…"
     },
     {
       "spec": "robotScreen.spec.ts:12",
@@ -928,7 +1506,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 2.8,
-      "retries": 0
+      "items": [
+        "pas",
+        "ins"
+      ],
+      "why": "robot screen colors, opened through ?view=inspect&state=…"
     },
     {
       "spec": "screenreader.spec.ts:20",
@@ -936,7 +1518,12 @@
       "status": "expected",
       "result": "passed",
       "seconds": 55.8,
-      "retries": 0
+      "items": [
+        "pas",
+        "ab",
+        "fol"
+      ],
+      "why": "A/B with adaptive following, announcements for assistive technology"
     },
     {
       "spec": "shortcuts.spec.ts:12",
@@ -944,7 +1531,10 @@
       "status": "expected",
       "result": "passed",
       "seconds": 5.3,
-      "retries": 0
+      "items": [
+        "pas"
+      ],
+      "why": "shortcuts off"
     },
     {
       "spec": "shortcuts.spec.ts:47",
@@ -952,7 +1542,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 7.8,
-      "retries": 0
+      "items": [
+        "pas",
+        "res"
+      ],
+      "why": "switching shortcuts, shown to the researcher"
     },
     {
       "spec": "wizard.spec.ts:44",
@@ -960,7 +1554,13 @@
       "status": "expected",
       "result": "passed",
       "seconds": 101,
-      "retries": 0
+      "items": [
+        "pas",
+        "ope",
+        "woz",
+        "exp"
+      ],
+      "why": "complete C09 session with exports"
     },
     {
       "spec": "wizard.spec.ts:116",
@@ -968,7 +1568,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 7.4,
-      "retries": 0
+      "items": [
+        "ope",
+        "woz"
+      ],
+      "why": "clear request for B"
     },
     {
       "spec": "wizard.spec.ts:127",
@@ -976,7 +1580,12 @@
       "status": "expected",
       "result": "passed",
       "seconds": 10.9,
-      "retries": 0
+      "items": [
+        "pas",
+        "ope",
+        "woz"
+      ],
+      "why": "not concrete after two clarifications"
     },
     {
       "spec": "wizard.spec.ts:136",
@@ -984,7 +1593,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 5.8,
-      "retries": 0
+      "items": [
+        "ope",
+        "woz"
+      ],
+      "why": "response outside the branch is an operator error"
     },
     {
       "spec": "wizard.spec.ts:144",
@@ -992,7 +1605,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 6.1,
-      "retries": 0
+      "items": [
+        "ope",
+        "woz"
+      ],
+      "why": "isolation of commands"
     },
     {
       "spec": "wizard.spec.ts:161",
@@ -1000,7 +1617,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.4,
-      "retries": 0
+      "items": [
+        "pas",
+        "woz"
+      ],
+      "why": "no trace of the operator in the participant view"
     },
     {
       "spec": "wizard.spec.ts:170",
@@ -1008,7 +1629,12 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3.7,
-      "retries": 0
+      "items": [
+        "pas",
+        "ope",
+        "woz"
+      ],
+      "why": "late note refused; presentation pending out of reach"
     },
     {
       "spec": "wizard.spec.ts:190",
@@ -1016,7 +1642,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 11.3,
-      "retries": 0
+      "items": [
+        "ope",
+        "woz"
+      ],
+      "why": "presentation confirmed when the panel paints it"
     },
     {
       "spec": "wizard.spec.ts:213",
@@ -1024,7 +1654,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 0.4,
-      "retries": 0
+      "items": [
+        "pas",
+        "woz"
+      ],
+      "why": "C09 refuses another configuration"
     },
     {
       "spec": "wizard.spec.ts:213",
@@ -1032,7 +1666,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 0.5,
-      "retries": 0
+      "items": [
+        "pas",
+        "woz"
+      ],
+      "why": "C09 refuses another configuration"
     },
     {
       "spec": "wizard.spec.ts:213",
@@ -1040,7 +1678,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 0.3,
-      "retries": 0
+      "items": [
+        "pas",
+        "woz"
+      ],
+      "why": "C09 refuses another configuration"
     },
     {
       "spec": "wizard.spec.ts:213",
@@ -1048,7 +1690,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 0.4,
-      "retries": 0
+      "items": [
+        "pas",
+        "woz"
+      ],
+      "why": "C09 refuses another configuration"
     },
     {
       "spec": "wizard.spec.ts:221",
@@ -1056,7 +1702,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 3,
-      "retries": 0
+      "items": [
+        "pas",
+        "ope"
+      ],
+      "why": "default mission untouched; the operator view reports it"
     },
     {
       "spec": "wizard.spec.ts:230",
@@ -1064,7 +1714,11 @@
       "status": "expected",
       "result": "passed",
       "seconds": 5,
-      "retries": 0
+      "items": [
+        "ope",
+        "woz"
+      ],
+      "why": "accessibility of the operator view and C09 screens"
     }
   ]
 }

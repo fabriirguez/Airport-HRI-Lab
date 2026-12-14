@@ -1,0 +1,2859 @@
+{
+  "note": "Full reproducibility check (F.3.3): every resource of the manifest produced again with the documented commands in an isolated worktree of the committed state, then compared with the committed file. binary = same SHA-256; metadata = same once generation dates are blanked (PDF /CreationDate, /ModDate, /ID; ISO timestamps in text); pixels = same decoded pixels (PNG; JPEG and PDF through sips); geometric = GLB with the same nodes and world boxes (≤ 1e-6 m), or a .blend whose boxes are identical; differs = none of these, with the size of the difference; not regenerated = not rewritten by the run.",
+  "commit": "3d0af8bfcc72a1646c1edaa2b8def61d1cb441ea",
+  "startedAt": "2026-12-14T13:32:23.126Z",
+  "finishedAt": "2026-12-14T13:52:33.105Z",
+  "commands": [
+    {
+      "n": 1,
+      "command": "node --no-warnings tools/docs/audit/verify-audit.ts",
+      "exit": 0,
+      "seconds": 1
+    },
+    {
+      "n": 2,
+      "command": "node --no-warnings tools/docs/sheet/template.ts",
+      "exit": 0,
+      "seconds": 4
+    },
+    {
+      "n": 3,
+      "command": "node --no-warnings tools/docs/robot/extract.ts",
+      "exit": 0,
+      "seconds": 1
+    },
+    {
+      "n": 4,
+      "command": "node --no-warnings tools/docs/robot/export-glb.ts",
+      "exit": 0,
+      "seconds": 0
+    },
+    {
+      "n": 5,
+      "command": "node --no-warnings tools/docs/robot/browser.ts",
+      "exit": 0,
+      "seconds": 18
+    },
+    {
+      "n": 6,
+      "command": "node --no-warnings tools/docs/robot/blender.ts --samples 128",
+      "exit": 0,
+      "seconds": 340
+    },
+    {
+      "n": 7,
+      "command": "node --no-warnings tools/docs/validation/png-metadata.ts --normalize docs/technical/validation/robot/blender_front_mask.png docs/technical/validation/robot/blender_leftSide_mask.png docs/technical/validation/robot/blender_top_mask.png",
+      "exit": 0,
+      "seconds": 1
+    },
+    {
+      "n": 8,
+      "command": "node --no-warnings tools/docs/validation/robot-compare.ts",
+      "exit": 0,
+      "seconds": 1
+    },
+    {
+      "n": 9,
+      "command": "node --no-warnings tools/docs/robot/sheets.ts",
+      "exit": 0,
+      "seconds": 10
+    },
+    {
+      "n": 10,
+      "command": "node --no-warnings tools/docs/robot/dxf.ts",
+      "exit": 0,
+      "seconds": 1
+    },
+    {
+      "n": 11,
+      "command": "node --no-warnings tools/docs/robot/docs-md.ts",
+      "exit": 0,
+      "seconds": 0
+    },
+    {
+      "n": 12,
+      "command": "node --no-warnings tools/docs/t4/browser.ts",
+      "exit": 0,
+      "seconds": 14
+    },
+    {
+      "n": 13,
+      "command": "node --no-warnings tools/docs/t4/data.ts",
+      "exit": 0,
+      "seconds": 1
+    },
+    {
+      "n": 14,
+      "command": "node --no-warnings tools/docs/t4/blender.ts --samples 64",
+      "exit": 0,
+      "seconds": 134
+    },
+    {
+      "n": 15,
+      "command": "node --no-warnings tools/docs/validation/png-metadata.ts --normalize docs/technical/validation/t4/blender_ab_top_mask.png docs/technical/validation/t4/blender_facturacion_top_mask.png",
+      "exit": 0,
+      "seconds": 1
+    },
+    {
+      "n": 16,
+      "command": "node --no-warnings tools/docs/t4/blender.ts --bboxes-only",
+      "exit": 0,
+      "seconds": 5
+    },
+    {
+      "n": 17,
+      "command": "node --no-warnings tools/docs/t4/sheets.ts",
+      "exit": 0,
+      "seconds": 13
+    },
+    {
+      "n": 18,
+      "command": "node --no-warnings tools/docs/t4/docs-md.ts",
+      "exit": 0,
+      "seconds": 1
+    },
+    {
+      "n": 19,
+      "command": "node --no-warnings tools/docs/t4/release.ts",
+      "exit": 0,
+      "seconds": 0
+    },
+    {
+      "n": 20,
+      "command": "node --no-warnings tools/docs/validation/t4-compare.ts",
+      "exit": 0,
+      "seconds": 2
+    },
+    {
+      "n": 21,
+      "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-01-general.mmd",
+      "exit": 0,
+      "seconds": 3
+    },
+    {
+      "n": 22,
+      "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-02-layers.mmd",
+      "exit": 0,
+      "seconds": 2
+    },
+    {
+      "n": 23,
+      "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-03-information-flow.mmd",
+      "exit": 0,
+      "seconds": 2
+    },
+    {
+      "n": 24,
+      "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-04-windows.mmd",
+      "exit": 0,
+      "seconds": 2
+    },
+    {
+      "n": 25,
+      "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-05-robot-fsm.mmd",
+      "exit": 0,
+      "seconds": 2
+    },
+    {
+      "n": 26,
+      "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-06-panel-fsm.mmd",
+      "exit": 0,
+      "seconds": 3
+    },
+    {
+      "n": 27,
+      "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-07-navigation.mmd",
+      "exit": 0,
+      "seconds": 5
+    },
+    {
+      "n": 28,
+      "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-08-kinematics-following.mmd",
+      "exit": 0,
+      "seconds": 3
+    },
+    {
+      "n": 29,
+      "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-09-session-lifecycle.mmd",
+      "exit": 0,
+      "seconds": 3
+    },
+    {
+      "n": 30,
+      "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-10-events-export.mmd",
+      "exit": 0,
+      "seconds": 2
+    },
+    {
+      "n": 31,
+      "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-11-c09-sequence.mmd",
+      "exit": 0,
+      "seconds": 2
+    },
+    {
+      "n": 32,
+      "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-12-c10-replay.mmd",
+      "exit": 0,
+      "seconds": 2
+    },
+    {
+      "n": 33,
+      "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-13-cases.mmd",
+      "exit": 0,
+      "seconds": 2
+    },
+    {
+      "n": 34,
+      "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/robot-functional-architecture.mmd",
+      "exit": 0,
+      "seconds": 2
+    },
+    {
+      "n": 35,
+      "command": "node --no-warnings tools/docs/audit/floorplan-previews.ts --write docs/floorplans/t4-p2-checkin-plan.png docs/floorplans/t4-p2-checkin-routes.png docs/floorplans/comparison/t4-p2-comparison.png",
+      "exit": 0,
+      "seconds": 2
+    },
+    {
+      "n": 36,
+      "command": "node --no-warnings tools/docs/audit/floorplan-previews.ts",
+      "exit": 0,
+      "seconds": 1
+    },
+    {
+      "n": 37,
+      "command": "node --no-warnings tools/docs/apps/captures.ts",
+      "exit": 0,
+      "seconds": 17
+    },
+    {
+      "n": 38,
+      "command": "node --no-warnings tools/docs/diagrams/verify-architecture.ts",
+      "exit": 0,
+      "seconds": 9
+    },
+    {
+      "n": 39,
+      "command": "node --no-warnings tools/docs/traceability/build-coverage.ts",
+      "exit": 0,
+      "seconds": 1
+    },
+    {
+      "n": 40,
+      "command": "node --no-warnings tools/docs/i18n/retext-json.ts",
+      "exit": 0,
+      "seconds": 0
+    },
+    {
+      "n": 41,
+      "command": "node --no-warnings tools/docs/readme/facts.ts",
+      "exit": 0,
+      "seconds": 26
+    },
+    {
+      "n": 42,
+      "command": "node --no-warnings tools/docs/readme/identity.ts",
+      "exit": 0,
+      "seconds": 1
+    },
+    {
+      "n": 43,
+      "command": "node --no-warnings tools/docs/readme/preview.ts",
+      "exit": 0,
+      "seconds": 18
+    },
+    {
+      "n": 44,
+      "command": "node --no-warnings tools/docs/readme/check-readme.ts",
+      "exit": 0,
+      "seconds": 0
+    },
+    {
+      "n": 45,
+      "command": "node --no-warnings tools/docs/validation/sheet-layout.ts",
+      "exit": 0,
+      "seconds": 3
+    },
+    {
+      "n": 46,
+      "command": "node --no-warnings tools/docs/validation/blender-inspect.ts",
+      "exit": 0,
+      "seconds": 7
+    },
+    {
+      "n": 47,
+      "command": "node --no-warnings tools/docs/validation/t4-compare.ts --blender-bboxes docs/technical/validation/t4/blender_bboxes_from_blend.json --out docs/technical/validation/t4/comparison-from-blend.json",
+      "exit": 0,
+      "seconds": 2
+    },
+    {
+      "n": 48,
+      "command": "node --no-warnings tools/docs/validation/ef1-routes.ts",
+      "exit": 0,
+      "seconds": 2
+    },
+    {
+      "n": 49,
+      "command": "node --no-warnings tools/docs/validation/robot-pdf-scale.ts",
+      "exit": 0,
+      "seconds": 5
+    },
+    {
+      "n": 50,
+      "command": "node --no-warnings tools/docs/validation/robot-pdf-scale.ts --sheets docs/technical/t4/sheets/T4-001.svg,docs/technical/t4/sheets/T4-002.svg,docs/technical/t4/sheets/T4-003.svg,docs/technical/t4/sheets/T4-004.svg,docs/technical/t4/sheets/T4-005.svg,docs/technical/t4/sheets/T4-006.svg,docs/technical/t4/sheets/T4-008.svg,docs/technical/t4/sheets/T4-009.svg,docs/technical/t4/sheets/T4-010.svg,docs/technical/t4/sheets/T4-011.svg --out docs/technical/validation/t4/pdf-scale.json",
+      "exit": 0,
+      "seconds": 7
+    },
+    {
+      "n": 51,
+      "command": "node --no-warnings tools/docs/validation/tests/gltf-validation.regression.ts",
+      "exit": 0,
+      "seconds": 0
+    },
+    {
+      "n": 52,
+      "command": "node --no-warnings tools/docs/validation/tests/hlr-chain.regression.ts",
+      "exit": 0,
+      "seconds": 0
+    },
+    {
+      "n": 53,
+      "command": "node --no-warnings tools/docs/validation/tests/pdf-scale.regression.ts",
+      "exit": 0,
+      "seconds": 4
+    },
+    {
+      "n": 54,
+      "command": "node --no-warnings tools/docs/validation/tests/t4-blender.regression.ts",
+      "exit": 0,
+      "seconds": 6
+    },
+    {
+      "n": 55,
+      "command": "node --no-warnings tools/docs/validation/tests/t4-integrity.regression.ts",
+      "exit": 0,
+      "seconds": 49
+    },
+    {
+      "n": 56,
+      "command": "node --no-warnings tools/docs/validation/tests/architecture-diagrams.regression.ts",
+      "exit": 0,
+      "seconds": 426
+    },
+    {
+      "n": 57,
+      "command": "node --no-warnings tools/docs/validation/tests/readme-evidence.regression.ts",
+      "exit": 0,
+      "seconds": 18
+    },
+    {
+      "n": 58,
+      "command": "node --no-warnings tools/docs/validation/tests/final-validation.regression.ts",
+      "exit": 0,
+      "seconds": 23
+    },
+    {
+      "n": 59,
+      "command": "node --no-warnings tools/docs/i18n/check-originals.ts",
+      "exit": 0,
+      "seconds": 1
+    },
+    {
+      "n": 60,
+      "command": "node --no-warnings tools/docs/validation/png-metadata.ts",
+      "exit": 0,
+      "seconds": 0
+    },
+    {
+      "n": 61,
+      "command": "node --no-warnings tools/docs/validation/references.ts",
+      "exit": 0,
+      "seconds": 0
+    }
+  ],
+  "summary": {
+    "binary": 235,
+    "metadata": 23,
+    "pixels": 0,
+    "geometric": 3,
+    "differs": 39,
+    "not regenerated": 11,
+    "missing": 0
+  },
+  "byReproducibilityClass": {
+    "geometric": {
+      "binary": 78,
+      "metadata": 0,
+      "pixels": 0,
+      "geometric": 0,
+      "differs": 3,
+      "not regenerated": 0,
+      "missing": 0
+    },
+    "visual": {
+      "binary": 156,
+      "metadata": 23,
+      "pixels": 0,
+      "geometric": 3,
+      "differs": 32,
+      "not regenerated": 0,
+      "missing": 0
+    },
+    "documentary": {
+      "binary": 1,
+      "metadata": 0,
+      "pixels": 0,
+      "geometric": 0,
+      "differs": 4,
+      "not regenerated": 11,
+      "missing": 0
+    }
+  },
+  "geometricNotBinary": [
+    {
+      "path": "docs/technical/validation/blender-inspection.json",
+      "result": "differs",
+      "detail": {
+        "linesMain": 1120,
+        "linesRegenerated": 1120,
+        "changedLines": 4
+      }
+    },
+    {
+      "path": "docs/technical/validation/readme-check.json",
+      "result": "differs",
+      "detail": {
+        "linesMain": 482,
+        "linesRegenerated": 482,
+        "changedLines": 3
+      }
+    },
+    {
+      "path": "docs/technical/validation/robot/blender_bboxes.json",
+      "result": "differs",
+      "detail": {
+        "linesMain": 151,
+        "linesRegenerated": 151,
+        "changedLines": 1
+      }
+    }
+  ],
+  "rows": [
+    {
+      "path": "docs/assets/readme/badges/architecture.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/doc-coverage.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/e2e-tests.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/architecture.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/doc-coverage.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/e2e-tests.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/license.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/participants.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/performance.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/sheets.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/unit-tests.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/es/version.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/license.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/participants.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/performance.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/sheets.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/unit-tests.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/badges/version.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/facts.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/facts.ts"
+    },
+    {
+      "path": "docs/assets/readme/logo-dark.es.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/logo-dark.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/logo-light.es.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/logo-light.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/mark.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/assets/readme/palette.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/identity.ts"
+    },
+    {
+      "path": "docs/floorplans/comparison/t4-p2-comparison.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/audit/floorplan-previews.ts"
+    },
+    {
+      "path": "docs/floorplans/t4-p2-checkin-plan.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/audit/floorplan-previews.ts"
+    },
+    {
+      "path": "docs/floorplans/t4-p2-checkin-routes.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/audit/floorplan-previews.ts"
+    },
+    {
+      "path": "docs/technical/diagrams/architecture/ARQ-01-general.svg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1,
+        "linesRegenerated": 1,
+        "changedLines": 1
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/diagrams/render-mermaid.ts"
+    },
+    {
+      "path": "docs/technical/diagrams/architecture/ARQ-02-layers.svg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1,
+        "linesRegenerated": 1,
+        "changedLines": 1
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/diagrams/render-mermaid.ts"
+    },
+    {
+      "path": "docs/technical/diagrams/architecture/ARQ-03-information-flow.svg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1,
+        "linesRegenerated": 1,
+        "changedLines": 1
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/diagrams/render-mermaid.ts"
+    },
+    {
+      "path": "docs/technical/diagrams/architecture/ARQ-04-windows.svg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1,
+        "linesRegenerated": 1,
+        "changedLines": 1
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/diagrams/render-mermaid.ts"
+    },
+    {
+      "path": "docs/technical/diagrams/architecture/ARQ-05-robot-fsm.svg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1,
+        "linesRegenerated": 1,
+        "changedLines": 1
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/diagrams/render-mermaid.ts"
+    },
+    {
+      "path": "docs/technical/diagrams/architecture/ARQ-06-panel-fsm.svg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1,
+        "linesRegenerated": 1,
+        "changedLines": 1
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/diagrams/render-mermaid.ts"
+    },
+    {
+      "path": "docs/technical/diagrams/architecture/ARQ-07-navigation.svg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1,
+        "linesRegenerated": 1,
+        "changedLines": 1
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/diagrams/render-mermaid.ts"
+    },
+    {
+      "path": "docs/technical/diagrams/architecture/ARQ-08-kinematics-following.svg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1,
+        "linesRegenerated": 1,
+        "changedLines": 1
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/diagrams/render-mermaid.ts"
+    },
+    {
+      "path": "docs/technical/diagrams/architecture/ARQ-09-session-lifecycle.svg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1,
+        "linesRegenerated": 1,
+        "changedLines": 1
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/diagrams/render-mermaid.ts"
+    },
+    {
+      "path": "docs/technical/diagrams/architecture/ARQ-10-events-export.svg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1,
+        "linesRegenerated": 1,
+        "changedLines": 1
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/diagrams/render-mermaid.ts"
+    },
+    {
+      "path": "docs/technical/diagrams/architecture/ARQ-11-c09-sequence.svg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1,
+        "linesRegenerated": 1,
+        "changedLines": 1
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/diagrams/render-mermaid.ts"
+    },
+    {
+      "path": "docs/technical/diagrams/architecture/ARQ-12-c10-replay.svg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1,
+        "linesRegenerated": 1,
+        "changedLines": 1
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/diagrams/render-mermaid.ts"
+    },
+    {
+      "path": "docs/technical/diagrams/architecture/ARQ-13-cases.svg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1,
+        "linesRegenerated": 1,
+        "changedLines": 1
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/diagrams/render-mermaid.ts"
+    },
+    {
+      "path": "docs/technical/diagrams/robot-functional-architecture.svg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1,
+        "linesRegenerated": 1,
+        "changedLines": 1
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/diagrams/render-mermaid.ts"
+    },
+    {
+      "path": "docs/technical/interfaces/captures/ui_controls_board_overlay.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/apps/captures.ts"
+    },
+    {
+      "path": "docs/technical/interfaces/captures/ui_controls_observe_mode.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/apps/captures.ts"
+    },
+    {
+      "path": "docs/technical/interfaces/captures/ui_inspect_index.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/apps/captures.ts"
+    },
+    {
+      "path": "docs/technical/interfaces/captures/ui_inspect_st29.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/apps/captures.ts"
+    },
+    {
+      "path": "docs/technical/interfaces/captures/ui_kiosk_confirm.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/apps/captures.ts"
+    },
+    {
+      "path": "docs/technical/interfaces/captures/ui_kiosk_welcome.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/apps/captures.ts"
+    },
+    {
+      "path": "docs/technical/interfaces/captures/ui_operator_c09.jpg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.0012880859375,
+        "maxDelta": 225,
+        "meanDelta": 0.028157552083333332
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/apps/captures.ts"
+    },
+    {
+      "path": "docs/technical/interfaces/captures/ui_passenger_c09_confirm.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/apps/captures.ts"
+    },
+    {
+      "path": "docs/technical/interfaces/captures/ui_passenger_c09_oral_request.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/apps/captures.ts"
+    },
+    {
+      "path": "docs/technical/interfaces/captures/ui_replay_isometric.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/apps/captures.ts"
+    },
+    {
+      "path": "docs/technical/interfaces/captures/ui_researcher_attempt_closed.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/apps/captures.ts"
+    },
+    {
+      "path": "docs/technical/interfaces/captures/ui_researcher_c09.jpg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.006920247395833333,
+        "maxDelta": 193,
+        "meanDelta": 0.13138704427083334
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/apps/captures.ts"
+    },
+    {
+      "path": "docs/technical/interfaces/captures/ui_researcher_facturacion_start.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/apps/captures.ts"
+    },
+    {
+      "path": "docs/technical/interfaces/captures/ui_taskcard_ab.jpg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.000650390625,
+        "maxDelta": 13,
+        "meanDelta": 0.0014052734375
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/apps/captures.ts"
+    },
+    {
+      "path": "docs/technical/interfaces/captures/ui_taskcard_facturacion_boarding.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/apps/captures.ts"
+    },
+    {
+      "path": "docs/technical/models/robot/companero.blend",
+      "regenerated": true,
+      "result": "differs",
+      "detail": "binary differs (blend)",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/blender.ts"
+    },
+    {
+      "path": "docs/technical/models/robot/companero_arrived.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/models/robot/companero_blocked.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/models/robot/companero_follow_wait.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/models/robot/companero_geometry.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/export-glb.ts"
+    },
+    {
+      "path": "docs/technical/models/robot/companero_guiding.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/models/robot/companero_help-confirm.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/models/robot/companero_help.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/models/robot/companero_idle-oral.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/models/robot/companero_idle.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/models/robot/companero_paused.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/models/robot/companero_waiting.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/models/robot/faro_geometry.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/export-glb.ts"
+    },
+    {
+      "path": "docs/technical/models/robot/provisional_8a91a40.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/export-glb.ts"
+    },
+    {
+      "path": "docs/technical/models/t4/passenger_avatar.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/models/t4/release.json",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 29,
+        "linesRegenerated": 29,
+        "changedLines": 5
+      },
+      "reproducibility": "documentary",
+      "generator": "tools/docs/t4/release.ts"
+    },
+    {
+      "path": "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/models/t4/terminal_facturacion_geometry.glb",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/app/app_passenger_ab_start.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/app/app_passenger_facturacion_start.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/app/app_robot-concepts_board-B.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/cycles/companero_exploded_cycles.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/blender.ts"
+    },
+    {
+      "path": "docs/technical/renders/cycles/companero_guiding_3q-back_cycles.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/blender.ts"
+    },
+    {
+      "path": "docs/technical/renders/cycles/companero_guiding_3q-front_cycles.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/blender.ts"
+    },
+    {
+      "path": "docs/technical/renders/cycles/companero_idle_front_cycles.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/blender.ts"
+    },
+    {
+      "path": "docs/technical/renders/cycles/companero_states_lineup_cycles.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/blender.ts"
+    },
+    {
+      "path": "docs/technical/renders/cycles/t4_facturacion_ck-a_cycles.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/blender.ts"
+    },
+    {
+      "path": "docs/technical/renders/cycles/t4_facturacion_cutaway_cycles.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/blender.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_arrived_3q-front.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_arrived_back.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_arrived_front.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_blocked_back.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_blocked_front.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_follow_wait_back.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_follow_wait_front.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_guiding_3q-back.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_guiding_3q-front.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_guiding_back.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_guiding_front.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_help-confirm_back.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_help-confirm_front.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_help_back.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_help_front.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_idle-oral_back.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_idle-oral_front.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_idle_3q-front.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_idle_back.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_idle_front.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_paused_back.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_paused_front.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_waiting_back.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/companero_waiting_front.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/faro_idle_3q-front.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/t4_ab_ck-a.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/t4_ab_cutaway.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/t4_ab_overview.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/t4_ab_start.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/t4_facturacion_ck-a.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/t4_facturacion_cutaway.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/t4_facturacion_overview.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/renders/webgl/t4_facturacion_start.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/COMPONENTS.md",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/docs-md.ts"
+    },
+    {
+      "path": "docs/technical/robot/DIMENSIONS.md",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/docs-md.ts"
+    },
+    {
+      "path": "docs/technical/robot/STATES.md",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/docs-md.ts"
+    },
+    {
+      "path": "docs/technical/robot/data/companero.dimensions.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/docs-md.ts"
+    },
+    {
+      "path": "docs/technical/robot/data/companero.exploded.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/data/companero.geometry.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/extract.ts"
+    },
+    {
+      "path": "docs/technical/robot/data/companero.states.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/extract.ts"
+    },
+    {
+      "path": "docs/technical/robot/data/faro.geometry.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/extract.ts"
+    },
+    {
+      "path": "docs/technical/robot/data/proto.geometry.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/extract.ts"
+    },
+    {
+      "path": "docs/technical/robot/data/provisional.geometry.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/extract.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-001.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-001.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-001.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-002.dxf",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/dxf.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-002.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-002.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-002.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-003.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-003.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-003.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-004.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-004.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-004.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-005.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-005.png",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.0038692579505300354,
+        "maxDelta": 88,
+        "meanDelta": 0.04709611307420495
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-005.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-006.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-006.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-006.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-007.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-007.png",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.0011658421672555948,
+        "maxDelta": 1,
+        "meanDelta": 0.0011658421672555948
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-007.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-008.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-008.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-008.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-009.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-009.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-009.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-010.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-010.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/sheets/ROB-010.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/flagFront_arrived.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/flagFront_idle.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/flagFront_paused.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/frontScreen_arrived.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/frontScreen_blocked.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/frontScreen_follow_wait.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/frontScreen_guiding.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/frontScreen_help-confirm.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/frontScreen_help.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/frontScreen_idle-oral.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/frontScreen_idle.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/frontScreen_paused.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/frontScreen_waiting.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/helpLabel_idle-oral.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/helpLabel_idle.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/index.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/i18n/retext-json.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/rearDisplay_follow_wait.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/rearDisplay_guiding.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/rearDisplay_help.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/rearDisplay_idle.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/robot/textures/rearDisplay_paused.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/t4/DIMENSIONS.md",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/docs-md.ts"
+    },
+    {
+      "path": "docs/technical/t4/NAVIGATION.md",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/docs-md.ts"
+    },
+    {
+      "path": "docs/technical/t4/OBSERVATIONS.md",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/docs-md.ts"
+    },
+    {
+      "path": "docs/technical/t4/data/navigation.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/data.ts"
+    },
+    {
+      "path": "docs/technical/t4/data/scene-ab.inventory.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/i18n/retext-json.ts"
+    },
+    {
+      "path": "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/i18n/retext-json.ts"
+    },
+    {
+      "path": "docs/technical/t4/data/t12-schematic.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/data.ts"
+    },
+    {
+      "path": "docs/technical/t4/data/t4.dimensions.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/docs-md.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-001.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-001.png",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.004178916372202591,
+        "maxDelta": 74,
+        "meanDelta": 0.039305300353356894
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-001.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-002.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-002.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-002.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-003.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-003.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-003.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-004.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-004.png",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.0024181389870435808,
+        "maxDelta": 66,
+        "meanDelta": 0.01827550058892815
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-004.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-005.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-005.png",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.0020491166077738518,
+        "maxDelta": 88,
+        "meanDelta": 0.015522732626619552
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-005.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-006.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-006.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-006.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-007.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-007.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-007.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-008.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-008.png",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.00289434628975265,
+        "maxDelta": 66,
+        "meanDelta": 0.01759929328621908
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-008.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-009.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-009.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-009.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-010.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-010.png",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.0020849234393404007,
+        "maxDelta": 88,
+        "meanDelta": 0.017444287396937572
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-010.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-011.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-011.png",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.0005831566548881036,
+        "maxDelta": 31,
+        "meanDelta": 0.007023439340400471
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/t4/sheets/T4-011.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/validation/COVERAGE.md",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/traceability/build-coverage.ts"
+    },
+    {
+      "path": "docs/technical/validation/TPL-000-plantilla.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/sheet/template.ts"
+    },
+    {
+      "path": "docs/technical/validation/TPL-000-plantilla.png",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.0018763250883392225,
+        "maxDelta": 88,
+        "meanDelta": 0.019153003533568906
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/sheet/template.ts"
+    },
+    {
+      "path": "docs/technical/validation/TPL-000-plantilla.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/sheet/template.ts"
+    },
+    {
+      "path": "docs/technical/validation/TPL-000-scale-check.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/sheet/template.ts"
+    },
+    {
+      "path": "docs/technical/validation/architecture-regression.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/validation/tests/architecture-diagrams.regression.ts"
+    },
+    {
+      "path": "docs/technical/validation/architecture-verification.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/diagrams/verify-architecture.ts"
+    },
+    {
+      "path": "docs/technical/validation/audit-verification.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/audit/verify-audit.ts"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection.json",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1120,
+        "linesRegenerated": 1120,
+        "changedLines": 4
+      },
+      "reproducibility": "geometric",
+      "generator": "tools/docs/validation/blender-inspect.ts"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/robot_front.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/blender-inspect.ts"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/robot_left.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/blender-inspect.ts"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/robot_top.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/blender-inspect.ts"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/t4_ab_plan.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/blender-inspect.ts"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/t4_ab_south.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/blender-inspect.ts"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/t4_facturacion_plan.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/blender-inspect.ts"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/t4_facturacion_south.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/blender-inspect.ts"
+    },
+    {
+      "path": "docs/technical/validation/coverage.csv",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/traceability/build-coverage.ts"
+    },
+    {
+      "path": "docs/technical/validation/coverage.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/traceability/build-coverage.ts"
+    },
+    {
+      "path": "docs/technical/validation/determinism.json",
+      "regenerated": false,
+      "result": "not regenerated",
+      "reproducibility": "documentary",
+      "generator": "tools/docs/validation/determinism.ts"
+    },
+    {
+      "path": "docs/technical/validation/f3/build-vs-delivery.json",
+      "regenerated": false,
+      "result": "not regenerated",
+      "reproducibility": "documentary",
+      "generator": "tools/docs/validation/f3-collect.ts"
+    },
+    {
+      "path": "docs/technical/validation/f3/defense-backup-session-ab.json",
+      "regenerated": false,
+      "result": "not regenerated",
+      "reproducibility": "documentary",
+      "generator": "tools/docs/validation/f3-rehearsal.ts"
+    },
+    {
+      "path": "docs/technical/validation/f3/defense-rehearsal-m2-f3-ab.json",
+      "regenerated": false,
+      "result": "not regenerated",
+      "reproducibility": "documentary",
+      "generator": "tools/bench/defense-rehearsal.ts"
+    },
+    {
+      "path": "docs/technical/validation/f3/defense-rehearsal-m2-f3-checkin.json",
+      "regenerated": false,
+      "result": "not regenerated",
+      "reproducibility": "documentary",
+      "generator": "tools/bench/defense-rehearsal.ts"
+    },
+    {
+      "path": "docs/technical/validation/f3/e2e-by-item.json",
+      "regenerated": false,
+      "result": "not regenerated",
+      "reproducibility": "documentary",
+      "generator": "tools/docs/validation/f3-e2e-map.ts"
+    },
+    {
+      "path": "docs/technical/validation/f3/e2e-failures-analysis.md",
+      "regenerated": false,
+      "result": "not regenerated",
+      "reproducibility": "documentary",
+      "generator": ""
+    },
+    {
+      "path": "docs/technical/validation/f3/e2e-report.json",
+      "regenerated": false,
+      "result": "not regenerated",
+      "reproducibility": "documentary",
+      "generator": ""
+    },
+    {
+      "path": "docs/technical/validation/f3/rehearsal.json",
+      "regenerated": false,
+      "result": "not regenerated",
+      "reproducibility": "documentary",
+      "generator": "tools/docs/validation/f3-rehearsal.ts"
+    },
+    {
+      "path": "docs/technical/validation/f3/unit-vitest.json",
+      "regenerated": false,
+      "result": "not regenerated",
+      "reproducibility": "documentary",
+      "generator": ""
+    },
+    {
+      "path": "docs/technical/validation/f3/unit-vitest.junit.xml",
+      "regenerated": false,
+      "result": "not regenerated",
+      "reproducibility": "documentary",
+      "generator": ""
+    },
+    {
+      "path": "docs/technical/validation/final-validation-regression.json",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 1187,
+        "linesRegenerated": 1187,
+        "changedLines": 1
+      },
+      "reproducibility": "documentary",
+      "generator": "tools/docs/validation/tests/final-validation.regression.ts"
+    },
+    {
+      "path": "docs/technical/validation/floorplan-previews.json",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 58,
+        "linesRegenerated": 58,
+        "changedLines": 3
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/audit/floorplan-previews.ts"
+    },
+    {
+      "path": "docs/technical/validation/gltf-regression.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/validation/tests/gltf-validation.regression.ts"
+    },
+    {
+      "path": "docs/technical/validation/hlr-chain-regression.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/validation/tests/hlr-chain.regression.ts"
+    },
+    {
+      "path": "docs/technical/validation/originals-integrity.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "documentary",
+      "generator": "tools/docs/i18n/check-originals.ts"
+    },
+    {
+      "path": "docs/technical/validation/png-metadata.json",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 137,
+        "linesRegenerated": 62,
+        "changedLines": 95
+      },
+      "reproducibility": "documentary",
+      "generator": "tools/docs/validation/png-metadata.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-check.json",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 482,
+        "linesRegenerated": 482,
+        "changedLines": 3
+      },
+      "reproducibility": "geometric",
+      "generator": "tools/docs/readme/check-readme.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-evidence-regression.json",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 292,
+        "linesRegenerated": 289,
+        "changedLines": 149
+      },
+      "reproducibility": "documentary",
+      "generator": "tools/docs/validation/tests/readme-evidence.regression.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-preview.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/readme/preview.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-preview/en-desktop-dark-top.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/readme/preview.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-preview/en-desktop-light-full.jpg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.002746409590110466,
+        "maxDelta": 57,
+        "meanDelta": 0.009208078021237688
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/readme/preview.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-preview/en-desktop-light-top.jpg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.000060218112849691795,
+        "maxDelta": 2,
+        "meanDelta": 0.00009720246562351825
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/readme/preview.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-preview/en-mobile-dark-top.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/readme/preview.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-preview/en-mobile-light-results.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/readme/preview.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-preview/en-mobile-light-simulation.jpg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.0009681208733341434,
+        "maxDelta": 17,
+        "meanDelta": 0.0019210515656013286
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/readme/preview.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-preview/en-mobile-light-top.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/readme/preview.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-preview/es-desktop-dark-top.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/readme/preview.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-preview/es-desktop-light-top.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/readme/preview.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-preview/es-mobile-dark-results.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/readme/preview.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-preview/es-mobile-dark-simulation.jpg",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.0011919228743873295,
+        "maxDelta": 17,
+        "meanDelta": 0.002362579495280917
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/readme/preview.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-preview/es-mobile-dark-top.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/readme/preview.ts"
+    },
+    {
+      "path": "docs/technical/validation/readme-preview/es-mobile-light-top.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/readme/preview.ts"
+    },
+    {
+      "path": "docs/technical/validation/references.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/validation/references.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/VAL-ROB-001.pdf",
+      "regenerated": true,
+      "result": "metadata",
+      "detail": "same bytes once /CreationDate, /ModDate and /ID are blanked",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/VAL-ROB-001.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/VAL-ROB-001.svg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/sheets.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/blender_bboxes.json",
+      "regenerated": true,
+      "result": "differs",
+      "detail": {
+        "linesMain": 151,
+        "linesRegenerated": 151,
+        "changedLines": 1
+      },
+      "reproducibility": "geometric",
+      "generator": "tools/docs/robot/blender.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/blender_front_mask.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/blender.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/blender_leftSide_mask.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/blender.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/blender_top_mask.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/blender.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/comparison.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/robot-compare.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/pdf-scale-regression.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/tests/pdf-scale.regression.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/pdf-scale.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/robot-pdf-scale.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/webgl_front_mask.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/webgl_front_shaded.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/webgl_leftSide_mask.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/webgl_leftSide_shaded.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/webgl_top_mask.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/validation/robot/webgl_top_shaded.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/robot/browser.ts"
+    },
+    {
+      "path": "docs/technical/validation/sheet-layout.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/sheet-layout.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/blender-regression.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/tests/t4-blender.regression.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/blender_ab_top_mask.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/blender.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/blender_bboxes.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/t4/blender.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/blender_bboxes_from_blend.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/validation/blender-inspect.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/blender_facturacion_top_mask.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/blender.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/comparison-from-blend.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/t4-compare.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/comparison.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/t4-compare.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/ef1-routes.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "geometric",
+      "generator": "tools/docs/validation/ef1-routes.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/grid_passenger_ab.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/grid_passenger_facturacion.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/grid_robot_ab.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/grid_robot_facturacion.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/sheets.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/integrity-regression.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/tests/t4-integrity.regression.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/pdf-scale.json",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/validation/robot-pdf-scale.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/webgl_ab_top_mask.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/webgl_ab_top_shaded.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/webgl_facturacion_top_mask.png",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "docs/technical/validation/t4/webgl_facturacion_top_shaded.jpg",
+      "regenerated": true,
+      "result": "binary",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "tools/docs/.cache/release/terminal_ab_textured.glb",
+      "regenerated": true,
+      "result": "geometric",
+      "detail": {
+        "nodes": 169,
+        "maxDevM": 0
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "tools/docs/.cache/release/terminal_facturacion_textured.glb",
+      "regenerated": true,
+      "result": "geometric",
+      "detail": {
+        "nodes": 205,
+        "maxDevM": 0
+      },
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/browser.ts"
+    },
+    {
+      "path": "tools/docs/.cache/release/terminal_t4.blend",
+      "regenerated": true,
+      "result": "geometric",
+      "detail": "compressed .blend differs byte for byte; its boxes (docs/technical/validation/t4/blender_bboxes.json) are identical",
+      "reproducibility": "visual",
+      "generator": "tools/docs/t4/blender.ts"
+    }
+  ]
+}

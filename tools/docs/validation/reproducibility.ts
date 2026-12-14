@@ -9,7 +9,11 @@
 //   - geometric   GLB with the same nodes and the same world boxes (≤ 1e-6 m), read from its own vertex data;
 //   - differs     none of the above; the size of the difference is reported (share of differing samples, largest delta);
 //   - not regenerated  the output was not rewritten by the run (its generator failed or does not write it there).
-// The .blend files are compared through the boxes their generator writes next to them (blender_bboxes.json).
+// F.3.1 (Codex review of F.3, F3R-11…F3R-14): only GENERATION metadata is blanked (the /Info dates and the trailer /ID of
+// a PDF; generatedAt and builtAtUtc of a JSON document), every page of a PDF is counted and compared, the mesh nodes of a GLB
+// are compared as a multiset (duplicates kept), and a .blend is equivalent only through the native inspection of the
+// regenerated file itself (blender-inspect.ts runs after the Blender generators). Helpers in lib/compare.ts.
+// In the MAIN tree the tool writes only docs/technical/validation/reproducibility.json and its manifest entry.
 // Phases: --prepare (worktree at HEAD, npm ci at the root and in tools/docs, the caches outside Git copied: private release,
 // verified against release.json, and the delivery build of 7976663), --run (the commands, in the documented order, one log
 // each), --compare (writes docs/technical/validation/reproducibility.json in the MAIN tree). Without a phase, all three.
@@ -20,7 +24,7 @@ import { join } from 'node:path';
 import { abs, REPO, sha256File } from '../lib/env.ts';
 import { entries, record } from '../lib/manifest.ts';
 import { pixelDiff, pixelHash } from '../lib/png.ts';
-import { glbBoxes } from './glb.ts';
+import { blendEquivalent, compareGlbNodes, glbMeshNodes, jsonBlankGeneration, pdfBlankGeneration, pdfPages } from '../lib/compare.ts';
 
 // «.noindex»: Spotlight does not index the folder (a worktree with two node_modules made the machine busy during F.3)
 const BASE = 'tools/docs/.cache/repro.noindex', TREE = abs(`${BASE}/tree`), LOGS = abs(`${BASE}/logs`), OUT = 'docs/technical/validation/reproducibility.json';
@@ -54,6 +58,8 @@ export const COMMANDS: string[][] = [
   ['tools/docs/validation/tests/t4-blender.regression.ts'], ['tools/docs/validation/tests/t4-integrity.regression.ts'], ['tools/docs/validation/tests/architecture-diagrams.regression.ts'],
   ['tools/docs/validation/tests/readme-evidence.regression.ts'], ['tools/docs/validation/tests/final-validation.regression.ts'],
   ['tools/docs/i18n/check-originals.ts'], ['tools/docs/validation/png-metadata.ts'], ['tools/docs/validation/references.ts'],
+  // F.3.1 (F3R-5): the determinism check is a generator of the manifest too (determinism.json)
+  ['tools/docs/validation/determinism.ts'],
 ];
 
 if (has('--prepare')) {
@@ -83,8 +89,6 @@ if (has('--run')) {
 }
 
 // ------------------------------------------------------------------ comparison
-const BLANK_PDF = (b: Buffer) => Buffer.from(b.toString('latin1').replace(/\/(CreationDate|ModDate)\s*\([^)]*\)/g, '/$1 ()').replace(/\/ID\s*\[\s*<[0-9a-fA-F]*>\s*<[0-9a-fA-F]*>\s*\]/g, '/ID []'), 'latin1');
-const BLANK_TEXT = (s: string) => s.replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z/g, '<t>');
 const tmp = abs(`${BASE}/raster`);
 function raster(path: string, tag: string, width?: number): Buffer {
   mkdirSync(tmp, { recursive: true });
@@ -104,21 +108,26 @@ function compare(path: string, startedMs: number): Omit<Row, 'reproducibility' |
   if (ext === 'png') return pixelHash(x).sha256 === pixelHash(y).sha256 ? { path, regenerated, result: 'pixels' } : { path, regenerated, result: 'differs', detail: pixelDiff(x, y) };
   if (ext === 'jpg' || ext === 'jpeg') { const p = raster(a, 'a'), q = raster(b, 'b'); return pixelHash(p).sha256 === pixelHash(q).sha256 ? { path, regenerated, result: 'pixels' } : { path, regenerated, result: 'differs', detail: pixelDiff(p, q) }; }
   if (ext === 'pdf') {
-    if (BLANK_PDF(x).equals(BLANK_PDF(y))) return { path, regenerated, result: 'metadata', detail: 'same bytes once /CreationDate, /ModDate and /ID are blanked' };
+    const pages = [pdfPages(x), pdfPages(y)];
+    if (pages[0] !== pages[1]) return { path, regenerated, result: 'differs', detail: { pages } };
+    const pa = pdfBlankGeneration(x), pb = pdfBlankGeneration(y);
+    if (pa.bytes.equals(pb.bytes)) return { path, regenerated, result: 'metadata', detail: { pages: pages[0], blanked: [...new Set([...pa.blanked, ...pb.blanked])] } };
+    // sips rasterizes the first page only: a multi-page PDF that differs beyond its metadata is reported as different
+    if (pages[0] !== 1) return { path, regenerated, result: 'differs', detail: { pages: pages[0], note: 'content differs; multi-page PDF not rasterized page by page' } };
     const p = raster(a, 'a', 2480), q = raster(b, 'b', 2480);
-    return pixelHash(p).sha256 === pixelHash(q).sha256 ? { path, regenerated, result: 'pixels', detail: 'rasterized with sips at 2480 px' } : { path, regenerated, result: 'differs', detail: { raster2480: pixelDiff(p, q) } };
+    return pixelHash(p).sha256 === pixelHash(q).sha256 ? { path, regenerated, result: 'pixels', detail: { pages: 1, raster: 'sips, 2480 px' } } : { path, regenerated, result: 'differs', detail: { pages: 1, raster2480: pixelDiff(p, q) } };
   }
   if (ext === 'glb') {
     try {
-      const p = glbBoxes(a), q = glbBoxes(join(TREE, path)), keys = [...new Set([...Object.keys(p), ...Object.keys(q)])];
-      const dev = Math.max(0, ...keys.map((k) => (p[k] && q[k] ? Math.max(...[0, 1, 2].flatMap((i) => [Math.abs(p[k]!.min[i]! - q[k]!.min[i]!), Math.abs(p[k]!.max[i]! - q[k]!.max[i]!)])) : Infinity)));
-      return dev <= 1e-6 ? { path, regenerated, result: 'geometric', detail: { nodes: keys.length, maxDevM: dev } } : { path, regenerated, result: 'differs', detail: { nodes: keys.length, maxDevM: dev } };
+      const c = compareGlbNodes(glbMeshNodes(a), glbMeshNodes(b));
+      return { path, regenerated, result: c.equal ? 'geometric' : 'differs', detail: c };
     } catch (e) { return { path, regenerated, result: 'differs', detail: `GLB not comparable: ${(e as Error).message}` }; }
   }
   if (['json', 'svg', 'md', 'csv', 'dxf', 'mmd', 'txt', 'html'].includes(ext)) {
-    const s = x.toString('utf8'), t = y.toString('utf8');
-    if (BLANK_TEXT(s) === BLANK_TEXT(t)) return { path, regenerated, result: 'metadata', detail: 'same text once ISO timestamps are blanked' };
-    const la = s.split('\n'), lb = t.split('\n'); let changed = 0; for (let i = 0; i < Math.max(la.length, lb.length); i++) if (BLANK_TEXT(la[i] ?? '') !== BLANK_TEXT(lb[i] ?? '')) changed++;
+    const s1 = x.toString('utf8'), t1 = y.toString('utf8');
+    const ja = ext === 'json' ? jsonBlankGeneration(s1) : null, jb = ext === 'json' ? jsonBlankGeneration(t1) : null;
+    if (ja && jb && ja.text === jb.text) return { path, regenerated, result: 'metadata', detail: { blanked: [...new Set([...ja.blanked, ...jb.blanked])] } };
+    const la = s1.split('\n'), lb = t1.split('\n'); let changed = 0; for (let i = 0; i < Math.max(la.length, lb.length); i++) if ((la[i] ?? '') !== (lb[i] ?? '')) changed++;
     return { path, regenerated, result: 'differs', detail: { linesMain: la.length, linesRegenerated: lb.length, changedLines: changed } };
   }
   return { path, regenerated, result: 'differs', detail: `binary differs (${ext})` };
@@ -129,22 +138,28 @@ if (has('--compare')) {
   const prepared = JSON.parse(readFileSync(join(TREE, '..', 'prepared.json'), 'utf8')) as { commit: string };
   const scriptOf = (c: string) => c.split(' ').find((t) => t.endsWith('.ts')) ?? '';
   const rows: Row[] = entries().filter((e) => !e.path.endsWith('manifest.json') && e.path !== OUT).map((e) => ({ ...compare(e.path, run.startedMs), reproducibility: e.reproducibility, generator: scriptOf(e.command) }));
-  // the .blend files: equivalent when the boxes written next to them are identical
+  // the .blend files: equivalent only through the native inspection of the regenerated file (F3R-14)
+  const INSP = 'docs/technical/validation/blender-inspection.json', treeInsp = join(TREE, INSP);
+  const inspRegenerated = existsSync(treeInsp) && statSync(treeInsp).mtimeMs >= run.startedMs;
   for (const r of rows.filter((x) => x.path.endsWith('.blend') && x.result === 'differs')) {
-    const boxes = r.path.includes('companero') ? 'docs/technical/validation/robot/blender_bboxes.json' : 'docs/technical/validation/t4/blender_bboxes.json';
-    const br = rows.find((x) => x.path === boxes);
-    if (br && (br.result === 'binary' || br.result === 'metadata')) { r.result = 'geometric'; r.detail = `compressed .blend differs byte for byte; its boxes (${boxes}) are ${br.result === 'binary' ? 'identical' : 'identical except timestamps'}`; }
+    const kind = r.path.includes('companero') ? 'robot' : 't4';
+    if (!inspRegenerated) { r.detail = 'compressed .blend differs byte for byte; no native inspection of the regenerated file in this run'; continue; }
+    const v = blendEquivalent(JSON.parse(readFileSync(abs(INSP), 'utf8')), JSON.parse(readFileSync(treeInsp, 'utf8')), kind, sha256File(join(TREE, r.path)));
+    r.detail = `compressed .blend differs byte for byte; ${v.reason}`;
+    if (v.equivalent) r.result = 'geometric';
   }
   const count = (f: (r: Row) => boolean) => rows.filter(f).length;
   const classes = ['binary', 'metadata', 'pixels', 'geometric', 'differs', 'not regenerated', 'missing'] as const;
   const byRepro = Object.fromEntries(['geometric', 'visual', 'documentary'].map((k) => [k, Object.fromEntries(classes.map((c) => [c, count((r) => r.reproducibility === k && r.result === c)]))]));
   const geometricNotIdentical = rows.filter((r) => r.reproducibility === 'geometric' && r.result !== 'binary').map((r) => ({ path: r.path, result: r.result, detail: r.detail }));
   writeFileSync(abs(OUT), JSON.stringify({
-    note: 'Full reproducibility check (F.3.3): every resource of the manifest produced again with the documented commands in an isolated worktree of the committed state, then compared with the committed file. binary = same SHA-256; metadata = same once generation dates are blanked (PDF /CreationDate, /ModDate, /ID; ISO timestamps in text); pixels = same decoded pixels (PNG; JPEG and PDF through sips); geometric = GLB with the same nodes and world boxes (≤ 1e-6 m), or a .blend whose boxes are identical; differs = none of these, with the size of the difference; not regenerated = not rewritten by the run.',
+    note: 'Full reproducibility check (F.3.3): every resource of the manifest produced again with the documented commands in an isolated worktree of the committed state, then compared with the committed file. binary = same SHA-256; metadata = same once ONLY the generation metadata is blanked (PDF: /CreationDate and /ModDate of the /Info dictionary, trailer /ID, same page count; JSON: generatedAt, builtAtUtc); pixels = same resolved RGBA pixels (PNG; JPEG and single-page PDF rasterized by sips); geometric = GLB whose mesh nodes pair one to one by name and world box (≤ 1e-6 m, duplicates kept), or a .blend whose native inspection equals the committed one; differs = none of these, with the size of the difference; not regenerated = not rewritten by the run.',
     commit: prepared.commit, startedAt: run.startedAt, finishedAt: run.finishedAt, commands: run.runs,
+    mainTreeWrites: [OUT, 'docs/technical/validation/manifest.json (the entry of reproducibility.json only)'],
+    notRegeneratedMeans: 'not rewritten during the run: an output of a run outside the generators (F.3 evidence of the clean clones), or of a generator absent from the commands above',
     summary: Object.fromEntries(classes.map((c) => [c, count((r) => r.result === c)])), byReproducibilityClass: byRepro, geometricNotBinary: geometricNotIdentical, rows,
   }, null, 2) + '\n');
-  record(OUT, { format: 'json', reproducibility: 'documentary', command: 'node --no-warnings tools/docs/validation/reproducibility.ts', sources: ['tools/docs/validation/reproducibility.ts', 'tools/docs/lib/png.ts', 'tools/docs/validation/glb.ts'], tools: { sips: 'macOS sips' } });
+  record(OUT, { format: 'json', reproducibility: 'documentary', command: 'node --no-warnings tools/docs/validation/reproducibility.ts', sources: ['tools/docs/validation/reproducibility.ts', 'tools/docs/lib/png.ts', 'tools/docs/lib/compare.ts'], tools: { sips: 'macOS sips' } });
   console.log(`${rows.length} outputs · ${classes.map((c) => `${c} ${count((r) => r.result === c)}`).join(' · ')}`);
   for (const r of rows.filter((x) => x.result === 'differs' || x.result === 'missing' || x.result === 'not regenerated')) console.log(`  ${r.result.padEnd(15)} ${r.path} ${r.detail ? JSON.stringify(r.detail).slice(0, 140) : ''}`);
 }

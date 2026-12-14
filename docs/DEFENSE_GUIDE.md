@@ -23,13 +23,17 @@ npm run build && npm run preview     # production build, served at http://localh
 |---|---|---|
 | Passenger | `http://localhost:4173/` | The participant's window; it runs the simulation |
 | Researcher | `http://localhost:4173/?view=researcher` | Another window; never shown to the participant |
-| Operator, C09 Wizard of Oz | `http://localhost:4173/?view=operator` | Another window; the passenger must be opened with `?mode=wizard` |
+| Operator, C09 Wizard of Oz | `http://localhost:4173/?view=operator` | Another window, for the operator. The passenger window is then `http://localhost:4173/?mode=wizard`; C09 accepts only the A/B mission, task T-A, fixed guiding and collisions off, and refuses another scenario, task, guiding or collision setting |
 | Replay, C10 | `http://localhost:4173/?view=replay` | Loads an exported JSON and replays it |
 | Inspection, C01 | `http://localhost:4173/?view=inspect` | The 32 catalogued interface states |
 | Check-in scenario | `http://localhost:4173/?scenario=facturacion` | Realistic check-in (D-028), boarding pass and board (F key) |
-| Conditions (D-031) | add `&following=adaptive` and/or `&collisions=on` to the passenger URL | Adaptive following, collisions |
+| Adaptive following (D-031) | `http://localhost:4173/?following=adaptive` | The robot waits for a passenger who falls more than 6 m behind for 2 s («Te espero aquí») |
+| Collisions (D-031) | `http://localhost:4173/?collisions=on` | The robot stops in front of the passenger |
+| Both, or with check-in | `http://localhost:4173/?following=adaptive&collisions=on` · `http://localhost:4173/?scenario=facturacion&following=adaptive&collisions=on` | The first parameter goes after `?`, the next ones after `&` |
 
 Only one passenger window can be active per researcher view. Reloading the passenger window starts a new session.
+
+**How to write the parameters:** the first one goes after `?`, the next ones after `&`. `http://localhost:4173/&following=adaptive` is a different address, not a parameter: it opens the mission with fixed guiding. Every link of this table was opened in the F.3.1 rehearsal and its effect read from the application ([`f3/rehearsal-f3.1.json`](technical/validation/f3/rehearsal-f3.1.json), `guideUrls`).
 
 ## 3. Controls of the passenger
 

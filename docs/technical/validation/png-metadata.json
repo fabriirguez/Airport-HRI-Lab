@@ -1,5 +1,5 @@
 {
-  "note": "Text chunks of the PNG files tracked by Git. «normalized» = files whose text chunks were removed by this tool, with their decoded pixels checked identical (lib/png.ts: IDAT inflated and unfiltered, plus PLTE/tRNS). Values that hold a local path are not copied.",
+  "note": "Text chunks (tEXt, zTXt, iTXt decoded; tIME) of the PNG files tracked by Git. «normalized» = files whose text chunks were removed by this tool; on every scan each is checked again against its version before the normalization (beforeRef), comparing the resolved RGBA pixels (lib/png.ts, F.3.1). Values that hold a local path are not copied.",
   "tracked": 200,
   "withTextChunks": 0,
   "withBlenderMetadata": [],
@@ -27,9 +27,12 @@
         "height": 2050,
         "colorType": 6,
         "bitDepth": 8,
-        "sha256": "8032700a990ca44f222e9b0f8d65c9d06604f682f49853843a04cd7e71db857a",
-        "identical": true
-      }
+        "sha256": "4e771b68f958b34b47675ea34c7ec8c60846702fef48cb3cebf95fa47673d863",
+        "identical": true,
+        "hash": "resolved RGBA, 16 bits per sample (lib/png.ts, F.3.1)"
+      },
+      "beforeRef": "5968f7a",
+      "textChunksNow": 0
     },
     {
       "path": "docs/technical/validation/robot/blender_leftSide_mask.png",
@@ -52,9 +55,12 @@
         "height": 2050,
         "colorType": 6,
         "bitDepth": 8,
-        "sha256": "b930d650bbacbdd89b21fef1a8836b5522c5375b595b63282756ebad227b7589",
-        "identical": true
-      }
+        "sha256": "7fcb379b06055a1c40d184d7fd582981a80c77fda432d729ed658f692c5d2e17",
+        "identical": true,
+        "hash": "resolved RGBA, 16 bits per sample (lib/png.ts, F.3.1)"
+      },
+      "beforeRef": "5968f7a",
+      "textChunksNow": 0
     },
     {
       "path": "docs/technical/validation/robot/blender_top_mask.png",
@@ -77,9 +83,12 @@
         "height": 950,
         "colorType": 6,
         "bitDepth": 8,
-        "sha256": "c25150f30106b061b5bc5e0858ea9d8e00cc1b8d07c10cdda34b074c61941653",
-        "identical": true
-      }
+        "sha256": "80cdf59f7c8529bf6b3d9d6b349be2af771a81489b59d98610cad9b15db070d7",
+        "identical": true,
+        "hash": "resolved RGBA, 16 bits per sample (lib/png.ts, F.3.1)"
+      },
+      "beforeRef": "5968f7a",
+      "textChunksNow": 0
     },
     {
       "path": "docs/technical/validation/t4/blender_ab_top_mask.png",
@@ -102,9 +111,12 @@
         "height": 800,
         "colorType": 6,
         "bitDepth": 8,
-        "sha256": "0e6770ac68fffac56642c871c535a02063262dfb5630b830b52959a767753cb7",
-        "identical": true
-      }
+        "sha256": "be096a4ea6bf9c01b70d12963055e2a9cb199694b2b34ef24899c556a553e35c",
+        "identical": true,
+        "hash": "resolved RGBA, 16 bits per sample (lib/png.ts, F.3.1)"
+      },
+      "beforeRef": "5968f7a",
+      "textChunksNow": 0
     },
     {
       "path": "docs/technical/validation/t4/blender_facturacion_top_mask.png",
@@ -127,9 +139,12 @@
         "height": 800,
         "colorType": 6,
         "bitDepth": 8,
-        "sha256": "503019884091ea579feeef85cbec070329e7321d566f6f1ce7e8264a2eb6dd37",
-        "identical": true
-      }
+        "sha256": "365c7066ebde118c2fbc2fec6f08ad5a9e6ed0ee8de08a30c77b5b68e4cf302a",
+        "identical": true,
+        "hash": "resolved RGBA, 16 bits per sample (lib/png.ts, F.3.1)"
+      },
+      "beforeRef": "5968f7a",
+      "textChunksNow": 0
     }
   ],
   "rows": []
