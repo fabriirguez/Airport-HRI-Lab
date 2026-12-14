@@ -1,0 +1,329 @@
+{
+  "schema": "airport-hri-lab/t4-t12-schematic@1",
+  "note": "Own measurements (pixels of the T-12 p. 14 raster) converted to meters with the reference scale of t4-p2-scale.json. Coordinates relative to the hall: x from the west wall center line, y from the north wall center line. It neither contains nor reproduces the T-12 image (T-11).",
+  "scaleMPerPx": 0.2716,
+  "scaleRangeMPerPx": [
+    0.27149,
+    0.27536
+  ],
+  "readingErrorPx": 2,
+  "hall": {
+    "length": 350.15,
+    "depth": 56.22,
+    "lengthRange": [
+      350,
+      354.99
+    ],
+    "depthRange": [
+      56.2,
+      57
+    ]
+  },
+  "islands": [
+    {
+      "id": "R1",
+      "x0": 6.98,
+      "x1": 21.1,
+      "y0": 11,
+      "y1": 47.39
+    },
+    {
+      "id": "R2",
+      "x0": 42.83,
+      "x1": 56.95,
+      "y0": 11,
+      "y1": 47.39
+    },
+    {
+      "id": "R3",
+      "x0": 78.68,
+      "x1": 92.53,
+      "y0": 11,
+      "y1": 47.39
+    },
+    {
+      "id": "R4",
+      "x0": 114.53,
+      "x1": 128.66,
+      "y0": 11,
+      "y1": 47.39
+    },
+    {
+      "id": "R5",
+      "x0": 150.66,
+      "x1": 164.24,
+      "y0": 11,
+      "y1": 47.39
+    },
+    {
+      "id": "R6",
+      "x0": 186.24,
+      "x1": 199.27,
+      "y0": 11,
+      "y1": 47.39,
+      "note": "drawn with a dotted outline in the source"
+    },
+    {
+      "id": "R7",
+      "x0": 222.36,
+      "x1": 235.12,
+      "y0": 11,
+      "y1": 47.39
+    },
+    {
+      "id": "R8",
+      "x0": 258.21,
+      "x1": 271.79,
+      "y0": 11,
+      "y1": 47.39
+    },
+    {
+      "id": "R9",
+      "x0": 294.06,
+      "x1": 307.91,
+      "y0": 11,
+      "y1": 47.39
+    },
+    {
+      "id": "R10",
+      "x0": 329.91,
+      "x1": 343.76,
+      "y0": 11,
+      "y1": 47.39
+    }
+  ],
+  "pillars": {
+    "y": 28.11,
+    "x": [
+      -4.43,
+      31.42,
+      67.55,
+      103.13,
+      138.98,
+      174.83,
+      210.68,
+      246.8,
+      282.38,
+      318.23,
+      354.36
+    ]
+  },
+  "coreBand": {
+    "y0": 56.09,
+    "y1": 76.73
+  },
+  "accesses": [
+    {
+      "id": "AC-1",
+      "x0": 55.87,
+      "x1": 60.76,
+      "width": 4.89
+    },
+    {
+      "id": "AC-2",
+      "x0": 73.52,
+      "x1": 78.68,
+      "width": 5.16
+    },
+    {
+      "id": "AC-3",
+      "x0": 109.64,
+      "x1": 114.53,
+      "width": 4.89
+    },
+    {
+      "id": "AC-4",
+      "x0": 163.15,
+      "x1": 168.31,
+      "width": 5.16
+    },
+    {
+      "id": "AC-5",
+      "x0": 181.35,
+      "x1": 185.96,
+      "width": 4.62
+    },
+    {
+      "id": "AC-6",
+      "x0": 235.12,
+      "x1": 240.01,
+      "width": 4.89
+    },
+    {
+      "id": "AC-7",
+      "x0": 271.25,
+      "x1": 275.86,
+      "width": 4.62
+    },
+    {
+      "id": "AC-8",
+      "x0": 289.17,
+      "x1": 294.33,
+      "width": 5.16
+    }
+  ],
+  "security": {
+    "label": {
+      "x": 175.64,
+      "y": -22.68
+    },
+    "passagesX": [
+      152.83,
+      198.73
+    ]
+  },
+  "section": {
+    "west": 31.97,
+    "east": 175.24,
+    "length": 143.27,
+    "lengthRange": [
+      143.21,
+      145.25
+    ]
+  },
+  "metres": {
+    "islandWidth": {
+      "px": 50.4,
+      "mAtRef": 13.69,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        13.68,
+        13.88
+      ],
+      "rangeWithReading": [
+        12.91,
+        14.65
+      ]
+    },
+    "islandLength": {
+      "px": 134,
+      "mAtRef": 36.39,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        36.38,
+        36.9
+      ],
+      "rangeWithReading": [
+        35.61,
+        37.67
+      ]
+    },
+    "islandPitch": {
+      "px": 132.1,
+      "mAtRef": 35.86,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        35.85,
+        36.36
+      ],
+      "rangeWithReading": [
+        35.08,
+        37.13
+      ]
+    },
+    "pillarPitch": {
+      "px": 132.1,
+      "mAtRef": 35.88,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        35.86,
+        36.38
+      ],
+      "rangeWithReading": [
+        35.1,
+        37.14
+      ]
+    },
+    "northClear": {
+      "px": 40.5,
+      "mAtRef": 11,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        11,
+        11.15
+      ],
+      "rangeWithReading": [
+        10.23,
+        11.92
+      ]
+    },
+    "southClear": {
+      "px": 32.5,
+      "mAtRef": 8.83,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        8.82,
+        8.95
+      ],
+      "rangeWithReading": [
+        8.06,
+        9.72
+      ]
+    },
+    "southBand": {
+      "px": 75.5,
+      "mAtRef": 20.5,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        20.5,
+        20.79
+      ],
+      "rangeWithReading": [
+        19.73,
+        21.56
+      ]
+    },
+    "accessWidthMean": {
+      "px": 18.1,
+      "mAtRef": 4.92,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        4.92,
+        4.99
+      ],
+      "rangeWithReading": [
+        4.15,
+        5.76
+      ]
+    },
+    "accessWidthAC2": {
+      "px": 19,
+      "mAtRef": 5.16,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        5.16,
+        5.23
+      ],
+      "rangeWithReading": [
+        4.39,
+        6
+      ]
+    },
+    "hallLength": {
+      "px": 1289.2,
+      "mAtRef": 350.12,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        350,
+        355
+      ],
+      "rangeWithReading": [
+        349.23,
+        355.77
+      ]
+    },
+    "hallDepth": {
+      "px": 207,
+      "mAtRef": 56.22,
+      "readingM": 0.77,
+      "rangeByAxes": [
+        56.2,
+        57
+      ],
+      "rangeWithReading": [
+        55.43,
+        57.77
+      ]
+    }
+  }
+}

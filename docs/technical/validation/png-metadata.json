@@ -1,0 +1,151 @@
+{
+  "note": "Text chunks (tEXt, zTXt, iTXt decoded; tIME) of the PNG files tracked by Git. «normalized» = files whose text chunks were removed by this tool; on every scan each is checked again against its version before the normalization (beforeRef), comparing the resolved RGBA pixels (lib/png.ts, F.3.1). Values that hold a local path are not copied.",
+  "tracked": 200,
+  "withTextChunks": 0,
+  "withBlenderMetadata": [],
+  "withLocalPath": [],
+  "passed": true,
+  "normalized": [
+    {
+      "path": "docs/technical/validation/robot/blender_front_mask.png",
+      "bytesBefore": 54012,
+      "bytesAfter": 53809,
+      "sha256Before": "257c20da578aed50b9781f1b8c8e8936d0664def138ff95876be017c67548aea",
+      "sha256After": "401ad39acccd0cadafb1633ebec706df1b09785ba8a3c0e87f2868cf999e8eb0",
+      "removed": [
+        "File",
+        "Date",
+        "Time",
+        "Frame",
+        "Camera",
+        "Scene",
+        "RenderTime"
+      ],
+      "localPathRemoved": false,
+      "pixels": {
+        "width": 1200,
+        "height": 2050,
+        "colorType": 6,
+        "bitDepth": 8,
+        "sha256": "4e771b68f958b34b47675ea34c7ec8c60846702fef48cb3cebf95fa47673d863",
+        "identical": true,
+        "hash": "resolved RGBA, 16 bits per sample (lib/png.ts, F.3.1)"
+      },
+      "beforeRef": "5968f7a",
+      "textChunksNow": 0
+    },
+    {
+      "path": "docs/technical/validation/robot/blender_leftSide_mask.png",
+      "bytesBefore": 46984,
+      "bytesAfter": 46781,
+      "sha256Before": "a5470b4e116a0cec9746f8535dd8fd4952eca4328d2cb086fc66a5e8dd5483d4",
+      "sha256After": "c31ba21fad1ae134bacbc65dd7808909842b504941be8ec14108a8342faf7309",
+      "removed": [
+        "File",
+        "Date",
+        "Time",
+        "Frame",
+        "Camera",
+        "Scene",
+        "RenderTime"
+      ],
+      "localPathRemoved": false,
+      "pixels": {
+        "width": 1000,
+        "height": 2050,
+        "colorType": 6,
+        "bitDepth": 8,
+        "sha256": "7fcb379b06055a1c40d184d7fd582981a80c77fda432d729ed658f692c5d2e17",
+        "identical": true,
+        "hash": "resolved RGBA, 16 bits per sample (lib/png.ts, F.3.1)"
+      },
+      "beforeRef": "5968f7a",
+      "textChunksNow": 0
+    },
+    {
+      "path": "docs/technical/validation/robot/blender_top_mask.png",
+      "bytesBefore": 31618,
+      "bytesAfter": 31416,
+      "sha256Before": "a47ff1be9c98db1c53fb8b38758638690e028fd0bb214e0cc2e0b15e91089c41",
+      "sha256After": "02f1e44324590e00139d7a9570ac32fdb17d1e3d95d9cb6dea2ac066bed3b0aa",
+      "removed": [
+        "File",
+        "Date",
+        "Time",
+        "Frame",
+        "Camera",
+        "Scene",
+        "RenderTime"
+      ],
+      "localPathRemoved": false,
+      "pixels": {
+        "width": 1200,
+        "height": 950,
+        "colorType": 6,
+        "bitDepth": 8,
+        "sha256": "80cdf59f7c8529bf6b3d9d6b349be2af771a81489b59d98610cad9b15db070d7",
+        "identical": true,
+        "hash": "resolved RGBA, 16 bits per sample (lib/png.ts, F.3.1)"
+      },
+      "beforeRef": "5968f7a",
+      "textChunksNow": 0
+    },
+    {
+      "path": "docs/technical/validation/t4/blender_ab_top_mask.png",
+      "bytesBefore": 25676,
+      "bytesAfter": 25474,
+      "sha256Before": "ef46d7066e334aa265b111062a8cb5c022831134cf5155877169c3138f8c2244",
+      "sha256After": "34dfea11e99d13504fcab94561e3e42a1a2f116f92422c8dea86e0b5aae315e6",
+      "removed": [
+        "File",
+        "Date",
+        "Time",
+        "Frame",
+        "Camera",
+        "Scene",
+        "RenderTime"
+      ],
+      "localPathRemoved": false,
+      "pixels": {
+        "width": 1440,
+        "height": 800,
+        "colorType": 6,
+        "bitDepth": 8,
+        "sha256": "be096a4ea6bf9c01b70d12963055e2a9cb199694b2b34ef24899c556a553e35c",
+        "identical": true,
+        "hash": "resolved RGBA, 16 bits per sample (lib/png.ts, F.3.1)"
+      },
+      "beforeRef": "5968f7a",
+      "textChunksNow": 0
+    },
+    {
+      "path": "docs/technical/validation/t4/blender_facturacion_top_mask.png",
+      "bytesBefore": 27607,
+      "bytesAfter": 27405,
+      "sha256Before": "186a9f29abd14907d90bfc2b612ec0502877fd39261fe136f66e84ce7dc73ba5",
+      "sha256After": "6af97affb48432826ed6842796f6ba14599dcf0cd11f71eaef56983d534160be",
+      "removed": [
+        "File",
+        "Date",
+        "Time",
+        "Frame",
+        "Camera",
+        "Scene",
+        "RenderTime"
+      ],
+      "localPathRemoved": false,
+      "pixels": {
+        "width": 1440,
+        "height": 800,
+        "colorType": 6,
+        "bitDepth": 8,
+        "sha256": "365c7066ebde118c2fbc2fec6f08ad5a9e6ed0ee8de08a30c77b5b68e4cf302a",
+        "identical": true,
+        "hash": "resolved RGBA, 16 bits per sample (lib/png.ts, F.3.1)"
+      },
+      "beforeRef": "5968f7a",
+      "textChunksNow": 0
+    }
+  ],
+  "rows": []
+}

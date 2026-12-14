@@ -1,0 +1,38 @@
+%% ARQ-04 · Communication between windows (7976663). Derived from src/apps/shared/channel.ts, src/apps/shared/session.ts and the views.
+%% The nine ChannelMsg message kinds go between «». There is no network: BroadcastChannel only joins tabs of the same origin and profile.
+sequenceDiagram
+  autonumber
+  participant P as Passenger · PassengerApp
+  participant L as Web Lock
+  participant C as BroadcastChannel airport-hri-lab/v2
+  participant I as Researcher · ResearcherApp
+  participant O as Operator · OperatorApp
+  P->>L: navigator.locks.request(passenger-session, ifAvailable)
+  alt lock granted
+    L-->>P: creates MissionSim with a new sessionId
+  else busy after 9 attempts (8 retries every 250 ms)
+    L-->>P: BusyNotice · this tab neither simulates nor emits
+  end
+  P->>C: «events» with the whole log and «snapshot»
+  I->>C: «hello» (OperatorApp too, when it opens)
+  C->>P: «hello»
+  P->>C: «events» with the whole log and «snapshot»
+  loop while the session lives
+    P->>C: «snapshot» (sessionId, snap, sentAt) at most once every 100 ms, or forced after an action
+    P->>C: «events» in 100 ms batches
+  end
+  Note over C,O: bindingReducer() binds each view to ONE session<br/>and switches if it sends «bye» or is silent for more than STALE_MS = 3000 ms
+  I->>C: «command» (cmd help, abandon, reset or export · sessionId · attempt)
+  C->>P: «command»
+  P->>P: applyCommand() checks session and attempt
+  P->>C: «command_result» (applied or rejected with a reason)
+  opt cmd export
+    P->>C: «export» with exportSession()
+    C->>I: «export» → downloads the JSON or a CSV
+  end
+  O->>C: «wizard» (op, sessionId, attempt, turn, commandId)
+  C->>P: «wizard» (only one C09 session handles it)
+  P->>P: applyWizardCommand() checks session, repeated id, attempt and turn
+  P->>C: «wizard_result» (applied or rejected with a reason)
+  P->>C: «bye» on pagehide (close or reload) with exportSession()
+  C->>I: «bye» → the session is archived and can be downloaded

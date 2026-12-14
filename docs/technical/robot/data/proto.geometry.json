@@ -1,0 +1,622 @@
+{
+  "schema": "airport-hri-lab/robot-geometry@1",
+  "model": {
+    "id": "proto",
+    "name": "Phase 0 prototype (parametric archetype)",
+    "commit": "831048e",
+    "date": "2026-12-01",
+    "files": [
+      "tools/robot-proto/robot-geometry.mjs",
+      "tools/robot-proto/robot-params.json"
+    ],
+    "decisions": [
+      "D-005",
+      "D-011"
+    ],
+    "role": "Initial form study; exported to GLB in Node"
+  },
+  "units": "mm (bbox) · m (local transforms, three.js)",
+  "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint center",
+  "meshCount": 9,
+  "triangles": 3068,
+  "envelopeMm": {
+    "all": {
+      "min": [
+        -275,
+        0,
+        -275
+      ],
+      "max": [
+        275,
+        1400,
+        275
+      ]
+    }
+  },
+  "meshes": [
+    {
+      "name": "base",
+      "path": "base",
+      "geometry": "CylinderGeometry",
+      "params": {
+        "radiusTop": 0.275,
+        "radiusBottom": 0.26125,
+        "height": 0.22,
+        "radialSegments": 32,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185
+      },
+      "vertices": 196,
+      "triangles": 128,
+      "local": {
+        "position": [
+          0,
+          0.11,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -275,
+          0,
+          -275
+        ],
+        "max": [
+          275,
+          220,
+          275
+        ],
+        "size": [
+          550,
+          220,
+          550
+        ],
+        "centre": [
+          0,
+          110,
+          0
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#2b2f36",
+        "roughness": 0.8,
+        "metalness": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "tools/robot-proto/robot-geometry.mjs:16"
+    },
+    {
+      "name": "bumper",
+      "path": "bumper",
+      "geometry": "TorusGeometry",
+      "params": {
+        "radius": 0.25,
+        "tube": 0.025,
+        "radialSegments": 10,
+        "tubularSegments": 32,
+        "arc": 6.283185,
+        "thetaStart": 0,
+        "thetaLength": 6.283185
+      },
+      "vertices": 363,
+      "triangles": 640,
+      "local": {
+        "position": [
+          0,
+          0.077,
+          0
+        ],
+        "rotation": [
+          1.570796,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -275,
+          53.2,
+          -275
+        ],
+        "max": [
+          275,
+          100.8,
+          275
+        ],
+        "size": [
+          550,
+          47.6,
+          550
+        ],
+        "centre": [
+          0,
+          77,
+          0
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#2f6fdb",
+        "roughness": 0.4,
+        "metalness": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "tools/robot-proto/robot-geometry.mjs:18"
+    },
+    {
+      "name": "body",
+      "path": "body",
+      "geometry": "CylinderGeometry",
+      "params": {
+        "radiusTop": 0.23375,
+        "radiusBottom": 0.275,
+        "height": 0.924,
+        "radialSegments": 32,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185
+      },
+      "vertices": 196,
+      "triangles": 128,
+      "local": {
+        "position": [
+          0,
+          0.682,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -275,
+          220,
+          -275
+        ],
+        "max": [
+          275,
+          1144,
+          275
+        ],
+        "size": [
+          550,
+          924,
+          550
+        ],
+        "centre": [
+          0,
+          682,
+          0
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#f2f3f5",
+        "roughness": 0.6,
+        "metalness": 0.05,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "tools/robot-proto/robot-geometry.mjs:26"
+    },
+    {
+      "name": "screen",
+      "path": "screen",
+      "geometry": "BoxGeometry",
+      "params": {
+        "width": 0.3,
+        "height": 0.42,
+        "depth": 0.02,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "vertices": 24,
+      "triangles": 12,
+      "local": {
+        "position": [
+          0,
+          1.1,
+          0.216857
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -150,
+          890,
+          206.9
+        ],
+        "max": [
+          150,
+          1310,
+          226.9
+        ],
+        "size": [
+          300,
+          420,
+          20
+        ],
+        "centre": [
+          0,
+          1100,
+          216.9
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#101418",
+        "roughness": 0.2,
+        "metalness": 0,
+        "emissive": "#1b2a44",
+        "emissiveIntensity": 0.6,
+        "side": "front"
+      },
+      "source": "tools/robot-proto/robot-geometry.mjs:30"
+    },
+    {
+      "name": "bezel",
+      "path": "bezel",
+      "geometry": "BoxGeometry",
+      "params": {
+        "width": 0.33,
+        "height": 0.45,
+        "depth": 0.012,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "vertices": 24,
+      "triangles": 12,
+      "local": {
+        "position": [
+          0,
+          1.1,
+          0.210857
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -165,
+          875,
+          204.9
+        ],
+        "max": [
+          165,
+          1325,
+          216.9
+        ],
+        "size": [
+          330,
+          450,
+          12
+        ],
+        "centre": [
+          0,
+          1100,
+          210.9
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#2b2f36",
+        "roughness": 0.8,
+        "metalness": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "tools/robot-proto/robot-geometry.mjs:36"
+    },
+    {
+      "name": "head",
+      "path": "head",
+      "geometry": "SphereGeometry",
+      "params": {
+        "radius": 0.16,
+        "widthSegments": 32,
+        "heightSegments": 24,
+        "phiStart": 0,
+        "phiLength": 6.283185,
+        "thetaStart": 0,
+        "thetaLength": 3.141593
+      },
+      "vertices": 825,
+      "triangles": 1472,
+      "local": {
+        "position": [
+          0,
+          1.24,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -160,
+          1080,
+          -160
+        ],
+        "max": [
+          160,
+          1400,
+          160
+        ],
+        "size": [
+          320,
+          320,
+          320
+        ],
+        "centre": [
+          0,
+          1240,
+          0
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#f2f3f5",
+        "roughness": 0.6,
+        "metalness": 0.05,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "tools/robot-proto/robot-geometry.mjs:40"
+    },
+    {
+      "name": "statusRing",
+      "path": "statusRing",
+      "geometry": "TorusGeometry",
+      "params": {
+        "radius": 0.144,
+        "tube": 0.012,
+        "radialSegments": 8,
+        "tubularSegments": 40,
+        "arc": 6.283185,
+        "thetaStart": 0,
+        "thetaLength": 6.283185
+      },
+      "vertices": 369,
+      "triangles": 640,
+      "local": {
+        "position": [
+          0,
+          1.208,
+          0
+        ],
+        "rotation": [
+          1.570796,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -156,
+          1196,
+          -156
+        ],
+        "max": [
+          156,
+          1220,
+          156
+        ],
+        "size": [
+          312,
+          24,
+          312
+        ],
+        "centre": [
+          0,
+          1208,
+          0
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#2f6fdb",
+        "roughness": 0.4,
+        "metalness": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "tools/robot-proto/robot-geometry.mjs:42"
+    },
+    {
+      "name": "sensorBand",
+      "path": "sensorBand",
+      "geometry": "BoxGeometry",
+      "params": {
+        "width": 0.192,
+        "height": 0.03,
+        "depth": 0.02,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "vertices": 24,
+      "triangles": 12,
+      "local": {
+        "position": [
+          0,
+          1.26,
+          0.152
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -96,
+          1245,
+          142
+        ],
+        "max": [
+          96,
+          1275,
+          162
+        ],
+        "size": [
+          192,
+          30,
+          20
+        ],
+        "centre": [
+          0,
+          1260,
+          152
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#2b2f36",
+        "roughness": 0.8,
+        "metalness": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "tools/robot-proto/robot-geometry.mjs:46"
+    },
+    {
+      "name": "headingMarker",
+      "path": "headingMarker",
+      "geometry": "ConeGeometry",
+      "params": {
+        "radius": 0.05,
+        "height": 0.1,
+        "radialSegments": 12,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185
+      },
+      "vertices": 51,
+      "triangles": 24,
+      "local": {
+        "position": [
+          0,
+          0.25,
+          0.195
+        ],
+        "rotation": [
+          1.570796,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -50,
+          200,
+          145
+        ],
+        "max": [
+          50,
+          300,
+          245
+        ],
+        "size": [
+          100,
+          100,
+          100
+        ],
+        "centre": [
+          0,
+          250,
+          195
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#2f6fdb",
+        "roughness": 0.4,
+        "metalness": 0,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "tools/robot-proto/robot-geometry.mjs:50"
+    }
+  ]
+}

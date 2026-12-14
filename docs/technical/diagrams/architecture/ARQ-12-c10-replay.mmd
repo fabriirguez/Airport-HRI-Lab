@@ -1,0 +1,15 @@
+%% ARQ-12 · Replay of C10 sessions (block 10, D-034). Derived from src/sim/replay/replay.ts and src/apps/replay/ReplayApp.tsx.
+%% It is not a simulation: MissionSim is not run again; only the exported file is read.
+flowchart TB
+  F["Exported file<br/>schema airport-hri-lab/session@…"] --> LD["ReplayApp · load()<br/>requires schema to start with airport-hri-lab/session@<br/>and a known scenario"]
+  LD --> SR["SessionReplay()<br/>compares floor plan, scenario, check-in and C09 script by hash<br/>a different hash with the same identifier → file rejected"]
+  SR --> CP["compat<br/>faithful texts only for 0.3.0-b8 and 0.4.0-b9 with the verified configuration<br/>attempt of each pose recorded, or reconstructed from the resets"]
+  SR --> MK["marks · labeled events: Empezar (Start), Guíame (Guide me), Robot en destino (Robot at destination)…"]
+  CT["Controls: Reproducir (Play) or Pausa (Pause) · speed ×0.5 ×1 ×2 ×4<br/>previous or next mark · time slider"] --> AT
+  MK --> CT
+  SR --> AT["at(t)"]
+  AT --> FO["folds the events with t_elapsed up to t<br/>attempt · robot state · screen · C09 state"]
+  AT --> IP["exact poses at each sample, interpolated between two samples<br/>of the same attempt and held after the last one"]
+  FO & IP --> FR["ReplayFrame<br/>snapshot + fidelity of each datum:<br/>exact · interpolated · held · estimated · missing"]
+  FR --> UI["useMissionUi.setSnap() → Kiosk · TaskCard · RobotActor · MiniMap"]
+  NO["Not reconstructed: planned path, dwell and following timers,<br/>camera of the participant · remaining distance estimated in a straight line"] -.- FR

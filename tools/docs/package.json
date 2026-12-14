@@ -1,0 +1,12 @@
+{
+  "name": "airport-hri-lab-docs-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Documentation-only tools (docs branch). Not part of the simulator runtime; the root package.json is unchanged.",
+  "devDependencies": {
+    "gltf-validator": "2.0.0-dev.3.10",
+    "mermaid": "12.4.1",
+    "yaml": "2.9.1"
+  }
+}

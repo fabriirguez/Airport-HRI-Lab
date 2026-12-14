@@ -1,0 +1,149 @@
+{
+  "note": "E-F1: the route lengths of proposal C (33b6186) and of the final version. Same plan and same cells; the final lengths add the two segments that D-022 (8a91a40, src/sim/nav/astar.ts) introduced between the exact origin and goal and the centers of their cells. The historical figures are kept as recorded.",
+  "historicalCommit": "33b6186",
+  "d022Commit": "8a91a40",
+  "checks": [
+    {
+      "id": "historical-reproduced",
+      "ok": true,
+      "detail": {
+        "run": {
+          "CK-A": {
+            "robotM": 35.51,
+            "passengerM": 38.01
+          },
+          "CK-B": {
+            "robotM": 35.6,
+            "passengerM": 38.08
+          }
+        },
+        "recorded": {
+          "CK-A": {
+            "robotM": 35.51,
+            "passengerM": 38.01
+          },
+          "CK-B": {
+            "robotM": 35.6,
+            "passengerM": 38.08
+          }
+        }
+      }
+    },
+    {
+      "id": "d022-gives-final",
+      "ok": true,
+      "detail": {
+        "run": {
+          "CK-A": {
+            "robotM": 35.87,
+            "passengerM": 38.37
+          },
+          "CK-B": {
+            "robotM": 35.95,
+            "passengerM": 38.43
+          }
+        },
+        "navigationJson": {
+          "CK-A": {
+            "robotM": 35.87,
+            "passengerM": 38.37
+          },
+          "CK-B": {
+            "robotM": 35.95,
+            "passengerM": 38.43
+          }
+        }
+      }
+    },
+    {
+      "id": "same-plan-in-both-runs",
+      "ok": true,
+      "detail": "ea196438ea585c7f897579dd27ad6d1af9d43e1f4708cf101b708d6118b4505c"
+    },
+    {
+      "id": "only-astar-changed",
+      "ok": true,
+      "detail": {
+        "filesThatDifferBetweenTheTwoTrees": [
+          "src/sim/nav/astar.ts"
+        ],
+        "srcSimChangedInRange": [
+          "src/sim/nav/astar.ts"
+        ],
+        "srcAndToolsFloorplanChangedInRange": [
+          "src/apps/researcher/ResearcherApp.tsx",
+          "src/data/floorplans/t4-p2-checkin.json",
+          "src/data/scenarios/t4-p2-checkin.scenario.json",
+          "src/scene/Terminal.tsx",
+          "src/sim/nav/astar.ts",
+          "tools/floorplan/compare.ts",
+          "tools/floorplan/compile.ts",
+          "tools/floorplan/figure.ts",
+          "tools/floorplan/proposal.ts",
+          "tools/floorplan/render.ts",
+          "tools/floorplan/scale.ts"
+        ]
+      }
+    },
+    {
+      "id": "decomposition",
+      "ok": true,
+      "detail": [
+        {
+          "route": "CK-A robot",
+          "centrePathM": 35.5141,
+          "originSegmentM": 0.1768,
+          "goalSegmentM": 0.1768,
+          "sumM": 35.8676,
+          "d022PathM": 35.8676,
+          "sameCells": true,
+          "decomposes": true
+        },
+        {
+          "route": "CK-A passenger",
+          "centrePathM": 38.0132,
+          "originSegmentM": 0.1768,
+          "goalSegmentM": 0.1768,
+          "sumM": 38.3667,
+          "d022PathM": 38.3667,
+          "sameCells": true,
+          "decomposes": true
+        },
+        {
+          "route": "CK-B robot",
+          "centrePathM": 35.5985,
+          "originSegmentM": 0.1768,
+          "goalSegmentM": 0.1768,
+          "sumM": 35.952,
+          "d022PathM": 35.952,
+          "sameCells": true,
+          "decomposes": true
+        },
+        {
+          "route": "CK-B passenger",
+          "centrePathM": 38.0789,
+          "originSegmentM": 0.1768,
+          "goalSegmentM": 0.1768,
+          "sumM": 38.4324,
+          "d022PathM": 38.4324,
+          "sameCells": true,
+          "decomposes": true
+        }
+      ]
+    },
+    {
+      "id": "proposal-c-equals-active-geometry",
+      "ok": true,
+      "detail": {
+        "differingFields": [
+          "id",
+          "version",
+          "floorplanHash"
+        ],
+        "activeHash": "1c6707e1dba851d7ce690c01951356f78517b5d5d8f4dc7c6a8543eeefe525fa",
+        "proposalHash": "ea196438ea585c7f897579dd27ad6d1af9d43e1f4708cf101b708d6118b4505c"
+      }
+    }
+  ],
+  "passed": true
+}

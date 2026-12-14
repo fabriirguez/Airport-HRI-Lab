@@ -1,170 +1,170 @@
-# Bloque 7 — Seguimiento adaptativo y colisiones (D-031)
+# Block 7 — Adaptive following and collisions (D-031)
 
-Fecha: 2026-12-08 · Estado: **corregido tras la revisión de Work de `4b041ce` (§8); entregado para nueva revisión** · Rama `fase2/b7-seguimiento-colisiones` desde `46b0fee` (PR #15 fusionada) · PR independiente, abierta.
+Date: 2026-12-08 · Status: **corrected after Work's review of `4b041ce` (§8); delivered for a new review** · Branch `fase2/b7-seguimiento-colisiones` from `46b0fee` (PR #15 merged) · Separate PR, open.
 
-## 1. Encargo y resultado
-| Punto (autorización de Work, 2026-12-08) | Resultado | Evidencia |
+## 1. Assignment and result
+| Item (Work's authorization, 2026-12-08) | Result | Evidence |
 |---|---|---|
-| Seguimiento adaptativo opcional: más de 6 m durante 2 s continuos → el robot se detiene y muestra «Te espero aquí» | Hecho | `following.test.ts` («stops and waits exactly when…»); E2E del ciclo (§4) |
-| Recuperación a 3 m o menos durante 1 s continuo → permite «Reanudar» | Hecho | `following.test.ts` (recuperación continua, rechazo previo); E2E |
-| Espera en el sitio, sin volver a buscar al pasajero | Hecho | La posición del robot no cambia durante la espera (unitaria y E2E) |
-| Sin reanudación automática; una pausa manual no se elimina al recuperar la distancia | Hecho | `following.test.ts` (5 s después de recuperar sigue esperando; pausa manual con pasajero lejos y luego cerca) |
-| Distancia entre centros en el plano y reloj de los temporizadores documentados como supuestos configurables | Hecho | D-031; `docs/DATA_DICTIONARY.md` §1.4 y §4 |
-| Colisiones: sin solapamiento con las huellas declaradas; el robot se detiene ante el pasajero; el pasajero puede apartarse, sin empujes ni teletransporte | Hecho | `following.test.ts` (distancia mínima ≥ suma de huellas, pasajero inmóvil mientras el robot actúa, retroceso posible, solapamiento previo solo puede alejarse); E2E de colisión |
-| Distinguir espera por distancia, pausa manual y bloqueo por proximidad | Hecho | Tres estados del robot (`waiting_passenger`, `paused`, `blocked`), eventos y aspectos propios |
-| Seguimiento y colisiones como ajustes independientes, en la configuración efectiva, sus hashes y las exportaciones | Hecho | `params.following` y `params.collisions`; `meta.conditions`; columnas `following` y `collisions` en los tres CSV; los cuatro hashes de parámetros son distintos |
-| Comportamiento actual por defecto | Hecho | Por defecto `fixed` y `off`; prueba decisiva M-12 en la condición fija (unitaria y E2E) |
-| Pérdida, recuperación, espera y bloqueo como eventos con motivos y tiempos | Hecho | `robot.follow_lost`, `robot.follow_recovered`, `robot.follow_resumed`, `robot.blocked`, `robot.unblocked`, `robot.state_changed` |
-| La espera no añade errores, no cierra el intento, no descuenta tiempo | Hecho | Unitaria: errores 0, intento abierto, tiempo en tarea = cierre − aceptación; el resumen informa aparte de la espera |
-| Regla de éxito sin cambios | Hecho | Unitaria: tras esperar y reanudar, 3 s en la zona de A → `success_independent` |
+| Optional adaptive following: more than 6 m for 2 s continuously → the robot stops and shows «Te espero aquí» ("I'll wait for you here") | Done | `following.test.ts` («stops and waits exactly when…»); E2E of the cycle (§4) |
+| Recovery to 3 m or less for 1 s continuously → allows «Reanudar» ("Resume") | Done | `following.test.ts` (continuous recovery, rejection before recovery); E2E |
+| Waits in place, without going back to look for the passenger | Done | The robot's position does not change during the wait (unit and E2E) |
+| No automatic resumption; a manual pause is not removed when the distance is recovered | Done | `following.test.ts` (5 s after recovering it is still waiting; manual pause with the passenger far away and then near) |
+| Center-to-center distance in the plane and the timers' clock documented as configurable assumptions | Done | D-031; `docs/DATA_DICTIONARY.md` §1.4 and §4 |
+| Collisions: no overlap with the declared footprints; the robot stops in front of the passenger; the passenger can step aside, with no pushing or teleporting | Done | `following.test.ts` (minimum distance ≥ sum of footprints, passenger motionless while the robot acts, backing away possible, a prior overlap can only move apart); collision E2E |
+| Distinguish distance wait, manual pause and proximity block | Done | Three robot states (`waiting_passenger`, `paused`, `blocked`), each with its own events and appearance |
+| Following and collisions as independent settings, in the effective configuration, its hashes and the exports | Done | `params.following` and `params.collisions`; `meta.conditions`; `following` and `collisions` columns in the three CSVs; the four parameter hashes are distinct |
+| Current behavior by default | Done | `fixed` and `off` by default; decisive test M-12 in the fixed condition (unit and E2E) |
+| Loss, recovery, wait and block as events with reasons and times | Done | `robot.follow_lost`, `robot.follow_recovered`, `robot.follow_resumed`, `robot.blocked`, `robot.unblocked`, `robot.state_changed` |
+| The wait adds no errors, does not close the attempt, does not deduct time | Done | Unit: errors 0, attempt open, time on task = closure − acceptance; the summary reports the wait separately |
+| Success rule unchanged | Done | Unit: after waiting and resuming, 3 s in the A zone → `success_independent` |
 
-## 2. Cómo funciona
-**Seguimiento adaptativo** (`?following=adaptive`):
+## 2. How it works
+**Adaptive following** (`?following=adaptive`):
 
-| Paso | Condición (supuesto configurable) | Qué hace el robot | Registro |
+| Step | Condition (configurable assumption) | What the robot does | Record |
 |---|---|---|---|
-| Guiando | — | Avanza por la ruta aprobada | — |
-| Pérdida | Separación **> 6 m** durante **2 s continuos** | Se detiene en el sitio; pantalla «Te espero aquí · Acércate para continuar» | `robot.follow_lost {distanceM, thresholdM, sustainedMs}`; estado `waiting_passenger`; pantalla `follow_wait` |
-| Recuperación | Separación **≤ 3 m** durante **1 s continuo** | Sigue esperando; pantalla «Te espero aquí · Pulsa «Reanudar» para seguir» | `robot.follow_recovered {distanceM, thresholdM, sustainedMs, waitedMs}` |
-| Revocación | Ya recuperado, separación **> 3 m** antes de pulsar «Reanudar» | Sigue esperando; retira «Reanudar»; hace falta otro segundo continuo a 3 m o menos | `robot.follow_recovery_revoked {distanceM, thresholdM, waitedMs}` *(añadido tras la revisión de 4b041ce, §8)* |
-| Reanudar | El pasajero pulsa «Reanudar» (dentro del alcance de la pantalla) | Sigue guiando | `participant.robot_resume_requested {after: 'follow_wait'}`, `robot.follow_resumed {waitedMs}` |
+| Guiding | — | Moves along the approved route | — |
+| Loss | Separation **> 6 m** for **2 s continuously** | Stops in place; screen «Te espero aquí · Acércate para continuar» ("I'll wait for you here · Come closer to continue") | `robot.follow_lost {distanceM, thresholdM, sustainedMs}`; state `waiting_passenger`; screen `follow_wait` |
+| Recovery | Separation **≤ 3 m** for **1 s continuously** | Keeps waiting; screen «Te espero aquí · Pulsa «Reanudar» para seguir» ("I'll wait for you here · Press 'Resume' to continue") | `robot.follow_recovered {distanceM, thresholdM, sustainedMs, waitedMs}` |
+| Revocation | Already recovered, separation **> 3 m** before pressing «Reanudar» | Keeps waiting; withdraws «Reanudar»; another continuous second at 3 m or less is needed | `robot.follow_recovery_revoked {distanceM, thresholdM, waitedMs}` *(added after the review of 4b041ce, §8)* |
+| Resume | The passenger presses «Reanudar» (within reach of the screen) | Continues guiding | `participant.robot_resume_requested {after: 'follow_wait'}`, `robot.follow_resumed {waitedMs}` |
 
-- **Distancia:** entre los centros del robot y del pasajero en el plano.
-- **Reloj:** el de simulación, en pasos fijos de 50 ms. Los temporizadores se evalúan una vez por paso, después de mover al pasajero y antes de mover al robot. Un solo paso que no cumple la condición los pone a 0.
-- **Reinicio de los temporizadores:** se ponen a 0 al reanudar, al pausar a mano, al pedir otro destino y al reiniciar el intento.
+- **Distance:** between the centers of the robot and of the passenger in the plane.
+- **Clock:** the simulation clock, in fixed steps of 50 ms. The timers are evaluated once per step, after moving the passenger and before moving the robot. A single step that does not meet the condition resets them to 0.
+- **Timer reset:** they are set to 0 on resuming, on pausing manually, on requesting another destination and on restarting the attempt.
 
-**Colisiones** (`?collisions=on`):
-- Huellas declaradas: robot 0,275 m y pasajero 0,25 m.
-- **Pasajero:** no puede entrar en la huella del robot. Alejarse siempre está permitido, también si ya estuviera demasiado cerca. El robot nunca lo mueve.
-- **Robot:** antes de aplicar cada desplazamiento comprueba el punto al que llegaría. Si ese punto lo deja a menos de 0,825 m (0,275 + 0,25 + 0,3) del pasajero y además lo acerca, no se mueve y pasa a `blocked`. Sigue por sí solo cuando el siguiente desplazamiento ya no se rechaza, con 0,2 m adicionales de margen mientras está bloqueado. Eventos `robot.blocked {reason: passenger_in_path}` y `robot.unblocked {reason, blockedMs}`. *(Corregido tras la revisión de 4b041ce; la versión revisada usaba una zona delantera de ±70°, §8.)*
-- Con «Detener», la pausa manual sustituye al bloqueo (`unblocked` con `reason: manual_pause`).
+**Collisions** (`?collisions=on`):
+- Declared footprints: robot 0.275 m and passenger 0.25 m.
+- **Passenger:** cannot enter the robot's footprint. Moving away is always allowed, even if already too close. The robot never moves the passenger.
+- **Robot:** before applying each displacement, it checks the point it would reach. If that point leaves it less than 0.825 m (0.275 + 0.25 + 0.3) from the passenger and also brings it closer, it does not move and switches to `blocked`. It continues on its own when the next displacement is no longer rejected, with an additional 0.2 m of margin while it is blocked. Events `robot.blocked {reason: passenger_in_path}` and `robot.unblocked {reason, blockedMs}`. *(Corrected after the review of 4b041ce; the reviewed version used a front zone of ±70°, §8.)*
+- With «Detener» ("Stop"), the manual pause replaces the block (`unblocked` with `reason: manual_pause`).
 
-**Las tres paradas son distintas:**
+**The three stops are distinct:**
 
-| Parada | Estado | Pantalla del robot | Cómo termina |
+| Stop | State | Robot screen | How it ends |
 |---|---|---|---|
-| Pausa manual («Detener») | `paused` | «Me he detenido · Pulsa «Reanudar» para seguir» | Solo «Reanudar» |
-| Espera por distancia | `waiting_passenger` | «Te espero aquí · Acércate para continuar» → «… Pulsa «Reanudar» para seguir» | «Reanudar», solo tras la recuperación |
-| Bloqueo por proximidad | `blocked` | «Hay alguien delante · Me detengo hasta que quede libre» | Sola, cuando el pasajero se aparta |
+| Manual pause («Detener») | `paused` | «Me he detenido · Pulsa «Reanudar» para seguir» ("I have stopped · Press 'Resume' to continue") | Only «Reanudar» |
+| Distance wait | `waiting_passenger` | «Te espero aquí · Acércate para continuar» → «… Pulsa «Reanudar» para seguir» | «Reanudar», only after recovery |
+| Proximity block | `blocked` | «Hay alguien delante · Me detengo hasta que quede libre» ("Someone is in front · I'm stopping until the way is clear") | On its own, when the passenger steps aside |
 
-## 3. Condiciones y datos
-- `params.following` y `params.collisions` son independientes; entran en `config.paramsHash` y en `config.effectiveHash`. `meta.conditions` las repite de forma legible.
-- Los tres CSV llevan las columnas `following` y `collisions`. El de intentos añade `follow_waits`, `follow_wait_ms`, `blocks` y `blocked_ms`; esa espera **no se descuenta** de `time_on_task_ms`.
-- En archivos anteriores las condiciones figuran como `unknown`. Esas versiones solo tenían guiado fijo sin colisiones, pero el archivo no lo registra.
-- **Consecuencia:** al incluir los dos ajustes en `params`, el `paramsHash` de una sesión fija y sin colisiones es distinto del de las sesiones del bloque 6, aunque el comportamiento sea el mismo.
+## 3. Conditions and data
+- `params.following` and `params.collisions` are independent; they are included in `config.paramsHash` and in `config.effectiveHash`. `meta.conditions` repeats them in readable form.
+- The three CSVs carry the `following` and `collisions` columns. The attempts CSV adds `follow_waits`, `follow_wait_ms`, `blocks` and `blocked_ms`; that wait **is not deducted** from `time_on_task_ms`.
+- In earlier files the conditions appear as `unknown`. Those versions only had fixed guiding without collisions, but the file does not record it.
+- **Consequence:** since the two settings are included in `params`, the `paramsHash` of a fixed session without collisions differs from that of the block 6 sessions, even though the behavior is the same.
 
-## 4. Ciclo seguir → quedarse atrás → esperar → acercarse → reanudar
-Prueba E2E con los controles normales (W, A/D) a ×1, condición adaptativa, ventanas de pasajero e investigador:
+## 4. Cycle follow → fall behind → wait → approach → resume
+E2E test with the normal controls (W, A/D) at ×1, adaptive condition, passenger and researcher windows:
 
-| Captura | Momento |
+| Screenshot | Moment |
 |---|---|
-| `docs/screenshots/c7-1-siguiendo.png` | Siguiendo a unos 2,5 m; trasera «Sígueme · A» |
-| `docs/screenshots/c7-2-quedandose-atras.png` | El pasajero se detiene; el robot se aleja más de 5,5 m |
-| `docs/screenshots/c7-3-esperando.png` | Tras 2 s a más de 6 m, el robot se detiene en el sitio: «Te espero aquí» |
-| `docs/screenshots/c7-3r-investigador-esperando.png` | Vista del investigador: `waiting_passenger`, condiciones y estado del seguimiento, evento `robot.follow_lost` |
-| `docs/screenshots/c7-4-acercandose-reanudar.png` | Tras acercarse a menos de 3 m durante 1 s: «Pulsa «Reanudar»» en el robot y botón «Reanudar» en el panel |
-| `docs/screenshots/c7-5-reanudado.png` | Tras «Reanudar», el robot vuelve a guiar |
-| `docs/screenshots/c7-6-colision-frente-al-robot.png` | Colisiones activadas: el pasajero camina hacia el robot y se detiene en su huella |
+| `docs/screenshots/c7-1-siguiendo.png` | Following at about 2.5 m; rear «Sígueme · A» ("Follow me · A") |
+| `docs/screenshots/c7-2-quedandose-atras.png` | The passenger stops; the robot moves more than 5.5 m away |
+| `docs/screenshots/c7-3-esperando.png` | After 2 s at more than 6 m, the robot stops in place: «Te espero aquí» |
+| `docs/screenshots/c7-3r-investigador-esperando.png` | Researcher view: `waiting_passenger`, conditions and following state, event `robot.follow_lost` |
+| `docs/screenshots/c7-4-acercandose-reanudar.png` | After coming within 3 m for 1 s: «Pulsa «Reanudar»» on the robot and the «Reanudar» button in the panel |
+| `docs/screenshots/c7-5-reanudado.png` | After «Reanudar», the robot guides again |
+| `docs/screenshots/c7-6-colision-frente-al-robot.png` | Collisions on: the passenger walks toward the robot and stops at its footprint |
 
-La prueba también comprueba:
-- **Orden de los eventos:** `follow_lost` → `follow_recovered` → «Reanudar» → `follow_resumed`.
-- **Valores registrados:** 6 m y 2.000 ms en la pérdida; 3 m y 1.000 ms en la recuperación.
-- **Espera en el sitio:** el robot no se mueve durante la espera.
-- **Sin reanudación automática:** 0,8 s después de recuperar, el robot sigue esperando.
-- **Datos del intento:** sigue abierto y sin errores.
+The test also checks:
+- **Event order:** `follow_lost` → `follow_recovered` → «Reanudar» → `follow_resumed`.
+- **Recorded values:** 6 m and 2,000 ms at the loss; 3 m and 1,000 ms at the recovery.
+- **Wait in place:** the robot does not move during the wait.
+- **No automatic resumption:** 0.8 s after recovering, the robot is still waiting.
+- **Attempt data:** it stays open and without errors.
 
-## 5. Pruebas
-| Comando | Resultado |
+## 5. Tests
+| Command | Result |
 |---|---|
-| `npm run typecheck` | Sin errores |
-| `npm test` | **165/165** tras las correcciones (§8); 156/156 en la entrega anterior. Nueva `tests/unit/following.test.ts` (17 pruebas): umbral continuo exacto (39 pasos sin espera y 40 con espera, a 2.000 ms) y su reinicio; espera en el sitio; sin errores ni cierre; recuperación continua y su reinicio; «Reanudar» rechazado antes de recuperar; sin reanudación automática; tiempo en tarea sin descuento y resumen; pausa manual con el pasajero lejos y luego cerca; reinicio de temporizadores por destino nuevo y por reinicio; guiado fijo M-12; hashes de los cuatro pares de condiciones; bloqueo y liberación; sin solapamiento; pasajero nunca empujado; solapamiento previo; pausa manual sobre bloqueo; colisiones desactivadas como antes. La cobertura del diccionario incluye los cinco eventos nuevos |
-| `npm run e2e` | **39/39** en una ejecución completa tras las correcciones (11,8 min); 38/38 en la entrega anterior. Nuevas en `tests/e2e/following.spec.ts`: el ciclo completo con capturas, la colisión con los controles normales y el guiado fijo por defecto. La prueba decisiva M-12 («el robot llega solo y el intento sigue abierto») pasa en la condición fija |
+| `npm run typecheck` | No errors |
+| `npm test` | **165/165** after the corrections (§8); 156/156 in the previous delivery. New `tests/unit/following.test.ts` (17 tests): exact continuous threshold (39 steps without a wait and 40 with a wait, at 2,000 ms) and its reset; wait in place; no errors and no closure; continuous recovery and its reset; «Reanudar» rejected before recovering; no automatic resumption; time on task without deduction, and summary; manual pause with the passenger far away and then near; timer reset on a new destination and on restart; fixed guiding M-12; hashes of the four condition pairs; block and release; no overlap; passenger never pushed; prior overlap; manual pause over a block; collisions off as before. The dictionary coverage includes the five new events |
+| `npm run e2e` | **39/39** in one full run after the corrections (11.8 min); 38/38 in the previous delivery. New in `tests/e2e/following.spec.ts`: the full cycle with screenshots, the collision with the normal controls and fixed guiding by default. The decisive test M-12 ("the robot arrives on its own and the attempt stays open") passes in the fixed condition |
 
-## 6. Ensayo de dos minutos en el M2
-**Protocolo:** el de siempre, con las dos condiciones activadas (`BENCH_QUERY='&following=adaptive&collisions=on'`).
-- Pasajero e investigador visibles, cada uno en su ventana.
-- 1920 × 1080 / DPR 1 y nativa / DPR 2, dos ejecuciones de cada una.
-- Equipo conectado a la corriente, con `caffeinate`.
-- **Código medido:** build de producción del commit `75cd71b`, con el árbol limpio. El ensayo lo comprueba en cada JSON exportado, no solo en el `HEAD` del equipo (§8.4).
+## 6. Two-minute rehearsal on the M2
+**Protocol:** the usual one, with both conditions enabled (`BENCH_QUERY='&following=adaptive&collisions=on'`).
+- Passenger and researcher visible, each in its own window.
+- 1920 × 1080 / DPR 1 and native / DPR 2, two runs of each.
+- Machine plugged into mains power, with `caffeinate`.
+- **Measured code:** production build of commit `75cd71b`, with a clean tree. The rehearsal checks this in each exported JSON, not only against the machine's `HEAD` (§8.4).
 
-**Escenario A/B** (Mostrador A):
+**A/B scenario** (Counter A):
 
-| Configuración | Ejecución | Pasajero: FPS · p95 · máx. | Investigador: FPS · p95 · máx. | Llamadas (pasajero / investigador) |
+| Configuration | Run | Passenger: FPS · p95 · max. | Researcher: FPS · p95 · max. | Calls (passenger / researcher) |
 |---|---|---|---|---|
-| 1920 × 1080 · DPR 1 | 1 | 59,9 · 17,4 ms · 50 ms | 59,9 · 17,4 ms · 67 ms | 28 / 29 |
-| 1920 × 1080 · DPR 1 | 2 | 60 · 17,6 ms · 20 ms | 60 · 17,6 ms · 33 ms | 28 / 29 |
-| Nativa · DPR 2 | 1 | 59,9 · 17,6 ms · 100 ms | 59,9 · 17,6 ms · 100 ms | 28 / 29 |
-| Nativa · DPR 2 | 2 | 59,9 · 17,6 ms · 50 ms | 59,9 · 17,6 ms · 83 ms | 28 / 29 |
+| 1920 × 1080 · DPR 1 | 1 | 59.9 · 17.4 ms · 50 ms | 59.9 · 17.4 ms · 67 ms | 28 / 29 |
+| 1920 × 1080 · DPR 1 | 2 | 60 · 17.6 ms · 20 ms | 60 · 17.6 ms · 33 ms | 28 / 29 |
+| Native · DPR 2 | 1 | 59.9 · 17.6 ms · 100 ms | 59.9 · 17.6 ms · 100 ms | 28 / 29 |
+| Native · DPR 2 | 2 | 59.9 · 17.6 ms · 50 ms | 59.9 · 17.6 ms · 83 ms | 28 / 29 |
 
-**Escenario de facturación** (vuelo ZM 2041 → cola del bloque A, `BENCH_ZONE_ID=ZM2041`):
+**Check-in scenario** (flight ZM 2041 → block A queue, `BENCH_ZONE_ID=ZM2041`):
 
-| Configuración | Ejecución | Pasajero: FPS · p95 · máx. | Investigador: FPS · p95 · máx. | Llamadas (pasajero / investigador) |
+| Configuration | Run | Passenger: FPS · p95 · max. | Researcher: FPS · p95 · max. | Calls (passenger / researcher) |
 |---|---|---|---|---|
-| 1920 × 1080 · DPR 1 | 1 | 59,9 · 17,7 ms · 50 ms | 59,9 · 17,7 ms · 66 ms | 36 / 47 |
-| 1920 × 1080 · DPR 1 | 2 | 59,7 · 17,6 ms · 300 ms | 59,7 · 17,6 ms · 250 ms | 36 / 47 |
-| Nativa · DPR 2 | 1 | 60 · 17,6 ms · 51 ms | 60 · 17,6 ms · 51 ms | 36 / 47 |
-| Nativa · DPR 2 | 2 | 59,6 · 17,6 ms · 150 ms | 59,6 · 17,6 ms · 166 ms | 36 / 47 |
+| 1920 × 1080 · DPR 1 | 1 | 59.9 · 17.7 ms · 50 ms | 59.9 · 17.7 ms · 66 ms | 36 / 47 |
+| 1920 × 1080 · DPR 1 | 2 | 59.7 · 17.6 ms · 300 ms | 59.7 · 17.6 ms · 250 ms | 36 / 47 |
+| Native · DPR 2 | 1 | 60 · 17.6 ms · 51 ms | 60 · 17.6 ms · 51 ms | 36 / 47 |
+| Native · DPR 2 | 2 | 59.6 · 17.6 ms · 150 ms | 59.6 · 17.6 ms · 166 ms | 36 / 47 |
 
-- **M-9 se cumple** en las 16 medidas (p95 entre 17,4 y 17,7 ms). **M-7 también** (28 / 29 y 36 / 47 llamadas, frente a 60).
-- **Picos aislados** de hasta 300 ms en facturación, que no mueven el p95; causa sin aislar, como en ensayos anteriores.
-- **Guion:** cada ejecución cerró dos intentos, a unos 44 y 88 s. El ensayo no guarda el resultado de cada intento; como pide el destino correcto y no abandona, el cierre solo puede ser por éxito (D-019).
-- **Espera de 3 s en el investigador:** se mostró en los 16 intentos, entre 36 y 103 ms tras la entrada en la zona en A/B y entre 6 y 97 ms en facturación.
-- **Memoria JS del pasajero:** entre 40 y 51 MB en A/B y entre 36 y 76 MB en facturación.
+- **M-9 is met** in all 16 measurements (p95 between 17.4 and 17.7 ms). **So is M-7** (28 / 29 and 36 / 47 calls, against 60).
+- **Isolated spikes** of up to 300 ms in check-in, which do not move the p95; cause not isolated, as in previous rehearsals.
+- **Script:** each run closed two attempts, at about 44 and 88 s. The rehearsal does not store the result of each attempt; since it requests the correct destination and does not abandon, the closure can only be a success (D-019).
+- **3 s wait in the researcher view:** it was shown in all 16 attempts, between 36 and 103 ms after entering the zone in A/B and between 6 and 97 ms in check-in.
+- **Passenger JS memory:** between 40 and 51 MB in A/B and between 36 and 76 MB in check-in.
 
-Archivos: `bench/results/2026-12-08-defense-rehearsal-m2-b7-review-ab.json` y `…-b7-review-checkin.json`. El archivo `2026-12-08-defense-rehearsal-m2-b7.json` es el ensayo de la entrega anterior: midió el árbol de trabajo sin confirmar sobre `46b0fee` y no sirve para el código actual.
+Files: `bench/results/2026-12-08-defense-rehearsal-m2-b7-review-ab.json` and `…-b7-review-checkin.json`. The file `2026-12-08-defense-rehearsal-m2-b7.json` is the rehearsal of the previous delivery: it measured the uncommitted working tree on top of `46b0fee` and is not valid for the current code.
 
-## 7. Límites
-- **Seguidor del ensayo:** el guion del ensayo sigue al robot a unos 1,8 m, así que no provoca esperas ni bloqueos. El ensayo mide el coste de las condiciones activadas, no el ciclo de espera. El ciclo se comprueba en las E2E (§4 y §8.4).
-- **Bloqueo:** se decide con el siguiente desplazamiento del robot, no con su ruta completa. El robot no rodea al pasajero ni replanifica: espera a que el pasajero se aparte.
-- **Velocidad de marcha:** el pasajero camina a 1,4 m/s y el robot a 1,0 m/s, supuestos de D-018 y D-005. Un pasajero que se queda atrás puede alcanzarlo en pocos segundos.
+## 7. Limits
+- **Rehearsal follower:** the rehearsal script follows the robot at about 1.8 m, so it does not trigger waits or blocks. The rehearsal measures the cost of the enabled conditions, not the wait cycle. The cycle is checked in the E2E tests (§4 and §8.4).
+- **Block:** it is decided on the robot's next displacement, not on its full route. The robot does not go around the passenger or replan: it waits for the passenger to step aside.
+- **Walking speed:** the passenger walks at 1.4 m/s and the robot at 1.0 m/s, assumptions from D-018 and D-005. A passenger who falls behind can catch up in a few seconds.
 
-## 8. Correcciones tras la revisión de Work de `4b041ce`
-Work reprodujo tres problemas en `4b041ce`. Los reproduje también antes de corregirlos, en una copia de trabajo de ese commit.
+## 8. Corrections after Work's review of `4b041ce`
+Work reproduced three problems in `4b041ce`. I also reproduced them before fixing them, in a working copy of that commit.
 
-| Problema | Reproducción en `4b041ce` |
+| Problem | Reproduction in `4b041ce` |
 |---|---|
-| Solapamiento al girar | T-A con colisiones, pasajero a 0,55 m al norte del robot antes de guiar a CK-A: separación mínima 0,476 m, con suma de huellas de 0,525 m |
-| Recuperación no revocable | Tras 1 s a 2,5 m, «Reanudar» queda habilitado; 0,5 s después a 5 m sigue habilitado |
-| Duración de una espera abierta | Una espera abierta de 5 s exporta `followWaitMs = 0` |
+| Overlap when turning | T-A with collisions, passenger 0.55 m north of the robot before guiding to CK-A: minimum separation 0.476 m, with a footprint sum of 0.525 m |
+| Non-revocable recovery | After 1 s at 2.5 m, «Reanudar» becomes enabled; 0.5 s later at 5 m it is still enabled |
+| Duration of an open wait | An open wait of 5 s exports `followWaitMs = 0` |
 
-### 8.1 Colisiones durante los giros
-- **Causa:** la zona delantera de ±70° se evaluaba con el rumbo del robot, pero el robot avanza hacia el siguiente punto de la ruta mientras gira. Un pasajero a un lado quedaba fuera de la zona aunque el desplazamiento lo acercaba.
-- **Corrección:** antes de aplicar cada desplazamiento, el robot comprueba el punto al que llegaría. Si ese punto queda a menos de la suma de huellas más 0,3 m y acerca al robot al pasajero, el desplazamiento no se aplica y el robot pasa a `blocked` (`reason: passenger_in_path`). El pasajero nunca se mueve por el robot. Desaparece `frontHalfAngle`.
-- **Regresiones** (`tests/unit/following.review.test.ts`): el caso de Work, sin bajar de 0,525 m y con el pasajero inmóvil; un barrido con el pasajero en 8 direcciones y 3 distancias junto al inicio de cada ruta aprobada; el robot sigue cuando el pasajero se aparta.
+### 8.1 Collisions during turns
+- **Cause:** the ±70° front zone was evaluated with the robot's heading, but the robot moves toward the next route point while it turns. A passenger to one side was left outside the zone even though the displacement brought the robot closer to them.
+- **Fix:** before applying each displacement, the robot checks the point it would reach. If that point is closer than the sum of footprints plus 0.3 m and brings the robot closer to the passenger, the displacement is not applied and the robot switches to `blocked` (`reason: passenger_in_path`). The passenger is never moved by the robot. `frontHalfAngle` is removed.
+- **Regressions** (`tests/unit/following.review.test.ts`): Work's case, without going below 0.525 m and with the passenger motionless; a sweep with the passenger in 8 directions and 3 distances next to the start of each approved route; the robot continues when the passenger steps aside.
 
-### 8.2 Recuperación revocable
-- Si, ya habilitado «Reanudar», el pasajero vuelve a superar los 3 m, «Reanudar» se retira, el contador vuelve a 0 y hace falta otro segundo continuo a 3 m o menos. Evento `robot.follow_recovery_revoked {distanceM, thresholdM, waitedMs}`.
-- La pausa manual no cambia: sigue siendo independiente de la distancia.
-- **Regresiones:** revocación, reinicio del contador y nuevo segundo completo; pantalla del pasajero y pausa manual intacta; la E2E integrada de facturación comprueba que el botón desaparece.
+### 8.2 Revocable recovery
+- If, once «Reanudar» is enabled, the passenger again goes beyond 3 m, «Reanudar» is withdrawn, the counter returns to 0 and another continuous second at 3 m or less is needed. Event `robot.follow_recovery_revoked {distanceM, thresholdM, waitedMs}`.
+- The manual pause does not change: it remains independent of the distance.
+- **Regressions:** revocation, counter reset and a new full second; passenger screen and manual pause intact; the integrated check-in E2E checks that the button disappears.
 
-### 8.3 Duraciones en la exportación
-- Cada exportación lleva `exportedAt {t_elapsed, t_real, t_wall}`, su instante de corte. Las esperas y los bloqueos abiertos en un intento abierto se miden hasta ese instante. Exportar no cierra el intento ni añade eventos.
-- Cada exportación recalcula desde los eventos: una espera abierta de 5 s vale 5.000 ms y, exportada otra vez 3 s después, 8.000 ms, no 13.000. Cerrada a los 9 s vale 9.000 ms en cualquier exportación posterior.
-- El CSV añade la columna `exported_at_t_elapsed_ms`.
-- **Archivos antiguos:** sin `exportedAt`, un intervalo que sigue abierto al final de los eventos se informa como `null` en el resumen y `unknown` en el CSV, nunca como 0. Los intervalos cerrados se suman con normalidad. Los archivos anteriores al bloque 7 no tienen esperas ni bloqueos (`docs/DATA_DICTIONARY.md` §4.1).
-- **Regresiones:** espera abierta hasta el corte sin doble cómputo; bloqueo abierto hasta el corte; archivo sin corte.
+### 8.3 Durations in the export
+- Each export carries `exportedAt {t_elapsed, t_real, t_wall}`, its cut-off instant. Open waits and blocks in an open attempt are measured up to that instant. Exporting neither closes the attempt nor adds events.
+- Each export recomputes from the events: an open wait of 5 s is worth 5,000 ms and, exported again 3 s later, 8,000 ms, not 13,000. Closed at 9 s, it is worth 9,000 ms in any later export.
+- The CSV adds the column `exported_at_t_elapsed_ms`.
+- **Old files:** without `exportedAt`, an interval still open at the end of the events is reported as `null` in the summary and `unknown` in the CSV, never as 0. Closed intervals are summed normally. Files prior to block 7 have no waits or blocks (`docs/DATA_DICTIONARY.md` §4.1).
+- **Regressions:** open wait up to the cut-off without double counting; open block up to the cut-off; file without a cut-off.
 
-### 8.4 Prueba integrada y ensayo
-- **Unitaria integrada:** facturación con seguimiento adaptativo y colisiones, vuelo ZM 2041. Recorre espera, revocación, reanudación, un bloqueo en el camino, llegada a la cola y éxito, y comprueba las condiciones en la exportación.
-- **E2E integrada** (`tests/e2e/following.spec.ts`): la misma secuencia en el navegador con los controles normales a ×1, salvo el bloqueo. Descarga el JSON desde la vista del investigador y comprueba `meta.conditions = {adaptive, on}`, la configuración de facturación, `exportedAt`, los eventos de pérdida, recuperación, revocación y reanudación, y el cierre con `success_independent` sin errores.
-- **Ensayo (§6):** el ensayo lee ahora cada JSON exportado y registra `meta.build.commit`, `meta.build.treeClean` y `meta.conditions`. Al terminar añade un bloque `verification` al archivo de resultados:
+### 8.4 Integrated test and rehearsal
+- **Integrated unit test:** check-in with adaptive following and collisions, flight ZM 2041. It goes through wait, revocation, resumption, a block on the way, arrival at the queue and success, and checks the conditions in the export.
+- **Integrated E2E** (`tests/e2e/following.spec.ts`): the same sequence in the browser with the normal controls at ×1, except for the block. It downloads the JSON from the researcher view and checks `meta.conditions = {adaptive, on}`, the check-in configuration, `exportedAt`, the loss, recovery, revocation and resumption events, and the closure with `success_independent` without errors.
+- **Rehearsal (§6):** the rehearsal now reads each exported JSON and records `meta.build.commit`, `meta.build.treeClean` and `meta.conditions`. When it finishes, it adds a `verification` block to the results file:
 
-| Comprobación | A/B | Facturación |
+| Check | A/B | Check-in |
 |---|---|---|
-| Sesiones exportadas | 8 | 8 |
-| Commit en los JSON | `75cd71bf5007caa4a52995675901f000114e435b` | el mismo |
-| Árbol limpio en la build | sí, en las 8 | sí, en las 8 |
-| Coincide con el `HEAD` del equipo | sí | sí |
-| Condiciones `adaptive` / `on` | sí, en las 8 | sí, en las 8 |
+| Exported sessions | 8 | 8 |
+| Commit in the JSONs | `75cd71bf5007caa4a52995675901f000114e435b` | the same |
+| Clean tree in the build | yes, in all 8 | yes, in all 8 |
+| Matches the machine's `HEAD` | yes | yes |
+| Conditions `adaptive` / `on` | yes, in all 8 | yes, in all 8 |
 
-- **Comprobación previa:** el bundle servido contiene `75cd71bf…` con `treeClean: true`.
-- **Incidencia del ensayo:** un primer intento en facturación falló al pedir «Mostrador A», que no existe en ese escenario. Un segundo intento con el vuelo correcto pero con la zona `CK-A` midió bien el rendimiento y verificó commit y condiciones, pero no la espera de 3 s, porque la zona del vuelo es `ZM2041`. Solo se conserva el tercero, con la zona correcta.
+- **Prior check:** the served bundle contains `75cd71bf…` with `treeClean: true`.
+- **Rehearsal incident:** a first attempt in check-in failed when requesting «Mostrador A» ("Counter A"), which does not exist in that scenario. A second attempt with the correct flight but with the zone `CK-A` measured performance correctly and verified commit and conditions, but not the 3 s wait, because the flight's zone is `ZM2041`. Only the third is kept, with the correct zone.
 
-### 8.5 Pruebas tras las correcciones
-| Comando | Resultado |
+### 8.5 Tests after the corrections
+| Command | Result |
 |---|---|
-| `npm run typecheck` | Sin errores (incluye `tools/bench`) |
-| `npm test` | **165/165** (nueva `following.review.test.ts`, 9 pruebas; el barrido de 48 casos tarda unos 10 s y tiene un límite de 60 s) |
-| `npm run e2e` | **39/39** en una ejecución completa (11,8 min) |
+| `npm run typecheck` | No errors (includes `tools/bench`) |
+| `npm test` | **165/165** (new `following.review.test.ts`, 9 tests; the 48-case sweep takes about 10 s and has a 60 s limit) |
+| `npm run e2e` | **39/39** in one full run (11.8 min) |
 
-Las capturas regeneradas por la E2E se restauraron a las versiones aprobadas; las correcciones no cambian el ciclo de las capturas c7.
+The screenshots regenerated by the E2E were restored to the approved versions; the corrections do not change the cycle of the c7 screenshots.

@@ -1,0 +1,1119 @@
+{
+  "note": "Inspection of the original .blend files, opened from copies (originals hashed before and after; nothing saved). Boxes are world boxes of the evaluated vertices in glTF axes (x, y up, z), meters. «Recorded when built» = validation/robot/blender_bboxes.json and validation/t4/blender_bboxes.json, which robot-compare.ts and t4-compare.ts compare with the GLB.",
+  "files": {
+    "robot": {
+      "path": "docs/technical/models/robot/companero.blend",
+      "sha256": "75e501313661dfd8e6918743fe436e36a6d172b3ff995053c3487b46de04b0ef"
+    },
+    "t4": {
+      "path": "release docs-t4-models-c1 / terminal_t4.blend",
+      "sha256": "451a76f36634867759a178ce564358a455a176828db1bc748b6f573275ca67f7"
+    }
+  },
+  "robot": {
+    "summary": {
+      "blender": "5.3.1",
+      "fileVersion": "5.3.31",
+      "units": {
+        "system": "METRIC",
+        "scaleLength": 1
+      },
+      "collections": [
+        {
+          "name": "Collection",
+          "objects": 0
+        },
+        {
+          "name": "Original · companero_geometry.glb (geometría exacta, no editar)",
+          "objects": 15
+        },
+        {
+          "name": "Estados · GLB por estado (texturas canvas)",
+          "objects": 80
+        },
+        {
+          "name": "Despiece · duplicados enlazados desplazados (ilustrativo)",
+          "objects": 12
+        },
+        {
+          "name": "Estudio · cámaras, luces y suelo (no forman parte del modelo)",
+          "objects": 12
+        }
+      ],
+      "objects": 119,
+      "meshes": 89,
+      "triangles": 36594,
+      "materials": 78,
+      "materialsWithImages": 26,
+      "images": [
+        {
+          "name": "Image_0",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            352
+          ]
+        },
+        {
+          "name": "Image_0.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            352
+          ]
+        },
+        {
+          "name": "Image_0.002",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            352
+          ]
+        },
+        {
+          "name": "Image_0.003",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            352
+          ]
+        },
+        {
+          "name": "Image_0.004",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            352
+          ]
+        },
+        {
+          "name": "Image_0.005",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            352
+          ]
+        },
+        {
+          "name": "Image_1",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            104
+          ]
+        },
+        {
+          "name": "Image_1.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            104
+          ]
+        },
+        {
+          "name": "Image_1.002",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            104
+          ]
+        },
+        {
+          "name": "Image_1.003",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            104
+          ]
+        },
+        {
+          "name": "Image_1.004",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            104
+          ]
+        },
+        {
+          "name": "Image_1.005",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            104
+          ]
+        },
+        {
+          "name": "Image_2",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            352
+          ]
+        },
+        {
+          "name": "Image_2.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            352
+          ]
+        },
+        {
+          "name": "Image_2.002",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            352
+          ]
+        },
+        {
+          "name": "Image_2.003",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            352
+          ]
+        },
+        {
+          "name": "Image_2.004",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            352
+          ]
+        },
+        {
+          "name": "Image_2.005",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            352
+          ]
+        },
+        {
+          "name": "Image_3",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            192,
+            256
+          ]
+        },
+        {
+          "name": "Image_3.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            192,
+            256
+          ]
+        },
+        {
+          "name": "Image_3.002",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            192,
+            256
+          ]
+        },
+        {
+          "name": "Image_3.003",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            192,
+            256
+          ]
+        },
+        {
+          "name": "Render Result",
+          "packed": false,
+          "source": "VIEWER",
+          "size": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Viewer Node",
+          "packed": false,
+          "source": "VIEWER",
+          "size": [
+            256,
+            256
+          ]
+        }
+      ],
+      "cameras": [
+        {
+          "name": "Cámara · 3/4 frontal",
+          "type": "PERSP",
+          "orthoScale": 6,
+          "lens": 44.784610748291016
+        },
+        {
+          "name": "Cámara · 3/4 trasera",
+          "type": "PERSP",
+          "orthoScale": 6,
+          "lens": 44.784610748291016
+        },
+        {
+          "name": "Cámara · despiece",
+          "type": "PERSP",
+          "orthoScale": 6,
+          "lens": 36.93220138549805
+        },
+        {
+          "name": "Cámara · fila de estados",
+          "type": "PERSP",
+          "orthoScale": 6,
+          "lens": 39.2502326965332
+        },
+        {
+          "name": "Cámara · frontal",
+          "type": "PERSP",
+          "orthoScale": 6,
+          "lens": 44.784610748291016
+        },
+        {
+          "name": "Silueta · frontal",
+          "type": "ORTHO",
+          "orthoScale": 2.049999952316284,
+          "lens": 50
+        },
+        {
+          "name": "Silueta · lateral",
+          "type": "ORTHO",
+          "orthoScale": 2.049999952316284,
+          "lens": 50
+        },
+        {
+          "name": "Silueta · planta",
+          "type": "ORTHO",
+          "orthoScale": 1.2000000476837158,
+          "lens": 50
+        }
+      ],
+      "lights": [
+        {
+          "name": "Estudio · clave",
+          "type": "AREA",
+          "energy": 900
+        },
+        {
+          "name": "Estudio · contra",
+          "type": "AREA",
+          "energy": 300
+        },
+        {
+          "name": "Estudio · relleno",
+          "type": "AREA",
+          "energy": 450
+        }
+      ]
+    },
+    "meshes": [
+      {
+        "name": "arrivalArc",
+        "vertices": 98,
+        "triangles": 96,
+        "vsBuild": 0,
+        "vsBuilderMm": 0.0363459587097168
+      },
+      {
+        "name": "band",
+        "vertices": 864,
+        "triangles": 288,
+        "vsBuild": 0,
+        "vsBuilderMm": 0.0000286102294921875
+      },
+      {
+        "name": "bezel",
+        "vertices": 1764,
+        "triangles": 588,
+        "vsBuild": 0,
+        "vsBuilderMm": 0.00003337860107421875
+      },
+      {
+        "name": "body",
+        "vertices": 6084,
+        "triangles": 2028,
+        "vsBuild": 0,
+        "vsBuilderMm": 0.0000286102294921875
+      },
+      {
+        "name": "flagBack",
+        "vertices": 5,
+        "triangles": 3,
+        "vsBuild": 0,
+        "vsBuilderMm": 0.0000476837158203125
+      },
+      {
+        "name": "flagFront",
+        "vertices": 5,
+        "triangles": 3,
+        "vsBuild": 0,
+        "vsBuilderMm": 0.0000476837158203125
+      },
+      {
+        "name": "frontScreen",
+        "vertices": 4,
+        "triangles": 2,
+        "vsBuild": 0,
+        "vsBuilderMm": 0.00005245208740234375
+      },
+      {
+        "name": "helpGrip",
+        "vertices": 1764,
+        "triangles": 588,
+        "vsBuild": 0,
+        "vsBuilderMm": 0.00003814697265625
+      },
+      {
+        "name": "helpLabel",
+        "vertices": 4,
+        "triangles": 2,
+        "vsBuild": 0,
+        "vsBuilderMm": 0.00003528594970703125
+      },
+      {
+        "name": "plinth",
+        "vertices": 2916,
+        "triangles": 972,
+        "vsBuild": 0,
+        "vsBuilderMm": 0.000002384185791015625
+      },
+      {
+        "name": "pole",
+        "vertices": 64,
+        "triangles": 40,
+        "vsBuild": 0,
+        "vsBuilderMm": 0.012682831287378349
+      },
+      {
+        "name": "rearDisplay",
+        "vertices": 4,
+        "triangles": 2,
+        "vsBuild": 0,
+        "vsBuilderMm": 0.000019073486328125
+      }
+    ],
+    "envelopeWithoutArcMm": [
+      479.99998927116394,
+      1950.0000476837158,
+      450.00000298023224
+    ]
+  },
+  "t4": {
+    "summary": {
+      "blender": "5.3.1",
+      "fileVersion": "5.3.31",
+      "units": {
+        "system": "METRIC",
+        "scaleLength": 1
+      },
+      "collections": [
+        {
+          "name": "Collection",
+          "objects": 0
+        },
+        {
+          "name": "T4 · escenario A/B · terminal_ab_textured.glb",
+          "objects": 216
+        },
+        {
+          "name": "T4 · escenario facturación · terminal_facturacion_textured.glb",
+          "objects": 260
+        },
+        {
+          "name": "Estudio · cámaras y luces (no forman parte del modelo)",
+          "objects": 6
+        }
+      ],
+      "objects": 482,
+      "meshes": 374,
+      "triangles": 64158,
+      "materials": 375,
+      "materialsWithImages": 71,
+      "images": [
+        {
+          "name": "Image_0",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "Image_0.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "Image_1",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "Image_1.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "Image_10",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            301
+          ]
+        },
+        {
+          "name": "Image_10.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            320
+          ]
+        },
+        {
+          "name": "Image_11",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            301
+          ]
+        },
+        {
+          "name": "Image_11.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            192
+          ]
+        },
+        {
+          "name": "Image_12",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            301
+          ]
+        },
+        {
+          "name": "Image_12.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            256
+          ]
+        },
+        {
+          "name": "Image_13",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            320
+          ]
+        },
+        {
+          "name": "Image_13.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            256
+          ]
+        },
+        {
+          "name": "Image_14",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            192
+          ]
+        },
+        {
+          "name": "Image_14.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            256
+          ]
+        },
+        {
+          "name": "Image_15",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            256
+          ]
+        },
+        {
+          "name": "Image_15.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            2048,
+            144
+          ]
+        },
+        {
+          "name": "Image_16",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            256
+          ]
+        },
+        {
+          "name": "Image_16.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            2048,
+            144
+          ]
+        },
+        {
+          "name": "Image_17",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            256
+          ]
+        },
+        {
+          "name": "Image_17.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            2048,
+            144
+          ]
+        },
+        {
+          "name": "Image_18",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            225
+          ]
+        },
+        {
+          "name": "Image_18.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            2048,
+            144
+          ]
+        },
+        {
+          "name": "Image_19",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            2048,
+            144
+          ]
+        },
+        {
+          "name": "Image_2",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            335
+          ]
+        },
+        {
+          "name": "Image_2.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            299
+          ]
+        },
+        {
+          "name": "Image_20",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            2048,
+            144
+          ]
+        },
+        {
+          "name": "Image_21",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            2048,
+            144
+          ]
+        },
+        {
+          "name": "Image_22",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            2048,
+            144
+          ]
+        },
+        {
+          "name": "Image_23",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            2048,
+            680
+          ]
+        },
+        {
+          "name": "Image_24",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            2048,
+            680
+          ]
+        },
+        {
+          "name": "Image_25",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            2048,
+            770
+          ]
+        },
+        {
+          "name": "Image_3",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            335
+          ]
+        },
+        {
+          "name": "Image_3.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            299
+          ]
+        },
+        {
+          "name": "Image_4",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            335
+          ]
+        },
+        {
+          "name": "Image_4.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            299
+          ]
+        },
+        {
+          "name": "Image_5",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            301
+          ]
+        },
+        {
+          "name": "Image_5.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            299
+          ]
+        },
+        {
+          "name": "Image_6",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            301
+          ]
+        },
+        {
+          "name": "Image_6.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            299
+          ]
+        },
+        {
+          "name": "Image_7",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            301
+          ]
+        },
+        {
+          "name": "Image_7.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            299
+          ]
+        },
+        {
+          "name": "Image_8",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            301
+          ]
+        },
+        {
+          "name": "Image_8.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            299
+          ]
+        },
+        {
+          "name": "Image_9",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            301
+          ]
+        },
+        {
+          "name": "Image_9.001",
+          "packed": true,
+          "source": "FILE",
+          "size": [
+            1024,
+            299
+          ]
+        },
+        {
+          "name": "Render Result",
+          "packed": false,
+          "source": "VIEWER",
+          "size": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Viewer Node",
+          "packed": false,
+          "source": "VIEWER",
+          "size": [
+            256,
+            256
+          ]
+        }
+      ],
+      "cameras": [
+        {
+          "name": "Cámara · t4_facturacion_ck-a_cycles",
+          "type": "PERSP",
+          "orthoScale": 6,
+          "lens": 17.137775421142578
+        },
+        {
+          "name": "Cámara · t4_facturacion_cutaway_cycles",
+          "type": "PERSP",
+          "orthoScale": 6,
+          "lens": 32.969730377197266
+        },
+        {
+          "name": "Silueta · planta",
+          "type": "ORTHO",
+          "orthoScale": 144,
+          "lens": 50
+        }
+      ],
+      "lights": [
+        {
+          "name": "Sol · clave (60, 40, 90)",
+          "type": "SUN",
+          "energy": 3
+        },
+        {
+          "name": "Sol · contra (−40, 30, −60)",
+          "type": "SUN",
+          "energy": 0.6000000238418579
+        },
+        {
+          "name": "Sol · fachada (72, 18, 140)",
+          "type": "SUN",
+          "energy": 1.2000000476837158
+        },
+        {
+          "name": "Sun",
+          "type": "SUN",
+          "energy": 0.002489018952473998
+        },
+        {
+          "name": "Sun.001",
+          "type": "SUN",
+          "energy": 0.0010980966035276651
+        },
+        {
+          "name": "Sun.002",
+          "type": "SUN",
+          "energy": 0.0005124451126903296
+        },
+        {
+          "name": "Sun.003",
+          "type": "SUN",
+          "energy": 0.002489018952473998
+        },
+        {
+          "name": "Sun.004",
+          "type": "SUN",
+          "energy": 0.0010980966035276651
+        },
+        {
+          "name": "Sun.005",
+          "type": "SUN",
+          "energy": 0.0005124451126903296
+        }
+      ]
+    },
+    "scenarios": [
+      {
+        "scenario": "ab",
+        "groups": 33,
+        "groupNamesEqual": true,
+        "groupMaxDevM": 0,
+        "topObjects": 33,
+        "topObjectsEqual": true,
+        "topObjectMaxDevM": 0,
+        "blendMeshObjects": 169,
+        "glbPrimitives": 169,
+        "sceneBoxMaxDevM": 0.0000152587890625
+      },
+      {
+        "scenario": "facturacion",
+        "groups": 31,
+        "groupNamesEqual": true,
+        "groupMaxDevM": 0,
+        "topObjects": 31,
+        "topObjectsEqual": true,
+        "topObjectMaxDevM": 0,
+        "blendMeshObjects": 205,
+        "glbPrimitives": 205,
+        "sceneBoxMaxDevM": 0.0000152587890625
+      }
+    ]
+  },
+  "renders": [
+    {
+      "path": "docs/technical/validation/blender-inspection/robot_front.png",
+      "width": 614,
+      "height": 1200,
+      "pixelSha256": "5bec2b8488124a837a63033aae40d903e9900107de0d00e599d6c31fcc19ecc8"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/robot_left.png",
+      "width": 492,
+      "height": 1200,
+      "pixelSha256": "e7a91930e68c35a6adb99c6ac137ea6b04e1b3dc7755fb39e8b6b2e79d886ba4"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/robot_top.png",
+      "width": 1200,
+      "height": 961,
+      "pixelSha256": "1b14f07c9e146a3f3970f716a56610fa464b34086fbffbe1e9d2d6ea03f171fc"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/t4_ab_plan.png",
+      "width": 1600,
+      "height": 851,
+      "pixelSha256": "3afd2d2304a211c54da3143d5fc84612be07054091b4f31d3228d11e500999ec"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/t4_ab_south.png",
+      "width": 1600,
+      "height": 153,
+      "pixelSha256": "18d4f02559d43148e030f298b99637a69185b3947fafc60cbbb4e1cfbbd0a272"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/t4_facturacion_plan.png",
+      "width": 1600,
+      "height": 851,
+      "pixelSha256": "d9593afec7b29e8a524375bf8afce8fbdf24adc8bcea674e35066ecb150af6ec"
+    },
+    {
+      "path": "docs/technical/validation/blender-inspection/t4_facturacion_south.png",
+      "width": 1600,
+      "height": 153,
+      "pixelSha256": "af40dcc4002fdd9cf458accb9e49c15970e07faffd6da1673d05b71d1af9b351"
+    }
+  ],
+  "checks": [
+    {
+      "id": "robot · 12 meshes in «Original», the 12 of the builder",
+      "ok": true,
+      "detail": [
+        "arrivalArc",
+        "band",
+        "bezel",
+        "body",
+        "flagBack",
+        "flagFront",
+        "frontScreen",
+        "helpGrip",
+        "helpLabel",
+        "plinth",
+        "pole",
+        "rearDisplay"
+      ]
+    },
+    {
+      "id": "robot · boxes equal to those recorded when the .blend was built (≤ 1e-6 m)",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "id": "robot · boxes equal to those of the real builder (≤ 0.05 mm, float32)",
+      "ok": true,
+      "detail": 0.0363459587097168
+    },
+    {
+      "id": "robot · envelope without the arc = W × D × H of companero.dimensions.json (≤ 0.05 mm)",
+      "ok": true,
+      "detail": {
+        "blenderMm": [
+          480,
+          1950,
+          450
+        ],
+        "measured": {
+          "W": 480,
+          "H": 1950,
+          "D": 450
+        }
+      }
+    },
+    {
+      "id": "T4 ab · groups and top-level objects equal to those recorded when the .blend was built (≤ 1e-6 m)",
+      "ok": true,
+      "detail": {
+        "groups": 33,
+        "topObjects": 33,
+        "groupMaxDevM": 0,
+        "topObjectMaxDevM": 0
+      }
+    },
+    {
+      "id": "T4 ab · same number of meshes as the textured GLB of the release, and the same scene box (≤ 1 mm)",
+      "ok": true,
+      "detail": {
+        "sceneDev": 0.0000152587890625,
+        "blendMeshObjects": 169,
+        "glbPrimitives": 169
+      }
+    },
+    {
+      "id": "T4 facturacion · groups and top-level objects equal to those recorded when the .blend was built (≤ 1e-6 m)",
+      "ok": true,
+      "detail": {
+        "groups": 31,
+        "topObjects": 31,
+        "groupMaxDevM": 0,
+        "topObjectMaxDevM": 0
+      }
+    },
+    {
+      "id": "T4 facturacion · same number of meshes as the textured GLB of the release, and the same scene box (≤ 1 mm)",
+      "ok": true,
+      "detail": {
+        "sceneDev": 0.0000152587890625,
+        "blendMeshObjects": 205,
+        "glbPrimitives": 205
+      }
+    },
+    {
+      "id": "the two original .blend files are unchanged (SHA-256 before = after)",
+      "ok": true,
+      "detail": {
+        "robot": "75e501313661dfd8e6918743fe436e36a6d172b3ff995053c3487b46de04b0ef",
+        "t4": "451a76f36634867759a178ce564358a455a176828db1bc748b6f573275ca67f7"
+      }
+    },
+    {
+      "id": "the renders carry no text metadata (no date, render time or local path)",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "passed": true
+}

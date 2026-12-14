@@ -1,0 +1,1346 @@
+{
+  "ROB-B.plinth": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-001.pdf",
+      "docs/technical/robot/sheets/ROB-002.pdf",
+      "docs/technical/robot/sheets/ROB-003.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_geometry.glb",
+      "docs/technical/models/robot/companero.blend"
+    ],
+    "evidence": [
+      "docs/technical/robot/COMPONENTS.md",
+      "docs/technical/validation/robot/comparison.json"
+    ]
+  },
+  "ROB-B.body": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-001.pdf",
+      "docs/technical/robot/sheets/ROB-002.pdf",
+      "docs/technical/robot/sheets/ROB-003.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_geometry.glb",
+      "docs/technical/models/robot/companero.blend"
+    ],
+    "evidence": [
+      "docs/technical/robot/COMPONENTS.md",
+      "docs/technical/validation/robot/comparison.json"
+    ]
+  },
+  "ROB-B.band": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-001.pdf",
+      "docs/technical/robot/sheets/ROB-002.pdf",
+      "docs/technical/robot/sheets/ROB-003.pdf",
+      "docs/technical/robot/sheets/ROB-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_geometry.glb",
+      "docs/technical/models/robot/companero.blend"
+    ],
+    "evidence": [
+      "docs/technical/robot/COMPONENTS.md",
+      "docs/technical/validation/robot/comparison.json"
+    ]
+  },
+  "ROB-B.bezel": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-001.pdf",
+      "docs/technical/robot/sheets/ROB-002.pdf",
+      "docs/technical/robot/sheets/ROB-003.pdf",
+      "docs/technical/robot/sheets/ROB-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_geometry.glb",
+      "docs/technical/models/robot/companero.blend"
+    ],
+    "evidence": [
+      "docs/technical/robot/COMPONENTS.md",
+      "docs/technical/validation/robot/comparison.json"
+    ]
+  },
+  "ROB-B.frontScreen": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-001.pdf",
+      "docs/technical/robot/sheets/ROB-002.pdf",
+      "docs/technical/robot/sheets/ROB-003.pdf",
+      "docs/technical/robot/sheets/ROB-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_geometry.glb",
+      "docs/technical/models/robot/companero.blend"
+    ],
+    "evidence": [
+      "docs/technical/robot/COMPONENTS.md",
+      "docs/technical/validation/robot/comparison.json"
+    ],
+    "limitation": "Informative; what can be pressed is the HTML panel."
+  },
+  "ROB-B.helpGrip": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-001.pdf",
+      "docs/technical/robot/sheets/ROB-002.pdf",
+      "docs/technical/robot/sheets/ROB-003.pdf",
+      "docs/technical/robot/sheets/ROB-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_geometry.glb",
+      "docs/technical/models/robot/companero.blend"
+    ],
+    "evidence": [
+      "docs/technical/robot/COMPONENTS.md",
+      "docs/technical/validation/robot/comparison.json"
+    ],
+    "limitation": "Illuminated label without a physical function."
+  },
+  "ROB-B.helpLabel": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-001.pdf",
+      "docs/technical/robot/sheets/ROB-002.pdf",
+      "docs/technical/robot/sheets/ROB-003.pdf",
+      "docs/technical/robot/sheets/ROB-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_geometry.glb",
+      "docs/technical/models/robot/companero.blend"
+    ],
+    "evidence": [
+      "docs/technical/robot/COMPONENTS.md",
+      "docs/technical/validation/robot/comparison.json"
+    ]
+  },
+  "ROB-B.rearDisplay": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-001.pdf",
+      "docs/technical/robot/sheets/ROB-002.pdf",
+      "docs/technical/robot/sheets/ROB-003.pdf",
+      "docs/technical/robot/sheets/ROB-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_geometry.glb",
+      "docs/technical/models/robot/companero.blend"
+    ],
+    "evidence": [
+      "docs/technical/robot/COMPONENTS.md",
+      "docs/technical/validation/robot/comparison.json"
+    ]
+  },
+  "ROB-B.pole": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-001.pdf",
+      "docs/technical/robot/sheets/ROB-002.pdf",
+      "docs/technical/robot/sheets/ROB-003.pdf",
+      "docs/technical/robot/sheets/ROB-005.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_geometry.glb",
+      "docs/technical/models/robot/companero.blend"
+    ],
+    "evidence": [
+      "docs/technical/robot/COMPONENTS.md",
+      "docs/technical/validation/robot/comparison.json",
+      "docs/technical/robot/OBSERVATIONS.md"
+    ],
+    "limitation": "OBS-1: it does not touch the shell (gap 24.4–32.8 mm)."
+  },
+  "ROB-B.flagBack": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-001.pdf",
+      "docs/technical/robot/sheets/ROB-002.pdf",
+      "docs/technical/robot/sheets/ROB-003.pdf",
+      "docs/technical/robot/sheets/ROB-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_geometry.glb",
+      "docs/technical/models/robot/companero.blend"
+    ],
+    "evidence": [
+      "docs/technical/robot/COMPONENTS.md",
+      "docs/technical/validation/robot/comparison.json"
+    ],
+    "limitation": "Visible only while guiding, stopped, waiting and on arrival."
+  },
+  "ROB-B.flagFront": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-001.pdf",
+      "docs/technical/robot/sheets/ROB-002.pdf",
+      "docs/technical/robot/sheets/ROB-003.pdf",
+      "docs/technical/robot/sheets/ROB-006.pdf",
+      "docs/technical/robot/sheets/ROB-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_geometry.glb",
+      "docs/technical/models/robot/companero.blend"
+    ],
+    "evidence": [
+      "docs/technical/robot/COMPONENTS.md",
+      "docs/technical/validation/robot/comparison.json"
+    ],
+    "limitation": "Visible only while guiding, stopped, waiting and on arrival."
+  },
+  "ROB-B.arrivalArc": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-001.pdf",
+      "docs/technical/robot/sheets/ROB-002.pdf",
+      "docs/technical/robot/sheets/ROB-003.pdf",
+      "docs/technical/robot/sheets/ROB-005.pdf",
+      "docs/technical/robot/sheets/ROB-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_geometry.glb",
+      "docs/technical/models/robot/companero.blend"
+    ],
+    "evidence": [
+      "docs/technical/robot/COMPONENTS.md",
+      "docs/technical/validation/robot/comparison.json",
+      "docs/technical/robot/OBSERVATIONS.md"
+    ],
+    "limitation": "OBS-2: it lies behind the robot. Visible only while waiting and on arrival."
+  },
+  "ROB-B.panel": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-003.pdf",
+      "docs/technical/robot/sheets/ROB-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_geometry.glb",
+      "docs/technical/models/robot/companero.blend"
+    ],
+    "evidence": [
+      "docs/technical/robot/COMPONENTS.md"
+    ],
+    "limitation": "OBS-3: vertical; the code comment says «slightly tilted»."
+  },
+  "ROB-B.flag": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-003.pdf",
+      "docs/technical/robot/sheets/ROB-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_geometry.glb",
+      "docs/technical/models/robot/companero.blend"
+    ],
+    "evidence": [
+      "docs/technical/robot/COMPONENTS.md",
+      "docs/technical/robot/STATES.md"
+    ]
+  },
+  "ROB-B.pose": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-001.pdf"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "evidence": [
+      "docs/technical/robot/README.md"
+    ],
+    "limitation": "Placement transform in the scene (heading on the floor plan → Y rotation), not geometry."
+  },
+  "ROB-B.estado.idle": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_idle.glb"
+    ],
+    "evidence": [
+      "docs/technical/robot/STATES.md",
+      "docs/technical/renders/webgl/companero_idle_front.jpg",
+      "docs/technical/renders/webgl/companero_idle_back.jpg"
+    ]
+  },
+  "ROB-B.estado.help": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_help.glb"
+    ],
+    "evidence": [
+      "docs/technical/robot/STATES.md",
+      "docs/technical/renders/webgl/companero_help_front.jpg",
+      "docs/technical/renders/webgl/companero_help_back.jpg"
+    ]
+  },
+  "ROB-B.estado.guiding": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_guiding.glb"
+    ],
+    "evidence": [
+      "docs/technical/robot/STATES.md",
+      "docs/technical/renders/webgl/companero_guiding_front.jpg",
+      "docs/technical/renders/webgl/companero_guiding_back.jpg"
+    ]
+  },
+  "ROB-B.estado.paused": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_paused.glb"
+    ],
+    "evidence": [
+      "docs/technical/robot/STATES.md",
+      "docs/technical/renders/webgl/companero_paused_front.jpg",
+      "docs/technical/renders/webgl/companero_paused_back.jpg"
+    ]
+  },
+  "ROB-B.estado.follow_wait": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_follow_wait.glb"
+    ],
+    "evidence": [
+      "docs/technical/robot/STATES.md",
+      "docs/technical/renders/webgl/companero_follow_wait_front.jpg",
+      "docs/technical/renders/webgl/companero_follow_wait_back.jpg"
+    ]
+  },
+  "ROB-B.estado.blocked": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_blocked.glb"
+    ],
+    "evidence": [
+      "docs/technical/robot/STATES.md",
+      "docs/technical/renders/webgl/companero_blocked_front.jpg",
+      "docs/technical/renders/webgl/companero_blocked_back.jpg"
+    ]
+  },
+  "ROB-B.estado.waiting": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_waiting.glb"
+    ],
+    "evidence": [
+      "docs/technical/robot/STATES.md",
+      "docs/technical/renders/webgl/companero_waiting_front.jpg",
+      "docs/technical/renders/webgl/companero_waiting_back.jpg"
+    ]
+  },
+  "ROB-B.estado.arrived": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_arrived.glb"
+    ],
+    "evidence": [
+      "docs/technical/robot/STATES.md",
+      "docs/technical/renders/webgl/companero_arrived_front.jpg",
+      "docs/technical/renders/webgl/companero_arrived_back.jpg"
+    ]
+  },
+  "ROB-B.estado.c09-oral": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-006.pdf",
+      "docs/technical/robot/sheets/ROB-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_idle-oral.glb"
+    ],
+    "evidence": [
+      "docs/technical/robot/STATES.md",
+      "docs/technical/renders/webgl/companero_idle-oral_front.jpg"
+    ]
+  },
+  "ROB-B.texturas": {
+    "sheets": [
+      "docs/technical/robot/sheets/ROB-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/robot/companero_guiding.glb",
+      "docs/technical/models/robot/companero_arrived.glb"
+    ],
+    "evidence": [
+      "docs/technical/robot/textures/index.json"
+    ],
+    "limitation": "Rasterized with system fonts: visual reproducibility."
+  },
+  "T4.BAND-1": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.BAND-2": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.BAND-3": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.BAND-4": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.BAND-5": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.PY-1": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-003.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "The arms go beyond the sector (T4-OBS-1)"
+  },
+  "T4.PY-2": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-003.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.PY-3": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-003.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.PY-4": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-003.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.PY-5": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-003.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "The arms go beyond the sector (T4-OBS-1)"
+  },
+  "T4.CK-A": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-009.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ],
+    "limitation": "A/B only: in check-in the marker is replaced by the block signage"
+  },
+  "T4.CK-B": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-009.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ],
+    "limitation": "A/B only: in check-in the marker is replaced by the block signage"
+  },
+  "T4.CK-C": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ],
+    "limitation": "A/B only: in check-in the marker is replaced by the block signage; CK-C exists but is not a selectable destination (M-14)"
+  },
+  "T4.SECTOR": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-001.pdf",
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "The floor covers the 144 × 80 m rectangle, not only the polygon of the sector"
+  },
+  "T4.S-1": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "Constant height per pane (T4-OBS-2)"
+  },
+  "T4.S-2": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "Constant height per pane (T4-OBS-2)"
+  },
+  "T4.S-3": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "Constant height per pane (T4-OBS-2)"
+  },
+  "T4.S-4": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "Constant height per pane (T4-OBS-2)"
+  },
+  "T4.S-5": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "Constant height per pane (T4-OBS-2)"
+  },
+  "T4.I1": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.I2": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf",
+      "docs/technical/t4/sheets/T4-011.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.I3": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.I4": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-010.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.POI-INFO-1": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json"
+    ]
+  },
+  "T4.POI-SECURITY-1": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-ab.inventory.json",
+      "docs/technical/t4/data/t12-schematic.json"
+    ],
+    "limitation": "Only a hanging reference sign; the control is outside the sector"
+  },
+  "T4.START-1": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-009.pdf"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/navigation.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ],
+    "limitation": "Start point without a mesh"
+  },
+  "T4.WZ-CK-A": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-009.pdf",
+      "docs/technical/t4/sheets/T4-011.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ]
+  },
+  "T4.WZ-CK-B": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-009.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ]
+  },
+  "T4.WZ-CK-C": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ]
+  },
+  "T4.W-EAST": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Partition at the cut of the modeled sector, not a real wall"
+  },
+  "T4.W-NORTH": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.W-WEST": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Partition at the cut of the modeled sector, not a real wall"
+  },
+  "CK.desks.R2-west": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
+  },
+  "CK.desks.R2-east": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
+  },
+  "CK.desks.R3-west": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-011.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
+  },
+  "CK.desks.R3-east": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
+  },
+  "CK.desks.R4-west": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
+  },
+  "CK.desks.R4-east": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
+  },
+  "CK.desks.R5-west": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
+  },
+  "CK.desks.R5-east": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Fictitious numbering; texture of the number strip only in the textured GLB (release)"
+  },
+  "CK.block.CK-A": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-007.pdf",
+      "docs/technical/t4/sheets/T4-011.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "The sign appears blank (T4-OBS-3)"
+  },
+  "CK.block.CK-B": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-009.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "The sign appears blank (T4-OBS-3)"
+  },
+  "CK.board": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-facturacion.inventory.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Content of the board only in the textured GLB (release) and in the application screenshot"
+  },
+  "CK.kiosks": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-004.pdf",
+      "docs/technical/t4/sheets/T4-008.pdf",
+      "docs/technical/t4/sheets/T4-009.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/NAVIGATION.md"
+    ]
+  },
+  "T4.scene.floor": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-007.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json"
+    ],
+    "limitation": "Tile texture only in the textured GLB (release)"
+  },
+  "T4.scene.roof": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-003.pdf",
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/DIMENSIONS.md"
+    ],
+    "limitation": "Procedural surface that varies only with x (D-029)"
+  },
+  "T4.scene.skylights": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-003.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/DIMENSIONS.md",
+      "docs/technical/t4/data/scene-ab.inventory.json"
+    ]
+  },
+  "T4.scene.ribs": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-003.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/DIMENSIONS.md",
+      "docs/technical/t4/data/scene-ab.inventory.json"
+    ]
+  },
+  "T4.scene.lightStrips": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-003.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/DIMENSIONS.md",
+      "docs/technical/t4/data/scene-ab.inventory.json"
+    ]
+  },
+  "T4.scene.column": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-003.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/DIMENSIONS.md",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ]
+  },
+  "T4.scene.island": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf",
+      "docs/technical/t4/sheets/T4-011.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.scene.counterMarker": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json"
+    ]
+  },
+  "T4.scene.waitZoneMark": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf",
+      "docs/technical/t4/sheets/T4-011.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json"
+    ]
+  },
+  "T4.scene.band": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/DIMENSIONS.md"
+    ]
+  },
+  "T4.scene.glass": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-005.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json",
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "Translucent in the simulator; drawn as a surface (T4-OBS-2)"
+  },
+  "T4.scene.wall": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json"
+    ]
+  },
+  "T4.scene.poiInfo": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-002.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/validation/t4/comparison.json"
+    ]
+  },
+  "T4.scene.securitySign": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-005.pdf",
+      "docs/technical/t4/sheets/T4-006.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb",
+      "docs/technical/models/t4/terminal_facturacion_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-ab.inventory.json"
+    ]
+  },
+  "T4.scene.fallbackSign": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-005.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/terminal_ab_geometry.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-ab.inventory.json"
+    ]
+  },
+  "T4.scene.lights": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-007.pdf"
+    ],
+    "evidence": [
+      "docs/technical/t4/data/scene-ab.inventory.json",
+      "docs/technical/t4/README.md"
+    ],
+    "limitation": "Hemispheric and ambient lights do not exist in glTF; Cycles uses suns with the same direction"
+  },
+  "PAX.avatar": {
+    "sheets": [
+      "docs/technical/t4/sheets/T4-011.pdf"
+    ],
+    "models": [
+      "docs/technical/models/t4/passenger_avatar.glb"
+    ],
+    "evidence": [
+      "docs/technical/t4/OBSERVATIONS.md"
+    ],
+    "limitation": "The capsule starts 0.08 m above the floor (T4-OBS-4)"
+  },
+  "UI.kiosk": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uikiosk--robot-screen-html-panel"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_kiosk_welcome.jpg",
+      "docs/technical/interfaces/captures/ui_kiosk_confirm.jpg",
+      "docs/technical/interfaces/captures/ui_passenger_c09_confirm.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
+  },
+  "UI.taskCard": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uitaskcard--task-card"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_taskcard_ab.jpg",
+      "docs/technical/interfaces/captures/ui_taskcard_facturacion_boarding.jpg",
+      "docs/technical/interfaces/captures/ui_passenger_c09_oral_request.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
+  },
+  "UI.disclaimer": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uidisclaimer--notice-strip"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_taskcard_ab.jpg",
+      "docs/technical/interfaces/captures/ui_passenger_c09_confirm.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
+  },
+  "UI.controls": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uicontrols--passenger-controls"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_controls_board_overlay.jpg",
+      "docs/technical/interfaces/captures/ui_controls_observe_mode.jpg",
+      "docs/technical/interfaces/captures/ui_taskcard_ab.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
+  },
+  "UI.researcher": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uiresearcher--researcher-view"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_researcher_facturacion_start.jpg",
+      "docs/technical/interfaces/captures/ui_researcher_attempt_closed.jpg",
+      "docs/technical/interfaces/captures/ui_researcher_c09.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
+  },
+  "UI.operator": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uioperator--c09-operator-view"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_operator_c09.jpg",
+      "docs/technical/interfaces/captures/ui_passenger_c09_oral_request.jpg",
+      "docs/technical/interfaces/captures/ui_passenger_c09_confirm.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
+  },
+  "UI.replay": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uireplay--c10-session-player"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_replay_isometric.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
+  },
+  "UI.inspect": {
+    "sheets": [
+      "docs/technical/interfaces/README.md#uiinspect--c01-inspection-mode"
+    ],
+    "evidence": [
+      "docs/technical/interfaces/captures/ui_inspect_index.jpg",
+      "docs/technical/interfaces/captures/ui_inspect_st29.jpg"
+    ],
+    "notApplicable": [
+      "models"
+    ],
+    "limitation": "HTML interface without a 3D model: the «view» is its functional fact sheet; the evidence, real screenshots of the final version"
+  }
+}

@@ -1,0 +1,33 @@
+%% ARQ-01 · General architecture · effective version 7976663 (final-2026-12-11). Derived from src/main.tsx and from the views in src/apps.
+flowchart TB
+  subgraph NAV["Browser · static files from vite build, served locally · no backend, no network and no storage (R11)"]
+    direction TB
+    URL["src/main.tsx · chooses the view by ?view="]
+    subgraph VIS["Views (each in its own tab or window)"]
+      direction LR
+      PAS["Passenger (no ?view)<br/>PassengerGate → PassengerApp<br/>sole owner of the simulation"]
+      INV["?view=researcher<br/>ResearcherApp"]
+      OPE["?view=operator<br/>OperatorApp · C09"]
+      REP["?view=replay<br/>ReplayApp · C10"]
+      INS["?view=inspect<br/>InspectApp · C01"]
+      CON["?view=robot-concepts<br/>RobotConceptsApp · D-024"]
+    end
+    URL --> PAS & INV & OPE & REP & INS & CON
+    BC[("BroadcastChannel<br/>airport-hri-lab/v2")]
+    LOCK[("Web Lock<br/>airport-hri-lab/passenger-session")]
+    PAS -->|"a single passenger tab"| LOCK
+    PAS <-->|"publishes the state, applies commands"| BC
+    INV <-->|"observes, commands, exports"| BC
+    OPE <-->|"C09 commands"| BC
+  end
+  DATA["src/data · JSON validated with zod<br/>floor plan · A/B and check-in scenarios · check-in · C09 script"]
+  SIM["src/sim · pure TypeScript<br/>MissionSim · RobotController · PassengerController<br/>buildGrid() · findPath() · EventLog · SessionReplay"]
+  SCN["src/scene · Three.js + React Three Fiber<br/>Terminal · CheckinFurniture · RobotActor · PassengerAvatar"]
+  FIL["Files downloaded by the researcher<br/>session JSON · CSV"]
+  DATA --> SIM
+  PAS -->|"step() · panel actions"| SIM
+  INS -->|"catalogue recipes: actions and step()"| SIM
+  REP -->|"at(t)"| SIM
+  VIS -->|"every view except OperatorApp"| SCN
+  INV --> FIL
+  FIL -->|"local load"| REP

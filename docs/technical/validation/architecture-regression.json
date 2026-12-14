@@ -1,0 +1,594 @@
+{
+  "note": "Negative regression of the architecture verifier: each case introduces a single error in a copy of the diagrams (or of the document, with the diagrams embedded) and requires exit 1 and exactly the expected checks; the unchanged control requires exit 0. The D6 cases also run with the verifier of 8b4ef35 (end of D5) on the diagrams of that version with the same defect: «before.passed» records that the defect passed.",
+  "cases": [
+    {
+      "id": "control",
+      "what": "unchanged copy (positive control)",
+      "expected": [],
+      "exit": 0,
+      "failed": [],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35 with the same defect",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "fsm-invented-edge",
+      "what": "ARQ-05: an idle → guide transition that does not exist",
+      "expected": [
+        "R-2"
+      ],
+      "exit": 1,
+      "failed": [
+        "R-2"
+      ],
+      "ok": true
+    },
+    {
+      "id": "fsm-missing-edge",
+      "what": "ARQ-05: blocked → paused is missing",
+      "expected": [
+        "R-2",
+        "R-6"
+      ],
+      "exit": 1,
+      "failed": [
+        "R-2",
+        "R-6"
+      ],
+      "ok": true
+    },
+    {
+      "id": "fsm-invented-state",
+      "what": "ARQ-05: a patrol state that does not exist",
+      "expected": [
+        "R-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "R-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "fsm-wrong-method",
+      "what": "ARQ-05: arrived → guide attributed to resumeRobot()",
+      "expected": [
+        "R-3",
+        "R-6"
+      ],
+      "exit": 1,
+      "failed": [
+        "R-3",
+        "R-6"
+      ],
+      "ok": true
+    },
+    {
+      "id": "panel-api-only-edge",
+      "what": "ARQ-06: choose → guiding by resumeRobot() (only the API accepts it)",
+      "expected": [
+        "K-2"
+      ],
+      "exit": 1,
+      "failed": [
+        "K-2"
+      ],
+      "ok": true
+    },
+    {
+      "id": "attempt-invented-edge",
+      "what": "ARQ-09: a closed → open edge that does not exist",
+      "expected": [
+        "A-2"
+      ],
+      "exit": 1,
+      "failed": [
+        "A-2"
+      ],
+      "ok": true
+    },
+    {
+      "id": "unknown-event",
+      "what": "ARQ-06: robot.follow_lost replaced by robot.follow_started",
+      "expected": [
+        "N-1",
+        "K-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "K-3",
+        "N-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "unknown-message",
+      "what": "ARQ-04: «hello» replaced by «ping»",
+      "expected": [
+        "N-2",
+        "P-1",
+        "P-5"
+      ],
+      "exit": 1,
+      "failed": [
+        "N-2",
+        "P-1",
+        "P-5"
+      ],
+      "ok": true
+    },
+    {
+      "id": "unknown-op",
+      "what": "ARQ-11: op=debrief replaced by op=finish",
+      "expected": [
+        "N-3",
+        "P-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "N-3",
+        "P-3"
+      ],
+      "ok": true
+    },
+    {
+      "id": "unknown-view",
+      "what": "ARQ-13: a ?view=patrol view",
+      "expected": [
+        "N-4"
+      ],
+      "exit": 1,
+      "failed": [
+        "N-4"
+      ],
+      "ok": true
+    },
+    {
+      "id": "invented-call",
+      "what": "ARQ-01: a call to startPatrol(), which does not exist",
+      "expected": [
+        "N-5"
+      ],
+      "exit": 1,
+      "failed": [
+        "N-5"
+      ],
+      "ok": true
+    },
+    {
+      "id": "wrong-figure",
+      "what": "ARQ-08: loss threshold 5 m instead of 6 m",
+      "expected": [
+        "F-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "F-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "wrong-import-count",
+      "what": "ARQ-02: apps → scene with 16 value imports",
+      "expected": [
+        "L-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "L-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "wrong-case-status",
+      "what": "ARQ-13: C07 marked as Implemented",
+      "expected": [
+        "C-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "C-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "wrong-version-claim",
+      "what": "ARQ-13: C04 «not in 8a91a40» towards ?view=researcher, which already exists in 8a91a40",
+      "expected": [
+        "C-2"
+      ],
+      "exit": 1,
+      "failed": [
+        "C-2"
+      ],
+      "ok": true
+    },
+    {
+      "id": "broken-code-line",
+      "what": "ARCHITECTURE.md: requestGuide() linked to a line that does not contain it",
+      "expected": [
+        "M-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "M-3"
+      ],
+      "ok": true
+    },
+    {
+      "id": "event-other-path-arrival",
+      "finding": "H25",
+      "what": "ARQ-05: guide → arrived labeled with system.attempt_closed (emitted by updateZones, not by the arrival)",
+      "expected": [
+        "R-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "R-3"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35 with the same defect",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "event-other-path-unblock",
+      "finding": "H25",
+      "what": "ARQ-05: blocked → guide labeled with robot.follow_lost (emitted by updateFollowing)",
+      "expected": [
+        "R-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "R-3"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35 with the same defect",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "swapped-c09-qualifiers",
+      "finding": "H25",
+      "what": "ARQ-06: route and screen_choice swapped in the C09 responses from welcome",
+      "expected": [
+        "K-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "K-3"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35 with the same defect",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "swapped-outcomes",
+      "finding": "H25",
+      "what": "ARQ-09: outcomes swapped between the automatic closing and the abandonment",
+      "expected": [
+        "A-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "A-3"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35 with the same defect",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "automatic-not-marked",
+      "finding": "H25",
+      "what": "ARQ-05: guide → blocked (made by step()) without the «automatic» mark",
+      "expected": [
+        "R-3"
+      ],
+      "exit": 1,
+      "failed": [
+        "R-3"
+      ],
+      "ok": true,
+      "before": {
+        "applicable": false,
+        "note": "new D6 requirement: it did not exist in the previous version"
+      }
+    },
+    {
+      "id": "api-only-rows-missing",
+      "finding": "H27",
+      "what": "ARQ-OBS-1 without the two C09 transitions (openDestinations() without a button)",
+      "expected": [
+        "X-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "X-1"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "api-only-wrong-row",
+      "finding": "H27",
+      "what": "ARQ-OBS-1: the method of one transition written in the row of another",
+      "expected": [
+        "X-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "X-1"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35 with the same defect",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "bare-name-missing",
+      "finding": "H28",
+      "what": "ARQ-01: a PatrolPanel component (without parentheses) that does not exist",
+      "expected": [
+        "N-7"
+      ],
+      "exit": 1,
+      "failed": [
+        "N-7"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35 with the same defect",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "glob-path-no-match",
+      "finding": "H28",
+      "what": "ARQ-03: «src/data/*.json», which matches no file (the JSON files are in subfolders)",
+      "expected": [
+        "N-6"
+      ],
+      "exit": 1,
+      "failed": [
+        "N-6"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "wrong-block",
+      "finding": "H04",
+      "what": "ARQ-13: the inspection (C01) attributed to block 9",
+      "expected": [
+        "C-2"
+      ],
+      "exit": 1,
+      "failed": [
+        "C-2"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "solo-7976663",
+      "finding": "H04",
+      "what": "ARQ-13: the claim «only 7976663» comes back for C09",
+      "expected": [
+        "C-3",
+        "C-4"
+      ],
+      "exit": 1,
+      "failed": [
+        "C-3",
+        "C-4"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "old-deceleration",
+      "finding": "H01",
+      "what": "ARQ-08: «brakes at 1.0 m/s²» instead of the arrival profile of 0.5 m/s²",
+      "expected": [
+        "F-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "F-1"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "old-web-lock",
+      "finding": "H06",
+      "what": "ARQ-04: «8 attempts of 250 ms» (there are 9 attempts, 8 retries)",
+      "expected": [
+        "F-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "F-1"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "old-replay-schema",
+      "finding": "H07",
+      "what": "ARQ-12: the replay «requires session@0.1 or @0.2» (it only requires the prefix)",
+      "expected": [
+        "F-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "F-1"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    },
+    {
+      "id": "reversed-snapshot-bound",
+      "finding": "C-3",
+      "what": "ARQ-03: «snapshot() at least every 100 ms» (a guaranteed rate; the code only sets a minimum interval)",
+      "expected": [
+        "F-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "F-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "reversed-snapshot-bound-added",
+      "finding": "C-3",
+      "what": "ARQ-04: the correct bound kept, the reversed one added next to it",
+      "expected": [
+        "F-1"
+      ],
+      "exit": 1,
+      "failed": [
+        "F-1"
+      ],
+      "ok": true
+    },
+    {
+      "id": "operator-receives-export",
+      "finding": "H08",
+      "what": "ARQ-03: «export» and «bye» reach a node «ResearcherApp · OperatorApp» (the operator does not handle «export»)",
+      "expected": [
+        "P-5"
+      ],
+      "exit": 1,
+      "failed": [
+        "P-5"
+      ],
+      "ok": true,
+      "before": {
+        "tool": "verify-architecture.ts at 8b4ef35",
+        "diagrams": "those of 8b4ef35, which already contained the defect",
+        "exit": 0,
+        "failed": [],
+        "passed": true,
+        "ok": true
+      }
+    }
+  ],
+  "explorer": {
+    "finding": "H26",
+    "before": {
+      "tool": "explore-mission.ts at 8b4ef35",
+      "line": "not_started → open  [acceptTask]  ×1  ev=participant.task_accepted",
+      "note": "edge added without observing it: «×1» regardless of what was run"
+    },
+    "now": {
+      "methods": {
+        "acceptTask": {
+          "events": [
+            "participant.task_accepted"
+          ],
+          "qualifiers": [],
+          "configs": [
+            "ab · C09 Wizard of Oz",
+            "ab · adaptive · collisions off",
+            "ab · adaptive · collisions on",
+            "ab · fixed guiding · collisions off",
+            "ab · fixed guiding · collisions on",
+            "check-in · adaptive · collisions on"
+          ],
+          "count": 1492
+        }
+      },
+      "count": 1492
+    },
+    "ok": true
+  },
+  "result": "REGRESSION OK"
+}

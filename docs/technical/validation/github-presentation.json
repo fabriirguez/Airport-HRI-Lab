@@ -1,0 +1,114 @@
+{
+  "note": "GitHub rendering of both READMEs (authenticated API, the HTML github.com shows) checked against the tree of the same commit on GitHub. No browser session: the visual check in light and dark themes and on a phone is left to a person.",
+  "repository": "fabriirguez/Airport-HRI-Lab",
+  "ref": "docs/presentacion-ingenieria",
+  "sha": "b25b54e2feefcd58b3b57fb5bd65bc734ea083c8",
+  "settings": {
+    "visibility": "private",
+    "defaultBranch": "main",
+    "description": "Airport HRI Lab — Human-Robot Interaction & Usability Research Environment (3D web simulator, academic prototype)",
+    "homepage": null,
+    "topics": [],
+    "license": null
+  },
+  "treeTruncated": false,
+  "citation": {
+    "onBranch": true,
+    "onDefaultBranch": false,
+    "citeThisRepository": "appears after CITATION.cff reaches the default branch (merge)"
+  },
+  "pages": [
+    {
+      "doc": "README.md",
+      "htmlBytes": 49587,
+      "headings": 11,
+      "images": 22,
+      "imagesMissing": [],
+      "imagesWithoutWidth": [
+        "docs/assets/readme/badges/version.svg",
+        "docs/assets/readme/badges/unit-tests.svg",
+        "docs/assets/readme/badges/e2e-tests.svg",
+        "docs/assets/readme/badges/performance.svg",
+        "docs/assets/readme/badges/doc-coverage.svg",
+        "docs/assets/readme/badges/architecture.svg",
+        "docs/assets/readme/badges/sheets.svg",
+        "docs/assets/readme/badges/participants.svg",
+        "docs/assets/readme/badges/license.svg"
+      ],
+      "imageBytes": 2853194,
+      "largestImages": [
+        {
+          "path": "docs/technical/t4/sheets/T4-007.png",
+          "bytes": 839267
+        },
+        {
+          "path": "docs/technical/renders/app/app_passenger_facturacion_start.jpg",
+          "bytes": 323658
+        },
+        {
+          "path": "docs/technical/renders/app/app_passenger_ab_start.jpg",
+          "bytes": 266843
+        }
+      ],
+      "pictureSources": [
+        {
+          "srcset": "docs/assets/readme/logo-dark.svg",
+          "media": "(prefers-color-scheme: dark)",
+          "path": "docs/assets/readme/logo-dark.svg",
+          "exists": true
+        }
+      ],
+      "darkLightPairs": 1,
+      "links": 109,
+      "brokenLinks": [],
+      "mermaid": 2
+    },
+    {
+      "doc": "README.es.md",
+      "htmlBytes": 51518,
+      "headings": 11,
+      "images": 22,
+      "imagesMissing": [],
+      "imagesWithoutWidth": [
+        "docs/assets/readme/badges/es/version.svg",
+        "docs/assets/readme/badges/es/unit-tests.svg",
+        "docs/assets/readme/badges/es/e2e-tests.svg",
+        "docs/assets/readme/badges/es/performance.svg",
+        "docs/assets/readme/badges/es/doc-coverage.svg",
+        "docs/assets/readme/badges/es/architecture.svg",
+        "docs/assets/readme/badges/es/sheets.svg",
+        "docs/assets/readme/badges/es/participants.svg",
+        "docs/assets/readme/badges/es/license.svg"
+      ],
+      "imageBytes": 2853397,
+      "largestImages": [
+        {
+          "path": "docs/technical/t4/sheets/T4-007.png",
+          "bytes": 839267
+        },
+        {
+          "path": "docs/technical/renders/app/app_passenger_facturacion_start.jpg",
+          "bytes": 323658
+        },
+        {
+          "path": "docs/technical/renders/app/app_passenger_ab_start.jpg",
+          "bytes": 266843
+        }
+      ],
+      "pictureSources": [
+        {
+          "srcset": "docs/assets/readme/logo-dark.es.svg",
+          "media": "(prefers-color-scheme: dark)",
+          "path": "docs/assets/readme/logo-dark.es.svg",
+          "exists": true
+        }
+      ],
+      "darkLightPairs": 1,
+      "links": 110,
+      "brokenLinks": [],
+      "mermaid": 2
+    }
+  ],
+  "broken": [],
+  "passed": true
+}

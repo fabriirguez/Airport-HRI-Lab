@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="252" failures="0" errors="0" time="80.428635916">
+    <testsuite name="tests/unit/arrivalNotice.test.ts" timestamp="2026-12-13T14:35:23.461Z" hostname="Fabricios-MacBook-Air-160.local" tests="7" failures="0" errors="0" skipped="0" time="2.442183625">
+        <testcase classname="tests/unit/arrivalNotice.test.ts" name="arrival notice for an open attempt &gt; robot arrived, passenger still at START-1 → names the requested counter and the passenger distance to its zone" time="0.391950167">
+        </testcase>
+        <testcase classname="tests/unit/arrivalNotice.test.ts" name="arrival notice for an open attempt &gt; passenger inside the task zone with the right request → dwell progress counted from the request" time="0.350464708">
+        </testcase>
+        <testcase classname="tests/unit/arrivalNotice.test.ts" name="arrival notice for an open attempt &gt; passenger in the task zone but the last request was another counter → not a guided arrival" time="0.311116833">
+        </testcase>
+        <testcase classname="tests/unit/arrivalNotice.test.ts" name="arrival notice for an open attempt &gt; passenger in the task zone without any request" time="0.376888292">
+        </testcase>
+        <testcase classname="tests/unit/arrivalNotice.test.ts" name="arrival notice for an open attempt &gt; passenger in a zone that is not the target" time="0.313139">
+        </testcase>
+        <testcase classname="tests/unit/arrivalNotice.test.ts" name="arrival notice for an open attempt &gt; robot arrived at the wrong counter → the notice says so" time="0.436589792">
+        </testcase>
+        <testcase classname="tests/unit/arrivalNotice.test.ts" name="arrival notice for an open attempt &gt; no notice before anything happens or once the attempt is closed" time="0.255612959">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/block8.review.test.ts" timestamp="2026-12-13T14:35:23.462Z" hostname="Fabricios-MacBook-Air-160.local" tests="8" failures="0" errors="0" skipped="0" time="4.551820875">
+        <testcase classname="tests/unit/block8.review.test.ts" name="single-key shortcuts setting (WCAG 2.1.4) &gt; is on by default and recorded at the start of the session" time="0.432767625">
+        </testcase>
+        <testcase classname="tests/unit/block8.review.test.ts" name="single-key shortcuts setting (WCAG 2.1.4) &gt; can start off (?shortcuts=off) and every change is an event; a non-change is not logged" time="0.339171583">
+        </testcase>
+        <testcase classname="tests/unit/block8.review.test.ts" name="single-key shortcuts setting (WCAG 2.1.4) &gt; is not a simulation parameter: it does not change the configuration hashes" time="0.707207666">
+        </testcase>
+        <testcase classname="tests/unit/block8.review.test.ts" name="single-key shortcuts setting (WCAG 2.1.4) &gt; CSV: single_key_shortcuts column; unknown in files before block 8" time="0.3207455">
+        </testcase>
+        <testcase classname="tests/unit/block8.review.test.ts" name="version label (approved: 0.3.0-b8) &gt; changes the label only: schema and build identity stay" time="0.356727625">
+        </testcase>
+        <testcase classname="tests/unit/block8.review.test.ts" name="screen-reader announcement of the panel (4.1.3) &gt; announces when «Reanudar» becomes available or is withdrawn, although the title does not change" time="0.588973083">
+        </testcase>
+        <testcase classname="tests/unit/block8.review.test.ts" name="screen-reader announcement of the panel (4.1.3) &gt; leaves out the remaining distance (it changes every 100 ms) and keeps the block notice" time="0.73875575">
+        </testcase>
+        <testcase classname="tests/unit/block8.review.test.ts" name="screen-reader announcement of the panel (4.1.3) &gt; task, selection, confirmation and success are announced with their own texts" time="1.064709167">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/boardLayout.test.ts" timestamp="2026-12-13T14:35:23.463Z" hostname="Fabricios-MacBook-Air-160.local" tests="4" failures="0" errors="0" skipped="0" time="0.005982625">
+        <testcase classname="tests/unit/boardLayout.test.ts" name="departures board layout &gt; demo rows: priority columns at base size, nothing cut, columns ordered with a visible gap, no violation" time="0.002146125">
+        </testcase>
+        <testcase classname="tests/unit/boardLayout.test.ts" name="departures board layout &gt; long names: time, flight and range keep their base size; destination and airline shrink to the floor and are cut inside their columns" time="0.001155">
+        </testcase>
+        <testcase classname="tests/unit/boardLayout.test.ts" name="departures board layout &gt; the bounds check reports texts wider than their column and columns closer than the minimum gap" time="0.000729291">
+        </testcase>
+        <testcase classname="tests/unit/boardLayout.test.ts" name="departures board layout &gt; fitText keeps the longest prefix that fits with an ellipsis" time="0.00062225">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/checkin.test.ts" timestamp="2026-12-13T14:35:23.463Z" hostname="Fabricios-MacBook-Air-160.local" tests="15" failures="0" errors="0" skipped="0" time="5.750386542">
+        <testcase classname="tests/unit/checkin.test.ts" name="check-in configuration → desks, blocks, flights &gt; derives one numbered desk per slot of every island face, with unique numbers inside the island faces" time="0.011330917">
+        </testcase>
+        <testcase classname="tests/unit/checkin.test.ts" name="check-in configuration → desks, blocks, flights &gt; blocks keep CK-A / CK-B as ids, own their desks and reuse the floorplan queue zones" time="0.001497917">
+        </testcase>
+        <testcase classname="tests/unit/checkin.test.ts" name="check-in configuration → desks, blocks, flights &gt; flights resolve to blocks and the FIDS rows carry the same range as the signs and the robot" time="0.000185208">
+        </testcase>
+        <testcase classname="tests/unit/checkin.test.ts" name="check-in configuration → desks, blocks, flights &gt; desk wait zones and robot stops lie in the aisle in front of each desk, outside the islands" time="0.004274791">
+        </testcase>
+        <testcase classname="tests/unit/checkin.test.ts" name="check-in configuration → desks, blocks, flights &gt; rejects a block whose desk is on another face and a flight with an unknown block" time="0.0007255">
+        </testcase>
+        <testcase classname="tests/unit/checkin.test.ts" name="check-in scenario: the robot takes the right route for each destination &gt; offers the two flights and the desk with their labels and places" time="0.526512875">
+        </testcase>
+        <testcase classname="tests/unit/checkin.test.ts" name="check-in scenario: the robot takes the right route for each destination &gt; flight ZM 2041 → queue entrance of block CK-A (west face of R3)" time="0.472233375">
+        </testcase>
+        <testcase classname="tests/unit/checkin.test.ts" name="check-in scenario: the robot takes the right route for each destination &gt; flight ZK 1187 → queue entrance of block CK-B (west face of R4)" time="0.47493725">
+        </testcase>
+        <testcase classname="tests/unit/checkin.test.ts" name="check-in scenario: the robot takes the right route for each destination &gt; desk 785 → the desk&apos;s own wait zone (block vs desk distinction)" time="0.364212292">
+        </testcase>
+        <testcase classname="tests/unit/checkin.test.ts" name="check-in scenario: the robot takes the right route for each destination &gt; asking for the other flight counts as a wrong destination; the attempt closes only when the passenger dwells 3 s at the right queue" time="0.37694075">
+        </testcase>
+        <testcase classname="tests/unit/checkin.test.ts" name="check-in scenario: the robot takes the right route for each destination &gt; the defense A/B scenario still resolves without the check-in configuration" time="0.403849542">
+        </testcase>
+        <testcase classname="tests/unit/checkin.test.ts" name="two flights assigned to the same queue (review of d63cb71) &gt; both flights of block CK-A share the queue zone and each task closes with success" time="1.013267208">
+        </testcase>
+        <testcase classname="tests/unit/checkin.test.ts" name="two flights assigned to the same queue (review of d63cb71) &gt; asking for the sibling flight is still a wrong destination, even though the queue is the same" time="0.41888175">
+        </testcase>
+        <testcase classname="tests/unit/checkin.test.ts" name="queue barriers and kiosks are navigation obstacles (review of d63cb71) &gt; the belts of block A and the kiosks block the grids of the check-in mission, but not those of the A/B mission" time="0.766964625">
+        </testcase>
+        <testcase classname="tests/unit/checkin.test.ts" name="queue barriers and kiosks are navigation obstacles (review of d63cb71) &gt; the queue entrances, the robot stops and the approved robot routes stay clear of the furniture" time="0.898327417">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/dataDictionary.test.ts" timestamp="2026-12-13T14:35:23.464Z" hostname="Fabricios-MacBook-Air-160.local" tests="6" failures="0" errors="0" skipped="0" time="1.301194584">
+        <testcase classname="tests/unit/dataDictionary.test.ts" name="data dictionary coverage (block 6) &gt; the rich session emits every event type that appears in the simulator source" time="0.008162375">
+        </testcase>
+        <testcase classname="tests/unit/dataDictionary.test.ts" name="data dictionary coverage (block 6) &gt; every JSON field of the exported session is documented" time="0.001369875">
+        </testcase>
+        <testcase classname="tests/unit/dataDictionary.test.ts" name="data dictionary coverage (block 6) &gt; every event type and every key of its data are documented" time="0.000271917">
+        </testcase>
+        <testcase classname="tests/unit/dataDictionary.test.ts" name="data dictionary coverage (block 6) &gt; every CSV column of the three tables is documented, and the files carry exactly those columns" time="0.41927775">
+        </testcase>
+        <testcase classname="tests/unit/dataDictionary.test.ts" name="data dictionary coverage (block 6) &gt; a C09 «Mago de Oz» session adds no undocumented field, event or data key (block 9)" time="0.381058875">
+        </testcase>
+        <testcase classname="tests/unit/dataDictionary.test.ts" name="data dictionary coverage (block 6) &gt; the check-in scenario adds no undocumented field" time="0.486769125">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/exportIdentity.test.ts" timestamp="2026-12-13T14:35:23.465Z" hostname="Fabricios-MacBook-Air-160.local" tests="12" failures="0" errors="0" skipped="0" time="2.45518975">
+        <testcase classname="tests/unit/exportIdentity.test.ts" name="reproducible hashes &gt; sha256Hex equals node:crypto for ASCII, accented text, empty and multi-block inputs" time="0.003848291">
+        </testcase>
+        <testcase classname="tests/unit/exportIdentity.test.ts" name="reproducible hashes &gt; canonical JSON does not depend on key order and drops undefined" time="0.000293417">
+        </testcase>
+        <testcase classname="tests/unit/exportIdentity.test.ts" name="configuration identity of a session &gt; A/B mission: no check-in in its identity even when the app passes the configuration (isolation fix)" time="0.3721595">
+        </testcase>
+        <testcase classname="tests/unit/exportIdentity.test.ts" name="configuration identity of a session &gt; check-in scenario: check-in id and hash present; the effective hash changes with any part" time="0.876753208">
+        </testcase>
+        <testcase classname="tests/unit/exportIdentity.test.ts" name="configuration identity of a session &gt; is reproducible: two sessions with the same configuration have the same hashes; the session id does not enter" time="0.830762042">
+        </testcase>
+        <testcase classname="tests/unit/exportIdentity.test.ts" name="configuration identity of a session &gt; outside a Vite build the build identity is unknown, and the session says so" time="0.364980375">
+        </testcase>
+        <testcase classname="tests/unit/exportIdentity.test.ts" name="CSV tables &gt; events: one row per event, identifiers in every row, origin = actor, data kept as JSON" time="0.001632833">
+        </testcase>
+        <testcase classname="tests/unit/exportIdentity.test.ts" name="CSV tables &gt; poses: units in metres and radians, origin sim, attempt recorded when captured" time="0.000722208">
+        </testcase>
+        <testcase classname="tests/unit/exportIdentity.test.ts" name="CSV tables &gt; attempts: the summary recomputed from the events (R4), one row per started attempt" time="0.001062167">
+        </testcase>
+        <testcase classname="tests/unit/exportIdentity.test.ts" name="CSV tables &gt; cells with commas, quotes or line breaks are quoted (RFC 4180)" time="0.000149375">
+        </testcase>
+        <testcase classname="tests/unit/exportIdentity.test.ts" name="CSV tables &gt; a session@0.1 file converts with the missing build and configuration as unknown, not guessed" time="0.000717708">
+        </testcase>
+        <testcase classname="tests/unit/exportIdentity.test.ts" name="CSV tables &gt; A/B in 0.2: no check-in is written as empty, distinguishable from unknown" time="0.000057333">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/floorplan.compile.test.ts" timestamp="2026-12-13T14:35:23.466Z" hostname="Fabricios-MacBook-Air-160.local" tests="6" failures="0" errors="0" skipped="0" time="0.036765916">
+        <testcase classname="tests/unit/floorplan.compile.test.ts" name="floorplan compiler (M-1, M-2) &gt; compiles the P2 sector into a schema-valid plan" time="0.026083542">
+        </testcase>
+        <testcase classname="tests/unit/floorplan.compile.test.ts" name="floorplan compiler (M-1, M-2) &gt; is deterministic: same SVG -&gt; same JSON and hash" time="0.003065916">
+        </testcase>
+        <testcase classname="tests/unit/floorplan.compile.test.ts" name="floorplan compiler (M-1, M-2) &gt; the committed JSON matches the SVG (run npm run floorplan:compile after editing the SVG)" time="0.001644666">
+        </testcase>
+        <testcase classname="tests/unit/floorplan.compile.test.ts" name="floorplan compiler (M-1, M-2) &gt; rejects an element without data-source or data-assumption (provenance rule)" time="0.002153792">
+        </testcase>
+        <testcase classname="tests/unit/floorplan.compile.test.ts" name="floorplan compiler (M-1, M-2) &gt; records provenance per element: documented-relative, didactic or mixed" time="0.001468209">
+        </testcase>
+        <testcase classname="tests/unit/floorplan.compile.test.ts" name="floorplan compiler (M-1, M-2) &gt; rejects a counter whose island does not exist" time="0.000587584">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/following.review.test.ts" timestamp="2026-12-13T14:35:23.466Z" hostname="Fabricios-MacBook-Air-160.local" tests="9" failures="0" errors="0" skipped="0" time="15.668382708">
+        <testcase classname="tests/unit/following.review.test.ts" name="(1) collisions while the robot turns: the real displacement is checked &gt; Work&apos;s case: passenger still 0.55 m north of the robot before guiding to CK-A — never below 0.525 m, passenger never moved" time="0.466878709">
+        </testcase>
+        <testcase classname="tests/unit/following.review.test.ts" name="(1) collisions while the robot turns: the real displacement is checked &gt; a passenger placed beside the start of every approved route (8 directions, 0.55–0.9 m) is never overlapped" time="13.913587375">
+        </testcase>
+        <testcase classname="tests/unit/following.review.test.ts" name="(1) collisions while the robot turns: the real displacement is checked &gt; the robot moves on once the passenger steps out of its way" time="0.195273458">
+        </testcase>
+        <testcase classname="tests/unit/following.review.test.ts" name="(2) recovery is revocable &gt; after recovering, going beyond 3 m disables «Reanudar», resets the count and needs another full second" time="0.179161292">
+        </testcase>
+        <testcase classname="tests/unit/following.review.test.ts" name="(2) recovery is revocable &gt; the passenger panel reflects it (follow_wait screen, recovered flag) and the manual pause is untouched" time="0.175968583">
+        </testcase>
+        <testcase classname="tests/unit/following.review.test.ts" name="(3) durations of waits and blocks still open at export time &gt; an open wait of 5 s exports 5000 ms up to the cut, does not close the attempt, and a later export does not double count" time="0.179234875">
+        </testcase>
+        <testcase classname="tests/unit/following.review.test.ts" name="(3) durations of waits and blocks still open at export time &gt; an open block is measured up to the cut as well" time="0.182665625">
+        </testcase>
+        <testcase classname="tests/unit/following.review.test.ts" name="(3) durations of waits and blocks still open at export time &gt; files without a cut: an interval still open is unknown (summary null, CSV unknown); closed ones are summed" time="0.182961875">
+        </testcase>
+        <testcase classname="tests/unit/following.review.test.ts" name="integrated: check-in scenario with adaptive following AND collisions on &gt; flight ZM 2041: wait, revoked recovery, resume, a block on the way, arrival at the queue and success; conditions in the export" time="0.189558459">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/following.test.ts" timestamp="2026-12-13T14:35:23.467Z" hostname="Fabricios-MacBook-Air-160.local" tests="17" failures="0" errors="0" skipped="0" time="8.735655333">
+        <testcase classname="tests/unit/following.test.ts" name="adaptive following: losing the passenger (more than 6 m for 2 s continuous) &gt; the robot stops and waits exactly when the separation has lasted 2 s; not before" time="0.614681625">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="adaptive following: losing the passenger (more than 6 m for 2 s continuous) &gt; the separation timer is continuous: 1.9 s away, back within 6 m, then it needs a full 2 s again" time="0.387777791">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="adaptive following: losing the passenger (more than 6 m for 2 s continuous) &gt; a wait adds no error, does not close the attempt and does not change the success rule" time="0.441035292">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="adaptive following: recovery (3 m or less for 1 s continuous) and «Reanudar» &gt; «Reanudar» is refused before recovery, even within kiosk range" time="0.395271625">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="adaptive following: recovery (3 m or less for 1 s continuous) and «Reanudar» &gt; recovery needs 1 s continuous at 3 m or less; a step farther resets it" time="0.388500542">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="adaptive following: recovery (3 m or less for 1 s continuous) and «Reanudar» &gt; no automatic resume after recovery; «Reanudar» resumes, logs the resume and the wait time, and resets the timers" time="0.394866875">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="adaptive following: recovery (3 m or less for 1 s continuous) and «Reanudar» &gt; the waiting time stays inside the time on task and is reported separately in the summary" time="0.385951791">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="manual pause is not a wait and is never removed by the distance &gt; a manually paused robot does not start waiting when the passenger is far, and is not resumed when the passenger comes back" time="0.541142542">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="manual pause is not a wait and is never removed by the distance &gt; after resuming from a manual pause the separation timer starts from zero" time="0.40711725">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="timers are reset by a new destination and by a new attempt &gt; changing destination from the wait starts a fresh guide; reset clears everything" time="0.383543208">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="fixed guiding (default) keeps the historical behaviour &gt; the robot reaches its stop alone and the attempt stays open (M-12); no following event" time="0.383342125">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="fixed guiding (default) keeps the historical behaviour &gt; each condition is its own setting and enters the parameters hash" time="1.968289875">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="collisions (declared footprints) &gt; the robot stops in front of the passenger and moves on by itself when the passenger steps aside" time="0.398310583">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="collisions (declared footprints) &gt; the passenger cannot walk into the robot, is never pushed, and can always step away" time="0.434508458">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="collisions (declared footprints) &gt; a passenger already overlapping (collisions switched on mid-overlap) can only move away" time="0.415853709">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="collisions (declared footprints) &gt; a manual pause replaces a block, and the three stops are distinct states" time="0.398760417">
+        </testcase>
+        <testcase classname="tests/unit/following.test.ts" name="collisions (declared footprints) &gt; collisions off (default): the passenger may overlap the robot, as before" time="0.389974083">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/mission.test.ts" timestamp="2026-12-13T14:35:23.468Z" hostname="Fabricios-MacBook-Air-160.local" tests="20" failures="0" errors="0" skipped="0" time="8.203081958">
+        <testcase classname="tests/unit/mission.test.ts" name="decisive test (M-12): the robot arriving alone keeps the attempt open &gt; robot reaches CK-A while the passenger stays at START-1 → no success, attempt still open" time="0.594715583">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="decisive test (M-12): the robot arriving alone keeps the attempt open &gt; the robot stops at the robot stop, outside the passenger wait zone" time="0.448186083">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="success only when the passenger reaches the wait zone after asking for guidance &gt; passenger follows to CK-A and dwells → success_independent with time on task" time="0.398070041">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="success only when the passenger reaches the wait zone after asking for guidance &gt; walking into the zone without having asked for guidance does not close the attempt" time="0.463235916">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="success only when the passenger reaches the wait zone after asking for guidance &gt; a moderator help before arrival yields success_assisted" time="0.381453125">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="success only when the passenger reaches the wait zone after asking for guidance &gt; abandonment closes the attempt and later actions are ignored" time="0.348647333">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="guided success requires the LAST requested destination to be the task counter (Work audit on 0bf6268) &gt; task A, guidance to B, passenger walks to A alone → recorded as unguided, NOT a success" time="0.385059041">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="guided success requires the LAST requested destination to be the task counter (Work audit on 0bf6268) &gt; …then the passenger goes back to the robot, asks for A, follows it and succeeds; the earlier error is preserved" time="0.690092458">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="guided success requires the LAST requested destination to be the task counter (Work audit on 0bf6268) &gt; the 3 s dwell counts from the moment the last request is the task counter, not from entering the zone" time="0.40875025">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="wrong destination is recorded and can be corrected without erasing the error &gt; asking for CK-B on task T-A logs an error; switching to CK-A and arriving still succeeds with errors = 1" time="0.383731459">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="kiosk, robot and passenger rules &gt; the kiosk cannot be used from farther than the kiosk range" time="0.359240125">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="kiosk, robot and passenger rules &gt; stop and resume pause the robot and log the participant request" time="0.352562292">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="kiosk, robot and passenger rules &gt; robot speed never exceeds the cruise speed" time="0.345985333">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="kiosk, robot and passenger rules &gt; the passenger cannot walk into an island" time="0.333371833">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="kiosk, robot and passenger rules &gt; is deterministic: same inputs → same events and poses" time="0.675598959">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="kiosk, robot and passenger rules &gt; every event carries its attempt, simulation time and real time; closing reports both durations (D-019)" time="0.3465155">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="kiosk, robot and passenger rules &gt; closing durations equal the difference of the exported stamps exactly, even with a sub-millisecond real clock (R4)" time="0.28368475">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="kiosk, robot and passenger rules &gt; real time and simulation time diverge only when the gap could not be simulated, and that is recorded" time="0.329635791">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="kiosk, robot and passenger rules &gt; exports session metadata, params and poses at the declared interval (R5, R7, R14)" time="0.317173916">
+        </testcase>
+        <testcase classname="tests/unit/mission.test.ts" name="exported session identifies the build &gt; carries the app version of this build and the unchanged session schema" time="0.346754541">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/nav.fixtures.test.ts" timestamp="2026-12-13T14:35:23.471Z" hostname="Fabricios-MacBook-Air-160.local" tests="5" failures="0" errors="0" skipped="0" time="0.060770833">
+        <testcase classname="tests/unit/nav.fixtures.test.ts" name="robot width in straight passages (M-16) &gt; a gap narrower than the robot + clearance (0.85 m) has no route" time="0.0305785">
+        </testcase>
+        <testcase classname="tests/unit/nav.fixtures.test.ts" name="robot width in straight passages (M-16) &gt; a gap of 1.5 m has a route through the gap" time="0.004890333">
+        </testcase>
+        <testcase classname="tests/unit/nav.fixtures.test.ts" name="robot width in L-turns (M-16) &gt; an L corridor 2.0 m wide (effective) is passable" time="0.008820459">
+        </testcase>
+        <testcase classname="tests/unit/nav.fixtures.test.ts" name="robot width in L-turns (M-16) &gt; an L corridor 0.6 m wide is not passable" time="0.000899583">
+        </testcase>
+        <testcase classname="tests/unit/nav.fixtures.test.ts" name="unreachable point inside the perimeter (M-17) &gt; a point enclosed by nav-blocked ring returns null even though it is inside the footprint" time="0.013712208">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/nav.grid.test.ts" timestamp="2026-12-13T14:35:23.471Z" hostname="Fabricios-MacBook-Air-160.local" tests="11" failures="0" errors="0" skipped="0" time="0.612712833">
+        <testcase classname="tests/unit/nav.grid.test.ts" name="sector coverage: inventory &lt;-&gt; navigation grid (M-18, F1-15) &gt; every physical obstacle of the inventory blocks the grid at its centroid" time="0.002655916">
+        </testcase>
+        <testcase classname="tests/unit/nav.grid.test.ts" name="sector coverage: inventory &lt;-&gt; navigation grid (M-18, F1-15) &gt; all four islands block the grid, including those that are not destinations" time="0.000186792">
+        </testcase>
+        <testcase classname="tests/unit/nav.grid.test.ts" name="sector coverage: inventory &lt;-&gt; navigation grid (M-18, F1-15) &gt; start, every wait zone centre and every robot stop are free cells" time="0.000125792">
+        </testcase>
+        <testcase classname="tests/unit/nav.grid.test.ts" name="sector coverage: inventory &lt;-&gt; navigation grid (M-18, F1-15) &gt; every free cell keeps at least the inflation distance from every obstacle (sampled)" time="0.177402875">
+        </testcase>
+        <testcase classname="tests/unit/nav.grid.test.ts" name="routes from START-1 (M-16 clearance, example route) &gt; finds a route to the robot stop of CK-A and of CK-B that avoids all obstacles with clearance" time="0.005943167">
+        </testcase>
+        <testcase classname="tests/unit/nav.grid.test.ts" name="routes from START-1 (M-16 clearance, example route) &gt; keeps robot radius + clearance along every smoothed segment, not only at the vertices (sampled every 2 cm)" time="0.1762635">
+        </testcase>
+        <testcase classname="tests/unit/nav.grid.test.ts" name="routes from START-1 (M-16 clearance, example route) &gt; the unsmoothed A* path also keeps the clearance along its diagonal steps" time="0.229032709">
+        </testcase>
+        <testcase classname="tests/unit/nav.grid.test.ts" name="routes from START-1 (M-16 clearance, example route) &gt; is deterministic" time="0.001648041">
+        </testcase>
+        <testcase classname="tests/unit/nav.grid.test.ts" name="destinations by configuration (M-14 partial, F1-3) &gt; CK-A and CK-B are the initial destinations; CK-C is physical but not selectable" time="0.000542833">
+        </testcase>
+        <testcase classname="tests/unit/nav.grid.test.ts" name="destinations by configuration (M-14 partial, F1-3) &gt; adding CK-C through configuration only makes it selectable, with a valid wait zone and route" time="0.015661667">
+        </testcase>
+        <testcase classname="tests/unit/nav.grid.test.ts" name="destinations by configuration (M-14 partial, F1-3) &gt; rejects a destination that is not a physical counter" time="0.000475167">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/nav.los.test.ts" timestamp="2026-12-13T14:35:23.472Z" hostname="Fabricios-MacBook-Air-160.local" tests="9" failures="0" errors="0" skipped="0" time="0.01144525">
+        <testcase classname="tests/unit/nav.los.test.ts" name="Work&apos;s 2×2 case: origin (0,0), goal (1,1), cell (0,1) blocked &gt; line of sight is rejected in both directions (corner cutting)" time="0.000960709">
+        </testcase>
+        <testcase classname="tests/unit/nav.los.test.ts" name="Work&apos;s 2×2 case: origin (0,0), goal (1,1), cell (0,1) blocked &gt; A* goes through (1,0) and smoothing keeps that intermediate step" time="0.000922959">
+        </testcase>
+        <testcase classname="tests/unit/nav.los.test.ts" name="Work&apos;s 2×2 case: origin (0,0), goal (1,1), cell (0,1) blocked &gt; the mirrored case (cell (1,0) blocked) behaves the same way" time="0.000501042">
+        </testcase>
+        <testcase classname="tests/unit/nav.los.test.ts" name="Work&apos;s 2×2 case: origin (0,0), goal (1,1), cell (0,1) blocked &gt; with all four cells free the diagonal is accepted both ways" time="0.000286958">
+        </testcase>
+        <testcase classname="tests/unit/nav.los.test.ts" name="line of sight is symmetric and agrees with the corner rule &gt; lineOfSight(a, b) === lineOfSight(b, a) for 20 grids × 200 pairs" time="0.005574375">
+        </testcase>
+        <testcase classname="tests/unit/nav.los.test.ts" name="line of sight is symmetric and agrees with the corner rule &gt; a diagonal that crosses a blocked cell is rejected both ways" time="0.000288875">
+        </testcase>
+        <testcase classname="tests/unit/nav.los.test.ts" name="line of sight is symmetric and agrees with the corner rule &gt; a long diagonal whose corner crossing has one blocked side cell is rejected both ways" time="0.000434459">
+        </testcase>
+        <testcase classname="tests/unit/nav.los.test.ts" name="line of sight is symmetric and agrees with the corner rule &gt; a shallow segment that passes next to a blocked cell without entering it is accepted both ways" time="0.000231792">
+        </testcase>
+        <testcase classname="tests/unit/nav.los.test.ts" name="line of sight is symmetric and agrees with the corner rule &gt; a segment along a row that contains a blocked cell is rejected both ways" time="0.00116375">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/poseAttempt.test.ts" timestamp="2026-12-13T14:35:23.472Z" hostname="Fabricios-MacBook-Air-160.local" tests="7" failures="0" errors="0" skipped="0" time="2.755449042">
+        <testcase classname="tests/unit/poseAttempt.test.ts" name="poses keep the attempt they were captured in &gt; Work&apos;s case: reset exactly at a sampling instant, accept again without a step — the 2000 ms pose stays in attempt 1" time="0.391664458">
+        </testcase>
+        <testcase classname="tests/unit/poseAttempt.test.ts" name="poses keep the attempt they were captured in &gt; reset between two samples: earlier poses stay in attempt 1, the next one is attempt 2" time="0.409714458">
+        </testcase>
+        <testcase classname="tests/unit/poseAttempt.test.ts" name="poses keep the attempt they were captured in &gt; several resets without advancing the clock: no earlier pose changes attempt; the next pose belongs to the last attempt" time="0.407003667">
+        </testcase>
+        <testcase classname="tests/unit/poseAttempt.test.ts" name="poses keep the attempt they were captured in &gt; the pose attempt never goes backwards and every pose carries one" time="0.372061917">
+        </testcase>
+        <testcase classname="tests/unit/poseAttempt.test.ts" name="older files without the attempt of each pose (session@0.1): reconstruction &gt; poses strictly between resets are reconstructed; a pose stamped at the same instant as a reset is unknown" time="0.364231625">
+        </testcase>
+        <testcase classname="tests/unit/poseAttempt.test.ts" name="older files without the attempt of each pose (session@0.1): reconstruction &gt; several resets at one instant: poses after it take the attempt of the last reset; the pose at that instant is unknown" time="0.405845834">
+        </testcase>
+        <testcase classname="tests/unit/poseAttempt.test.ts" name="older files without the attempt of each pose (session@0.1): reconstruction &gt; a recorded attempt is used as is, never reconstructed" time="0.401272166">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/replay.test.ts" timestamp="2026-12-13T14:35:23.473Z" hostname="Fabricios-MacBook-Air-160.local" tests="11" failures="0" errors="0" skipped="0" time="4.71139925">
+        <testcase classname="tests/unit/replay.test.ts" name="session replay (block 10) &gt; A/B with stop, resume, a wrong destination, a reset and a success: every state and message at every pose instant; positions within 0.15 m between samples" time="0.638150417">
+        </testcase>
+        <testcase classname="tests/unit/replay.test.ts" name="session replay (block 10) &gt; adaptive following: wait, recovery and its withdrawal are rebuilt with the same panel texts" time="0.419916584">
+        </testcase>
+        <testcase classname="tests/unit/replay.test.ts" name="session replay (block 10) &gt; check-in scenario: flight labels and the queue confirmation are rebuilt (destinations resolved with the check-in configuration)" time="0.29470875">
+        </testcase>
+        <testcase classname="tests/unit/replay.test.ts" name="session replay (block 10) &gt; C09 session: the operator replies, the routed confirmation and the final explanation are rebuilt; what the operator typed is not shown on the panel" time="0.33281825">
+        </testcase>
+        <testcase classname="tests/unit/replay.test.ts" name="session replay (block 10) &gt; an old file without exportedAt or poses[].attempt still replays (duration from the last event/pose; no interpolation across a reset)" time="0.263951667">
+        </testcase>
+        <testcase classname="tests/unit/replay.test.ts" name="review of PR #20 (Work, 2026-12-11) &gt; 1. old file without poses[].attempt: the second attempt moves (attempt reconstructed from the resets); no interpolation across the reset; home only exact AT the reset" time="0.2960525">
+        </testcase>
+        <testcase classname="tests/unit/replay.test.ts" name="review of PR #20 (Work, 2026-12-11) &gt; 2. shared queue: task T-ZM2043, request ZM2041, passenger inside the shared queue → zone ZM2043 (target first), as the simulation" time="0.626139917">
+        </testcase>
+        <testcase classname="tests/unit/replay.test.ts" name="review of PR #20 (Work, 2026-12-11) &gt; 3. compatibility: texts are exact only for 0.3.0-b8 and 0.4.0-b9; an older version loads with the limitation declared" time="0.442467208">
+        </testcase>
+        <testcase classname="tests/unit/replay.test.ts" name="review of e468fe5 (Work, 2026-12-11): configuration verified by hash, not by id &gt; same check-in id, other content («ZM 2043 · Roma» recorded, «París» here): the file is refused, not shown as exact" time="0.389308708">
+        </testcase>
+        <testcase classname="tests/unit/replay.test.ts" name="review of e468fe5 (Work, 2026-12-11): configuration verified by hash, not by id &gt; same scenario id with another destination list, and same script id with another text: refused" time="0.67686525">
+        </testcase>
+        <testcase classname="tests/unit/replay.test.ts" name="review of e468fe5 (Work, 2026-12-11): configuration verified by hash, not by id &gt; a file without hashes (before block 6) loads, declares what could not be verified and does not call its texts exact" time="0.326499708">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/researcherTiming.test.ts" timestamp="2026-12-13T14:35:23.474Z" hostname="Fabricios-MacBook-Air-160.local" tests="2" failures="0" errors="0" skipped="0" time="0.005010875">
+        <testcase classname="tests/unit/researcherTiming.test.ts" name="researcher timing record &gt; records when a zone snapshot and the zone event arrive, and when the notice is shown" time="0.001908292">
+        </testcase>
+        <testcase classname="tests/unit/researcherTiming.test.ts" name="researcher timing record &gt; keeps the buffers bounded" time="0.002132208">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/robotConcepts.test.ts" timestamp="2026-12-13T14:35:23.474Z" hostname="Fabricios-MacBook-Air-160.local" tests="12" failures="0" errors="0" skipped="0" time="0.08952975">
+        <testcase classname="tests/unit/robotConcepts.test.ts" name="concept A &gt; every vertex of the body lies inside the circular navigation footprint and the robot stands on the floor" time="0.012298083">
+        </testcase>
+        <testcase classname="tests/unit/robotConcepts.test.ts" name="concept A &gt; has the parts for the three moments: ask for help (front), identify during the route (back/top), arrival" time="0.005056375">
+        </testcase>
+        <testcase classname="tests/unit/robotConcepts.test.ts" name="concept A &gt; changes the identification light and shows the arrival mark only on arrival" time="0.003205084">
+        </testcase>
+        <testcase classname="tests/unit/robotConcepts.test.ts" name="concept A &gt; front screen faces forward (+Z) and rear display faces backward (−Z)" time="0.001088375">
+        </testcase>
+        <testcase classname="tests/unit/robotConcepts.test.ts" name="concept A &gt; reports its rendering cost (draw calls and triangles) for the M-7 budget" time="0.000816083">
+        </testcase>
+        <testcase classname="tests/unit/robotConcepts.test.ts" name="concept B &gt; every vertex of the body lies inside the circular navigation footprint and the robot stands on the floor" time="0.0288465">
+        </testcase>
+        <testcase classname="tests/unit/robotConcepts.test.ts" name="concept B &gt; has the parts for the three moments: ask for help (front), identify during the route (back/top), arrival" time="0.006722125">
+        </testcase>
+        <testcase classname="tests/unit/robotConcepts.test.ts" name="concept B &gt; changes the identification light and shows the arrival mark only on arrival" time="0.010035">
+        </testcase>
+        <testcase classname="tests/unit/robotConcepts.test.ts" name="concept B &gt; front screen faces forward (+Z) and rear display faces backward (−Z)" time="0.007829792">
+        </testcase>
+        <testcase classname="tests/unit/robotConcepts.test.ts" name="concept B &gt; reports its rendering cost (draw calls and triangles) for the M-7 budget" time="0.004921583">
+        </testcase>
+        <testcase classname="tests/unit/robotConcepts.test.ts" name="identification height (design assumptions) &gt; A: beacon around 1.8 m; B: pennant top around 1.95 m — above the 1.60 m eye height used in the simulator" time="0.000210417">
+        </testcase>
+        <testcase classname="tests/unit/robotConcepts.test.ts" name="C09 printed label (block 9, review of PR #19) &gt; robot B reads «Pide ayuda hablando» under the grip while the request is oral, «Pedir ayuda» otherwise" time="0.006380208">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/robotLook.test.ts" timestamp="2026-12-13T14:35:23.475Z" hostname="Fabricios-MacBook-Air-160.local" tests="11" failures="0" errors="0" skipped="0" time="2.95601175">
+        <testcase classname="tests/unit/robotLook.test.ts" name="mission → robot B look &gt; idle → help → guiding → paused → guiding, with the destination letter and the configured choices" time="0.360743417">
+        </testcase>
+        <testcase classname="tests/unit/robotLook.test.ts" name="mission → robot B look &gt; robot arrives alone → &quot;waiting&quot; (Te espero aquí), never the passenger success look" time="0.365549833">
+        </testcase>
+        <testcase classname="tests/unit/robotLook.test.ts" name="mission → robot B look &gt; passenger dwells 3 s in the zone of the requested task counter → &quot;arrived&quot; (Has llegado ✓)" time="0.323635917">
+        </testcase>
+        <testcase classname="tests/unit/robotLook.test.ts" name="mission → robot B look &gt; abandonment returns the robot to idle (no success look)" time="0.317724584">
+        </testcase>
+        <testcase classname="tests/unit/robotLook.test.ts" name="robot faces the wait zone after arriving &gt; CK-A: heading points to the wait-zone centre within 3°" time="0.392714167">
+        </testcase>
+        <testcase classname="tests/unit/robotLook.test.ts" name="robot faces the wait zone after arriving &gt; CK-B: heading points to the wait-zone centre within 3°" time="0.386546167">
+        </testcase>
+        <testcase classname="tests/unit/robotLook.test.ts" name="robot B looks used by the mission &gt; has the front «Pedir ayuda» label" time="0.0471855">
+        </testcase>
+        <testcase classname="tests/unit/robotLook.test.ts" name="robot B looks used by the mission &gt; waiting shows the floor arc and the destination banner in coral; arrived turns them green" time="0.006135042">
+        </testcase>
+        <testcase classname="tests/unit/robotLook.test.ts" name="robot B looks used by the mission &gt; paused uses its own band colour" time="0.021005375">
+        </testcase>
+        <testcase classname="tests/unit/robotLook.test.ts" name="rectifying the destination: panel and front screen coherent, route replaced only on «Guíame» (D-025) &gt; task A: asks for B, reaches B, then rectifies to A" time="0.366559541">
+        </testcase>
+        <testcase classname="tests/unit/robotLook.test.ts" name="rectifying the destination: panel and front screen coherent, route replaced only on «Guíame» (D-025) &gt; task A: asks for B, pauses the robot on the way, then changes to A" time="0.359244167">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/session.test.ts" timestamp="2026-12-13T14:35:23.475Z" hostname="Fabricios-MacBook-Air-160.local" tests="9" failures="0" errors="0" skipped="0" time="1.590539292">
+        <testcase classname="tests/unit/session.test.ts" name="researcher binds to a single passenger session &gt; binds the first session and ignores a second one while the first is alive" time="0.00127375">
+        </testcase>
+        <testcase classname="tests/unit/session.test.ts" name="researcher binds to a single passenger session &gt; rebinds immediately after a bye (reload or close of the bound tab)" time="0.000271542">
+        </testcase>
+        <testcase classname="tests/unit/session.test.ts" name="researcher binds to a single passenger session &gt; rebinds when the bound session has been silent longer than STALE_MS, not before" time="0.0001205">
+        </testcase>
+        <testcase classname="tests/unit/session.test.ts" name="researcher binds to a single passenger session &gt; a late snapshot from a session that already said bye does not revive it" time="0.00025475">
+        </testcase>
+        <testcase classname="tests/unit/session.test.ts" name="researcher binds to a single passenger session &gt; a bye from a session that is not bound changes nothing" time="0.000083125">
+        </testcase>
+        <testcase classname="tests/unit/session.test.ts" name="commands apply only to their session and to the visible attempt &gt; a command for another session is ignored and leaves no trace" time="0.417032584">
+        </testcase>
+        <testcase classname="tests/unit/session.test.ts" name="commands apply only to their session and to the visible attempt &gt; a command for the visible attempt is applied" time="0.423254458">
+        </testcase>
+        <testcase classname="tests/unit/session.test.ts" name="commands apply only to their session and to the visible attempt &gt; a command aimed at a previous attempt is rejected and the rejection is logged" time="0.334787708">
+        </testcase>
+        <testcase classname="tests/unit/session.test.ts" name="commands apply only to their session and to the visible attempt &gt; help on a closed attempt is rejected" time="0.411347209">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/stateCatalogue.test.ts" timestamp="2026-12-13T14:35:23.476Z" hostname="Fabricios-MacBook-Air-160.local" tests="36" failures="0" errors="0" skipped="0" time="5.493413958">
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ids are unique, consecutive and do not use the S-xx prefix of the source register" time="0.002197125">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-01 reaches the state it declares with the real mission" time="0.002032792">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-02 reaches the state it declares with the real mission" time="0.000180667">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-03 reaches the state it declares with the real mission" time="0.000235458">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-04 reaches the state it declares with the real mission" time="0.000158709">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-05 reaches the state it declares with the real mission" time="0.00009625">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-06 reaches the state it declares with the real mission" time="0.00013275">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-07 reaches the state it declares with the real mission" time="0.00019825">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-08 reaches the state it declares with the real mission" time="0.000464958">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-09 reaches the state it declares with the real mission" time="0.000184833">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-10 reaches the state it declares with the real mission" time="0.000122875">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-11 reaches the state it declares with the real mission" time="0.000052042">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-12 reaches the state it declares with the real mission" time="0.000136708">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-13 reaches the state it declares with the real mission" time="0.00005025">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-14 reaches the state it declares with the real mission" time="0.000044084">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-15 reaches the state it declares with the real mission" time="0.000045833">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-16 reaches the state it declares with the real mission" time="0.000048833">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-17 reaches the state it declares with the real mission" time="0.000085459">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-18 reaches the state it declares with the real mission" time="0.000431875">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-19 reaches the state it declares with the real mission" time="0.000076">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-20 reaches the state it declares with the real mission" time="0.000041875">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-21 reaches the state it declares with the real mission" time="0.000051">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-22 reaches the state it declares with the real mission" time="0.00006575">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-23 reaches the state it declares with the real mission" time="0.000047833">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-24 reaches the state it declares with the real mission" time="0.000051333">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-25 reaches the state it declares with the real mission" time="0.000041375">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-26 reaches the state it declares with the real mission" time="0.000056417">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-27 reaches the state it declares with the real mission" time="0.000039667">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-28 reaches the state it declares with the real mission" time="0.000040042">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-29 reaches the state it declares with the real mission" time="0.000055291">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-30 reaches the state it declares with the real mission" time="0.00003825">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-31 reaches the state it declares with the real mission" time="0.000040542">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-32 reaches the state it declares with the real mission" time="0.000037084">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; covers every robot state and every panel screen, plus out of range, success and stand-by" time="0.000235167">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; every robot look is told apart by its texts, not only by colour (WCAG 1.4.1)" time="0.000225125">
+        </testcase>
+        <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; docs/STATE_CATALOGUE.md is the generated file" time="5.482184334">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/staticBatch.test.ts" timestamp="2026-12-13T14:35:23.478Z" hostname="Fabricios-MacBook-Air-160.local" tests="5" failures="0" errors="0" skipped="0" time="0.0162765">
+        <testcase classname="tests/unit/staticBatch.test.ts" name="static batching (M-7) &gt; replaces the static meshes by one batch per material setting and one sign atlas" time="0.010001292">
+        </testcase>
+        <testcase classname="tests/unit/staticBatch.test.ts" name="static batching (M-7) &gt; keeps geometry, positions and colours" time="0.002747417">
+        </testcase>
+        <testcase classname="tests/unit/staticBatch.test.ts" name="static batching (M-7) &gt; transparent batches do not write depth (they cannot be sorted against each other)" time="0.000829791">
+        </testcase>
+        <testcase classname="tests/unit/staticBatch.test.ts" name="static batching (M-7) &gt; maps every sign into its own non-overlapping rectangle of the atlas" time="0.001211083">
+        </testcase>
+        <testcase classname="tests/unit/staticBatch.test.ts" name="static batching (M-7) &gt; dispose restores the original meshes" time="0.000584625">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/wizard.test.ts" timestamp="2026-12-13T14:35:23.479Z" hostname="Fabricios-MacBook-Air-160.local" tests="30" failures="0" errors="0" skipped="0" time="12.975432667">
+        <testcase classname="tests/unit/wizard.test.ts" name="C09 script (Work, 2026-12-10) &gt; the script file is valid and holds the approved texts" time="0.001359625">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="C09 script (Work, 2026-12-10) &gt; clear request for A → A is routed without clarification: the existing confirmation; «Guíame» stays the participant&apos;s" time="0.459755625">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="C09 script (Work, 2026-12-10) &gt; clear request for B → B is routed, NOT corrected to A; the discrepancy with the task is recorded" time="0.414855459">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="C09 script (Work, 2026-12-10) &gt; ambiguous → «¿A qué…?», still ambiguous → «Dime la letra…», not concrete → «Puedes elegir… en la pantalla» with the list" time="0.334154292">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="C09 script (Work, 2026-12-10) &gt; out of catalogue → the A-or-B information; then the branches of C09 go on (ambiguous ladder not reset by it)" time="0.432817416">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="operator data apart from participant data (F3-3) &gt; transcription, decision and presented response are three records; none is a participant event; the transcript never reaches the screen" time="0.332100958">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="operator data apart from participant data (F3-3) &gt; turn boundaries are declared manual; a script deviation is an OPERATOR error, not a participant error" time="0.352038708">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="operator data apart from participant data (F3-3) &gt; only scripted responses: an id outside the script is refused and nothing is shown" time="0.333925667">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="operator data apart from participant data (F3-3) &gt; steps out of order are refused: respond before the end of the turn, before classifying, twice; route after «Guíame»" time="0.419954209">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="operator data apart from participant data (F3-3) &gt; the final explanation only once the attempt is closed, once" time="0.564657625">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="command isolation (sessions, attempts, duplicates) &gt; rejects commands for another session, a repeated command id, another attempt and a stale turn — and records them as operator data" time="0.43682975">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="command isolation (sessions, attempts, duplicates) &gt; after «Reiniciar intento» the turns start again and commands for the previous attempt are refused" time="0.384984">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="command isolation (sessions, attempts, duplicates) &gt; a scripted session ignores operator commands" time="0.369624458">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="configuration and identity &gt; only A/B with fixed guiding and no collisions; anything else is refused before a session exists" time="0.000559">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="configuration and identity &gt; mode, channel and script enter the configuration identity; scripted sessions keep their hashes" time="1.281172666">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="exports &gt; attempt CSV: C09 columns filled; `na` in scripted sessions; `unknown` before block 9" time="0.797580083">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="exports &gt; turns CSV: one row per turn with the manual boundaries, transcript, decision and presented response" time="0.4307645">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="operator view state &gt; after answering, «según el guion» keeps the response prescribed at the decision (the ladder has moved on)" time="0.355337542">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="review of PR #19 (Work, 2026-12-10) &gt; 1. a late note for an earlier turn is refused with its reason; no note changes turn" time="0.438505042">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="review of PR #19 (Work, 2026-12-10) &gt; 1b. a note before the first turn goes to turn 0" time="0.3397005">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="review of PR #19 (Work, 2026-12-10) &gt; 2a. two clear requests for B in two turns are two discrepancies" time="0.422298875">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="review of PR #19 (Work, 2026-12-10) &gt; 2b. B corrected to A before answering: both revisions kept, no discrepancy (final classification decides)" time="0.793541417">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="review of PR #19 (Work, 2026-12-10) &gt; 3. decision and presentation are separate records: delayed confirmation keeps its own time; duplicates are refused" time="0.306099084">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="review of PR #19 (Work, 2026-12-10) &gt; 3b. a response replaced or a screen changed before confirmation stays unconfirmed (recorded)" time="0.401526042">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="review of PR #19 (Work, 2026-12-10) &gt; 4. A asked, B routed by an operator deviation, «Guíame»: operator error + participant error WITH its provenance" time="0.331588375">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="review of PR #19 (Work, 2026-12-10) &gt; 4b. provenance of the other cases: B routed following the script (clear B) and B chosen by the participant on screen" time="1.119380708">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="review of PR #19 (Work, 2026-12-10) &gt; 5a. the screen-choice offer is not a clarification; 5b. turns after a clarification are counted under that name" time="0.285683542">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="review of PR #19 (Work, 2026-12-10) &gt; decisions: clarification cycle kept across out-of-catalogue and off-task requests, ended by a routing" time="0.286971375">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="review of PR #19 (Work, 2026-12-10) &gt; decisions: off-task request gets the redirect, recorded apart, no participant error; C09 welcome label on the robot" time="0.287556833">
+        </testcase>
+        <testcase classname="tests/unit/wizard.test.ts" name="review of 32121b4 (Work, 2026-12-10): the confirmation is bound to its attempt &gt; attempt 1 turn 1 route_CK-A pending → reset → attempt 2 turn 1 route_CK-A: the late confirmation of attempt 1 is refused, the new one is confirmed once" time="0.251779542">
+        </testcase>
+    </testsuite>
+</testsuites>

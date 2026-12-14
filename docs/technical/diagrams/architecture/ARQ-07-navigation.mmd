@@ -1,0 +1,19 @@
+%% ARQ-07 · Representation of the environment and A* navigation (src/sim/nav/grid.ts, src/sim/nav/astar.ts, src/sim/world/checkin.ts).
+%% The grids are built once, in the MissionSim constructor; the path is computed only in requestGuide().
+flowchart TB
+  P["Floor plan src/data/floorplans/t4-p2-checkin.json<br/>144 × 80 m · 32 elements · cell 0.25 m"]
+  Q{"does the scenario declare checkinId?"}
+  P --> Q
+  Q -->|"yes · check-in"| PF["planWithFurniture()<br/>belts and kiosks become obstacles"]
+  Q -->|"no · A/B mission"| G
+  PF --> G["buildGrid() · 576 × 320 cells<br/>a cell is blocked outside the footprint of the sector<br/>or with its center closer than inflation to an obstacle"]
+  G --> GR["Robot grid · inflation 0.602 m<br/>footprint 0.275 + clearance 0.15 + half diagonal 0.177"]
+  G --> GP["Passenger grid · inflation 0.427 m<br/>footprint 0.25 + clearance 0 + half diagonal 0.177"]
+  GR --> RQ["requestGuide() with the screen in confirm"]
+  RQ --> FP["findPath() from the position of the robot<br/>to robotStop of the wait zone of the destination"]
+  FP --> AS["findPathCells() · 8-neighbor A*<br/>cost 1 or √2 · octile heuristic<br/>no corner cutting · ties broken by cell index"]
+  AS -->|"path of cells"| SM["smoothPath() with lineOfSight()<br/>only segments with full visibility: they keep the clearance"]
+  SM --> EP["exact endpoints: position of the robot and robotStop"]
+  EP --> RC["RobotController.setPath()<br/>robot.guide_started"]
+  AS -->|"no path"| NR["robot.no_route · the screen stays in confirm"]
+  GP --> PC["PassengerController.step()<br/>moves if the target cell is free<br/>or slides along one axis"]

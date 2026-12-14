@@ -1,0 +1,22 @@
+{
+  "note": "Spanish originals in docs/history/es/ against the inventory derived from b98294b (every Markdown file of that commit except the frozen Spanish ones and those already in English): missing, modified (byte comparison), without translation, and files of the archive that are neither expected nor a registered addendum. The text added in phase E to an original is kept in its addendum (checked against the archive of 5d02ab8).",
+  "base": "b98294b",
+  "expected": 74,
+  "archived": 75,
+  "identical": 74,
+  "missing": [],
+  "modified": [],
+  "unexpected": [],
+  "withoutTranslation": [],
+  "addenda": [
+    {
+      "original": "docs/phases/DOCS_PHASE_D_REPORT.md",
+      "addendum": "docs/history/es/docs/phases/DOCS_PHASE_D_REPORT.addendum-E.md",
+      "linesAddedInE": 14,
+      "nonBlank": 10,
+      "keptInOrder": true,
+      "baseConsumed": true
+    }
+  ],
+  "passed": true
+}

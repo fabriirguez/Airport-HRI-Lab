@@ -1,0 +1,20 @@
+%% ARQ-05 · Robot state machine (MissionSim, ROBOT_STATES). Edges observed by running the real mission with the buttons
+%% of the panel (tools/docs/diagrams/explore-mission.ts) and checked against this file by verify-architecture.ts.
+%% «automatic» = done by the engine in step(), without anyone's action; the rest, an action of the interface (panel, moderator or operator).
+stateDiagram-v2
+  direction TB
+  [*] --> idle : MissionSim() · system.session_created
+  idle --> interact : openDestinations() «Pedir ayuda» (Ask for help) · C09 wizardRespond()
+  interact --> guide : requestGuide() «Guíame» (Guide me) · robot.guide_started
+  guide --> paused : stopRobot() «Detener» (Stop)
+  paused --> guide : resumeRobot() «Reanudar» (Resume) · requestGuide() after «Cambiar destino» (Change destination)
+  guide --> waiting_passenger : automatic · step() · robot.follow_lost
+  waiting_passenger --> guide : resumeRobot() «Reanudar» · robot.follow_resumed · requestGuide() after «Cambiar destino»
+  guide --> blocked : automatic · step() · robot.blocked
+  blocked --> guide : automatic · step() · robot.unblocked
+  blocked --> paused : stopRobot() «Detener» · robot.unblocked
+  guide --> arrived : automatic · step() · robot.arrived
+  arrived --> guide : requestGuide() after «Elegir otro mostrador» (Choose another counter)
+  note right of waiting_passenger : Adaptive following only. «Reanudar» appears after robot.follow_recovered (3 m for 1 s)
+  note right of blocked : Collisions on only. It resumes by itself when the way is clear. No replanning
+  note left of idle : resetAttempt() returns any state to idle without robot.state_changed

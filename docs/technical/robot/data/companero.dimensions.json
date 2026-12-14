@@ -1,0 +1,202 @@
+{
+  "schema": "airport-hri-lab/robot-dimensions@1",
+  "units": "mm",
+  "source": "src/scene/robot/concepts/conceptB.ts @ 7976663",
+  "method": "Box3 of the real meshes, geometry parameters and raycast (tools/docs/robot/dimensions.ts)",
+  "dims": [
+    {
+      "id": "H",
+      "label": "Overall height (floor → top of the mast and the pennant)",
+      "valueMm": 1950,
+      "from": "max(Box3) of pole and flag",
+      "declaredMm": 1950
+    },
+    {
+      "id": "W",
+      "label": "Overall width without arc (light ring)",
+      "valueMm": 480,
+      "from": "Box3 of all parts except arrivalArc",
+      "declaredMm": 480
+    },
+    {
+      "id": "Dp",
+      "label": "Overall depth without arc (rear of the ring → front of the grip)",
+      "valueMm": 450,
+      "from": "Box3 of all parts except arrivalArc",
+      "declaredMm": 420,
+      "note": "The grip protrudes 3 cm beyond the ring: the effective depth is 450 mm, not 420 mm."
+    },
+    {
+      "id": "body.top",
+      "label": "Shell height (top face of the body)",
+      "valueMm": 1220,
+      "from": "Box3(body).max.y",
+      "declaredMm": 1240,
+      "note": "The bodyTop constant (1240) defines the start of the mast; the modeled body ends at 1220."
+    },
+    {
+      "id": "body.size",
+      "label": "Body (width × depth × height)",
+      "valueMm": 460,
+      "from": "Box3(body): 460 × 400 × 1100"
+    },
+    {
+      "id": "body.bottom",
+      "label": "Start of the body above the floor",
+      "valueMm": 120,
+      "from": "Box3(body).min.y"
+    },
+    {
+      "id": "plinth.h",
+      "label": "Plinth height",
+      "valueMm": 140,
+      "from": "Box3(plinth).max.y"
+    },
+    {
+      "id": "plinth.size",
+      "label": "Plinth (width × depth)",
+      "valueMm": 440,
+      "from": "Box3(plinth): 440 × 380"
+    },
+    {
+      "id": "band.y",
+      "label": "Light ring: bottom / top face",
+      "valueMm": 655,
+      "from": "Box3(band).y: 655–705",
+      "declaredMm": 655
+    },
+    {
+      "id": "band.size",
+      "label": "Light ring (outer width × depth)",
+      "valueMm": 480,
+      "from": "Box3(band): 480 × 420"
+    },
+    {
+      "id": "screen.c",
+      "label": "Center of the front screen",
+      "valueMm": 1030,
+      "from": "center of Box3(frontScreen).y",
+      "declaredMm": 1030
+    },
+    {
+      "id": "screen.size",
+      "label": "Visible front screen (width × height)",
+      "valueMm": 280,
+      "from": "Box3(frontScreen): 280 × 200"
+    },
+    {
+      "id": "bezel.size",
+      "label": "Screen bezel (width × height × thickness)",
+      "valueMm": 310,
+      "from": "Box3(bezel): 310 × 240 × 30"
+    },
+    {
+      "id": "grip.c",
+      "label": "Center of the «Pedir ayuda» (\"Ask for help\") grip",
+      "valueMm": 860,
+      "from": "center of Box3(helpGrip).y",
+      "declaredMm": 860
+    },
+    {
+      "id": "grip.size",
+      "label": "Grip (width × height × depth)",
+      "valueMm": 240,
+      "from": "Box3(helpGrip): 240 × 50 × 50"
+    },
+    {
+      "id": "label.c",
+      "label": "Center of the printed label",
+      "valueMm": 802,
+      "from": "center of Box3(helpLabel).y"
+    },
+    {
+      "id": "label.size",
+      "label": "Label (width × height)",
+      "valueMm": 220,
+      "from": "Box3(helpLabel): 220 × 45"
+    },
+    {
+      "id": "rear.c",
+      "label": "Center of the rear screen",
+      "valueMm": 1000,
+      "from": "center of Box3(rearDisplay).y",
+      "declaredMm": 1000
+    },
+    {
+      "id": "rear.size",
+      "label": "Rear screen (width × height)",
+      "valueMm": 320,
+      "from": "Box3(rearDisplay): 320 × 210"
+    },
+    {
+      "id": "pole.len",
+      "label": "Mast: length",
+      "valueMm": 710,
+      "from": "Box3(pole).y: 1240–1950",
+      "declaredMm": 710
+    },
+    {
+      "id": "pole.d",
+      "label": "Mast: bottom / top diameter",
+      "valueMm": 24,
+      "from": "CylinderGeometry radiusBottom 0.012, radiusTop 0.009"
+    },
+    {
+      "id": "pole.axis",
+      "label": "Mast: axis (x, z) relative to the footprint center",
+      "valueMm": 120,
+      "from": "center of Box3(pole): x 120, z -120"
+    },
+    {
+      "id": "flag.size",
+      "label": "Pennant (width × height)",
+      "valueMm": 180,
+      "from": "Box3(flagFront): 180 × 240"
+    },
+    {
+      "id": "arc.r",
+      "label": "Arrival arc: inner / outer radius",
+      "valueMm": 450,
+      "from": "RingGeometry 0.45–0.56 m, sector 126°"
+    },
+    {
+      "id": "arc.y",
+      "label": "Arrival arc: height above the floor",
+      "valueMm": 12,
+      "from": "center of Box3(arrivalArc).y"
+    },
+    {
+      "id": "arc.z",
+      "label": "Arrival arc: extent in z (negative = behind)",
+      "valueMm": -560,
+      "from": "Box3(arrivalArc).z: -560 … -204.3",
+      "note": "OBS-2: it lies behind the robot."
+    },
+    {
+      "id": "gap.mast",
+      "label": "Gap between the mast base and the shell (raycast)",
+      "valueMm": 24.4,
+      "from": "vertical rays from the mast base (17 points): min. 24.4, max. 32.8",
+      "note": "OBS-1: the mast does not touch the shell."
+    },
+    {
+      "id": "nav.r",
+      "label": "Navigation footprint (radius, simulated collision)",
+      "valueMm": 275,
+      "from": "DEFAULT_NAV_PARAMS.footprintRadius (src/sim/nav/grid.ts)"
+    },
+    {
+      "id": "nav.clear",
+      "label": "Navigation clearance",
+      "valueMm": 150,
+      "from": "DEFAULT_NAV_PARAMS.clearance (src/sim/nav/grid.ts)"
+    },
+    {
+      "id": "r.max",
+      "label": "Maximum radius of the geometry in plan (without arc)",
+      "valueMm": 273.6,
+      "from": "max. √(x² + z²) of all vertices except arrivalArc",
+      "note": "Inside the 275 mm navigation footprint."
+    }
+  ]
+}

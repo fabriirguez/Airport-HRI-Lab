@@ -1,0 +1,4586 @@
+{
+  "note": "Verification of the architecture diagrams (ARQ-01…ARQ-13) and of docs/ARCHITECTURE.md against the code of the tagged version. The state machines are compared with the transitions observed running the real mission (explore-mission.ts, fixed seed): mode ui = only the buttons the panel shows; mode api = the public methods called in any state.",
+  "sourceTag": "final-2026-12-11",
+  "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
+  "eventTypes": 45,
+  "channelKinds": [
+    "snapshot",
+    "events",
+    "hello",
+    "bye",
+    "command",
+    "command_result",
+    "export",
+    "wizard",
+    "wizard_result"
+  ],
+  "wizardOps": [
+    "turn_start",
+    "turn_end",
+    "transcribe",
+    "classify",
+    "respond",
+    "note",
+    "debrief"
+  ],
+  "views": [
+    "researcher",
+    "robot-concepts",
+    "inspect",
+    "operator",
+    "replay",
+    "researcher",
+    "robot-concepts",
+    "inspect",
+    "operator",
+    "replay"
+  ],
+  "views8a91a40": [
+    "researcher",
+    "researcher"
+  ],
+  "apiOnlyTransitions": [
+    {
+      "edge": "idle->interact",
+      "method": "openDestinations",
+      "configs": [
+        "ab · C09 Wizard of Oz"
+      ]
+    },
+    {
+      "edge": "choose->guiding",
+      "method": "resumeRobot",
+      "configs": [
+        "ab · C09 Wizard of Oz",
+        "ab · adaptive · collisions off",
+        "ab · adaptive · collisions on",
+        "ab · fixed guiding · collisions off",
+        "ab · fixed guiding · collisions on",
+        "check-in · adaptive · collisions on"
+      ]
+    },
+    {
+      "edge": "confirm->guiding",
+      "method": "resumeRobot",
+      "configs": [
+        "ab · adaptive · collisions off",
+        "ab · adaptive · collisions on",
+        "ab · fixed guiding · collisions off",
+        "ab · fixed guiding · collisions on",
+        "check-in · adaptive · collisions on"
+      ]
+    },
+    {
+      "edge": "welcome->choose",
+      "method": "openDestinations",
+      "configs": [
+        "ab · C09 Wizard of Oz"
+      ]
+    }
+  ],
+  "deceleration": {
+    "arrivalMedian": 0.512,
+    "arrivalMax": 0.617,
+    "pausedRate": 1,
+    "samples": 37
+  },
+  "exploration": {
+    "ui": {
+      "mode": "ui",
+      "seed": 20261212,
+      "episodes": 150,
+      "actionsPerEpisode": 45,
+      "actions": 56394,
+      "configs": [
+        "ab · fixed guiding · collisions off",
+        "ab · adaptive · collisions off",
+        "ab · fixed guiding · collisions on",
+        "ab · adaptive · collisions on",
+        "check-in · adaptive · collisions on",
+        "ab · C09 Wizard of Oz"
+      ],
+      "eventTypesObserved": 42,
+      "robot": [
+        {
+          "edge": "arrived->guide",
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 185
+            }
+          },
+          "count": 185
+        },
+        {
+          "edge": "arrived->idle",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 220
+            }
+          },
+          "count": 220
+        },
+        {
+          "edge": "blocked->guide",
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.unblocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 39
+            }
+          },
+          "count": 39
+        },
+        {
+          "edge": "blocked->idle",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 4
+            }
+          },
+          "count": 4
+        },
+        {
+          "edge": "blocked->paused",
+          "byMethod": {
+            "stopRobot": {
+              "events": [
+                "participant.robot_stop_requested",
+                "robot.screen_changed",
+                "robot.unblocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 46
+            }
+          },
+          "count": 46
+        },
+        {
+          "edge": "guide->arrived",
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.arrived",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 405
+            }
+          },
+          "count": 405
+        },
+        {
+          "edge": "guide->blocked",
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.blocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 89
+            }
+          },
+          "count": 89
+        },
+        {
+          "edge": "guide->idle",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 151
+            }
+          },
+          "count": 151
+        },
+        {
+          "edge": "guide->paused",
+          "byMethod": {
+            "stopRobot": {
+              "events": [
+                "participant.robot_stop_requested",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 1335
+            }
+          },
+          "count": 1335
+        },
+        {
+          "edge": "guide->waiting_passenger",
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.follow_lost",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 70
+            }
+          },
+          "count": 70
+        },
+        {
+          "edge": "idle->interact",
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 891
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.screen_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect",
+                "route",
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 448
+            }
+          },
+          "count": 1339
+        },
+        {
+          "edge": "interact->guide",
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.presentation_unconfirmed",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 840
+            }
+          },
+          "count": 840
+        },
+        {
+          "edge": "interact->idle",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 499
+            }
+          },
+          "count": 499
+        },
+        {
+          "edge": "paused->guide",
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 344
+            },
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 605
+            }
+          },
+          "count": 949
+        },
+        {
+          "edge": "paused->idle",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 426
+            }
+          },
+          "count": 426
+        },
+        {
+          "edge": "waiting_passenger->guide",
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 17
+            },
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.follow_resumed",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 20
+            }
+          },
+          "count": 37
+        },
+        {
+          "edge": "waiting_passenger->idle",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 33
+            }
+          },
+          "count": 33
+        }
+      ],
+      "kiosk": [
+        {
+          "edge": "arrived->choose",
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 323
+            }
+          },
+          "count": 323
+        },
+        {
+          "edge": "arrived->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 82
+            }
+          },
+          "count": 82
+        },
+        {
+          "edge": "choose->confirm",
+          "byMethod": {
+            "selectDestination": {
+              "events": [
+                "participant.destination_selected",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 2895
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "route"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 28
+            }
+          },
+          "count": 2923
+        },
+        {
+          "edge": "choose->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 330
+            }
+          },
+          "count": 330
+        },
+        {
+          "edge": "choose->wizard_reply",
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 38
+            }
+          },
+          "count": 38
+        },
+        {
+          "edge": "confirm->choose",
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 1402
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 7
+            }
+          },
+          "count": 1409
+        },
+        {
+          "edge": "confirm->guiding",
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.presentation_unconfirmed",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 1386
+            }
+          },
+          "count": 1386
+        },
+        {
+          "edge": "confirm->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 381
+            }
+          },
+          "count": 381
+        },
+        {
+          "edge": "confirm->wizard_reply",
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 96
+            }
+          },
+          "count": 96
+        },
+        {
+          "edge": "follow_wait->choose",
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 30
+            }
+          },
+          "count": 30
+        },
+        {
+          "edge": "follow_wait->guiding",
+          "byMethod": {
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.follow_resumed",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 20
+            }
+          },
+          "count": 20
+        },
+        {
+          "edge": "follow_wait->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 20
+            }
+          },
+          "count": 20
+        },
+        {
+          "edge": "guiding->arrived",
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.arrived",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 405
+            }
+          },
+          "count": 405
+        },
+        {
+          "edge": "guiding->follow_wait",
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.follow_lost",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 70
+            }
+          },
+          "count": 70
+        },
+        {
+          "edge": "guiding->paused",
+          "byMethod": {
+            "stopRobot": {
+              "events": [
+                "participant.robot_stop_requested",
+                "robot.state_changed",
+                "robot.unblocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 1381
+            }
+          },
+          "count": 1381
+        },
+        {
+          "edge": "guiding->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 155
+            }
+          },
+          "count": 155
+        },
+        {
+          "edge": "paused->choose",
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 589
+            }
+          },
+          "count": 589
+        },
+        {
+          "edge": "paused->guiding",
+          "byMethod": {
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 605
+            }
+          },
+          "count": 605
+        },
+        {
+          "edge": "paused->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 185
+            }
+          },
+          "count": 185
+        },
+        {
+          "edge": "welcome->choose",
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 891
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.state_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 23
+            }
+          },
+          "count": 914
+        },
+        {
+          "edge": "welcome->confirm",
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.state_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "route"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 159
+            }
+          },
+          "count": 159
+        },
+        {
+          "edge": "welcome->wizard_reply",
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.state_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 266
+            }
+          },
+          "count": 266
+        },
+        {
+          "edge": "wizard_reply->choose",
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 28
+            }
+          },
+          "count": 28
+        },
+        {
+          "edge": "wizard_reply->confirm",
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "route"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 192
+            }
+          },
+          "count": 192
+        },
+        {
+          "edge": "wizard_reply->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 180
+            }
+          },
+          "count": 180
+        }
+      ],
+      "attempt": [
+        {
+          "edge": "closed->not_started",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 1486
+            }
+          },
+          "count": 1486
+        },
+        {
+          "edge": "not_started->not_started",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 26
+            }
+          },
+          "count": 26
+        },
+        {
+          "edge": "not_started->open",
+          "byMethod": {
+            "acceptTask": {
+              "events": [
+                "participant.task_accepted"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 1492
+            }
+          },
+          "count": 1492
+        },
+        {
+          "edge": "open->closed",
+          "byMethod": {
+            "abandon": {
+              "events": [
+                "moderator.abandon_marked",
+                "system.attempt_closed"
+              ],
+              "qualifiers": [
+                "abandoned"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 323
+            },
+            "resetAttempt": {
+              "events": [
+                "moderator.abandon_marked",
+                "system.attempt_closed"
+              ],
+              "qualifiers": [
+                "abandoned"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 1086
+            },
+            "step": {
+              "events": [
+                "system.attempt_closed"
+              ],
+              "qualifiers": [
+                "success_assisted",
+                "success_independent"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 79
+            }
+          },
+          "count": 1488
+        }
+      ]
+    },
+    "api": {
+      "mode": "api",
+      "seed": 20261212,
+      "episodes": 150,
+      "actionsPerEpisode": 45,
+      "actions": 56394,
+      "configs": [
+        "ab · fixed guiding · collisions off",
+        "ab · adaptive · collisions off",
+        "ab · fixed guiding · collisions on",
+        "ab · adaptive · collisions on",
+        "check-in · adaptive · collisions on",
+        "ab · C09 Wizard of Oz"
+      ],
+      "eventTypesObserved": 43,
+      "robot": [
+        {
+          "edge": "arrived->guide",
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 85
+            }
+          },
+          "count": 85
+        },
+        {
+          "edge": "arrived->idle",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 315
+            }
+          },
+          "count": 315
+        },
+        {
+          "edge": "blocked->guide",
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.unblocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 46
+            }
+          },
+          "count": 46
+        },
+        {
+          "edge": "blocked->idle",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 9
+            }
+          },
+          "count": 9
+        },
+        {
+          "edge": "blocked->paused",
+          "byMethod": {
+            "stopRobot": {
+              "events": [
+                "participant.robot_stop_requested",
+                "robot.screen_changed",
+                "robot.unblocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 13
+            }
+          },
+          "count": 13
+        },
+        {
+          "edge": "guide->arrived",
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.arrived",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 402
+            }
+          },
+          "count": 402
+        },
+        {
+          "edge": "guide->blocked",
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.blocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 68
+            }
+          },
+          "count": 68
+        },
+        {
+          "edge": "guide->idle",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 162
+            }
+          },
+          "count": 162
+        },
+        {
+          "edge": "guide->paused",
+          "byMethod": {
+            "stopRobot": {
+              "events": [
+                "participant.robot_stop_requested",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 223
+            }
+          },
+          "count": 223
+        },
+        {
+          "edge": "guide->waiting_passenger",
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.follow_lost",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 59
+            }
+          },
+          "count": 59
+        },
+        {
+          "edge": "idle->interact",
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 891
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.screen_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect",
+                "route",
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 289
+            }
+          },
+          "count": 1180
+        },
+        {
+          "edge": "interact->guide",
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.presentation_unconfirmed",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 642
+            }
+          },
+          "count": 642
+        },
+        {
+          "edge": "interact->idle",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 538
+            }
+          },
+          "count": 538
+        },
+        {
+          "edge": "paused->guide",
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 24
+            },
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 98
+            }
+          },
+          "count": 122
+        },
+        {
+          "edge": "paused->idle",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 113
+            }
+          },
+          "count": 113
+        },
+        {
+          "edge": "waiting_passenger->guide",
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 5
+            },
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.follow_resumed",
+                "robot.screen_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 16
+            }
+          },
+          "count": 21
+        },
+        {
+          "edge": "waiting_passenger->idle",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 38
+            }
+          },
+          "count": 38
+        }
+      ],
+      "kiosk": [
+        {
+          "edge": "arrived->choose",
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 212
+            }
+          },
+          "count": 212
+        },
+        {
+          "edge": "arrived->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 189
+            }
+          },
+          "count": 189
+        },
+        {
+          "edge": "choose->confirm",
+          "byMethod": {
+            "selectDestination": {
+              "events": [
+                "participant.destination_selected",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 1191
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "route"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 49
+            }
+          },
+          "count": 1240
+        },
+        {
+          "edge": "choose->guiding",
+          "byMethod": {
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.follow_resumed",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 25
+            }
+          },
+          "count": 25
+        },
+        {
+          "edge": "choose->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 333
+            }
+          },
+          "count": 333
+        },
+        {
+          "edge": "choose->wizard_reply",
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 57
+            }
+          },
+          "count": 57
+        },
+        {
+          "edge": "confirm->choose",
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 406
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 6
+            }
+          },
+          "count": 412
+        },
+        {
+          "edge": "confirm->guiding",
+          "byMethod": {
+            "requestGuide": {
+              "events": [
+                "participant.error",
+                "participant.guide_requested",
+                "robot.guide_started",
+                "robot.presentation_unconfirmed",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 756
+            },
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.follow_resumed",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 10
+            }
+          },
+          "count": 766
+        },
+        {
+          "edge": "confirm->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 208
+            }
+          },
+          "count": 208
+        },
+        {
+          "edge": "confirm->wizard_reply",
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 119
+            }
+          },
+          "count": 119
+        },
+        {
+          "edge": "follow_wait->choose",
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 20
+            }
+          },
+          "count": 20
+        },
+        {
+          "edge": "follow_wait->guiding",
+          "byMethod": {
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.follow_resumed",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 10
+            }
+          },
+          "count": 10
+        },
+        {
+          "edge": "follow_wait->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 29
+            }
+          },
+          "count": 29
+        },
+        {
+          "edge": "guiding->arrived",
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.arrived",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 402
+            }
+          },
+          "count": 402
+        },
+        {
+          "edge": "guiding->follow_wait",
+          "byMethod": {
+            "step": {
+              "events": [
+                "robot.follow_lost",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 59
+            }
+          },
+          "count": 59
+        },
+        {
+          "edge": "guiding->paused",
+          "byMethod": {
+            "stopRobot": {
+              "events": [
+                "participant.robot_stop_requested",
+                "robot.state_changed",
+                "robot.unblocked"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 236
+            }
+          },
+          "count": 236
+        },
+        {
+          "edge": "guiding->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 171
+            }
+          },
+          "count": 171
+        },
+        {
+          "edge": "paused->choose",
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 96
+            }
+          },
+          "count": 96
+        },
+        {
+          "edge": "paused->guiding",
+          "byMethod": {
+            "resumeRobot": {
+              "events": [
+                "participant.robot_resume_requested",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 69
+            }
+          },
+          "count": 69
+        },
+        {
+          "edge": "paused->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 71
+            }
+          },
+          "count": 71
+        },
+        {
+          "edge": "welcome->choose",
+          "byMethod": {
+            "openDestinations": {
+              "events": [
+                "participant.kiosk_destinations_opened",
+                "robot.state_changed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 891
+            },
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.state_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 11
+            }
+          },
+          "count": 902
+        },
+        {
+          "edge": "welcome->confirm",
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.state_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "route"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 105
+            }
+          },
+          "count": 105
+        },
+        {
+          "edge": "welcome->wizard_reply",
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.state_changed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "clarification",
+                "information",
+                "redirect"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 173
+            }
+          },
+          "count": 173
+        },
+        {
+          "edge": "wizard_reply->choose",
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "screen_choice"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 14
+            }
+          },
+          "count": 14
+        },
+        {
+          "edge": "wizard_reply->confirm",
+          "byMethod": {
+            "wizardRespond": {
+              "events": [
+                "operator.error",
+                "operator.response_selected",
+                "robot.presentation_unconfirmed",
+                "system.request_target_discrepancy"
+              ],
+              "qualifiers": [
+                "route"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 161
+            }
+          },
+          "count": 161
+        },
+        {
+          "edge": "wizard_reply->welcome",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz"
+              ],
+              "count": 174
+            }
+          },
+          "count": 174
+        }
+      ],
+      "attempt": [
+        {
+          "edge": "closed->not_started",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset",
+                "robot.presentation_unconfirmed"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 1451
+            }
+          },
+          "count": 1451
+        },
+        {
+          "edge": "not_started->not_started",
+          "byMethod": {
+            "resetAttempt": {
+              "events": [
+                "moderator.attempt_reset"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 24
+            }
+          },
+          "count": 24
+        },
+        {
+          "edge": "not_started->open",
+          "byMethod": {
+            "acceptTask": {
+              "events": [
+                "participant.task_accepted"
+              ],
+              "qualifiers": [],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 1457
+            }
+          },
+          "count": 1457
+        },
+        {
+          "edge": "open->closed",
+          "byMethod": {
+            "abandon": {
+              "events": [
+                "moderator.abandon_marked",
+                "system.attempt_closed"
+              ],
+              "qualifiers": [
+                "abandoned"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 297
+            },
+            "resetAttempt": {
+              "events": [
+                "moderator.abandon_marked",
+                "system.attempt_closed"
+              ],
+              "qualifiers": [
+                "abandoned"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 1092
+            },
+            "step": {
+              "events": [
+                "system.attempt_closed"
+              ],
+              "qualifiers": [
+                "success_assisted",
+                "success_independent"
+              ],
+              "configs": [
+                "ab · C09 Wizard of Oz",
+                "ab · adaptive · collisions off",
+                "ab · adaptive · collisions on",
+                "ab · fixed guiding · collisions off",
+                "ab · fixed guiding · collisions on",
+                "check-in · adaptive · collisions on"
+              ],
+              "count": 63
+            }
+          },
+          "count": 1452
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "D-0",
+      "diagram": "*",
+      "claim": "13 diagrams ARQ-01…ARQ-13",
+      "ok": true,
+      "detail": [
+        "ARQ-01-general.mmd",
+        "ARQ-02-layers.mmd",
+        "ARQ-03-information-flow.mmd",
+        "ARQ-04-windows.mmd",
+        "ARQ-05-robot-fsm.mmd",
+        "ARQ-06-panel-fsm.mmd",
+        "ARQ-07-navigation.mmd",
+        "ARQ-08-kinematics-following.mmd",
+        "ARQ-09-session-lifecycle.mmd",
+        "ARQ-10-events-export.mmd",
+        "ARQ-11-c09-sequence.mmd",
+        "ARQ-12-c10-replay.mmd",
+        "ARQ-13-cases.mmd"
+      ]
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-01",
+      "claim": "every event type named exists in the code",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-01",
+      "claim": "every message «kind» is a ChannelMsg kind",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-01",
+      "claim": "every op= is a WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-01",
+      "claim": "every ?view= exists in src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [
+          "researcher",
+          "operator",
+          "replay",
+          "inspect",
+          "robot-concepts"
+        ],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-01",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
+      "ok": true,
+      "detail": {
+        "named": 4,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-01",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
+      "ok": true,
+      "detail": {
+        "named": 5,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-01",
+      "claim": "every code name without parentheses exists in src",
+      "ok": true,
+      "detail": {
+        "named": 17,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-02",
+      "claim": "every event type named exists in the code",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-02",
+      "claim": "every message «kind» is a ChannelMsg kind",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-02",
+      "claim": "every op= is a WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-02",
+      "claim": "every ?view= exists in src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-02",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-02",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
+      "ok": true,
+      "detail": {
+        "named": 5,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-02",
+      "claim": "every code name without parentheses exists in src",
+      "ok": true,
+      "detail": {
+        "named": 3,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-03",
+      "claim": "every event type named exists in the code",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-03",
+      "claim": "every message «kind» is a ChannelMsg kind",
+      "ok": true,
+      "detail": {
+        "named": [
+          "snapshot",
+          "events",
+          "command",
+          "wizard",
+          "export",
+          "bye"
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-03",
+      "claim": "every op= is a WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-03",
+      "claim": "every ?view= exists in src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-03",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
+      "ok": true,
+      "detail": {
+        "named": 16,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-03",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
+      "ok": true,
+      "detail": {
+        "named": 4,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-03",
+      "claim": "every code name without parentheses exists in src",
+      "ok": true,
+      "detail": {
+        "named": 14,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-04",
+      "claim": "every event type named exists in the code",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-04",
+      "claim": "every message «kind» is a ChannelMsg kind",
+      "ok": true,
+      "detail": {
+        "named": [
+          "events",
+          "snapshot",
+          "hello",
+          "bye",
+          "command",
+          "command_result",
+          "export",
+          "wizard",
+          "wizard_result"
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-04",
+      "claim": "every op= is a WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-04",
+      "claim": "every ?view= exists in src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-04",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
+      "ok": true,
+      "detail": {
+        "named": 5,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-04",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
+      "ok": true,
+      "detail": {
+        "named": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-04",
+      "claim": "every code name without parentheses exists in src",
+      "ok": true,
+      "detail": {
+        "named": 10,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-05",
+      "claim": "every event type named exists in the code",
+      "ok": true,
+      "detail": {
+        "named": 9,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-05",
+      "claim": "every message «kind» is a ChannelMsg kind",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-05",
+      "claim": "every op= is a WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-05",
+      "claim": "every ?view= exists in src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-05",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
+      "ok": true,
+      "detail": {
+        "named": 8,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-05",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-05",
+      "claim": "every code name without parentheses exists in src",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-06",
+      "claim": "every event type named exists in the code",
+      "ok": true,
+      "detail": {
+        "named": 4,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-06",
+      "claim": "every message «kind» is a ChannelMsg kind",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-06",
+      "claim": "every op= is a WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-06",
+      "claim": "every ?view= exists in src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-06",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
+      "ok": true,
+      "detail": {
+        "named": 8,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-06",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-06",
+      "claim": "every code name without parentheses exists in src",
+      "ok": true,
+      "detail": {
+        "named": 1,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-07",
+      "claim": "every event type named exists in the code",
+      "ok": true,
+      "detail": {
+        "named": 2,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-07",
+      "claim": "every message «kind» is a ChannelMsg kind",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-07",
+      "claim": "every op= is a WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-07",
+      "claim": "every ?view= exists in src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-07",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
+      "ok": true,
+      "detail": {
+        "named": 9,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-07",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
+      "ok": true,
+      "detail": {
+        "named": 4,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-07",
+      "claim": "every code name without parentheses exists in src",
+      "ok": true,
+      "detail": {
+        "named": 4,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-08",
+      "claim": "every event type named exists in the code",
+      "ok": true,
+      "detail": {
+        "named": 4,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-08",
+      "claim": "every message «kind» is a ChannelMsg kind",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-08",
+      "claim": "every op= is a WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-08",
+      "claim": "every ?view= exists in src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-08",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
+      "ok": true,
+      "detail": {
+        "named": 12,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-08",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
+      "ok": true,
+      "detail": {
+        "named": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-08",
+      "claim": "every code name without parentheses exists in src",
+      "ok": true,
+      "detail": {
+        "named": 4,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-09",
+      "claim": "every event type named exists in the code",
+      "ok": true,
+      "detail": {
+        "named": 5,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-09",
+      "claim": "every message «kind» is a ChannelMsg kind",
+      "ok": true,
+      "detail": {
+        "named": [
+          "bye",
+          "export"
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-09",
+      "claim": "every op= is a WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-09",
+      "claim": "every ?view= exists in src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-09",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
+      "ok": true,
+      "detail": {
+        "named": 7,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-09",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-09",
+      "claim": "every code name without parentheses exists in src",
+      "ok": true,
+      "detail": {
+        "named": 1,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-10",
+      "claim": "every event type named exists in the code",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-10",
+      "claim": "every message «kind» is a ChannelMsg kind",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-10",
+      "claim": "every op= is a WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-10",
+      "claim": "every ?view= exists in src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-10",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
+      "ok": true,
+      "detail": {
+        "named": 6,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-10",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
+      "ok": true,
+      "detail": {
+        "named": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-10",
+      "claim": "every code name without parentheses exists in src",
+      "ok": true,
+      "detail": {
+        "named": 3,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-11",
+      "claim": "every event type named exists in the code",
+      "ok": true,
+      "detail": {
+        "named": 10,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-11",
+      "claim": "every message «kind» is a ChannelMsg kind",
+      "ok": true,
+      "detail": {
+        "named": [
+          "wizard",
+          "wizard_result"
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-11",
+      "claim": "every op= is a WizardOp",
+      "ok": true,
+      "detail": {
+        "named": [
+          "turn_start",
+          "turn_end",
+          "transcribe",
+          "classify",
+          "respond",
+          "note",
+          "debrief"
+        ]
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-11",
+      "claim": "every ?view= exists in src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-11",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
+      "ok": true,
+      "detail": {
+        "named": 10,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-11",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-11",
+      "claim": "every code name without parentheses exists in src",
+      "ok": true,
+      "detail": {
+        "named": 3,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-12",
+      "claim": "every event type named exists in the code",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-12",
+      "claim": "every message «kind» is a ChannelMsg kind",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-12",
+      "claim": "every op= is a WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-12",
+      "claim": "every ?view= exists in src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-12",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
+      "ok": true,
+      "detail": {
+        "named": 4,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-12",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
+      "ok": true,
+      "detail": {
+        "named": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-12",
+      "claim": "every code name without parentheses exists in src",
+      "ok": true,
+      "detail": {
+        "named": 6,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-1",
+      "diagram": "ARQ-13",
+      "claim": "every event type named exists in the code",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-2",
+      "diagram": "ARQ-13",
+      "claim": "every message «kind» is a ChannelMsg kind",
+      "ok": true,
+      "detail": {
+        "named": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "N-3",
+      "diagram": "ARQ-13",
+      "claim": "every op= is a WizardOp",
+      "ok": true,
+      "detail": {
+        "named": []
+      }
+    },
+    {
+      "id": "N-4",
+      "diagram": "ARQ-13",
+      "claim": "every ?view= exists in src/main.tsx",
+      "ok": true,
+      "detail": {
+        "named": [
+          "inspect",
+          "operator",
+          "replay"
+        ],
+        "code": [
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay",
+          "researcher",
+          "robot-concepts",
+          "inspect",
+          "operator",
+          "replay"
+        ]
+      }
+    },
+    {
+      "id": "N-5",
+      "diagram": "ARQ-13",
+      "claim": "every called symbol (name()) is defined in src or is a registered platform call",
+      "ok": true,
+      "detail": {
+        "named": 1,
+        "unresolved": []
+      }
+    },
+    {
+      "id": "N-6",
+      "diagram": "ARQ-13",
+      "claim": "every src/… path exists (with wildcards: matches at least one file)",
+      "ok": true,
+      "detail": {
+        "named": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": "N-7",
+      "diagram": "ARQ-13",
+      "claim": "every code name without parentheses exists in src",
+      "ok": true,
+      "detail": {
+        "named": 7,
+        "unknown": []
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«144 × 80 m» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "144 × 80 m",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«32 elements» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "32 elements",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«cell 0.25 m» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "cell 0.25 m",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«576 × 320 cells» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "576 × 320 cells",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«inflation 0.602 m» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "inflation 0.602 m",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«footprint 0.275 + clearance 0.15 + half diagonal 0.177» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "footprint 0.275 + clearance 0.15 + half diagonal 0.177",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«inflation 0.427 m» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "inflation 0.427 m",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«footprint 0.25 + clearance 0 + half diagonal 0.177» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "footprint 0.25 + clearance 0 + half diagonal 0.177",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-07",
+      "claim": "«checkinId» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "checkinId",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«1.4 m/s · turn 1.6 rad/s» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "1.4 m/s · turn 1.6 rad/s",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«MissionSim.step(0.05 s)» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "MissionSim.step(0.05 s)",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-03",
+      "claim": "«step(0.05 s)» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "step(0.05 s)",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«samplePose() every 200 ms» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "samplePose() every 200 ms",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«every 200 ms (5 Hz)» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "every 200 ms (5 Hz)",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«at most π/2 rad/s» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "at most π/2 rad/s",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«minimum of 1.0 m/s × turnFactor» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "minimum of 1.0 m/s × turnFactor",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«never less than 0.2» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "never less than 0.2",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«square root of 2 × 0.5 × (remaining distance − 0.1)» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "square root of 2 × 0.5 × (remaining distance − 0.1)",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«accelerates at 0.5 m/s² · on arrival it brakes with the brake profile: 0.5 m/s²» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "accelerates at 0.5 m/s² · on arrival it brakes with the brake profile: 0.5 m/s²",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«the speed drops by at most 1.0 m/s in each second (1.0 m/s²)» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "the speed drops by at most 1.0 m/s in each second (1.0 m/s²)",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«if the move is refused, the speed becomes 0 in that step» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "if the move is refused, the speed becomes 0 in that step",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«closer to the passenger than 0.825 m» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "closer to the passenger than 0.825 m",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«or than 1.025 m if it is already blocked» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "or than 1.025 m if it is already blocked",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«within 0.2 m below 0.05 m/s» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "within 0.2 m below 0.05 m/s",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«greater than 6 m for 2 s» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "greater than 6 m for 2 s",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«3 m or less for 1 s» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "3 m or less for 1 s",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-08",
+      "claim": "«moves beyond 3 m again» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "moves beyond 3 m again",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-05",
+      "claim": "«(3 m for 1 s)» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "(3 m for 1 s)",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-06",
+      "claim": "«more than 4 m» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "more than 4 m",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-04",
+      "claim": "«9 attempts (8 retries every 250 ms)» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "9 attempts (8 retries every 250 ms)",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-04",
+      "claim": "«STALE_MS = 3000 ms» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "STALE_MS = 3000 ms",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-04",
+      "claim": "«airport-hri-lab/v2» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "airport-hri-lab/v2",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-04",
+      "claim": "«passenger-session» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "passenger-session",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-04",
+      "claim": "«at most once every 100 ms, or forced after an action» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "at most once every 100 ms, or forced after an action",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-03",
+      "claim": "«at most once every 100 ms, or forced after an action» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "at most once every 100 ms, or forced after an action",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-04",
+      "claim": "«in 100 ms batches» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "in 100 ms batches",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-03",
+      "claim": "«in 100 ms batches» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "in 100 ms batches",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-03",
+      "claim": "«a 100 ms timer» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "a 100 ms timer",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-09",
+      "claim": "«remains 3 s» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "remains 3 s",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«airport-hri-lab/session@0.2» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "airport-hri-lab/session@0.2",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«schema · meta · params · robotHome · attempts · events · poses · exportedAt» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "schema · meta · params · robotHome · attempts · events · poses · exportedAt",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«seq · attempt · t_elapsed · t_real · t_wall · actor · type · data» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "seq · attempt · t_elapsed · t_real · t_wall · actor · type · data",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«participant · 13 types» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "participant · 13 types",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«robot · 14 types» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "robot · 14 types",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«moderator · 4 types» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "moderator · 4 types",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«operator · 9 types» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "operator · 9 types",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«system · 5 types» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "system · 5 types",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«_eventos.csv · origin = actor» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "_eventos.csv · origin = actor",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«_poses.csv · origin = sim» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "_poses.csv · origin = sim",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«_intentos.csv · origin = derived» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "_intentos.csv · origin = derived",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-10",
+      "claim": "«_turnos.csv · origin = operator · C09 only» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "_turnos.csv · origin = operator · C09 only",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-11",
+      "claim": "«(clear_A, clear_B, ambiguous, out_of_catalogue, off_task)» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "(clear_A, clear_B, ambiguous, out_of_catalogue, off_task)",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-11",
+      "claim": "«script c09-v2» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "script c09-v2",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-12",
+      "claim": "«0.3.0-b8 and 0.4.0-b9» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "0.3.0-b8 and 0.4.0-b9",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-12",
+      "claim": "«exact · interpolated · held · estimated · missing» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "exact · interpolated · held · estimated · missing",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-12",
+      "claim": "«speed ×0.5 ×1 ×2 ×4» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "speed ×0.5 ×1 ×2 ×4",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-12",
+      "claim": "«requires schema to start with airport-hri-lab/session@» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "requires schema to start with airport-hri-lab/session@",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-13",
+      "claim": "«32 states» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "32 states",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "F-1",
+      "diagram": "ARQ-13",
+      "claim": "«script c09-v2» appears and matches the code",
+      "ok": true,
+      "detail": {
+        "text": "script c09-v2",
+        "codeCondition": true,
+        "inDiagram": true
+      }
+    },
+    {
+      "id": "L-1",
+      "diagram": "ARQ-02",
+      "claim": "edges between layers = real import statements (value/type)",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": []
+      }
+    },
+    {
+      "id": "L-2",
+      "diagram": "ARQ-02",
+      "claim": "external dependencies per layer = real imports",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": []
+      }
+    },
+    {
+      "id": "L-3",
+      "diagram": "ARQ-02",
+      "claim": "src/sim imports neither React, Three.js nor other layers (only zod)",
+      "ok": true
+    },
+    {
+      "id": "R-1",
+      "diagram": "ARQ-05",
+      "claim": "the states of the diagram are exactly those of the code",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": [],
+        "foreign": []
+      }
+    },
+    {
+      "id": "R-2",
+      "diagram": "ARQ-05",
+      "claim": "edges of the diagram = edges observed running the real mission with the buttons of the panel",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": []
+      }
+    },
+    {
+      "id": "R-3",
+      "diagram": "ARQ-05",
+      "claim": "each label line: its methods produce the edge, its events and qualifiers come from the same code path, and «automatic» marks exactly the step() lines",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "R-6",
+      "diagram": "ARQ-05",
+      "claim": "the labels name every method that produces each edge",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "R-4",
+      "diagram": "ARQ-05",
+      "claim": "resetAttempt() leads to idle from any state, without a change event (note of the diagram)",
+      "ok": true,
+      "detail": [
+        "arrived->idle",
+        "blocked->idle",
+        "guide->idle",
+        "interact->idle",
+        "paused->idle",
+        "waiting_passenger->idle"
+      ]
+    },
+    {
+      "id": "K-1",
+      "diagram": "ARQ-06",
+      "claim": "the states of the diagram are exactly those of the code",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": [],
+        "foreign": []
+      }
+    },
+    {
+      "id": "K-2",
+      "diagram": "ARQ-06",
+      "claim": "edges of the diagram = edges observed running the real mission with the buttons of the panel",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": []
+      }
+    },
+    {
+      "id": "K-3",
+      "diagram": "ARQ-06",
+      "claim": "each label line: its methods produce the edge, its events and qualifiers come from the same code path, and «automatic» marks exactly the step() lines",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "K-6",
+      "diagram": "ARQ-06",
+      "claim": "the labels name every method that produces each edge",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "K-4",
+      "diagram": "ARQ-06",
+      "claim": "resetAttempt() leads to welcome from any state, without a change event (note of the diagram)",
+      "ok": true,
+      "detail": [
+        "arrived->welcome",
+        "choose->welcome",
+        "confirm->welcome",
+        "follow_wait->welcome",
+        "guiding->welcome",
+        "paused->welcome",
+        "wizard_reply->welcome"
+      ]
+    },
+    {
+      "id": "A-1",
+      "diagram": "ARQ-09",
+      "claim": "the states of the diagram are exactly those of the code",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": [],
+        "foreign": []
+      }
+    },
+    {
+      "id": "A-2",
+      "diagram": "ARQ-09",
+      "claim": "edges of the diagram = edges observed running the real mission with the buttons of the panel",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": []
+      }
+    },
+    {
+      "id": "A-3",
+      "diagram": "ARQ-09",
+      "claim": "each label line: its methods produce the edge, its events and qualifiers come from the same code path, and «automatic» marks exactly the step() lines",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "A-6",
+      "diagram": "ARQ-09",
+      "claim": "the labels name every method that produces each edge",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "R-5",
+      "diagram": "ARQ-05/06/09",
+      "claim": "initial state: robot idle, panel welcome, attempt not_started",
+      "ok": true
+    },
+    {
+      "id": "A-5",
+      "diagram": "ARQ-09",
+      "claim": "the three outcomes of the code appear and were observed",
+      "ok": true,
+      "detail": {
+        "code": [
+          "success_independent",
+          "success_assisted",
+          "abandoned"
+        ],
+        "observed": [
+          "abandoned",
+          "success_assisted",
+          "success_independent"
+        ]
+      }
+    },
+    {
+      "id": "X-1",
+      "diagram": "docs/ARCHITECTURE.md",
+      "claim": "the ARQ-OBS-1 rows are exactly the transitions only the API accepts (per configuration), with «(C09)» when they occur only in C09",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": [],
+        "c09Mismatch": [],
+        "apiOnly": [
+          {
+            "edge": "idle->interact",
+            "method": "openDestinations",
+            "configs": [
+              "ab · C09 Wizard of Oz"
+            ]
+          },
+          {
+            "edge": "choose->guiding",
+            "method": "resumeRobot",
+            "configs": [
+              "ab · C09 Wizard of Oz",
+              "ab · adaptive · collisions off",
+              "ab · adaptive · collisions on",
+              "ab · fixed guiding · collisions off",
+              "ab · fixed guiding · collisions on",
+              "check-in · adaptive · collisions on"
+            ]
+          },
+          {
+            "edge": "confirm->guiding",
+            "method": "resumeRobot",
+            "configs": [
+              "ab · adaptive · collisions off",
+              "ab · adaptive · collisions on",
+              "ab · fixed guiding · collisions off",
+              "ab · fixed guiding · collisions on",
+              "check-in · adaptive · collisions on"
+            ]
+          },
+          {
+            "edge": "welcome->choose",
+            "method": "openDestinations",
+            "configs": [
+              "ab · C09 Wizard of Oz"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-1",
+      "diagram": "ARQ-04",
+      "claim": "ARQ-04 shows the nine ChannelMsg kinds",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": []
+      }
+    },
+    {
+      "id": "P-2",
+      "diagram": "ARQ-04",
+      "claim": "ARQ-04 names the four moderator commands",
+      "ok": true,
+      "detail": [
+        "help",
+        "abandon",
+        "reset",
+        "export"
+      ]
+    },
+    {
+      "id": "P-3",
+      "diagram": "ARQ-11",
+      "claim": "ARQ-11 shows the seven operator operations",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "onlyDiagram": [],
+        "onlyCode": []
+      }
+    },
+    {
+      "id": "P-5",
+      "diagram": "ARQ-03/04",
+      "claim": "every view named as the sender of a message sends it in its code and every receiver handles it",
+      "ok": true,
+      "detail": {
+        "checked": 28,
+        "problems": []
+      }
+    },
+    {
+      "id": "P-4",
+      "diagram": "ARQ-11",
+      "claim": "ARQ-11 names the operator events of a turn",
+      "ok": true,
+      "detail": [
+        "operator.turn_started",
+        "operator.turn_ended",
+        "operator.request_transcribed",
+        "operator.request_classified",
+        "operator.response_selected",
+        "operator.error",
+        "operator.note",
+        "operator.debrief_shown"
+      ]
+    },
+    {
+      "id": "C-1",
+      "diagram": "ARQ-13",
+      "claim": "the status of each case matches docs/TRACEABILITY.md §5 «Status at closure»",
+      "ok": true,
+      "detail": {
+        "cases": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "C07",
+          "C08",
+          "C09",
+          "C10"
+        ],
+        "mismatches": []
+      }
+    },
+    {
+      "id": "C-2",
+      "diagram": "ARQ-13",
+      "claim": "«not in 8a91a40, since block N»: the view is not in 8a91a40 and the commit that added its component belongs to block N, after 8a91a40",
+      "ok": true,
+      "detail": {
+        "claims": [
+          {
+            "case": "C01",
+            "view": "inspect",
+            "file": "src/apps/inspect/InspectApp.tsx",
+            "claimedBlock": 8,
+            "added": {
+              "sha": "c3346df",
+              "subject": "Block 8: keyboard route, scoped accessibility review, state catalogue and inspection mode (D-032)",
+              "block": 8,
+              "ancestorOf8a": false
+            }
+          },
+          {
+            "case": "C09",
+            "view": "operator",
+            "file": "src/apps/operator/OperatorApp.tsx",
+            "claimedBlock": 9,
+            "added": {
+              "sha": "58df637",
+              "subject": "Block 9: C09 «Mago de Oz» mode — operator view, closed script, mixed interaction (D-033)",
+              "block": 9,
+              "ancestorOf8a": false
+            }
+          },
+          {
+            "case": "C10",
+            "view": "replay",
+            "file": "src/apps/replay/ReplayApp.tsx",
+            "claimedBlock": 10,
+            "added": {
+              "sha": "16f146e",
+              "subject": "Block 10: session replay (C10, F3-4/F3-5) — load, play, pause, seek; fidelity declared per datum",
+              "block": 10,
+              "ancestorOf8a": false
+            }
+          }
+        ],
+        "views8a91a40": [
+          "researcher",
+          "researcher"
+        ]
+      }
+    },
+    {
+      "id": "C-3",
+      "diagram": "ARQ-13",
+      "claim": "every view of a case absent from 8a91a40 carries its block of origin",
+      "ok": true,
+      "detail": [
+        "inspect",
+        "operator",
+        "replay",
+        "inspect",
+        "operator",
+        "replay"
+      ]
+    },
+    {
+      "id": "C-4",
+      "diagram": "ARQ-13",
+      "claim": "no diagram claims «only 7976663»",
+      "ok": true
+    },
+    {
+      "id": "M-0",
+      "diagram": "docs/ARCHITECTURE.md",
+      "claim": "ARCHITECTURE.md exists",
+      "ok": true
+    },
+    {
+      "id": "M-1",
+      "diagram": "docs/ARCHITECTURE.md",
+      "claim": "the 13 diagrams are embedded and identical to their .mmd",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "M-2",
+      "diagram": "docs/ARCHITECTURE.md",
+      "claim": "every diagram has its generated SVG",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "M-3",
+      "diagram": "docs/ARCHITECTURE.md",
+      "claim": "links, anchors and code lines of ARCHITECTURE.md resolve",
+      "ok": true,
+      "detail": {
+        "links": 90,
+        "problems": []
+      }
+    },
+    {
+      "id": "M-4",
+      "diagram": "docs/ARCHITECTURE.md",
+      "claim": "every event type cited in ARCHITECTURE.md exists",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "M-5",
+      "diagram": "docs/ARCHITECTURE.md",
+      "claim": "every src/… path cited in ARCHITECTURE.md exists",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "M-6",
+      "diagram": "README.md",
+      "claim": "every diagram embedded in the README is identical to its published .mmd",
+      "ok": true,
+      "detail": {
+        "embedded": [
+          "ARQ-01"
+        ],
+        "different": []
+      }
+    },
+    {
+      "id": "M-6",
+      "diagram": "README.es.md",
+      "claim": "every diagram embedded in the README is identical to its published .mmd",
+      "ok": true,
+      "detail": {
+        "embedded": [
+          "ARQ-01"
+        ],
+        "different": []
+      }
+    }
+  ],
+  "passed": 188,
+  "failed": 0
+}

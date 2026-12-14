@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: >-
+  If you refer to this work, please cite it as below. All rights reserved:
+  no open-source license is granted.
+type: software
+title: "Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research"
+abstract: >-
+  Academic 3D web simulator (React, TypeScript, Three.js) for evaluating the
+  interaction between passengers and an airport service robot that guides them
+  to their check-in counter, in a didactic reconstruction of the check-in
+  sector of level 2 of Terminal 4 at Adolfo Suárez Madrid-Barajas. The guide
+  and patrol robots of Incheon International Airport (2026) are a functional
+  reference only; the simulated robot «Compañero» is an own design, and its
+  dimensions and kinematics are simulation assumptions. Developed for the
+  course «Robótica de Servicio».
+authors:
+  - given-names: Fabricio Andree
+    family-names: Rodriguez Laura
+    affiliation: "UCJC · Ingeniería en Robótica e IA"
+version: final-2026-12-11
+commit: 79766630b437dded764d1add1495de146f78c172
+date-released: 2026-12-11
+repository-code: "https://github.com/fabriirguez/Airport-HRI-Lab"
+keywords:
+  - human-robot interaction
+  - usability evaluation
+  - service robots
+  - airport
+  - Wizard of Oz
+  - simulation
+  - Three.js

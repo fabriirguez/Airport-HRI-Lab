@@ -1,364 +1,435 @@
-# DECISIONS — Registro de decisiones (ADR)
+# DECISIONS — Decision record (ADR)
 
-Formato: ID · fecha · estado (propuesta / aceptada / reemplazada) · contexto · decisión · alternativas · consecuencias. Las decisiones de Fase 0 quedan en estado **propuesta** hasta la revisión del usuario.
+Format: ID · date · status (proposed / accepted / superseded) · context · decision · alternatives · consequences. Phase 0 decisions remain in **proposed** status until the user's review.
 
-## D-001 · 2026-12-01 · propuesta · Repositorio independiente y flujo por fases
-Contexto: el proyecto debe convivir con WorldLore sin tocarlo y seguir un sistema de validación por fases similar.
-Decisión: carpeta `~/Projects/Airport-HRI-Lab` con repositorio git propio (rama `main`), documentos raíz (`CLAUDE.md`, `PROJECT_SCOPE.md`, `SOURCE_REGISTER.md`, `ROBOT_SPECIFICATION.md`, `DECISIONS.md`), roadmap con criterios de aceptación y un informe por fase. Ninguna fase arranca sin revisión de la anterior.
-Alternativas: monorepo con WorldLore (descartado: acoplamiento innecesario).
-Consecuencias: trazabilidad explícita; coste de documentación asumido.
+## D-001 · 2026-12-01 · proposed → **applied** (F.2 closure, 2026-12-13) · Independent repository and phase-based workflow
+Context: the project must coexist with WorldLore without touching it and follow a similar phase-based validation system.
+Decision: folder `~/Projects/Airport-HRI-Lab` with its own git repository (branch `main`), root documents (`CLAUDE.md`, `PROJECT_SCOPE.md`, `SOURCE_REGISTER.md`, `ROBOT_SPECIFICATION.md`, `DECISIONS.md`), a roadmap with acceptance criteria and one report per phase. No phase starts without a review of the previous one.
+Alternatives: monorepo with WorldLore (discarded: unnecessary coupling).
+Consequences: explicit traceability; documentation cost accepted.
 
-## D-002 · 2026-12-01 · propuesta · Stack y versiones
-Contexto: stack fijado por el usuario (React, TypeScript, Vite, Three.js, R3F, Zustand, Vitest, Playwright). Versiones actuales en npm (A-05).
-Decisión: React 19 + @react-three/fiber 9 (R3F 9 requiere React 19), three 0.187, Vite 8, TypeScript 7, Zustand 5, Vitest 5, Playwright 1.65. Se instalarán en Fase 1 y se fijarán con lockfile; si alguna combinación falla, se degrada el major concreto y se anota aquí.
-Alternativas: Vite 7 / TS 5 (más conservador). Se decide en Fase 1 con evidencia de instalación y build.
-Consecuencias: ecosistema moderno; riesgo de incompatibilidades tempranas mitigado con el gate de Fase 1.
+*F.2 closure (2026-12-13):* status applied. Evidence: own repository (private GitHub repository fabriirguez/Airport-HRI-Lab) and a report per phase in docs/phases (phase 0, blocks 1–10, documentation phases A–E).
 
-## D-003 · 2026-12-01 · propuesta · Sin backend; persistencia local y exportación cliente
-Decisión: todo el estado vive en el navegador (Zustand + IndexedDB/localStorage para sesiones); exportación CSV/JSON generada en cliente. Sin servicios externos.
-Consecuencias: despliegue estático; los datos de participantes se descargan al final de cada sesión y el investigador los custodia.
+## D-002 · 2026-12-01 · proposed → **applied, with TypeScript 5** (F.2 closure, 2026-12-13) · Stack and versions
+Context: stack set by the user (React, TypeScript, Vite, Three.js, R3F, Zustand, Vitest, Playwright). Current versions on npm (A-05).
+Decision: React 19 + @react-three/fiber 9 (R3F 9 requires React 19), three 0.187, Vite 8, TypeScript 7, Zustand 5, Vitest 5, Playwright 1.65. They will be installed in Phase 1 and pinned with a lockfile; if any combination fails, the specific major version is downgraded and noted here.
+Alternatives: Vite 7 / TS 5 (more conservative). To be decided in Phase 1 with installation and build evidence.
+Consequences: modern ecosystem; risk of early incompatibilities mitigated by the Phase 1 gate.
 
-## D-004 · 2026-12-01 · propuesta · Escenario: Planta 2 (Salidas/facturación) de la T4, sección esquemática
-Contexto: Aena no publica planos PDF (T-01); el plano CRTM (T-02) da el esquema de plantas sin cotas; prensa arquitectónica (T-05) describe tres módulos lineales, lucernarios tipo "cañón", pilares en Y coloreados por zona y techo de bambú; la cota "72 m de ancho" de hall está sin verificar (T-07).
-Decisión: modelar una sección rectangular de la Planta 2 de aproximadamente 180 × 72 m (largo × ancho) con: fila de islas de facturación con mostradores numerados en el rango 800–900 (T-04), zona comercial, puntos de información, núcleos de comunicación vertical (escaleras/ascensores) y acceso a control de seguridad como "destino" terminal. El ancho se parametriza (`floor.width`) para ajustarlo cuando T-07 se verifique. La geometría será esquemática (volúmenes, señalética simplificada, pilares en Y de colores como referencia de orientación).
-Alternativas: Planta 0 (llegadas; menos casos de uso del robot), Planta 1 (embarque; zona estéril, menos variedad de tareas).
-Consecuencias: tareas experimentales naturales (encontrar mostrador, llegar a seguridad, localizar información); se pierde la verticalidad (ascensores solo como destino).
+*F.2 closure (2026-12-13):* status applied, with TypeScript 5. Evidence: installed versions (package-lock.json): React 19.3.1, @react-three/fiber 9.8.2, three 0.187.0, Vite 8.4.0, Zustand 5.1.0, Vitest 5.1.2, Playwright 1.65.2 and TypeScript 5.9.3, not 7.
 
-## D-005 · 2026-12-01 · propuesta · Robot como arquetipo parametrizado, no réplica
-Contexto: no hay especificaciones publicadas del robot de 2026 (ROBOT_SPECIFICATION §2).
-Decisión: robot simulado = arquetipo "service guide robot" con parámetros físicos iniciales de orden de magnitud (envolvente 0,55 × 1,40 × 0,55 m; 1,0 m/s) tomados de la categoría (S-06) y declarados como supuestos. Todos los parámetros se exportan con cada sesión. Etiqueta visible de "representación esquemática".
-Consecuencias: honestidad metodológica; posibilidad de estudios paramétricos (altura, velocidad, distancia social).
+## D-003 · 2026-12-01 · proposed → **partly applied** (F.2 closure, 2026-12-13) · No backend; local persistence and client-side export
+Decision: all state lives in the browser (Zustand + IndexedDB/localStorage for sessions); CSV/JSON export generated on the client. No external services.
+Consequences: static deployment; participant data are downloaded at the end of each session and kept in the researcher's custody.
 
-## D-006 · 2026-12-01 · propuesta · Máquina de estados del robot y modelo guía/patrulla
-Decisión: estados `idle | approach | interact | guide | patrol | return | error`, con transición `guide → patrol` disparada por evento de emergencia (Control Room o guion), implementada como máquina de estados pura en `src/sim/robot/` sin dependencias de React/Three, testeable en Vitest.
-Consecuencias: la representación "conceptual" de Control Room es un reflejo directo del estado.
+*F.2 closure (2026-12-13):* status partly applied. Evidence: no backend, and the session is exported from the client (JSON and CSV), but there is no local persistence: src/ uses neither IndexedDB nor localStorage, so the session lives in memory until it is downloaded.
 
-## D-007 · 2026-12-01 · propuesta · Diálogo por guion + Wizard of Oz, sin LLM
-Decisión: el robot responde mediante árbol de diálogo multilingüe (JSON) y/o respuestas manuales del investigador (WoZ). No se integra ningún LLM ni reconocimiento de voz.
-Consecuencias: control experimental y reproducibilidad; se documenta como diferencia respecto al sistema real (que usa LLM).
+## D-004 · 2026-12-01 · proposed → **superseded** (F.2 closure, 2026-12-13) · Scenario: Floor 2 (Departures/check-in) of T4, schematic section
+Context: Aena does not publish PDF drawings (T-01); the CRTM drawing (T-02) gives the floor-level schema without dimensions; the architectural press (T-05) describes three linear modules, skylights of the "cañón" type (the term of the source), Y-shaped pillars colored by zone and a bamboo ceiling; the hall dimension "72 m wide" is unverified (T-07).
+Decision: model a rectangular section of Floor 2 of approximately 180 × 72 m (length × width) with: a row of check-in islands with counters numbered in the 800–900 range (T-04), a retail area, information points, vertical circulation cores (stairs/elevators) and access to security control as a final "destination". The width is parameterized (`floor.width`) so it can be adjusted once T-07 is verified. The geometry will be schematic (volumes, simplified signage, colored Y-shaped pillars as orientation references).
+Alternatives: Floor 0 (arrivals; fewer robot use cases), Floor 1 (boarding; sterile area, less variety of tasks).
+Consequences: natural experimental tasks (finding a counter, reaching security, locating information); verticality is lost (elevators only as a destination).
 
-## D-008 · 2026-12-01 · propuesta · Separación de datos `sim.*` / `participant.*`
-Decisión: esquema de eventos con campos obligatorios `source ∈ {sim, participant, researcher}`, `t_sim` (reloj de simulación, ms) y `t_wall` (ISO 8601). Las exportaciones CSV incluyen la columna `source`. Nunca se generan datos `participant.*` automáticamente.
-Consecuencias: cualquier análisis puede filtrar por origen; evita confundir métricas internas con datos humanos.
+*F.2 closure (2026-12-13):* status superseded. Evidence: the modeled sector is 144 × 80 m (D-014, D-017 and D-021), not about 180 × 72 m.
 
-## D-009 · 2026-12-01 · propuesta · Idiomas
-Decisión: base ES/EN en Fase 3 con i18n por archivos JSON; KO/ZH/JA/FR como extensión si el protocolo lo requiere (el sistema real ofrece KO/EN/ZH/JA + FR/ES en interpretación, S-02).
-Consecuencias: coste de traducción diferido; estructura preparada.
+## D-005 · 2026-12-01 · proposed → **applied, with other values** (F.2 closure, 2026-12-13) · Robot as a parameterized archetype, not a replica
+Context: there are no published specifications of the 2026 robot (ROBOT_SPECIFICATION §2).
+Decision: simulated robot = "service guide robot" archetype with initial order-of-magnitude physical parameters (envelope 0.55 × 1.40 × 0.55 m; 1.0 m/s) taken from the category (S-06) and declared as assumptions. All parameters are exported with each session. Visible "schematic representation" label.
+Consequences: methodological honesty; possibility of parametric studies (height, speed, social distance).
 
-## D-010 · 2026-12-01 · propuesta · Navegación por grid + A* propio
-Decisión: mapa de ocupación 2D (celda 0,5 m) derivado del esquema de planta; A* determinista implementado en `src/sim/nav/` con tests. Navmesh (three-pathfinding / recast) se evalúa solo si el grid resulta insuficiente.
-Alternativas: three-pathfinding (navmesh; requiere autoría de malla), yuka (steering; añade complejidad).
-Consecuencias: trayectorias reproducibles y testeables; menos realismo de suavizado (se mitiga con suavizado de ruta).
+*F.2 closure (2026-12-13):* status applied, with other values. Evidence: the robot is a parameterized archetype; its final values are in ROBOT_SPECIFICATION.md §5.2.
 
-## D-011 · 2026-12-01 · propuesta · Modelo 3D del robot: procedural en código, Blender opcional
-Contexto: Blender no está instalado en la máquina de desarrollo; estudio en `docs/research/ROBOT_MODELING_STUDY.md`.
-Decisión: el robot se construye con primitivas parametrizadas en Three.js (`src/scene/robot/`), con un prototipo verificable en Node (`tools/robot-proto/`). Se mantiene un script de Blender equivalente (`tools/blender/robot_procedural.py`) para producir un glTF de mayor calidad cuando haya Blender disponible; hasta entonces no está verificado.
-Consecuencias: cero dependencia de assets externos para el robot; coherencia paramétrica entre simulación y modelo.
+## D-006 · 2026-12-01 · proposed → **superseded** (F.2 closure, 2026-12-13) · Robot state machine and guide/patrol model
+Decision: states `idle | approach | interact | guide | patrol | return | error`, with a `guide → patrol` transition triggered by an emergency event (Control Room or script), implemented as a pure state machine in `src/sim/robot/` without React/Three dependencies, testable in Vitest.
+Consequences: the "conceptual" Control Room representation is a direct reflection of the state.
 
-## D-012 · 2026-12-01 · propuesta · Idioma de la documentación
-Decisión: documentación del proyecto en español; código, identificadores, tests y commits en inglés (misma convención que WorldLore).
+*F.2 closure (2026-12-13):* status superseded. Evidence: the final states are those of the mission (ROBOT_STATES in src/sim/mission/mission.ts), without patrol (D-031).
 
-## D-013 · 2026-12-01 · propuesta v0.2 (revisada tras ajustes de Work; cierre pendiente de autorización) · Pipeline de modelado: SVG semántico → JSON como única fuente geométrica; Blender condicionado a aprobación
-Contexto: petición de reconstruir un sector reconocible de la T4 con referencias públicas y de estudiar Blender por script desde TRAE. Propuesta completa en `docs/research/MODELING_PIPELINE_PROPOSAL.md`.
-Decisión (pendiente de revisión): (1) un SVG por planta, calcado sobre el plano vectorial del CRTM, con capas semánticas y atributos `data-source`/`data-assumption` obligatorios; (2) compilador Node SVG→JSON validado con zod; escena 3D, grid A* y minimapa se generan solo desde el JSON; (3) Blender (una versión fijada; Homebrew ofrece blender@lts 5.2.5) ejecutado en segundo plano para pilares en Y, módulo de cubierta y robot "hero", optimizados con gltf-transform e instanciados en R3F; (4) el resto de la terminal sigue procedural en Three.js; (5) imágenes de Aena y fotos de prensa solo como referencia privada; (6) benchmark automático en el MacBook Air M2 (8 GB) con umbral ≥ 50 fps medio.
-Alternativas: modelar toda la terminal en Blender (descartado: duplica la fuente geométrica y dificulta parametrizar la planta); navmesh desde Blender (pospuesto, D-010).
-Consecuencias: coherencia entre lo que se ve y lo que navega el robot; coste de autoría del SVG; dependencia opcional de Blender.
+## D-007 · 2026-12-01 · proposed → **partly applied** (F.2 closure, 2026-12-13) · Scripted dialogue + Wizard of Oz, no LLM
+Decision: the robot responds through a multilingual dialogue tree (JSON) and/or manual responses from the researcher (WoZ). No LLM or speech recognition is integrated.
+Consequences: experimental control and reproducibility; documented as a difference from the real system (which uses an LLM).
 
-Revisión v0.2 (2026-12-01): incorpora T-12 y S-01 como fuentes de P2 y del robot; separa procedencia `documented-relative` / `didactic`; IDs propios `CK-A`/`CK-B`; M-5 condicionado al uso efectivo de Blender (versión sin fijar); protocolo de rendimiento armonizado (ensayo de defensa 2 min + micro-benchmarks 10 s; FPS medio y p95); M-10 ampliado al historial git; criterios M-11…M-17 (misión completa, prueba decisiva, cuatro desenlaces, tercer destino, zona de espera, anchura en giros, punto inaccesible). Detalle en `docs/research/MODELING_PIPELINE_PROPOSAL.md`.
+*F.2 closure (2026-12-13):* status partly applied. Evidence: fixed screen flow, and C09 Wizard of Oz with the closed script c09-v2 (D-033); there is no multilingual dialogue tree.
 
-## D-014 · 2026-12-01 · aceptada (aprobación de Fabricio registrada en Work, Maestro v1 §2) · Escenario y misión
-Decisión: T4 de Madrid-Barajas, **P2 zona de facturación**, una sola planta, una sola misión principal (pedir acompañamiento a un mostrador). Dos mostradores didácticos con identificadores propios del simulador (`CK-A`, `CK-B`) como mínimo; catálogo de destinos extensible por configuración (prueba: `CK-C`). Zona de inicio `START-1` y un hito visible. No se simulan facturación, vuelos, controles ni cambios de planta. Robot de referencia: guía/patrulla de Incheon, generación de mayo de 2026; aviso permanente «Prototipo académico · escenario hipotético T4-P2». Dimensiones, velocidades y distancias siguen siendo supuestos configurables.
-Reemplaza la parte "propuesta" de D-004 (sección ≈180 × 72 m): la sección y su escala pasan a `data-assumption` en el SVG y se fijan cuando se dibuje.
+## D-008 · 2026-12-01 · proposed → **superseded by the actor model** (F.2 closure, 2026-12-13) · Separation of `sim.*` / `participant.*` data
+Decision: event schema with mandatory fields `source ∈ {sim, participant, researcher}`, `t_sim` (simulation clock, ms) and `t_wall` (ISO 8601). CSV exports include the `source` column. `participant.*` data are never generated automatically.
+Consequences: any analysis can filter by origin; this avoids confusing internal metrics with human data.
 
-## D-015 · 2026-12-01 · abierta (decisión de Fabricio) · Política de material de terceros en el repositorio
-Contexto: fotos de prensa © IIAC/medios ya en el historial (ebc55b5); aviso legal de Aena (T-11). Opciones en `assets/MANIFEST.md`. Mientras tanto: todo material de terceros nuevo va a `assets/reference-private/` (ignorado), y ningún material de terceros entra en `public/`.
+*F.2 closure (2026-12-13):* status superseded by the actor model. Evidence: events carry an actor (participant, robot, moderator, operator, system) and the clock t_elapsed instead of t_sim; the CSV files carry an origin column (D-030).
 
-## D-016 · 2026-12-01 · propuesta · Contrato mínimo del intento (Maestro §6)
-Decisión: sesión con `appVersion`, `scenarioId`, `floorplanHash`, `sessionType` (demo/piloto/estudio), `participantCode`, `condition`, `taskId`, `destinationId`, `attempt`, `seed`, `robotParams`; eventos con `seq`, `t_elapsed` (monotónico), `t_wall`, `actor` (participant/robot/moderator/system), `type`, `data`; poses de pasajero y robot a intervalo declarado (5 Hz por defecto, supuesto). El tiempo empieza al aceptar la consigna; éxito = el pasajero entra en la `waitZone` del mostrador correcto tras haber solicitado guía y permanece `dwellSeconds` (supuesto); fin también por abandono o límite preestablecido con motivo. Desenlaces: llegada independiente, llegada asistida, destino erróneo, abandono. La pausa del experimento se contabiliza aparte de la parada del robot pedida en la tarea. Medición a ×1; el auto-seguimiento es una vista ilustrativa marcada. Ajusta D-008 (actor en lugar de solo `source`; se mantiene la separación sim/participant/researcher como `actor`).
+## D-009 · 2026-12-01 · proposed → **not applied** (F.2 closure, 2026-12-13) · Languages
+Decision: ES/EN base in Phase 3 with i18n via JSON files; KO/ZH/JA/FR as an extension if the protocol requires it (the real system offers KO/EN/ZH/JA + FR/ES through interpretation, S-02).
+Consequences: translation cost deferred; structure ready.
 
-## D-017 · 2026-12-01 · propuesta (revisión de Work sobre 9606521) · El sector es una sección didáctica, no un recorte
-Contexto: Work pidió aclarar si las islas I1–I4 corresponden a un recorte identificable de T-12 p. 14. No es así: la página muestra una fila de unas diez islas sin escala, con el control de seguridad como bloque central; el SVG toma cuatro islas con paso supuesto de 18 m y una franja de seguridad a lo largo de todo el límite norte, sin calibrar posiciones isla a isla.
-Decisión: el plano, el inventario, el informe y la PR se etiquetan como «sección didáctica inspirada en la disposición relativa de T4-P2». Lo documentado es la disposición relativa (fila de islas perpendiculares a la fachada, seguridad al fondo, accesos desde el vial); la selección de islas, su número, sus cotas y la forma de la franja de seguridad son supuestos. No se produce comparación con la p. 14 porque no hay correspondencia que mostrar.
+*F.2 closure (2026-12-13):* status not applied. Evidence: the interface is in Spanish only; English labels exist in the data only as a fallback.
 
-## D-018 · 2026-12-01 · propuesta (bloque 2) · Supuestos de la primera misión jugable
-Todos son parámetros de simulación configurables, no datos del robot real ni de la T4:
-- Robot: posición inicial (21, 52,5) mirando al sur, a 2,5 m de `START-1`; velocidad de crucero 1,0 m/s, aceleración 0,5 m/s², giro 90°/s, tolerancia de llegada 0,2 m (D-005).
-- Pasajero: velocidad 1,4 m/s, giro 1,6 rad/s, radio de colisión 0,25 m, altura de ojos 1,60 m; se mueve solo por entrada del participante y no colisiona con el robot (limitación).
-- Pantalla del robot utilizable a ≤ 4 m. Textos propios en español, neutrales, sin indicar éxito o fracaso.
-- Éxito (D-016): el pasajero entra en la zona de espera del mostrador de la tarea después de haber pedido guía y permanece 3 s. La llegada del robot nunca cierra el intento. Desenlaces registrados: éxito independiente, éxito asistido (hubo «Marcar ayuda»), abandono; el destino erróneo se registra como error y el intento continúa.
-- Poses de robot y pasajero cada 200 ms. Reloj de simulación de paso fijo 50 ms.
-- Escena: cubierta a 13 m con onda de 1,4 m y periodo 18 m, techo de bambú y franjas de luz, pilares en Y con gradiente amarillo→naranja, señalética propia (blanco sobre azul oscuro, sin identidad de Aena ni de Incheon).
-- `speed>1` solo para pruebas; se registra como `simSpeed` y fuerza `sessionType=demo`.
-- La vista del investigador va en otra ventana y se sincroniza por `BroadcastChannel` local. La simulación avanza también con la pestaña del pasajero oculta.
+## D-010 · 2026-12-01 · proposed → **applied, with 0.25 m cells** (F.2 closure, 2026-12-13) · Grid navigation + in-house A*
+Decision: 2D occupancy map (0.5 m cell) derived from the floor plan schema; deterministic A* implemented in `src/sim/nav/` with tests. A navmesh (three-pathfinding / recast) is evaluated only if the grid proves insufficient.
+Alternatives: three-pathfinding (navmesh; requires mesh authoring), yuka (steering; adds complexity).
+Consequences: reproducible and testable trajectories; less realistic smoothing (mitigated with path smoothing).
 
-## D-019 · 2026-12-01 · propuesta (auditoría de Work sobre 0bf6268) · Éxito guiado, sesión única y modelo de tiempo
-1. **Éxito guiado.** El intento se cierra con éxito solo si el **último** destino pedido al robot es el mostrador de la tarea y el pasajero permanece 3 s en su zona de espera, contados desde que se cumplen ambas condiciones. Llegar al mostrador de la tarea con la última petición apuntando a otro (o sin petición) se registra como `participant.reached_target_unguided` y no es éxito. El error `wrong_destination_requested` se conserva; el pasajero puede rectificar pidiendo el mostrador correcto. Sustituye la regla de D-016/D-018 («tras pedir guía»).
-2. **Una sola sesión.** Solo una ventana puede ser la del pasajero (Web Locks); una segunda muestra un aviso y no simula ni emite. Cada ventana del pasajero tiene un `sessionId` nuevo, también tras recargar. La vista del investigador se vincula a una sesión; si esta se despide (cierre o recarga, con entrega de la sesión completa) o deja de emitir más de 3 s, se vincula a la siguiente y archiva la anterior. Las órdenes llevan `sessionId` e intento; si no coinciden con el intento visible, se rechazan y el rechazo queda registrado (`moderator.command_rejected`). Cada evento lleva su número de intento.
-3. **Tiempo.** Cada evento lleva `t_elapsed` (reloj de simulación), `t_real` (tiempo real monotónico desde el inicio de la sesión) y `t_wall`. La simulación recupera todo el tiempo real transcurrido aunque la ventana esté oculta o congelada (hasta 10 min por actualización; el exceso se registra como `capped`). Se registran `system.visibility_changed` y `system.time_gap` (saltos > 1,5 s). `system.attempt_closed` incluye `timeOnTaskMs` (simulación) y `timeOnTaskRealMs` (real). A ×1 ambos coinciden salvo un salto recortado; con `speed>1` la simulación avanza ×N.
+*F.2 closure (2026-12-13):* status applied, with 0.25 m cells. Evidence: own deterministic A* (src/sim/nav) on a grid of 0.25 m cells (cellSize of the floor plan), not 0.5 m.
 
-## D-020 · 2026-12-02 · propuesta (prueba de Work sobre 433d6d0) · Panel del investigador: última sesión y aviso de intento abierto
-1. Si la ventana del pasajero se cierra o deja de emitir, su sesión sigue en el panel con un botón para descargarla: la sesión completa entregada al cerrar o, si no llegó, los eventos recibidos marcados como parciales. No hace falta abrir otra ventana de pasajero.
-2. El aviso de intento abierto se calcula a partir de la posición del pasajero, el último destino pedido y la espera de 3 s, con cuatro casos: el robot ha llegado y el pasajero está a X m de la zona del destino pedido; el pasajero espera en la zona correcta, con los segundos acumulados y los que faltan; está en la zona del objetivo, pero el último destino pedido es otro o no pidió guía; está en la zona de otro mostrador. Sin aviso cuando el intento no está abierto.
+## D-011 · 2026-12-01 · proposed → **applied; design superseded** (F.2 closure, 2026-12-13) · Robot 3D model: procedural in code, Blender optional
+Context: Blender is not installed on the development machine; study in `docs/research/ROBOT_MODELING_STUDY.md`.
+Decision: the robot is built from parameterized primitives in Three.js (`src/scene/robot/`), with a prototype verifiable in Node (`tools/robot-proto/`). An equivalent Blender script (`tools/blender/robot_procedural.py`) is kept to produce a higher-quality glTF when Blender is available; until then it is unverified.
+Consequences: zero dependency on external assets for the robot; parametric consistency between simulation and model.
 
-## D-021 · 2026-12-02 · **aceptada** (Work, 2026-12-02) · Ajuste del sector T4-P2 a las proporciones verificadas de T-12
-Contexto: comparación visual en `docs/research/T4_P2_VISUAL_COMPARISON.md`. Las proporciones medidas en T-12 p. 14 (sin escala) difieren del modelo en el ancho de isla, el paso, las filas de pilares, la banda de núcleos de la fachada y la alineación del acceso de START-1.
-Opciones: A) mantener la sección didáctica (D-017); B) adoptar las proporciones verificadas con un supuesto de escala (largo de isla); C) como B, con una escala externa verificable. Correspondencia propuesta: I2 ↔ R3 (CK-A), I3 ↔ R4 (CK-B), A-1/START-1 ↔ AC-2.
-Pendiente de decisión: no se modifica el floorplan ni la escena hasta entonces.
-Actualización 2026-12-02 (revisión de Work sobre 671eed7):
-- **Adoptado:** AC-2 como entrada, R3/R4 como islas de A/B con etiquetas propias, control de seguridad como referencia central al fondo, punto de información junto a R3 como hito aproximado, y pilares descritos como dibujados.
-- **Comprobación de escala:** T-15 no accesible. La escala se obtiene con T-14 (350 × 57 m) sobre los muros del vestíbulo en dos ejes: 0,27149 y 0,27536 m/px. La lectura aporta ±0,26 % y ±1,62 % por eje; la diferencia del 1,4 % entre ejes se atribuye al supuesto de identificación de los muros. El valor de referencia es 0,2716 m/px. El contraste con T-13 da un paso de los pilares dibujados de 35,9–36,4 m (≈ 2 × 18 m).
-- **Recomendación de Code: C**, con islas de 14 × 36,5 m, paso de 36 m, pasillo de 22 m, vestíbulo de 57 m, banda sur de 20,5 m y acceso de 5 m. B con la cara oeste de R4 para igualar las rutas a A y B (35,5 y 35,6 m).
-- Detalle en el §8–§10 de `docs/research/T4_P2_VISUAL_COMPARISON.md`.
-**Cierre (2026-12-02, Work):**
-- Se adopta **C como escala documental estimada** (rango por ejes 0,27149–0,27536 m/px).
-- CK-B pasa a la **cara oeste de R4** para igualar las rutas; A queda en la cara oeste de R3 y AC-2 es la entrada.
-- T-15 sigue como fuente pendiente.
-- Antes del cierre se corrigió la afirmación sobre el ±0,7 % y se separaron lectura e identificación; el ancho de acceso usa la lectura específica de AC-2 (19 px).
-- La activación del nuevo plano se hace en una PR separada.
+*F.2 closure (2026-12-13):* status applied; design superseded. Evidence: the robot is built procedurally in code; its design is concept B «Compañero» (D-024, D-025).
 
-## D-022 · 2026-12-02 · propuesta (bloque 3) · Activación del plano v2 y extremos exactos de las rutas
-1. El plano activo pasa a ser la v2 (propuesta C de D-021), con hash `1c6707e1dba8…`. La v1 queda congelada para el comparador histórico. El escenario sitúa al robot en (44, 51,5). El diseño del robot no cambia en este bloque.
-2. `findPath` empieza en la posición exacta de origen y termina en el punto exacto de destino, no en el centro de la celda. Los tramos añadidos quedan dentro de las celdas libres de inicio y fin, así que la holgura garantizada se mantiene. Rutas finales: robot 35,87 m a A y 35,95 m a B; pasajero 38,37 y 38,43 m.
+## D-012 · 2026-12-01 · proposed → **applied (historical)** (F.2 closure, 2026-12-13) · Documentation language
+Decision: project documentation in Spanish; code, identifiers, tests and commits in English (same convention as WorldLore).
 
-## D-023 · 2026-12-02 · registro (revisión de Work sobre c941946) · Resultado del ensayo de defensa en el M2
-- **M-9:** cumple el umbral de fluidez del ensayo (p95 ≤ 33 ms) en las cinco ejecuciones, a 1920 × 1080 / DPR 1 y a resolución nativa / DPR 2, con las vistas del pasajero y del investigador abiertas.
-- **M-7:** la vista del investigador alcanza 149 llamadas de dibujo frente al presupuesto de 60. La vista del pasajero (25–35) cumple. Queda pendiente reducir llamadas en la vista del investigador.
-- **Picos aislados** de 250 a 733 ms en tres de las cuatro ejecuciones principales: **causa sin aislar**. Una ejecución de contraste limpia no permite descartar ninguna causa.
-- El siguiente ensayo de rendimiento se hará con el modelo de robot elegido integrado en la terminal (D-024).
+*F.2 closure (2026-12-13):* status applied (historical). Evidence: documentation in Spanish and code in English until 2026-12-12; D-035 made the documentation English and keeps the Spanish originals in docs/history/es/.
 
-## D-024 · 2026-12-02 · aceptada (Fabricio, vía Work) · Robot con diseño industrial e interfaz propios; Incheon como referente funcional
-- **Decisión:** el robot de Airport HRI Lab tiene diseño industrial e interfaz propios. El robot de guía y patrulla de Incheon (2026) es el **referente funcional** del estudio: acompañamiento a destino, servicio multilingüe, conversación por voz (simulada por Mago de Oz) y modo patrulla (pospuesto). **No se reproduce su forma** ni su interfaz.
-- **Reemplaza** la intención morfológica de D-005 y el criterio M-6 («robot ajustado a S-01»). Los parámetros de navegación de D-005 se mantienen como supuestos: huella circular de 0,275 m de radio y velocidades.
-- **Propuestas:** se presentan dos conceptos originales, A «Faro» y B «Compañero» (`docs/design/ROBOT_CONCEPTS.md`), con vistas frontal y trasera que muestran cómo se pide ayuda, cómo se identifica al robot durante el recorrido y cómo se reconoce la llegada.
-- **Hasta la elección:** la misión conserva el robot provisional. El siguiente ensayo de rendimiento se hará con el modelo elegido integrado en la terminal (D-023).
-- **Elección (2026-12-02, Fabricio vía Work):** **B · «Compañero»** es el diseño propio de Airport HRI Lab. Se conservan las dos láminas (A y B) como registro del proceso. La integración en la misión va en una PR separada, con estos cambios:
-  - Botón frontal «Pedir ayuda» y señalización trasera del destino.
-  - La llegada del robot («Mostrador A/B · Te espero aquí») se distingue del éxito del pasajero («Has llegado ✓»), con la regla de los tres segundos (D-019).
-  - Se mantienen el mapa y las rutas aprobados (D-021, D-022).
+## D-013 · 2026-12-01 · proposed v0.2 (revised after Work's adjustments; closure pending authorization) · Modeling pipeline: semantic SVG → JSON as the single geometric source; Blender subject to approval
+Context: request to reconstruct a recognizable sector of T4 from public references and to study scripted Blender from TRAE. Full proposal in `docs/research/MODELING_PIPELINE_PROPOSAL.md`.
+Decision (pending review): (1) one SVG per floor, traced over the CRTM vector drawing, with semantic layers and mandatory `data-source`/`data-assumption` attributes; (2) a Node SVG→JSON compiler validated with zod; the 3D scene, the A* grid and the minimap are generated only from the JSON; (3) Blender (a pinned version; Homebrew offers blender@lts 5.2.5) run in the background for the Y-shaped pillars, the roof module and the "hero" robot, optimized with gltf-transform and instanced in R3F; (4) the rest of the terminal remains procedural in Three.js; (5) Aena images and press photos only as private references; (6) automatic benchmark on the MacBook Air M2 (8 GB) with a threshold of ≥ 50 fps average.
+Alternatives: model the whole terminal in Blender (discarded: it duplicates the geometric source and makes it harder to parameterize the floor plan); navmesh from Blender (postponed, D-010).
+Consequences: consistency between what is seen and what the robot navigates; SVG authoring cost; optional dependency on Blender.
 
-## D-025 · 2026-12-02 · **aceptada** (Work, 2026-12-03; PR #8 fusionada en `98026f3`) · Integración del robot B «Compañero» en la misión
-- **Sustitución:** B reemplaza al robot provisional en las vistas del pasajero y del investigador. Se retiran `src/scene/robot/buildRobot.ts` y `src/data/robot/robot-params.json`. `tools/robot-proto/` (Fase 0) queda como registro.
-- **Correspondencia misión → aspecto del robot** (`src/apps/shared/robotLook.ts`, función pura con pruebas):
+Revision v0.2 (2026-12-01): incorporates T-12 and S-01 as sources for P2 and for the robot; separates `documented-relative` / `didactic` provenance; in-house IDs `CK-A`/`CK-B`; M-5 conditional on the actual use of Blender (version not pinned); harmonized performance protocol (2 min defense rehearsal + 10 s micro-benchmarks; average FPS and p95); M-10 extended to the git history; criteria M-11…M-17 (complete mission, decisive test, four outcomes, third destination, wait zone, width at turns, unreachable point). Details in `docs/research/MODELING_PIPELINE_PROPOSAL.md`.
 
-| Situación de la misión | Aspecto | Pantalla frontal | Pantalla trasera | Banda · estandarte · suelo |
+## D-014 · 2026-12-01 · accepted (Fabricio's approval recorded in Work, Maestro v1 §2) · Scenario and mission
+Decision: Madrid-Barajas T4, **P2 check-in area**, a single floor, a single main mission (asking to be accompanied to a counter). At least two didactic counters with the simulator's own identifiers (`CK-A`, `CK-B`); destination catalog extensible through configuration (test: `CK-C`). Start zone `START-1` and a visible landmark. Check-in, flights, checkpoints and floor changes are not simulated. Reference robot: Incheon guide/patrol robot, May 2026 generation; permanent notice «Prototipo académico · escenario hipotético T4-P2» ("Academic prototype · hypothetical scenario T4-P2"). Dimensions, speeds and distances remain configurable assumptions.
+Supersedes the "proposed" part of D-004 (section ≈180 × 72 m): the section and its scale become `data-assumption` in the SVG and are fixed when it is drawn.
+
+## D-015 · 2026-12-01 · open (Fabricio's decision) → **applied** (F.2 closure, 2026-12-13) · Policy on third-party material in the repository
+Context: press photos © IIAC/media outlets already in the history (ebc55b5); Aena's legal notice (T-11). Options in `assets/MANIFEST.md`. In the meantime: all new third-party material goes to `assets/reference-private/` (ignored), and no third-party material enters `public/`.
+
+*F.2 closure (2026-12-13):* status applied. Evidence: assets/MANIFEST.md records the rule as applied («the remote only receives links, provenance and observations of third-party references, never the files»); assets/reference-private/ is ignored by Git and has no tracked file (checked by tools/docs/lib/invariants.ts); Fabricio kept this rule as a standing instruction in every documentation phase.
+
+## D-016 · 2026-12-01 · proposed · Minimum attempt contract (Maestro §6)
+Decision: session with `appVersion`, `scenarioId`, `floorplanHash`, `sessionType` (demo/pilot/study), `participantCode`, `condition`, `taskId`, `destinationId`, `attempt`, `seed`, `robotParams`; events with `seq`, `t_elapsed` (monotonic), `t_wall`, `actor` (participant/robot/moderator/system), `type`, `data`; passenger and robot poses at a declared interval (5 Hz by default, assumption). Time starts when the instruction is accepted; success = the passenger enters the `waitZone` of the correct counter after having requested guidance and stays there for `dwellSeconds` (assumption); the attempt also ends by abandonment or by a preset limit, with a reason. Outcomes: independent arrival, assisted arrival, wrong destination, abandonment. The experiment pause is counted separately from the robot stop requested in the task. Measurement at ×1; auto-follow is a marked illustrative view. Adjusts D-008 (actor instead of only `source`; the sim/participant/researcher separation is kept as `actor`).
+
+## D-017 · 2026-12-01 · proposed (Work's review of 9606521) · The sector is a didactic section, not a crop
+Context: Work asked to clarify whether islands I1–I4 correspond to an identifiable crop of T-12 p. 14. They do not: the page shows a row of about ten islands without scale, with security control as a central block; the SVG takes four islands with an assumed pitch of 18 m and a security strip along the entire northern boundary, without calibrating positions island by island.
+Decision: the drawing, the inventory, the report and the PR are labeled as «sección didáctica inspirada en la disposición relativa de T4-P2» ("didactic section inspired by the relative layout of T4-P2"). What is documented is the relative layout (a row of islands perpendicular to the facade, security at the back, access from the roadway); the selection of islands, their number, their dimensions and the shape of the security strip are assumptions. No comparison with p. 14 is produced because there is no correspondence to show.
+
+## D-018 · 2026-12-01 · proposed (block 2) · Assumptions of the first playable mission
+All of them are configurable simulation parameters, not data about the real robot or about T4:
+- Robot: initial position (21, 52.5) facing south, 2.5 m from `START-1`; cruise speed 1.0 m/s, acceleration 0.5 m/s², turn rate 90°/s, arrival tolerance 0.2 m (D-005).
+- Passenger: speed 1.4 m/s, turn rate 1.6 rad/s, collision radius 0.25 m, eye height 1.60 m; moves only through participant input and does not collide with the robot (limitation).
+- Robot screen usable at ≤ 4 m. In-house texts in Spanish, neutral, without indicating success or failure.
+- Success (D-016): the passenger enters the wait zone of the task's counter after having asked for guidance and stays there 3 s. The robot's arrival never closes the attempt. Recorded outcomes: independent success, assisted success (there was a «Marcar ayuda» ("Mark help")), abandonment; a wrong destination is recorded as an error and the attempt continues.
+- Robot and passenger poses every 200 ms. Fixed-step simulation clock of 50 ms.
+- Scene: roof at 13 m with a 1.4 m wave and an 18 m period, bamboo ceiling and light strips, Y-shaped pillars with a yellow→orange gradient, in-house signage (white on dark blue, without Aena or Incheon branding).
+- `speed>1` only for testing; it is recorded as `simSpeed` and forces `sessionType=demo`.
+- The researcher view runs in another window and is synchronized via a local `BroadcastChannel`. The simulation also advances with the passenger tab hidden.
+
+## D-019 · 2026-12-01 · proposed (Work's audit of 0bf6268) · Guided success, single session and time model
+1. **Guided success.** The attempt closes with success only if the **last** destination requested from the robot is the task's counter and the passenger stays 3 s in its wait zone, counted from the moment both conditions are met. Reaching the task's counter with the last request pointing to another one (or with no request) is recorded as `participant.reached_target_unguided` and is not a success. The `wrong_destination_requested` error is kept; the passenger can correct course by requesting the right counter. This replaces the rule of D-016/D-018 («tras pedir guía» ("after asking for guidance")).
+2. **A single session.** Only one window can be the passenger's (Web Locks); a second one shows a notice and neither simulates nor emits. Each passenger window has a new `sessionId`, also after reloading. The researcher view binds to one session; if that session signs off (close or reload, handing over the complete session) or stops emitting for more than 3 s, the view binds to the next one and archives the previous one. Commands carry `sessionId` and the attempt; if they do not match the visible attempt, they are rejected and the rejection is logged (`moderator.command_rejected`). Each event carries its attempt number.
+3. **Time.** Each event carries `t_elapsed` (simulation clock), `t_real` (monotonic real time since the start of the session) and `t_wall`. The simulation catches up on all elapsed real time even if the window is hidden or frozen (up to 10 min per update; the excess is recorded as `capped`). `system.visibility_changed` and `system.time_gap` (jumps > 1.5 s) are logged. `system.attempt_closed` includes `timeOnTaskMs` (simulation) and `timeOnTaskRealMs` (real). At ×1 both match except for a capped jump; with `speed>1` the simulation advances ×N.
+
+## D-020 · 2026-12-02 · proposed (Work's test of 433d6d0) · Researcher panel: last session and open-attempt notice
+1. If the passenger window closes or stops emitting, its session remains in the panel with a button to download it: the complete session handed over on closing or, if that did not arrive, the received events marked as partial. There is no need to open another passenger window.
+2. The open-attempt notice is computed from the passenger's position, the last requested destination and the 3 s wait, with four cases: the robot has arrived and the passenger is X m from the zone of the requested destination; the passenger is waiting in the correct zone, with the seconds accumulated and those remaining; the passenger is in the target's zone, but the last requested destination is a different one or no guidance was requested; the passenger is in another counter's zone. No notice when the attempt is not open.
+
+## D-021 · 2026-12-02 · **accepted** (Work, 2026-12-02) · Adjustment of the T4-P2 sector to the verified proportions of T-12
+Context: visual comparison in `docs/research/T4_P2_VISUAL_COMPARISON.md`. The proportions measured on T-12 p. 14 (without scale) differ from the model in island width, pitch, pillar rows, the band of cores along the facade and the alignment of the START-1 access.
+Options: A) keep the didactic section (D-017); B) adopt the verified proportions with a scale assumption (island length); C) as B, with a verifiable external scale. Proposed mapping: I2 ↔ R3 (CK-A), I3 ↔ R4 (CK-B), A-1/START-1 ↔ AC-2.
+Pending decision: neither the floorplan nor the scene is modified until then.
+Update 2026-12-02 (Work's review of 671eed7):
+- **Adopted:** AC-2 as the entrance, R3/R4 as the islands of A/B with in-house labels, security control as the central reference at the back, the information point next to R3 as an approximate landmark, and pillars described as drawn.
+- **Scale check:** T-15 not accessible. The scale is obtained from T-14 (350 × 57 m) on the hall walls along two axes: 0.27149 and 0.27536 m/px. The reading contributes ±0.26% and ±1.62% per axis; the 1.4% difference between axes is attributed to the assumption used to identify the walls. The reference value is 0.2716 m/px. Cross-checking against T-13 gives a pitch of the drawn pillars of 35.9–36.4 m (≈ 2 × 18 m).
+- **Code's recommendation: C**, with islands of 14 × 36.5 m, a 36 m pitch, a 22 m aisle, a 57 m hall, a 20.5 m south band and a 5 m access. B on the west face of R4 to equalize the routes to A and B (35.5 and 35.6 m).
+- Details in §8–§10 of `docs/research/T4_P2_VISUAL_COMPARISON.md`.
+**Closure (2026-12-02, Work):**
+- **C is adopted as the estimated documentary scale** (range across axes 0.27149–0.27536 m/px).
+- CK-B moves to the **west face of R4** to equalize the routes; A stays on the west face of R3 and AC-2 is the entrance.
+- T-15 remains a pending source.
+- Before closure, the claim about the ±0.7% was corrected and reading and identification were separated; the access width uses the specific reading of AC-2 (19 px).
+- Activation of the new floor plan is done in a separate PR.
+
+## D-022 · 2026-12-02 · proposed (block 3) → **accepted; incorporated into the active floor plan v2** (F.3 annotation, 2026-12-13) · Activation of floor plan v2 and exact route endpoints
+1. The active floor plan becomes v2 (proposal C of D-021), with hash `1c6707e1dba8…`. v1 is frozen for the historical comparator. The scenario places the robot at (44, 51.5). The robot's design does not change in this block.
+2. `findPath` starts at the exact origin position and ends at the exact destination point, not at the center of the cell. The added segments stay within the free start and end cells, so the guaranteed clearance is maintained. Final routes: robot 35.87 m to A and 35.95 m to B; passenger 38.37 and 38.43 m.
+
+*F.2 closure (2026-12-13):* the route lengths recorded with proposal C (35.51 / 35.60 m robot, 38.01 / 38.08 m passenger) were measured before this decision changed src/sim/nav/astar.ts. On the same plan and the same cells, the exact origin and goal add 0.1768 m each, which gives 35.87 / 35.95 m and 38.37 / 38.43 m. The recorded figures are kept; evidence in docs/technical/validation/t4/ef1-routes.json (E-F1). The status of this heading is left as written.
+
+*F.3 annotation (2026-12-13):* the proposal was accepted and incorporated into the active floor plan v2. Commit 8a91a40 (2026-12-02) activated the plan (src/data/floorplans/t4-p2-checkin.json, version 2, hash 1c6707e1dba8…) and the exact endpoints (src/sim/nav/astar.ts); neither file changed again up to 7976663. D-024 and D-025, both accepted, keep «the approved map and routes (D-021, D-022)». The geometry of the active plan equals that of proposal C (docs/technical/validation/t4/ef1-routes.json, check proposal-c-equals-active-geometry). The original status «proposed (block 3)» stays in the heading; the F.2 note above is kept as written then.
+
+## D-023 · 2026-12-02 · record (Work's review of c941946) · Result of the defense rehearsal on the M2
+- **M-9:** meets the rehearsal's smoothness threshold (p95 ≤ 33 ms) in all five runs, at 1920 × 1080 / DPR 1 and at native resolution / DPR 2, with the passenger and researcher views open.
+- **M-7:** the researcher view reaches 149 draw calls against the budget of 60. The passenger view (25–35) meets it. Reducing calls in the researcher view remains pending.
+- **Isolated spikes** of 250 to 733 ms in three of the four main runs: **cause not isolated**. A clean control run does not allow any cause to be ruled out.
+- The next performance rehearsal will be done with the chosen robot model integrated into the terminal (D-024).
+
+## D-024 · 2026-12-02 · accepted (Fabricio, via Work) · Robot with its own industrial design and interface; Incheon as the functional reference
+- **Decision:** the Airport HRI Lab robot has its own industrial design and interface. The Incheon guide and patrol robot (2026) is the **functional reference** of the study: accompaniment to a destination, multilingual service, voice conversation (simulated by Wizard of Oz) and patrol mode (postponed). **Its form is not reproduced**, nor is its interface.
+- **Supersedes** the morphological intent of D-005 and criterion M-6 («robot ajustado a S-01» ("robot matched to S-01")). The navigation parameters of D-005 are kept as assumptions: circular footprint with a 0.275 m radius, and speeds.
+- **Proposals:** two original concepts are presented, A «Faro» and B «Compañero» (`docs/design/ROBOT_CONCEPTS.md`), with front and rear views showing how help is requested, how the robot is identified during the journey and how arrival is recognized.
+- **Until the choice:** the mission keeps the provisional robot. The next performance rehearsal will be done with the chosen model integrated into the terminal (D-023).
+- **Choice (2026-12-02, Fabricio via Work):** **B · «Compañero»** is Airport HRI Lab's own design. Both sheets (A and B) are kept as a record of the process. Integration into the mission goes in a separate PR, with these changes:
+  - Front «Pedir ayuda» ("Ask for help") button and rear destination signage.
+  - The robot's arrival («Mostrador A/B · Te espero aquí» ("Counter A/B · I'll wait for you here")) is distinguished from the passenger's success («Has llegado ✓» ("You have arrived ✓")), with the three-second rule (D-019).
+  - The approved map and routes are kept (D-021, D-022).
+
+## D-025 · 2026-12-02 · **accepted** (Work, 2026-12-03; PR #8 merged at `98026f3`) · Integration of robot B «Compañero» into the mission
+- **Replacement:** B replaces the provisional robot in the passenger and researcher views. `src/scene/robot/buildRobot.ts` and `src/data/robot/robot-params.json` are removed. `tools/robot-proto/` (Phase 0) remains as a record.
+- **Mission → robot appearance mapping** (`src/apps/shared/robotLook.ts`, pure function with tests):
+
+| Mission situation | Appearance | Front screen | Rear screen | Band · banner · floor |
 |---|---|---|---|---|
-| Intento abierto, sin destino pedido | En espera | «Hola. ¿Te acompaño?» con botón «Pedir ayuda» | «Asistente de guía» | Banda cálida tenue; asa iluminada; sin estandarte |
-| Quiosco en elección o confirmación | Ayuda | «¿A qué mostrador vas?» con los destinos | «Atendiendo» | Banda coral media; asa iluminada |
-| Robot guiando | Guiando | «Vamos al Mostrador X» · «Pulsa «Detener» en la pantalla» | «Sígueme» con la letra grande | Banda coral; estandarte con la letra |
-| Robot detenido por el pasajero | Parado | «Me he detenido» · «Pulsa «Reanudar» para seguir» (ámbar) | «Parado» con la letra | Banda y estandarte ámbar |
-| **Robot llegado, intento abierto** | Te espera | **«Mostrador X · Te espero aquí»** | **«Mostrador X · Te espero aquí»** | Arco coral en el suelo; estandarte con la letra |
-| **Intento cerrado con éxito (D-019)** | Llegada | **«Has llegado ✓»** | **«Has llegado ✓»** | Banda, arco y estandarte en verde con ✓ |
-| Intento cerrado sin éxito (abandono, tiempo) | En espera | Como en espera | Como en espera | Como en espera |
+| Attempt open, no destination requested | Standby | «Hola. ¿Te acompaño?» ("Hello. Shall I accompany you?") with the «Pedir ayuda» button | «Asistente de guía» ("Guide assistant") | Faint warm band; illuminated handle; no banner |
+| Kiosk in selection or confirmation | Help | «¿A qué mostrador vas?» ("Which counter are you going to?") with the destinations | «Atendiendo» ("Attending") | Medium coral band; illuminated handle |
+| Robot guiding | Guiding | «Vamos al Mostrador X» ("Let's go to Counter X") · «Pulsa «Detener» en la pantalla» ("Press 'Stop' on the screen") | «Sígueme» ("Follow me") with the large letter | Coral band; banner with the letter |
+| Robot stopped by the passenger | Stopped | «Me he detenido» ("I have stopped") · «Pulsa «Reanudar» para seguir» ("Press 'Resume' to continue") (amber) | «Parado» ("Stopped") with the letter | Amber band and banner |
+| **Robot arrived, attempt open** | Waiting for you | **«Mostrador X · Te espero aquí»** ("Counter X · I'll wait for you here") | **«Mostrador X · Te espero aquí»** | Coral arc on the floor; banner with the letter |
+| **Attempt closed with success (D-019)** | Arrival | **«Has llegado ✓»** | **«Has llegado ✓»** | Band, arc and banner in green with ✓ |
+| Attempt closed without success (abandonment, time) | Standby | As in standby | As in standby | As in standby |
 
-- **Llegada del robot frente a éxito del pasajero.** La llegada del robot nunca cierra el intento ni muestra «Has llegado». Solo cuando se cumple la regla de D-019 (el último destino pedido es el de la tarea y el pasajero pasa 3 s en su zona de espera) el robot y la pantalla del quiosco cambian a «Has llegado ✓».
-- **Orientación tras llegar:** el robot gira en el sitio hasta mirar al centro de la zona de espera, para que su pantalla quede hacia quien llega. Solo gira; no se desplaza, así que las rutas no cambian.
-- **Botón «Pedir ayuda»:** sustituye a «Elegir mostrador» como primer botón de la pantalla del robot. En el modelo 3D es un rótulo impreso bajo el asa luminosa.
-- **Fin de tarea:** el aviso «Tarea finalizada» pasa de ventana modal a franja superior, para que «Has llegado ✓» siga visible.
-- **Sin cambios:** plano v2 (hash `1c6707e1dba8…`) y rutas aprobadas (35,87 m a A y 35,95 m a B, D-021 y D-022). Las láminas A y B de `docs/design/robot-concepts/` se conservan tal como se aprobaron en D-024; no muestran el rótulo ni los aspectos «Parado» y «Te espera», que sí aparecen en el explorador.
-- **Rendimiento:** el ensayo de dos minutos en el M2 se repitió con B integrado (`docs/phases/PHASE_1_BLOCK4_REPORT.md`).
-- **Cambio de destino (corrección tras la revisión de Work sobre `ec23c4e`).** Antes, si el pasajero elegía otro destino con el robot esperando o parado, la pantalla frontal seguía mostrando «Mostrador B · Te espero aquí» o «Me he detenido» mientras el panel confirmaba A. Ahora, mientras el panel elige o confirma:
-  - **La pantalla frontal sigue al panel.** Al elegir, muestra «¿A qué mostrador vas?» con los destinos. Al confirmar, muestra la misma pregunta del panel, «¿Te acompaño a este mostrador?», con la letra elegida en grande.
-  - **El resto del robot conserva la ruta activa** hasta pulsar «Guíame»: pantalla trasera, estandarte, banda y arco del suelo. Con el robot esperando en B siguen «Mostrador B · Te espero aquí», la B y el arco coral; con el robot parado, «Parado», la B y el ámbar.
-  - **La ruta solo se sustituye al pulsar «Guíame».** Elegir o confirmar otro destino no mueve al robot ni cambia su ruta.
-  - **Los errores anteriores se conservan.** Pedir después el mostrador de la tarea no añade error.
-  - «Te espero aquí» y «Has llegado ✓» se mantienen como antes.
-  - **Aprobado por Work sobre `af1019b`.** El estandarte sigue mostrando el destino activo hasta que el pasajero pulsa «Guíame».
-- **Instrucciones de la pantalla frontal (revisión de Work sobre `af1019b`).** Nombran el botón que ofrece el panel en ese momento:
-  - Guiando: «Pulsa «Detener» en la pantalla». Sustituye a «Toca el asa para parar».
-  - En pausa: «Pulsa «Reanudar» para seguir». Sustituye a «Toca la pantalla para seguir».
+- **Robot arrival versus passenger success.** The robot's arrival never closes the attempt or shows «Has llegado» ("You have arrived"). Only when the rule of D-019 is met (the last requested destination is the task's and the passenger spends 3 s in its wait zone) do the robot and the kiosk screen change to «Has llegado ✓».
+- **Orientation after arriving:** the robot turns in place until it faces the center of the wait zone, so that its screen faces whoever arrives. It only turns; it does not move, so the routes do not change.
+- **«Pedir ayuda» button:** replaces «Elegir mostrador» ("Choose counter") as the first button on the robot screen. In the 3D model it is a printed label under the illuminated handle.
+- **End of task:** the «Tarea finalizada» ("Task finished") notice changes from a modal window to a top strip, so that «Has llegado ✓» remains visible.
+- **Unchanged:** floor plan v2 (hash `1c6707e1dba8…`) and approved routes (35.87 m to A and 35.95 m to B, D-021 and D-022). Sheets A and B in `docs/design/robot-concepts/` are kept as approved in D-024; they do not show the label or the «Parado» and «Te espera» ("Waiting for you") appearances, which do appear in the explorer.
+- **Performance:** the two-minute rehearsal on the M2 was repeated with B integrated (`docs/phases/PHASE_1_BLOCK4_REPORT.md`).
+- **Change of destination (correction after Work's review of `ec23c4e`).** Previously, if the passenger chose another destination while the robot was waiting or stopped, the front screen kept showing «Mostrador B · Te espero aquí» ("Counter B · I'll wait for you here") or «Me he detenido» while the panel confirmed A. Now, while the panel is choosing or confirming:
+  - **The front screen follows the panel.** When choosing, it shows «¿A qué mostrador vas?» with the destinations. When confirming, it shows the same question as the panel, «¿Te acompaño a este mostrador?» ("Shall I accompany you to this counter?"), with the chosen letter shown large.
+  - **The rest of the robot keeps the active route** until «Guíame» ("Guide me") is pressed: rear screen, banner, band and floor arc. With the robot waiting at B, «Mostrador B · Te espero aquí», the B and the coral arc remain; with the robot stopped, «Parado», the B and the amber remain.
+  - **The route is only replaced when «Guíame» is pressed.** Choosing or confirming another destination neither moves the robot nor changes its route.
+  - **Previous errors are kept.** Requesting the task's counter afterwards does not add an error.
+  - «Te espero aquí» ("I'll wait for you here") and «Has llegado ✓» remain as before.
+  - **Approved by Work on `af1019b`.** The banner keeps showing the active destination until the passenger presses «Guíame».
+- **Front screen instructions (Work's review of `af1019b`).** They name the button that the panel offers at that moment:
+  - Guiding: «Pulsa «Detener» en la pantalla». Replaces «Toca el asa para parar» ("Touch the handle to stop").
+  - Paused: «Pulsa «Reanudar» para seguir». Replaces «Toca la pantalla para seguir» ("Touch the screen to continue").
 
-## D-026 · 2026-12-03 · **aceptada** (Work, 2026-12-11, cierre del bloque 10) · Agrupación estática de la terminal en la vista del investigador (M-7)
-- **Contexto:** la vista del investigador dibujaba 151 llamadas frente al presupuesto de 60 de M-7 (D-023). Cada pieza de la terminal era una malla propia, y cada rótulo, una textura propia.
-- **Decisión:** la vista del investigador envuelve `<Terminal>` en `<StaticBatch>`. Tras el montaje, fusiona las mallas estáticas:
-  - Las que no tienen textura, una por grupo de parámetros de material, con el color en los vértices.
-  - Los rótulos, en un atlas de texturas.
-  - Las transparentes agrupadas no escriben profundidad.
-  - Las mallas originales quedan montadas y ocultas: `<Terminal>` sigue siendo la única fuente de geometría.
-- **Alcance:** solo la vista del investigador. La del pasajero no cambia y conserva el recorte por campo de visión. `?batch=off` dibuja sin lotes, solo para la prueba de paridad.
-- **Alternativas descartadas:**
-  - Mallas instanciadas por tipo de pieza: no resuelven los rótulos, que llevan texturas distintas.
-  - Reescribir `<Terminal>` como geometría fusionada fija: duplicaría la fuente para la vista del pasajero.
-- **Resultado (M2, mismo ensayo):** 151 → **28** llamadas en la vista del investigador. p95 de 17,4–17,6 ms antes y después. Paridad visual con un 0,009 % de píxeles distintos. Detalle en `docs/phases/PERF_M7_RESEARCHER_VIEW.md`.
-- **Consecuencias:**
-  - Los triángulos dibujados suben de 7 716 a 8 036, porque los lotes no se recortan por partes.
-  - Los rótulos del atlas van a media resolución.
-  - Cualquier elemento dinámico que se añada a `<Terminal>` debe marcarse `userData.noBatch`.
+## D-026 · 2026-12-03 · **accepted** (Work, 2026-12-11, closure of block 10) · Static batching of the terminal in the researcher view (M-7)
+- **Context:** the researcher view drew 151 calls against M-7's budget of 60 (D-023). Each piece of the terminal was its own mesh, and each sign its own texture.
+- **Decision:** the researcher view wraps `<Terminal>` in `<StaticBatch>`. After mounting, it merges the static meshes:
+  - Those without a texture, one per group of material parameters, with the color in the vertices.
+  - The signs, into a texture atlas.
+  - Batched transparent meshes do not write depth.
+  - The original meshes remain mounted and hidden: `<Terminal>` remains the single source of geometry.
+- **Scope:** only the researcher view. The passenger view does not change and keeps field-of-view culling. `?batch=off` draws without batches, only for the parity test.
+- **Discarded alternatives:**
+  - Instanced meshes per piece type: they do not solve the signs, which carry different textures.
+  - Rewriting `<Terminal>` as fixed merged geometry: it would duplicate the source for the passenger view.
+- **Result (M2, same rehearsal):** 151 → **28** calls in the researcher view. p95 of 17.4–17.6 ms before and after. Visual parity with 0.009% of pixels different. Details in `docs/phases/PERF_M7_RESEARCHER_VIEW.md`.
+- **Consequences:**
+  - Drawn triangles rise from 7,716 to 8,036, because batches are not culled piecewise.
+  - Atlas signs are at half resolution.
+  - Any dynamic element added to `<Terminal>` must be marked `userData.noBatch`.
 
-## D-027 · 2026-12-03 · **aceptada** (Work, 2026-12-11, cierre del bloque 10) · Identificador de versión para el ensayo de la defensa
-- **Contexto:** la versión etiquetada para el ensayo (`defense-rehearsal-2026-12-03`, en `9a9b1ec`) exporta las sesiones con `meta.appVersion = "0.2.2-b2"`, un identificador que no distingue esa compilación de las anteriores.
-- **Decisión:** la siguiente compilación lleva `APP_VERSION = "0.2.3-rehearsal.1"` (propuesta de Fabricio). La introduce el commit **`39ad323`**. El esquema de exportación sigue siendo `airport-hri-lab/session@0.1`: solo cambia el valor de `meta.appVersion`.
-- **La etiqueta no se mueve.** `defense-rehearsal-2026-12-03` sigue en `9a9b1ec`, cuyo código es el medido en el ensayo (M-7 y M-9). Si se ensaya con la nueva versión, el código de la escena y la simulación es el mismo; cambia el identificador exportado y el panel del investigador lo muestra.
-- **Comprobación:** la prueba E2E del recorrido completo exige que la versión mostrada en el panel del investigador sea la escrita en `meta.appVersion` del JSON descargado y que coincida con `0.2.3-rehearsal.1`; una prueba unitaria fija el valor y el esquema.
-- **Consecuencia:** las sesiones exportadas a partir de `39ad323` se distinguen por `meta.appVersion`; las de la etiqueta siguen diciendo `0.2.2-b2`.
-- **Comprobado en el ensayo del 2026-12-03 con ambas ventanas visibles** (`docs/phases/REHEARSAL_2026-12-03_DWELL_VERSION.md`): los ocho JSON exportados durante el ensayo llevan `0.2.3-rehearsal.1` y el esquema `session@0.1`, y el panel del investigador mostró la espera de 3 s en los ocho intentos, entre 3 y 107 ms después de la entrada en la zona.
-- **Registro de tiempos (mismo PR):** la ventana del investigador guarda cuándo recibe cada snapshot y cada evento de zona, y cuándo cambia el aviso en el DOM (`src/apps/shared/researcherTiming.ts`, `window.__hriResearcherTiming()`); cada snapshot lleva `sentAt`. Es de solo lectura y no cambia la simulación ni la exportación.
+## D-027 · 2026-12-03 · **accepted** (Work, 2026-12-11, closure of block 10) · Version identifier for the defense rehearsal
+- **Context:** the version tagged for the rehearsal (`defense-rehearsal-2026-12-03`, at `9a9b1ec`) exports sessions with `meta.appVersion = "0.2.2-b2"`, an identifier that does not distinguish that build from the previous ones.
+- **Decision:** the next build carries `APP_VERSION = "0.2.3-rehearsal.1"` (proposed by Fabricio). It is introduced by commit **`39ad323`**. The export schema remains `airport-hri-lab/session@0.1`: only the value of `meta.appVersion` changes.
+- **The tag does not move.** `defense-rehearsal-2026-12-03` stays at `9a9b1ec`, whose code is the one measured in the rehearsal (M-7 and M-9). If the rehearsal is run with the new version, the scene and simulation code is the same; the exported identifier changes and the researcher panel displays it.
+- **Check:** the full-walkthrough E2E test requires that the version shown in the researcher panel be the one written in `meta.appVersion` of the downloaded JSON and that it match `0.2.3-rehearsal.1`; a unit test pins the value and the schema.
+- **Consequence:** sessions exported from `39ad323` onward are distinguished by `meta.appVersion`; those from the tag still say `0.2.2-b2`.
+- **Verified in the 2026-12-03 rehearsal with both windows visible** (`docs/phases/REHEARSAL_2026-12-03_DWELL_VERSION.md`): the eight JSON files exported during the rehearsal carry `0.2.3-rehearsal.1` and the `session@0.1` schema, and the researcher panel showed the 3 s wait in all eight attempts, between 3 and 107 ms after entry into the zone.
+- **Timing log (same PR):** the researcher window records when it receives each snapshot and each zone event, and when the notice changes in the DOM (`src/apps/shared/researcherTiming.ts`, `window.__hriResearcherTiming()`); each snapshot carries `sentAt`. It is read-only and changes neither the simulation nor the export.
 
-## D-028 · 2026-12-03 · **aceptada** (Work, 2026-12-11, cierre del bloque 10; numeración didáctica y cotas estimadas, D-018) · Facturación realista en T4-P2: una configuración, dos vuelos, bloque frente a mostrador
-- **Contexto:** encargo de una primera versión jugable de facturación: tarjeta de vuelo simulada, panel de facturación, cartel elevado de la isla, números por puesto y Compañero guiando a la cola correcta. El escenario A/B de la defensa debe seguir reproducible.
-- **Numeración (decisión didáctica).** Aena publica la asignación de mostradores **por compañía** (T-17), por ejemplo Iberia 780-799, 810-829, 840-859 y 870-899; sus etiquetas de localización agrupan decenas. **No publica** qué números están en cada isla física (`docs/research/T4_CHECKIN_NUMBERING.md`). Los saltos entre decenas y la correspondencia rango–isla del sector son por tanto **decisiones didácticas** allí donde falta evidencia: 20 puestos por cara a 1,8 m (estimación), dos caras por isla, R2 = 720–769, R3 = 780–829, R4 = 840–889, R5 = 900–949 (etiquetas propias del plano v2; el sector no se atribuye a ninguna lámina pendiente), con saltos de decena entre caras leídos de las etiquetas de Aena. Los números crecen hacia el norte (lejos de AC-2).
-- **Una sola configuración** (`src/data/checkin/t4-p2.checkin.json`, validada por `src/sim/world/checkin.ts`) alimenta la tarjeta de embarque, el panel (3D y HTML), los carteles elevados de isla y de bloque, las tiras de números de los puestos, las pantallas de Compañero y su destino de navegación. Añadir vuelos, compañías o destinos es un cambio de configuración. Los vuelos y las compañías son **ficticios** (ZM «Aerovías Meridiano», ZK «Línea Cantábrica»).
-- **Bloque frente a mostrador.** Un destino puede ser un vuelo (→ el robot guía a la **entrada de la cola** de su bloque: la zona de espera del plano WZ-CK-A / WZ-CK-B), un puesto individual (→ zona de espera derivada 2 m delante del puesto, parada del robot a 4 m) o, en el escenario A/B, un mostrador del plano. `CK-A` y `CK-B` siguen siendo los identificadores internos de los bloques (796–799 en la cara oeste de R3; 840–843 en la cara oeste de R4). El intento se completa con la regla del escenario (3 s en la zona, D-019).
-- **Escenarios:** `?scenario=facturacion` abre la facturación (tareas T-ZM2041, T-ZK1187 y T-D785); sin parámetro se abre el escenario A/B de la defensa, que no cambia. Los campos `counterId` / `targetCounterId` del esquema `session@0.1` guardan ahora el identificador genérico del destino (vuelo, `DESK-n` o mostrador); el esquema no cambia.
-- **Lo que se ve:** tira de números sobre todos los puestos del sector (abiertos en el color de su compañía, el resto «Cerrado»), cartel elevado de bloque sobre el pasillo (letra, rango, compañía, isla), carteles de isla con su rango, panel de facturación colgado en la boca de AC-2 y legible desde START-1, barreras de cola en la entrada de cada bloque. Posiciones y tamaños son supuestos de simulación.
-- **Nuevo evento:** `participant.board_consulted {open}` cuando el pasajero abre o cierra el panel legible (tecla F). La mecánica de navegación no cambia (plano v2, D-022).
-- **Alternativas descartadas:** editar el SVG para dibujar 160 puestos (rompería la fuente geométrica única por un mobiliario derivable); poner el panel en la tarjeta de embarque (anularía la consulta del panel).
-- **Revisión de Work sobre `d63cb71` (2026-12-03):**
-  - **Aislamiento entre escenarios en ambas vistas.** El mobiliario y la cartelería de facturación (puestos, carteles, panel, barreras, kioscos) solo se muestran cuando el escenario tiene configuración de facturación. El pasajero lo decide por el escenario abierto; el investigador, por el `scenarioId` de la sesión vinculada. El escenario A/B se ve como en la versión etiquetada, con el piloto visual (D-029).
-  - **Barreras y kioscos en el mapa de navegación.** La configuración genera elementos `blocked` (cintas de cola de 0,1 m y kioscos de 0,55 × 0,55 m) que entran en las rejillas del robot y del pasajero. Las cintas van de 0,8 a 2,4 m delante de la cara para no cruzar las rutas aprobadas (D-022): las rutas del robot a A y a B no cambian de longitud.
-  - **Minimapa:** dibuja la zona real de cada destino de la sesión (cola del bloque o zona del puesto) con la zona de la tarea resaltada y la última pedida marcada, además de los obstáculos del mobiliario.
-  - **Dos vuelos en una misma cola:** ZM 2043 (París) comparte el bloque CK-A con ZM 2041. Cuando varios destinos comparten una zona, la zona en la que está el pasajero se atribuye al objetivo de la tarea (si procede), después al último destino pedido y, si no, al primero; así ambas tareas se cierran correctamente y pedir el vuelo hermano sigue contando como destino equivocado.
+## D-028 · 2026-12-03 · **accepted** (Work, 2026-12-11, closure of block 10; didactic numbering and estimated dimensions, D-018) · Realistic check-in at T4-P2: one configuration, two flights, block versus counter
+- **Context:** request for a first playable version of check-in: simulated flight card, check-in board, overhead island sign, numbers per desk and Compañero guiding to the correct queue. The defense A/B scenario must remain reproducible.
+- **Numbering (didactic decision).** Aena publishes counter allocation **by airline** (T-17), for example Iberia 780-799, 810-829, 840-859 and 870-899; its location labels group tens. It **does not publish** which numbers are on each physical island (`docs/research/T4_CHECKIN_NUMBERING.md`). The jumps between tens and the range–island mapping of the sector are therefore **didactic decisions** where evidence is lacking: 20 desks per face at 1.8 m (estimate), two faces per island, R2 = 720–769, R3 = 780–829, R4 = 840–889, R5 = 900–949 (in-house labels of floor plan v2; the sector is not attributed to any pending sheet), with jumps of ten between faces read from Aena's labels. Numbers increase toward the north (away from AC-2).
+- **A single configuration** (`src/data/checkin/t4-p2.checkin.json`, validated by `src/sim/world/checkin.ts`) feeds the boarding pass, the board (3D and HTML), the overhead island and block signs, the desks' number strips, Compañero's screens and its navigation destination. Adding flights, airlines or destinations is a configuration change. The flights and airlines are **fictitious** (ZM «Aerovías Meridiano», ZK «Línea Cantábrica»).
+- **Block versus counter.** A destination can be a flight (→ the robot guides to the **queue entrance** of its block: the floor plan's wait zone WZ-CK-A / WZ-CK-B), an individual desk (→ derived wait zone 2 m in front of the desk, robot stop at 4 m) or, in the A/B scenario, a floor-plan counter. `CK-A` and `CK-B` remain the internal identifiers of the blocks (796–799 on the west face of R3; 840–843 on the west face of R4). The attempt is completed with the scenario's rule (3 s in the zone, D-019).
+- **Scenarios:** `?scenario=facturacion` opens check-in (tasks T-ZM2041, T-ZK1187 and T-D785); without the parameter, the defense A/B scenario opens, which does not change. The `counterId` / `targetCounterId` fields of the `session@0.1` schema now store the generic destination identifier (flight, `DESK-n` or counter); the schema does not change.
+- **What is visible:** a number strip over all desks of the sector (open ones in their airline's color, the rest «Cerrado» ("Closed")), an overhead block sign over the aisle (letter, range, airline, island), island signs with their range, a check-in board hanging at the mouth of AC-2 and readable from START-1, queue barriers at the entrance of each block. Positions and sizes are simulation assumptions.
+- **New event:** `participant.board_consulted {open}` when the passenger opens or closes the readable board (F key). The navigation mechanics do not change (floor plan v2, D-022).
+- **Discarded alternatives:** editing the SVG to draw 160 desks (it would break the single geometric source for the sake of derivable furniture); putting the board on the boarding pass (it would cancel out consulting the board).
+- **Work's review of `d63cb71` (2026-12-03):**
+  - **Isolation between scenarios in both views.** Check-in furniture and signage (desks, signs, board, barriers, kiosks) are shown only when the scenario has a check-in configuration. The passenger view decides this by the open scenario; the researcher view, by the `scenarioId` of the bound session. The A/B scenario looks as in the tagged version, with the visual pilot (D-029).
+  - **Barriers and kiosks in the navigation map.** The configuration generates `blocked` elements (0.1 m queue belts and 0.55 × 0.55 m kiosks) that enter the robot's and the passenger's grids. The belts run from 0.8 to 2.4 m in front of the face so as not to cross the approved routes (D-022): the robot's routes to A and to B do not change length.
+  - **Minimap:** draws the actual zone of each destination of the session (block queue or desk zone) with the task's zone highlighted and the last requested one marked, as well as the furniture obstacles.
+  - **Two flights in the same queue:** ZM 2043 (Paris) shares block CK-A with ZM 2041. When several destinations share a zone, the zone the passenger is in is attributed to the task's target (if applicable), then to the last requested destination and, otherwise, to the first; this way both tasks close correctly and requesting the sibling flight still counts as a wrong destination.
 
-## D-029 · 2026-12-03 · **aceptada** (Work, 2026-12-11, cierre del bloque 10; acabado procedural y estimado, no una reconstrucción medida) · Piloto visual T4: cubierta, árboles, luz, suelo y mobiliario
-- **Contexto:** el sector debe reconocerse como la T4 desde los ojos del pasajero. Referencias: textos de RSHP, Lamela, MOSO, Dezeen y Aena (T-19, T-21) y fotografías públicas listadas (T-22), no inspeccionadas en pantalla en esta fase.
-- **Cambios (procedurales, sobre el motor 3D actual):** lucernarios circulares en las crestas de cada onda y costillas de acero siguiendo la onda; «árboles» con tronco y cuatro ramas inclinadas (dos a lo largo del vestíbulo, dos a través) sobre base de hormigón; lamas de bambú de 100 mm con juntas; luz cálida rebotada de la cubierta y luz fría desde la fachada acristalada; suelo de losas de 1,5 m con tono variable; kioscos de autoservicio junto al pasillo de entrada. Todas las cotas son estimaciones (D-018).
-- **Vista piloto:** `docs/screenshots/pilot-ac2-antes.png` (commit `322beee`) y `pilot-ac2-despues.png`, tomadas con la **misma cámara** por `tools/pilot/capture-ac2.ts` (START-1, mirando al norte, ojos a 1,6 m). Como la escena es procedural, el acabado se aplica a todo el sector; la revisión de la pareja de imágenes decide si se mantiene, se ajusta o se retira.
-- **Rendimiento:** la vista del pasajero pasa a usar la agrupación estática (D-026) con las tiras de números y el panel fuera del atlas (resolución completa). Resultado en el ensayo de dos minutos: `docs/phases/PHASE_1_BLOCK5_REPORT.md`.
-- **Fuera de alcance:** AutoCAD o Blender, reservados a una necesidad geométrica o visual concreta.
+## D-029 · 2026-12-03 · **accepted** (Work, 2026-12-11, closure of block 10; procedural and estimated finish, not a measured reconstruction) · T4 visual pilot: roof, trees, light, floor and furniture
+- **Context:** the sector must be recognizable as T4 through the passenger's eyes. References: texts by RSHP, Lamela, MOSO, Dezeen and Aena (T-19, T-21) and listed public photographs (T-22), not inspected on screen in this phase.
+- **Changes (procedural, on the current 3D engine):** circular skylights on the crests of each wave and steel ribs following the wave; "trees" with a trunk and four inclined branches (two along the hall, two across) on a concrete base; 100 mm bamboo slats with joints; warm light bounced off the roof and cool light from the glazed facade; a floor of 1.5 m tiles with variable tone; self-service kiosks next to the entrance aisle. All dimensions are estimates (D-018).
+- **Pilot view:** `docs/screenshots/pilot-ac2-antes.png` (commit `322beee`) and `pilot-ac2-despues.png`, taken with the **same camera** by `tools/pilot/capture-ac2.ts` (START-1, facing north, eyes at 1.6 m). Since the scene is procedural, the finish applies to the whole sector; the review of the image pair decides whether it is kept, adjusted or removed.
+- **Performance:** the passenger view now uses static batching (D-026), with the number strips and the board outside the atlas (full resolution). Result in the two-minute rehearsal: `docs/phases/PHASE_1_BLOCK5_REPORT.md`.
+- **Out of scope:** AutoCAD or Blender, reserved for a specific geometric or visual need.
 
-## D-030 · 2026-12-08 · **aceptada** (Work, 2026-12-08; PR #15 fusionada en `46b0fee`) · Identidad de compilación y de configuración en las exportaciones; CSV y diccionario de datos
-- **Contexto:** `meta.appVersion` era la única identidad de una sesión y builds distintos exportaban la misma etiqueta: `8a91a40` y `9a9b1ec` dan `0.2.2-b2`; `322beee` y `e74552e` dan `0.2.3-rehearsal.1`. R5 pide exportación abierta con diccionario; R7, reproducibilidad.
-- **Identidad de compilación (`meta.build`):** commit completo, fecha UTC de la compilación y estado del árbol (`treeClean`, `dirtyPaths`), inyectados por `vite.config.ts` al construir. Fuera de una compilación de Vite, por ejemplo en las pruebas unitarias, valen `unknown`/`null`. El panel del investigador muestra los mismos valores que la exportación.
-- **Identidad de configuración (`meta.config`):** SHA-256 del JSON canónico (claves ordenadas) del escenario, de la configuración de facturación y de los parámetros, más el hash del plano ya existente y un `effectiveHash` de los cuatro. El identificador de sesión y el participante no entran: dos sesiones con la misma configuración dan los mismos hashes.
-- **Esquema `airport-hri-lab/session@0.2`:** añade `meta.build`, `meta.config` y el intento de cada pose (`poses[].attempt`); los demás campos no cambian. En archivos `session@0.1` esos datos figuran como **desconocidos** (`unknown`), nunca supuestos. Compatibilidad en `docs/DATA_DICTIONARY.md` §3.
-- **CSV:** tres tablas por sesión (eventos, poses e intentos), con los identificadores de sesión, compilación y configuración en cada fila, unidades en los nombres de columna y columna `origin` (`participant`, `robot`, `moderator`, `system`, `sim`, `derived`). Se descargan desde la vista del investigador o con `tools/export/session-to-csv.ts`, que también convierte archivos 0.1.
-- **Diccionario de datos:** `docs/DATA_DICTIONARY.md`. La prueba `tests/unit/dataDictionary.test.ts` falla si se exporta un campo, una columna o un tipo de evento no documentado. Recorre una sesión que emite los 23 tipos de evento del simulador.
-- **Defecto corregido al calcular la configuración efectiva — cambio de comportamiento respecto a `e74552e`:** la aplicación pasaba la configuración de facturación también a la misión A/B. El aislamiento aprobado en `6361cc9` cubría el dibujo, pero las cintas de cola y los kioscos, invisibles en A/B, bloqueaban sus rejillas de navegación. Ahora la configuración solo interviene si el escenario la declara (`checkinId`): la misión A/B no la usa ni en la navegación ni en su identidad (`checkinId: null`). **En la misión A/B el pasajero puede volver a pasar por donde estaban esas cintas y kioscos invisibles.** Las rutas del robot no cambian.
-- **Intento de cada pose (revisión de Work sobre `bd24dcd`):** cada pose registra el intento vigente al capturarla (`poses[].attempt`) y el CSV lo usa tal cual. La derivación anterior por eventos asignaba al intento nuevo la pose capturada en el instante de un reinicio. Para archivos sin ese dato, la reconstrucción por reinicios y los casos `unknown` están en `docs/DATA_DICTIONARY.md` §3.1.
-- **Arranque sin acceso externo (F1-13):** prueba E2E que bloquea cualquier host que no sea el servidor local y recorre misión y exportaciones en los dos escenarios; exige que no se intente ninguna petición externa.
+## D-030 · 2026-12-08 · **accepted** (Work, 2026-12-08; PR #15 merged at `46b0fee`) · Build and configuration identity in exports; CSV and data dictionary
+- **Context:** `meta.appVersion` was the only identity of a session, and different builds exported the same label: `8a91a40` and `9a9b1ec` give `0.2.2-b2`; `322beee` and `e74552e` give `0.2.3-rehearsal.1`. R5 calls for open export with a dictionary; R7, for reproducibility.
+- **Build identity (`meta.build`):** full commit, UTC build date and tree state (`treeClean`, `dirtyPaths`), injected by `vite.config.ts` at build time. Outside a Vite build, for example in unit tests, they are `unknown`/`null`. The researcher panel shows the same values as the export.
+- **Configuration identity (`meta.config`):** SHA-256 of the canonical JSON (sorted keys) of the scenario, of the check-in configuration and of the parameters, plus the already existing floor plan hash and an `effectiveHash` of the four. The session identifier and the participant are not included: two sessions with the same configuration give the same hashes.
+- **Schema `airport-hri-lab/session@0.2`:** adds `meta.build`, `meta.config` and the attempt of each pose (`poses[].attempt`); the other fields do not change. In `session@0.1` files those data appear as **unknown** (`unknown`), never assumed. Compatibility in `docs/DATA_DICTIONARY.md` §3.
+- **CSV:** three tables per session (events, poses and attempts), with the session, build and configuration identifiers in each row, units in the column names and an `origin` column (`participant`, `robot`, `moderator`, `system`, `sim`, `derived`). They are downloaded from the researcher view or with `tools/export/session-to-csv.ts`, which also converts 0.1 files.
+- **Data dictionary:** `docs/DATA_DICTIONARY.md`. The test `tests/unit/dataDictionary.test.ts` fails if an undocumented field, column or event type is exported. It runs through a session that emits the simulator's 23 event types.
+- **Defect fixed when computing the effective configuration — behavior change with respect to `e74552e`:** the application also passed the check-in configuration to the A/B mission. The isolation approved in `6361cc9` covered the rendering, but the queue belts and kiosks, invisible in A/B, blocked its navigation grids. Now the configuration only takes part if the scenario declares it (`checkinId`): the A/B mission uses it neither in navigation nor in its identity (`checkinId: null`). **In the A/B mission the passenger can once again walk through where those invisible belts and kiosks were.** The robot's routes do not change.
+- **Attempt of each pose (Work's review of `bd24dcd`):** each pose records the attempt current when it was captured (`poses[].attempt`) and the CSV uses it as is. The previous event-based derivation assigned the pose captured at the instant of a restart to the new attempt. For files without that data, the reconstruction from restarts and the `unknown` cases are in `docs/DATA_DICTIONARY.md` §3.1.
+- **Startup without external access (F1-13):** an E2E test that blocks any host other than the local server and runs through the mission and exports in both scenarios; it requires that no external request be attempted.
 
-## D-031 · 2026-12-08 · **aceptada** (Work, 2026-12-08; PR #16 fusionada en `f8b3ee5`, cabeza `ed2e313`) · Seguimiento adaptativo y colisiones como condiciones opcionales
-- **Contexto:** decisiones de Work del 2026-12-08 (`docs/phases/PLAN_CIERRE.md` §7). El guiado fijo es el comportamiento histórico y sigue siendo el valor por defecto.
-- **Dos ajustes independientes** en `params` (y por tanto en `config.paramsHash`, en `meta.conditions` y en todas las exportaciones). En la vista del pasajero se eligen con `?following=adaptive` y `?collisions=on`:
-  - `following.mode`: `fixed` (por defecto) o `adaptive`.
-  - `collisions.mode`: `off` (por defecto) u `on`.
-- **Seguimiento adaptativo:**
-  - Si la separación entre los centros del robot y del pasajero en el plano es mayor de **6 m** durante **2 s continuos**, el robot se detiene en el sitio y muestra «Te espero aquí». Estado `waiting_passenger`, evento `robot.follow_lost`.
-  - Con **3 m o menos** durante **1 s continuo** se habilita «Reanudar» (`robot.follow_recovered`). **No hay reanudación automática.** Al pulsar «Reanudar» el robot sigue guiando (`robot.follow_resumed`).
-  - **La recuperación es revocable (revisión de 4b041ce):** si, ya habilitado «Reanudar», el pasajero vuelve a superar los 3 m antes de pulsarlo, «Reanudar» se retira (`robot.follow_recovery_revoked`), el contador vuelve a 0 y hace falta otro segundo continuo a 3 m o menos. El robot sigue esperando en el sitio.
-  - El robot no vuelve a buscar al pasajero.
-  - Una pausa manual (`paused`) no inicia la espera ni se elimina al recuperar la distancia.
-- **Colisiones:**
-  - Huellas declaradas: robot 0,275 m (`robotNav.footprintRadius`) y pasajero 0,25 m (`passengerNav.footprintRadius`). El pasajero no puede entrar en la huella del robot, pero siempre puede alejarse; nunca es empujado ni teletransportado.
-  - **Comprobación del movimiento real (revisión de 4b041ce):** antes de aplicar cada desplazamiento, el robot comprueba el punto al que llegaría. Si ese punto queda más cerca del pasajero que la suma de huellas más 0,3 m y además lo acerca, el desplazamiento no se aplica: el robot se detiene (`blocked`, evento `robot.blocked` con `reason: passenger_in_path`). Moverse para alejarse siempre está permitido.
-  - Sustituye a la zona delantera de ±70° de la propuesta inicial. Esa zona dejaba avanzar al robot durante un giro hacia un pasajero que estaba a un lado: Work reprodujo 0,476 m de separación con 0,525 m de suma de huellas. Desaparece el parámetro `frontHalfAngle`.
-  - Sigue por sí solo cuando el siguiente desplazamiento ya no se rechaza; mientras está bloqueado se exige 0,2 m adicionales (`releaseMargin`) para no alternar en el límite (`robot.unblocked`, `reason: passenger_clear`).
-  - Una pausa manual sustituye al bloqueo (`robot.unblocked`, `reason: manual_pause`).
-- **Supuestos configurables del simulador**, no especificaciones de sensores reales. La distancia es entre centros en el plano. Los temporizadores usan el reloj de simulación en pasos fijos de 50 ms: se evalúan una vez por paso, después de mover al pasajero y antes de mover al robot, y un paso que no cumple la condición los pone a 0.
-- **Tres paradas distintas:** pausa manual (`paused`), espera por distancia (`waiting_passenger`) y bloqueo por proximidad (`blocked`), cada una con su estado, sus eventos y su aspecto en el robot.
-- **Datos:**
-  - La espera y el bloqueo no añaden errores, no cierran el intento y **no descuentan** tiempo de la tarea. El resumen por intento informa aparte de esperas, bloqueos y su duración (`follow_waits`, `follow_wait_ms`, `blocks`, `blocked_ms`).
-  - La regla de éxito no cambia: destino correcto pedido y 3 s en su zona (D-019).
-  - **Instante de corte (revisión de 4b041ce):** cada exportación registra `exportedAt` (`t_elapsed`, `t_real`, `t_wall`). Una espera o un bloqueo que sigue abierto en el intento abierto se mide hasta `exportedAt.t_elapsed`. La exportación no cierra el intento ni añade eventos, así que una exportación posterior vuelve a medir desde el inicio del intervalo hasta su propio corte y no suma tiempo dos veces. Los intervalos de un intento cerrado terminan en el cierre y no cambian entre exportaciones.
-  - Los archivos anteriores no registran las condiciones: figuran como `unknown`. Tampoco tienen `exportedAt`: sus intervalos abiertos se informan como `null` en JSON y `unknown` en CSV, nunca como 0 (`docs/DATA_DICTIONARY.md` §4.1).
-- **Consecuencia:** como `params` incluye ahora los dos ajustes, el `paramsHash` de una sesión con guiado fijo y sin colisiones es distinto del de las sesiones del bloque 6, aunque el comportamiento sea el mismo.
+*F.2 closure (2026-12-13):* the figure of 23 event types is kept as written. It could not be reproduced: at the commit of its acceptance (46b0fee) the push calls of src/ use 25 distinct types (counted with the rule of the architecture verifier) and the data dictionary names 24. The final version has 45 (architecture-verification.json).
 
-## D-032 · 2026-12-08 · **aceptada** (Work, 2026-12-09; PR #17 fusionada en `656b20d`, cabeza `14855a7`) · Recorrido por teclado, revisión de accesibilidad acotada, catálogo de estados y modo de inspección
-- **Contexto:** autorización de Work del 2026-12-08 para el bloque 8 (`PLAN_CIERRE.md` §5.3; F2-2, F2-3, F2-8; C01, C02, C03; R10). La versión académica sigue siendo `8a91a40`; los resultados de este bloque se identifican por el commit del build y se guardan aparte.
-- **Panel del pasajero desde un modelo puro** (`src/apps/shared/kioskModel.ts`): título, textos y botones de cada pantalla. Lo usan el componente y el catálogo, así que el catálogo enumera lo que ve el participante. Los textos no cambian.
-- **Foco tras un cambio de pantalla:** si el foco se perdió con los botones anteriores, o ya estaba en el panel, pasa al **panel** (`tabindex="-1"`, sin anillo) y el siguiente Tab llega a su primer botón. No se enfoca un botón porque resaltaría una opción: en T-A, «Mostrador A» es la respuesta correcta y la primera de la lista. Nunca se quita el foco a otro control. Con ratón no hay cambio visible.
-- **Orden de lectura:** los elementos superpuestos van en un contenedor en el orden tarea → controles → panel de facturación → panel del robot. Coincide con el orden visual en pantallas anchas (de izquierda a derecha) y en estrechas (una columna).
-- **Indicador de foco de dos colores** (técnica C40): halo amarillo `#f2c14e` junto al control y anillo `#0b1626` alrededor; contraste entre ambos 10,8:1.
-- **Correcciones de contraste** detectadas por axe-core o por cálculo: cabecera de la tarjeta de embarque (4,03:1 → 4,95:1), eventos `system` en la vista del investigador (3,46:1 → 5,35:1), aviso de velocidad de prueba (3,43:1 → 5,55:1).
-- **Pantallas estrechas (320 px):** la tarjeta de la tarea queda por encima del panel del robot (antes lo tapaba y ocultaba «Empezar»), y los paneles se apilan en una columna que se desplaza.
-- **Título del panel como región `aria-live="polite"`:** anuncia el cambio de pantalla. No se ha verificado con un lector de pantalla.
-- **Catálogo de estados** (`src/apps/inspect/stateCatalogue.ts`, 23 fichas ST-01…ST-23; el prefijo S- ya identifica fuentes): cada ficha se construye con la misión real y declara el estado del robot, la pantalla del panel y el intento. `docs/STATE_CATALOGUE.md` se genera desde el código (`npm run catalogue`) y una prueba falla si no coincide o si falta algún estado del robot o pantalla.
-- **Modo de inspección** (`?view=inspect`, `?view=inspect&state=ST-xx`): acceso directo a cada ficha con la escena 3D y el robot B, vista «sin color» (escala de grises) y vista de observación. **No es una sesión:** no avanza la simulación, no toma el bloqueo de ventana, no abre el canal con el investigador y los botones del panel no actúan.
-- **Herramienta de prueba:** `@axe-core/playwright` 4.14.1 como dependencia de desarrollo (licencia MPL-2.0; no entra en el build). Solo cubre una parte automatizable de WCAG y no acredita conformidad.
-- **Sin cambios** en la simulación, los datos exportados, el esquema `session@0.2` ni la misión académica.
-- **Ensayo:** el guion de `tools/bench/defense-rehearsal.ts` guarda ahora el cierre exacto de cada intento desde `system.attempt_closed` (petición de Work tras `ed2e313`).
-- **Alternativas descartadas:**
-  - Enfocar el primer botón de cada pantalla: más rápido con teclado, pero resalta una opción.
-  - Un modo de inspección con botones activos: el estado dejaría de ser el catalogado.
-- **Revisión de Work sobre `9266fc0`** (2026-12-09):
-  - **Tarjeta de la tarea como diálogo modal:** `aria-modal`, el foco se queda dentro con Tab y Mayús+Tab, y el resto lleva `inert`. Mientras está abierta no actúan los atajos ni el movimiento. Es un cambio de comportamiento: en `8a91a40` y hasta `0.2.3-rehearsal.1` el pasajero podía caminar detrás de la tarjeta, así que el intento podía empezar desde una posición distinta del punto de salida; desde `0.3.0-b8` siempre empieza en el punto de salida.
-  - **Rejilla del investigador:** columnas y filas con `minmax(0, …)`. El lienzo 3D conservaba su ancho anterior al estrechar la ventana o ampliar al 400 %.
-  - **Atajos de una tecla (WCAG 2.1.4):** se pueden desactivar con una casilla o con `?shortcuts=off`; por defecto siguen activados. Mayús + ←/→ es el paso lateral alternativo a Q/E. Registro: `meta.input.singleKeyShortcuts` (valor inicial), evento `participant.shortcuts_changed` y columna CSV `single_key_shortcuts`. Es un ajuste de interfaz: no entra en los hashes. Campo aditivo: el esquema sigue siendo `session@0.2`.
-  - **Pantallas del robot B:** fondo de los botones `#c23f25` (aprobado por Work). Pantallas y etiqueta impresa **sin mapeo tonal**: con el mapeo, el contraste renderizado era 3,75:1; sin él es 5,17:1. Su aspecto pasa a ser el de los colores de diseño.
-  - **Región de estado del panel:** el título y el mensaje visibles (`role="status"`, `aria-atomic`). Anuncia el cambio de disponibilidad de «Reanudar» y no repite el mensaje. La distancia restante queda fuera.
-  - **Etiqueta de versión** `0.3.0-b8` (aprobada por Work). La identidad sigue en `meta.build` y `meta.config`.
-  - **Modo de inspección:** vista «Pantalla del robot de cerca» para leer y medir la pantalla frontal.
-- **Revisión de Work sobre la PR #17** (2026-12-09):
-  - **Aceptado:** pantallas del robot B sin mapeo tonal.
-  - **Aceptado como regla del protocolo actual** (desde `0.3.0-b8`): sin movimiento ni atajos antes de «Empezar». La referencia académica `8a91a40` no cambia. En `8a91a40` y hasta `0.2.3-rehearsal.1` el pasajero podía caminar detrás de la tarjeta, así que el intento podía empezar desde una posición distinta del punto de salida; desde `0.3.0-b8` siempre empieza en el punto de salida.
-  - **Corrección:** los controles terminan antes del panel del robot y crecen hacia arriba. A 1280 × 720 en facturación, el panel tapaba la casilla de atajos. Prueba de visibilidad completa entre 641 y 1920 px.
-  - **VoiceOver:** pendiente de una comprobación manual de Fabricio antes de la defensa. Se distingue «región de estado actualizada y verificada automáticamente» de «mensaje escuchado con VoiceOver», y no se declara conformidad de accesibilidad.
+## D-031 · 2026-12-08 · **accepted** (Work, 2026-12-08; PR #16 merged at `f8b3ee5`, head `ed2e313`) · Adaptive following and collisions as optional conditions
+- **Context:** Work's decisions of 2026-12-08 (`docs/phases/PLAN_CIERRE.md` §7). Fixed guiding is the historical behavior and remains the default.
+- **Two independent settings** in `params` (and therefore in `config.paramsHash`, in `meta.conditions` and in all exports). In the passenger view they are selected with `?following=adaptive` and `?collisions=on`:
+  - `following.mode`: `fixed` (default) or `adaptive`.
+  - `collisions.mode`: `off` (default) or `on`.
+- **Adaptive following:**
+  - If the separation between the centers of the robot and the passenger in the plane exceeds **6 m** for **2 continuous s**, the robot stops in place and shows «Te espero aquí». State `waiting_passenger`, event `robot.follow_lost`.
+  - With **3 m or less** for **1 continuous s**, «Reanudar» ("Resume") is enabled (`robot.follow_recovered`). **There is no automatic resumption.** When «Reanudar» is pressed, the robot continues guiding (`robot.follow_resumed`).
+  - **Recovery is revocable (review of 4b041ce):** if, with «Reanudar» already enabled, the passenger again exceeds 3 m before pressing it, «Reanudar» is withdrawn (`robot.follow_recovery_revoked`), the counter returns to 0 and another continuous second at 3 m or less is needed. The robot keeps waiting in place.
+  - The robot does not go back to look for the passenger.
+  - A manual pause (`paused`) neither starts the wait nor is cleared when the distance is recovered.
+- **Collisions:**
+  - Declared footprints: robot 0.275 m (`robotNav.footprintRadius`) and passenger 0.25 m (`passengerNav.footprintRadius`). The passenger cannot enter the robot's footprint, but can always move away; the passenger is never pushed or teleported.
+  - **Check of the actual movement (review of 4b041ce):** before applying each displacement, the robot checks the point it would reach. If that point is closer to the passenger than the sum of footprints plus 0.3 m and the move also brings it closer, the displacement is not applied: the robot stops (`blocked`, event `robot.blocked` with `reason: passenger_in_path`). Moving away is always allowed.
+  - This replaces the ±70° frontal zone of the initial proposal. That zone let the robot advance during a turn toward a passenger who was to one side: Work reproduced a 0.476 m separation with a 0.525 m sum of footprints. The `frontHalfAngle` parameter is removed.
+  - The robot continues on its own when the next displacement is no longer rejected; while it is blocked, an additional 0.2 m (`releaseMargin`) is required to avoid toggling at the limit (`robot.unblocked`, `reason: passenger_clear`).
+  - A manual pause replaces the block (`robot.unblocked`, `reason: manual_pause`).
+- **Configurable simulator assumptions**, not specifications of real sensors. The distance is between centers in the plane. The timers use the simulation clock in fixed 50 ms steps: they are evaluated once per step, after moving the passenger and before moving the robot, and a step that does not meet the condition resets them to 0.
+- **Three distinct stops:** manual pause (`paused`), distance wait (`waiting_passenger`) and proximity block (`blocked`), each with its own state, events and appearance on the robot.
+- **Data:**
+  - The wait and the block do not add errors, do not close the attempt and **do not subtract** time from the task. The per-attempt summary reports waits, blocks and their duration separately (`follow_waits`, `follow_wait_ms`, `blocks`, `blocked_ms`).
+  - The success rule does not change: correct destination requested and 3 s in its zone (D-019).
+  - **Cut-off instant (review of 4b041ce):** each export records `exportedAt` (`t_elapsed`, `t_real`, `t_wall`). A wait or block still open in the open attempt is measured up to `exportedAt.t_elapsed`. Exporting neither closes the attempt nor adds events, so a later export measures again from the start of the interval to its own cut-off and does not count time twice. The intervals of a closed attempt end at closure and do not change between exports.
+  - Earlier files do not record the conditions: they appear as `unknown`. Nor do they have `exportedAt`: their open intervals are reported as `null` in JSON and `unknown` in CSV, never as 0 (`docs/DATA_DICTIONARY.md` §4.1).
+- **Consequence:** since `params` now includes the two settings, the `paramsHash` of a session with fixed guiding and without collisions differs from that of block 6 sessions, even though the behavior is the same.
 
-## D-033 · 2026-12-10 · **aceptada** (Work, 2026-12-10; PR #19 fusionada en `8feea4f`, cabeza `cdbe5e5`) · Modo C09 «Mago de Oz»: operador en otra ventana, guion cerrado e interacción mixta
-- **Contexto:** autorización de Work del 2026-12-10 para el bloque 9 (C09; F3-1…F3-3; R6, R12; D-007). La versión académica `8a91a40` y la misión por defecto no cambian.
-- **Alcance:** el modo C09 es opcional (`?mode=wizard`) y solo existe para la misión A/B, tarea T-A, guiado fijo y colisiones desactivadas. Cualquier otra combinación se rechaza **antes** de crear la sesión: aviso en la vista del pasajero y error en la simulación.
-- **Canal fijado por Work: interacción mixta.**
-  - La petición es **oral** y la escucha el operador en la sala.
-  - La respuesta es **escrita** en la pantalla del robot.
-  - Sin reconocimiento de voz, LLM ni servicios externos. La comprensión de la voz es **simulada** por el operador (R12).
-  - Registrado como `meta.conditions.channel = oral_request_written_response`.
-- **Guion cerrado** (`src/data/wizard/c09.script.json`, `c09-v2` desde la revisión de la PR #19; `c09-v1` en `58df637`, validado con zod). Consigna, tarjeta, ramas y respuestas tal como las fija Work:
-  - **Petición clara de A:** se tramita A sin aclaración.
-  - **Petición clara de B:** se tramita B sin corregirla hacia A, y se registra la discrepancia con la tarea (`system.request_target_discrepancy`).
-  - **Petición ambigua:** «¿A qué mostrador quieres ir?»; si sigue ambigua, «Dime la letra de tu mostrador»; si no concreta, la **salida en pantalla** «Puedes elegir tu mostrador en la pantalla», con la lista de mostradores. La salida en pantalla **no cuenta como aclaración** (revisión de la PR #19).
-  - **Petición ajena a la tarea** (no pide un mostrador): «Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?», registrada aparte. No es un error del participante (Work, revisión de la PR #19).
-  - **Destino fuera del catálogo:** «En esta prueba puedo acompañarte al mostrador A o al B. ¿A cuál quieres ir?»; después siguen las ramas.
-- **Ciclo de aclaración** (Work, revisión de la PR #19): la n-ésima petición ambigua del ciclo recibe el n-ésimo peldaño de la rama ambigua: dos aclaraciones y después la salida en pantalla, que se mantiene. El contador se conserva aunque se intercalen peticiones fuera del catálogo o ajenas a la tarea, y vuelve a 0 al tramitar un destino.
-- **Vista del operador** (`?view=operator`, otra ventana; F3-1):
-  - Marcas **manuales** de inicio y fin de turno, declaradas así en los datos: no son tiempos de habla detectados.
-  - Transcripción y notas en texto libre, que nunca se muestran al participante.
-  - Clasificación en cuatro categorías.
-  - Respuesta solo del guion, con la prescrita destacada. Una respuesta distinta exige confirmar y se registra como error del operador (`operator.error`, `script_deviation`).
-  - Explicación final, con el intento cerrado.
-- **El participante conserva «Guíame»:** tramitar un destino solo muestra la confirmación existente. La bienvenida C09 no ofrece «Pedir ayuda», porque la petición es oral.
-- **Registro (F3-2, F3-3):**
-  - Nuevo actor `operator`.
-  - Tres registros distintos:
-    - la petición transcrita (`operator.request_transcribed`, `origin: manual_transcription`);
-    - la decisión del operador (`operator.request_classified`, `operator.response_selected`);
-    - la respuesta efectivamente presentada (`robot.response_presented`, con la latencia desde el fin del turno en reloj real).
-  - Errores, órdenes rechazadas y notas del operador, separados de los del participante.
-- **Aislamiento:** cada orden del operador nombra sesión, intento y turno, y la valida la simulación del pasajero. Se rechazan y registran:
-  - la orden para otra sesión, incluida la de una pestaña recargada;
-  - el identificador de orden repetido;
-  - la de otro intento o de un turno anterior;
-  - el paso imposible en ese momento.
-- **Identidad de la configuración:**
-  - `params.control = {mode, channel, scriptId}` **solo en sesiones C09**. Las guionizadas conservan `params` y por tanto `paramsHash` y `effectiveHash` de antes.
-  - `meta.config.wizardScriptId` y `wizardScriptHash`; el hash del guion entra en `effectiveHash` solo en C09.
-  - `meta.conditions.control` y `channel`.
-  - `meta.automatedTest` marca las sesiones de pruebas automáticas.
-  - Campos aditivos: el esquema sigue siendo `session@0.2`.
-  - CSV: columnas nuevas (`na` fuera de C09, `unknown` en archivos anteriores) y la tabla `…_turnos.csv`.
-- **Explicación final de C09:** la muestra el operador al terminar el intento. Texto **aprobado por Work** (2026-12-10), que incluye la posibilidad de retirar los datos: «Gracias por participar. En esta prueba, una persona del equipo escuchaba tus peticiones y seleccionaba las respuestas escritas y el destino del robot. El robot no reconocía tu voz automáticamente. Puedes hacer preguntas y, si prefieres que no utilicemos tus datos, comunicárselo ahora a quien modera.»
-- **La etiqueta «voz simulada»** aparece en la vista del operador, la del investigador, los datos y la explicación final. No aparece en la vista del participante durante la tarea, porque R6 pide que no delate al operador.
-- **Alternativas descartadas:**
-  - Que el operador pulse «Guíame»: excluido por Work.
-  - Texto libre hacia el participante: excluido por R6 y por Work.
-  - Reconocimiento de voz: fuera de alcance (R12).
-- **Revisión de Work sobre la PR #19** (`58df637`, 2026-12-10):
-  - **Nota con turno:** una nota se dirige a un turno (0 antes del primero); la orden atrasada para un turno anterior se rechaza con motivo `stale_turn`.
-  - **Discrepancia por turno y por clasificación final:** se registra una vez por turno respondido, al presentar la respuesta, a partir de la última clasificación. Todas las revisiones quedan en los eventos; una corrección antes de responder no cuenta como petición equivocada del participante.
-  - **Decisión y presentación separadas:** `operator.response_selected` es la decisión y su aplicación al estado de la pantalla (mismo instante en el simulador). `robot.response_presented` lo emite la **vista del pasajero** cuando su panel HTML está pintado con la respuesta, después del fotograma que la pinta; una vez por respuesta, con los duplicados rechazados y registrados. Dos latencias: hasta la decisión y hasta la confirmación de pintado. Límites: no se mide la pantalla 3D y no se demuestra que el participante haya leído la respuesta.
-  - **Procedencia del error del participante:** en C09, `participant.error` lleva `provenance` (`participant_choice`, `operator_route` u `operator_route_after_deviation`) y `operatorTurn`. La acción de confirmar se conserva; un error tras una desviación del operador no se interpreta como petición oral equivocada. La misión guionizada no añade estas claves.
-  - **Nombres y recuentos:** la salida en pantalla se cuenta aparte de las aclaraciones; «turnos posteriores a una aclaración» sustituye a «reformulaciones», que queda reservada a una codificación de lo dicho.
-  - **Bienvenida C09:** sin «Pedir ayuda» (aceptado). La etiqueta impresa del robot B dice «Pide ayuda hablando» solo en C09, y la tarjeta inicial no invita a tocar la pantalla antes de hablar.
-  - **Etiqueta de versión** `0.4.0-b9`, aprobada por Work; commit, hashes y compatibilidad de exportación sin cambios.
+## D-032 · 2026-12-08 · **accepted** (Work, 2026-12-09; PR #17 merged at `656b20d`, head `14855a7`) · Keyboard walkthrough, scoped accessibility review, state catalog and inspection mode
+- **Context:** Work's authorization of 2026-12-08 for block 8 (`PLAN_CIERRE.md` §5.3; F2-2, F2-3, F2-8; C01, C02, C03; R10). The academic version remains `8a91a40`; the results of this block are identified by the build commit and stored separately.
+- **Passenger panel from a pure model** (`src/apps/shared/kioskModel.ts`): title, texts and buttons of each screen. Both the component and the catalog use it, so the catalog lists what the participant sees. The texts do not change.
+- **Focus after a screen change:** if focus was lost with the previous buttons, or was already on the panel, it moves to the **panel** (`tabindex="-1"`, no ring) and the next Tab reaches its first button. A button is not focused because that would highlight one option: in T-A, «Mostrador A» ("Counter A") is the correct answer and the first in the list. Focus is never taken away from another control. With a mouse there is no visible change.
+- **Reading order:** the overlaid elements go in a container in the order task → controls → check-in board → robot panel. This matches the visual order on wide screens (left to right) and on narrow ones (one column).
+- **Two-color focus indicator** (technique C40): yellow halo `#f2c14e` next to the control and a `#0b1626` ring around it; contrast between the two 10.8:1.
+- **Contrast fixes** detected by axe-core or by calculation: boarding pass header (4.03:1 → 4.95:1), `system` events in the researcher view (3.46:1 → 5.35:1), test speed notice (3.43:1 → 5.55:1).
+- **Narrow screens (320 px):** the task card stays above the robot panel (previously the panel covered it and hid «Empezar» ("Start")), and the panels stack in a scrolling column.
+- **Panel title as an `aria-live="polite"` region:** it announces the screen change. It has not been verified with a screen reader.
+- **State catalog** (`src/apps/inspect/stateCatalogue.ts`, 23 entries ST-01…ST-23; the S- prefix already identifies sources): each entry is built with the real mission and declares the robot state, the panel screen and the attempt. `docs/STATE_CATALOGUE.md` is generated from the code (`npm run catalogue`) and a test fails if it does not match or if any robot state or screen is missing.
+- **Inspection mode** (`?view=inspect`, `?view=inspect&state=ST-xx`): direct access to each entry with the 3D scene and robot B, a «sin color» ("no color") view (grayscale) and an observation view. **It is not a session:** the simulation does not advance, it does not take the window lock, it does not open the channel to the researcher, and the panel buttons do not act.
+- **Test tool:** `@axe-core/playwright` 4.14.1 as a development dependency (MPL-2.0 license; not included in the build). It only covers an automatable part of WCAG and does not demonstrate conformance.
+- **No changes** to the simulation, the exported data, the `session@0.2` schema or the academic mission.
+- **Rehearsal:** the script `tools/bench/defense-rehearsal.ts` now stores the exact closure of each attempt from `system.attempt_closed` (Work's request after `ed2e313`).
+- **Discarded alternatives:**
+  - Focusing the first button of each screen: faster with a keyboard, but it highlights one option.
+  - An inspection mode with active buttons: the state would no longer be the cataloged one.
+- **Work's review of `9266fc0`** (2026-12-09):
+  - **Task card as a modal dialog:** `aria-modal`, focus stays inside with Tab and Shift+Tab, and the rest carries `inert`. While it is open, neither shortcuts nor movement act. This is a behavior change: in `8a91a40` and up to `0.2.3-rehearsal.1` the passenger could walk behind the card, so the attempt could start from a position other than the starting point; since `0.3.0-b8` it always starts at the starting point.
+  - **Researcher grid:** columns and rows with `minmax(0, …)`. The 3D canvas kept its previous width when the window was narrowed or zoomed to 400%.
+  - **Single-key shortcuts (WCAG 2.1.4):** they can be disabled with a checkbox or with `?shortcuts=off`; by default they remain enabled. Shift + ←/→ is the alternative sidestep to Q/E. Logging: `meta.input.singleKeyShortcuts` (initial value), event `participant.shortcuts_changed` and CSV column `single_key_shortcuts`. It is an interface setting: it is not included in the hashes. Additive field: the schema remains `session@0.2`.
+  - **Robot B screens:** button background `#c23f25` (approved by Work). Screens and printed label **without tone mapping**: with tone mapping, the rendered contrast was 3.75:1; without it, it is 5.17:1. Their appearance now matches the design colors.
+  - **Panel status region:** the visible title and message (`role="status"`, `aria-atomic`). It announces the change in availability of «Reanudar» and does not repeat the message. The remaining distance is left out.
+  - **Version label** `0.3.0-b8` (approved by Work). The identity remains in `meta.build` and `meta.config`.
+  - **Inspection mode:** «Pantalla del robot de cerca» ("Robot screen up close") view for reading and measuring the front screen.
+- **Work's review of PR #17** (2026-12-09):
+  - **Accepted:** robot B screens without tone mapping.
+  - **Accepted as a rule of the current protocol** (since `0.3.0-b8`): no movement or shortcuts before «Empezar». The academic reference `8a91a40` does not change. In `8a91a40` and up to `0.2.3-rehearsal.1` the passenger could walk behind the card, so the attempt could start from a position other than the starting point; since `0.3.0-b8` it always starts at the starting point.
+  - **Correction:** the controls end before the robot panel and grow upward. At 1280 × 720 in check-in, the panel covered the shortcuts checkbox. Full-visibility test between 641 and 1920 px.
+  - **VoiceOver:** pending a manual check by Fabricio before the defense. «región de estado actualizada y verificada automáticamente» ("status region updated and automatically verified") is distinguished from «mensaje escuchado con VoiceOver» ("message heard with VoiceOver"), and no accessibility conformance is claimed.
 
-## D-034 · 2026-12-11 · **aceptada** (Work, 2026-12-11, visto bueno técnico sobre `2b70b6c`; límites del reproductor y carácter estimado del acabado conservados) · Reproductor de sesiones y acabado visual acotado
-- **Contexto:** cierre del simulador (Work, 2026-12-10): bloque 10 agrupado con reproductor (C10; F3-4, F3-5; R8), acabado visual acotado, documentación para Claude Desktop y validación final. La misión predeterminada y la referencia académica `8a91a40` no cambian.
-- **Reproductor** (`?view=replay`, `src/sim/replay/replay.ts` puro y `src/apps/replay/ReplayApp.tsx`):
-  - Carga un JSON exportado (`session@0.1` o `0.2`) en el navegador. Rechaza archivos de otro plano o que no sean sesiones.
-  - **No vuelve a simular:** reconstruye cada instante plegando los eventos hasta ese instante y leyendo las poses a 5 Hz.
-  - **Fidelidad declarada por dato:** `exacto` (eventos y muestras de pose), `interpolado` (poses entre dos muestras del mismo intento, lineal), `mantenido` (última muestra), `estimado` (distancia restante: línea recta hasta la parada del destino pedido) y `no registrado` (ruta planificada, temporizador de espera de 3 s, cámara del participante, pulsaciones).
-  - Tras un reinicio, robot y pasajero se sitúan en sus posiciones de salida: exacto en el instante del reinicio y «mantenido» hasta la primera muestra del intento nuevo (revisión de la PR #20). En archivos sin `poses[].attempt` el intento de cada muestra se reconstruye desde los reinicios; la muestra tomada en el instante de un reinicio es ambigua y no se usa; nunca se interpola entre intentos.
-  - La zona del pasajero sigue la regla de la simulación para colas compartidas: objetivo de la tarea, último destino pedido y después otro destino coincidente (revisión de la PR #20).
-  - **Compatibilidad declarada:** los textos del panel y de las pantallas del robot solo son los que vio el participante en archivos de `0.3.0-b8` y `0.4.0-b9` (mismo código de textos). Con archivos anteriores, incluida la referencia `8a91a40` (mismo plano, otra interfaz), el reproductor carga la sesión, reconstruye pantallas, estados y posiciones del archivo y **advierte** de que los textos mostrados son los actuales y no evidencia histórica. La configuración del archivo se compara **por hash** con la de esta versión (plano, escenario, facturación cuando se usa y guion C09 cuando la sesión es C09), con el mismo `hashOf` de las exportaciones: una diferencia se rechaza aunque el identificador coincida; un hash ausente se declara no verificado y los textos dejan de darse por exactos (revisión de `e468fe5`).
-  - El panel del pasajero y las pantallas del robot B se reconstruyen con el **mismo código** que la vista en vivo (`kioskModel`, `robotLookFor`) a partir del estado reconstruido: mismo título, mensaje y botones.
-  - Reproducción en reloj real por una velocidad (×0,5 a ×4), pausa, barra de instante, salto al evento anterior o siguiente y lista de eventos.
-  - **Comparación original / reconstruido** (F3-5): una E2E captura momentos de una sesión en vivo a ×1, exporta el JSON y compara los mismos instantes en el reproductor; el resultado se guarda en `docs/samples/c10/comparacion-original-reconstruido.json`. Las unitarias comparan todos los pasos de 50 ms de cuatro sesiones.
-- **Acabado visual acotado** (sin cambios de geometría, navegación ni presupuesto de llamadas; sin mapas de sombras):
-  - Suelo: piedra gris más fría con junta y veteado leves (textura procedural), rugosidad 0,5.
-  - Luz: menos luz ambiente plana, luz cálida principal más intensa y relleno frío desde la fachada acristalada; una luz de contra tenue. Intensidades estimadas (D-029).
-  - Islas: remate superior oscuro satinado y cuerpo más claro.
-  - Compañero: carcasa más brillante y plinto satinado. **Solo acabado:** el diseño y las cotas de D-024/D-025 no cambian.
-  - Referencias: textos de D-029 y las fotografías de prensa del robot de Incheon (`assets/reference-private`, no publicadas), solo como pista de acabado general (robot blanco brillante, suelo pulido); **no se reproduce la forma** del robot real (D-024).
-  - Capturas comparables con la misma cámara: `docs/screenshots/visual-before/` y `visual-after/`.
-- **Alternativas descartadas:**
-  - Volver a simular desde los eventos para reproducir: daría posiciones distintas de las registradas y ocultaría qué está en el archivo.
-  - Mapas de sombras: duplicarían las llamadas de dibujo y pondrían en riesgo M-7.
+*F.2 closure (2026-12-13):* 23 catalogue entries was the figure of its block (14855a7 has 23 ST entries); the final version has 32 (src/apps/inspect/stateCatalogue.ts).
 
+## D-033 · 2026-12-10 · **accepted** (Work, 2026-12-10; PR #19 merged at `8feea4f`, head `cdbe5e5`) · C09 «Mago de Oz» ("Wizard of Oz") mode: operator in another window, closed script and mixed interaction
+- **Context:** Work's authorization of 2026-12-10 for block 9 (C09; F3-1…F3-3; R6, R12; D-007). The academic version `8a91a40` and the default mission do not change.
+- **Scope:** C09 mode is optional (`?mode=wizard`) and exists only for the A/B mission, task T-A, fixed guiding and collisions off. Any other combination is rejected **before** the session is created: a notice in the passenger view and an error in the simulation.
+- **Channel set by Work: mixed interaction.**
+  - The request is **oral** and the operator hears it in the room.
+  - The response is **written** on the robot screen.
+  - No speech recognition, LLM or external services. Speech understanding is **simulated** by the operator (R12).
+  - Recorded as `meta.conditions.channel = oral_request_written_response`.
+- **Closed script** (`src/data/wizard/c09.script.json`, `c09-v2` since the review of PR #19; `c09-v1` at `58df637`, validated with zod). Instruction, card, branches and responses as set by Work:
+  - **Clear request for A:** A is processed without clarification.
+  - **Clear request for B:** B is processed without correcting it toward A, and the discrepancy with the task is logged (`system.request_target_discrepancy`).
+  - **Ambiguous request:** «¿A qué mostrador quieres ir?» ("Which counter do you want to go to?"); if it remains ambiguous, «Dime la letra de tu mostrador» ("Tell me the letter of your counter"); if the participant still does not specify, the **on-screen way out** «Puedes elegir tu mostrador en la pantalla» ("You can choose your counter on the screen"), with the list of counters. The on-screen way out **does not count as a clarification** (review of PR #19).
+  - **Off-task request** (does not ask for a counter): «Puedo ayudarte a llegar a un mostrador. ¿A qué mostrador quieres ir?» ("I can help you get to a counter. Which counter do you want to go to?"), logged separately. It is not a participant error (Work, review of PR #19).
+  - **Destination outside the catalog:** «En esta prueba puedo acompañarte al mostrador A o al B. ¿A cuál quieres ir?» ("In this test I can accompany you to counter A or B. Which one do you want to go to?"); then the branches continue.
+- **Clarification cycle** (Work, review of PR #19): the n-th ambiguous request of the cycle receives the n-th step of the ambiguous branch: two clarifications and then the on-screen way out, which is maintained. The counter is kept even if out-of-catalog or off-task requests are interleaved, and returns to 0 when a destination is processed.
+- **Operator view** (`?view=operator`, another window; F3-1):
+  - **Manual** turn start and end marks, declared as such in the data: they are not detected speech times.
+  - Free-text transcription and notes, which are never shown to the participant.
+  - Classification into four categories.
+  - Response only from the script, with the prescribed one highlighted. A different response requires confirmation and is logged as an operator error (`operator.error`, `script_deviation`).
+  - Final explanation, with the attempt closed.
+- **The participant keeps «Guíame»:** processing a destination only shows the existing confirmation. The C09 welcome screen does not offer «Pedir ayuda», because the request is oral.
+- **Logging (F3-2, F3-3):**
+  - New actor `operator`.
+  - Three distinct records:
+    - the transcribed request (`operator.request_transcribed`, `origin: manual_transcription`);
+    - the operator's decision (`operator.request_classified`, `operator.response_selected`);
+    - the response actually presented (`robot.response_presented`, with the latency from the end of the turn on the real clock).
+  - Operator errors, rejected commands and notes, kept separate from the participant's.
+- **Isolation:** each operator command names the session, attempt and turn, and is validated by the passenger's simulation. The following are rejected and logged:
+  - a command for another session, including that of a reloaded tab;
+  - a repeated command identifier;
+  - a command for another attempt or for an earlier turn;
+  - a step that is impossible at that moment.
+- **Configuration identity:**
+  - `params.control = {mode, channel, scriptId}` **only in C09 sessions**. Scripted sessions keep their previous `params` and therefore their previous `paramsHash` and `effectiveHash`.
+  - `meta.config.wizardScriptId` and `wizardScriptHash`; the script hash is included in `effectiveHash` only in C09.
+  - `meta.conditions.control` and `channel`.
+  - `meta.automatedTest` flags automated-test sessions.
+  - Additive fields: the schema remains `session@0.2`.
+  - CSV: new columns (`na` outside C09, `unknown` in earlier files) and the `…_turnos.csv` table.
+- **C09 final explanation:** the operator shows it when the attempt ends. Text **approved by Work** (2026-12-10), which includes the option to withdraw the data: «Gracias por participar. En esta prueba, una persona del equipo escuchaba tus peticiones y seleccionaba las respuestas escritas y el destino del robot. El robot no reconocía tu voz automáticamente. Puedes hacer preguntas y, si prefieres que no utilicemos tus datos, comunicárselo ahora a quien modera.» ("Thank you for taking part. In this test, a member of the team was listening to your requests and selecting the written responses and the robot's destination. The robot was not recognizing your voice automatically. You can ask questions and, if you would prefer that we not use your data, let the person moderating know now.")
+- **The «voz simulada» ("simulated voice") label** appears in the operator view, the researcher view, the data and the final explanation. It does not appear in the participant view during the task, because R6 requires that the operator not be given away.
+- **Discarded alternatives:**
+  - Having the operator press «Guíame»: excluded by Work.
+  - Free text to the participant: excluded by R6 and by Work.
+  - Speech recognition: out of scope (R12).
+- **Work's review of PR #19** (`58df637`, 2026-12-10):
+  - **Note with turn:** a note is addressed to a turn (0 before the first); a late command for an earlier turn is rejected with reason `stale_turn`.
+  - **Discrepancy per turn and by final classification:** it is logged once per answered turn, when the response is presented, based on the last classification. All revisions remain in the events; a correction before responding does not count as a wrong request by the participant.
+  - **Separate decision and presentation:** `operator.response_selected` is the decision and its application to the screen state (same instant in the simulator). `robot.response_presented` is emitted by the **passenger view** when its HTML panel has been painted with the response, after the frame that paints it; once per response, with duplicates rejected and logged. Two latencies: up to the decision and up to the paint confirmation. Limits: the 3D screen is not measured, and it is not shown that the participant has read the response.
+  - **Provenance of the participant error:** in C09, `participant.error` carries `provenance` (`participant_choice`, `operator_route` or `operator_route_after_deviation`) and `operatorTurn`. The confirm action is kept; an error after an operator deviation is not interpreted as a wrong oral request. The scripted mission does not add these keys.
+  - **Names and counts:** the on-screen way out is counted separately from clarifications; «turnos posteriores a una aclaración» ("turns following a clarification") replaces «reformulaciones» ("rephrasings"), which is reserved for a coding of what was said.
+  - **C09 welcome:** without «Pedir ayuda» (accepted). Robot B's printed label says «Pide ayuda hablando» ("Ask for help by speaking") only in C09, and the initial card does not invite touching the screen before speaking.
+  - **Version label** `0.4.0-b9`, approved by Work; commit, hashes and export compatibility unchanged.
+
+*F.2 closure (2026-12-13):* erratum. «Four categories» describes the first script, c09-v1 (58df637). The script accepted with this decision (cdbe5e5) is c09-v2, with five categories: clear_A, clear_B, ambiguous, out_of_catalogue, off_task.
+
+## D-034 · 2026-12-11 · **accepted** (Work, 2026-12-11, technical sign-off on `2b70b6c`; replayer limits and the estimated nature of the finish retained) · Session replayer and scoped visual finish
+- **Context:** closure of the simulator (Work, 2026-12-10): block 10 grouped with the replayer (C10; F3-4, F3-5; R8), scoped visual finish, documentation for Claude Desktop and final validation. The default mission and the academic reference `8a91a40` do not change.
+- **Replayer** (`?view=replay`, pure `src/sim/replay/replay.ts` and `src/apps/replay/ReplayApp.tsx`):
+  - Loads an exported JSON (`session@0.1` or `0.2`) in the browser. Rejects files from another floor plan or files that are not sessions.
+  - **It does not re-simulate:** it reconstructs each instant by folding the events up to that instant and reading the poses at 5 Hz.
+  - **Fidelity declared per data item:** `exacto` (events and pose samples), `interpolado` (poses between two samples of the same attempt, linear), `mantenido` (last sample), `estimado` (remaining distance: straight line to the stop of the requested destination) and `no registrado` (planned route, 3 s wait timer, participant camera, key presses).
+  - After a restart, robot and passenger are placed at their starting positions: exact at the instant of the restart and «mantenido» ("held") until the first sample of the new attempt (review of PR #20). In files without `poses[].attempt` the attempt of each sample is reconstructed from the restarts; the sample taken at the instant of a restart is ambiguous and is not used; there is never interpolation across attempts.
+  - The passenger's zone follows the simulation's rule for shared queues: task target, last requested destination and then another matching destination (review of PR #20).
+  - **Declared compatibility:** the texts of the panel and of the robot screens are the ones the participant saw only in files from `0.3.0-b8` and `0.4.0-b9` (same text code). With earlier files, including the reference `8a91a40` (same floor plan, different interface), the replayer loads the session, reconstructs the file's screens, states and positions and **warns** that the texts shown are the current ones and not historical evidence. The file's configuration is compared **by hash** with that of this version (floor plan, scenario, check-in when used and C09 script when the session is C09), with the same `hashOf` as the exports: a difference is rejected even if the identifier matches; a missing hash is declared unverified and the texts are no longer taken as exact (review of `e468fe5`).
+  - The passenger panel and robot B's screens are reconstructed with the **same code** as the live view (`kioskModel`, `robotLookFor`) from the reconstructed state: same title, message and buttons.
+  - Playback on the real clock scaled by a speed (×0.5 to ×4), pause, time scrubber, jump to the previous or next event, and event list.
+  - **Original / reconstructed comparison** (F3-5): an E2E test captures moments of a live session at ×1, exports the JSON and compares the same instants in the replayer; the result is saved in `docs/samples/c10/comparacion-original-reconstruido.json`. The unit tests compare all 50 ms steps of four sessions.
+- **Scoped visual finish** (no changes to geometry, navigation or the draw-call budget; no shadow maps):
+  - Floor: cooler gray stone with subtle joints and veining (procedural texture), roughness 0.5.
+  - Light: less flat ambient light, a more intense warm main light and cool fill from the glazed facade; a faint backlight. Estimated intensities (D-029).
+  - Islands: dark satin top cap and a lighter body.
+  - Compañero: glossier shell and satin plinth. **Finish only:** the design and dimensions of D-024/D-025 do not change.
+  - References: the texts of D-029 and the press photographs of the Incheon robot (`assets/reference-private`, not published), only as a hint for the general finish (glossy white robot, polished floor); **the form** of the real robot **is not reproduced** (D-024).
+  - Comparable screenshots with the same camera: `docs/screenshots/visual-before/` and `visual-after/`.
+- **Discarded alternatives:**
+  - Re-simulating from the events for playback: it would give positions different from those recorded and would hide what is in the file.
+  - Shadow maps: they would double the draw calls and put M-7 at risk.
+
+
+## D-035 · 2026-12-12 · **accepted** (Fabricio, 2026-12-12, during phase E; registration by Work pending) · Repository language: English
+- **Context:** during phase E (visual identity and presentation of the research repository), Fabricio asked for the whole repository to be in English. The scope Fabricio chose:
+  - everything except what is frozen;
+  - a complete Spanish entry point (`README.es.md`);
+  - the documents translated and their originals kept;
+  - the sheets regenerated in English.
+- **Decision:**
+  - English for the project documentation (Markdown), for the text produced by the documentation tools (sheets, generated documents, validation JSON, architecture diagrams, floor-plan figures) and for the messages of those tools.
+  - The Spanish original of every translated Markdown document is kept verbatim in `docs/history/es/`, at the same relative path (see `docs/history/README.md`).
+  - `README.md` is English and `README.es.md` is its complete Spanish version.
+  - The code conventions do not change (code, identifiers, comments, tests and commits were already in English).
+  - This replaces the documentation-language clause of D-012. D-012 keeps its own status, which is pending Work.
+- **What stays in Spanish, and why:**
+  - **The frozen simulator** (`src/`, `tests/`, tag `final-2026-12-11`), with its user interface and its data: `label.es` labels, scenario ids such as `facturacion`, and CSV file names such as `_eventos.csv`.
+  - **The texts the simulator produces:**
+    - `docs/STATE_CATALOGUE.md`, which a test compares with the code;
+    - `docs/samples/`, with the exported sessions and `LEEME.md`, written by tests;
+    - `bench/results/`;
+    - the screenshots of the application.
+  - **UI strings quoted in the documents:** kept in «…» with an English gloss.
+  - **Sources and references:** the canonical Excel source register, the titles of cited works and literal quotations.
+  - **Internal names inside binary models that are not rebuilt:** the collections, cameras and lights of `companero.blend` and of the T4 `.blend` files of the private release, and the `(sin nombre)` group paths of the T4 GLB inventories. The Blender scripts keep those names, so each script still matches its file.
+  - **Generators that also write frozen data or simulator files:**
+    - `tools/floorplan/compile.ts`, which writes `src/data/floorplans/…`;
+    - the simulator tools `tools/bench` and `tools/catalogue`, the latter producing `docs/STATE_CATALOGUE.md`.
+  - **The proposal C figure and its compiled JSON** (`docs/floorplans/comparison/t4-p2-proposal-C*`, 2026-12-02, D-021). Regenerating them with the final code would change their data, not only their language: with the same `ckbTop` = 43 the final code gives robot routes of 35.87 m to A and 35.95 m to B, against the recorded 35.51 m and 35.6 m. They are kept as recorded, and the discrepancy is reported for the phase F audit.
+- **Consequences:**
+  - **Sheets:** they keep their revision letter and date. The translation changes the language of labels and notes, not geometry, dimensions or values; the Spanish sheets are those of commit `b98294b`.
+  - **Tools that read the wording of the documents:** the architecture verifier, the audit verifier and the regressions changed in the same step. Their results did not change: 186/186, 28/28, and every regression OK with the same failing checks.
+  - **Anchors:** links to headings whose slug changed with the translation were remapped with `tools/docs/i18n/remap-anchors.ts`.
+  - **Documents approved by others** (Maestro v1, source register export): the Spanish original in `docs/history/es/` is the approved text, and the English version is a translation of it.
+- **Alternatives discarded:**
+  - Bilingual documents: they double the maintenance.
+  - Translating the user interface of the simulator: it would change `src/` and the tagged version.

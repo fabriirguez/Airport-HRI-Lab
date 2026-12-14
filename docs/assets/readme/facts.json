@@ -1,0 +1,151 @@
+{
+  "note": "Figures shown by README.md, README.es.md and the badges, computed by tools/docs/readme/facts.ts from the evidence named in each entry. Documentation and automated checks only: no figure here comes from a study with human participants (none is reported in this repository).",
+  "version": {
+    "tag": "final-2026-12-11",
+    "commit": "7976663",
+    "date": "2026-12-11",
+    "source": "git"
+  },
+  "unitTests": {
+    "passed": 252,
+    "total": 252,
+    "files": 22,
+    "ranOn": "working tree = final-2026-12-11 for src/ and tests/",
+    "source": "npx vitest run (this tool)"
+  },
+  "e2e": {
+    "passed": 122,
+    "total": 122,
+    "commit": "bee9bbb",
+    "listedNow": 122,
+    "source": "docs/phases/PHASE_3_BLOCK10_REPORT.md"
+  },
+  "performance": {
+    "p95MinMs": 17.6,
+    "p95MaxMs": 17.7,
+    "p95BudgetMs": 33,
+    "callsMax": 49,
+    "callsReading": "renderer.info.render.calls read once per run and view, on the last frame (tools/bench/defense-rehearsal.ts, RenderInfoProbe): callsMax is the largest of those readings, not the peak over the two minutes (E2, C-5)",
+    "callsBudget": 60,
+    "measurements": 16,
+    "machine": "MacBook Air M2 · 8 GB",
+    "commit": "4a850bf",
+    "source": [
+      "bench/results/2026-12-11-defense-rehearsal-m2-b10-final-ab.json",
+      "bench/results/2026-12-11-defense-rehearsal-m2-b10-final-checkin.json"
+    ]
+  },
+  "coverage": {
+    "covered": 94,
+    "total": 94,
+    "meaning": "visible elements of the simulator with a drawing, an exported model (when applicable) and evidence",
+    "source": "docs/technical/validation/coverage.json"
+  },
+  "architecture": {
+    "passed": 188,
+    "total": 188,
+    "diagrams": 13,
+    "eventTypes": 45,
+    "source": "docs/technical/validation/architecture-verification.json"
+  },
+  "audit": {
+    "passed": 28,
+    "total": 28,
+    "source": "docs/technical/validation/audit-verification.json"
+  },
+  "terminalComparison": {
+    "passed": true,
+    "elements": 64,
+    "failing": 0,
+    "source": "docs/technical/validation/t4/comparison.json"
+  },
+  "robotComparison": {
+    "passed": true,
+    "checks": 38,
+    "ok": 38,
+    "source": "docs/technical/validation/robot/comparison.json"
+  },
+  "links": {
+    "files": 89,
+    "links": 1356,
+    "broken": 0,
+    "source": "docs/technical/validation/references.json"
+  },
+  "sheets": {
+    "robot": 10,
+    "robotValidation": 1,
+    "terminal": 11,
+    "total": 22,
+    "format": "A3",
+    "source": "docs/technical/{robot,t4}/sheets, docs/technical/validation/robot"
+  },
+  "models": {
+    "glbInGit": 16,
+    "source": "docs/technical/models/{robot,t4}"
+  },
+  "stateCatalogue": {
+    "states": 32,
+    "source": "src/apps/inspect/stateCatalogue.ts"
+  },
+  "decisions": {
+    "count": 35,
+    "source": "DECISIONS.md"
+  },
+  "sources": {
+    "technical": 40,
+    "academic": "F01–F29 and R01–R04",
+    "source": "SOURCE_REGISTER.md, docs/academic/Registro_de_fuentes_Airport_HRI_Lab.xlsx"
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "name": "Heuristic evaluation",
+      "status": "implemented"
+    },
+    {
+      "id": "C02",
+      "name": "Cognitive walkthrough",
+      "status": "implemented"
+    },
+    {
+      "id": "C03",
+      "name": "Standards inspection",
+      "status": "implemented"
+    },
+    {
+      "id": "C04",
+      "name": "Interview",
+      "status": "outside"
+    },
+    {
+      "id": "C05",
+      "name": "Questionnaires",
+      "status": "outside"
+    },
+    {
+      "id": "C06",
+      "name": "Performance",
+      "status": "implemented"
+    },
+    {
+      "id": "C07",
+      "name": "Think-aloud",
+      "status": "partial"
+    },
+    {
+      "id": "C08",
+      "name": "Co-discovery",
+      "status": "no-specific-functions"
+    },
+    {
+      "id": "C09",
+      "name": "Wizard of Oz",
+      "status": "implemented"
+    },
+    {
+      "id": "C10",
+      "name": "Retrospective",
+      "status": "implemented"
+    }
+  ]
+}

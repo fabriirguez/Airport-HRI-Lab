@@ -1,0 +1,522 @@
+{
+  "test": "Each case runs t4-compare.ts on a modified copy of its inputs and requires code 1, a structured result that names the affected element with the expected reason (and no unrelated reason) and no exception; with the published inputs, code 0 and unique identifiers. The D6 cases also run with the tool of 8b4ef35 (end of D5): «before.observed» records whether the defect passed (pass), whether the tool stopped with an exception (uncaught) or whether it failed for another reason (other)",
+  "cases": [
+    {
+      "case": "duplicated identifier in a GLB",
+      "change": "A/B: group I2 is renamed «I1» (two top-level groups with the same name)",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "I1",
+          "section": "identity",
+          "reported": "identifier duplicated in 2 top-level groups",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "name that matches the Node_<index> convention",
+      "finding": "H21",
+      "change": "A/B: group I3 is renamed «Node_5000» (form Node_<index>, not coinciding with any existing group)",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "Node_5000",
+          "section": "identity",
+          "reported": "name of the form Node_<index>, reserved for unnamed nodes: ambiguous match with Blender",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "two Blender objects with the same normalized identifier",
+      "change": "Blender boxes A/B: an object «I1.001» is added, which normalizes to I1",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "I1",
+          "section": "identity",
+          "reported": "2 Blender objects with the same normalized identifier",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "glass absent",
+      "change": "A/B: group S-3 (glass) is removed from the scene graph",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "S-3",
+          "section": "plan",
+          "reported": "group absent from the GLB",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "pane absent",
+      "change": "A/B: the pane of S-3 is removed; its mullions remain",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "S-3",
+          "section": "plan",
+          "reported": "pane absent (the group only has 12 mesh(es) narrower than the rectangle)",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "queue-belt row absent",
+      "change": "check-in: the 516 vertices of row QB-CK-A-1 (y = 18.45) are moved 1000 m away",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "QB-CK-A-1",
+          "section": "plan",
+          "reported": "row absent (no vertex at its y)",
+          "unexpectedReasons": [],
+          "othersStillOk": [
+            {
+              "id": "QB-CK-A-0",
+              "ok": true
+            },
+            {
+              "id": "QB-CK-B-0",
+              "ok": true
+            },
+            {
+              "id": "QB-CK-B-1",
+              "ok": true
+            }
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "post absent (end of the row, next to the end of the belt)",
+      "finding": "H22",
+      "change": "check-in: the 32 vertices of the head of the end post x0 = 80.60 of QB-CK-B-0 (y = 0.95 m) are moved 1000 m away; the base and the belt are not touched",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "QB-CK-B-0",
+          "section": "plan",
+          "reported": "post(s) missing at x = 80.60 m",
+          "unexpectedReasons": [],
+          "othersStillOk": [
+            {
+              "id": "QB-CK-B-1",
+              "ok": true
+            }
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "kiosk absent",
+      "change": "check-in: the 24 vertices of the body of KIOSK-2 are moved 1000 m away",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "KIOSK-2",
+          "section": "plan",
+          "reported": "body absent from its slot",
+          "unexpectedReasons": [],
+          "othersStillOk": [
+            {
+              "id": "KIOSK-1",
+              "ok": true
+            },
+            {
+              "id": "KIOSK-3",
+              "ok": true
+            }
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "complete disappearance of the merged belt mesh",
+      "change": "check-in: the merged belt mesh of block CK-A disappears",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "QB-CK-A-0",
+          "section": "plan",
+          "reported": "merged belt mesh of block CK-A absent",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        },
+        {
+          "id": "QB-CK-A-1",
+          "section": "plan",
+          "reported": "merged belt mesh of block CK-A absent",
+          "unexpectedReasons": [],
+          "othersStillOk": [
+            {
+              "id": "QB-CK-B-0",
+              "ok": true
+            },
+            {
+              "id": "QB-CK-B-1",
+              "ok": true
+            }
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "complete disappearance of the merged kiosk mesh",
+      "change": "check-in: the «kiosks» group disappears with its merged meshes",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "KIOSK-1",
+          "section": "plan",
+          "reported": "merged mesh of kiosk bodies absent",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        },
+        {
+          "id": "KIOSK-2",
+          "section": "plan",
+          "reported": "merged mesh of kiosk bodies absent",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        },
+        {
+          "id": "KIOSK-3",
+          "section": "plan",
+          "reported": "merged mesh of kiosk bodies absent",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "belt absent with posts and bases present",
+      "finding": "H16",
+      "change": "check-in: the 24 vertices of the belt of QB-CK-A-0 (between 0.875 and 0.925 m) collapse onto the center of the x0 base; posts and bases intact, box of the block unchanged",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "QB-CK-A-0",
+          "section": "plan",
+          "reported": "belt absent (no vertex between 0.86 and 0.94 m)",
+          "unexpectedReasons": [],
+          "othersStillOk": [
+            {
+              "id": "QB-CK-A-1",
+              "ok": true
+            },
+            {
+              "id": "QB-CK-B-0",
+              "ok": true
+            },
+            {
+              "id": "QB-CK-B-1",
+              "ok": true
+            }
+          ]
+        }
+      ],
+      "before": {
+        "tool": "t4-compare.ts at 8b4ef35",
+        "expected": "pass",
+        "observed": "pass",
+        "exit": 0,
+        "structuredResult": true,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "case": "floor absent in check-in",
+      "finding": "H18",
+      "change": "check-in: the «floor» group is removed (and its object from the Blender import)",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "floor",
+          "section": "plan",
+          "reported": "floor mesh absent",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        }
+      ],
+      "before": {
+        "tool": "t4-compare.ts at 8b4ef35",
+        "expected": "pass",
+        "observed": "pass",
+        "exit": 0,
+        "structuredResult": true,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "case": "floor altered in A/B",
+      "finding": "H18",
+      "change": "A/B: the 2 vertices of the east edge of the floor move from x = 144 to x = 134 m (Blender import with the same altered box)",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "floor",
+          "section": "plan",
+          "reported": "deviation 10 m > 0.001 m",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        }
+      ],
+      "before": {
+        "tool": "t4-compare.ts at 8b4ef35",
+        "expected": "pass",
+        "observed": "pass",
+        "exit": 0,
+        "structuredResult": true,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "case": "corrupt GLB (accessor beyond its buffer)",
+      "finding": "H19",
+      "change": "check-in: the POSITION accessor of the first mesh declares 72000 vertices (×1000), more than its buffer contains",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "(GLB)",
+          "section": "files",
+          "reported": "rejected by the glTF validator (3 errors: ACCESSOR_TOO_LONG /accessors/0; MESH_PRIMITIVE_UNEQUAL_ACCESSOR_COUNT /meshes/0/primitives/0/attributes/NORMAL; MESH_PRIMITIVE_UNEQUAL_ACCESSOR_COUNT /meshes/0/primitives/0/attributes/TEXCOORD_0): its geometry is not read",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        }
+      ],
+      "before": {
+        "tool": "t4-compare.ts at 8b4ef35",
+        "expected": "other",
+        "observed": "other",
+        "exit": 1,
+        "structuredResult": true,
+        "reasons": [
+          "KIOSK-1: malla fusionada de cuerpos de quiosco ausente",
+          "KIOSK-2: malla fusionada de cuerpos de quiosco ausente",
+          "KIOSK-3: malla fusionada de cuerpos de quiosco ausente",
+          "kiosks: caja distinta"
+        ],
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "case": "corrupt GLB (file cut in half)",
+      "finding": "H19",
+      "change": "A/B: the file is cut at half of its bytes",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "(GLB)",
+          "section": "files",
+          "reported": "rejected by the glTF validator (1 errors: GLB_UNEXPECTED_END_OF_CHUNK_DATA ): its geometry is not read",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        }
+      ],
+      "before": {
+        "tool": "t4-compare.ts at 8b4ef35",
+        "expected": "uncaught",
+        "observed": "uncaught",
+        "exit": 1,
+        "structuredResult": false,
+        "exception": "",
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "case": "wait ring moved 5 mm",
+      "finding": "H20",
+      "change": "A/B: the ring of zone WZ-CK-A moves 5 mm in x (Blender import with the same box)",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "WZ-CK-A",
+          "section": "plan",
+          "reported": "deviation 0.005 m > 0.001 m",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        }
+      ],
+      "before": {
+        "tool": "t4-compare.ts at 8b4ef35",
+        "expected": "pass",
+        "observed": "pass",
+        "exit": 0,
+        "structuredResult": true,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "case": "Blender with one mesh less in a group (same box)",
+      "finding": "H23",
+      "change": "Blender boxes A/B: object S-3 has one mesh less and the same box (an inner mullion lost in the import)",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "S-3",
+          "section": "blender",
+          "reported": "different number of meshes (GLB 13, Blender 12)",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        }
+      ],
+      "before": {
+        "tool": "t4-compare.ts at 8b4ef35",
+        "expected": "pass",
+        "observed": "pass",
+        "exit": 0,
+        "structuredResult": true,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "case": "element duplicated inside an unnamed group",
+      "finding": "H17",
+      "change": "A/B: full copy of group S-3, moved 30 m, inside a new UNNAMED top-level group (the Blender import includes the new group)",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "S-3",
+          "section": "identity",
+          "reported": "node name repeated in 2 nodes (at any depth)",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        }
+      ],
+      "before": {
+        "tool": "t4-compare.ts at 8b4ef35",
+        "expected": "pass",
+        "observed": "pass",
+        "exit": 0,
+        "structuredResult": true,
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "case": "name with a .NNN suffix in the GLB",
+      "finding": "H17",
+      "change": "A/B: copy of S-3 named «S-3.001» as a top-level group (also in the Blender import)",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "S-3.001",
+          "section": "identity",
+          "reported": "name with a .NNN suffix: the normalization of Blender would confuse it with another group",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        }
+      ],
+      "before": {
+        "tool": "t4-compare.ts at 8b4ef35",
+        "expected": "other",
+        "observed": "other",
+        "exit": 1,
+        "structuredResult": true,
+        "reasons": [
+          "S-3: 2 objetos de Blender con el mismo identificador normalizado",
+          "S-3: emparejamiento ambiguo en Blender",
+          "S-3.001: falta en la importación de Blender"
+        ],
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "case": "Blender object without geometry",
+      "finding": "H24",
+      "change": "Blender boxes A/B: object S-3 has no geometry (no box, 0 meshes)",
+      "exit": 1,
+      "structuredResult": true,
+      "found": [
+        {
+          "id": "S-3",
+          "section": "blender",
+          "reported": "Blender object without geometry",
+          "unexpectedReasons": [],
+          "othersStillOk": []
+        }
+      ],
+      "before": {
+        "tool": "t4-compare.ts at 8b4ef35",
+        "expected": "other",
+        "observed": "other",
+        "exit": 1,
+        "structuredResult": true,
+        "reasons": [
+          "S-3: emparejamiento ambiguo en Blender"
+        ],
+        "ok": true
+      },
+      "ok": true
+    }
+  ],
+  "positive": {
+    "exit": 0,
+    "exitBefore": 0,
+    "identityProblems": 0
+  },
+  "sharedUtilityRobot": {
+    "duplicatedName": "plinth",
+    "reported": [
+      {
+        "id": "plinth",
+        "problem": "mesh name duplicated in 2 nodes",
+        "nodes": [
+          1,
+          2
+        ]
+      }
+    ],
+    "publishedIssues": []
+  },
+  "passed": true
+}

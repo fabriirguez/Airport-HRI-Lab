@@ -1,160 +1,160 @@
-# Comparación visual · sector de facturación T4-P2
+# Visual comparison · T4-P2 check-in sector
 
-Fecha: 2026-12-02 · Estado: **para revisión de Work y Fabricio**. No se ha modificado el mapa 3D ni el floorplan. Relación: D-014, D-017, D-021 (abierta; §8–§10 contienen la comprobación de escala y la recomendación).
+Date: 2026-12-02 · Status: **for review by Work and Fabricio**. Neither the 3D map nor the floorplan has been modified. Related: D-014, D-017, D-021 (open; §8–§10 contain the scale check and the recommendation).
 
-## 1. Qué se compara
-El modelo actual (`floorplans/t4-p2-checkin.svg`, v1) con las referencias disponibles, centrado en **el acceso por el que entra el pasajero (START-1) y las dos islas de los destinos CK-A y CK-B**.
+## 1. What is compared
+The current model (`floorplans/t4-p2-checkin.svg`, v1) against the available references, focusing on **the access through which the passenger enters (START-1) and the two islands of destinations CK-A and CK-B**.
 
-| Figura | Contenido | Distribución |
+| Figure | Content | Distribution |
 |---|---|---|
-| `docs/floorplans/comparison/t4-p2-comparison.png` (+ `.svg`) | Esquema propio: proporciones medidas en la referencia frente al modelo actual, ambos con longitud de isla = 1 | Sí (elaboración propia, sin píxeles de la fuente) |
-| `assets/reference-private/comparison/t12_p14_annotated_LOCAL-ONLY.png` | El plano de T-12 p. 14 con R3, R4, AC-2, pilares y cotas en píxeles marcados | **No** (© Aena / Exterior Plus). Solo en el Mac; ignorado por git |
-| `docs/floorplans/comparison/t12-p14-measurements.json` | Coordenadas leídas en el raster de la referencia (±2 px) y correspondencia propuesta | Sí (medidas propias) |
-| `docs/floorplans/comparison/t4-p2-ratios.json` | Proporciones calculadas por `tools/floorplan/compare.ts` | Sí |
+| `docs/floorplans/comparison/t4-p2-comparison.png` (+ `.svg`) | Original diagram: proportions measured in the reference versus the current model, both with island length = 1 | Yes (original work, no pixels from the source) |
+| `assets/reference-private/comparison/t12_p14_annotated_LOCAL-ONLY.png` | The T-12 p. 14 plan with R3, R4, AC-2, pillars and pixel dimensions marked | **No** (© Aena / Exterior Plus). Only on the Mac; ignored by git |
+| `docs/floorplans/comparison/t12-p14-measurements.json` | Coordinates read on the reference raster (±2 px) and proposed correspondence | Yes (own measurements) |
+| `docs/floorplans/comparison/t4-p2-ratios.json` | Proportions computed by `tools/floorplan/compare.ts` | Yes |
 
-## 2. Fuentes usadas
-| ID | Qué permite | Límite |
+## 2. Sources used
+| ID | What it allows | Limit |
 |---|---|---|
-| T-12 p. 14 (catálogo Aena / Exterior Plus, raster de 2122 × 1244 px) | Única referencia con las islas, los pilares y los accesos dibujados con proporciones medibles | Sin escala ni cotas; catálogo publicitario; no distribuible |
-| T-02 (CRTM, «Planta segunda (salidas)») | Confirma una fila de unas 9–10 islas con remate en T al norte, un punto de información entre las islas 3.ª y 4.ª desde el oeste, y el vial con la parada del bus de tránsito | Axonométrico y sin escala: no permite medir ni muestra los accesos |
-| T-05 / T-06 (prensa arquitectónica) | Gramática: pilares en Y, cubierta, bambú | Sin cotas |
-| OpenStreetMap | Daría una escala georreferenciada | **No consultado**: el servidor público estaba saturado y el reintento fue bloqueado por el control de permisos de la sesión. Requiere vuestra autorización (§7) |
+| T-12 p. 14 (Aena / Exterior Plus catalog, 2122 × 1244 px raster) | The only reference with the islands, pillars and accesses drawn with measurable proportions | No scale or dimensions; advertising catalog; not distributable |
+| T-02 (CRTM, «Planta segunda (salidas)») | Confirms a row of about 9–10 islands with a T-shaped end to the north, an information point between the 3rd and 4th islands from the west, and the road with the transit bus stop | Axonometric and without scale: it does not allow measuring and does not show the accesses |
+| T-05 / T-06 (architectural press) | Grammar: Y-shaped pillars, roof, bamboo | No dimensions |
+| OpenStreetMap | Would give a georeferenced scale | **Not consulted**: the public server was overloaded and the retry was blocked by the session's permission control. Requires your authorization (§7) |
 
-## 3. Correspondencia propuesta: el mismo acceso y las mismas dos islas
-| Modelo actual | Referencia T-12 p. 14 | Referencia T-02 (CRTM) | Estado |
+## 3. Proposed correspondence: the same access and the same two islands
+| Current model | Reference T-12 p. 14 | Reference T-02 (CRTM) | Status |
 |---|---|---|---|
-| I2, isla de **CK-A** (cara oeste) | **R3**, 3.ª isla desde el oeste; su cara oeste da al pasillo R2/R3 | 3.ª isla del esquema; el punto de información queda junto a ella | Propuesta. La identificación en T-12 es inequívoca; en T-02 depende de contar la isla parcial del extremo oeste |
-| I3, isla de **CK-B** (cara este) | **R4**, 4.ª isla; su cara este da al pasillo R4/R5 | 4.ª isla del esquema | Propuesta |
-| I1 / I4 | R2 / R5 | 2.ª / 5.ª | Propuesta |
-| Acceso **A-1** y START-1 | **AC-2**, 2.º de 8 accesos desde el oeste: paso de unos 18 px a través de la banda de núcleos, que desemboca en el pasillo R2/R3 junto a la cara oeste de R3 | No dibujado | Propuesta. **En el modelo A-1 está desalineado**: queda a la izquierda de I1, mientras START-1 está en el pasillo I1/I2 |
-| Franja de seguridad a todo lo ancho (D-017) | Control de seguridad centrado en el lado norte, entre F-D05 y F-D06 | No dibujado en esta planta | Diferencia conocida y aceptada en D-017 |
+| I2, island of **CK-A** (west face) | **R3**, 3rd island from the west; its west face opens onto aisle R2/R3 | 3rd island of the scheme; the information point is next to it | Proposed. The identification in T-12 is unambiguous; in T-02 it depends on counting the partial island at the western end |
+| I3, island of **CK-B** (east face) | **R4**, 4th island; its east face opens onto aisle R4/R5 | 4th island of the scheme | Proposed |
+| I1 / I4 | R2 / R5 | 2nd / 5th | Proposed |
+| Access **A-1** and START-1 | **AC-2**, 2nd of 8 accesses from the west: a passage of about 18 px through the core band, which opens onto aisle R2/R3 next to the west face of R3 | Not drawn | Proposed. **In the model A-1 is misaligned**: it lies to the left of I1, while START-1 is in aisle I1/I2 |
+| Full-width security strip (D-017) | Security control centered on the north side, between F-D05 and F-D06 | Not drawn on this floor | Known difference, accepted in D-017 |
 
-## 4. Medidas: qué se puede verificar y qué sigue siendo aproximado
-**Verificable como proporción** significa que se mide en la referencia sin necesidad de escala; el error de lectura es de ±2 px, del orden del 1,5 % del paso entre islas. Ninguna medida en metros es verificable con las referencias actuales.
+## 4. Measurements: what can be verified and what remains approximate
+**Verifiable as a proportion** means that it is measured in the reference without needing a scale; the reading error is ±2 px, around 1.5% of the island pitch. No measurement in meters is verifiable with the current references.
 
-| Medida | Referencia (T-12) | Modelo actual | Estado | ¿Coincide? |
+| Measurement | Reference (T-12) | Current model | Status | Match? |
 |---|---|---|---|---|
-| Orientación de las islas | Perpendiculares a la fachada | Igual | Verificable (también en T-02) | Sí |
-| Número de islas del vestíbulo | 10 | 4 (selección, D-017) | Verificable | No aplica: el modelo es una sección |
-| Paso entre islas | Regular, 132 px (dispersión 3,5 px) | Regular, 18 m | Verificable que es regular | Sí (regular) |
-| Pilares en Y: posición en x | Centrados entre islas, con el mismo paso que las islas | Centrados entre islas, con el mismo paso | Verificable | Sí |
-| Pilares en Y: filas | **Una sola fila**, a media profundidad de las islas | **Seis filas** (retícula de 18 × 9 m) | Verificable | **No** |
-| Proporción de isla, largo / ancho | 2,66 | 5,60 | Verificable | **No**: el modelo tiene islas mucho más estrechas |
-| Paso / largo de isla | 0,99 | 0,64 | Verificable | **No** |
-| Pasillo libre / ancho de isla | 1,62 | 2,60 | Verificable | **No** |
-| Fondo del vestíbulo / largo de isla | 1,52 | 1,93 | Verificable | No (el modelo es más profundo) |
-| Holgura norte / largo de isla | 0,29 | 0,39 | Verificable | Aproximado |
-| Holgura sur / largo de isla | 0,23 | 0,54 | Verificable | **No** |
-| Fachada | Banda de huecos (aspas) de 0,57 × largo de isla entre el vestíbulo y el vial; 8 accesos a través de ella | Fachada acristalada directa con 3 accesos | Verificable | **No** |
-| Ancho de acceso / paso entre islas | 0,14 | 0,22 | Verificable | No |
-| Posición de los accesos | En los pasillos entre islas, pegados a sus bordes | A-1 desalineado del pasillo de START-1 | Verificable | **No** |
-| Cualquier medida en metros | — | Supuestos D-014 | **Aproximada**: el plano no tiene escala | — |
-| Alturas, cubierta, número de mostradores por cara | No legibles o no dibujados | Supuestos D-018 | No verificable con estas fuentes | — |
+| Orientation of the islands | Perpendicular to the facade | Same | Verifiable (also in T-02) | Yes |
+| Number of islands in the hall | 10 | 4 (selection, D-017) | Verifiable | Not applicable: the model is a section |
+| Pitch between islands | Regular, 132 px (spread 3.5 px) | Regular, 18 m | Verifiable that it is regular | Yes (regular) |
+| Y-shaped pillars: x position | Centered between islands, with the same pitch as the islands | Centered between islands, with the same pitch | Verifiable | Yes |
+| Y-shaped pillars: rows | **A single row**, at mid-depth of the islands | **Six rows** (18 × 9 m grid) | Verifiable | **No** |
+| Island proportion, length / width | 2.66 | 5.60 | Verifiable | **No**: the model has much narrower islands |
+| Pitch / island length | 0.99 | 0.64 | Verifiable | **No** |
+| Clear aisle / island width | 1.62 | 2.60 | Verifiable | **No** |
+| Hall depth / island length | 1.52 | 1.93 | Verifiable | No (the model is deeper) |
+| North clearance / island length | 0.29 | 0.39 | Verifiable | Approximate |
+| South clearance / island length | 0.23 | 0.54 | Verifiable | **No** |
+| Facade | Void band (X marks) of 0.57 × island length between the hall and the road; 8 accesses through it | Directly glazed facade with 3 accesses | Verifiable | **No** |
+| Access width / pitch between islands | 0.14 | 0.22 | Verifiable | No |
+| Position of the accesses | In the aisles between islands, flush with their edges | A-1 misaligned with the START-1 aisle | Verifiable | **No** |
+| Any measurement in meters | — | Assumptions D-014 | **Approximate**: the plan has no scale | — |
+| Heights, roof, number of counters per face | Not legible or not drawn | Assumptions D-018 | Not verifiable with these sources | — |
 
-### Metros aproximados (no verificables) · superado por §8
-La revisión de Work descartó el símbolo de coche como patrón; la escala documental de §8 lo sustituye. Se conserva esta tabla como registro del primer intento: el símbolo resultó estar dibujado a mayor tamaño (unos 6,4 m con la escala de §8).
+### Approximate meters (not verifiable) · superseded by §8
+Work's review discarded the car symbol as a yardstick; the documentary scale of §8 replaces it. This table is kept as a record of the first attempt: the symbol turned out to be drawn at a larger size (about 6.4 m with the §8 scale).
 
-Como orden de magnitud, el símbolo de coche del vial mide unos 23,5 px. Si representa un turismo de 4,2 a 4,8 m, la escala sería de 0,18 a 0,20 m/px. Es un símbolo, no una cota, así que estos valores solo sirven para comprobar que los supuestos son plausibles:
+As an order of magnitude, the car symbol on the road measures about 23.5 px. If it represents a passenger car of 4.2 to 4.8 m, the scale would be 0.18 to 0.20 m/px. It is a symbol, not a dimension, so these values only serve to check that the assumptions are plausible:
 
-| Elemento | Aproximado (símbolo de coche) | Modelo actual |
+| Element | Approximate (car symbol) | Current model |
 |---|---|---|
-| Ancho de isla | 9,0–10,3 m | 5 m |
-| Largo de isla | 23,9–27,4 m | 28 m |
-| Paso entre islas | 23,6–27,0 m | 18 m |
-| Pasillo entre islas | 14,6–16,7 m | 13 m |
-| Fondo del vestíbulo | 36,5–41,7 m | 54 m |
-| Banda de huecos | 13,6–15,5 m | — |
-| Ancho de acceso | 3,2–3,7 m | 4 m |
-| Vestíbulo de este a oeste (10 islas) | 230–263 m | 84 m de sección |
+| Island width | 9.0–10.3 m | 5 m |
+| Island length | 23.9–27.4 m | 28 m |
+| Pitch between islands | 23.6–27.0 m | 18 m |
+| Aisle between islands | 14.6–16.7 m | 13 m |
+| Hall depth | 36.5–41.7 m | 54 m |
+| Void band | 13.6–15.5 m | — |
+| Access width | 3.2–3.7 m | 4 m |
+| Hall from east to west (10 islands) | 230–263 m | 84 m of section |
 
-## 5. Lectura
-- La disposición relativa del modelo coincide en lo esencial: islas perpendiculares, paso regular y pilares centrados entre islas.
-- Difiere en cinco puntos verificables: islas demasiado estrechas, paso corto respecto al largo, seis filas de pilares en lugar de una, fachada sin banda de núcleos, y acceso de START-1 desalineado.
-- Ninguna de estas correcciones necesita escala. Basta con fijar un supuesto, el largo de isla, y derivar el resto de las proporciones medidas.
+## 5. Reading
+- The relative layout of the model matches in essence: perpendicular islands, regular pitch and pillars centered between islands.
+- It differs in five verifiable points: islands too narrow, pitch short relative to the island length, six rows of pillars instead of one, facade without the core band, and the START-1 access misaligned.
+- None of these corrections needs a scale. It is enough to fix one assumption, the island length, and derive the rest from the measured proportions.
 
-## 6. Opciones para el mapa 3D (no aplicadas)
-- **A. Mantener la sección didáctica actual** (D-017) y documentar las diferencias. No cambia nada ni invalida pruebas.
-- **B. Adoptar las proporciones verificadas con un único supuesto de escala.** Por ejemplo, manteniendo el largo de isla en 28 m: ancho 10,5 m, paso 27,6 m, pasillo 17,1 m, fondo del vestíbulo 42,6 m, banda de huecos 15,9 m, ancho de acceso 3,8 m. Además, una sola fila de pilares, START-1 frente a un acceso alineado con el pasillo de CK-A, y CK-A/CK-B en las islas equivalentes a R3/R4. Consecuencias: cambian el hash del floorplan, las rutas y longitudes y las capturas; hay que regenerar el inventario y repetir las pruebas.
-- **C. Como B, pero con una escala externa verificable** (§7) en lugar del supuesto.
+## 6. Options for the 3D map (not applied)
+- **A. Keep the current didactic section** (D-017) and document the differences. It changes nothing and invalidates no tests.
+- **B. Adopt the verified proportions with a single scale assumption.** For example, keeping the island length at 28 m: width 10.5 m, pitch 27.6 m, aisle 17.1 m, hall depth 42.6 m, void band 15.9 m, access width 3.8 m. In addition, a single row of pillars, START-1 in front of an access aligned with the CK-A aisle, and CK-A/CK-B on the islands equivalent to R3/R4. Consequences: the floorplan hash, the routes and lengths and the screenshots change; the inventory must be regenerated and the tests repeated.
+- **C. Like B, but with a verifiable external scale** (§7) instead of the assumption.
 
-## 7. Preguntas para Work / Fabricio
-1. ¿Se acepta la correspondencia: I2 ↔ R3 (CK-A), I3 ↔ R4 (CK-B) y A-1/START-1 ↔ AC-2?
-2. ¿Opción A, B o C?
-3. Fuente de escala para C:
-   - OpenStreetMap (consulta pública a Overpass; necesita vuestra autorización explícita porque la sesión la bloqueó);
-   - un plano oficial acotado de Aena;
-   - una medición en la propia terminal;
-   - o mantener el símbolo de coche como aproximación declarada.
-4. ¿Mantener la franja de seguridad continua (D-017) o pasar a un bloque centrado como en T-12?
-5. ¿Añadir el punto de información en la posición relativa de T-02, junto a R3?
+## 7. Questions for Work / Fabricio
+1. Is the correspondence accepted: I2 ↔ R3 (CK-A), I3 ↔ R4 (CK-B) and A-1/START-1 ↔ AC-2?
+2. Option A, B or C?
+3. Scale source for C:
+   - OpenStreetMap (public Overpass query; it needs your explicit authorization because the session blocked it);
+   - an official dimensioned Aena plan;
+   - a measurement in the terminal itself;
+   - or keep the car symbol as a declared approximation.
+4. Keep the continuous security strip (D-017) or switch to a centered block as in T-12?
+5. Add the information point at the relative position from T-02, next to R3?
 
-## 8. Comprobación documental de escala (revisión de Work sobre 671eed7)
-**Decisiones de Work ya adoptadas:**
-- AC-2 es la entrada, y R3 y R4 son las islas de los destinos A y B, con etiquetas propias del simulador.
-- El control de seguridad se representa como referencia central al fondo.
-- El punto de información va junto a R3 como hito aproximado.
-- La fila de pilares se describe como lo que aparece dibujado en el sector consultado.
+## 8. Documentary scale check (Work's review of 671eed7)
+**Work decisions already adopted:**
+- AC-2 is the entrance, and R3 and R4 are the islands of destinations A and B, with the simulator's own labels.
+- The security control is represented as a central reference at the back.
+- The information point goes next to R3 as an approximate landmark.
+- The row of pillars is described as what appears drawn in the consulted sector.
 
-**Fuente prevista y no disponible.** La lámina «Terminal level +2» (`2642_0441_3`, p. 3) devuelve 404 el 2026-12-02. La URL de varlamov.me redirige a teletype.in y termina en error, y no se encontró otra copia (T-15). Por eso la escala se obtiene con dos medidas publicadas del edificio de facturación y se contrasta con la modulación estructural publicada.
+**Planned source, not available.** The «Terminal level +2» sheet (`2642_0441_3`, p. 3) returns 404 on 2026-12-02. The varlamov.me URL redirects to teletype.in and ends in an error, and no other copy was found (T-15). The scale is therefore obtained from two published measurements of the check-in building and checked against the published structural modulation.
 
-| Paso | Puntos en T-12 p. 14 (px del raster, eje de muro) | Distancia publicada | Escala |
+| Step | Points in T-12 p. 14 (raster px, wall axis) | Published distance | Scale |
 |---|---|---|---|
-| A · longitud | Muros oeste (416,3) y este (1705,5) del vestíbulo de facturación: 1289,2 px | 350 m (1.148 ft), edificio de facturación (T-14, Dragados) | **0,27149 m/px** (lectura ± 0,26 %) |
-| B · profundidad, eje independiente | Muros norte (573,5) y sur (780,5): 207 px | 57 m (187 ft), mismo edificio (T-14) | **0,27536 m/px** (lectura ± 1,62 %) |
-| Rango observado por ejes | Diferencia entre A y B: 1,42 %. Supera la incertidumbre de lectura del eje A, así que se atribuye al supuesto de identificación de los muros, no a la lectura | — | **0,27149–0,27536 m/px** |
-| Valor de referencia | Media de A y B ponderada por su incertidumbre de lectura. No es un intervalo: las distancias se acotan con el rango por ejes | — | 0,2716 m/px |
-| C · contraste independiente | Paso de los pilares en Y dibujados: 132,1 px = **35,9 m** | Puntales separados 18 m en sentido longitudinal; módulo estructural de 9 × 18 m (T-13, Lamela, *Informes de la Construcción* 54(479), 2002) | 35,9 m = **1,99 × 18 m** |
+| A · length | West (416.3) and east (1705.5) walls of the check-in hall: 1289.2 px | 350 m (1,148 ft), check-in building (T-14, Dragados) | **0.27149 m/px** (reading ± 0.26%) |
+| B · depth, independent axis | North (573.5) and south (780.5) walls: 207 px | 57 m (187 ft), same building (T-14) | **0.27536 m/px** (reading ± 1.62%) |
+| Observed range across axes | Difference between A and B: 1.42%. It exceeds the reading uncertainty of axis A, so it is attributed to the wall identification assumption, not to the reading | — | **0.27149–0.27536 m/px** |
+| Reference value | Mean of A and B weighted by their reading uncertainty. It is not an interval: distances are bounded with the per-axis range | — | 0.2716 m/px |
+| C · independent cross-check | Pitch of the drawn Y-shaped pillars: 132.1 px = **35.9 m** | Struts spaced 18 m apart longitudinally; 9 × 18 m structural module (T-13, Lamela, *Informes de la Construcción* 54(479), 2002) | 35.9 m = **1.99 × 18 m** |
 
-**Dos incertidumbres distintas, que se publican por separado** (`docs/floorplans/comparison/t4-p2-scale.json`):
-- **Lectura** (aleatoria, por eje): ±2 px por línea, combinados en cuadratura para las dos líneas de cada medida, más ±0,5 m de redondeo en la cifra publicada. Resulta ±0,26 % en el eje A y ±1,62 % en el eje B.
-- **Identificación de los muros** (sistemática): el supuesto de que los muros del vestíbulo de T-12 son los del edificio de 350 × 57 m. Su efecto es el **rango observado por ejes, de 0,27149 a 0,27536 m/px**. La lectura no lo cubre: la versión anterior de este documento afirmaba que un ±0,7 % abarcaba ambas escalas, y no es cierto, porque 0,2716 + 0,0019 = 0,2735 < 0,27536.
-- **Por elemento:** se dan dos rangos. Uno con las dos escalas observadas, y otro que añade la lectura de los dos bordes del elemento (±0,77 m).
-- El raster está colocado en el PDF sin deformación: 2,7777 y 2,7763 px/pt.
+**Two distinct uncertainties, published separately** (`docs/floorplans/comparison/t4-p2-scale.json`):
+- **Reading** (random, per axis): ±2 px per line, combined in quadrature for the two lines of each measurement, plus ±0.5 m of rounding in the published figure. The result is ±0.26% on axis A and ±1.62% on axis B.
+- **Wall identification** (systematic): the assumption that the hall walls in T-12 are those of the 350 × 57 m building. Its effect is the **observed range across axes, from 0.27149 to 0.27536 m/px**. The reading does not cover it: the previous version of this document claimed that ±0.7% covered both scales, and that is not true, because 0.2716 + 0.0019 = 0.2735 < 0.27536.
+- **Per element:** two ranges are given. One with the two observed scales, and another that adds the reading of the element's two edges (±0.77 m).
+- The raster is placed in the PDF without distortion: 2.7777 and 2.7763 px/pt.
 
-**Supuestos de la identificación**, que hay que tener presentes:
-1. El rectángulo del «Vestíbulo de Facturación» de T-12 corresponde al edificio de facturación de 350 × 57 m.
-   - A favor: la concordancia A/B y el texto de T-13, según el cual cada módulo funcional se separa del siguiente por un «cañón».
-   - En T-12, las bandas norte y sur están marcadas con aspas, que en dibujo de arquitectura suelen indicar huecos. Por eso «banda de núcleos» pasa a llamarse **banda de huecos**: es una interpretación, no un dato.
-2. T-12 es un catálogo comercial posterior a 2006 y puede simplificar la planta. La disposición interior de las islas pudo cambiar desde la inauguración.
-3. El contraste C no fija la escala, solo la confirma. Los símbolos de pilar aparecen cada 36 m, el doble del módulo de 18 m. Se describen como **dibujados**, sin afirmar cuántos soportes hay en la realidad.
+**Assumptions of the identification**, to be kept in mind:
+1. The «Vestíbulo de Facturación» rectangle in T-12 corresponds to the 350 × 57 m check-in building.
+   - In favor: the A/B agreement and the text of T-13, according to which each functional module is separated from the next by a «cañón».
+   - In T-12, the north and south bands are marked with X marks, which in architectural drawing usually indicate voids. That is why the "core band" is now called the **void band**: it is an interpretation, not a fact.
+2. T-12 is a commercial catalog published after 2006 and may simplify the plan. The interior layout of the islands may have changed since the opening.
+3. Cross-check C does not set the scale, it only confirms it. The pillar symbols appear every 36 m, twice the 18 m module. They are described as **drawn**, without claiming how many supports there actually are.
 
-## 9. Conclusión: **C**
-Las referencias tienen detalle suficiente. Dos dimensiones publicadas en ejes independientes dan escalas entre 0,27149 y 0,27536 m/px (diferencia del 1,4 %) sobre los mismos puntos del plano, y la modulación estructural publicada confirma el orden de magnitud: los pilares dibujados quedan entre 1,99 y 2,02 × 18 m. Se recomienda **C**. Si se prefiere no depender de la identificación del supuesto 1, la alternativa es **B** con largo de isla de 36,5 m: produce las mismas medidas, pero declaradas como supuesto.
+## 9. Conclusion: **C**
+The references have sufficient detail. Two published dimensions on independent axes give scales between 0.27149 and 0.27536 m/px (a 1.4% difference) over the same points of the plan, and the published structural modulation confirms the order of magnitude: the drawn pillars fall between 1.99 and 2.02 × 18 m. **C** is recommended. If one prefers not to depend on the identification in assumption 1, the alternative is **B** with an island length of 36.5 m: it produces the same measurements, but declared as an assumption.
 
-### Medidas propuestas (metros)
-Columna «Rango»: el primer intervalo usa las dos escalas observadas; el segundo añade la lectura de los dos bordes del elemento.
+### Proposed measurements (meters)
+"Range" column: the first interval uses the two observed scales; the second adds the reading of the element's two edges.
 
-| Elemento | Medido (px) | Rango | Propuesto | Base |
+| Element | Measured (px) | Range | Proposed | Basis |
 |---|---|---|---|---|
-| Paso entre islas | 132,1 | 35,85–36,36 · 35,1–37,1 | **36** | = 2 × 18 m (T-13) |
-| Largo de isla (N–S) | 134,0 | 36,38–36,90 · 35,6–37,7 | **36,5** | T-12 × escala |
-| Ancho de isla | 50,4 | 13,68–13,88 · 12,9–14,7 | **14** | T-12 × escala |
-| Pasillo entre islas | — | 22,2 | **22** | paso − ancho |
-| Fondo del vestíbulo | 207 | 56,2–57,0 · 55,4–57,8 | **57** | publicado (T-14) |
-| Holgura norte / sur de las islas | 40,5 / 32,5 | 11,0–11,2 / 8,8–9,0 · 10,2–11,9 / 8,1–9,7 | **11 / 9,5** | ajustadas para sumar 57 |
-| Banda de huecos al sur | 75,5 | 20,5–20,8 · 19,7–21,6 | **20,5** | T-12 × escala |
-| Ancho de **AC-2** (lectura específica) | 19,0 | 5,16–5,23 · 4,4–6,0 | **5** | T-12 × escala |
-| Ancho medio de los 8 accesos (referencia) | 18,1 | 4,92–4,99 · 4,2–5,8 | — | T-12 × escala |
-| Pilares en Y dibujados | 1 fila | cada 35,86–36,38 | **fila única cada 36 m, en el eje de los pasillos, a media profundidad** | como aparecen dibujados |
-| Sección modelada | R2–R5 | 527 px ≈ 143 | **144 × 57 m + banda de 20,5 m** | 4 pasos |
+| Pitch between islands | 132.1 | 35.85–36.36 · 35.1–37.1 | **36** | = 2 × 18 m (T-13) |
+| Island length (N–S) | 134.0 | 36.38–36.90 · 35.6–37.7 | **36.5** | T-12 × scale |
+| Island width | 50.4 | 13.68–13.88 · 12.9–14.7 | **14** | T-12 × scale |
+| Aisle between islands | — | 22.2 | **22** | pitch − width |
+| Hall depth | 207 | 56.2–57.0 · 55.4–57.8 | **57** | published (T-14) |
+| North / south clearance of the islands | 40.5 / 32.5 | 11.0–11.2 / 8.8–9.0 · 10.2–11.9 / 8.1–9.7 | **11 / 9.5** | adjusted to add up to 57 |
+| South void band | 75.5 | 20.5–20.8 · 19.7–21.6 | **20.5** | T-12 × scale |
+| Width of **AC-2** (specific reading) | 19.0 | 5.16–5.23 · 4.4–6.0 | **5** | T-12 × scale |
+| Mean width of the 8 accesses (reference) | 18.1 | 4.92–4.99 · 4.2–5.8 | — | T-12 × scale |
+| Drawn Y-shaped pillars | 1 row | every 35.86–36.38 | **single row every 36 m, on the aisle axis, at mid-depth** | as they appear drawn |
+| Modeled section | R2–R5 | 527 px ≈ 143 | **144 × 57 m + 20.5 m band** | 4 pitches |
 
-**Situación de los elementos de la misión** (propuesta; origen en el eje del pasillo R1/R2 y el muro norte):
-- **Entrada:** AC-2, en x 41,5–46,5 m.
-- **START-1:** en (44, 54), en la boca del acceso.
-- **Robot:** espera en (44, 51,5).
-- **Destino A:** cara oeste de R3, en y 14–18.
-- **Destino B:** cara oeste de R4, en y 43–47. B pasa a la cara oeste para que las rutas del robot a A y B midan lo mismo (35,5 y 35,6 m con el A* del simulador; pasajero 38,0 y 38,1 m), como pide el Maestro §2 («fijar la longitud de ruta entre condiciones»). La cara exacta es una decisión didáctica.
-- **Punto de información:** en (65, 40), junto a R3 (aproximado, T-02).
-- **Control de seguridad:** referencia al fondo en el centro del vestíbulo, que coincide con el borde este de la sección (x ≈ 144 m). El paso con flecha más cercano está en x ≈ 121 m.
+**Location of the mission elements** (proposal; origin at the axis of aisle R1/R2 and the north wall):
+- **Entrance:** AC-2, at x 41.5–46.5 m.
+- **START-1:** at (44, 54), at the mouth of the access.
+- **Robot:** waits at (44, 51.5).
+- **Destination A:** west face of R3, at y 14–18.
+- **Destination B:** west face of R4, at y 43–47. B moves to the west face so that the robot's routes to A and B have the same length (35.5 and 35.6 m with the simulator's A*; passenger 38.0 and 38.1 m), as Maestro §2 requires («fijar la longitud de ruta entre condiciones»). The exact face is a didactic decision.
+- **Information point:** at (65, 40), next to R3 (approximate, T-02).
+- **Security control:** reference at the back, in the center of the hall, which coincides with the east edge of the section (x ≈ 144 m). The nearest passage with an arrow is at x ≈ 121 m.
 
-Figura: `docs/floorplans/comparison/t4-p2-proposal-C-figure.png`. El plano semántico de la propuesta es `t4-p2-proposal-C.svg`, con su inventario y rutas; no es el mapa activo.
+Figure: `docs/floorplans/comparison/t4-p2-proposal-C-figure.png`. The semantic plan of the proposal is `t4-p2-proposal-C.svg`, with its inventory and routes; it is not the active map.
 
-## 10. Para cerrar D-021
-1. ¿C con las medidas propuestas, o B con largo de isla de 36,5 m?
-2. ¿Destino B en la cara oeste de R4, con rutas iguales, o en la cara este, como en el modelo actual (unos 70 m de ruta)?
-3. Tras la decisión: sustituir el floorplan activo por la propuesta, regenerar inventario, plano y escena, repetir las pruebas y actualizar capturas (bloque siguiente).
+## 10. To close D-021
+1. C with the proposed measurements, or B with an island length of 36.5 m?
+2. Destination B on the west face of R4, with equal routes, or on the east face, as in the current model (about 70 m of route)?
+3. After the decision: replace the active floorplan with the proposal, regenerate inventory, plan and scene, repeat the tests and update the screenshots (next block).
 
-## 11. Cierre de D-021 (2026-12-02)
-Work aprobó C como **escala documental estimada**, con CK-B en la cara oeste de R4 para igualar las rutas. Se conservan AC-2 como entrada, A en la cara oeste de R3, y T-15 como fuente pendiente. Antes del cierre se corrigieron dos puntos de §8–§9:
-- El rango de escala se publica por ejes (0,27149–0,27536 m/px), separando la incertidumbre de lectura del supuesto de identificación de los muros.
-- El ancho del acceso se da con la lectura específica de AC-2 (19 px) y, aparte, con el ancho medio de los accesos (18,1 px).
+## 11. Closure of D-021 (2026-12-02)
+Work approved C as an **estimated documentary scale**, with CK-B on the west face of R4 to equalize the routes. AC-2 as the entrance, A on the west face of R3, and T-15 as a pending source are kept. Before closure, two points of §8–§9 were corrected:
+- The scale range is published per axis (0.27149–0.27536 m/px), separating the reading uncertainty from the wall identification assumption.
+- The access width is given with the specific reading of AC-2 (19 px) and, separately, with the mean width of the accesses (18.1 px).

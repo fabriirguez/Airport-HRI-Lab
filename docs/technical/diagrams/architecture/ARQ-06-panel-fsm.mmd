@@ -1,0 +1,29 @@
+%% ARQ-06 · Screens of the passenger panel (MissionSim, KIOSK_SCREENS) with the buttons that kioskModel shows.
+%% Edges observed with the real buttons of the panel and the commands of the C09 operator; checked by verify-architecture.ts.
+%% «automatic» = done by the engine in step(); route, screen_choice, clarification, information and redirect = C09 response kind.
+stateDiagram-v2
+  direction TB
+  [*] --> welcome
+  welcome --> choose : openDestinations() «Pedir ayuda» (Ask for help)
+  choose --> confirm : selectDestination()
+  confirm --> choose : openDestinations() «Cambiar» (Change)
+  confirm --> guiding : requestGuide() «Guíame» (Guide me)
+  guiding --> paused : stopRobot() «Detener» (Stop)
+  paused --> guiding : resumeRobot() «Reanudar» (Resume)
+  paused --> choose : openDestinations() «Cambiar destino» (Change destination)
+  guiding --> follow_wait : automatic · step() · robot.follow_lost
+  follow_wait --> guiding : resumeRobot() «Reanudar» · robot.follow_resumed
+  follow_wait --> choose : openDestinations() «Cambiar destino»
+  guiding --> arrived : automatic · step() · robot.arrived
+  arrived --> choose : openDestinations() «Elegir otro mostrador» (Choose another counter)
+  welcome --> confirm : C09 wizardRespond() route
+  welcome --> wizard_reply : C09 wizardRespond() clarification, information or redirect
+  welcome --> choose : C09 wizardRespond() screen_choice
+  choose --> confirm : C09 wizardRespond() route
+  choose --> wizard_reply : C09 wizardRespond() clarification, information or redirect
+  confirm --> choose : C09 wizardRespond() screen_choice
+  confirm --> wizard_reply : C09 wizardRespond() clarification, information or redirect
+  wizard_reply --> confirm : C09 wizardRespond() route
+  wizard_reply --> choose : C09 wizardRespond() screen_choice
+  note right of welcome : In C09 the welcome screen has no button. resetAttempt() returns to welcome without robot.screen_changed
+  note right of guiding : Panel view (kioskModel) by precedence success, standby, out_of_range (more than 4 m), screen

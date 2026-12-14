@@ -1,45 +1,45 @@
 # Airport HRI Lab
 
-Simulador web 3D (React + TypeScript + Three.js) para evaluar la interacción pasajero–robot de servicio aeroportuario como instrumento académico. No es un videojuego ni una demo visual.
+3D web simulator (React + TypeScript + Three.js) for evaluating passenger–airport service robot interaction as an academic instrument. It is not a video game or a visual demo.
 
-## Regla prioritaria: sin suposiciones
-- Nunca inventar hechos, especificaciones del robot, dimensiones de la terminal, referencias bibliográficas, páginas, DOIs, resultados ni intención del usuario.
-- Toda afirmación sobre el sistema de referencia (robot de Incheon 2026) o sobre la T4 debe estar respaldada por una entrada de `SOURCE_REGISTER.md`. Si no hay fuente, se etiqueta como **SUPUESTO DE SIMULACIÓN** y se registra en `DECISIONS.md`.
-- Ante duda con efecto en producto, datos, metodología o contratos: preguntar al usuario. Detalles de implementación sin ese efecto: decidir y anotar en el informe de fase.
-- No usar "AirStar" como nombre comercial del robot de 2026. No inventar fabricante, sensores, dimensiones ni modelo.
+## Priority rule: no assumptions
+- Never invent facts, robot specifications, terminal dimensions, bibliographic references, pages, DOIs, results or the user's intent.
+- Every statement about the reference system (the 2026 Incheon robot) or about T4 must be backed by an entry in `SOURCE_REGISTER.md`. Without a source, it is labeled **SIMULATION ASSUMPTION** and recorded in `DECISIONS.md`.
+- When in doubt about something that affects the product, data, methodology or contracts: ask the user. Implementation details without that effect: decide and note them in the phase report.
+- Do not use "AirStar" as the commercial name of the 2026 robot. Do not invent manufacturer, sensors, dimensions or model.
 
 ## Roles (Maestro v1, 2026-12-01)
-- Fabricio (usuario): aprueba escenario, casos, materiales y la autorización de cada fase de implementación.
-- ChatGPT Work: dirección técnica, planificación, consolidación de decisiones, auditoría de evidencias y registro de aprobaciones. Mantiene la versión vigente: `docs/academic/Airport_HRI_Lab_Maestro_v1.md`.
-- Claude Desktop: investigación académica, páginas y fichas de usabilidad, registro de fuentes (`docs/academic/Registro_de_fuentes_Airport_HRI_Lab.xlsx`, IDs F01–F29 y R01–R04, que se conservan).
-- Claude Code (este agente): desarrollo completo del simulador, pruebas, documentación técnica, registro técnico de fuentes y decisiones. Presenta propuestas a Work; no implementa fases sin autorización de Fabricio.
-- Codex: revisión de código al cerrar tareas pesadas (`codex review`), cuando el usuario lo pida.
+- Fabricio (user): approves the scenario, cases, materials and the authorization of each implementation phase.
+- ChatGPT Work: technical direction, planning, consolidation of decisions, evidence audit and record of approvals. Maintains the current version: `docs/academic/Airport_HRI_Lab_Maestro_v1.md`.
+- Claude Desktop: academic research, usability pages and technique sheets, source register (`docs/academic/Registro_de_fuentes_Airport_HRI_Lab.xlsx`, IDs F01–F29 and R01–R04, which are kept).
+- Claude Code (this agent): full development of the simulator, tests, technical documentation, technical source register and decisions. Presents proposals to Work; does not implement phases without Fabricio's authorization.
+- Codex: code review when closing heavy tasks (`codex review`), when the user asks for it.
 
-## Documentos de referencia vigentes
-- `docs/academic/Airport_HRI_Lab_Maestro_v1.md` (requisitos académicos y funcionales aprobados) y `docs/academic/AIRPORT_HRI_LAB_CONTEXTO.md` (R1–R15). Si chocan con un documento técnico de este repo, prevalece el maestro y se registra el ajuste en `DECISIONS.md`.
-- Regla de alcance: cada función del simulador debe servir a una técnica o caso de `docs/TRACEABILITY.md`; lo que no sirva a ninguno, no se construye.
+## Current reference documents
+- `docs/academic/Airport_HRI_Lab_Maestro_v1.md` (approved academic and functional requirements) and `docs/academic/AIRPORT_HRI_LAB_CONTEXTO.md` (R1–R15). If they conflict with a technical document of this repo, the master document prevails and the adjustment is recorded in `DECISIONS.md`.
+- Scope rule: every function of the simulator must serve a technique or case of `docs/TRACEABILITY.md`; whatever serves none is not built.
 
-## Trabajo por fases
-- El roadmap y los criterios de aceptación están en `docs/ROADMAP.md`. Cada fase produce `docs/phases/PHASE_N_REPORT.md` usando `docs/templates/PHASE_REPORT_TEMPLATE.md`.
-- No iniciar la fase N+1 sin revisión explícita del usuario sobre el informe de la fase N.
-- Cada fase incluye: objetivos y criterios de aceptación, implementación real, pruebas ejecutadas (con salida), decisiones documentadas, informe final con limitaciones y siguientes pasos.
+## Working in phases
+- The roadmap and the acceptance criteria are in `docs/ROADMAP.md`. Each phase produces `docs/phases/PHASE_N_REPORT.md` using `docs/templates/PHASE_REPORT_TEMPLATE.md`.
+- Do not start phase N+1 without the user's explicit review of the report of phase N.
+- Each phase includes: objectives and acceptance criteria, real implementation, tests run (with output), documented decisions, final report with limitations and next steps.
 
-## Convenciones
-- Documentación del proyecto en español. Código, identificadores, comentarios, tests, mensajes de commit y nombres de archivo técnicos en inglés.
-- Stack: React, TypeScript, Vite, Three.js, React Three Fiber, Zustand, Vitest, Playwright. Sin backend, bases de datos, ROS 2 ni servicios externos salvo decisión registrada.
-- Arquitectura modular según `docs/ARCHITECTURE.md`: la lógica de simulación (`src/sim`) no depende de React ni de Three.js y es testeable en Node.
-- Separar siempre **métricas internas de simulación** (`sim.*`: posiciones, tiempos del motor, eventos del robot) de **datos de participantes humanos** (`participant.*`: respuestas, tiempos de tarea observados, cuestionarios). Nunca mezclarlos en la misma tabla sin columna de origen.
-- Unidades SI; 1 unidad de escena = 1 metro; eje Y hacia arriba.
-- Assets 3D de terceros solo con licencia registrada en `assets/MANIFEST.md` (CC0, CC-BY con atribución, o propio). Sin licencia verificable, no se incorpora.
+## Conventions
+- Project documentation in English (D-035, Fabricio, 2026-12-12). The Spanish originals of the documents translated in phase E are kept verbatim in `docs/history/es/`, and `README.es.md` is the Spanish entry point. Text produced by the frozen simulator (its user interface and `docs/STATE_CATALOGUE.md`) stays in Spanish. Code, identifiers, comments, tests, commit messages and technical file names in English. *(Until 2026-12-12 the convention was project documentation in Spanish, D-012.)*
+- Stack: React, TypeScript, Vite, Three.js, React Three Fiber, Zustand, Vitest, Playwright. No backend, databases, ROS 2 or external services unless a recorded decision says otherwise.
+- Modular architecture according to `docs/ARCHITECTURE.md`: the simulation logic (`src/sim`) does not depend on React or Three.js and is testable in Node.
+- Always separate **internal simulation metrics** (`sim.*`: positions, engine times, robot events) from **human participant data** (`participant.*`: answers, observed task times, questionnaires). Never mix them in the same table without an origin column.
+- SI units; 1 scene unit = 1 meter; Y axis up.
+- Third-party 3D assets only with a license recorded in `assets/MANIFEST.md` (CC0, CC-BY with attribution, or own). Without a verifiable license, it is not incorporated.
 
-## Rigor académico y trazabilidad
-- `SOURCE_REGISTER.md`: toda fuente con ID, URL, fecha de acceso, estado (verificada / secundaria / pendiente) y qué afirma y qué NO afirma.
-- `ROBOT_SPECIFICATION.md`: tabla de hechos documentados frente a supuestos de simulación, cada uno con su fuente o su ID de decisión.
-- `DECISIONS.md`: registro tipo ADR (ID, fecha, contexto, decisión, alternativas, consecuencias, estado).
-- Las referencias bibliográficas candidatas se marcan "pendiente de verificación por el equipo de investigación" hasta que ChatGPT/usuario confirmen DOI y páginas.
+## Academic rigor and traceability
+- `SOURCE_REGISTER.md`: every source with ID, URL, access date, status (verified / secondary / pending) and what it states and what it does NOT state.
+- `ROBOT_SPECIFICATION.md`: table of documented facts versus simulation assumptions, each with its source or its decision ID.
+- `DECISIONS.md`: ADR-style record (ID, date, context, decision, alternatives, consequences, status).
+- Candidate bibliographic references are marked "pending verification by the research team" until ChatGPT/the user confirm DOI and pages.
 
-## Verificación y cierre
-- Ejecutar checks enfocados primero (`npm run typecheck`, `npm run test`), después los amplios (`npm run build`, `npm run e2e`) cuando cambien interfaces compartidas.
-- Informar qué cambió, qué se comprobó realmente, qué falló y qué quedó sin verificar. No declarar éxito sin salida de pruebas.
-- No hacer commit, push ni publicar sin que el usuario lo pida. El informe de fase se entrega antes del commit de cierre.
-- Al terminar una tarea pesada, preguntar si se quiere revisión con Codex.
+## Verification and closure
+- Run focused checks first (`npm run typecheck`, `npm run test`), then the broad ones (`npm run build`, `npm run e2e`) when shared interfaces change.
+- Report what changed, what was actually checked, what failed and what remained unverified. Do not declare success without test output.
+- Do not commit, push or publish unless the user asks. The phase report is delivered before the closing commit.
+- When a heavy task is finished, ask whether a Codex review is wanted.

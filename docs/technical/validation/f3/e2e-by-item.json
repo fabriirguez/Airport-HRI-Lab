@@ -1,0 +1,1724 @@
+{
+  "note": "F.3.2, classification corrected in F.3.1: end-to-end results of a real run of the frozen suite (Playwright JSON report of the clean clone of 7976663), each test assigned EXPLICITLY to the requested items it checks (tools/docs/validation/f3-e2e-map.ts, ASSIGN, with the reason of each). status «expected» = the test passed as written.",
+  "report": "11-e2e-third-report.json",
+  "playwright": "1.65.2",
+  "webServer": "npx vite build && npx vite preview --port 5179 --strictPort",
+  "stats": {
+    "startTime": "2026-12-14T09:52:01.378Z",
+    "duration": 1414449.182,
+    "expected": 122,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "total": 122,
+  "passed": 122,
+  "flaky": [],
+  "failed": [],
+  "assignmentProblems": [],
+  "outsideTheItems": [
+    "concepts.spec.ts:3 · robot proposals view (?view=robot-concepts), not one of the requested items",
+    "robot-b.spec.ts:72 · pure helper (turn criterion of the capture), no interface"
+  ],
+  "items": [
+    {
+      "item": "Production server (every test: build + vite preview)",
+      "tests": 122,
+      "passed": 122,
+      "specs": []
+    },
+    {
+      "item": "Interface · passenger",
+      "tests": 73,
+      "passed": 73,
+      "specs": [
+        "checkin.spec.ts:49",
+        "checkin.spec.ts:70",
+        "checkin.spec.ts:94",
+        "checkin.spec.ts:106",
+        "checkin.spec.ts:122",
+        "checkin.spec.ts:147",
+        "checkin.spec.ts:170",
+        "checkin.spec.ts:189",
+        "checkin.spec.ts:211",
+        "checkin.spec.ts:211",
+        "checkin.spec.ts:211",
+        "checkin.spec.ts:234",
+        "concepts.spec.ts:16",
+        "following.spec.ts:40",
+        "following.spec.ts:92",
+        "following.spec.ts:107",
+        "following.spec.ts:123",
+        "keyboard.spec.ts:27",
+        "keyboard.spec.ts:79",
+        "keyboard.spec.ts:105",
+        "keyboard.spec.ts:165",
+        "keyboard.spec.ts:165",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:27",
+        "layout.spec.ts:42",
+        "mission.spec.ts:52",
+        "mission.spec.ts:72",
+        "mission.spec.ts:143",
+        "mission.spec.ts:205",
+        "mission.spec.ts:236",
+        "mission.spec.ts:273",
+        "mission.spec.ts:284",
+        "offline.spec.ts:19",
+        "offline.spec.ts:19",
+        "reflow.spec.ts:13",
+        "reflow.spec.ts:13",
+        "reflow.spec.ts:36",
+        "replay.spec.ts:21",
+        "researcher-m7.spec.ts:65",
+        "robot-b.spec.ts:48",
+        "robot-b.spec.ts:86",
+        "robot-b.spec.ts:142",
+        "robot-b.spec.ts:155",
+        "robot-b.spec.ts:196",
+        "robot-b.spec.ts:230",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "screenreader.spec.ts:20",
+        "shortcuts.spec.ts:12",
+        "shortcuts.spec.ts:47",
+        "wizard.spec.ts:44",
+        "wizard.spec.ts:127",
+        "wizard.spec.ts:161",
+        "wizard.spec.ts:170",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:221"
+      ]
+    },
+    {
+      "item": "Interface · researcher",
+      "tests": 15,
+      "passed": 15,
+      "specs": [
+        "checkin.spec.ts:170",
+        "checkin.spec.ts:189",
+        "concepts.spec.ts:16",
+        "following.spec.ts:40",
+        "mission.spec.ts:72",
+        "mission.spec.ts:143",
+        "mission.spec.ts:180",
+        "mission.spec.ts:252",
+        "reflow.spec.ts:49",
+        "reflow.spec.ts:49",
+        "replay.spec.ts:21",
+        "researcher-m7.spec.ts:12",
+        "researcher-m7.spec.ts:33",
+        "robot-b.spec.ts:155",
+        "shortcuts.spec.ts:47"
+      ]
+    },
+    {
+      "item": "Interface · operator (C09)",
+      "tests": 9,
+      "passed": 9,
+      "specs": [
+        "wizard.spec.ts:44",
+        "wizard.spec.ts:116",
+        "wizard.spec.ts:127",
+        "wizard.spec.ts:136",
+        "wizard.spec.ts:144",
+        "wizard.spec.ts:170",
+        "wizard.spec.ts:190",
+        "wizard.spec.ts:221",
+        "wizard.spec.ts:230"
+      ]
+    },
+    {
+      "item": "Interface · replay (C10)",
+      "tests": 2,
+      "passed": 2,
+      "specs": [
+        "replay.spec.ts:21",
+        "replay.spec.ts:90"
+      ]
+    },
+    {
+      "item": "Interface · inspection (C01)",
+      "tests": 41,
+      "passed": 41,
+      "specs": [
+        "inspect.spec.ts:18",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:32",
+        "inspect.spec.ts:52",
+        "inspect.spec.ts:64",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12",
+        "robotScreen.spec.ts:12"
+      ]
+    },
+    {
+      "item": "Navigation · A/B scenario",
+      "tests": 16,
+      "passed": 16,
+      "specs": [
+        "following.spec.ts:40",
+        "following.spec.ts:92",
+        "following.spec.ts:107",
+        "keyboard.spec.ts:27",
+        "keyboard.spec.ts:79",
+        "mission.spec.ts:52",
+        "mission.spec.ts:72",
+        "mission.spec.ts:252",
+        "offline.spec.ts:19",
+        "replay.spec.ts:21",
+        "robot-b.spec.ts:86",
+        "robot-b.spec.ts:142",
+        "robot-b.spec.ts:155",
+        "robot-b.spec.ts:196",
+        "robot-b.spec.ts:230",
+        "screenreader.spec.ts:20"
+      ]
+    },
+    {
+      "item": "Navigation · check-in scenario",
+      "tests": 10,
+      "passed": 10,
+      "specs": [
+        "checkin.spec.ts:49",
+        "checkin.spec.ts:70",
+        "checkin.spec.ts:94",
+        "checkin.spec.ts:106",
+        "checkin.spec.ts:122",
+        "checkin.spec.ts:147",
+        "checkin.spec.ts:189",
+        "following.spec.ts:123",
+        "keyboard.spec.ts:105",
+        "offline.spec.ts:19"
+      ]
+    },
+    {
+      "item": "Adaptive following of the passenger",
+      "tests": 5,
+      "passed": 5,
+      "specs": [
+        "following.spec.ts:40",
+        "following.spec.ts:123",
+        "keyboard.spec.ts:79",
+        "keyboard.spec.ts:105",
+        "screenreader.spec.ts:20"
+      ]
+    },
+    {
+      "item": "Export of JSON sessions",
+      "tests": 11,
+      "passed": 11,
+      "specs": [
+        "following.spec.ts:123",
+        "keyboard.spec.ts:105",
+        "mission.spec.ts:72",
+        "mission.spec.ts:180",
+        "mission.spec.ts:205",
+        "offline.spec.ts:19",
+        "offline.spec.ts:19",
+        "reflow.spec.ts:49",
+        "reflow.spec.ts:49",
+        "replay.spec.ts:21",
+        "wizard.spec.ts:44"
+      ]
+    },
+    {
+      "item": "Wizard of Oz (C09)",
+      "tests": 14,
+      "passed": 14,
+      "specs": [
+        "replay.spec.ts:90",
+        "wizard.spec.ts:44",
+        "wizard.spec.ts:116",
+        "wizard.spec.ts:127",
+        "wizard.spec.ts:136",
+        "wizard.spec.ts:144",
+        "wizard.spec.ts:161",
+        "wizard.spec.ts:170",
+        "wizard.spec.ts:190",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:213",
+        "wizard.spec.ts:230"
+      ]
+    },
+    {
+      "item": "Replay of sessions (C10)",
+      "tests": 2,
+      "passed": 2,
+      "specs": [
+        "replay.spec.ts:21",
+        "replay.spec.ts:90"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "spec": "checkin.spec.ts:49",
+      "title": "entrance: boarding card without counters, board readable with the range of the flight (capture 1)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 8.3,
+      "items": [
+        "pas",
+        "ck"
+      ],
+      "why": "boarding pass and board at the entrance of the check-in scenario"
+    },
+    {
+      "spec": "checkin.spec.ts:70",
+      "title": "Compañero confirms the flight and its counters, then guides to the queue entrance of block A (capture 2)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 10.7,
+      "items": [
+        "pas",
+        "ck"
+      ],
+      "why": "robot confirms the flight and guides to the queue of block A"
+    },
+    {
+      "spec": "checkin.spec.ts:94",
+      "title": "flight ZK 1187 → queue entrance of block B (west face of R4)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 9.2,
+      "items": [
+        "pas",
+        "ck"
+      ],
+      "why": "guidance to the queue of block B"
+    },
+    {
+      "spec": "checkin.spec.ts:106",
+      "title": "a task that cites a desk number guides to that desk, not to the block queue",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.4,
+      "items": [
+        "pas",
+        "ck"
+      ],
+      "why": "a desk task guides to that desk"
+    },
+    {
+      "spec": "checkin.spec.ts:122",
+      "title": "asking for the other flight counts as an error; the right one is then guided",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 4.1,
+      "items": [
+        "pas",
+        "ck"
+      ],
+      "why": "wrong flight counted as an error, then guided"
+    },
+    {
+      "spec": "checkin.spec.ts:147",
+      "title": "arrival at the queue: the passenger follows to block A and succeeds (capture 3)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 53.4,
+      "items": [
+        "pas",
+        "ck"
+      ],
+      "why": "the passenger follows to block A and succeeds"
+    },
+    {
+      "spec": "checkin.spec.ts:170",
+      "title": "A/B mission: no check-in furniture in the passenger view nor in the researcher view (researcher capture)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 20.3,
+      "items": [
+        "pas",
+        "res"
+      ],
+      "why": "A/B: no check-in furniture in either view (scene content, no navigation)"
+    },
+    {
+      "spec": "checkin.spec.ts:189",
+      "title": "check-in scenario, desk task: furniture in both views and the minimap highlights the real zone of desk 785 (researcher capture)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 17.1,
+      "items": [
+        "pas",
+        "res",
+        "ck"
+      ],
+      "why": "desk task: furniture in both views, minimap zone of desk 785"
+    },
+    {
+      "spec": "checkin.spec.ts:211",
+      "title": "enlarged panel at 720 × 900 px: every field of the three rows is inside the window (capture)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.2,
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the enlarged check-in panel"
+    },
+    {
+      "spec": "checkin.spec.ts:211",
+      "title": "enlarged panel at 820 × 900 px: every field of the three rows is inside the window (capture)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.7,
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the enlarged check-in panel"
+    },
+    {
+      "spec": "checkin.spec.ts:211",
+      "title": "enlarged panel at 1280 × 900 px: every field of the three rows is inside the window (capture)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.1,
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the enlarged check-in panel"
+    },
+    {
+      "spec": "checkin.spec.ts:234",
+      "title": "3D board: bounds check passes in the browser; flight and counters at their base size, no name cut with the demo data",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.3,
+      "items": [
+        "pas"
+      ],
+      "why": "bounds of the 3D board"
+    },
+    {
+      "spec": "concepts.spec.ts:3",
+      "title": "robot proposals: explorer and boards render without errors",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 5.7,
+      "items": [],
+      "why": "robot proposals view (?view=robot-concepts), not one of the requested items"
+    },
+    {
+      "spec": "concepts.spec.ts:16",
+      "title": "the mission uses robot B «Compañero» in both views (D-025)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 6.7,
+      "items": [
+        "pas",
+        "res"
+      ],
+      "why": "robot B in the passenger and researcher views"
+    },
+    {
+      "spec": "following.spec.ts:40",
+      "title": "adaptive following, full cycle with the normal controls: follow → fall behind → wait → approach → «Reanudar» (captures)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 36,
+      "items": [
+        "pas",
+        "res",
+        "ab",
+        "fol"
+      ],
+      "why": "adaptive following: wait, recovery, «Reanudar», shown to the researcher"
+    },
+    {
+      "spec": "following.spec.ts:92",
+      "title": "collisions on: walking into the robot with the normal controls stops at its footprint, and the passenger can back away",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 7.1,
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "collisions on (fixed guiding): not adaptive following"
+    },
+    {
+      "spec": "following.spec.ts:107",
+      "title": "fixed guiding is the default: no following condition, no wait when the passenger stays behind",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 7.6,
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "fixed guiding is the default, no wait: the control of adaptive following, not the feature"
+    },
+    {
+      "spec": "following.spec.ts:123",
+      "title": "check-in + adaptive following + collisions: wait, revoked recovery, resume, success; conditions in the downloaded JSON",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 64,
+      "items": [
+        "pas",
+        "ck",
+        "fol",
+        "exp"
+      ],
+      "why": "check-in with adaptive following and collisions; conditions in the downloaded JSON"
+    },
+    {
+      "spec": "inspect.spec.ts:18",
+      "title": "index: one keyboard-reachable link per catalogued state, no axe violations",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 1.6,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-01 · Tarea sin empezar: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.9,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-02 · Bienvenida: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-03 · Elegir mostrador: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-04 · Elegir vuelo: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.1,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-05 · Confirmar mostrador: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-06 · Confirmar vuelo (cola de sus mostradores): direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.2,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-07 · Guiando: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-08 · Guiando a la cola del vuelo: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.5,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-09 · Pantalla fuera de alcance: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-10 · Pausa a petición del pasajero: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-11 · Cambiar destino durante la pausa: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-12 · Bloqueo por proximidad: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.9,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-13 · Espera: el pasajero se ha quedado atrás: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.9,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-14 · Espera: cerca, pero aún sin recuperar: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-15 · Espera: distancia recuperada: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.1,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-16 · El robot ha llegado y espera: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.1,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-17 · Éxito: el pasajero ha llegado: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.1,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-18 · Error: destino incorrecto pedido: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.5,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-19 · Error: mostrador incorrecto alcanzado: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.2,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-20 · Intento abandonado: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-21 · Panel de facturación legible: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-22 · Panel de facturación demasiado lejos: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.4,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-23 · Segunda ventana de pasajero: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 0.8,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-24 · C09 · Bienvenida: petición oral: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-25 · C09 · Primera aclaración: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-26 · C09 · Segunda aclaración: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-27 · C09 · Salida en pantalla (no es una aclaración): direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.2,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-28 · C09 · Destino fuera del catálogo: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.2,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-29 · C09 · Confirmación tramitada (mostrador A): direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-30 · C09 · Petición clara de B (discrepancia registrada): direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-31 · C09 · Explicación final: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:32",
+      "title": "ST-32 · C09 · Petición ajena a la tarea: direct access shows the declared state",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:52",
+      "title": "no-colour view (1.4.1): pause, block and wait stay distinguishable by their texts",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 9,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "inspect.spec.ts:64",
+      "title": "inspection is not a session: the researcher view never connects to it and its panel buttons do not act",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 8.4,
+      "items": [
+        "ins"
+      ],
+      "why": "inspection index and the catalogued states"
+    },
+    {
+      "spec": "keyboard.spec.ts:27",
+      "title": "A/B, fixed guiding (default): the whole task by keyboard — choose, change, confirm, stop, resume, success",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 48.9,
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "the whole A/B task by keyboard, fixed guiding"
+    },
+    {
+      "spec": "keyboard.spec.ts:79",
+      "title": "A/B, adaptive following: the wait and its recovery by keyboard («Reanudar» only after recovering)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 57,
+      "items": [
+        "pas",
+        "ab",
+        "fol"
+      ],
+      "why": "A/B, adaptive following: wait and recovery by keyboard"
+    },
+    {
+      "spec": "keyboard.spec.ts:105",
+      "title": "check-in, adaptive following + collisions: board (F, Esc, button), flight choice, stop/resume, wait/recovery, success; JSON exported by keyboard",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 77.5,
+      "items": [
+        "pas",
+        "ck",
+        "fol",
+        "exp"
+      ],
+      "why": "check-in, adaptive following and collisions by keyboard; JSON exported"
+    },
+    {
+      "spec": "keyboard.spec.ts:165",
+      "title": "task card (ab): Tab and Shift+Tab stay in the dialog; what is behind it is inert until «Empezar»",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.7,
+      "items": [
+        "pas"
+      ],
+      "why": "focus trap of the task card"
+    },
+    {
+      "spec": "keyboard.spec.ts:165",
+      "title": "task card (facturacion): Tab and Shift+Tab stay in the dialog; what is behind it is inert until «Empezar»",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.2,
+      "items": [
+        "pas"
+      ],
+      "why": "focus trap of the task card"
+    },
+    {
+      "spec": "layout.spec.ts:27",
+      "title": "facturacion at 641 × 720: controls, task strip and robot panel fully visible after «Empezar» (welcome and destination list)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
+    },
+    {
+      "spec": "layout.spec.ts:27",
+      "title": "facturacion at 800 × 720: controls, task strip and robot panel fully visible after «Empezar» (welcome and destination list)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.5,
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
+    },
+    {
+      "spec": "layout.spec.ts:27",
+      "title": "facturacion at 1024 × 720: controls, task strip and robot panel fully visible after «Empezar» (welcome and destination list)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.2,
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
+    },
+    {
+      "spec": "layout.spec.ts:27",
+      "title": "facturacion at 1280 × 720: controls, task strip and robot panel fully visible after «Empezar» (welcome and destination list)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.7,
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
+    },
+    {
+      "spec": "layout.spec.ts:27",
+      "title": "facturacion at 1440 × 720: controls, task strip and robot panel fully visible after «Empezar» (welcome and destination list)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.9,
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
+    },
+    {
+      "spec": "layout.spec.ts:27",
+      "title": "facturacion at 1920 × 720: controls, task strip and robot panel fully visible after «Empezar» (welcome and destination list)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.9,
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
+    },
+    {
+      "spec": "layout.spec.ts:27",
+      "title": "ab at 641 × 720: controls, task strip and robot panel fully visible after «Empezar» (welcome and destination list)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.7,
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
+    },
+    {
+      "spec": "layout.spec.ts:27",
+      "title": "ab at 800 × 720: controls, task strip and robot panel fully visible after «Empezar» (welcome and destination list)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.3,
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
+    },
+    {
+      "spec": "layout.spec.ts:27",
+      "title": "ab at 1024 × 720: controls, task strip and robot panel fully visible after «Empezar» (welcome and destination list)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.4,
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
+    },
+    {
+      "spec": "layout.spec.ts:27",
+      "title": "ab at 1280 × 720: controls, task strip and robot panel fully visible after «Empezar» (welcome and destination list)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.5,
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
+    },
+    {
+      "spec": "layout.spec.ts:27",
+      "title": "ab at 1440 × 720: controls, task strip and robot panel fully visible after «Empezar» (welcome and destination list)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.4,
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
+    },
+    {
+      "spec": "layout.spec.ts:27",
+      "title": "ab at 1920 × 720: controls, task strip and robot panel fully visible after «Empezar» (welcome and destination list)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.5,
+      "items": [
+        "pas"
+      ],
+      "why": "layout of the passenger view at one size"
+    },
+    {
+      "spec": "layout.spec.ts:42",
+      "title": "check-in at 1280 × 720 with the shortcuts off: shorter labels, same complete visibility",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.4,
+      "items": [
+        "pas"
+      ],
+      "why": "layout with the shortcuts off"
+    },
+    {
+      "spec": "mission.spec.ts:52",
+      "title": "decisive test: the robot arrives alone at CK-A and the attempt stays open (M-12)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 8.3,
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "the robot arrives alone, the attempt stays open"
+    },
+    {
+      "spec": "mission.spec.ts:72",
+      "title": "full route with normal controls at ×1: Empezar → guide to A → follow → counter; JSON downloaded from the researcher view matches",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 69.5,
+      "items": [
+        "pas",
+        "res",
+        "ab",
+        "exp"
+      ],
+      "why": "full A/B route at ×1; JSON and CSV downloaded from the researcher view"
+    },
+    {
+      "spec": "mission.spec.ts:143",
+      "title": "one passenger session per researcher: a second passenger window is blocked; reloading rebinds and commands hit the visible attempt",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 17.2,
+      "items": [
+        "pas",
+        "res"
+      ],
+      "why": "one passenger session per researcher, rebinding"
+    },
+    {
+      "spec": "mission.spec.ts:180",
+      "title": "closing the passenger window: the researcher can download that last session without opening another window",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 15.5,
+      "items": [
+        "res",
+        "exp"
+      ],
+      "why": "the researcher downloads the last session after the passenger window closes"
+    },
+    {
+      "spec": "mission.spec.ts:205",
+      "title": "hidden passenger window: after a 12 s stall the simulation catches up, and both clocks are exported (D-019)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 15.5,
+      "items": [
+        "pas",
+        "exp"
+      ],
+      "why": "hidden window catches up; both clocks exported"
+    },
+    {
+      "spec": "mission.spec.ts:236",
+      "title": "observing the robot does not move the passenger, and keyboard movement does (M-8)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 6.3,
+      "items": [
+        "pas"
+      ],
+      "why": "observing the robot does not move the passenger"
+    },
+    {
+      "spec": "mission.spec.ts:252",
+      "title": "researcher view shows robot and passenger separately and the open attempt after robot arrival",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 24.6,
+      "items": [
+        "res",
+        "ab"
+      ],
+      "why": "researcher view of robot, passenger and the open attempt"
+    },
+    {
+      "spec": "mission.spec.ts:273",
+      "title": "view from the AC-2 entrance bridge into the check-in hall (plan v2)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 9.6,
+      "items": [
+        "pas"
+      ],
+      "why": "view from the AC-2 bridge"
+    },
+    {
+      "spec": "mission.spec.ts:284",
+      "title": "the kiosk is unusable from far away",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 9.1,
+      "items": [
+        "pas"
+      ],
+      "why": "the kiosk is unusable from far away"
+    },
+    {
+      "spec": "offline.spec.ts:19",
+      "title": "offline (ab): starts from the local server, runs the mission and exports JSON and CSV with external access blocked",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 30.9,
+      "items": [
+        "pas",
+        "ab",
+        "exp"
+      ],
+      "why": "offline A/B mission with JSON and CSV export"
+    },
+    {
+      "spec": "offline.spec.ts:19",
+      "title": "offline (facturacion): starts from the local server, runs the mission and exports JSON and CSV with external access blocked",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 27.5,
+      "items": [
+        "pas",
+        "ck",
+        "exp"
+      ],
+      "why": "offline check-in mission with JSON and CSV export"
+    },
+    {
+      "spec": "reflow.spec.ts:13",
+      "title": "320 × 568, ab: task card, panel and controls reflow without overlap; every button reachable by keyboard",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.6,
+      "items": [
+        "pas"
+      ],
+      "why": "reflow at 320 px"
+    },
+    {
+      "spec": "reflow.spec.ts:13",
+      "title": "320 × 568, facturacion: task card, panel and controls reflow without overlap; every button reachable by keyboard",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.5,
+      "items": [
+        "pas"
+      ],
+      "why": "reflow at 320 px"
+    },
+    {
+      "spec": "reflow.spec.ts:36",
+      "title": "320 × 256 (400 % of 1280 × 1024): «Empezar» and «Pedir ayuda» stay reachable and visible",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2,
+      "items": [
+        "pas"
+      ],
+      "why": "reflow at 400 % zoom"
+    },
+    {
+      "spec": "reflow.spec.ts:49",
+      "title": "researcher view, opened at 320 px: connected session with events fits 320 px; «Exportar JSON» reached and pressed by keyboard",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 5.8,
+      "items": [
+        "res",
+        "exp"
+      ],
+      "why": "researcher view at 320 px; «Exportar JSON» pressed by keyboard"
+    },
+    {
+      "spec": "reflow.spec.ts:49",
+      "title": "researcher view, narrowed from 1280 px to 320 px: connected session with events fits 320 px; «Exportar JSON» reached and pressed by keyboard",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 9.1,
+      "items": [
+        "res",
+        "exp"
+      ],
+      "why": "researcher view at 320 px; «Exportar JSON» pressed by keyboard"
+    },
+    {
+      "spec": "replay.spec.ts:21",
+      "title": "original vs reconstructed: an A/B session at ×1 with stop, resume, arrival and success; play, pause and jump in the replay",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 86.4,
+      "items": [
+        "pas",
+        "res",
+        "ab",
+        "exp",
+        "rpi",
+        "rep"
+      ],
+      "why": "live A/B session, its downloaded JSON replayed and compared moment by moment"
+    },
+    {
+      "spec": "replay.spec.ts:90",
+      "title": "the C09 sample session replays the operator replies and the final explanation; a file of another floorplan is refused",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 4.4,
+      "items": [
+        "rpi",
+        "rep",
+        "woz"
+      ],
+      "why": "the C09 sample session replayed; another floor plan refused"
+    },
+    {
+      "spec": "researcher-m7.spec.ts:12",
+      "title": "researcher view: draw calls within the M-7 budget with the robot and the passenger in the scene",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 13.3,
+      "items": [
+        "res"
+      ],
+      "why": "draw calls of the researcher view"
+    },
+    {
+      "spec": "researcher-m7.spec.ts:33",
+      "title": "researcher view: the batched image matches the unbatched scene",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 17,
+      "items": [
+        "res"
+      ],
+      "why": "batched and unbatched researcher image"
+    },
+    {
+      "spec": "researcher-m7.spec.ts:65",
+      "title": "passenger view keeps its unbatched scene (no change outside the researcher view)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 1.2,
+      "items": [
+        "pas"
+      ],
+      "why": "the passenger view keeps its unbatched scene"
+    },
+    {
+      "spec": "robot-b.spec.ts:48",
+      "title": "capture 1 · first contact: robot B in front of START-1 with the front «Pedir ayuda» button",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.6,
+      "items": [
+        "pas"
+      ],
+      "why": "first contact with robot B"
+    },
+    {
+      "spec": "robot-b.spec.ts:72",
+      "title": "turn criterion: accepts a robot turning now; rejects one that finished turning, a repeated sample and an aligned passenger",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 0,
+      "items": [],
+      "why": "pure helper (turn criterion of the capture), no interface"
+    },
+    {
+      "spec": "robot-b.spec.ts:86",
+      "title": "capture 2 · following diagonally while the robot turns (final approach of the route to B)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 42.1,
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "following while the robot turns, route to B"
+    },
+    {
+      "spec": "robot-b.spec.ts:142",
+      "title": "capture 3 · arrival: the passenger reaches A, the robot faces the zone and shows «Has llegado ✓»",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 50.5,
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "arrival at A, «Has llegado ✓»"
+    },
+    {
+      "spec": "robot-b.spec.ts:155",
+      "title": "robot arrives alone: \"Mostrador A · Te espero aquí\", attempt open, no success look",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 18.2,
+      "items": [
+        "pas",
+        "res",
+        "ab"
+      ],
+      "why": "robot arrives alone, «Te espero aquí», researcher view"
+    },
+    {
+      "spec": "robot-b.spec.ts:196",
+      "title": "rectification at B: task A, asks for B, reaches B, then confirms A (capture of the moment)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 50.5,
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "rectification at B"
+    },
+    {
+      "spec": "robot-b.spec.ts:230",
+      "title": "rectification during a pause: task A, asks for B, stops the robot, changes to A",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 10.9,
+      "items": [
+        "pas",
+        "ab"
+      ],
+      "why": "rectification during a pause"
+    },
+    {
+      "spec": "robotScreen.spec.ts:12",
+      "title": "ST-02: rendered robot screen colours in a close-up",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "pas",
+        "ins"
+      ],
+      "why": "robot screen colors, opened through ?view=inspect&state=…"
+    },
+    {
+      "spec": "robotScreen.spec.ts:12",
+      "title": "ST-03: rendered robot screen colours in a close-up",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.8,
+      "items": [
+        "pas",
+        "ins"
+      ],
+      "why": "robot screen colors, opened through ?view=inspect&state=…"
+    },
+    {
+      "spec": "robotScreen.spec.ts:12",
+      "title": "ST-04: rendered robot screen colours in a close-up",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "pas",
+        "ins"
+      ],
+      "why": "robot screen colors, opened through ?view=inspect&state=…"
+    },
+    {
+      "spec": "robotScreen.spec.ts:12",
+      "title": "ST-07: rendered robot screen colours in a close-up",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.9,
+      "items": [
+        "pas",
+        "ins"
+      ],
+      "why": "robot screen colors, opened through ?view=inspect&state=…"
+    },
+    {
+      "spec": "robotScreen.spec.ts:12",
+      "title": "ST-10: rendered robot screen colours in a close-up",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.9,
+      "items": [
+        "pas",
+        "ins"
+      ],
+      "why": "robot screen colors, opened through ?view=inspect&state=…"
+    },
+    {
+      "spec": "robotScreen.spec.ts:12",
+      "title": "ST-15: rendered robot screen colours in a close-up",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 2.8,
+      "items": [
+        "pas",
+        "ins"
+      ],
+      "why": "robot screen colors, opened through ?view=inspect&state=…"
+    },
+    {
+      "spec": "screenreader.spec.ts:20",
+      "title": "A/B, adaptive following: task, selection, confirmation, wait, recovery (also withdrawn) and success reach assistive technology",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 55.8,
+      "items": [
+        "pas",
+        "ab",
+        "fol"
+      ],
+      "why": "A/B with adaptive following, announcements for assistive technology"
+    },
+    {
+      "spec": "shortcuts.spec.ts:12",
+      "title": "shortcuts=off: letters do nothing; arrows, Shift+arrows and the buttons do everything",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 5.3,
+      "items": [
+        "pas"
+      ],
+      "why": "shortcuts off"
+    },
+    {
+      "spec": "shortcuts.spec.ts:47",
+      "title": "default on; switching them off and on by keyboard during the session is recorded and shown to the researcher",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 7.8,
+      "items": [
+        "pas",
+        "res"
+      ],
+      "why": "switching shortcuts, shown to the researcher"
+    },
+    {
+      "spec": "wizard.spec.ts:44",
+      "title": "complete C09 session: out of catalogue, two clarifications, clear A, the participant presses «Guíame», success, final explanation; exports (sample)",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 101,
+      "items": [
+        "pas",
+        "ope",
+        "woz",
+        "exp"
+      ],
+      "why": "complete C09 session with exports"
+    },
+    {
+      "spec": "wizard.spec.ts:116",
+      "title": "clear request for B: routed without correction; discrepancy recorded; «Guíame» towards B is the participant's error",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 7.4,
+      "items": [
+        "ope",
+        "woz"
+      ],
+      "why": "clear request for B"
+    },
+    {
+      "spec": "wizard.spec.ts:127",
+      "title": "still not concrete after two clarifications: «Puedes elegir tu mostrador en la pantalla» with the list; the participant chooses by touch",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 10.9,
+      "items": [
+        "pas",
+        "ope",
+        "woz"
+      ],
+      "why": "not concrete after two clarifications"
+    },
+    {
+      "spec": "wizard.spec.ts:136",
+      "title": "a response outside the branch needs a second click and is an OPERATOR error, not the participant's",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 5.8,
+      "items": [
+        "ope",
+        "woz"
+      ],
+      "why": "response outside the branch is an operator error"
+    },
+    {
+      "spec": "wizard.spec.ts:144",
+      "title": "isolation: duplicate command, another session, another attempt and a reloaded passenger are refused and recorded",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 6.1,
+      "items": [
+        "ope",
+        "woz"
+      ],
+      "why": "isolation of commands"
+    },
+    {
+      "spec": "wizard.spec.ts:161",
+      "title": "the participant's view shows no trace of the operator; transcripts and notes never reach it",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.4,
+      "items": [
+        "pas",
+        "woz"
+      ],
+      "why": "no trace of the operator in the participant view"
+    },
+    {
+      "spec": "wizard.spec.ts:170",
+      "title": "review of PR #19: a late note for an earlier turn is refused; the task card does not invite to touch the screen; presentation pending while out of reach",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3.7,
+      "items": [
+        "pas",
+        "ope",
+        "woz"
+      ],
+      "why": "late note refused; presentation pending out of reach"
+    },
+    {
+      "spec": "wizard.spec.ts:190",
+      "title": "review of PR #19: a response decided while the participant is out of reach is confirmed only when the panel paints it",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 11.3,
+      "items": [
+        "ope",
+        "woz"
+      ],
+      "why": "presentation confirmed when the panel paints it"
+    },
+    {
+      "spec": "wizard.spec.ts:213",
+      "title": "C09 refuses another configuration (&scenario=facturacion) before any session exists",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 0.4,
+      "items": [
+        "pas",
+        "woz"
+      ],
+      "why": "C09 refuses another configuration"
+    },
+    {
+      "spec": "wizard.spec.ts:213",
+      "title": "C09 refuses another configuration (&following=adaptive) before any session exists",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 0.5,
+      "items": [
+        "pas",
+        "woz"
+      ],
+      "why": "C09 refuses another configuration"
+    },
+    {
+      "spec": "wizard.spec.ts:213",
+      "title": "C09 refuses another configuration (&collisions=on) before any session exists",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 0.3,
+      "items": [
+        "pas",
+        "woz"
+      ],
+      "why": "C09 refuses another configuration"
+    },
+    {
+      "spec": "wizard.spec.ts:213",
+      "title": "C09 refuses another configuration (&task=T-B) before any session exists",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 0.4,
+      "items": [
+        "pas",
+        "woz"
+      ],
+      "why": "C09 refuses another configuration"
+    },
+    {
+      "spec": "wizard.spec.ts:221",
+      "title": "the default mission is untouched: no wizard condition, «Pedir ayuda» on the robot screen, operator view reports it",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 3,
+      "items": [
+        "pas",
+        "ope"
+      ],
+      "why": "default mission untouched; the operator view reports it"
+    },
+    {
+      "spec": "wizard.spec.ts:230",
+      "title": "accessibility of the new screens: operator view, C09 reply and final explanation have no axe violations; the operator view works by keyboard",
+      "status": "expected",
+      "result": "passed",
+      "seconds": 5,
+      "items": [
+        "ope",
+        "woz"
+      ],
+      "why": "accessibility of the operator view and C09 screens"
+    }
+  ]
+}

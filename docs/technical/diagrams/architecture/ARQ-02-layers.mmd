@@ -1,0 +1,43 @@
+%% ARQ-02 · Layers and real dependencies between the folders of src/ (import statements of 7976663; «type» = import type).
+%% The edges inside each layer are not drawn. The verification recomputes these figures with tools/docs/diagrams/verify-architecture.ts.
+%% ext X_react = react
+%% ext X_dom = react-dom
+%% ext X_three = three
+%% ext X_fiber = @react-three/fiber
+%% ext X_drei = @react-three/drei
+%% ext X_zustand = zustand
+%% ext X_zod = zod
+flowchart TB
+  main["main.tsx<br/>routed by ?view="]
+  apps["src/apps<br/>passenger · researcher · operator · replay · inspect · concepts · shared"]
+  scene["src/scene<br/>Terminal · Checkin · Actors · StaticBatch · robot/concepts"]
+  state["src/state<br/>missionStore (useMissionUi)"]
+  data["src/data<br/>mission.ts + JSON"]
+  sim["src/sim<br/>mission · robot · passenger · nav · world · events · export · replay · wizard · build"]
+  main -->|"6 value · 0 type"| apps
+  apps -->|"17 value · 1 type"| scene
+  apps -->|"3 value · 0 type"| state
+  apps -->|"6 value · 0 type"| data
+  apps -->|"9 value · 18 type"| sim
+  scene -->|"2 value · 5 type"| sim
+  scene -->|"1 value · 0 type"| apps
+  state -->|"0 value · 2 type"| sim
+  data -->|"4 value · 0 type"| sim
+  X_react(["react"])
+  X_dom(["react-dom"])
+  X_three(["three"])
+  X_fiber(["@react-three/fiber"])
+  X_drei(["@react-three/drei"])
+  X_zustand(["zustand"])
+  X_zod(["zod"])
+  main -.->|"1"| X_react
+  main -.->|"1"| X_dom
+  apps -.->|"6"| X_react
+  apps -.->|"5"| X_fiber
+  apps -.->|"3"| X_drei
+  apps -.->|"1"| X_three
+  scene -.->|"5"| X_react
+  scene -.->|"2"| X_fiber
+  scene -.->|"14"| X_three
+  state -.->|"1"| X_zustand
+  sim -.->|"4"| X_zod

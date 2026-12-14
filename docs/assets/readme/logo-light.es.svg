@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="168" viewBox="0 0 760 168" role="img" aria-label="Airport HRI Lab: Interacción pasajero–robot de servicio, simulador de investigación"><title>Airport HRI Lab: Interacción pasajero–robot de servicio, simulador de investigación</title><svg x="0" y="0" width="168" height="168" viewBox="-1300 -100 2600 2600"><defs><linearGradient id="roof" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f2c14e"/><stop offset="1" stop-color="#e5683c"/></linearGradient></defs>
+  <path d="M-1150 122.2 L-1105 100.3 L-1060 79.3 L-1015 61.4 L-970 48.2 L-925 41.1 L-880 40.7 L-835 47.1 L-790 59.6 L-745 77.1 L-700 97.8 L-655 119.7 L-610 140.7 L-565 158.6 L-520 171.8 L-475 178.9 L-430 179.3 L-385 172.9 L-340 160.4 L-295 142.9 L-250 122.2 L-205 100.3 L-160 79.3 L-115 61.4 L-70 48.2 L-25 41.1 L20 40.7 L65 47.1 L110 59.6 L155 77.1 L200 97.8 L245 119.7 L290 140.7 L335 158.6 L380 171.8 L425 178.9 L470 179.3 L515 172.9 L560 160.4 L605 142.9 L650 122.2 L695 100.3 L740 79.3 L785 61.4 L830 48.2 L875 41.1 L920 40.7 L965 47.1 L1010 59.6 L1055 77.1 L1100 97.8 L1145 119.7 L1190 140.7" fill="none" stroke="url(#roof)" stroke-width="80" stroke-linecap="round"/>
+  <line x1="-1150" y1="2420" x2="700" y2="2420" stroke="#ff6a4d" stroke-width="44" stroke-dasharray="90 70" stroke-linecap="round"/>
+  <ellipse cx="960" cy="2420" rx="230" ry="80" fill="none" stroke="#2f6fdb" stroke-width="44"/>
+  <rect x="108.6" y="300" width="22.8" height="710" rx="8" fill="#30343b"/>
+  <polygon points="-60,300 120,300 120,540 30,480 -60,540" fill="#ff6a4d"/>
+  <rect x="-230" y="1030" width="460" height="1100" rx="120" fill="#f6f3ec" stroke="#30343b" stroke-width="22"/>
+  <rect x="-220" y="2110" width="440" height="140" rx="70" fill="#30343b"/>
+  <rect x="-240" y="1545" width="480" height="50" rx="18" fill="#ff6a4d"/>
+  <rect x="-155" y="1100" width="310" height="240" rx="20" fill="#1d1f24"/>
+  <rect x="-140" y="1120" width="280" height="16" fill="#ff6a4d"/>
+  <rect x="-120" y="1365" width="240" height="50" rx="25" fill="#ff6a4d"/>
+  <rect x="-110" y="1425.5" width="220" height="45" rx="6" fill="#1d1f24"/></svg>
+  <text x="184" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="50" font-weight="700" fill="#111111" textLength="408" lengthAdjust="spacingAndGlyphs">Airport HRI Lab</text>
+  <rect x="186" y="96" width="56" height="6" rx="3" fill="#ff6a4d"/>
+  <text x="184" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#4a4f57" textLength="566" lengthAdjust="spacingAndGlyphs">Interacción pasajero–robot de servicio · simulador de investigación</text></svg>

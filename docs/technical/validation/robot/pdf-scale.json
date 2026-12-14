@@ -1,0 +1,50 @@
+{
+  "method": "PDF rasterized with macOS sips at 4961 px wide (≈ 11.8 px/mm); the scale bar is measured edge to edge and the 0.18 mm outline is subtracted; tolerance 2 pixels; it also fails if the bar continues beyond its nominal length.",
+  "passed": true,
+  "rows": [
+    {
+      "sheet": "ROB-001",
+      "pdf": "docs/technical/robot/sheets/ROB-001.pdf",
+      "scale": "1:10",
+      "modelLength": "500 mm",
+      "nominalPaperMm": 50,
+      "measuredPaperMm": 50.048,
+      "errorMm": 0.048,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "ROB-002",
+      "pdf": "docs/technical/robot/sheets/ROB-002.pdf",
+      "scale": "1:20",
+      "modelLength": "1000 mm",
+      "nominalPaperMm": 50,
+      "measuredPaperMm": 50.048,
+      "errorMm": 0.048,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "ROB-005",
+      "pdf": "docs/technical/robot/sheets/ROB-005.pdf",
+      "scale": "1:10",
+      "modelLength": "500 mm",
+      "nominalPaperMm": 50,
+      "measuredPaperMm": 50.048,
+      "errorMm": 0.048,
+      "resolutionMm": 0.085,
+      "ok": true
+    },
+    {
+      "sheet": "ROB-009",
+      "pdf": "docs/technical/robot/sheets/ROB-009.pdf",
+      "scale": "1:10",
+      "modelLength": "500 mm",
+      "nominalPaperMm": 50,
+      "measuredPaperMm": 50.048,
+      "errorMm": 0.048,
+      "resolutionMm": 0.085,
+      "ok": true
+    }
+  ]
+}

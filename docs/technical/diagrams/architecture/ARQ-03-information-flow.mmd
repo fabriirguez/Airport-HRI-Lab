@@ -1,0 +1,21 @@
+%% ARQ-03 · Information flow in a session (7976663). Derived from src/data/mission.ts, src/apps/passenger/PassengerApp.tsx and src/apps/researcher/ResearcherApp.tsx.
+flowchart TB
+  J["src/data/**/*.json"] -->|"zod parse()"| D["src/data/mission.ts<br/>PLAN · CHECKIN · SCENARIOS · C09_SCRIPT"]
+  D --> MS["MissionSim (passenger tab)<br/>buildGrid() ×2 · resolveDestinations() · configIdentity()"]
+  KB["Keyboard: W/S, A/D, Q/E, arrows"] -->|"setPassengerInput()"| MS
+  BT["Panel buttons"] -->|"runKioskAction()"| MS
+  CLK["makeStepper()<br/>real-time accumulator × speed<br/>useFrame and a 100 ms timer"] -->|"step(0.05 s)"| MS
+  MS -->|"snapshot() at most once every 100 ms, or forced after an action"| ST["useMissionUi (zustand)"]
+  ST --> UI["React: Kiosk · TaskCard · FidsPanel"]
+  ST -->|"robotLookFor()"| R3F["R3F: RobotActor · PassengerAvatar · CameraRig"]
+  MS -->|"position and heading read every frame"| R3F
+  MS -->|"«snapshot» · «events» in 100 ms batches"| BC[("BroadcastChannel")]
+  BC --> RV["ResearcherApp"]
+  BC --> OV["OperatorApp · C09"]
+  RV -->|"«command»"| BC
+  OV -->|"«wizard»"| BC
+  BC -->|"applyCommand() · applyWizardCommand()"| MS
+  MS -->|"exportSession()"| EX["ExportedSession"]
+  EX -->|"«export» · «bye»"| RV
+  RV -->|"downloadJson() · sessionCsvFiles()"| F["JSON · CSV"]
+  F -->|"SessionReplay.at(t)"| RP["ReplayApp"]

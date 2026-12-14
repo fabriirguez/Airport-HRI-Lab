@@ -1,0 +1,631 @@
+{
+  "schema": "airport-hri-lab/t4-navigation@1",
+  "note": "Computed with the simulator code (buildGrid, findPath, resolveDestinations, planWithFurniture) without modifying it. Plan coordinates in meters: x towards the east, y towards the south. A* routes smoothed by line of sight (findPath, smooth = true), as in the mission.",
+  "params": {
+    "robotNav": {
+      "footprintRadius": 0.275,
+      "clearance": 0.15
+    },
+    "passengerNav": {
+      "footprintRadius": 0.25,
+      "clearance": 0
+    },
+    "cellSize": 0.25
+  },
+  "floorplanHash": "1c6707e1dba851d7ce690c01951356f78517b5d5d8f4dc7c6a8543eeefe525fa",
+  "scenarios": {
+    "ab": {
+      "scenarioId": "t4-p2-checkin-mission-ab",
+      "withFurniture": false,
+      "furniture": [],
+      "robotHome": {
+        "x": 44,
+        "y": 51.5
+      },
+      "start": {
+        "x": 44,
+        "y": 54
+      },
+      "robotGrid": {
+        "cols": 576,
+        "rows": 320,
+        "cellSize": 0.25,
+        "cells": 184320,
+        "blocked": 94308,
+        "free": 90012,
+        "inflation": 0.6018,
+        "guaranteedClearance": 0.425,
+        "discretisationMargin": 0.1768,
+        "blockedBy": {
+          "footprint": 54880,
+          "I1": 9000,
+          "I2": 8880,
+          "I3": 8880,
+          "I4": 8880,
+          "W-NORTH": 1140,
+          "W-EAST": 424,
+          "W-WEST": 420,
+          "S-4": 394,
+          "S-3": 258,
+          "S-1": 191,
+          "POI-INFO-1": 124,
+          "CK-A": 120,
+          "CK-C": 120,
+          "CK-B": 120,
+          "S-2": 106,
+          "PY-2": 76,
+          "PY-3": 76,
+          "PY-4": 76,
+          "S-5": 59,
+          "PY-1": 42,
+          "PY-5": 42
+        }
+      },
+      "passengerGrid": {
+        "cols": 576,
+        "rows": 320,
+        "cellSize": 0.25,
+        "cells": 184320,
+        "blocked": 92692,
+        "free": 91628,
+        "inflation": 0.4268,
+        "guaranteedClearance": 0.25,
+        "discretisationMargin": 0.1768,
+        "blockedBy": {
+          "footprint": 54878,
+          "I1": 8996,
+          "I2": 8880,
+          "I3": 8880,
+          "I4": 8880,
+          "W-NORTH": 571,
+          "W-EAST": 215,
+          "W-WEST": 214,
+          "S-4": 196,
+          "S-3": 129,
+          "CK-A": 116,
+          "CK-C": 116,
+          "CK-B": 116,
+          "POI-INFO-1": 112,
+          "S-1": 95,
+          "S-2": 53,
+          "PY-2": 52,
+          "PY-3": 52,
+          "PY-4": 52,
+          "PY-1": 30,
+          "PY-5": 30,
+          "S-5": 29
+        }
+      },
+      "routes": [
+        {
+          "id": "CK-A",
+          "kind": "counter",
+          "label": "Mostrador A",
+          "place": "Mostrador A",
+          "robotStop": {
+            "x": 43,
+            "y": 16
+          },
+          "waitCentre": {
+            "x": 45,
+            "y": 16
+          },
+          "waitRadius": 1.5,
+          "robot": {
+            "length": 35.87,
+            "expanded": 143,
+            "cells": 2,
+            "points": [
+              [
+                44,
+                51.5
+              ],
+              [
+                44.13,
+                51.63
+              ],
+              [
+                43.13,
+                16.13
+              ],
+              [
+                43,
+                16
+              ]
+            ]
+          },
+          "passenger": {
+            "length": 38.37,
+            "expanded": 206,
+            "cells": 2,
+            "points": [
+              [
+                44,
+                54
+              ],
+              [
+                44.13,
+                54.13
+              ],
+              [
+                45.13,
+                16.13
+              ],
+              [
+                45,
+                16
+              ]
+            ]
+          }
+        },
+        {
+          "id": "CK-B",
+          "kind": "counter",
+          "label": "Mostrador B",
+          "place": "Mostrador B",
+          "robotStop": {
+            "x": 79,
+            "y": 45
+          },
+          "waitCentre": {
+            "x": 81,
+            "y": 45
+          },
+          "waitRadius": 1.5,
+          "robot": {
+            "length": 35.95,
+            "expanded": 203,
+            "cells": 2,
+            "points": [
+              [
+                44,
+                51.5
+              ],
+              [
+                44.13,
+                51.63
+              ],
+              [
+                79.13,
+                45.13
+              ],
+              [
+                79,
+                45
+              ]
+            ]
+          },
+          "passenger": {
+            "length": 38.43,
+            "expanded": 247,
+            "cells": 2,
+            "points": [
+              [
+                44,
+                54
+              ],
+              [
+                44.13,
+                54.13
+              ],
+              [
+                81.13,
+                45.13
+              ],
+              [
+                81,
+                45
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "facturacion": {
+      "scenarioId": "t4-p2-facturacion",
+      "withFurniture": true,
+      "furniture": [
+        "QB-CK-A-0",
+        "QB-CK-A-1",
+        "QB-CK-B-0",
+        "QB-CK-B-1",
+        "KIOSK-1",
+        "KIOSK-2",
+        "KIOSK-3"
+      ],
+      "robotHome": {
+        "x": 44,
+        "y": 51.5
+      },
+      "start": {
+        "x": 44,
+        "y": 54
+      },
+      "robotGrid": {
+        "cols": 576,
+        "rows": 320,
+        "cellSize": 0.25,
+        "cells": 184320,
+        "blocked": 94644,
+        "free": 89676,
+        "inflation": 0.6018,
+        "guaranteedClearance": 0.425,
+        "discretisationMargin": 0.1768,
+        "blockedBy": {
+          "footprint": 54880,
+          "I1": 9000,
+          "I2": 8880,
+          "I3": 8880,
+          "I4": 8880,
+          "W-NORTH": 1140,
+          "W-EAST": 424,
+          "W-WEST": 420,
+          "S-4": 394,
+          "S-3": 258,
+          "S-1": 191,
+          "POI-INFO-1": 124,
+          "CK-A": 120,
+          "CK-C": 120,
+          "CK-B": 120,
+          "S-2": 106,
+          "PY-2": 76,
+          "PY-3": 76,
+          "PY-4": 76,
+          "S-5": 59,
+          "QB-CK-A-0": 56,
+          "QB-CK-B-1": 56,
+          "QB-CK-A-1": 48,
+          "QB-CK-B-0": 48,
+          "KIOSK-1": 44,
+          "KIOSK-2": 44,
+          "PY-1": 42,
+          "PY-5": 42,
+          "KIOSK-3": 40
+        }
+      },
+      "passengerGrid": {
+        "cols": 576,
+        "rows": 320,
+        "cellSize": 0.25,
+        "cells": 184320,
+        "blocked": 92926,
+        "free": 91394,
+        "inflation": 0.4268,
+        "guaranteedClearance": 0.25,
+        "discretisationMargin": 0.1768,
+        "blockedBy": {
+          "footprint": 54878,
+          "I1": 8996,
+          "I2": 8880,
+          "I3": 8880,
+          "I4": 8880,
+          "W-NORTH": 571,
+          "W-EAST": 215,
+          "W-WEST": 214,
+          "S-4": 196,
+          "S-3": 129,
+          "CK-A": 116,
+          "CK-C": 116,
+          "CK-B": 116,
+          "POI-INFO-1": 112,
+          "S-1": 95,
+          "S-2": 53,
+          "PY-2": 52,
+          "PY-3": 52,
+          "PY-4": 52,
+          "QB-CK-A-0": 36,
+          "QB-CK-B-1": 36,
+          "QB-CK-A-1": 35,
+          "QB-CK-B-0": 35,
+          "KIOSK-1": 32,
+          "KIOSK-3": 32,
+          "PY-1": 30,
+          "PY-5": 30,
+          "S-5": 29,
+          "KIOSK-2": 28
+        }
+      },
+      "routes": [
+        {
+          "id": "ZM2041",
+          "kind": "flight",
+          "label": "ZM 2041 · Londres",
+          "place": "Mostradores 796–799 · Isla R3",
+          "robotStop": {
+            "x": 43,
+            "y": 16
+          },
+          "waitCentre": {
+            "x": 45,
+            "y": 16
+          },
+          "waitRadius": 1.5,
+          "robot": {
+            "length": 35.87,
+            "expanded": 143,
+            "cells": 2,
+            "points": [
+              [
+                44,
+                51.5
+              ],
+              [
+                44.13,
+                51.63
+              ],
+              [
+                43.13,
+                16.13
+              ],
+              [
+                43,
+                16
+              ]
+            ]
+          },
+          "passenger": {
+            "length": 38.77,
+            "expanded": 714,
+            "cells": 3,
+            "points": [
+              [
+                44,
+                54
+              ],
+              [
+                44.13,
+                54.13
+              ],
+              [
+                44.13,
+                17.13
+              ],
+              [
+                45.13,
+                16.13
+              ],
+              [
+                45,
+                16
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ZM2043",
+          "kind": "flight",
+          "label": "ZM 2043 · París",
+          "place": "Mostradores 796–799 · Isla R3",
+          "robotStop": {
+            "x": 43,
+            "y": 16
+          },
+          "waitCentre": {
+            "x": 45,
+            "y": 16
+          },
+          "waitRadius": 1.5,
+          "robot": {
+            "length": 35.87,
+            "expanded": 143,
+            "cells": 2,
+            "points": [
+              [
+                44,
+                51.5
+              ],
+              [
+                44.13,
+                51.63
+              ],
+              [
+                43.13,
+                16.13
+              ],
+              [
+                43,
+                16
+              ]
+            ]
+          },
+          "passenger": {
+            "length": 38.77,
+            "expanded": 714,
+            "cells": 3,
+            "points": [
+              [
+                44,
+                54
+              ],
+              [
+                44.13,
+                54.13
+              ],
+              [
+                44.13,
+                17.13
+              ],
+              [
+                45.13,
+                16.13
+              ],
+              [
+                45,
+                16
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ZK1187",
+          "kind": "flight",
+          "label": "ZK 1187 · Lisboa",
+          "place": "Mostradores 840–843 · Isla R4",
+          "robotStop": {
+            "x": 79,
+            "y": 45
+          },
+          "waitCentre": {
+            "x": 81,
+            "y": 45
+          },
+          "waitRadius": 1.5,
+          "robot": {
+            "length": 35.95,
+            "expanded": 203,
+            "cells": 2,
+            "points": [
+              [
+                44,
+                51.5
+              ],
+              [
+                44.13,
+                51.63
+              ],
+              [
+                79.13,
+                45.13
+              ],
+              [
+                79,
+                45
+              ]
+            ]
+          },
+          "passenger": {
+            "length": 38.43,
+            "expanded": 247,
+            "cells": 2,
+            "points": [
+              [
+                44,
+                54
+              ],
+              [
+                44.13,
+                54.13
+              ],
+              [
+                81.13,
+                45.13
+              ],
+              [
+                81,
+                45
+              ]
+            ]
+          }
+        },
+        {
+          "id": "DESK-785",
+          "kind": "desk",
+          "label": "Mostrador 785",
+          "place": "Mostrador 785 · Isla R3",
+          "robotStop": {
+            "x": 43,
+            "y": 37.35
+          },
+          "waitCentre": {
+            "x": 45,
+            "y": 37.35
+          },
+          "waitRadius": 1.2,
+          "robot": {
+            "length": 14.59,
+            "expanded": 58,
+            "cells": 2,
+            "points": [
+              [
+                44,
+                51.5
+              ],
+              [
+                44.13,
+                51.63
+              ],
+              [
+                43.13,
+                37.38
+              ],
+              [
+                43,
+                37.35
+              ]
+            ]
+          },
+          "passenger": {
+            "length": 17.08,
+            "expanded": 68,
+            "cells": 2,
+            "points": [
+              [
+                44,
+                54
+              ],
+              [
+                44.13,
+                54.13
+              ],
+              [
+                45.13,
+                37.38
+              ],
+              [
+                45,
+                37.35
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "furnitureEffect": {
+    "robot": {
+      "newlyBlocked": 336,
+      "newlyFree": 0,
+      "newlyBlockedBy": {
+        "QB-CK-A-0": 56,
+        "QB-CK-A-1": 48,
+        "QB-CK-B-0": 48,
+        "KIOSK-1": 44,
+        "KIOSK-2": 44,
+        "KIOSK-3": 40,
+        "QB-CK-B-1": 56
+      }
+    },
+    "passenger": {
+      "newlyBlocked": 234,
+      "newlyFree": 0,
+      "newlyBlockedBy": {
+        "QB-CK-A-0": 36,
+        "QB-CK-A-1": 35,
+        "QB-CK-B-0": 35,
+        "KIOSK-1": 32,
+        "KIOSK-2": 28,
+        "KIOSK-3": 32,
+        "QB-CK-B-1": 36
+      }
+    }
+  },
+  "referenceRoutes": {
+    "file": "docs/floorplans/t4-p2-checkin-routes.json",
+    "check": [
+      {
+        "id": "CK-A",
+        "robotM": 35.87,
+        "robotRef": 35.87,
+        "passengerM": 38.37,
+        "passengerRef": 38.37
+      },
+      {
+        "id": "CK-B",
+        "robotM": 35.95,
+        "robotRef": 35.95,
+        "passengerM": 38.43,
+        "passengerRef": 38.43
+      }
+    ]
+  }
+}

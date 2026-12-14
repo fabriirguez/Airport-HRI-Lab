@@ -1,0 +1,40 @@
+%% ARQ-13 · Correspondence of cases C01–C10 with the implementation of 7976663 (status at closure in docs/TRACEABILITY.md §5).
+%% «not in 8a91a40, since block N»: the view does not exist in 8a91a40 (the version the academic report describes) and was added in block N,
+%% before the final version 7976663 (checked with git by verify-architecture.ts).
+flowchart LR
+  subgraph CASES["Cases of Part 2"]
+    direction TB
+    C01["C01 · Heuristic evaluation"]
+    C02["C02 · Cognitive walkthrough"]
+    C03["C03 · Standards inspection"]
+    C04["C04 · Interview"]
+    C05["C05 · SUS questionnaires"]
+    C06["C06 · Performance"]
+    C07["C07 · Think-aloud"]
+    C08["C08 · Co-discovery"]
+    C09["C09 · Wizard of Oz"]
+    C10["C10 · Retrospective test"]
+  end
+  subgraph IMPL["Implementation"]
+    direction TB
+    INS["InspectApp + stateCatalogue<br/>32 states · ?view=inspect"]
+    KIO["Passenger panel · kioskModel<br/>«Pedir ayuda» (Ask for help), choose, confirm, «Guíame» (Guide me)"]
+    ACC["Keyboard, focus, role=status<br/>single-key shortcuts that can be turned off"]
+    RES["ResearcherApp<br/>session, participant, conditions, export"]
+    MET["summarize() · per-attempt metrics<br/>time, errors, help marks, outcome"]
+    OPE["OperatorApp + script c09-v2<br/>?view=operator"]
+    REP["ReplayApp + SessionReplay<br/>?view=replay"]
+    FUE["Outside the simulator<br/>questionnaires, interview, conversation"]
+  end
+  C01 -->|"Implemented · not in 8a91a40, since block 8"| INS
+  C02 -->|"Implemented"| KIO
+  C03 -->|"Implemented · bounded accessibility review"| ACC
+  C04 -->|"Outside the simulator · provides the log"| RES
+  C05 -->|"Outside the simulator · identifiers to link it"| RES
+  C06 -->|"Implemented"| MET
+  C06 -->|"latencies and mistakes of the operator"| OPE
+  C07 -->|"Partial · no touch condition and no time-stamped notes"| KIO
+  C08 -->|"No specific functions for pairs"| FUE
+  C09 -->|"Implemented · not in 8a91a40, since block 9"| OPE
+  C10 -->|"Implemented · not in 8a91a40, since block 10"| REP
+  C04 & C05 -.-> FUE

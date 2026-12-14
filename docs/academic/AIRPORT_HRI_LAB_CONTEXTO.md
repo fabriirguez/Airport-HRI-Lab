@@ -1,163 +1,163 @@
-# Airport HRI Lab: contexto académico y requisitos experimentales
+# Airport HRI Lab: academic context and experimental requirements
 
-Documento de contexto para Claude Code (desarrollo en TRAE). Fecha: 1 de diciembre de 2026.
+Context document for Claude Code (development in TRAE). Date: 1 December 2026.
 
-Este documento explica para qué sirve el simulador dentro de un trabajo universitario y qué debe cumplir para que ese trabajo pueda usarlo. No contiene decisiones de arquitectura ni de tecnología: esas son tuyas y del equipo.
+This document explains what the simulator is for within a university project and what it must fulfill so that the project can use it. It contains no architecture or technology decisions: those are yours and the team's.
 
-## 1. Para qué existe el simulador
+## 1. Why the simulator exists
 
-Airport HRI Lab es el prototipo que acompaña al trabajo final de la asignatura Robótica de Servicio. El trabajo tiene dos partes obligatorias:
+Airport HRI Lab is the prototype that accompanies the final project of the course Service Robotics. The project has two mandatory parts:
 
-1. Fichas de técnicas de usabilidad (inspección, indagación y test), con referencias bibliográficas y páginas.
-2. Diez casos de evaluación de usabilidad aplicados a un robot, justificando cada técnica por la información que se espera obtener.
+1. Technique sheets for usability techniques (inspection, inquiry and test), with bibliographic references and pages.
+2. Ten usability evaluation cases applied to a robot, justifying each technique by the information it is expected to yield.
 
-El simulador no es el objetivo del trabajo. Es el instrumento sobre el que se ejecutan o se demuestran varios de esos diez casos durante la defensa. Se valora que permita evaluar bien, no que sea vistoso.
+The simulator is not the objective of the project. It is the instrument on which several of those ten cases are run or demonstrated during the defense. What is valued is that it supports good evaluation, not that it is eye-catching.
 
-De ahí sale la regla que ordena todo lo demás: **cada función del simulador debe servir a una técnica de evaluación concreta**. Lo que no sirva a ninguna, sobra.
+From this comes the rule that governs everything else: **each function of the simulator must serve a specific evaluation technique**. Whatever serves none is superfluous.
 
-## 2. Reparto de papeles
+## 2. Division of roles
 
-| Quién | Qué decide o entrega |
+| Who | What they decide or deliver |
 |---|---|
-| ChatGPT | Dirección técnica, planificación, metodología, diseño experimental y revisión |
-| Claude Chat | Investigación académica, validación bibliográfica, análisis de PDF y fichas de usabilidad |
-| Claude Code (tú) | Desarrollo completo del simulador: modelado 3D, navegación, interfaces y pruebas |
+| ChatGPT | Technical direction, planning, methodology, experimental design and review |
+| Claude Chat | Academic research, bibliographic validation, PDF analysis and usability technique sheets |
+| Claude Code (you) | Complete development of the simulator: 3D modeling, navigation, interfaces and tests |
 
-Si un requisito de este documento choca con una decisión de diseño experimental, pregunta al usuario antes de resolverlo por tu cuenta. Las decisiones que siguen abiertas están en la sección 8.
+If a requirement of this document clashes with an experimental design decision, ask the user before resolving it on your own. The decisions that remain open are in section 8.
 
-## 3. Tres cosas que no se pueden mezclar
+## 3. Three things that must not be mixed
 
-El trabajo se defiende ante un profesor que ha avisado de que comprobará las fuentes. Estas tres capas tienen que distinguirse siempre, en la interfaz, en los textos y en los datos.
+The project is defended before a professor who has warned that they will check the sources. These three layers must always be distinguished, in the interface, in the texts and in the data.
 
-**El robot real.** Es el robot de guía y patrulla de nueva generación del Aeropuerto Internacional de Incheon, en servicio desde mayo de 2026. Solo se le atribuye lo que está en la sección 4.
+**The real robot.** It is the new-generation guide and patrol robot of Incheon International Airport, in service since May 2026. Only what is in section 4 is attributed to it.
 
-**El escenario.** Es una reconstrucción tridimensional representativa de una sección de la Terminal 4 de Madrid-Barajas. El robot real no opera en Barajas, así que el escenario es hipotético y hay que decirlo. «Representativa» significa que evoca el tipo de espacio, no que sea fiel ni a escala. Cualquier dato real de la terminal que se use (distancias, numeración de puertas, distribución) necesita fuente; si no la hay, se marca como supuesto.
+**The scenario.** It is a representative three-dimensional reconstruction of a section of Terminal 4 at Madrid-Barajas. The real robot does not operate in Barajas, so the scenario is hypothetical and this must be stated. "Representative" means that it evokes the type of space, not that it is faithful or to scale. Any real data about the terminal that is used (distances, gate numbering, layout) needs a source; if there is none, it is marked as an assumption.
 
-**El prototipo académico.** Todo lo que diseñes: pantallas, diálogos, voz, aspecto y comportamiento del robot simulado. Es diseño propio del equipo, no una réplica de la interfaz real.
+**The academic prototype.** Everything you design: screens, dialogs, voice, appearance and behavior of the simulated robot. It is the team's own design, not a replica of the real interface.
 
-Consecuencias prácticas:
+Practical consequences:
 
-- La aplicación muestra de forma permanente un aviso equivalente a «Prototipo académico. No es la interfaz real del robot de Incheon. Escenario hipotético».
-- No se usan logotipos, marcas ni identidad visual del aeropuerto de Incheon, de Aena ni de fabricantes.
-- No se le pone al robot un nombre comercial de modelo. Las fuentes no dan ninguno verificado; la prensa sigue usando «AirStar» para los robots guía, y eso se explica en el trabajo, no en la interfaz.
+- The application permanently shows a notice equivalent to «Prototipo académico. No es la interfaz real del robot de Incheon. Escenario hipotético» ("Academic prototype. This is not the real interface of the Incheon robot. Hypothetical scenario").
+- No logos, brands or visual identity of Incheon airport, of Aena or of manufacturers are used.
+- The robot is not given a commercial model name. The sources give no verified one; the press still uses «AirStar» for the guide robots, and that is explained in the project, not in the interface.
 
-## 4. Qué está documentado del robot real
+## 4. What is documented about the real robot
 
-Estos datos proceden de la nota de la operadora del aeropuerto del 18 de mayo de 2026, tal como la recoge la prensa, y de una presentación de la propia operadora. La nota original aún no se ha localizado.
+These data come from the airport operator's press release of 18 May 2026, as reported by the press, and from a presentation by the operator itself. The original release has not yet been located.
 
-| Dato | Fuente |
+| Data item | Source |
 |---|---|
-| 31 robots de tres tipos (autofacturación, guía y patrulla, docente), en servicio desde mayo de 2026 | https://www.asiae.co.kr/en/article/2026051811105138352 |
-| 19 unidades de guía y patrulla: 9 en la Terminal 1 y 10 en la Terminal 2 | https://m.news.nate.com/view/20260518n34038 |
-| Conversación por voz con IA generativa (modelo de lenguaje) | https://www.asiae.co.kr/en/article/2026051811105138352 |
-| Información de instalaciones, vuelos y afluencia con botones en coreano, inglés, chino y japonés; por voz se añaden francés y español | https://www.hankyung.com/article/2026051969971 |
-| Acompaña al pasajero hasta su destino | https://www.asiae.co.kr/en/article/2026051811105138352 |
-| Foto de recuerdo con realidad aumentada y descarga por código QR | https://www.hankyung.com/article/2026051969971 |
-| En una emergencia pasa a modo patrulla y retransmite la escena a la sala de control | https://www.asiae.co.kr/en/article/2026051811105138352 |
-| La flota funciona con una red 5G privada y una plataforma de control con gemelo digital | https://www.viva100.com/article/20260518500831 |
+| 31 robots of three types (self check-in, guide and patrol, teaching), in service since May 2026 | https://www.asiae.co.kr/en/article/2026051811105138352 |
+| 19 guide and patrol units: 9 in Terminal 1 and 10 in Terminal 2 | https://m.news.nate.com/view/20260518n34038 |
+| Voice conversation with generative AI (language model) | https://www.asiae.co.kr/en/article/2026051811105138352 |
+| Information on facilities, flights and crowding, with buttons in Korean, English, Chinese and Japanese; by voice, French and Spanish are added | https://www.hankyung.com/article/2026051969971 |
+| It escorts the passenger to their destination | https://www.asiae.co.kr/en/article/2026051811105138352 |
+| Souvenir photo with augmented reality and download via QR code | https://www.hankyung.com/article/2026051969971 |
+| In an emergency it switches to patrol mode and streams the scene to the control room | https://www.asiae.co.kr/en/article/2026051811105138352 |
+| The fleet runs on a private 5G network and a control platform with a digital twin | https://www.viva100.com/article/20260518500831 |
 
-**No está publicado**, por lo que se ha encontrado hasta ahora: fabricante, sensores, dimensiones, velocidad, modelo de lenguaje, autonomía de batería y aspecto exacto de las pantallas.
+**Not published**, as far as has been found so far: manufacturer, sensors, dimensions, speed, language model, battery autonomy and exact appearance of the screens.
 
-Regla para todo lo no publicado: si el simulador necesita un valor (velocidad de avance, distancia a la que se detiene, tiempo de respuesta), ese valor es un **parámetro configurable etiquetado como supuesto**, nunca una especificación del robot.
+Rule for everything unpublished: if the simulator needs a value (travel speed, distance at which it stops, response time), that value is a **configurable parameter labeled as an assumption**, never a specification of the robot.
 
-## 5. Técnicas que el simulador debe poder soportar
+## 5. Techniques the simulator must be able to support
 
-La lista definitiva de los diez casos la cierra el equipo con ChatGPT. Estas son las técnicas que previsiblemente pasan por el simulador y lo que cada una le pide.
+The final list of the ten cases is closed by the team with ChatGPT. These are the techniques that are expected to go through the simulator and what each one requires of it.
 
-| Técnica | Qué necesita del simulador |
+| Technique | What it needs from the simulator |
 |---|---|
-| Test con medidas de rendimiento | Tareas con criterio de éxito definido y registro de tiempos, errores e intervenciones |
-| Mago de Oz | Un modo en el que una persona oculta decide las respuestas del robot sin que el participante lo note |
-| Co-descubrimiento | Que dos participantes puedan resolver la tarea juntos en la misma sesión |
-| Test retrospectivo | Reproducir una sesión ya grabada para comentarla con el participante |
-| Cuestionarios tras la tarea | Enlazar las respuestas del cuestionario con la sesión mediante el código de participante |
-| Evaluación heurística | Acceso directo a todas las pantallas y estados, sin tener que completar tareas para llegar a ellos |
-| Recorrido cognitivo | Avanzar paso a paso por la secuencia correcta de una tarea, con cada estado identificable |
-| Comparación de modalidades | La misma tarea por voz, por pantalla táctil o con ambas, elegida por configuración |
+| Performance test | Tasks with a defined success criterion and recording of times, errors and interventions |
+| Wizard of Oz | A mode in which a hidden person decides the robot's responses without the participant noticing |
+| Co-discovery | Two participants being able to solve the task together in the same session |
+| Retrospective test | Replaying an already recorded session to discuss it with the participant |
+| Post-task questionnaires | Linking the questionnaire responses to the session through the participant code |
+| Heuristic evaluation | Direct access to all screens and states, without having to complete tasks to reach them |
+| Cognitive walkthrough | Advancing step by step through the correct sequence of a task, with each state identifiable |
+| Comparison of modalities | The same task by voice, by touch screen or with both, chosen by configuration |
 
-El pensamiento en voz alta choca con un robot que escucha órdenes de voz. Por eso el trabajo prefiere el co-descubrimiento y la revisión retrospectiva, y por eso importa la reproducción de sesiones.
+Think-aloud clashes with a robot that listens for voice commands. That is why the project prefers co-discovery and retrospective review, and that is why session replay matters.
 
-## 6. Requisitos experimentales
+## 6. Experimental requirements
 
-Cada requisito está escrito para poder comprobarse. Donde falta un valor, lo decide el equipo (sección 8).
+Each requirement is written so that it can be checked. Where a value is missing, the team decides it (section 8).
 
-**R1. Tareas definidas por configuración.** Cada tarea tiene un identificador, un estado inicial, una consigna para el participante y un criterio de éxito que el sistema puede evaluar sin intervención humana. Añadir o cambiar una tarea no exige tocar la lógica.
+**R1. Tasks defined by configuration.** Each task has an identifier, an initial state, an instruction for the participant and a success criterion that the system can evaluate without human intervention. Adding or changing a task does not require touching the logic.
 
-**R2. Condiciones experimentales explícitas.** Cada sesión declara al empezar sus condiciones: modalidad (voz, táctil o ambas), idioma, modo de control del robot (guionizado o Mago de Oz) y nivel de afluencia de la terminal. El orden de tareas y condiciones se lee de la configuración, para poder contrabalancearlo. No se sortea de forma oculta.
+**R2. Explicit experimental conditions.** Each session declares its conditions at the start: modality (voice, touch or both), language, robot control mode (scripted or Wizard of Oz) and crowding level of the terminal. The order of tasks and conditions is read from the configuration, so that it can be counterbalanced. It is not randomized covertly.
 
-**R3. Registro de eventos con marca de tiempo.** Como mínimo: inicio y fin de sesión, inicio y fin de cada tarea, cada acción del participante con su modalidad, cada respuesta del robot, cada error, cada petición de ayuda, cada intervención del moderador y cada abandono. Qué cuenta como error se define por tarea y queda escrito.
+**R3. Time-stamped event log.** At a minimum: session start and end, start and end of each task, each participant action with its modality, each robot response, each error, each help request, each moderator intervention and each abandonment. What counts as an error is defined per task and is written down.
 
-**R4. Métricas derivables del registro.** A partir del registro, y sin trabajo manual, deben poder calcularse éxito de tarea, tiempo en tarea, número de errores y número de intervenciones.
+**R4. Metrics derivable from the log.** From the log, and without manual work, it must be possible to compute task success, time on task, number of errors and number of interventions.
 
-**R5. Exportación abierta.** Cada sesión se exporta en un formato de texto tabular o estructurado, con un diccionario de datos que explique cada campo.
+**R5. Open export.** Each session is exported in a tabular or structured text format, with a data dictionary that explains each field.
 
-**R6. Modo Mago de Oz.** La vista del operador y la del participante están separadas y la del participante no delata al operador. El operador elige entre un conjunto cerrado de respuestas, no escribe texto libre, salvo que el equipo decida lo contrario. Se registran la respuesta elegida, el tiempo que tarda el operador y sus equivocaciones.
+**R6. Wizard of Oz mode.** The operator's view and the participant's view are separate, and the participant's view does not give away the operator. The operator chooses from a closed set of responses and does not type free text, unless the team decides otherwise. The chosen response, the time the operator takes and the operator's mistakes are recorded.
 
-**R7. Reproducibilidad.** La misma configuración produce las mismas condiciones iniciales. El registro guarda la versión del simulador, la configuración usada y la semilla de cualquier elemento aleatorio.
+**R7. Reproducibility.** The same configuration produces the same initial conditions. The log stores the simulator version, the configuration used and the seed of any random element.
 
-**R8. Reproducción de sesiones.** Una sesión puede volver a verse a partir de su registro, con pausa, para la revisión retrospectiva.
+**R8. Session replay.** A session can be viewed again from its log, with pause, for the retrospective review.
 
-**R9. Controles del moderador.** El moderador puede iniciar y detener tareas, marcar una intervención y añadir una nota con marca de tiempo, sin que eso se confunda con acciones del participante.
+**R9. Moderator controls.** The moderator can start and stop tasks, mark an intervention and add a time-stamped note, without this being confused with participant actions.
 
-**R10. Estados inspeccionables.** Existe un modo que da acceso a cualquier pantalla o estado del robot y un catálogo que los enumera, para la evaluación heurística y el recorrido cognitivo.
+**R10. Inspectable states.** There is a mode that gives access to any screen or state of the robot and a catalogue that lists them, for heuristic evaluation and cognitive walkthrough.
 
-**R11. Privacidad.** Los participantes se identifican solo con un código. No se graba audio ni vídeo, y no sale ningún dato por la red, salvo que el equipo lo active de forma expresa y con consentimiento informado.
+**R11. Privacy.** Participants are identified only by a code. No audio or video is recorded, and no data leaves over the network, unless the team activates it expressly and with informed consent.
 
-**R12. Honestidad sobre la voz y la inteligencia.** No se requiere reconocimiento de voz real ni un modelo de lenguaje real. Si la voz se simula (por ejemplo, con el operador del Mago de Oz), el trabajo lo dirá. Si se usa algún componente generativo, sus respuestas se registran literalmente y se identifican como tales.
+**R12. Honesty about voice and intelligence.** Neither real speech recognition nor a real language model is required. If the voice is simulated (for example, with the Wizard of Oz operator), the project will say so. If any generative component is used, its responses are recorded verbatim and identified as such.
 
-**R13. Datos de piloto separados.** Cada sesión se marca como piloto o como sesión de estudio. Los datos de piloto no se mezclan con los demás.
+**R13. Separate pilot data.** Each session is marked as a pilot or as a study session. Pilot data are not mixed with the rest.
 
-**R14. Movimiento del robot.** Cuando el robot acompaña al participante, se registran a intervalos regulares la posición de ambos y los momentos en que el participante deja de seguirlo. Los parámetros de movimiento son supuestos configurables (sección 4).
+**R14. Robot movement.** When the robot escorts the participant, the position of both and the moments when the participant stops following it are recorded at regular intervals. The movement parameters are configurable assumptions (section 4).
 
-**R15. Uso en aula.** El simulador funciona en un portátil corriente, sin conexión a internet y sin instalación compleja, porque se usará en la defensa.
+**R15. Classroom use.** The simulator runs on an ordinary laptop, without an internet connection and without a complex installation, because it will be used in the defense.
 
-## 7. Límites de validez que hay que respetar
+## 7. Validity limits that must be respected
 
-Una simulación en pantalla no permite concluir nada sobre la presencia física del robot, la distancia a la que se acerca a una persona real, el ruido de una terminal ni el comportamiento de una multitud real. El trabajo lo dirá, y el simulador no debe sugerir lo contrario.
+An on-screen simulation does not allow any conclusion about the physical presence of the robot, the distance at which it approaches a real person, the noise of a terminal or the behavior of a real crowd. The project will say so, and the simulator must not suggest otherwise.
 
-Lo que se mida con compañeros de clase es un piloto del método de evaluación. No es un resultado sobre el robot de Incheon ni sobre pasajeros reales.
+What is measured with classmates is a pilot of the evaluation method. It is not a result about the Incheon robot or about real passengers.
 
-La diferencia entre interacción real y simulada tiene respaldo bibliográfico localizado: Bartneck et al. (2024), sección 10.6.2, p. 183, y sección 10.6.1 sobre el Mago de Oz, p. 182. Son páginas localizadas en el PDF abierto de la segunda edición, pendientes de lectura por una persona del equipo.
+The difference between real and simulated interaction has located bibliographic support: Bartneck et al. (2024), section 10.6.2, p. 183, and section 10.6.1 on the Wizard of Oz, p. 182. These are pages located in the open PDF of the second edition, pending reading by a person on the team.
 
-## 8. Decisiones abiertas
+## 8. Open decisions
 
-Estas decisiones corresponden al equipo y a ChatGPT. No las cierres por tu cuenta; si alguna te bloquea, propón una opción y márcala como provisional.
+These decisions belong to the team and to ChatGPT. Do not close them on your own; if one blocks you, propose an option and mark it as provisional.
 
-- Lista definitiva de tareas y sus criterios de éxito.
-- Variables independientes y dependientes de cada caso.
-- Número de participantes y duración de la sesión.
-- Qué cuestionarios se administran y si se muestran dentro del simulador o en papel.
-- Idiomas de trabajo del estudio.
-- Qué sección de la terminal se reconstruye y con qué nivel de detalle.
-- Si el operador del Mago de Oz puede escribir texto libre.
+- Final list of tasks and their success criteria.
+- Independent and dependent variables of each case.
+- Number of participants and session duration.
+- Which questionnaires are administered and whether they are shown inside the simulator or on paper.
+- Working languages of the study.
+- Which section of the terminal is reconstructed and at what level of detail.
+- Whether the Wizard of Oz operator can type free text.
 
-## 9. Qué no hay que hacer
+## 9. What not to do
 
-- No desarrollar un robot físico, no usar ROS 2 y no entrenar modelos.
-- No inventar características técnicas del robot real ni de la terminal.
-- No presentar datos simulados o de piloto como resultados experimentales.
-- No añadir funciones que no sirvan a ninguna técnica de la sección 5.
-- No copiar la apariencia de interfaces o marcas reales.
+- Do not develop a physical robot, do not use ROS 2 and do not train models.
+- Do not invent technical characteristics of the real robot or of the terminal.
+- Do not present simulated or pilot data as experimental results.
+- Do not add functions that serve none of the techniques in section 5.
+- Do not copy the appearance of real interfaces or brands.
 
-## 10. Qué necesita el trabajo académico de ti
+## 10. What the academic project needs from you
 
-Además del simulador, el documento del trabajo necesita estos materiales:
+In addition to the simulator, the project document needs these materials:
 
-1. Descripción breve de la arquitectura, en lenguaje llano.
-2. Diccionario de datos del registro de eventos.
-3. Catálogo de pantallas y estados del robot simulado.
-4. Lista de parámetros marcados como supuestos, con el valor usado.
-5. Instrucciones para el moderador y para el operador del Mago de Oz.
-6. Lista de limitaciones conocidas.
-7. Capturas de pantalla de cada modo.
+1. Brief description of the architecture, in plain language.
+2. Data dictionary of the event log.
+3. Catalogue of screens and states of the simulated robot.
+4. List of parameters marked as assumptions, with the value used.
+5. Instructions for the moderator and for the Wizard of Oz operator.
+6. List of known limitations.
+7. Screenshots of each mode.
 
-## 11. Fuentes y estado de verificación
+## 11. Sources and verification status
 
-El registro de fuentes del proyecto está en https://claude.ai/artifact/VMAvvD7AD385AqLa9dLFGX. Cada referencia tiene un estado: Leída, Localizada, Índice, Pendiente o Web sin páginas. Solo las páginas en estado Leída pueden citarse en el trabajo final.
+The project's source register is at https://claude.ai/artifact/VMAvvD7AD385AqLa9dLFGX. Each reference has a status: Read, Located, Index, Pending or Web without pages. Only pages with status Read may be cited in the final project.
 
-Dos referencias condicionan directamente el simulador y siguen sin leer:
+Two references directly condition the simulator and remain unread:
 
-- Riek (2012), sobre cómo documentar estudios con Mago de Oz. Afecta a R6.
-- Steinfeld et al. (2006), sobre métricas comunes en interacción humano-robot. Afecta a R3 y R4.
+- Riek (2012), on how to document Wizard of Oz studies. Affects R6.
+- Steinfeld et al. (2006), on common metrics in human-robot interaction. Affects R3 and R4.
 
-Cuando el equipo las lea, estos requisitos pueden cambiar.
+When the team reads them, these requirements may change.

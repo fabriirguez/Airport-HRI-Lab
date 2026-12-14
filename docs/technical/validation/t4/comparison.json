@@ -1,0 +1,1536 @@
+{
+  "method": "See the header of tools/docs/validation/t4-compare.ts. Box tolerance 1 mm; silhouette IoU ≥ 0.98 (same threshold as the robot); coverage of the SOLID obstacles of the floor plan ≥ 0.99, which is not a total coverage (it excludes glass panes and belts, checked one by one by boxes).",
+  "checks": {
+    "gltfCompleteNoErrors": true,
+    "uniqueIdentifiers": true,
+    "planInScene": true,
+    "sceneVsBlenderComplete": true,
+    "iouWebglBlender": true,
+    "solidObstaclesCovered": true,
+    "gridsAsAudit": true,
+    "routesAsReference": true
+  },
+  "passed": true,
+  "tolerances": {
+    "boxMm": 1,
+    "iou": 0.98,
+    "solidObstaclesCovered": 0.99,
+    "routeM": 0.01
+  },
+  "gltf": {
+    "docs/technical/models/t4/terminal_ab_geometry.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 171,
+      "codes": {
+        "info:UNUSED_OBJECT": 169,
+        "info:NODE_EMPTY": 2
+      },
+      "firstErrors": [],
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 21451,
+      "totalTriangleCount": 28846,
+      "truncated": false
+    },
+    "docs/technical/models/t4/terminal_facturacion_geometry.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 207,
+      "codes": {
+        "info:UNUSED_OBJECT": 205,
+        "info:NODE_EMPTY": 2
+      },
+      "firstErrors": [],
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 33819,
+      "totalTriangleCount": 35312,
+      "truncated": false
+    },
+    "docs/technical/models/t4/passenger_avatar.glb": {
+      "validatorVersion": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 3,
+      "codes": {
+        "info:UNUSED_OBJECT": 3
+      },
+      "firstErrors": [],
+      "generator": "THREE.GLTFExporter r187",
+      "totalVertexCount": 427,
+      "totalTriangleCount": 676,
+      "truncated": false
+    }
+  },
+  "files": [],
+  "identity": [],
+  "plan": {
+    "rows": [
+      {
+        "id": "BAND-1",
+        "type": "blocked",
+        "scenario": "ab",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "BAND-2",
+        "type": "blocked",
+        "scenario": "ab",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "BAND-3",
+        "type": "blocked",
+        "scenario": "ab",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "BAND-4",
+        "type": "blocked",
+        "scenario": "ab",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "BAND-5",
+        "type": "blocked",
+        "scenario": "ab",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "PY-1",
+        "type": "column",
+        "scenario": "ab",
+        "check": "base mesh: center and radius = circle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "PY-2",
+        "type": "column",
+        "scenario": "ab",
+        "check": "base mesh: center and radius = circle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "PY-3",
+        "type": "column",
+        "scenario": "ab",
+        "check": "base mesh: center and radius = circle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "PY-4",
+        "type": "column",
+        "scenario": "ab",
+        "check": "base mesh: center and radius = circle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "PY-5",
+        "type": "column",
+        "scenario": "ab",
+        "check": "base mesh: center and radius = circle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "CK-A",
+        "type": "counter",
+        "scenario": "ab",
+        "check": "marker panel: y = rectangle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "CK-B",
+        "type": "counter",
+        "scenario": "ab",
+        "check": "marker panel: y = rectangle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "CK-C",
+        "type": "counter",
+        "scenario": "ab",
+        "check": "marker panel: y = rectangle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "S-1",
+        "type": "glass",
+        "scenario": "ab",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "S-2",
+        "type": "glass",
+        "scenario": "ab",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "S-3",
+        "type": "glass",
+        "scenario": "ab",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "S-4",
+        "type": "glass",
+        "scenario": "ab",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "S-5",
+        "type": "glass",
+        "scenario": "ab",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "I1",
+        "type": "island",
+        "scenario": "ab",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "I2",
+        "type": "island",
+        "scenario": "ab",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "I3",
+        "type": "island",
+        "scenario": "ab",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "I4",
+        "type": "island",
+        "scenario": "ab",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "POI-INFO-1",
+        "type": "poi",
+        "scenario": "ab",
+        "check": "base mesh: center and radius = circle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "W-EAST",
+        "type": "wall",
+        "scenario": "ab",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "W-NORTH",
+        "type": "wall",
+        "scenario": "ab",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "W-WEST",
+        "type": "wall",
+        "scenario": "ab",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "BAND-1",
+        "type": "blocked",
+        "scenario": "facturacion",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "BAND-2",
+        "type": "blocked",
+        "scenario": "facturacion",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "BAND-3",
+        "type": "blocked",
+        "scenario": "facturacion",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "BAND-4",
+        "type": "blocked",
+        "scenario": "facturacion",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "BAND-5",
+        "type": "blocked",
+        "scenario": "facturacion",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "PY-1",
+        "type": "column",
+        "scenario": "facturacion",
+        "check": "base mesh: center and radius = circle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "PY-2",
+        "type": "column",
+        "scenario": "facturacion",
+        "check": "base mesh: center and radius = circle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "PY-3",
+        "type": "column",
+        "scenario": "facturacion",
+        "check": "base mesh: center and radius = circle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "PY-4",
+        "type": "column",
+        "scenario": "facturacion",
+        "check": "base mesh: center and radius = circle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "PY-5",
+        "type": "column",
+        "scenario": "facturacion",
+        "check": "base mesh: center and radius = circle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "S-1",
+        "type": "glass",
+        "scenario": "facturacion",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "S-2",
+        "type": "glass",
+        "scenario": "facturacion",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "S-3",
+        "type": "glass",
+        "scenario": "facturacion",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "S-4",
+        "type": "glass",
+        "scenario": "facturacion",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "S-5",
+        "type": "glass",
+        "scenario": "facturacion",
+        "check": "own pane: x = rectangle, y axis = center of the rectangle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "I1",
+        "type": "island",
+        "scenario": "facturacion",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "I2",
+        "type": "island",
+        "scenario": "facturacion",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "I3",
+        "type": "island",
+        "scenario": "facturacion",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "I4",
+        "type": "island",
+        "scenario": "facturacion",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "POI-INFO-1",
+        "type": "poi",
+        "scenario": "facturacion",
+        "check": "base mesh: center and radius = circle",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "W-EAST",
+        "type": "wall",
+        "scenario": "facturacion",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "W-NORTH",
+        "type": "wall",
+        "scenario": "facturacion",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "W-WEST",
+        "type": "wall",
+        "scenario": "facturacion",
+        "check": "box of the main mesh = rectangle (x, y)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "WZ-CK-A",
+        "type": "waitZone",
+        "scenario": "ab",
+        "check": "ring of radius r centered on the zone",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "WZ-CK-B",
+        "type": "waitZone",
+        "scenario": "ab",
+        "check": "ring of radius r centered on the zone",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "WZ-CK-C",
+        "type": "waitZone",
+        "scenario": "ab",
+        "check": "ring of radius r centered on the zone",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "WZ-CK-A",
+        "type": "waitZone",
+        "scenario": "facturacion",
+        "check": "ring of radius r centered on the zone",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "WZ-CK-B",
+        "type": "waitZone",
+        "scenario": "facturacion",
+        "check": "ring of radius r centered on the zone",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "WZ-CK-C",
+        "type": "waitZone",
+        "scenario": "facturacion",
+        "check": "ring of radius r centered on the zone",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "KIOSK-1",
+        "type": "furniture",
+        "scenario": "facturacion",
+        "check": "own body: 0.55 × 0.55 m centered in its slot, 1.35 m high",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "KIOSK-2",
+        "type": "furniture",
+        "scenario": "facturacion",
+        "check": "own body: 0.55 × 0.55 m centered in its slot, 1.35 m high",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "KIOSK-3",
+        "type": "furniture",
+        "scenario": "facturacion",
+        "check": "own body: 0.55 × 0.55 m centered in its slot, 1.35 m high",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "QB-CK-A-0",
+        "type": "furniture",
+        "scenario": "facturacion",
+        "check": "own row: bases Ø0.34 and posts at x0, center and x1; belt from x0 to x1 between 0.875 and 0.925 m; row at y",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "QB-CK-A-1",
+        "type": "furniture",
+        "scenario": "facturacion",
+        "check": "own row: bases Ø0.34 and posts at x0, center and x1; belt from x0 to x1 between 0.875 and 0.925 m; row at y",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "QB-CK-B-0",
+        "type": "furniture",
+        "scenario": "facturacion",
+        "check": "own row: bases Ø0.34 and posts at x0, center and x1; belt from x0 to x1 between 0.875 and 0.925 m; row at y",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "QB-CK-B-1",
+        "type": "furniture",
+        "scenario": "facturacion",
+        "check": "own row: bases Ø0.34 and posts at x0, center and x1; belt from x0 to x1 between 0.875 and 0.925 m; row at y",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "floor",
+        "type": "floor",
+        "scenario": "ab",
+        "check": "floor: a plane at y = 0 over the whole rectangle of the floor plan (0…144 × 0…80 m)",
+        "deviation": 0,
+        "ok": true
+      },
+      {
+        "id": "floor",
+        "type": "floor",
+        "scenario": "facturacion",
+        "check": "floor: a plane at y = 0 over the whole rectangle of the floor plan (0…144 × 0…80 m)",
+        "deviation": 0,
+        "ok": true
+      }
+    ],
+    "elements": 64,
+    "failing": [],
+    "maxDeviation": 0,
+    "declared": [
+      {
+        "element": "floor",
+        "scenario": "ab",
+        "note": "The floor covers the 144 × 80 m rectangle of the whole floor plan, not only the SECTOR polygon (Floor, Terminal.tsx)."
+      },
+      {
+        "element": "floor",
+        "scenario": "facturacion",
+        "note": "The floor covers the 144 × 80 m rectangle of the whole floor plan, not only the SECTOR polygon (Floor, Terminal.tsx)."
+      }
+    ]
+  },
+  "blender": {
+    "version": "5.3.1",
+    "bboxesFile": "docs/technical/validation/t4/blender_bboxes.json",
+    "summary": {
+      "ab": {
+        "expected": 33,
+        "named": 28,
+        "unnamed": 5,
+        "matched": 33,
+        "missing": [],
+        "extra": [],
+        "boxMismatch": [],
+        "meshCountMismatch": [],
+        "ambiguous": [],
+        "emptyInBlender": [],
+        "notCompared": false
+      },
+      "facturacion": {
+        "expected": 31,
+        "named": 27,
+        "unnamed": 4,
+        "matched": 31,
+        "missing": [],
+        "extra": [],
+        "boxMismatch": [],
+        "meshCountMismatch": [],
+        "ambiguous": [],
+        "emptyInBlender": [],
+        "notCompared": false
+      }
+    },
+    "rows": [
+      {
+        "scenario": "ab",
+        "group": "floor",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "floor",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "roof",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "roof",
+        "meshes": {
+          "glb": 5,
+          "blender": 5
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "BAND-1",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "BAND-1",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "BAND-2",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "BAND-2",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "BAND-3",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "BAND-3",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "BAND-4",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "BAND-4",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "BAND-5",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "BAND-5",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "PY-1",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "PY-1",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "PY-2",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "PY-2",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "PY-3",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "PY-3",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "PY-4",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "PY-4",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "PY-5",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "PY-5",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "CK-A",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "CK-A",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "CK-B",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "CK-B",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "CK-C",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "CK-C",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "S-1",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "S-1",
+        "meshes": {
+          "glb": 10,
+          "blender": 10
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "S-2",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "S-2",
+        "meshes": {
+          "glb": 6,
+          "blender": 6
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "S-3",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "S-3",
+        "meshes": {
+          "glb": 13,
+          "blender": 13
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "S-4",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "S-4",
+        "meshes": {
+          "glb": 18,
+          "blender": 18
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "S-5",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "S-5",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "I1",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "I1",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "I2",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "I2",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "I3",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "I3",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "I4",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "I4",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "POI-INFO-1",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "POI-INFO-1",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "Node_198",
+        "named": false,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "Node_198",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "W-EAST",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "W-EAST",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "W-NORTH",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "W-NORTH",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "W-WEST",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "W-WEST",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "Node_204",
+        "named": false,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "Node_204",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "Node_207",
+        "named": false,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "Node_207",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "Node_210",
+        "named": false,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "Node_210",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
+      },
+      {
+        "scenario": "ab",
+        "group": "Node_213",
+        "named": false,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "Node_213",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "kiosks",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "kiosks",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "floor",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "floor.001",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "roof",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "roof.001",
+        "meshes": {
+          "glb": 5,
+          "blender": 5
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "BAND-1",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "BAND-1.001",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "BAND-2",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "BAND-2.001",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "BAND-3",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "BAND-3.001",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "BAND-4",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "BAND-4.001",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "BAND-5",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "BAND-5.001",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "PY-1",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "PY-1.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "PY-2",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "PY-2.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "PY-3",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "PY-3.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "PY-4",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "PY-4.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "PY-5",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "PY-5.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "S-1",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "S-1.001",
+        "meshes": {
+          "glb": 10,
+          "blender": 10
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "S-2",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "S-2.001",
+        "meshes": {
+          "glb": 6,
+          "blender": 6
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "S-3",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "S-3.001",
+        "meshes": {
+          "glb": 13,
+          "blender": 13
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "S-4",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "S-4.001",
+        "meshes": {
+          "glb": 18,
+          "blender": 18
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "S-5",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "S-5.001",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "I1",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "I1.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "I2",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "I2.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "I3",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "I3.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "I4",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "I4.001",
+        "meshes": {
+          "glb": 7,
+          "blender": 7
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "POI-INFO-1",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "POI-INFO-1.001",
+        "meshes": {
+          "glb": 4,
+          "blender": 4
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "Node_183",
+        "named": false,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "Node_183",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "W-EAST",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "W-EAST.001",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "W-NORTH",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "W-NORTH.001",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "W-WEST",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "W-WEST.001",
+        "meshes": {
+          "glb": 1,
+          "blender": 1
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "Node_189",
+        "named": false,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "Node_189.001",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "Node_192",
+        "named": false,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "Node_192",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "Node_195",
+        "named": false,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "Node_195.001",
+        "meshes": {
+          "glb": 2,
+          "blender": 2
+        }
+      },
+      {
+        "scenario": "facturacion",
+        "group": "checkin",
+        "named": true,
+        "deviation": 0,
+        "ok": true,
+        "blenderName": "checkin",
+        "meshes": {
+          "glb": 48,
+          "blender": 48
+        }
+      }
+    ],
+    "maxDeviation": 0
+  },
+  "silhouettes": {
+    "ab": {
+      "iouWebglBlender": 0.9994,
+      "webglPx": 466196,
+      "blenderPx": 466498,
+      "solidObstacles": {
+        "px": 463312,
+        "uncoveredPx": 0,
+        "coveredByWebgl": 1
+      },
+      "allObstacles": {
+        "px": 468248,
+        "uncoveredPx": 4936,
+        "coveredByWebgl": 0.9895
+      },
+      "excludedThinElements": {
+        "S-1": {
+          "px": 948,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-1» (check 2: pane)"
+        },
+        "S-2": {
+          "px": 500,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-2» (check 2: pane)"
+        },
+        "S-3": {
+          "px": 1260,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-3» (check 2: pane)"
+        },
+        "S-4": {
+          "px": 1940,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-4» (check 2: pane)"
+        },
+        "S-5": {
+          "px": 288,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-5» (check 2: pane)"
+        }
+      }
+    },
+    "facturacion": {
+      "iouWebglBlender": 0.9924,
+      "webglPx": 471532,
+      "blenderPx": 475121,
+      "solidObstacles": {
+        "px": 463420,
+        "uncoveredPx": 12,
+        "coveredByWebgl": 0.999974
+      },
+      "allObstacles": {
+        "px": 468420,
+        "uncoveredPx": 4980,
+        "coveredByWebgl": 0.9894
+      },
+      "excludedThinElements": {
+        "S-1": {
+          "px": 948,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-1» (check 2: pane)"
+        },
+        "S-2": {
+          "px": 500,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-2» (check 2: pane)"
+        },
+        "S-3": {
+          "px": 1260,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-3» (check 2: pane)"
+        },
+        "S-4": {
+          "px": 1940,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-4» (check 2: pane)"
+        },
+        "S-5": {
+          "px": 288,
+          "coveredByWebgl": 0,
+          "verifiedBy": "plan.rows «S-5» (check 2: pane)"
+        },
+        "QB-CK-A-0": {
+          "px": 16,
+          "coveredByWebgl": 0.5,
+          "verifiedBy": "plan.rows «QB-CK-A-0» (check 2: bases, posts and belt)"
+        },
+        "QB-CK-A-1": {
+          "px": 16,
+          "coveredByWebgl": 0.5,
+          "verifiedBy": "plan.rows «QB-CK-A-1» (check 2: bases, posts and belt)"
+        },
+        "QB-CK-B-0": {
+          "px": 16,
+          "coveredByWebgl": 0.5,
+          "verifiedBy": "plan.rows «QB-CK-B-0» (check 2: bases, posts and belt)"
+        },
+        "QB-CK-B-1": {
+          "px": 16,
+          "coveredByWebgl": 0.5,
+          "verifiedBy": "plan.rows «QB-CK-B-1» (check 2: bases, posts and belt)"
+        }
+      }
+    }
+  },
+  "coverageHistory": "First formulation (phase C, before the change): every obstacle of the floor plan, threshold 0.99 → 0.9895 (A/B) and 0.9894 (check-in), below the threshold. After seeing that result, the elements thinner than a 0.1 m pixel (glass panes S-1…S-5 and queue-belt rows QB-*) were excluded; they are checked one by one in plan.rows. The figure with exclusions (solidObstacles) is not a total coverage; the figure with every obstacle (allObstacles) is kept.",
+  "navigation": {
+    "blockedAB": {
+      "now": 94308,
+      "audit": 94308
+    },
+    "blockedFacturacion": {
+      "now": 94644,
+      "audit": 94644
+    },
+    "grid": "576 × 320, inflation 0.6018 m",
+    "routes": [
+      {
+        "id": "CK-A",
+        "robotM": 35.87,
+        "robotRef": 35.87,
+        "passengerM": 38.37,
+        "passengerRef": 38.37
+      },
+      {
+        "id": "CK-B",
+        "robotM": 35.95,
+        "robotRef": 35.95,
+        "passengerM": 38.43,
+        "passengerRef": 38.43
+      }
+    ]
+  }
+}

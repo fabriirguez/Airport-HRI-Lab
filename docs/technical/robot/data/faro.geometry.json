@@ -1,0 +1,938 @@
+{
+  "schema": "airport-hri-lab/robot-geometry@1",
+  "model": {
+    "id": "faro",
+    "name": "Concept A «Faro»",
+    "commit": "7976663",
+    "date": "2026-12-02",
+    "files": [
+      "src/scene/robot/concepts/conceptA.ts"
+    ],
+    "decisions": [
+      "D-024"
+    ],
+    "role": "Design proposal not chosen (record)"
+  },
+  "units": "mm (bbox) · m (local transforms, three.js)",
+  "axes": "three.js: +Y up, +Z forward, pivot on the floor at the footprint center",
+  "meshCount": 14,
+  "triangles": 2204,
+  "envelopeMm": {
+    "all": {
+      "min": [
+        -620,
+        0,
+        -620
+      ],
+      "max": [
+        620,
+        1865.5,
+        620
+      ]
+    }
+  },
+  "meshes": [
+    {
+      "name": "base",
+      "path": "base",
+      "geometry": "CylinderGeometry",
+      "params": {
+        "radiusTop": 0.27,
+        "radiusBottom": 0.27,
+        "height": 0.16,
+        "radialSegments": 40,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185
+      },
+      "vertices": 244,
+      "triangles": 160,
+      "local": {
+        "position": [
+          0,
+          0.08,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -270,
+          0,
+          -270
+        ],
+        "max": [
+          270,
+          160,
+          270
+        ],
+        "size": [
+          540,
+          160,
+          540
+        ],
+        "centre": [
+          0,
+          80,
+          0
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#2b3038",
+        "roughness": 0.8,
+        "metalness": 0.05,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "src/scene/robot/concepts/conceptA.ts:17"
+    },
+    {
+      "name": "bumper",
+      "path": "bumper",
+      "geometry": "TorusGeometry",
+      "params": {
+        "radius": 0.255,
+        "tube": 0.018,
+        "radialSegments": 8,
+        "tubularSegments": 40,
+        "arc": 6.283185,
+        "thetaStart": 0,
+        "thetaLength": 6.283185
+      },
+      "vertices": 369,
+      "triangles": 640,
+      "local": {
+        "position": [
+          0,
+          0.05,
+          0
+        ],
+        "rotation": [
+          1.570796,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -273,
+          32,
+          -273
+        ],
+        "max": [
+          273,
+          68,
+          273
+        ],
+        "size": [
+          546,
+          36,
+          546
+        ],
+        "centre": [
+          0,
+          50,
+          0
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#4a515c",
+        "roughness": 0.7,
+        "metalness": 0.05,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "src/scene/robot/concepts/conceptA.ts:18"
+    },
+    {
+      "name": "body",
+      "path": "body",
+      "geometry": "CylinderGeometry",
+      "params": {
+        "radiusTop": 0.17,
+        "radiusBottom": 0.23,
+        "height": 0.79,
+        "radialSegments": 40,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185
+      },
+      "vertices": 244,
+      "triangles": 160,
+      "local": {
+        "position": [
+          0,
+          0.555,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          0.86
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -230,
+          160,
+          -197.8
+        ],
+        "max": [
+          230,
+          950,
+          197.8
+        ],
+        "size": [
+          460,
+          790,
+          395.6
+        ],
+        "centre": [
+          0,
+          555,
+          0
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#ece8df",
+        "roughness": 0.5,
+        "metalness": 0.05,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "src/scene/robot/concepts/conceptA.ts:20"
+    },
+    {
+      "name": "shoulder",
+      "path": "shoulder",
+      "geometry": "CylinderGeometry",
+      "params": {
+        "radiusTop": 0.12,
+        "radiusBottom": 0.17,
+        "height": 0.06,
+        "radialSegments": 40,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185
+      },
+      "vertices": 244,
+      "triangles": 160,
+      "local": {
+        "position": [
+          0,
+          0.98,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          0.86
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -170,
+          950,
+          -146.2
+        ],
+        "max": [
+          170,
+          1010,
+          146.2
+        ],
+        "size": [
+          340,
+          60,
+          292.4
+        ],
+        "centre": [
+          0,
+          980,
+          0
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#ece8df",
+        "roughness": 0.5,
+        "metalness": 0.05,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "src/scene/robot/concepts/conceptA.ts:21"
+    },
+    {
+      "name": "lectern",
+      "path": "(unnamed) / lectern",
+      "geometry": "BoxGeometry",
+      "params": {
+        "width": 0.34,
+        "height": 0.25,
+        "depth": 0.05,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "vertices": 24,
+      "triangles": 12,
+      "local": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -170,
+          942.7,
+          -51.2
+        ],
+        "max": [
+          170,
+          1177.3,
+          131.2
+        ],
+        "size": [
+          340,
+          234.6,
+          182.4
+        ],
+        "centre": [
+          0,
+          1060,
+          40
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#2b3038",
+        "roughness": 0.6,
+        "metalness": 0.05,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "src/scene/robot/concepts/conceptA.ts:24"
+    },
+    {
+      "name": "frontScreen",
+      "path": "(unnamed) / frontScreen",
+      "geometry": "PlaneGeometry",
+      "params": {
+        "width": 0.31,
+        "height": 0.215,
+        "widthSegments": 1,
+        "heightSegments": 1
+      },
+      "vertices": 4,
+      "triangles": 2,
+      "local": {
+        "position": [
+          0,
+          0,
+          0.027
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -155,
+          986.5,
+          1.6
+        ],
+        "max": [
+          155,
+          1164,
+          123
+        ],
+        "size": [
+          310,
+          177.4,
+          121.4
+        ],
+        "centre": [
+          0,
+          1075.2,
+          62.3
+        ]
+      },
+      "material": {
+        "type": "MeshBasicMaterial",
+        "color": "#0f1a1f",
+        "side": "front"
+      },
+      "source": "src/scene/robot/concepts/conceptA.ts:25"
+    },
+    {
+      "name": "helpButton",
+      "path": "helpButton",
+      "geometry": "CylinderGeometry",
+      "params": {
+        "radiusTop": 0.042,
+        "radiusBottom": 0.042,
+        "height": 0.025,
+        "radialSegments": 28,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185
+      },
+      "vertices": 172,
+      "triangles": 112,
+      "local": {
+        "position": [
+          0,
+          0.82,
+          0.17
+        ],
+        "rotation": [
+          1.570796,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -42,
+          778,
+          157.5
+        ],
+        "max": [
+          42,
+          862,
+          182.5
+        ],
+        "size": [
+          84,
+          84,
+          25
+        ],
+        "centre": [
+          0,
+          820,
+          170
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#ffffff",
+        "roughness": 0.3,
+        "metalness": 0.05,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "src/scene/robot/concepts/conceptA.ts:27"
+    },
+    {
+      "name": "helpRing",
+      "path": "helpRing",
+      "geometry": "TorusGeometry",
+      "params": {
+        "radius": 0.056,
+        "tube": 0.01,
+        "radialSegments": 8,
+        "tubularSegments": 32,
+        "arc": 6.283185,
+        "thetaStart": 0,
+        "thetaLength": 6.283185
+      },
+      "vertices": 297,
+      "triangles": 512,
+      "local": {
+        "position": [
+          0,
+          0.82,
+          0.166
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -66,
+          754,
+          156
+        ],
+        "max": [
+          66,
+          886,
+          176
+        ],
+        "size": [
+          132,
+          132,
+          20
+        ],
+        "centre": [
+          0,
+          820,
+          166
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#00a7a0",
+        "roughness": 0.3,
+        "metalness": 0,
+        "emissive": "#00a7a0",
+        "emissiveIntensity": 1.4,
+        "side": "front"
+      },
+      "source": "src/scene/robot/concepts/conceptA.ts:28"
+    },
+    {
+      "name": "statusLine",
+      "path": "statusLine",
+      "geometry": "BoxGeometry",
+      "params": {
+        "width": 0.014,
+        "height": 0.4,
+        "depth": 0.01,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "vertices": 24,
+      "triangles": 12,
+      "local": {
+        "position": [
+          0,
+          0.42,
+          0.19
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -7,
+          220,
+          185
+        ],
+        "max": [
+          7,
+          620,
+          195
+        ],
+        "size": [
+          14,
+          400,
+          10
+        ],
+        "centre": [
+          0,
+          420,
+          190
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#00a7a0",
+        "roughness": 0.3,
+        "metalness": 0,
+        "emissive": "#00a7a0",
+        "emissiveIntensity": 0.2,
+        "side": "front"
+      },
+      "source": "src/scene/robot/concepts/conceptA.ts:29"
+    },
+    {
+      "name": "mast",
+      "path": "mast",
+      "geometry": "CylinderGeometry",
+      "params": {
+        "radiusTop": 0.016,
+        "radiusBottom": 0.02,
+        "height": 0.8,
+        "radialSegments": 12,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185
+      },
+      "vertices": 76,
+      "triangles": 48,
+      "local": {
+        "position": [
+          0,
+          1.35,
+          -0.08
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -20,
+          950,
+          -100
+        ],
+        "max": [
+          20,
+          1750,
+          -60
+        ],
+        "size": [
+          40,
+          800,
+          40
+        ],
+        "centre": [
+          0,
+          1350,
+          -80
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#2b3038",
+        "roughness": 0.5,
+        "metalness": 0.4,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "src/scene/robot/concepts/conceptA.ts:31"
+    },
+    {
+      "name": "beacon",
+      "path": "beacon",
+      "geometry": "CylinderGeometry",
+      "params": {
+        "radiusTop": 0.07,
+        "radiusBottom": 0.07,
+        "height": 0.1,
+        "radialSegments": 32,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185
+      },
+      "vertices": 196,
+      "triangles": 128,
+      "local": {
+        "position": [
+          0,
+          1.8,
+          -0.08
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -70,
+          1750,
+          -150
+        ],
+        "max": [
+          70,
+          1850,
+          -10
+        ],
+        "size": [
+          140,
+          100,
+          140
+        ],
+        "centre": [
+          0,
+          1800,
+          -80
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#cfe9e7",
+        "roughness": 0.3,
+        "metalness": 0,
+        "emissive": "#cfe9e7",
+        "emissiveIntensity": 0.25,
+        "side": "front"
+      },
+      "source": "src/scene/robot/concepts/conceptA.ts:32"
+    },
+    {
+      "name": "beaconCap",
+      "path": "beaconCap",
+      "geometry": "CylinderGeometry",
+      "params": {
+        "radiusTop": 0.075,
+        "radiusBottom": 0.075,
+        "height": 0.015,
+        "radialSegments": 32,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185
+      },
+      "vertices": 196,
+      "triangles": 128,
+      "local": {
+        "position": [
+          0,
+          1.858,
+          -0.08
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -75,
+          1850.5,
+          -155
+        ],
+        "max": [
+          75,
+          1865.5,
+          -5
+        ],
+        "size": [
+          150,
+          15,
+          150
+        ],
+        "centre": [
+          0,
+          1858,
+          -80
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#2b3038",
+        "roughness": 0.4,
+        "metalness": 0.3,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "side": "front"
+      },
+      "source": "src/scene/robot/concepts/conceptA.ts:33"
+    },
+    {
+      "name": "rearDisplay",
+      "path": "rearDisplay",
+      "geometry": "PlaneGeometry",
+      "params": {
+        "width": 0.24,
+        "height": 0.3,
+        "widthSegments": 1,
+        "heightSegments": 1
+      },
+      "vertices": 4,
+      "triangles": 2,
+      "local": {
+        "position": [
+          0,
+          0.76,
+          -0.181
+        ],
+        "rotation": [
+          0,
+          3.141593,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -120,
+          610,
+          -181
+        ],
+        "max": [
+          120,
+          910,
+          -181
+        ],
+        "size": [
+          240,
+          300,
+          0
+        ],
+        "centre": [
+          0,
+          760,
+          -181
+        ]
+      },
+      "material": {
+        "type": "MeshBasicMaterial",
+        "color": "#0f1a1f",
+        "side": "front"
+      },
+      "source": "src/scene/robot/concepts/conceptA.ts:35"
+    },
+    {
+      "name": "arrivalHalo",
+      "path": "arrivalHalo",
+      "geometry": "RingGeometry",
+      "params": {
+        "innerRadius": 0.5,
+        "outerRadius": 0.62,
+        "thetaSegments": 64,
+        "phiSegments": 1,
+        "thetaStart": 0,
+        "thetaLength": 6.283185
+      },
+      "vertices": 130,
+      "triangles": 128,
+      "local": {
+        "position": [
+          0,
+          0.012,
+          0
+        ],
+        "rotation": [
+          -1.570796,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bboxWorldMm": {
+        "min": [
+          -620,
+          12,
+          -620
+        ],
+        "max": [
+          620,
+          12,
+          620
+        ],
+        "size": [
+          1240,
+          0,
+          1240
+        ],
+        "centre": [
+          0,
+          12,
+          0
+        ]
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "color": "#3bb273",
+        "roughness": 0.3,
+        "metalness": 0,
+        "emissive": "#3bb273",
+        "emissiveIntensity": 0.6,
+        "transparent": true,
+        "opacity": 0.85,
+        "side": "front"
+      },
+      "source": "src/scene/robot/concepts/conceptA.ts:37"
+    }
+  ]
+}

@@ -1,69 +1,69 @@
-# Propuestas de robot · Airport HRI Lab (D-024)
+# Robot proposals · Airport HRI Lab (D-024)
 
-Fecha: 2026-12-02 · Estado: **elegida B · «Compañero»** (Fabricio vía Work, D-024). Las dos láminas se conservan como registro. **B está integrado en la misión (D-025)**: ver «Integración» al final.
+Date: 2026-12-02 · Status: **B · «Compañero» chosen** (Fabricio via Work, D-024). Both sheets are kept as a record. **B is integrated into the mission (D-025)**: see "Integration" at the end.
 
-**Punto de partida.** El robot del simulador tiene diseño industrial e interfaz propios. El robot de guía y patrulla de Incheon es solo el referente funcional (`ROBOT_SPECIFICATION.md` §3). Las dos propuestas son originales, sin cabeza ni cara ni rasgos del referente (cuerpo cónico con pantalla vertical, cúpula y ojos), y responden a los requisitos RD-1 a RD-6 (`ROBOT_SPECIFICATION.md` §4). Todas las medidas son supuestos de diseño.
+**Starting point.** The simulator robot has its own industrial design and interface. The Incheon guide and patrol robot is only the functional reference (`ROBOT_SPECIFICATION.md` §3). Both proposals are original, with no head, face or features of the reference (conical body with vertical screen, dome and eyes), and they respond to requirements RD-1 to RD-6 (`ROBOT_SPECIFICATION.md` §4). All measurements are design assumptions.
 
-**Ver en la app:**
-- Explorador con giro y botones de estado: `http://127.0.0.1:4173/?view=robot-concepts`.
-- Láminas de cada propuesta: `?view=robot-concepts&board=A` y `&board=B`.
-- Las láminas se regeneran con `node --no-warnings tools/robot-concepts/boards.ts`.
+**View in the app:**
+- Explorer with rotation and state buttons: `http://127.0.0.1:4173/?view=robot-concepts`.
+- Sheets of each proposal: `?view=robot-concepts&board=A` and `&board=B`.
+- The sheets are regenerated with `node --no-warnings tools/robot-concepts/boards.ts`.
 
-## Láminas
-| Propuesta A · «Faro» | Propuesta B · «Compañero» |
+## Sheets
+| Proposal A · «Faro» | Proposal B · «Compañero» |
 |---|---|
 | ![A](robot-concepts/board-A.png) | ![B](robot-concepts/board-B.png) |
 
-Las dos propuestas, por estado: `robot-concepts/explorer-espera.png`, `explorer-ayuda.png`, `explorer-guiando.png` y `explorer-llegada.png`.
+Both proposals, by state: `robot-concepts/explorer-espera.png`, `explorer-ayuda.png`, `explorer-guiando.png` and `explorer-llegada.png`.
 
-## Cómo resuelve cada una los tres momentos
-| Momento | A · «Faro» | B · «Compañero» |
+## How each one handles the three moments
+| Moment | A · «Faro» | B · «Compañero» |
 |---|---|---|
-| **Pedir ayuda** (frontal) | Botón físico con anillo de luz a 0,82 m, que late en espera, y pantalla táctil apaisada en un atril a 1,06 m, inclinada hacia el usuario | Asa luminosa a 0,86 m bajo una pantalla apaisada a 1,03 m; banda perimetral cálida y tenue en espera |
-| **Identificarlo durante el recorrido** (trasera) | Baliza de luz a 1,80 m sobre un mástil, visible por encima de las personas, y pantalla trasera «Sígueme» con la letra del destino a 0,76 m | Estandarte con la letra del destino a 1,95 m, legible por delante y por detrás; banda perimetral coral saturada y pantalla trasera «Sígueme» a 1,0 m |
-| **Reconocer la llegada** | Baliza y línea frontal en verde, halo verde en el suelo alrededor del robot, pantalla «Has llegado · Mostrador A» con ✓ | Banda y estandarte en verde con ✓, arco verde en el suelo delante del robot, pantalla «Has llegado · Mostrador A» con ✓ |
+| **Ask for help** (front) | Physical button with a light ring at 0.82 m, which pulses while waiting, and a landscape touch screen on a lectern at 1.06 m, tilted toward the user | Luminous handle at 0.86 m below a landscape screen at 1.03 m; warm, dim perimeter band while waiting |
+| **Identify it during the route** (rear) | Light beacon at 1.80 m on a mast, visible above people, and rear screen «Sígueme» ("Follow me") with the destination letter at 0.76 m | Banner with the destination letter at 1.95 m, readable from the front and from behind; saturated coral perimeter band and rear screen «Sígueme» at 1.0 m |
+| **Recognize the arrival** | Beacon and front line in green, green halo on the floor around the robot, screen «Has llegado · Mostrador A» ("You have arrived · Counter A") with ✓ | Band and banner in green with ✓, green arc on the floor in front of the robot, screen «Has llegado · Mostrador A» with ✓ |
 
-## Datos medidos de los modelos
+## Measured data of the models
 | | A · «Faro» | B · «Compañero» |
 |---|---|---|
-| Planta | Círculo de 0,54 m | 0,48 × 0,42 m, con esquinas redondeadas |
-| Altura del cuerpo / del elemento de identificación | 0,95 m de columna, 1,06 m de atril / baliza a 1,80 m | 1,24 m / estandarte a 1,95 m |
-| Carrocería dentro de la huella de navegación (r 0,275 m) | Sí (prueba vértice a vértice) | Sí (prueba vértice a vértice) |
-| Llamadas de dibujo (espera / guiado / llegada) | 13 / 13 / 14 | 8 / 10 / 11 |
-| Triángulos (guiado) | ~2 100 | ~4 500 |
+| Plan | Circle of 0.54 m | 0.48 × 0.42 m, with rounded corners |
+| Height of the body / of the identification element | 0.95 m column, 1.06 m lectern / beacon at 1.80 m | 1.24 m / banner at 1.95 m |
+| Body within the navigation footprint (r 0.275 m) | Yes (vertex-by-vertex test) | Yes (vertex-by-vertex test) |
+| Draw calls (waiting / guiding / arrival) | 13 / 13 / 14 | 8 / 10 / 11 |
+| Triangles (guiding) | ~2,100 | ~4,500 |
 
-El robot provisional que había en la misión tenía 9 mallas. Cualquiera de las dos propuestas añade pocas llamadas de dibujo a la escena; la vista del investigador sigue por encima del presupuesto de M-7 por la terminal, no por el robot (D-023).
+The provisional robot that was in the mission had 9 meshes. Either of the two proposals adds few draw calls to the scene; the researcher view remains above the M-7 budget because of the terminal, not because of the robot (D-023).
 
-## Diferencias para decidir (juicio de diseño, no medido)
-- **Identificación en el recorrido.**
-  - A usa una luz alta y uniforme en todas direcciones; funciona aunque el robot gire, pero no lleva texto.
-  - B lleva la letra del destino en alto; aporta información, pero el estandarte se ve mejor de frente o de espaldas que de perfil.
-- **Pedir ayuda.**
-  - A ofrece un botón físico inequívoco.
-  - B ofrece un asa: invita a agarrar, pero puede leerse como asidero para empujar.
-- **Presencia.**
-  - A es más esbelta y baja de cuerpo, con un elemento alto fino.
-  - B es más voluminosa y alcanza la altura del pecho.
-  - Esto puede influir en la percepción de seguridad, medible con cuestionarios (C05), no en el simulador.
-- **Validez:** la evaluación en pantalla no permite concluir sobre la presencia física (Bartneck et al., 2024, §10.6.2, en estado *Localizada*).
+## Differences for deciding (design judgment, not measured)
+- **Identification during the route.**
+  - A uses a tall light that is uniform in all directions; it works even when the robot turns, but it carries no text.
+  - B carries the destination letter up high; it provides information, but the banner is seen better from the front or from behind than from the side.
+- **Asking for help.**
+  - A offers an unambiguous physical button.
+  - B offers a handle: it invites grasping, but it may be read as a grip for pushing.
+- **Presence.**
+  - A is slimmer and has a lower body, with a thin tall element.
+  - B is bulkier and reaches chest height.
+  - This may influence perceived safety, which can be measured with questionnaires (C05), not in the simulator.
+- **Validity:** on-screen evaluation does not allow conclusions about physical presence (Bartneck et al., 2024, §10.6.2, with status *Located*).
 
-## Siguiente paso tras la elección
-1. Integrar el modelo elegido en la misión, sustituyendo al provisional, y conectar sus estados (espera, ayuda, guiado, llegada) con los de la máquina de estados de la misión.
-2. Adaptar la pantalla del quiosco a la interfaz propia elegida.
-3. Repetir el ensayo de defensa en el M2 con el modelo integrado (D-023) y comprobar M-7 y M-9.
+## Next step after the choice
+1. Integrate the chosen model into the mission, replacing the provisional one, and connect its states (waiting, help, guiding, arrival) to those of the mission's state machine.
+2. Adapt the kiosk screen to the chosen own interface.
+3. Repeat the defense rehearsal on the M2 with the integrated model (D-023) and check M-7 and M-9.
 
-## Integración de B en la misión (D-025)
-- B sustituye al robot provisional en las dos vistas. Los pasos 1 y 2 anteriores están hechos; el 3 está en `docs/phases/PHASE_1_BLOCK4_REPORT.md`.
-- **Cambios en el modelo respecto a la lámina:**
-  - Rótulo impreso «Pedir ayuda» bajo el asa.
-  - Dos aspectos nuevos: «Parado», en ámbar, y «Te espera», cuando el robot ha llegado y el pasajero aún no.
-  - «Has llegado ✓», en verde, queda reservado al éxito del pasajero.
-- **Coste del modelo integrado**, contando las mallas visibles en cada aspecto:
+## Integration of B into the mission (D-025)
+- B replaces the provisional robot in both views. Steps 1 and 2 above are done; step 3 is in `docs/phases/PHASE_1_BLOCK4_REPORT.md`.
+- **Changes to the model with respect to the sheet:**
+  - Printed label «Pedir ayuda» ("Ask for help") below the handle.
+  - Two new appearances: «Parado» ("Stopped"), in amber, and «Te espera» ("Waiting for you"), when the robot has arrived and the passenger has not yet.
+  - «Has llegado ✓» ("You have arrived ✓"), in green, is reserved for the passenger's success.
+- **Cost of the integrated model**, counting the visible meshes in each appearance:
 
-| Aspecto | Llamadas de dibujo | Triángulos |
+| Appearance | Draw calls | Triangles |
 |---|---|---|
-| En espera · Ayuda | 9 | 4 510 |
-| Guiando · Parado | 11 | 4 516 |
-| Te espera · Llegada | 12 | 4 612 |
+| Waiting · Help | 9 | 4,510 |
+| Guiding · Stopped | 11 | 4,516 |
+| Waiting for you · Arrival | 12 | 4,612 |
 
-- El explorador (`?view=robot-concepts`) muestra los seis aspectos de la misión. Las láminas no se regeneran.
+- The explorer (`?view=robot-concepts`) shows the six appearances of the mission. The sheets are not regenerated.

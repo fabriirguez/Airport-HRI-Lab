@@ -1,0 +1,27 @@
+{
+  "test": "A real error in the buffers of a terminal GLB (NaN in a position) must make the shared validation fail; the previous limit of 50 messages hid it",
+  "corruptedCopy": {
+    "source": "docs/technical/models/t4/terminal_ab_geometry.glb",
+    "change": "NaN in the first x coordinate of the POSITION accessor of mesh 0 (in memory only)"
+  },
+  "formerLimit50": {
+    "errorsReported": 0,
+    "truncated": true,
+    "rejectedByTheSharedUtilityNow": true
+  },
+  "noLimit": {
+    "errors": 3,
+    "firstErrors": [
+      "ACCESSOR_INVALID_FLOAT /accessors/0",
+      "ACCESSOR_MIN_MISMATCH /accessors/0/min/0",
+      "ACCESSOR_MAX_MISMATCH /accessors/0/max/0"
+    ]
+  },
+  "positive": {
+    "glb": "docs/technical/models/t4/terminal_ab_geometry.glb",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 171
+  },
+  "passed": true
+}

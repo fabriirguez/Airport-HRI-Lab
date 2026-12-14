@@ -1,0 +1,322 @@
+{
+  "schema": "airport-hri-lab/t4-dimensions@1",
+  "units": "m",
+  "method": "Box3 of the meshes of the real scene (GLB exported from <Terminal>), except where stated",
+  "classes": {
+    "documented": "published by a verified source",
+    "inferred": "proportion measured on T-12 × reference scale (D-021)",
+    "didactic": "design decision of the simulation",
+    "assumption": "simulation assumption without a source (estimated)",
+    "implemented": "results from the code from other values"
+  },
+  "dims": [
+    {
+      "id": "T4.sector.width",
+      "element": "Sector length (x)",
+      "value": 144,
+      "unit": "m",
+      "measuredOn": "wall W-NORTH",
+      "cls": "inferred",
+      "basis": "D-021: 4 island pitches between the center lines of the R1/R2 and R5/R6 aisles",
+      "uncertainty": "T-12: 143.27 (143.21–145.25)",
+      "code": "[t4-p2-checkin.json L6](../../../src/data/floorplans/t4-p2-checkin.json#L6)"
+    },
+    {
+      "id": "T4.sector.depth",
+      "element": "Hall depth (sector boundary)",
+      "value": 57,
+      "unit": "m",
+      "measuredOn": "SECTOR polygon (plan)",
+      "cls": "documented",
+      "basis": "T-14: building of 350 × 57 m",
+      "uncertainty": "T-12: 56.22 (scales 56.20–57.00; with reading 55.43–57.77)",
+      "code": "[t4-p2-checkin.json L295](../../../src/data/floorplans/t4-p2-checkin.json#L295)"
+    },
+    {
+      "id": "T4.facade.axis",
+      "element": "Center line of the glazed facade (y)",
+      "value": 56.8,
+      "unit": "m",
+      "measuredOn": "pane of S-3",
+      "cls": "implemented",
+      "basis": "plan rectangles S-1…S-5 (y 56.6–57.0)",
+      "uncertainty": "—",
+      "code": "[Terminal.tsx L197](../../../src/scene/Terminal.tsx#L197)"
+    },
+    {
+      "id": "T4.island.width",
+      "element": "Island width",
+      "value": 14,
+      "unit": "m",
+      "measuredOn": "body of I2",
+      "cls": "inferred",
+      "basis": "T-12 × scale, rounded (D-021)",
+      "uncertainty": "T-12: 13.69 (scales 13.68–13.88; with reading 12.91–14.65)",
+      "code": "[Terminal.tsx L111](../../../src/scene/Terminal.tsx#L111)"
+    },
+    {
+      "id": "T4.island.length",
+      "element": "Island length (N–S)",
+      "value": 36.5,
+      "unit": "m",
+      "measuredOn": "body of I2",
+      "cls": "inferred",
+      "basis": "T-12 × scale (D-021)",
+      "uncertainty": "T-12: 36.39 (scales 36.38–36.90; with reading 35.61–37.67)",
+      "code": "[Terminal.tsx L111](../../../src/scene/Terminal.tsx#L111)"
+    },
+    {
+      "id": "T4.island.pitch",
+      "element": "Island pitch",
+      "value": 36,
+      "unit": "m",
+      "measuredOn": "bodies of I1 and I2",
+      "cls": "inferred",
+      "basis": "T-12 × scale = 2 × 18 m (T-13), D-021",
+      "uncertainty": "T-12: 35.86 (scales 35.85–36.36; with reading 35.08–37.13)",
+      "code": "[t4-p2-checkin.json L475](../../../src/data/floorplans/t4-p2-checkin.json#L475)"
+    },
+    {
+      "id": "T4.aisle",
+      "element": "Aisle between islands",
+      "value": 22,
+      "unit": "m",
+      "measuredOn": "bodies of I1 and I2",
+      "cls": "inferred",
+      "basis": "pitch − width (D-021)",
+      "uncertainty": "—",
+      "code": "[t4-p2-checkin.json L475](../../../src/data/floorplans/t4-p2-checkin.json#L475)"
+    },
+    {
+      "id": "T4.clear.north",
+      "element": "North clearance of the islands",
+      "value": 11,
+      "unit": "m",
+      "measuredOn": "body of I2 (from y = 0)",
+      "cls": "inferred",
+      "basis": "T-12 × scale (D-021)",
+      "uncertainty": "T-12: 11.00 (scales 11.00–11.15; with reading 10.23–11.92)",
+      "code": "[t4-p2-checkin.json L475](../../../src/data/floorplans/t4-p2-checkin.json#L475)"
+    },
+    {
+      "id": "T4.clear.south",
+      "element": "South clearance of the islands (to y = 57)",
+      "value": 9.5,
+      "unit": "m",
+      "measuredOn": "body of I2 and SECTOR",
+      "cls": "didactic",
+      "basis": "adjusted so that the depth adds up to 57 m (D-021)",
+      "uncertainty": "T-12: 8.83 (scales 8.82–8.95; with reading 8.06–9.72)",
+      "code": "[t4-p2-checkin.json L475](../../../src/data/floorplans/t4-p2-checkin.json#L475)"
+    },
+    {
+      "id": "T4.band.depth",
+      "element": "Void band (y = 57 → end)",
+      "value": 20.5,
+      "unit": "m",
+      "measuredOn": "floor of BAND-3",
+      "cls": "inferred",
+      "basis": "T-12 × scale (D-021)",
+      "uncertainty": "T-12: 20.50 (scales 20.50–20.79; with reading 19.73–21.56)",
+      "code": "[Terminal.tsx L153](../../../src/scene/Terminal.tsx#L153)"
+    },
+    {
+      "id": "T4.access.AC2",
+      "element": "Width of access AC-2",
+      "value": 5,
+      "unit": "m",
+      "measuredOn": "gap BAND-2 / BAND-3",
+      "cls": "inferred",
+      "basis": "T-12 × scale (D-021)",
+      "uncertainty": "T-12: 5.16 (scales 5.16–5.23; with reading 4.39–6.00)",
+      "code": "[t4-p2-checkin.json L60](../../../src/data/floorplans/t4-p2-checkin.json#L60)"
+    },
+    {
+      "id": "T4.pillar.pitch",
+      "element": "Pitch of the Y-shaped pillars",
+      "value": 36,
+      "unit": "m",
+      "measuredOn": "trunks of PY-2 and PY-3",
+      "cls": "inferred",
+      "basis": "as drawn in T-12 (D-021); T-13 gives struts every 18 m",
+      "uncertainty": "T-12: 35.88 (scales 35.86–36.38; with reading 35.10–37.14)",
+      "code": "[Terminal.tsx L87](../../../src/scene/Terminal.tsx#L87)"
+    },
+    {
+      "id": "T4.pillar.row",
+      "element": "Pillar row (y)",
+      "value": 29,
+      "unit": "m",
+      "measuredOn": "trunk of PY-2",
+      "cls": "inferred",
+      "basis": "at mid-depth of the islands, as in T-12",
+      "uncertainty": "T-12: 28.11",
+      "code": "[t4-p2-checkin.json L140](../../../src/data/floorplans/t4-p2-checkin.json#L140)"
+    },
+    {
+      "id": "T4.pillar.trunkTop",
+      "element": "Trunk height (knot)",
+      "value": 7,
+      "unit": "m",
+      "measuredOn": "knot of PY-2",
+      "cls": "assumption",
+      "basis": "D-029 (procedural finish)",
+      "uncertainty": "no source",
+      "code": "[Terminal.tsx L90](../../../src/scene/Terminal.tsx#L90)"
+    },
+    {
+      "id": "T4.pillar.base",
+      "element": "Pillar plinth: height · bottom Ø",
+      "value": 1.2,
+      "unit": "m",
+      "measuredOn": "plinth of PY-2",
+      "cls": "assumption",
+      "basis": "D-029; Ø 1.20 = 2 × radius of the plan circle",
+      "uncertainty": "no source",
+      "code": "[Terminal.tsx L101](../../../src/scene/Terminal.tsx#L101)"
+    },
+    {
+      "id": "T4.roof.crest",
+      "element": "Roof: crest height",
+      "value": 14.4,
+      "unit": "m",
+      "measuredOn": "roof surface",
+      "cls": "assumption",
+      "basis": "ROOF_BASE 13.00 + ROOF_AMPLITUDE 1.40 (D-018, D-029)",
+      "uncertainty": "no source",
+      "code": "[Terminal.tsx L14](../../../src/scene/Terminal.tsx#L14)"
+    },
+    {
+      "id": "T4.roof.trough",
+      "element": "Roof: trough height",
+      "value": 11.6,
+      "unit": "m",
+      "measuredOn": "roof surface",
+      "cls": "assumption",
+      "basis": "D-018, D-029; period 18 m (T-13 module), crest at x = 6 m",
+      "uncertainty": "no source",
+      "code": "[Terminal.tsx L16](../../../src/scene/Terminal.tsx#L16)"
+    },
+    {
+      "id": "T4.island.body",
+      "element": "Island body height",
+      "value": 1.1,
+      "unit": "m",
+      "measuredOn": "body of I2",
+      "cls": "assumption",
+      "basis": "D-018",
+      "uncertainty": "no source",
+      "code": "[Terminal.tsx L111](../../../src/scene/Terminal.tsx#L111)"
+    },
+    {
+      "id": "T4.island.spine",
+      "element": "Central spine height",
+      "value": 2.8,
+      "unit": "m",
+      "measuredOn": "spine of I2",
+      "cls": "assumption",
+      "basis": "D-018",
+      "uncertainty": "no source",
+      "code": "[Terminal.tsx L111](../../../src/scene/Terminal.tsx#L111)"
+    },
+    {
+      "id": "T4.wall.cut",
+      "element": "Cut partitions W-WEST / W-EAST (height)",
+      "value": 4,
+      "unit": "m",
+      "measuredOn": "W-WEST",
+      "cls": "didactic",
+      "basis": "boundary of the modeled sector, not a real wall (D-021)",
+      "uncertainty": "—",
+      "code": "[Terminal.tsx L212](../../../src/scene/Terminal.tsx#L212)"
+    },
+    {
+      "id": "T4.wall.north",
+      "element": "North wall (height · thickness)",
+      "value": 4,
+      "unit": "m",
+      "measuredOn": "W-NORTH",
+      "cls": "assumption",
+      "basis": "thickness 0.40 from the plan; height D-018",
+      "uncertainty": "no source",
+      "code": "[Terminal.tsx L212](../../../src/scene/Terminal.tsx#L212)"
+    },
+    {
+      "id": "T4.desk.pitch",
+      "element": "Counter pitch",
+      "value": 1.8,
+      "unit": "m",
+      "measuredOn": "check-in configuration (counter positions)",
+      "cls": "assumption",
+      "basis": "D-028 (estimated dimensions)",
+      "uncertainty": "no source",
+      "code": "[t4-p2.checkin.json L7](../../../src/data/checkin/t4-p2.checkin.json#L7)"
+    },
+    {
+      "id": "T4.desk.height",
+      "element": "Counter front height",
+      "value": 1.05,
+      "unit": "m",
+      "measuredOn": "fronts of I2 west",
+      "cls": "assumption",
+      "basis": "D-028",
+      "uncertainty": "no source",
+      "code": "[Checkin.tsx L11](../../../src/scene/Checkin.tsx#L11)"
+    },
+    {
+      "id": "T4.desk.gantry",
+      "element": "Gantry (height with beam)",
+      "value": 2.1,
+      "unit": "m",
+      "measuredOn": "gantry of I2 west",
+      "cls": "assumption",
+      "basis": "D-028",
+      "uncertainty": "no source",
+      "code": "[Checkin.tsx L11](../../../src/scene/Checkin.tsx#L11)"
+    },
+    {
+      "id": "T4.desk.strip",
+      "element": "Number strip (top edge)",
+      "value": 2.7,
+      "unit": "m",
+      "measuredOn": "strip of I2 west",
+      "cls": "assumption",
+      "basis": "from 2.10 to 2.70 m (D-028)",
+      "uncertainty": "no source",
+      "code": "[Checkin.tsx L11](../../../src/scene/Checkin.tsx#L11)"
+    },
+    {
+      "id": "T4.block.sign",
+      "element": "Block sign (bottom edge of the frame)",
+      "value": 3.56,
+      "unit": "m",
+      "measuredOn": "frame of sign CK-A",
+      "cls": "assumption",
+      "basis": "frame 4.28 × 1.47 m (D-028)",
+      "uncertainty": "no source",
+      "code": "[Checkin.tsx L52](../../../src/scene/Checkin.tsx#L52)"
+    },
+    {
+      "id": "T4.board.width",
+      "element": "Departures board (width)",
+      "value": 10,
+      "unit": "m",
+      "measuredOn": "board face",
+      "cls": "assumption",
+      "basis": "bottom edge at 2.50 m, fully visible from START-1 (D-028)",
+      "uncertainty": "no source",
+      "code": "[t4-p2.checkin.json L168](../../../src/data/checkin/t4-p2.checkin.json#L168)"
+    },
+    {
+      "id": "T4.kiosk",
+      "element": "Self check-in kiosk (footprint)",
+      "value": 0.55,
+      "unit": "m",
+      "measuredOn": "kiosk bodies (Box3 0.55 × 3.75, all three)",
+      "cls": "assumption",
+      "basis": "D-028",
+      "uncertainty": "no source",
+      "code": "[Terminal.tsx L243](../../../src/scene/Terminal.tsx#L243)"
+    }
+  ]
+}

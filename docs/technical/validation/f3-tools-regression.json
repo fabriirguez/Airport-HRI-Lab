@@ -1,0 +1,302 @@
+{
+  "note": "F.3.1 · negative regression of the findings of the Codex review of F.3 that a tool can show (F3R-1, F3R-3, F3R-6 on the committed files; F3R-7…F3R-17 on inputs built or altered in memory). «before» is the earlier code on the same input where it can run.",
+  "cases": [
+    {
+      "finding": "F3R-7",
+      "id": "png-palette-alpha-collision",
+      "what": "index 0 transparent red (tRNS) against opaque red (no tRNS, longer PLTE)",
+      "expected": "different hash",
+      "result": "different hash",
+      "before": {
+        "code": "lib/png.ts of 066f939",
+        "result": "same hash"
+      },
+      "detail": {
+        "a": [
+          65535,
+          0,
+          0,
+          0
+        ],
+        "b": [
+          65535,
+          0,
+          0,
+          65535
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-8",
+      "id": "png-padding-bits",
+      "what": "1-bit indexed pixel 0 with padding bits 0000000 against 1111111",
+      "expected": "same hash",
+      "result": "same hash",
+      "before": {
+        "code": "lib/png.ts of 066f939",
+        "result": "different hash"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-8",
+      "id": "png-unused-palette-entry",
+      "what": "red pixel, palette with and without an unused green entry",
+      "expected": "same hash",
+      "result": "same hash",
+      "before": {
+        "code": "lib/png.ts of 066f939",
+        "result": "different hash"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-8",
+      "id": "png-rgb-against-opaque-rgba",
+      "what": "the same color stored as RGB and as opaque RGBA (positive control of the normalization)",
+      "expected": "same hash",
+      "result": "same hash",
+      "ok": true
+    },
+    {
+      "finding": "F3R-9",
+      "id": "png-diff-palette-colors",
+      "what": "two red pixels against two blue ones, same indices",
+      "expected": "differs",
+      "result": "differs",
+      "before": {
+        "code": "lib/png.ts of 066f939",
+        "result": "equal"
+      },
+      "detail": {
+        "sameSize": true,
+        "differingShare": 0.5,
+        "maxDelta": 255,
+        "meanDelta": 127.5
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-10",
+      "id": "png-local-path-in-every-text-chunk",
+      "what": "personal folder in zTXt (/home), iTXt plain and compressed (/Users), tEXt C:\\Users and C:/Users",
+      "expected": "detected in 5/5",
+      "result": "detected in 5/5",
+      "before": {
+        "code": "png-metadata.ts of 8685d1c (LOCAL) on lib/png.ts of 066f939",
+        "result": "detected in 1/5 (only C:/Users, through its «/Users/»)"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-10",
+      "id": "png-lone-date-not-blender",
+      "what": "a PNG whose only text chunk is «Date»",
+      "expected": "not Blender",
+      "result": "not Blender",
+      "before": {
+        "code": "png-metadata.ts of 8685d1c",
+        "result": "Blender"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-10",
+      "id": "png-blender-stamps-detected",
+      "what": "the seven keywords Blender wrote into the F.2 renders (positive control)",
+      "expected": "Blender",
+      "result": "Blender",
+      "ok": true
+    },
+    {
+      "finding": "F3R-11",
+      "id": "pdf-date-on-the-page-is-content",
+      "what": "two PDFs whose pages show different text «/CreationDate (…)»; their /Info dates differ too",
+      "expected": "differs",
+      "result": "differs",
+      "before": {
+        "code": "reproducibility.ts of 8685d1c (BLANK_PDF)",
+        "result": "same once blanked"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-11",
+      "id": "pdf-info-dates-blanked",
+      "what": "the same page, different /Info dates (positive control)",
+      "expected": "same once blanked",
+      "result": "same once blanked",
+      "detail": [
+        "Info 1 0 /CreationDate",
+        "Info 1 0 /ModDate"
+      ],
+      "ok": true
+    },
+    {
+      "finding": "F3R-11",
+      "id": "json-data-timestamp-is-data",
+      "what": "two JSON documents that differ in generatedAt and in a data timestamp (eventAt)",
+      "expected": "differs",
+      "result": "differs",
+      "before": {
+        "code": "reproducibility.ts of 8685d1c (BLANK_TEXT)",
+        "result": "same once blanked"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-11",
+      "id": "pdf-info-reference-in-page-content",
+      "what": "two PDFs whose page shows «/Info 5 0 R /CreationDate (AAA)» against «(BBB)», object 5 being that page content",
+      "expected": "differs",
+      "result": "differs",
+      "before": {
+        "code": "lib/compare.ts of a049a08",
+        "result": "same once blanked"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-11",
+      "id": "pdf-real-sheet-info-dates",
+      "what": "ROB-001.pdf against itself with other /Info dates (Chrome PDF, classic xref; positive control)",
+      "expected": "same once blanked",
+      "result": "same once blanked",
+      "detail": [
+        "Info 1 0 /CreationDate",
+        "Info 1 0 /ModDate"
+      ],
+      "ok": true
+    },
+    {
+      "finding": "F3R-12",
+      "id": "pdf-page-count",
+      "what": "one page against two pages with the same first page",
+      "expected": "page counts 1 and 2",
+      "result": "page counts 1 and 2",
+      "before": {
+        "code": "reproducibility.ts of 8685d1c",
+        "result": "not counted; sips rasterizes the first page only"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-13",
+      "id": "glb-duplicate-node-names",
+      "what": "GLB with two mesh nodes named «same» against a GLB with one of them",
+      "expected": "differs",
+      "result": "differs",
+      "before": {
+        "code": "glbBoxes (validation/glb.ts) as used by reproducibility.ts of 8685d1c",
+        "result": "equal"
+      },
+      "detail": {
+        "equal": false,
+        "nodes": [
+          2,
+          1
+        ],
+        "duplicateNames": [
+          1,
+          0
+        ],
+        "maxDevM": 5,
+        "unmatched": [
+          "same",
+          "same"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-14",
+      "id": "blend-needs-native-inspection-of-that-file",
+      "what": "equivalence only when the regenerated inspection opened that very .blend and equals the committed one: same / other file / one vertex more",
+      "expected": "equivalent / not / not",
+      "result": "equivalent / not / not",
+      "before": {
+        "code": "reproducibility.ts of 8685d1c",
+        "result": "equivalent whenever blender_bboxes.json was identical, without opening the regenerated .blend"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-15",
+      "id": "export-attempt-closed-and-its-events",
+      "what": "the backup session with attempt 1 set open (no closing time) / with every event moved to attempt 99 (completed after the focused review)",
+      "expected": "fail / fail",
+      "result": "fail / fail",
+      "before": {
+        "code": "f3-checks.ts of a049a08",
+        "result": "pass / pass"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-15",
+      "id": "export-automated-flag-and-attempt",
+      "what": "the committed backup session / with meta.automatedTest = false / without its closing event",
+      "expected": "pass / fail / fail",
+      "result": "pass / fail / fail",
+      "before": {
+        "code": "f3-rehearsal.ts of 8685d1c",
+        "result": "the flag and the attempt were not read"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-16",
+      "id": "replay-whole-attempt",
+      "what": "a live moment of the committed rehearsal against itself / against the same with attempt 99 and 50 helps",
+      "expected": "same / different",
+      "result": "same / different",
+      "before": {
+        "code": "f3-rehearsal.ts of 8685d1c",
+        "result": "same / same (only status, outcome and errors compared)"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-17",
+      "id": "interfaces-by-their-own-elements",
+      "what": "operator heading / an error page; inspection 32 links / 0; check-in destinations its own / the A/B ones",
+      "expected": "pass/fail, pass/fail, pass/fail",
+      "result": "pass/fail, pass/fail, pass/fail",
+      "before": {
+        "code": "f3-rehearsal.ts of 8685d1c",
+        "result": "pass for any text longer than 40 characters, and for any non-empty destination list"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-1",
+      "id": "e2e-explicit-assignment",
+      "what": "the seven tests Codex named: collisions and fixed-guiding tests are not adaptive following, the adaptive keyboard tests are, mission:180 exports, researcher-m7:65 is the passenger view, robot-b:72 is a helper",
+      "expected": "all as stated",
+      "result": "all as stated",
+      "before": {
+        "code": "f3-e2e-map.ts of 8685d1c on the same report",
+        "result": "adaptive following counted 4 tests (2 of them without the condition; the 2 keyboard tests missed)"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-6",
+      "id": "guide-query-strings",
+      "what": "no link in the tables of the guide appends a parameter to a path without «?»; the adaptive link is ?following=adaptive",
+      "expected": "none, and the link present",
+      "result": "none, and the link present",
+      "ok": true
+    },
+    {
+      "finding": "F3R-3",
+      "id": "manifest-performance-power",
+      "what": "the manifest entries of the two performance files state the power they were measured on",
+      "expected": "battery",
+      "result": "battery",
+      "ok": true
+    }
+  ],
+  "result": "REGRESSION OK"
+}

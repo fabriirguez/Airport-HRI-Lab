@@ -1,0 +1,65 @@
+{
+  "note": "ILLUSTRATIVE offsets of the exploded view (m, three.js axes). The real positions are those in companero.geometry.json; here the parts are only separated to make them visible.",
+  "offsets": {
+    "plinth": [
+      0,
+      -0.32,
+      0
+    ],
+    "body": [
+      0,
+      0,
+      0
+    ],
+    "band": [
+      0,
+      -0.16,
+      0
+    ],
+    "bezel": [
+      0,
+      0,
+      0.32
+    ],
+    "frontScreen": [
+      0,
+      0,
+      0.42
+    ],
+    "helpGrip": [
+      0,
+      0,
+      0.3
+    ],
+    "helpLabel": [
+      0,
+      -0.06,
+      0.38
+    ],
+    "rearDisplay": [
+      0,
+      0,
+      -0.3
+    ],
+    "pole": [
+      0,
+      0.22,
+      0
+    ],
+    "flagBack": [
+      0,
+      0.4,
+      -0.05
+    ],
+    "flagFront": [
+      0,
+      0.4,
+      0.05
+    ],
+    "arrivalArc": [
+      0,
+      -0.5,
+      0
+    ]
+  }
+}
