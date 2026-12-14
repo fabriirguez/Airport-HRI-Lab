@@ -145,7 +145,7 @@ Every check was run again on the main tree, one log each (`registros_F3.3/`).
 | Citation | `cffconvert` 2.0.0 (isolated environment) | valid against schema 1.2.0 |
 | PNG metadata | `validation/png-metadata.ts` | 200 PNG, 0 with text chunks |
 | Links | `validation/references.ts` | 88 files · 1353 links · **0 broken** (after F.3.1) |
-| Manifest | `validation/manifest-check.ts` | 316 outputs (3 in the private release) · 1567 inputs with a hash · 161 by git reference · **0 discrepancies** (after F.3.1) |
+| Manifest | `validation/manifest-check.ts` | 316 outputs (3 in the private release) · 1563 inputs with a hash · 168 by git reference · **0 discrepancies** (after F.3.1) |
 
 ## 5. Reproducibility (F.3.3)
 
@@ -232,7 +232,7 @@ Every check was run again on the main tree, one log each (`registros_F3.3/`).
   - the replayed attempt equals the live one field by field in the 8 moments;
   - each interface is recognized by an element of its own: the operator heading and its notice, the 32 links of the inspection index, the replay controls, the outcome in the researcher view;
   - the check-in destinations (flights ZM 2041, ZM 2043, ZK 1187, desk 785) are its own, and the A/B ones (CK-A, CK-B) stay apart.
-- **The 14 URLs of the guide, plus the wrong form it gave**, each opened and its effect read from the application:
+- **14 URLs: the 13 forms of the guide's links and parameters, and the wrong form it used to give**, each opened and its effect read from the application:
   - conditions, scenario and view;
   - `?` and `&` combinations;
   - `?mode=wizard` (control «wizard»), and its refusal of `&following=adaptive`;
@@ -345,7 +345,8 @@ Working tree against `5968f7a`, with an estimate of the compressed blobs that Gi
 | `3d0af8b` | `docs(F.3): functional validation, defense rehearsal, guide and evidence` — F.3.2, F.3.4, `f3/`, `DEFENSE_GUIDE.md`, matrix §7, first version of this report |
 | `8685d1c` | `docs(F.3): reproducibility, final report and matrix` — §5, `reproducibility.json`, X-6, size and commits |
 | `a049a08` | `docs(F.3.1): corrections of the Codex review of F.3 (tools, regression, rehearsal, guide)` — F3R-1…F3R-17 in the tools, the regression, the second rehearsal and the guide |
-| this commit | `docs(F.3.1): second reproducibility check, report and matrix` — §5, §11, matrix §8 |
+| `2ea9866` | `docs(F.3.1): second reproducibility check, report and matrix` — §5, §11, matrix §8 |
+| this commit | `docs(F.3.1): complete F3R-11 and F3R-15 after the focused review` — `/Info` read only in the trailer, export check with the closed attempt and its events, 3 regression cases, URL count wording |
 
 - Each commit leaves the manifest consistent (`manifest-check.ts`: 0 discrepancies), except `a049a08`, explained below.
 - The first reproducibility check ran on `3d0af8b`, the second on `a049a08`. The commits that follow each check add only documents, its result, and the outputs the link count feeds (`references.json`, `facts.json`).
@@ -375,7 +376,7 @@ Codex reviewed F.3 (`5968f7a..8685d1c`) and found 17 problems, 6 P1 and 11 P2. F
 | F3R-15…17 | P2 | Rehearsal: automated flag and closed attempt, whole replayed attempt, own elements of each interface, check-in apart from A/B | Altered inputs pass → fail (regression); rerun 12/12 |
 
 **Checks of F.3.1:**
-- **Regression:** `tests/f3-tools.regression.ts`, **20/20**. In each case the earlier code fails where it runs on the same input.
+- **Regression:** `tests/f3-tools.regression.ts`, **23/23** (20, plus 3 after the focused review). In each case the earlier code fails where it runs on the same input.
 - **Functional rehearsal:** **12/12** (§6.1), with the 14 URLs and adaptive following by behavior.
 - **Code checks:** typecheck OK; unit tests **252/252**.
 - **Inspection and metadata:** Blender inspection 10/10 again, its PNG files byte-identical; PNG scan 200 files, 0 text chunks, and the 5 masks identical to `5968f7a` with the new pixel resolution.
@@ -388,3 +389,14 @@ Codex reviewed F.3 (`5968f7a..8685d1c`) and found 17 problems, 6 P1 and 11 P2. F
 - **Found during F.3.1 and recorded as limitations** (F31-4, F31-5):
   - `ROB-008.svg` depends on the non-deterministic Mermaid render;
   - the F.3.1 regression is not among the commands of the reproducibility check.
+
+**Focused review of F.3.1** (Codex, read-only, the 17 findings only):
+- **Result:** 15 resolved and 2 partly resolved (F3R-11, F3R-15, P2).
+- **Completed in the commit that closes F.3.1:**
+  - the `/Info` reference of a PDF is read only in its trailer;
+  - the export check requires the attempt closed and its events in attempt 1.
+- **Wording:** one sentence on the URL count, corrected.
+- **The evidence of F.3.1 is not affected:** the backup session is closed with its events in attempt 1, and the repository's PDFs carry `/Info` only in their trailer.
+- **Provenance:** the outputs produced before these two changes, the second reproducibility check and the second rehearsal, record `compare.ts` and `f3-checks.ts` as of `a049a08` in the manifest.
+- **Detail:** matrix §8.
+

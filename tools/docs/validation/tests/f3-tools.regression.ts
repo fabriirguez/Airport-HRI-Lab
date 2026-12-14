@@ -95,6 +95,18 @@ const OLD_BLANK_TEXT = (s: string) => s.replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(
   add({ finding: 'F3R-11', id: 'json-data-timestamp-is-data', what: 'two JSON documents that differ in generatedAt and in a data timestamp (eventAt)', expected: 'differs', result: nowJ ? 'same once blanked' : 'differs', before: { code: 'reproducibility.ts of 8685d1c (BLANK_TEXT)', result: beforeJ ? 'same once blanked' : 'differs' } }, !nowJ && beforeJ);
 }
 {
+  // F3R-11, completed after the focused review of F.3.1: an «/Info n g R» written in a page is content, not the trailer's
+  writeFileSync(join(WORK, 'compare.a049a08.ts'), git('a049a08', 'tools/docs/lib/compare.ts'));
+  const oc = (await import(pathToFileURL(join(WORK, 'compare.a049a08.ts')).href)) as { pdfBlankGeneration: (b: Buffer) => { bytes: Buffer } };
+  const a = pdf('D:1', 'BT (/Info 5 0 R /CreationDate (AAA)) Tj ET'), b = pdf('D:1', 'BT (/Info 5 0 R /CreationDate (BBB)) Tj ET');
+  const now = pdfBlankGeneration(a).bytes.equals(pdfBlankGeneration(b).bytes), before = oc.pdfBlankGeneration(a).bytes.equals(oc.pdfBlankGeneration(b).bytes);
+  add({ finding: 'F3R-11', id: 'pdf-info-reference-in-page-content', what: 'two PDFs whose page shows «/Info 5 0 R /CreationDate (AAA)» against «(BBB)», object 5 being that page content', expected: 'differs', result: now ? 'same once blanked' : 'differs', before: { code: 'lib/compare.ts of a049a08', result: before ? 'same once blanked' : 'differs' } }, !now && before);
+  // positive control on a real sheet: its /Info dates changed in memory (same length) are still blanked
+  const real = readFileSync(abs('docs/technical/robot/sheets/ROB-001.pdf')), t = real.toString('latin1'), m = /\/CreationDate \(D:(\d{14})/.exec(t)!;
+  const other = Buffer.from(t.replaceAll(`D:${m[1]}`, 'D:20990101000000'), 'latin1'), g = pdfBlankGeneration(real);
+  add({ finding: 'F3R-11', id: 'pdf-real-sheet-info-dates', what: 'ROB-001.pdf against itself with other /Info dates (Chrome PDF, classic xref; positive control)', expected: 'same once blanked', result: g.bytes.equals(pdfBlankGeneration(other).bytes) && !real.equals(other) ? 'same once blanked' : 'differs', detail: g.blanked }, g.bytes.equals(pdfBlankGeneration(other).bytes) && !real.equals(other));
+}
+{
   // F3R-12 · a page added after an identical first page
   const a = pdf('D:1', 'BT (A) Tj ET', 1), b = pdf('D:1', 'BT (A) Tj ET', 2);
   add({ finding: 'F3R-12', id: 'pdf-page-count', what: 'one page against two pages with the same first page', expected: 'page counts 1 and 2', result: `page counts ${pdfPages(a)} and ${pdfPages(b)}`, before: { code: 'reproducibility.ts of 8685d1c', result: 'not counted; sips rasterizes the first page only' } }, pdfPages(a) === 1 && pdfPages(b) === 2);
@@ -136,6 +148,12 @@ function glb(nodes: Array<{ name: string; t: number[] }>): string {
   const exp = JSON.parse(readFileSync(abs('docs/technical/validation/f3/defense-backup-session-ab.json'), 'utf8')) as Exported & { meta: Record<string, unknown> };
   const notAuto = structuredClone(exp); notAuto.meta.automatedTest = false;
   const noClose = structuredClone(exp); noClose.events = noClose.events.filter((e) => e.type !== 'system.attempt_closed');
+  writeFileSync(join(WORK, 'f3-checks.a049a08.ts'), git('a049a08', 'tools/docs/validation/f3-checks.ts'));
+  const ock = (await import(pathToFileURL(join(WORK, 'f3-checks.a049a08.ts')).href)) as { exportOk: (e: Exported) => boolean };
+  const openRaw = structuredClone(exp) as unknown as { attempts: Array<Record<string, unknown>> }; const la = openRaw.attempts.at(-1)!; la['status'] = 'open'; la['closedAt'] = null; la['closedAtReal'] = null;
+  const open = openRaw as unknown as Exported;
+  const moved = structuredClone(exp); moved.events = moved.events.map((e) => ({ ...e, attempt: 99 }));
+  add({ finding: 'F3R-15', id: 'export-attempt-closed-and-its-events', what: 'the backup session with attempt 1 set open (no closing time) / with every event moved to attempt 99 (completed after the focused review)', expected: 'fail / fail', result: `${exportOk(open) ? 'pass' : 'fail'} / ${exportOk(moved) ? 'pass' : 'fail'}`, before: { code: 'f3-checks.ts of a049a08', result: `${ock.exportOk(open) ? 'pass' : 'fail'} / ${ock.exportOk(moved) ? 'pass' : 'fail'}` } }, !exportOk(open) && !exportOk(moved) && ock.exportOk(open) && ock.exportOk(moved));
   add({ finding: 'F3R-15', id: 'export-automated-flag-and-attempt', what: 'the committed backup session / with meta.automatedTest = false / without its closing event', expected: 'pass / fail / fail', result: `${exportOk(exp) ? 'pass' : 'fail'} / ${exportOk(notAuto) ? 'pass' : 'fail'} / ${exportOk(noClose) ? 'pass' : 'fail'}`, before: { code: 'f3-rehearsal.ts of 8685d1c', result: 'the flag and the attempt were not read' } }, exportOk(exp) && !exportOk(notAuto) && !exportOk(noClose));
   const rh = JSON.parse(readFileSync(abs('docs/technical/validation/f3/rehearsal.json'), 'utf8')) as { replay: Array<{ screen: string[]; view: string[]; title: string[]; robot: string[]; attempt: unknown[] }> };
   const m = rh.replay[0]!, live = { kiosk: m.screen[0]!, view: m.view[0]!, title: m.title[0]!, robot: m.robot[0]!, attempt: m.attempt[0], rx: 0, ry: 0, px: 0, py: 0 };
@@ -172,6 +190,6 @@ function glb(nodes: Array<{ name: string; t: number[] }>): string {
 const allOk = rows.every((r) => r.ok);
 rmSync(WORK, { recursive: true, force: true });
 writeFileSync(abs(OUT), JSON.stringify({ note: 'F.3.1 · negative regression of the findings of the Codex review of F.3 that a tool can show (F3R-1, F3R-3, F3R-6 on the committed files; F3R-7…F3R-17 on inputs built or altered in memory). «before» is the earlier code on the same input where it can run.', cases: rows, result: allOk ? 'REGRESSION OK' : 'REGRESSION FAILED' }, null, 2) + '\n');
-record(OUT, { format: 'json', reproducibility: 'documentary', command: 'node --no-warnings tools/docs/validation/tests/f3-tools.regression.ts', sources: ['tools/docs/validation/tests/f3-tools.regression.ts', 'tools/docs/lib/png.ts', 'tools/docs/lib/compare.ts', 'tools/docs/validation/f3-e2e-map.ts', 'tools/docs/validation/f3-checks.ts', 'docs/DEFENSE_GUIDE.md', 'docs/technical/validation/f3/e2e-report.json', 'docs/technical/validation/f3/defense-backup-session-ab.json', 'docs/technical/validation/f3/rehearsal.json', 'docs/technical/validation/blender-inspection.json', { path: 'tools/docs/lib/png.ts', ref: '066f939' }, { path: 'tools/docs/validation/glb.ts', ref: '8685d1c' }, { path: 'tools/docs/validation/f3-e2e-map.ts', ref: '8685d1c' }] });
+record(OUT, { format: 'json', reproducibility: 'documentary', command: 'node --no-warnings tools/docs/validation/tests/f3-tools.regression.ts', sources: ['tools/docs/validation/tests/f3-tools.regression.ts', 'tools/docs/lib/png.ts', 'tools/docs/lib/compare.ts', 'tools/docs/validation/f3-e2e-map.ts', 'tools/docs/validation/f3-checks.ts', 'docs/DEFENSE_GUIDE.md', 'docs/technical/validation/f3/e2e-report.json', 'docs/technical/validation/f3/defense-backup-session-ab.json', 'docs/technical/validation/f3/rehearsal.json', 'docs/technical/validation/blender-inspection.json', { path: 'tools/docs/lib/png.ts', ref: '066f939' }, { path: 'tools/docs/validation/glb.ts', ref: '8685d1c' }, { path: 'tools/docs/validation/f3-e2e-map.ts', ref: '8685d1c' }, { path: 'tools/docs/lib/compare.ts', ref: 'a049a08' }, { path: 'tools/docs/validation/f3-checks.ts', ref: 'a049a08' }, 'docs/technical/robot/sheets/ROB-001.pdf'] });
 console.log(allOk ? 'REGRESSION OK' : 'REGRESSION FAILED');
 if (!allOk) process.exitCode = 1;

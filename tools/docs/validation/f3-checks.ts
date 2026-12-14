@@ -2,13 +2,16 @@
 // validation/tests/f3-tools.regression.ts can test them on altered inputs (Codex review of F.3, F3R-15…F3R-17).
 import { isDeepStrictEqual } from 'node:util';
 
-export type Exported = { schema: string; meta: { build?: { commit: string; treeClean: boolean | null }; automatedTest?: boolean }; events: Array<{ type: string }>; attempts?: Array<{ attempt: number; outcome: string | null; errors: number; helps: number }> };
+export type Exported = { schema: string; meta: { build?: { commit: string; treeClean: boolean | null }; automatedTest?: boolean }; events: Array<{ type: string; attempt?: number }>; attempts?: Array<{ attempt: number; status?: string; closedAt?: number | null; outcome: string | null; errors: number; helps: number }> };
 export const REQUIRED_EVENTS = ['participant.task_accepted', 'participant.guide_requested', 'robot.guide_started', 'participant.entered_wait_zone', 'system.attempt_closed'];
-/** the backup session: schema, build of 7976663 with a clean tree, automated-test flag, attempt 1 closed without errors or helps, its events */
+/** the backup session: schema, build of 7976663 with a clean tree, automated-test flag, attempt 1 CLOSED (status and closing
+ *  time) as success_independent without errors or helps, and its events, each belonging to attempt 1 (F3R-15, completed after
+ *  the focused review) */
 export function exportOk(e: Exported): boolean {
-  const last = e.attempts?.at(-1), types = e.events.map((x) => x.type);
+  const last = e.attempts?.at(-1), ofAttempt1 = new Set(e.events.filter((x) => x.attempt === 1).map((x) => x.type));
   return e.schema === 'airport-hri-lab/session@0.2' && /^7976663/.test(e.meta.build?.commit ?? '') && e.meta.build?.treeClean === true && e.meta.automatedTest === true
-    && last?.attempt === 1 && last.outcome === 'success_independent' && last.errors === 0 && last.helps === 0 && REQUIRED_EVENTS.every((t) => types.includes(t));
+    && last?.attempt === 1 && last.status === 'closed' && typeof last.closedAt === 'number' && last.outcome === 'success_independent' && last.errors === 0 && last.helps === 0
+    && REQUIRED_EVENTS.every((t) => ofAttempt1.has(t));
 }
 export type Moment = { kiosk: string; view: string; title: string; robot: string; attempt: unknown; rx: number; ry: number; px: number; py: number };
 /** a replayed instant equals the live one: screen, view, title, robot state, the WHOLE attempt object, poses within 0.3 m */

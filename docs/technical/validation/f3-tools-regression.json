@@ -146,6 +146,30 @@
       "ok": true
     },
     {
+      "finding": "F3R-11",
+      "id": "pdf-info-reference-in-page-content",
+      "what": "two PDFs whose page shows «/Info 5 0 R /CreationDate (AAA)» against «(BBB)», object 5 being that page content",
+      "expected": "differs",
+      "result": "differs",
+      "before": {
+        "code": "lib/compare.ts of a049a08",
+        "result": "same once blanked"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-11",
+      "id": "pdf-real-sheet-info-dates",
+      "what": "ROB-001.pdf against itself with other /Info dates (Chrome PDF, classic xref; positive control)",
+      "expected": "same once blanked",
+      "result": "same once blanked",
+      "detail": [
+        "Info 1 0 /CreationDate",
+        "Info 1 0 /ModDate"
+      ],
+      "ok": true
+    },
+    {
       "finding": "F3R-12",
       "id": "pdf-page-count",
       "what": "one page against two pages with the same first page",
@@ -194,6 +218,18 @@
       "before": {
         "code": "reproducibility.ts of 8685d1c",
         "result": "equivalent whenever blender_bboxes.json was identical, without opening the regenerated .blend"
+      },
+      "ok": true
+    },
+    {
+      "finding": "F3R-15",
+      "id": "export-attempt-closed-and-its-events",
+      "what": "the backup session with attempt 1 set open (no closing time) / with every event moved to attempt 99 (completed after the focused review)",
+      "expected": "fail / fail",
+      "result": "fail / fail",
+      "before": {
+        "code": "f3-checks.ts of a049a08",
+        "result": "pass / pass"
       },
       "ok": true
     },

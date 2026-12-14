@@ -17,21 +17,45 @@ import * as THREE from 'three';
 
 export function pdfPages(b: Buffer): number { return (b.toString('latin1').match(/\/Type\s*\/Page(?![a-zA-Z])/g) ?? []).length; }
 
-export function pdfBlankGeneration(b: Buffer): { bytes: Buffer; blanked: string[] } {
-  let s = b.toString('latin1');
-  const blanked: string[] = [];
-  const refs = [...new Set([...s.matchAll(/\/Info\s+(\d+)\s+(\d+)\s+R/g)].map((m) => `${m[1]} ${m[2]}`))];
-  for (const ref of refs) {
-    const [n, g] = ref.split(' ');
-    const re = new RegExp(`(^|[^0-9])${n}\\s+${g}\\s+obj\\b`, 'g');
-    for (const m of [...s.matchAll(re)]) {
-      const start = m.index! + m[1]!.length, end = s.indexOf('endobj', start);
-      if (end < 0) continue;
-      const obj = s.slice(start, end), next = obj.replace(/\/(CreationDate|ModDate)\s*\((?:\\.|[^\\)])*\)/g, (_x, k: string) => { blanked.push(`Info ${ref} /${k}`); return `/${k} ()`; });
-      s = s.slice(0, start) + next + s.slice(end);
+/** the trailer dictionaries: classic «trailer << … >> startxref», and cross-reference streams («<< /Type /XRef … >> stream») */
+function trailerDicts(s: string): Array<{ start: number; end: number }> {
+  const out: Array<{ start: number; end: number }> = [];
+  for (const m of s.matchAll(/trailer\s*<<[\s\S]*?>>\s*startxref/g)) out.push({ start: m.index!, end: m.index! + m[0].length });
+  for (const m of s.matchAll(/(^|[\r\n])\d+\s+\d+\s+obj\s*<<[\s\S]*?>>\s*stream/g)) if (/\/Type\s*\/XRef\b/.test(m[0])) out.push({ start: m.index!, end: m.index! + m[0].length });
+  return out;
+}
+/** byte offset of object n in the classic cross-reference table(s), or null */
+function xrefOffset(s: string, n: number): number | null {
+  for (const x of s.matchAll(/(^|[\r\n])xref\s*[\r\n]+/g)) {
+    let k = x.index! + x[0].length;
+    for (;;) {
+      const h = /^(\d+)\s+(\d+)\s*[\r\n]+/.exec(s.slice(k, k + 40));
+      if (!h) break;
+      const first = Number(h[1]), count = Number(h[2]); k += h[0].length;
+      if (n >= first && n < first + count) { const e = /^(\d{10})\s+\d{5}\s+n/.exec(s.slice(k + (n - first) * 20, k + (n - first) * 20 + 20)); return e ? Number(e[1]) : null; }
+      k += count * 20;
     }
   }
-  s = s.replace(/trailer\s*<<[\s\S]*?>>\s*startxref/g, (t) => t.replace(/\/ID\s*\[\s*<[0-9a-fA-F]*>\s*<[0-9a-fA-F]*>\s*\]/g, () => { blanked.push('trailer /ID'); return '/ID []'; }));
+  return null;
+}
+/** F.3.1 (F3R-11, completed after the focused review): the /Info reference is read only in the trailer dictionaries, and
+ *  the information object is located through the cross-reference table (or, without one, at the start of a line); a
+ *  «/Info n g R» or a date written in a page is content and stays */
+export function pdfBlankGeneration(b: Buffer): { bytes: Buffer; blanked: string[] } {
+  let s = b.toString('latin1');
+  const blanked: string[] = [], trailers = trailerDicts(s);
+  const refs = [...new Set(trailers.flatMap((t) => [...s.slice(t.start, t.end).matchAll(/\/Info\s+(\d+)\s+(\d+)\s+R/g)].map((m) => `${m[1]} ${m[2]}`)))];
+  for (const ref of refs) {
+    const [n, g] = ref.split(' ').map(Number) as [number, number];
+    const off = xrefOffset(s, n);
+    const at = off !== null && new RegExp(`^${n}\\s+${g}\\s+obj\\b`).test(s.slice(off, off + 30)) ? off : (() => { const m = new RegExp(`(^|[\\r\\n])${n}\\s+${g}\\s+obj\\b`).exec(s); return m ? m.index + m[1]!.length : -1; })();
+    if (at < 0) continue;
+    const end = s.indexOf('endobj', at);
+    if (end < 0) continue;
+    const obj = s.slice(at, end), next = obj.replace(/\/(CreationDate|ModDate)\s*\((?:\\.|[^\\)])*\)/g, (_x, k: string) => { blanked.push(`Info ${ref} /${k}`); return `/${k} ()`; });
+    s = s.slice(0, at) + next + s.slice(end);
+  }
+  for (const t of trailerDicts(s).reverse()) s = s.slice(0, t.start) + s.slice(t.start, t.end).replace(/\/ID\s*\[\s*<[0-9a-fA-F]*>\s*<[0-9a-fA-F]*>\s*\]/g, () => { blanked.push('trailer /ID'); return '/ID []'; }) + s.slice(t.end);
   return { bytes: Buffer.from(s, 'latin1'), blanked };
 }
 

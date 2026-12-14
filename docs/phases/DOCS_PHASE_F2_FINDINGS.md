@@ -168,11 +168,11 @@ F.3 (final validation and reproducibility) closed or re-checked every item above
 | F3R-8 | P2 | PNG: the same pixels could hash differently (padding bits, unused palette entries) | Reproduced | Samples unpacked; only displayed colors hashed | `lib/png.ts` | Different hash → same hash (both cases); RGB = opaque RGBA | resolved |
 | F3R-9 | P2 | `pixelDiff` compared palette indices | Reproduced | Differences on resolved colors | `lib/png.ts` | Equal → differs | resolved |
 | F3R-10 | P2 | Metadata: iTXt and zTXt not read; Windows path missed; a lone «Date» taken for Blender | Reproduced | tEXt, zTXt and iTXt decoded; `LOCAL_PATH` for macOS, Linux and Windows; Blender = `RenderTime` or three of its keywords | `lib/png.ts`, `validation/png-metadata.ts` | Paths 1/5 → 5/5; lone date «Blender» → not. Scan: 200 PNG, 0 text chunks; the 5 masks checked again against `5968f7a`, identical | resolved |
-| F3R-11 | P2 | Blanking of dates could hide a real difference | Reproduced (a date shown on the page; a data timestamp in JSON) | Only `/CreationDate` and `/ModDate` of the `/Info` dictionary, the trailer `/ID`, and `generatedAt` / `builtAtUtc` | `tools/docs/lib/compare.ts`, `reproducibility.ts` | Same once blanked → differs (both); the Info dates still blanked | resolved |
+| F3R-11 | P2 | Blanking of dates could hide a real difference | Reproduced (a date shown on the page; a data timestamp in JSON) | Only `/CreationDate` and `/ModDate` of the `/Info` dictionary, the trailer `/ID`, and `generatedAt` / `builtAtUtc` | `tools/docs/lib/compare.ts`, `reproducibility.ts` | Same once blanked → differs (both); the Info dates still blanked. **Completed after the focused review:** `/Info` read only in the trailer dictionaries, the object found through the xref table; a page that writes «/Info 5 0 R /CreationDate (…)» now differs (before: same); the /Info dates of a real sheet still blanked | resolved (completed) |
 | F3R-12 | P2 | Only the first page of a PDF rasterized | Read in the code | Page counts compared; a multi-page PDF that differs beyond its metadata is «differs», not «pixels» | `lib/compare.ts` | Page counts 1 and 2 detected. The 23 PDFs of the repository have one page | resolved |
 | F3R-13 | P2 | GLB nodes keyed by name: duplicates lost | Reproduced | Mesh nodes compared as a multiset of (name, box) | `lib/compare.ts` | Equal → differs | resolved |
 | F3R-14 | P2 | `.blend` judged by a sidecar that can be rewritten from the GLB | Read in the code (`t4/blender.ts --bboxes-only`) | Equivalent only if the regenerated inspection opened that very file and equals the committed one | `lib/compare.ts`, `reproducibility.ts` | Regression 3 cases. Second run: `companero.blend` and `terminal_t4.blend` equivalent through the native inspection of the regenerated files (only the file hash differs) | resolved |
-| F3R-15 | P2 | The rehearsal did not check the automated-test flag nor the attempt | Read in the script | `exportOk`: schema, build, flag, attempt 1 closed without errors or helps, events | `tools/docs/validation/f3-checks.ts`, `f3-rehearsal.ts` | Flag false / no closing event: pass → fail | resolved |
+| F3R-15 | P2 | The rehearsal did not check the automated-test flag nor the attempt | Read in the script | `exportOk`: schema, build, flag, attempt 1 closed without errors or helps, events | `tools/docs/validation/f3-checks.ts`, `f3-rehearsal.ts` | Flag false / no closing event: pass → fail. **Completed after the focused review:** attempt `status` closed with its closing time, and the required events of attempt 1; an open attempt / events of attempt 99: pass → fail | resolved (completed) |
 | F3R-16 | P2 | Replay compared status, outcome and errors only | Reproduced | The whole attempt object | `f3-checks.ts` | Attempt 99 / helps 50: same → different. Rerun: 8 moments equal | resolved |
 | F3R-17 | P2 | Interfaces «loaded» by text length; check-in by any destination | Reproduced | Own elements: operator heading and notice, 32 inspection links, replay controls; check-in destinations its own and apart from A/B | `f3-checks.ts`, `f3-rehearsal.ts` | Error page, 0 links, A/B destinations: pass → fail. Rerun 12/12 | resolved |
 
@@ -185,4 +185,18 @@ F.3 (final validation and reproducibility) closed or re-checked every item above
 | F31-3 | The sanitizing guard of `f3-collect.ts` (committed in `3d0af8b`) had the local user name written in the code | Replaced by `LOCAL_PATH` and the user name read at run time | resolved |
 | F31-4 | `ROB-008.svg` is in the class `geometric` but embeds the Mermaid diagram, whose rendering is not deterministic. When the diagram is rendered again before the sheet, the sheet's bytes change (what it draws is the same) | Recorded as a limitation, not corrected: the drawn content is checked by `verify-architecture.ts`. A correction would be to classify the sheet `visual`, or to keep the committed diagram as its input | limitation |
 | F31-5 | `f3-tools-regression.json` is not among the commands of the reproducibility check, so it is «not regenerated» there | Recorded as a limitation; the regression runs directly (20/20) | limitation |
+
+**Focused review of F.3.1 (Codex, `8685d1c..2ea9866`):**
+- **Result:** 15 findings resolved and 2 partly resolved, F3R-11 and F3R-15, both P2.
+- **Codex also confirmed:**
+  - the before/after evidence of this table;
+  - the frozen paths;
+  - the manifest hashes;
+  - no local path in the 23 files changed.
+- **The two partial findings, completed in the commit that follows `2ea9866`:**
+  - F3R-11: an «/Info» reference written in a page could still trigger the blanking;
+  - F3R-15: the export check did not require the attempt closed, nor its events to belong to attempt 1.
+  - The current evidence is not affected: the backup session is closed and its events belong to attempt 1, and the PDFs of the repository carry `/Info` only in their trailer.
+  - Evidence: three regression cases (23/23); the outputs produced before the change record `compare.ts` and `f3-checks.ts` as of `a049a08`.
+- **Wording, corrected:** the report said «14 URLs of the guide, plus the wrong form»; it is 14 in all, the wrong form included.
 
