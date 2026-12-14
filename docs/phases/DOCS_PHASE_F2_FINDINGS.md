@@ -140,7 +140,7 @@ F.3 (final validation and reproducibility) closed or re-checked every item above
 | Real view on github.com and «Cite this repository» | still open: it needs Fabricio's authenticated session, and `CITATION.cff` on `main` | F.3 report §8 |
 | VoiceOver check and participant pilot | not done, and not claimed | `docs/LIMITATIONS.md` |
 | Printing on paper | still open: it needs a person and a printer | F.3 report §8 |
-| X-6 (found in F.3) | Two text files of phase E still hold the local user folder in a path: `validation/final-validation-regression.json`, in the error text of one harness case, and `tools/docs/i18n/TRANSLATION_BRIEF.md`, in a usage line. Not changed in F.3, which was authorized for the PNG files; open, for Fabricio's decision | F.3 report §8 |
+| X-6 (found in F.3) | Two text files of phase E still hold the local user folder in a path: `validation/final-validation-regression.json`, in the error text of one harness case, and `tools/docs/i18n/TRANSLATION_BRIEF.md`, in a usage line. Not changed in F.3, which was authorized for the PNG files. **Resolved in F.4** (`b25b54e`): the brief says «from the root of the repository»; the harness stores the error text with «<repo>» and «~»; no current tracked file holds a personal path; the history is not rewritten | [F.4 report §2](DOCS_PHASE_F4_REPORT.md#2-x-6--local-paths-in-the-current-files) |
 
 ## 8. Codex review of F.3 (F3R) and F.3.1 — Final Validation Corrections
 
