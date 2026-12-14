@@ -415,7 +415,7 @@
         "exit": 1,
         "exception": true,
         "freshReport": false,
-        "stderr": "oader (node:internal/modules/run_main:98:5) {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'open',\n  path: '/Users/fabriirguez/Projects/Airport-HRI-Lab-publish/tools/docs/.cache/before-bad4ddf/docs/assets/readme/facts.json'\n}\n\nNode.js v23.7.0\n",
+        "stderr": "3:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:98:5) {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'open',\n  path: '<repo>/tools/docs/.cache/before-bad4ddf/docs/assets/readme/facts.json'\n}\n\nNode.js v23.7.0\n",
         "reason": "exception"
       },
       "before": {

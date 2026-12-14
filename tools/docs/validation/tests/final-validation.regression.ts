@@ -29,6 +29,7 @@
 // Usage: node --no-warnings tools/docs/validation/tests/final-validation.regression.ts
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { homedir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { abs } from '../../lib/env.ts';
 import { record } from '../../lib/manifest.ts';
@@ -59,6 +60,8 @@ function withOldFile<T>(rel: string, content: string | null, fn: () => T): T {
   if (content === null) rmSync(p, { force: true }); else writeFileSync(p, content);
   try { return fn(); } finally { if (orig) writeFileSync(p, orig); else rmSync(p, { force: true }); }
 }
+/** F.4 (X-6) · «<repo>» for the repository root and «~» for the home folder, so that no stored text holds a local path */
+const redact = (t: string) => t.split(abs('.')).join('<repo>').split(homedir()).join('~');
 /** E4 · runs a tool of an earlier commit in its tree. Its JSON report is deleted first and must be written again by this
  *  run; an exception, a missing, stale or unreadable report is an 'error', never a pass. `read` turns a fresh report into
  *  'passes' or 'detected', or 'error' if the report contradicts the exit code. */
@@ -68,7 +71,8 @@ function runOld(script: string, outRel: string, read: (j: Record<string, unknown
   const fresh = existsSync(out) && statSync(out).mtimeMs >= t0;
   let j: Record<string, unknown> | null = null;
   if (fresh) try { j = JSON.parse(readFileSync(out, 'utf8')) as Record<string, unknown>; } catch { j = null; }
-  const run = { exit: r.exit, exception: r.uncaught, freshReport: fresh, ...(r.uncaught ? { stderr: r.stderr.slice(-240) } : {}) };
+  // F.4 (X-6): the error text is stored without local paths: the repository root and the home folder are replaced
+  const run = { exit: r.exit, exception: r.uncaught, freshReport: fresh, ...(r.uncaught ? { stderr: redact(r.stderr).slice(-240) } : {}) };
   // F.2 review (F2R-5): a run ended by a signal (exit code null) is an error, whatever report it left
   if (r.exit === null) return { result: 'error', detail: { ...run, reason: 'terminated by a signal' } };
   if (r.uncaught || !fresh || !j) return { result: 'error', detail: { ...run, reason: r.uncaught ? 'exception' : !fresh ? 'no report written by this run' : 'unreadable report' } };

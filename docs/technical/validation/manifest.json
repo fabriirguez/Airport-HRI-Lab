@@ -12565,13 +12565,13 @@
     "docs/technical/validation/final-validation-regression.json": {
       "path": "docs/technical/validation/final-validation-regression.json",
       "format": "json",
-      "bytes": 52307,
-      "sha256": "bfbc85df018297bcf47f015cf932cb9907c15610420e424970cce6143ad2abc0",
+      "bytes": 52308,
+      "sha256": "abd19c1ae4a5c3c0ffa2bea4a4007366033d9de6cce966ccb8ee086254afe1b6",
       "reproducibility": "documentary",
       "sources": [
         {
           "path": "tools/docs/validation/tests/final-validation.regression.ts",
-          "sha256": "2a4aa46729b781c54ac63e51b833031db648322cd2ca784bad333f878ac1fcbd"
+          "sha256": "4f191799e8b0b9324140de4ad7385360afec5f144a47cd33d9bd53ece8f975f9"
         },
         {
           "path": "tools/docs/i18n/check-originals.ts",
@@ -12624,14 +12624,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "5968f7a2510ac1e8d50a629a23cd356a7453703b",
+      "toolsCommit": "80adc9cc5168b429d5a35f8dd90ab28a346b7dad",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/final-validation.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-13T14:50:00.615Z"
+      "generatedAt": "2026-12-14T19:35:38.419Z"
     },
     "docs/technical/validation/floorplan-previews.json": {
       "path": "docs/technical/validation/floorplan-previews.json",
@@ -13448,14 +13448,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "2ea98668b417544df06e55bef0d61a5a4627f79e",
+      "toolsCommit": "80adc9cc5168b429d5a35f8dd90ab28a346b7dad",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/references.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-14T18:51:13.979Z"
+      "generatedAt": "2026-12-14T19:38:39.526Z"
     },
     "docs/technical/validation/reproducibility.json": {
       "path": "docs/technical/validation/reproducibility.json",

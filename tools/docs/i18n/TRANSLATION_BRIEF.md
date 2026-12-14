@@ -31,7 +31,7 @@ Case names: C01 Evaluación heurística → Heuristic evaluation · C02 Recorrid
 Fixed phrases some tools look for (use EXACTLY): «Estado al cierre» → "Status at closure" · «**Parcial**» → "**Partial**" · «Fuera del simulador» → "Outside the simulator" · «Sin funciones específicas para parejas» → "No specific functions for pairs" · «### 5.1 Especificación inicial» → "### 5.1 Initial specification" · «### 5.2 Implementación efectiva» → "### 5.2 Effective implementation" · «**ARQ-OBS-1 · …»: keep the prefix `**ARQ-OBS-1` and every table row of that section with its first two cells unchanged, including the marker `(C09)`.
 
 ## Check your work
-Run, from `/Users/fabriirguez/Projects/Airport-HRI-Lab-publish`:
+Run, from the root of the repository:
 `node --no-warnings tools/docs/i18n/check-translation.ts <your files>`
 Every file must print `OK` (no structural failure; at most 3 Spanish function words left outside «…» and code). Review the "numbers to review" list: it must be empty or explained only by number notation you can justify. Fix and re-run until OK.
 
