@@ -1,6 +1,6 @@
 # Phase F.3 report (engineering documentation): final validation and reproducibility
 
-**Date:** 2026-12-13.
+**Date:** 2026-12-13 to 2026-12-14.
 
 **Status:** submitted for review. F.4 (closure and academic delivery) and G have not started; the PR is not merged.
 
@@ -74,7 +74,7 @@ Not done, and not claimed. `docs/LIMITATIONS.md` and the READMEs say so; the def
 
 ### 2.5 Findings X-1…X-5
 
-Final state in the consolidated matrix, [DOCS_PHASE_F2_FINDINGS.md §7](DOCS_PHASE_F2_FINDINGS.md#7-final-state-after-f3). All five are resolved; X-3 was resolved in F.3.
+Final state in the consolidated matrix, [DOCS_PHASE_F2_FINDINGS.md §7](DOCS_PHASE_F2_FINDINGS.md#7-final-state-after-f3). All five are resolved; X-3 was resolved in F.3. X-6, found in F.3, is open for decision (§8).
 
 ## 3. Functional validation (F.3.2)
 
@@ -83,19 +83,24 @@ Final state in the consolidated matrix, [DOCS_PHASE_F2_FINDINGS.md §7](DOCS_PHA
 - Node 23.7.0, npm 11.4.2, Google Chrome 158.0.8127.108, macOS 26.5, MacBook Air M2 8 GB.
 - One clone serves the build for the rehearsals; the other runs the end-to-end suite, which writes its sample sessions into the tree.
 
-| Step | Command | Result | Raw evidence |
+| Step | Command | Result | Raw evidence (package `08`) |
 |---|---|---|---|
 | Install | `npm ci` | 147 packages from `package-lock.json`, exit 0. Only warning: vitest 5.1.2 declares Node ^22.12 / ^24 / ≥ 26, and Node is 23.7.0, as in the original environment | `01-npm-ci.log` |
 | Typecheck | `npm run typecheck` | exit 0 | `02-typecheck.log` |
 | Unit tests | `npm test` (Vitest, JSON and JUnit reporters added) | **252/252** in 22 files, 23.4 s | `03-unit-vitest.json`, `03-unit-vitest.junit.xml`, `03-unit.log` |
 | Production build | `npm run build` | exit 0, 714 modules | `04-build.log` |
-| Build against the delivery | — | `index-*.js` identical to the delivery build except the `builtAtUtc` stamp (and the file name derived from it); CSS identical | §5 |
+| Build against the delivery | — | `index-*.js` identical to the delivery build except the `builtAtUtc` stamp (and the file name derived from it); CSS identical | [`f3/build-vs-delivery.json`](../technical/validation/f3/build-vs-delivery.json) |
 | Production server | `npx vite preview --port 4173` | HTTP 200; serves the build of the rehearsals | `05-preview.log` |
-| End-to-end | `npm run e2e` (Playwright, production build served by `vite preview`) | **122/122** in the third, definitive run: 23.6 min, with the machine at rest and the code unchanged.
-- **The two earlier runs, under heavy load** (load average 9–58: indexing, another project's tests, the editor): **120/122** each, with timing failures between the browser windows. Each failing test passed in the other run or in isolation; no test failed in both.
-- Analysis: [f3/e2e-failures-analysis.md](../technical/validation/f3/e2e-failures-analysis.md). | `07-e2e.log`, `e2e-report.json` |
+| End-to-end | `npm run e2e` (Playwright, production build served by `vite preview`) | **122/122** in the third, definitive run (23.6 min); see below | `07-`, `09-`, `11-e2e*.log`, Playwright reports |
 
-**The items requested, and the evidence that ran them.** The end-to-end suite ran each item on the production build; the table gives the specs and their result in this run.
+**End-to-end, three full runs.**
+- **Definitive run:** 122/122, with the machine at rest and the code unchanged.
+- **The two earlier runs, under heavy load** (load average 9–58: indexing, another project's tests, the editor): **120/122** each, with timing failures between the browser windows.
+  - Each failing test passed in the other run or in isolation; no test failed in both.
+  - The 3 s wait that the first run failed to sample was shown in all 16 attempts of the performance rehearsal (§6.2).
+- Analysis: [f3/e2e-failures-analysis.md](../technical/validation/f3/e2e-failures-analysis.md).
+
+**The items requested, and the evidence that ran them.** The suite ran every item on the production build; the table counts, for each item, the tests that exercised it in the definitive run.
 
 Results of the definitive run ([`f3/e2e-by-item.json`](../technical/validation/f3/e2e-by-item.json), built from the Playwright report [`f3/e2e-report.json`](../technical/validation/f3/e2e-report.json)):
 
@@ -137,12 +142,51 @@ Every check was run again on the main tree, one log each (`registros_F3.3/`).
 | READMEs | `readme/check-readme.ts` | **25/25** |
 | Citation | `cffconvert` 2.0.0 (isolated environment) | valid against schema 1.2.0 |
 | PNG metadata | `validation/png-metadata.ts` | 200 PNG, 0 with text chunks |
-| Links | `validation/references.ts` | 88 files · 1346 links · **0 broken** |
-| Manifest | `validation/manifest-check.ts` | 311 outputs (3 in the private release) · 1557 inputs with a hash · 150 by git reference · **0 discrepancies** |
+| Links | `validation/references.ts` | 88 files · 1348 links · **0 broken** |
+| Manifest | `validation/manifest-check.ts` | 312 outputs (3 in the private release) · 1560 inputs with a hash · 150 by git reference · **0 discrepancies** |
 
 ## 5. Reproducibility (F.3.3)
 
-*Completed in the next commit, after the full regeneration (§5).*
+`tools/docs/validation/reproducibility.ts` produced again **every resource of the manifest**, with the documented commands, in an isolated worktree of `3d0af8b`. Nothing in the main tree was overwritten.
+- **Run:** 61 commands, all with exit 0, about 20 min (2026-12-14 13:32–13:52 UTC).
+  - The order is the documented one: phases A–F, the Blender masks normalized after their generators, Cycles with the samples of the manifest (robot 128, T4 64).
+  - The two clean-clone browser exports and the two Blender generators are included.
+- **Comparison:** each output against the committed one. Result: [`reproducibility.json`](../technical/validation/reproducibility.json).
+
+| Result | Meaning | Outputs |
+|---|---|---|
+| binary | same SHA-256 | **235** |
+| metadata | PDF with the same bytes once `/CreationDate`, `/ModDate` and `/ID` are blanked | **23**: the 22 sheets and TPL-000 |
+| geometric | GLB with the same nodes and world boxes (deviation 0 m), or `.blend` with identical boxes | **3**: the textured GLBs of A/B (169 nodes) and check-in (205), and `terminal_t4.blend` |
+| differs | none of the above; explained below | **39** |
+| not regenerated | produced by the F.3 runs, not by a generator | **11**: the 10 files of `f3/` and `determinism.json` |
+
+**By reproducibility class:**
+- **`geometric` (81 outputs): 78 binary-identical.** The other 3 differ only in values that are not geometry:
+  - `blender-inspection.json`: only the SHA-256 of the two `.blend` files inspected, which in the worktree are the regenerated ones. Boxes, objects and materials are identical, which shows that the regenerated `.blend` files hold the same geometry.
+  - `readme-check.json`: only the byte size of the README previews, which are visual JPEGs rendered again.
+  - `robot/blender_bboxes.json`: only the label `axes` («metres» against «meters»); the numbers are identical. The committed file was produced by the generator as it was at `b98294b`, and the manifest records that input as `b98294b`. Phase E (D-035) changed the spelling in the generator without running Blender again.
+- **`visual` (215 outputs): 156 binary-identical**, among them every Cycles render, every WebGL render and the per-state GLBs; 23 PDFs with the same content; 3 geometrically equivalent. The 32 that differ:
+  - **14 Mermaid diagrams:**
+    - 9 are identical once the random identifier Mermaid gives each diagram is blanked;
+    - 5 (ARQ-02, 05, 06, 09, 11) have the same elements and structure, with other curve coordinates: up to 56 units in the control points of state shapes, and 5 units in ARQ-11.
+    - Mermaid's drawing is not deterministic; the content is checked by `verify-architecture.ts` (188/188).
+  - **9 sheet previews (PNG):** 0.06–0.42 % of the samples differ, with a largest difference of 88/255; ROB-007 differs by 1/255. Their SVG sources are byte-identical and their PDFs have the same content, so the variation comes from the rasterization in Chrome.
+  - **3 interface captures and 4 README previews (JPEG, screenshots of the running application):** 0.006–0.69 % of the samples.
+  - **`companero.blend`:** the compressed file differs byte for byte; its geometry is the same (see `blender-inspection.json` and `blender_bboxes.json` above).
+  - **`floorplan-previews.json`:** only the `lastCommit` field of two sources. The translation commit of phase E (`9a99557`) touched those SVG files after the previews were checked.
+- **`documentary` (15 outputs):** 1 binary; 11 not regenerated; 4 with run-specific values. These are:
+  - the hashes of the release assets rendered again (`release.json`);
+  - a path and modification times (`final-validation-regression.json`, `readme-evidence-regression.json`);
+  - the list of the last normalization (`png-metadata.json`).
+
+**Reading:**
+- Everything the class `geometric` promises is reproduced.
+- What varies is presentation:
+  - the rasterization of images by Chrome, Mermaid's curves and the bytes of a compressed `.blend`;
+  - the generation dates of the PDFs;
+  - two metadata fields left behind by the translation of phase E.
+- No regenerated output was copied into the main tree: the committed resources stay as they were.
 
 ## 6. Defense rehearsal (F.3.4)
 
@@ -195,7 +239,28 @@ Every check was run again on the main tree, one log each (`registros_F3.3/`).
 
 ## 7. Evidence package (F.3.5)
 
-*Completed in the next commit, after the full regeneration (§5).*
+Folder `~/Desktop/Airport-HRI-Audit-F-Final`, outside the repository, built like the F.0 package:
+- repository files from `git archive` of the closing commit of F.3, each checked against its Git blob;
+- the evidence of the runs outside Git copied with its SHA-256;
+- one ZIP per category, the index `INDICE_ARCHIVOS.csv` / `.json` with the provenance of each file, `SHA256SUMS.txt`, a `LEEME` and the generator in `_generacion/`.
+
+| ZIP | Content |
+|---|---|
+| `01_laminas_A3_definitivas` | the 22 sheets and TPL-000, PDF and PNG preview |
+| `02_antes_despues_T4-011_ROB-005` | both sheets at `bfbf928` and now (PDF, PNG), and details rasterized from the PDF at 11.8 px/mm (the «Ø0.44» dimension and the scale bar, the OBS-1 label, note 2, the title block) |
+| `03_blender_apertura_nativa` | `blender-inspection.json`, the 7 views, the inspection tools, and the two consecutive generations with their comparison |
+| `04_mediciones_geometricas` | T4 comparisons (with the archived boxes and with those of the `.blend`), boxes, E-F1 routes, printed scale, layout, reproducibility, PNG metadata, determinism, `DIMENSIONS.md`, `navigation.json`, the F.3.3 logs and those of the full regeneration |
+| `05_png_normalizacion_metadatos` | the 12 PNG files before (`5968f7a`) and after, `png-metadata.json` and the tools |
+| `06_informe_y_matriz_F2` | F.2 report and consolidated matrix (with §7, the final state) |
+| `07_informe_F3` | this report, `DEFENSE_GUIDE.md` and `DECISIONS.md` |
+| `08_pruebas_unitarias_E2E` | logs and original reports of the clean clones: `npm ci`, typecheck, Vitest (JSON, JUnit), build, the three end-to-end runs with the Playwright reports and the traces of the failures, the isolated reruns, the analysis and the per-item map |
+| `09_ensayo_defensa` | functional rehearsal (checks, 13 screenshots, backup session) and performance rehearsal (JSON, logs, conditions) |
+| `10_manifiesto` | `manifest.json` |
+| `11_nota_Claude_Desktop` | the note on the academic report (§2.3) |
+| `12_README` | `README.md`, `README.es.md`, `CITATION.cff`, `facts.json` and the README previews |
+| `13_inventario_cambios_desde_bfbf928` | every file changed since `bfbf928` (CSV and JSON): status, sizes and SHA-256 before and after, last commit, manifest class and command |
+
+Resources identical to the F.0 package are not duplicated. The exceptions are the files the categories above need to be read on their own, such as the sheets, which all changed in F.2.
 
 ## 8. Still open (human checks)
 
@@ -204,11 +269,35 @@ Every check was run again on the main tree, one log each (`registros_F3.3/`).
 - **VoiceOver check (C03) and participant pilot:** not done, and not claimed.
 - **Academic report:** the discrepancies are documented for Claude Desktop; any change to the report is Fabricio's decision.
 - **Git history:** it keeps the earlier PNG files with the local path (§2.1).
+- **Local path in two text files of phase E (X-6):**
+  - `validation/final-validation-regression.json`, in the error text one harness case captures, written again on every run;
+  - `tools/docs/i18n/TRANSLATION_BRIEF.md`, in a usage line.
+  - F.3 was authorized for the metadata of the PNG files, so they were not changed. Removing them means editing the brief, and making the harness replace the path before it stores the error text.
+- **Raw reports of the clean clones:** the copies in `f3/` have the scratch paths replaced by «<scratch>»; the originals, with the local path, are only in the evidence package.
 
 ## 9. Size
 
-*Completed in the next commit, after the full regeneration (§5).*
+Working tree against `5968f7a`, with an estimate of the compressed blobs that Git adds:
+
+| Group | Files | Tree change (KiB) | New blobs, compressed (KiB) |
+|---|---|---|---|
+| F.3 run evidence (`f3/`) | 10 | +522.4 | 61.3 |
+| Other JSON (manifest, evidence) | 7 | +107.8 | 65.2 |
+| PNG normalized (12) | 12 | −3.0 | 333.1 |
+| Text (documents, tools) | 16 | +90.2 | 90.0 |
+| **Total** | **45** (20 new) | **+717.4** | **≈ 550** |
+
+- The history grows by about 0.5 MiB; most of it is the 12 PNG files, whose pixel data is the same but whose files are new blobs.
+- The evidence package is not in Git.
+- Indicative budget of the documentation (TOOLS.md §5): 25 MB, not reached.
 
 ## 10. Commits
 
-*Completed in the next commit, after the full regeneration (§5).*
+| Commit | Content |
+|---|---|
+| `066f939` | `docs(F.3): normalize Blender PNG metadata, annotate D-022, final-validation tools` — F.3.1, `lib/png.ts`, `png-metadata.ts`, `f3-rehearsal.ts`, `reproducibility.ts` |
+| `3d0af8b` | `docs(F.3): functional validation, defense rehearsal, guide and evidence` — F.3.2, F.3.4, `f3/`, `DEFENSE_GUIDE.md`, matrix §7, first version of this report |
+| this commit | `docs(F.3): reproducibility, final report and matrix` — §5, `reproducibility.json`, X-6, size and commits |
+
+- Each commit leaves the manifest consistent (`manifest-check.ts`: 0 discrepancies).
+- The reproducibility check ran on `3d0af8b`. This commit adds only documents, the result of that check, and the outputs the link count feeds (`references.json`, `facts.json`).
