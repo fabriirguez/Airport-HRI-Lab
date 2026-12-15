@@ -12730,7 +12730,7 @@
       "path": "docs/technical/validation/github-presentation.json",
       "format": "json",
       "bytes": 3651,
-      "sha256": "046b03c4f444385597271461480a5965ee77caf462edb1f278ee4bf7e2e81859",
+      "sha256": "253c0eae08a33b3044423e6b8e07032747e68997f2533308100294203a842e05",
       "reproducibility": "documentary",
       "sources": [
         {
@@ -12748,7 +12748,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c792a9563c1c888d7601ebcc3fbb3c18f845fda4",
+      "toolsCommit": "2a8aaa74b0f66ad2cebb9a88a8c08eb0a22f787c",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/github-presentation.ts --ref docs/demo-video",
       "tools": {
@@ -12758,7 +12758,7 @@
       "limitations": [
         "Read from GitHub at the commit given in «sha»; depends on GitHub rendering at that date."
       ],
-      "generatedAt": "2026-12-15T18:00:04.297Z"
+      "generatedAt": "2026-12-15T18:11:02.070Z"
     },
     "docs/technical/validation/gltf-regression.json": {
       "path": "docs/technical/validation/gltf-regression.json",

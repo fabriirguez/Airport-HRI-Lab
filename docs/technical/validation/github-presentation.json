@@ -2,7 +2,7 @@
   "note": "GitHub rendering of both READMEs (authenticated API, the HTML github.com shows) checked against the tree of the same commit on GitHub. No browser session: the visual check in light and dark themes and on a phone is left to a person.",
   "repository": "fabriirguez/Airport-HRI-Lab",
   "ref": "docs/demo-video",
-  "sha": "c792a9563c1c888d7601ebcc3fbb3c18f845fda4",
+  "sha": "2a8aaa74b0f66ad2cebb9a88a8c08eb0a22f787c",
   "settings": {
     "visibility": "private",
     "defaultBranch": "main",
@@ -35,7 +35,7 @@
         "docs/assets/readme/badges/participants.svg",
         "docs/assets/readme/badges/license.svg"
       ],
-      "imageBytes": 2946977,
+      "imageBytes": 2947178,
       "largestImages": [
         {
           "path": "docs/technical/t4/sheets/T4-007.png",
@@ -80,7 +80,7 @@
         "docs/assets/readme/badges/es/participants.svg",
         "docs/assets/readme/badges/es/license.svg"
       ],
-      "imageBytes": 2947180,
+      "imageBytes": 2947381,
       "largestImages": [
         {
           "path": "docs/technical/t4/sheets/T4-007.png",
