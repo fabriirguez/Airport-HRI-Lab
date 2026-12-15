@@ -1,7 +1,8 @@
 // Demonstration video · step 1 of 2: records the technical demonstration on the frozen version (tag final-2026-12-11,
-// 7976663): the production build of a clean clone, served by `vite preview`, opened in headed Google Chrome (real GPU) at
-// 150 % zoom: a 1280 × 720 CSS viewport at device pixel ratio 1.5, so that every frame is 1920 × 1080 pixels (the WebGL
-// canvas draws 1920 × 1080) and the researcher and replay panels stay legible on video. The passenger is driven by this script (keyboard and the buttons of the
+// 7976663): the production build of a clean clone, served by `vite preview`, opened in headed Google Chrome (real GPU)
+// with a 1280 × 720 CSS viewport emulated at device pixel ratio 1.5 (Playwright's deviceScaleFactor; Chrome's own zoom
+// setting is not used). Every frame is then 1920 × 1080 pixels, the WebGL canvas draws 1920 × 1080, and the researcher
+// and replay panels stay legible on video: the rendering of a 150 % zoom on a 1920 × 1080 screen. The passenger is driven by this script (keyboard and the buttons of the
 // robot screen, as in validation/f3-rehearsal.ts), with ?test=automated, so the exported session carries
 // meta.automatedTest = true: no participant takes part.
 // Four takes of the page in front, as JPEG frames with their timestamps. Three are the screencast of Chrome (DevTools
@@ -12,7 +13,8 @@
 //     (Pedir ayuda → Mostrador A → Guíame), the guiding at ×1, the arrival and the wait zone (the passenger turns to the
 //     robot while it waits), the success screen;
 //   - researcher: the researcher view with the closed attempt, then «Exportar JSON»;
-//   - json: the downloaded file, as Chrome shows it;
+//   - json: the downloaded file, as Chrome's JSON viewer shows it, with a CSS zoom of 110 % on that viewer page (not on
+//     the simulator) so that it reads on video;
 //   - replay: ?view=replay with that file: isometric view (its default), passenger view, playback at ×4 and the jumps
 //     between events.
 // Named marks (epoch seconds, the clock of the frame timestamps) place the titles in step 2 (compose-demo.ts).
@@ -174,6 +176,10 @@ try {
   await sleep(1500);
   await stop();
 
+  // the recording is valid only for the frozen build, with a clean tree, an automated test and the closed attempt; the
+  // verdict is written into recording.json, and compose-demo.ts refuses a recording without it
+  const checks = { build: /^7976663/.test(buildCommit ?? '') && /árbol limpio/.test(buildText), sessionBuild: /^7976663/.test(exp.meta.build.commit) && exp.meta.build.treeClean === true, automatedTest: exp.meta.automatedTest === true, outcome: closed.outcome === 'success_independent' };
+  const ok = Object.values(checks).every(Boolean);
   const fps = (f: Frame[]) => { const g = f.slice(1).map((x, i) => x.ts - f[i]!.ts).sort((a, b) => a - b); return { frames: f.length, seconds: +(f.at(-1)!.ts - f[0]!.ts).toFixed(2), fps: +(f.length / (f.at(-1)!.ts - f[0]!.ts)).toFixed(1), p95GapMs: +(g[Math.floor(g.length * 0.95)]! * 1000).toFixed(1), maxGapMs: +(g.at(-1)! * 1000).toFixed(1) }; };
   writeFileSync(join(OUT, 'recording.json'), JSON.stringify({
     note: 'Technical demonstration recorded by tools/docs/video/record-demo.ts on the frozen version; the passenger is driven by the script (?test=automated), no participant takes part.',
@@ -181,8 +187,8 @@ try {
     build: { shown: buildText, commit: buildCommit }, attempt: closed, researcherOutcome: outcome, robotStates: states,
     session: { file: 'session.json', sha256: createHash('sha256').update(readFileSync(sessionFile)).digest('hex'), schema: exp.schema, sessionId: exp.meta.sessionId, participantCode: exp.meta.participantCode, sessionType: exp.meta.sessionType, build: exp.meta.build, automatedTest: exp.meta.automatedTest ?? null, attempts: exp.attempts.length, events: exp.events.length, poses: exp.poses.length },
     takes: takes.map((t) => ({ name: t.name, mode: t.mode, startedAt: t.startedAt, stoppedAt: t.stoppedAt, ...fps(t.frames), frames: t.frames })), marks,
+    checks, passed: ok,
   }, null, 2) + '\n');
-  const ok = /^7976663/.test(buildCommit ?? '') && /árbol limpio/.test(buildText) && closed.outcome === 'success_independent' && exp.meta.automatedTest === true;
   console.log(takes.map((t) => `${t.name}: ${JSON.stringify(fps(t.frames))}`).join('\n'));
   console.log(ok ? 'RECORDING OK' : 'RECORDING: check build, outcome or automatedTest'); if (!ok) process.exitCode = 1;
 } finally { await browser.close(); }

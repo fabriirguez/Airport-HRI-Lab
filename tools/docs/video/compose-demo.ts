@@ -22,7 +22,6 @@ const REC = arg('--rec')!, OUT = arg('--out')!, REPO_OUTPUTS = process.argv.incl
 if (!REC || !OUT) throw new Error('usage: --rec <recording folder> --out <folder> [--repo]');
 export const NAME = 'Airport-HRI-Lab_Academic-Edition-v1.0_demostracion-tecnica';
 const RELEASE_TAG = 'academic-edition-v1.0', FPS = 30, FADE = 0.6, W = 1920, H = 1080;
-mkdirSync(join(OUT, 'clips'), { recursive: true }); mkdirSync(join(OUT, 'titles'), { recursive: true });
 
 type Frame = { file: string; ts: number };
 type Rec = { chrome: string; webglRenderer: string; viewport: { width: number; height: number; deviceScaleFactor: number }; recordedAt: string; build: { shown: string; commit: string };
@@ -30,6 +29,22 @@ type Rec = { chrome: string; webglRenderer: string; viewport: { width: number; h
   session: { sessionId: string; participantCode: string; sessionType: string; schema: string; automatedTest: boolean; events: number; poses: number; attempts: number; sha256: string; build: { commit: string; treeClean: boolean } };
   takes: Array<{ name: string; mode: string; frames: Frame[]; fps: number; p95GapMs: number; maxGapMs: number; seconds: number; startedAt: number; stoppedAt: number }>; marks: Array<{ name: string; take: string; t: number }> };
 const rec = JSON.parse(readFileSync(join(REC, 'recording.json'), 'utf8')) as Rec;
+// the recording must be of the frozen build (clean tree), an automated test with the attempt closed, and session.json must
+// be the very file it recorded (hash and metadata): otherwise the titles below would state what the frames do not show
+{
+  const sessionText = readFileSync(join(REC, 'session.json')), sj = JSON.parse(sessionText.toString('utf8')) as { meta: { sessionId: string; participantCode: string; automatedTest?: boolean; build: { commit: string; treeClean: boolean } } };
+  const problems = [
+    ...((rec as { passed?: boolean }).passed === false ? ['the recorder marked the recording as not valid'] : []),
+    ...(/^7976663/.test(rec.build.commit) && /árbol limpio/.test(rec.build.shown) ? [] : [`build shown «${rec.build.shown}»`]),
+    ...(/^7976663/.test(rec.session.build.commit) && rec.session.build.treeClean === true ? [] : ['session build not 7976663 with a clean tree']),
+    ...(rec.session.automatedTest === true ? [] : ['session not flagged as automated test']),
+    ...(rec.attempt.outcome === 'success_independent' ? [] : [`attempt outcome ${rec.attempt.outcome}`]),
+    ...(sha256(sessionText) === rec.session.sha256 ? [] : ['session.json is not the file of recording.json (SHA-256)']),
+    ...(sj.meta.sessionId === rec.session.sessionId && sj.meta.participantCode === rec.session.participantCode && sj.meta.automatedTest === true && sj.meta.build.commit === rec.session.build.commit ? [] : ['session.json metadata differ from recording.json']),
+  ];
+  if (problems.length) throw new Error(`recording refused: ${problems.join('; ')}`);
+}
+mkdirSync(join(OUT, 'clips'), { recursive: true }); mkdirSync(join(OUT, 'titles'), { recursive: true });
 const at = (take: string, name: string) => { const m = rec.marks.find((x) => x.take === take && x.name === name); if (!m) throw new Error(`no mark ${take}/${name}`); return m.t; };
 const take = (name: string) => rec.takes.find((t) => t.name === name)!;
 const firstFrame = (name: string) => take(name).frames[0]!.ts;
@@ -100,7 +115,7 @@ const CARDS = {
     <div class="mid">Ejecución real del simulador: versión funcional <b>final-2026-12-11</b> (${rec.build.commit.slice(0, 7)}), build de producción de un clon limpio.</div>
     <div class="mid">Sesión de prueba automatizada, sin participantes · grabada el ${date}.</div></div>`, C.screen),
   closing: page0(`<div class="card">${logo.replace('<svg ', '<svg style="width:560px" ')}<div class="rule"></div><div class="big">Demostración técnica · Academic Edition v1.0</div><div style="margin-top:22px">
-    <div class="li">Simulador real, versión <b>final-2026-12-11</b> (${rec.build.commit.slice(0, 7)}, árbol limpio), en Google Chrome con el navegador al 150 %; vídeo de 1920 × 1080.</div>
+    <div class="li">Simulador real, versión <b>final-2026-12-11</b> (${rec.build.commit.slice(0, 7)}, árbol limpio), en Google Chrome: vista de 1280 × 720 a escala 1,5, vídeo de 1920 × 1080.</div>
     <div class="li">El pasajero lo conduce un guion automatizado (sesión «${esc(s.participantCode)}», prueba automática): no participa ninguna persona.</div>
     <div class="li">No se ha realizado ningún estudio con participantes; el vídeo no muestra resultados de personas.</div>
     <div class="li">Títulos y fundidos añadidos en el montaje; las imágenes del simulador no se han retocado ni escalado.</div></div>
@@ -112,22 +127,27 @@ const draw = async (html: string, file: string, transparent: boolean) => { await
 for (const c of ['opening', 'closing'] as const) await draw(CARDS[c], join(OUT, 'titles', `${c}.png`), false);
 
 // ── each take → a clip at constant 30 fps, from the real frame timestamps
-const clips: Array<{ file: string; seconds: number }> = [];
+const clips: Array<{ file: string; seconds: number; origin?: number }> = [];
 let k = 0;
+/** recording time (epoch s) of the first frame of each take clip: the time 0 of its encoded clip */
+const origins = new Map<Clip, number>();
 for (const c of EDIT) {
   const file = join(OUT, 'clips', `${String(k++).padStart(2, '0')}.mp4`);
   if (c.kind === 'card') {
     ffmpeg('-loop', '1', '-framerate', String(FPS), '-t', String(c.seconds), '-i', join(OUT, 'titles', `${c.card}.png`), '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-r', String(FPS), file);
   } else {
     const fr = take(c.take).frames; let i0 = 0; fr.forEach((f, i) => { if (f.ts <= c.from) i0 = i; });
-    const lines = ['ffconcat version 1.0']; let seconds = 0;
+    // each JPEG is opened with a 1/1000 time base (option framerate 1000): with the default of the image demuxer (25 per
+    // second) the frame times would be rounded to 40 ms before the conversion to 30 fps, duplicating and dropping frames
+    const lines = ['ffconcat version 1.0']; let seconds = 0, origin: number | null = null;
     for (let i = i0; i < fr.length && fr[i]!.ts < c.to; i++) {
       const start = i === i0 && c.holdFirst ? c.from : Math.max(fr[i]!.ts, c.from), end = Math.min(fr[i + 1]?.ts ?? c.to, c.to);
-      if (end > start) { lines.push(`file '${join(REC, 'takes', c.take, fr[i]!.file)}'`, `duration ${(end - start).toFixed(6)}`); seconds += end - start; }
+      if (end > start) { origin ??= start; lines.push(`file '${join(REC, 'takes', c.take, fr[i]!.file)}'`, 'option framerate 1000', `duration ${(end - start).toFixed(6)}`); seconds += end - start; }
     }
     // the concat demuxer drops the duration of its last entry unless that file is listed once more; the clip is then cut
     // at the sum of the durations (-t)
-    lines.push(lines.at(-2)!);
+    lines.push(lines.at(-3)!, 'option framerate 1000');
+    origins.set(c, origin!);
     writeFileSync(`${file}.txt`, lines.join('\n') + '\n');
     // every frame of the clip must be 1920 × 1080 (size read from its JPEG header): nothing is scaled or cropped
     for (let i = i0; i < fr.length && fr[i]!.ts < c.to; i++) {
@@ -137,17 +157,18 @@ for (const c of EDIT) {
     // JPEG = full-range BT.601 → limited-range BT.709 (HD video)
     ffmpeg('-f', 'concat', '-safe', '0', '-i', `${file}.txt`, '-t', seconds.toFixed(3), '-vf', `fps=${FPS},scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-r', String(FPS), file);
   }
-  clips.push({ file, seconds: Number(probe(file).streams[0]!.nb_frames) / FPS });
+  clips.push({ file, seconds: Number(probe(file).streams[0]!.nb_frames) / FPS, ...(c.kind === 'take' ? { origin: origins.get(c)! } : {}) });
 }
 
 // ── timeline: clip i starts at Σ(previous) − i·FADE; titles placed from their marks
 const starts = clips.map((_, i) => clips.slice(0, i).reduce((x, c) => x + c.seconds, 0) - i * FADE);
 const total = starts.at(-1)! + clips.at(-1)!.seconds;
-// a title stays clear of the fades at both ends of its clip
+// a title is placed from the first frame of its clip (its time 0) and kept clear of the fades: it starts after the fade in
+// and ends before the fade out of the encoded clip; a title that ends inside the clip keeps its own end
 const placed: Array<{ png: string; start: number; end: number; title: string; sub: string; pos: Pos }> = [];
 for (const [i, c] of EDIT.entries()) if (c.kind === 'take') for (const t of c.titles) {
   const png = join(OUT, 'titles', `t${String(placed.length).padStart(2, '0')}.png`); await draw(lowerThird(t, c.pos), png, true);
-  const from = Math.max(t.from - c.from, i > 0 ? FADE : 0), to = Math.min(t.to, c.to) - c.from - (i < EDIT.length - 1 ? FADE : 0);
+  const o = clips[i]!.origin!, from = Math.max(t.from - o, i > 0 ? FADE : 0), to = Math.min(t.to - o, clips[i]!.seconds - (i < EDIT.length - 1 ? FADE : 0));
   placed.push({ png, start: +(starts[i]! + from).toFixed(3), end: +(starts[i]! + to).toFixed(3), title: t.title, sub: t.sub, pos: c.pos });
 }
 await browser.close();
@@ -173,7 +194,7 @@ ffmpeg(...inputs, '-filter_complex', graph.join(';'), '-map', `[${last}]`, '-an'
   '-metadata', `comment=Technical demonstration of the frozen version final-2026-12-11 (${rec.build.commit.slice(0, 7)}); the passenger is driven by a script (automated test); no participant data.`, mp4);
 
 // ── thumbnail: a frame of the MP4 itself (guiding, with its title), 1280 × 720; and a contact sheet for review
-const thumbAt = +(starts[1]! + (P('guide') + 6 - (EDIT[1] as { from: number }).from)).toFixed(3);
+const thumbAt = +(starts[1]! + (P('guide') + 6 - clips[1]!.origin!)).toFixed(3);
 const thumb = join(OUT, 'thumbnail.jpg');
 ffmpeg('-ss', String(thumbAt), '-i', mp4, '-frames:v', '1', '-vf', 'scale=1280:720:flags=lanczos', '-q:v', '3', thumb);
 ffmpeg('-i', mp4, '-vf', 'fps=1/5,scale=480:270,tile=5x5:padding=4:color=white', '-frames:v', '1', join(OUT, 'contact-sheet.jpg'));
@@ -194,7 +215,7 @@ if (REPO_OUTPUTS) {
     thumbnail: { file: 'docs/assets/readme/demo-video.jpg', fromVideoAtSeconds: thumbAt, width: 1280, height: 720, sha256: sha256(readFileSync(thumb)) },
     recording: { recordedAt: rec.recordedAt, chrome: rec.chrome, webglRenderer: rec.webglRenderer, browserViewport: rec.viewport, framePixels: { width: W, height: H }, build: rec.build, attempt: rec.attempt, robotStates: rec.robotStates,
       session: { ...rec.session, file: 'docs/technical/video/demo-session.json' }, takes: rec.takes.map((t) => ({ name: t.name, capture: t.mode, frames: t.frames.length, seconds: t.seconds, capturedFps: t.fps, p95FrameGapMs: t.p95GapMs, maxFrameGapMs: t.maxGapMs })) },
-    edit: { fps: FPS, fadeSeconds: FADE, clips: EDIT.map((c, i) => c.kind === 'card' ? { card: c.card, start: +starts[i]!.toFixed(3), seconds: +clips[i]!.seconds.toFixed(3) } : { take: c.take, start: +starts[i]!.toFixed(3), seconds: +clips[i]!.seconds.toFixed(3), fromRecordingSecond: +(c.from - take(c.take).startedAt).toFixed(3), toRecordingSecond: +(c.to - take(c.take).startedAt).toFixed(3), speed: 1, capture: take(c.take).mode, ...(c.holdFirst ? { holdFirstFrame: true } : {}) }),
+    edit: { fps: FPS, fadeSeconds: FADE, clips: EDIT.map((c, i) => c.kind === 'card' ? { card: c.card, start: +starts[i]!.toFixed(3), seconds: +clips[i]!.seconds.toFixed(3) } : { take: c.take, start: +starts[i]!.toFixed(3), seconds: +clips[i]!.seconds.toFixed(3), fromRecordingSecond: +(clips[i]!.origin! - take(c.take).startedAt).toFixed(3), toRecordingSecond: +(c.to - take(c.take).startedAt).toFixed(3), speed: 1, capture: take(c.take).mode, ...(c.holdFirst ? { holdFirstFrame: true } : {}) }),
       titles: placed.map((p) => ({ start: p.start, end: p.end, overline: 'Demostración técnica', title: p.title, sub: p.sub, position: p.pos })) },
   };
   writeFileSync(abs('docs/technical/video/demo-video.json'), JSON.stringify(summary, null, 2) + '\n');
