@@ -2,8 +2,8 @@
   "note": "Checks of README.md and README.es.md (tools/docs/readme/check-readme.ts). Figures come from docs/assets/readme/facts.json.",
   "images": [
     {
-      "src": "docs/assets/branding/branding-light.jpg",
-      "bytes": 212410
+      "src": "docs/assets/branding/branding.png",
+      "bytes": 514169
     },
     {
       "src": "docs/assets/readme/badges/version.svg",
@@ -130,11 +130,11 @@
       "bytes": 751
     }
   ],
-  "imageBytes": 3163736,
+  "imageBytes": 3465495,
   "assets": [
     {
       "path": "docs/assets/readme/README.md",
-      "bytes": 7659
+      "bytes": 7770
     },
     {
       "path": "docs/assets/readme/badges/architecture.svg",
@@ -285,8 +285,8 @@
       "claim": "the two READMEs show the same images in the same order (Spanish logo and badges allowed)",
       "ok": true,
       "detail": {
-        "en": 24,
-        "es": 24
+        "en": 23,
+        "es": 23
       }
     },
     {
@@ -432,7 +432,7 @@
       "detail": {
         "markdownLinks": 73,
         "problems": [],
-        "html": 31,
+        "html": 30,
         "badHtml": []
       }
     },
@@ -455,7 +455,7 @@
       "detail": {
         "markdownLinks": 74,
         "problems": [],
-        "html": 31,
+        "html": 30,
         "badHtml": []
       }
     },

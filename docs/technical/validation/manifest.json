@@ -2,11 +2,11 @@
   "schema": "airport-hri-lab/docs-manifest@1",
   "note": "Generated resources of the engineering documentation. sha256 = output file; sources = inputs with their own sha256 (or a git ref for history files). reproducibility: geometric = byte-identical on regeneration; visual = tolerance-checked (GPU/Cycles/fonts); documentary = hand-written index or report.",
   "entries": {
-    "docs/assets/branding/branding-dark.jpg": {
-      "path": "docs/assets/branding/branding-dark.jpg",
-      "format": "jpeg",
-      "bytes": 205700,
-      "sha256": "bdcf0b5af7454669a019ad837225d5af5aa9742e72bfb0a23348ec3ae54fd751",
+    "docs/assets/branding/branding.png": {
+      "path": "docs/assets/branding/branding.png",
+      "format": "png",
+      "bytes": 514169,
+      "sha256": "250de9edb8a10da9c688a95c7cb0092906a9e8388f6641f1f351ddccd644a4c5",
       "reproducibility": "visual",
       "sources": [
         {
@@ -15,12 +15,12 @@
         },
         {
           "path": "tools/docs/readme/branding.ts",
-          "sha256": "299bac2dae6abf6bf31e8f9285d60726d9bf70a199e2e29f3314ea995ea11243"
+          "sha256": "17927758d18cfc735396a8842fe41a7e5e42cda6b421e6eb0d04d3ae6af60644"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/branding.ts",
       "tools": {
@@ -28,77 +28,37 @@
         "three": "0.187.0",
         "ffmpeg": "9.1"
       },
-      "variant": "dark",
       "params": {
-        "background": "#0d1117",
-        "cornerRadiusPx": 44,
-        "pixelFormat": "yuvj444p",
-        "quality": 2
+        "pixels": "640 × 640",
+        "shownWidthPx": 320,
+        "cornerRadiusPx": 22,
+        "alpha": "opaque except the rounded corners"
       },
       "limitations": [
         "Conceptual branding illustration supplied by the author (generated with ChatGPT, gpt-image, per its C2PA manifest), not a capture of the simulator.",
-        "The source PNG is flattened on the dark-theme background of GitHub; its C2PA manifest is not carried over to the JPEG."
+        "The source PNG is made opaque and scaled; its C2PA manifest is not carried over."
       ],
-      "generatedAt": "2026-12-15T20:51:49.979Z"
-    },
-    "docs/assets/branding/branding-light.jpg": {
-      "path": "docs/assets/branding/branding-light.jpg",
-      "format": "jpeg",
-      "bytes": 212410,
-      "sha256": "1287d5cb7c30830bfc11c5a71b08865cd65e8e5cd880c459fb8ea84c57aabf1e",
-      "reproducibility": "visual",
-      "sources": [
-        {
-          "path": "docs/assets/branding/source/Airport-HRI-Lab-Branding.png",
-          "sha256": "52cec70ea2a823012811b737a9910e20a8483ea9ac5d427ed267ada828152e2f"
-        },
-        {
-          "path": "tools/docs/readme/branding.ts",
-          "sha256": "299bac2dae6abf6bf31e8f9285d60726d9bf70a199e2e29f3314ea995ea11243"
-        }
-      ],
-      "sourceTag": "final-2026-12-11",
-      "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
-      "toolsTreeClean": false,
-      "command": "node --no-warnings tools/docs/readme/branding.ts",
-      "tools": {
-        "node": "v23.7.0",
-        "three": "0.187.0",
-        "ffmpeg": "9.1"
-      },
-      "variant": "light",
-      "params": {
-        "background": "#ffffff",
-        "cornerRadiusPx": 44,
-        "pixelFormat": "yuvj444p",
-        "quality": 2
-      },
-      "limitations": [
-        "Conceptual branding illustration supplied by the author (generated with ChatGPT, gpt-image, per its C2PA manifest), not a capture of the simulator.",
-        "The source PNG is flattened on the light-theme background of GitHub; its C2PA manifest is not carried over to the JPEG."
-      ],
-      "generatedAt": "2026-12-15T20:51:49.759Z"
+      "generatedAt": "2026-12-15T22:23:00.806Z"
     },
     "docs/assets/branding/social-preview.jpg": {
       "path": "docs/assets/branding/social-preview.jpg",
       "format": "jpeg",
-      "bytes": 62742,
-      "sha256": "93d7533fae9acec9787576c00f8ad7e7940720ffc6cc1ea30af6079703673db0",
+      "bytes": 62432,
+      "sha256": "29adaeabd1303f334b5eb8cf920acc566f5f283d25bd349e7ea98d7b8baeee75",
       "reproducibility": "visual",
       "sources": [
         {
-          "path": "docs/assets/branding/branding-dark.jpg",
-          "sha256": "bdcf0b5af7454669a019ad837225d5af5aa9742e72bfb0a23348ec3ae54fd751"
+          "path": "docs/assets/branding/source/Airport-HRI-Lab-Branding.png",
+          "sha256": "52cec70ea2a823012811b737a9910e20a8483ea9ac5d427ed267ada828152e2f"
         },
         {
           "path": "tools/docs/readme/branding.ts",
-          "sha256": "299bac2dae6abf6bf31e8f9285d60726d9bf70a199e2e29f3314ea995ea11243"
+          "sha256": "17927758d18cfc735396a8842fe41a7e5e42cda6b421e6eb0d04d3ae6af60644"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/branding.ts",
       "tools": {
@@ -108,14 +68,14 @@
       },
       "params": {
         "canvas": "1280 × 640",
-        "illustration": "640 × 640 centred",
-        "background": "the dark-theme image enlarged to cover, box blur 30 (3 passes), brightness −0.22, saturation 0.9"
+        "illustration": "640 × 640 centred, opaque, on #0d1117",
+        "background": "the same image enlarged to cover, box blur 30 (3 passes), brightness −0.22, saturation 0.9"
       },
       "limitations": [
         "For GitHub Settings → General → Social preview, which has no API: uploaded by hand.",
         "Conceptual branding illustration, not a capture of the simulator."
       ],
-      "generatedAt": "2026-12-15T20:51:50.104Z"
+      "generatedAt": "2026-12-15T22:23:01.640Z"
     },
     "docs/assets/readme/badges/architecture.svg": {
       "path": "docs/assets/readme/badges/architecture.svg",
@@ -11830,23 +11790,23 @@
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/verify-architecture.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-15T20:52:38.275Z"
+      "generatedAt": "2026-12-15T22:24:52.803Z"
     },
     "docs/technical/validation/audit-verification.json": {
       "path": "docs/technical/validation/audit-verification.json",
@@ -12741,11 +12701,11 @@
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         },
         {
           "path": "CITATION.cff",
@@ -12774,14 +12734,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/final-validation.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-15T20:52:56.566Z"
+      "generatedAt": "2026-12-15T22:23:56.476Z"
     },
     "docs/technical/validation/floorplan-previews.json": {
       "path": "docs/technical/validation/floorplan-previews.json",
@@ -12995,8 +12955,8 @@
     "docs/technical/validation/readme-check.json": {
       "path": "docs/technical/validation/readme-check.json",
       "format": "json",
-      "bytes": 12920,
-      "sha256": "3e5a062197a162c8f22fb87fc99a38b327bd0974d15fb604f3f8bc723160685f",
+      "bytes": 12914,
+      "sha256": "75f905f93b4ed01924aeeac1a5ca036ffa34e286334c0a1405906ce965e73512",
       "reproducibility": "geometric",
       "sources": [
         {
@@ -13005,11 +12965,11 @@
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         },
         {
           "path": "docs/assets/readme/facts.json",
@@ -13022,14 +12982,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/check-readme.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-15T20:59:54.915Z"
+      "generatedAt": "2026-12-15T22:23:01.931Z"
     },
     "docs/technical/validation/readme-evidence-regression.json": {
       "path": "docs/technical/validation/readme-evidence-regression.json",
@@ -13089,26 +13049,26 @@
     "docs/technical/validation/readme-preview.json": {
       "path": "docs/technical/validation/readme-preview.json",
       "format": "json",
-      "bytes": 3817,
-      "sha256": "3aaeec2ae6ab2235f8488adca0cbcef8209056d8cb6d19375525fe79d32b82b7",
+      "bytes": 3773,
+      "sha256": "c7d298961c3fb84bc362071508834278bef7777bd4d0353b5a9a3a3f51422a95",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "82b4ffe34a617db2a4e858b3144a9658c1de8011e8d0bacfc449e3ca96b169df"
+          "sha256": "1d2bdf62f5acf703d60414d4fee31ce920807a42a20270efd59ebbd58cfce831"
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13118,31 +13078,31 @@
         "github-markdown-css": "5.8.1",
         "mermaid": "12.4.1"
       },
-      "generatedAt": "2026-12-15T22:08:55.831Z"
+      "generatedAt": "2026-12-15T22:23:18.162Z"
     },
     "docs/technical/validation/readme-preview/en-desktop-dark-top.jpg": {
       "path": "docs/technical/validation/readme-preview/en-desktop-dark-top.jpg",
       "format": "jpeg",
-      "bytes": 102970,
-      "sha256": "e1eec17b0352782f71e47ad98ecf458053994a1c33d261839e9787341b51b6a9",
+      "bytes": 99776,
+      "sha256": "b3868ae668566bd23da41b2a7d268574665442c1d84c6509162e3bf3e8f39cb0",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "82b4ffe34a617db2a4e858b3144a9658c1de8011e8d0bacfc449e3ca96b169df"
+          "sha256": "1d2bdf62f5acf703d60414d4fee31ce920807a42a20270efd59ebbd58cfce831"
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13156,31 +13116,31 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T22:08:56.058Z"
+      "generatedAt": "2026-12-15T22:23:18.315Z"
     },
     "docs/technical/validation/readme-preview/en-desktop-light-full.jpg": {
       "path": "docs/technical/validation/readme-preview/en-desktop-light-full.jpg",
       "format": "jpeg",
-      "bytes": 514725,
-      "sha256": "18f033024c7d41288a1eb037c247dd17888d2eadadd8db8816c3a4e68506390c",
+      "bytes": 511822,
+      "sha256": "5d8cdb9242aeb21fedd6ec2168126a9086c7316c829a3b3d4da09b0735da14fc",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "82b4ffe34a617db2a4e858b3144a9658c1de8011e8d0bacfc449e3ca96b169df"
+          "sha256": "1d2bdf62f5acf703d60414d4fee31ce920807a42a20270efd59ebbd58cfce831"
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13194,31 +13154,31 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T22:08:55.973Z"
+      "generatedAt": "2026-12-15T22:23:18.268Z"
     },
     "docs/technical/validation/readme-preview/en-desktop-light-top.jpg": {
       "path": "docs/technical/validation/readme-preview/en-desktop-light-top.jpg",
       "format": "jpeg",
-      "bytes": 105709,
-      "sha256": "da791b00428da91ea21a16833cbe6541948f4703dc3d4fbf9005a46d20aacc2e",
+      "bytes": 101802,
+      "sha256": "a29ba29228525d8a6789861d8a1aa4aee32436b23cb204d751fcbf32ab53a87a",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "82b4ffe34a617db2a4e858b3144a9658c1de8011e8d0bacfc449e3ca96b169df"
+          "sha256": "1d2bdf62f5acf703d60414d4fee31ce920807a42a20270efd59ebbd58cfce831"
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13232,31 +13192,31 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T22:08:55.905Z"
+      "generatedAt": "2026-12-15T22:23:18.220Z"
     },
     "docs/technical/validation/readme-preview/en-mobile-dark-top.jpg": {
       "path": "docs/technical/validation/readme-preview/en-mobile-dark-top.jpg",
       "format": "jpeg",
-      "bytes": 83034,
-      "sha256": "e5bbdf01b79fad1dbeda3004cd6e93ec64620b13a252d5528c8c4b3032097312",
+      "bytes": 84172,
+      "sha256": "aa5cd47aece98c79ee75622b0e12dd1c90fd46d95fb2f119c1e3c0acc5f5160b",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "82b4ffe34a617db2a4e858b3144a9658c1de8011e8d0bacfc449e3ca96b169df"
+          "sha256": "1d2bdf62f5acf703d60414d4fee31ce920807a42a20270efd59ebbd58cfce831"
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13270,7 +13230,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T22:08:56.289Z"
+      "generatedAt": "2026-12-15T22:23:18.545Z"
     },
     "docs/technical/validation/readme-preview/en-mobile-light-results.jpg": {
       "path": "docs/technical/validation/readme-preview/en-mobile-light-results.jpg",
@@ -13281,20 +13241,20 @@
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "82b4ffe34a617db2a4e858b3144a9658c1de8011e8d0bacfc449e3ca96b169df"
+          "sha256": "1d2bdf62f5acf703d60414d4fee31ce920807a42a20270efd59ebbd58cfce831"
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13308,31 +13268,31 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T22:08:56.232Z"
+      "generatedAt": "2026-12-15T22:23:18.499Z"
     },
     "docs/technical/validation/readme-preview/en-mobile-light-simulation.jpg": {
       "path": "docs/technical/validation/readme-preview/en-mobile-light-simulation.jpg",
       "format": "jpeg",
-      "bytes": 102426,
-      "sha256": "6aa26d9e6fecb401444a5ead555a4039289736c3a131447f014db6bae2735cad",
+      "bytes": 102420,
+      "sha256": "8fa894a5816a28ea40ffb0f056928c777360a049be6482ffcb7a5e45b249d7c5",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "82b4ffe34a617db2a4e858b3144a9658c1de8011e8d0bacfc449e3ca96b169df"
+          "sha256": "1d2bdf62f5acf703d60414d4fee31ce920807a42a20270efd59ebbd58cfce831"
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13346,31 +13306,31 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T22:08:56.181Z"
+      "generatedAt": "2026-12-15T22:23:18.449Z"
     },
     "docs/technical/validation/readme-preview/en-mobile-light-top.jpg": {
       "path": "docs/technical/validation/readme-preview/en-mobile-light-top.jpg",
       "format": "jpeg",
-      "bytes": 85881,
-      "sha256": "684164db42f2a7af1dd7431d4820325759589b6551b81c0fff4e43a3e269df73",
+      "bytes": 86890,
+      "sha256": "db2f989b549bf034f0b6d8220bc100130792c0b888610068e55af4f325d6a25b",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "82b4ffe34a617db2a4e858b3144a9658c1de8011e8d0bacfc449e3ca96b169df"
+          "sha256": "1d2bdf62f5acf703d60414d4fee31ce920807a42a20270efd59ebbd58cfce831"
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13384,31 +13344,31 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T22:08:56.121Z"
+      "generatedAt": "2026-12-15T22:23:18.395Z"
     },
     "docs/technical/validation/readme-preview/es-desktop-dark-top.jpg": {
       "path": "docs/technical/validation/readme-preview/es-desktop-dark-top.jpg",
       "format": "jpeg",
-      "bytes": 101492,
-      "sha256": "39d62254198bd607dfc87bad186d93f7113754ed3395a4689b8f5294ef08883b",
+      "bytes": 99978,
+      "sha256": "eb497724ae6d1e39993e905161bf0bbf0019d751d180f60fefcc1fc59b7077aa",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "82b4ffe34a617db2a4e858b3144a9658c1de8011e8d0bacfc449e3ca96b169df"
+          "sha256": "1d2bdf62f5acf703d60414d4fee31ce920807a42a20270efd59ebbd58cfce831"
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13422,31 +13382,31 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T22:08:56.400Z"
+      "generatedAt": "2026-12-15T22:23:18.639Z"
     },
     "docs/technical/validation/readme-preview/es-desktop-light-top.jpg": {
       "path": "docs/technical/validation/readme-preview/es-desktop-light-top.jpg",
       "format": "jpeg",
-      "bytes": 104529,
-      "sha256": "5dbf7310aa031ae8c3fa3987f967fae93b2d615bb2b98d62ec29790de05b8378",
+      "bytes": 102991,
+      "sha256": "03ea0c2b35b7ab38f7daa262db4de9ba803e8c9f175568e0b1a3a662b63971a9",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "82b4ffe34a617db2a4e858b3144a9658c1de8011e8d0bacfc449e3ca96b169df"
+          "sha256": "1d2bdf62f5acf703d60414d4fee31ce920807a42a20270efd59ebbd58cfce831"
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13460,7 +13420,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T22:08:56.345Z"
+      "generatedAt": "2026-12-15T22:23:18.592Z"
     },
     "docs/technical/validation/readme-preview/es-mobile-dark-results.jpg": {
       "path": "docs/technical/validation/readme-preview/es-mobile-dark-results.jpg",
@@ -13471,20 +13431,20 @@
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "82b4ffe34a617db2a4e858b3144a9658c1de8011e8d0bacfc449e3ca96b169df"
+          "sha256": "1d2bdf62f5acf703d60414d4fee31ce920807a42a20270efd59ebbd58cfce831"
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13498,31 +13458,31 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T22:08:56.649Z"
+      "generatedAt": "2026-12-15T22:23:18.835Z"
     },
     "docs/technical/validation/readme-preview/es-mobile-dark-simulation.jpg": {
       "path": "docs/technical/validation/readme-preview/es-mobile-dark-simulation.jpg",
       "format": "jpeg",
-      "bytes": 110173,
-      "sha256": "f32283b0372507e15f787628651ed302cde7c4e15bfb99ed2be2f29064fbf577",
+      "bytes": 110150,
+      "sha256": "837d450286d6b7c278b0bf89682d54e88f0a7e4a652933a45a3eced0688b95b7",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "82b4ffe34a617db2a4e858b3144a9658c1de8011e8d0bacfc449e3ca96b169df"
+          "sha256": "1d2bdf62f5acf703d60414d4fee31ce920807a42a20270efd59ebbd58cfce831"
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13536,31 +13496,31 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T22:08:56.580Z"
+      "generatedAt": "2026-12-15T22:23:18.789Z"
     },
     "docs/technical/validation/readme-preview/es-mobile-dark-top.jpg": {
       "path": "docs/technical/validation/readme-preview/es-mobile-dark-top.jpg",
       "format": "jpeg",
-      "bytes": 86535,
-      "sha256": "03fdd047d0d72a8fb98b32774b7fd1856303db71657bb34764b020e257e58650",
+      "bytes": 88084,
+      "sha256": "2021aee88bbefcb272ad0e03465e0d1ab52f2b3834596d6c333ce39cc377e911",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "82b4ffe34a617db2a4e858b3144a9658c1de8011e8d0bacfc449e3ca96b169df"
+          "sha256": "1d2bdf62f5acf703d60414d4fee31ce920807a42a20270efd59ebbd58cfce831"
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13574,31 +13534,31 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T22:08:56.513Z"
+      "generatedAt": "2026-12-15T22:23:18.732Z"
     },
     "docs/technical/validation/readme-preview/es-mobile-light-top.jpg": {
       "path": "docs/technical/validation/readme-preview/es-mobile-light-top.jpg",
       "format": "jpeg",
-      "bytes": 89728,
-      "sha256": "ad8600e34ca09a1b7f8344bcc2e5e219f68fd60160f94f7eed147fce87d4beb6",
+      "bytes": 91052,
+      "sha256": "a7f619410bd6138ca0a2d2e3594f359c6841a2e58c8af692d62cdbb0bfc3f3d2",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/readme/preview.ts",
-          "sha256": "82b4ffe34a617db2a4e858b3144a9658c1de8011e8d0bacfc449e3ca96b169df"
+          "sha256": "1d2bdf62f5acf703d60414d4fee31ce920807a42a20270efd59ebbd58cfce831"
         },
         {
           "path": "README.md",
-          "sha256": "a184672f46d8eff2d809742bbf4f3b896dc7ad875335b4c1a2e1204680f90712"
+          "sha256": "fad0d45420f71eda24b2795907266a766c801a34a8e2c05f12764852fbcf56a1"
         },
         {
           "path": "README.es.md",
-          "sha256": "1e9a79d164cbedf1410e3d1f03b0573df602443c1a2fe76d97fff1c84ec78fa1"
+          "sha256": "14767a114a6c51341183636cb4fe155ecbd9692a6851e8fd057de2b7c0850e7e"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13612,7 +13572,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T22:08:56.451Z"
+      "generatedAt": "2026-12-15T22:23:18.685Z"
     },
     "docs/technical/validation/references.json": {
       "path": "docs/technical/validation/references.json",
@@ -13632,14 +13592,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "1e3a86eb9877fb3d00aea4fc8b9b27e3ab09bdb5",
+      "toolsCommit": "51bbca1b03b1099c45f1501d68ded0cb397ca2db",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/references.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-15T20:52:10.030Z"
+      "generatedAt": "2026-12-15T22:23:02.136Z"
     },
     "docs/technical/validation/reproducibility.json": {
       "path": "docs/technical/validation/reproducibility.json",

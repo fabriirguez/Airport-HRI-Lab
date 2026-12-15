@@ -56,7 +56,7 @@ Each badge has a `<title>`, and the README uses the same text as its alt text (`
 
 ## Light and dark themes
 
-The logo is published in a light and a dark version and chosen with `<picture>` and `prefers-color-scheme`, as GitHub recommends. Since 2026-12-15 the top of the READMEs shows the branding illustration of [docs/assets/branding/](../branding/README.md) with the same mechanism (one JPEG flattened per theme); the mark and the logos of this folder stay in use (video cards, this page). In the dark version the slate parts of the robot (plinth, mast) get a thin light outline; their fills keep the real colors. The badges, the sheets (white paper) and the captures have their own background and read the same in both themes. The architecture diagram of the README is Mermaid code that GitHub draws with the reader's theme.
+The logo is published in a light and a dark version and chosen with `<picture>` and `prefers-color-scheme`, as GitHub recommends. Since 2026-12-15 the top of the READMEs shows the branding illustration of [docs/assets/branding/](../branding/README.md) as one opaque PNG with transparent rounded corners, the same in both themes (a plain `<img>`, which GitHub Mobile renders; it did not render the `<picture>` sources); the mark and the logos of this folder stay in use (video cards, this page). In the dark version the slate parts of the robot (plinth, mast) get a thin light outline; their fills keep the real colors. The badges, the sheets (white paper) and the captures have their own background and read the same in both themes. The architecture diagram of the README is Mermaid code that GitHub draws with the reader's theme.
 
 ## Images
 

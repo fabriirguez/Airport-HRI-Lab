@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/branding/branding-dark.jpg">
-    <img src="docs/assets/branding/branding-light.jpg" alt="Airport HRI Lab: ilustración conceptual de marca con el robot Compañero en una terminal aeroportuaria (no es una captura del simulador)" width="400">
-  </picture>
+  <img src="docs/assets/branding/branding.png" alt="Airport HRI Lab: ilustración conceptual de marca con el robot Compañero en una terminal aeroportuaria (no es una captura del simulador)" width="320">
 </p>
 <p align="center"><sub>Ilustración conceptual de marca, no una captura del simulador · <a href="docs/assets/branding/README.md">Procedencia</a></sub></p>
 

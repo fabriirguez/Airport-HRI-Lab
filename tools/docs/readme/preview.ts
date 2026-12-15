@@ -3,7 +3,7 @@
 // prefers-color-scheme) and shown in Chrome at desktop (1280 px) and mobile (390 px) widths. Mermaid blocks, which
 // GitHub draws client-side, are drawn with the mermaid of tools/docs (12.4.1) in the matching theme; GitHub's own
 // drawing may differ in details. For each case it records: images that did not load, the diagram drawn, horizontal
-// overflow of the page, and which image the <picture> element at the top chose (the branding illustration of the theme). Screenshots for the phase E report go to
+// overflow of the page, and which image heads the page (the branding PNG, a plain <img> in both themes). Screenshots for the phase E report go to
 // docs/technical/validation/readme-preview/ (JPEG). The CSS is downloaded once into tools/docs/.cache (not versioned).
 // Usage: node --no-warnings tools/docs/readme/preview.ts
 import { execFileSync } from 'node:child_process';
@@ -51,7 +51,7 @@ try {
         const imgs = Array.from(document.querySelectorAll('img'));
         return {
           images: imgs.length, broken: imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src')),
-          logo: (document.querySelector('picture img') as HTMLImageElement | null)?.currentSrc.split('/').pop() ?? null,
+          logo: (document.querySelector('article img') as HTMLImageElement | null)?.currentSrc.split('/').pop() ?? null,
           diagrams: document.querySelectorAll('pre.mermaid svg').length,
           pageWidth: document.documentElement.scrollWidth, viewportWidth: window.innerWidth, height: document.documentElement.scrollHeight,
         };
@@ -74,7 +74,7 @@ try {
 } finally { await browser.close(); }
 // JPEG at a reduced width (size budget); the full page at 560 px wide
 const jpgs = shots.map((png) => { const jpg = png.replace(/\.png$/, '.jpg'); execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', png.endsWith('-full.png') ? '62' : '72', '--resampleWidth', png.endsWith('-full.png') ? '560' : png.includes('-mobile-') ? '390' : '1000', abs(png), '--out', abs(jpg)], { stdio: 'ignore' }); rmSync(abs(png)); return jpg; });
-const ok = rows.every((r) => (r['broken'] as unknown[]).length === 0 && r['diagrams'] === 1 && r['mermaid'] === true && r['overflow'] === false && r['logo'] === `branding-${r['scheme']}.jpg`);
+const ok = rows.every((r) => (r['broken'] as unknown[]).length === 0 && r['diagrams'] === 1 && r['mermaid'] === true && r['overflow'] === false && r['logo'] === 'branding.png');
 writeFileSync(abs(OUT), JSON.stringify({ note: 'README.md and README.es.md rendered by the GitHub Markdown API (gfm, repository context) with github-markdown-css 5.8.1 in Chrome; Mermaid drawn locally with mermaid 12.4.1 (GitHub draws it in its own viewer). overflow = the page is wider than the viewport.', rows, screenshots: jpgs, passed: ok }, null, 2) + '\n');
 const tools = { chrome: 'system Chrome (Playwright channel)', 'github-markdown-css': '5.8.1', mermaid: '12.4.1' };
 record(OUT, { format: 'json', reproducibility: 'visual', command: 'node --no-warnings tools/docs/readme/preview.ts', sources: ['tools/docs/readme/preview.ts', DOCS.en, DOCS.es], tools });

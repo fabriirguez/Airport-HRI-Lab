@@ -8,11 +8,11 @@
       "mermaid": true,
       "images": 23,
       "broken": [],
-      "logo": "branding-light.jpg",
+      "logo": "branding.png",
       "diagrams": 1,
       "pageWidth": 1280,
       "viewportWidth": 1280,
-      "height": 11226,
+      "height": 11146,
       "overflow": false
     },
     {
@@ -22,11 +22,11 @@
       "mermaid": true,
       "images": 23,
       "broken": [],
-      "logo": "branding-dark.jpg",
+      "logo": "branding.png",
       "diagrams": 1,
       "pageWidth": 1280,
       "viewportWidth": 1280,
-      "height": 11226,
+      "height": 11146,
       "overflow": false
     },
     {
@@ -36,11 +36,11 @@
       "mermaid": true,
       "images": 23,
       "broken": [],
-      "logo": "branding-light.jpg",
+      "logo": "branding.png",
       "diagrams": 1,
       "pageWidth": 390,
       "viewportWidth": 390,
-      "height": 16115,
+      "height": 16077,
       "overflow": false
     },
     {
@@ -50,11 +50,11 @@
       "mermaid": true,
       "images": 23,
       "broken": [],
-      "logo": "branding-dark.jpg",
+      "logo": "branding.png",
       "diagrams": 1,
       "pageWidth": 390,
       "viewportWidth": 390,
-      "height": 16115,
+      "height": 16077,
       "overflow": false
     },
     {
@@ -64,11 +64,11 @@
       "mermaid": true,
       "images": 23,
       "broken": [],
-      "logo": "branding-light.jpg",
+      "logo": "branding.png",
       "diagrams": 1,
       "pageWidth": 1280,
       "viewportWidth": 1280,
-      "height": 11494,
+      "height": 11414,
       "overflow": false
     },
     {
@@ -78,11 +78,11 @@
       "mermaid": true,
       "images": 23,
       "broken": [],
-      "logo": "branding-dark.jpg",
+      "logo": "branding.png",
       "diagrams": 1,
       "pageWidth": 1280,
       "viewportWidth": 1280,
-      "height": 11494,
+      "height": 11414,
       "overflow": false
     },
     {
@@ -92,11 +92,11 @@
       "mermaid": true,
       "images": 23,
       "broken": [],
-      "logo": "branding-light.jpg",
+      "logo": "branding.png",
       "diagrams": 1,
       "pageWidth": 390,
       "viewportWidth": 390,
-      "height": 16961,
+      "height": 16923,
       "overflow": false
     },
     {
@@ -106,11 +106,11 @@
       "mermaid": true,
       "images": 23,
       "broken": [],
-      "logo": "branding-dark.jpg",
+      "logo": "branding.png",
       "diagrams": 1,
       "pageWidth": 390,
       "viewportWidth": 390,
-      "height": 16961,
+      "height": 16923,
       "overflow": false
     }
   ],
