@@ -10,6 +10,7 @@ Phase E (E.1). This folder holds the identity of the repository and the figures 
 | `badges/*.svg`, `badges/es/*.svg` | Local badges in English and in Spanish | `identity.ts`, from `facts.json` |
 | `palette.svg` | The palette card shown below | `identity.ts` |
 | `facts.json` | Every figure shown by the READMEs and the badges, with its source | `tools/docs/readme/facts.ts` |
+| `demo-video.jpg` | Thumbnail of the demonstration video: one frame of the MP4 (at 29.4 s, with its title «Guiado»), scaled to 1280 × 720 | `tools/docs/video/compose-demo.ts` |
 
 ## Mark
 
@@ -60,6 +61,8 @@ The logo is published in a light and a dark version and chosen with `<picture>` 
 ## Images
 
 The READMEs only show real images of the project, at their original path: no copies, no retouching, no generated images. Each caption states what the image is: a capture of the application, a WebGL render, a Blender Cycles render or a sheet. The images are reused as they are, so the documented defects stay visible: the blank sign of block 796–799 (T4-OBS-3) in T4-007, for example.
+
+The one image that is not at its original path is `demo-video.jpg`, because a README cannot show a video stored in a release: it is a frame of the demonstration video, scaled and not retouched. The title it shows is part of the video ([docs/technical/video/](../../technical/video/README.md)).
 
 ## References studied (E.1)
 

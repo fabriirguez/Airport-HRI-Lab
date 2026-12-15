@@ -46,6 +46,10 @@
       "bytes": 323658
     },
     {
+      "src": "docs/assets/readme/demo-video.jpg",
+      "bytes": 93984
+    },
+    {
       "src": "docs/technical/interfaces/captures/ui_kiosk_confirm.jpg",
       "bytes": 180129
     },
@@ -130,11 +134,11 @@
       "bytes": 751
     }
   ],
-  "imageBytes": 2862777,
+  "imageBytes": 2956761,
   "assets": [
     {
       "path": "docs/assets/readme/README.md",
-      "bytes": 6678
+      "bytes": 7154
     },
     {
       "path": "docs/assets/readme/badges/architecture.svg",
@@ -209,6 +213,10 @@
       "bytes": 760
     },
     {
+      "path": "docs/assets/readme/demo-video.jpg",
+      "bytes": 93984
+    },
+    {
       "path": "docs/assets/readme/facts.json",
       "bytes": 3919
     },
@@ -281,8 +289,8 @@
       "claim": "the two READMEs show the same images in the same order (Spanish logo and badges allowed)",
       "ok": true,
       "detail": {
-        "en": 23,
-        "es": 23
+        "en": 24,
+        "es": 24
       }
     },
     {
@@ -428,7 +436,7 @@
       "detail": {
         "markdownLinks": 73,
         "problems": [],
-        "html": 28,
+        "html": 30,
         "badHtml": []
       }
     },
@@ -437,6 +445,8 @@
       "claim": "README.md: the only external links are the private release of this repository and its address in the citation",
       "ok": true,
       "detail": [
+        "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0",
+        "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1",
         "https://github.com/fabriirguez/Airport-HRI-Lab"
@@ -449,7 +459,7 @@
       "detail": {
         "markdownLinks": 74,
         "problems": [],
-        "html": 28,
+        "html": 30,
         "badHtml": []
       }
     },
@@ -458,6 +468,8 @@
       "claim": "README.es.md: the only external links are the private release of this repository and its address in the citation",
       "ok": true,
       "detail": [
+        "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0",
+        "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1",
         "https://github.com/fabriirguez/Airport-HRI-Lab"

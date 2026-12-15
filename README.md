@@ -25,6 +25,8 @@
 </p>
 <p align="center"><sub>Real capture of the final version (<code>7976663</code>), check-in scenario: the passenger view with the robot «Compañero», the check-in board and the HTML panel of the robot screen. The simulator's interface is in Spanish. As its top strip says, it is an academic prototype in a hypothetical scenario, not the interface of the Incheon robot.</sub></p>
 
+<p align="center"><a href="https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0"><b>▶ Demonstration video</b></a> · 1 min 58 s: a technical demonstration of the final version, recorded on the real simulator (release <code>academic-edition-v1.0</code>)</p>
+
 **Airport HRI Lab** is a 3D web simulator for studying how passengers interact with an airport service robot that guides them to their check-in counter. It is an academic instrument, not a game or a visual demo. It supports usability techniques such as heuristic evaluation, performance tests, Wizard of Oz and retrospective tests, and every session can be exported as traceable data.
 
 **Contents:** [Overview](#project-overview) · [Live simulation](#live-simulation) · [Architectural engineering](#architectural-engineering) · [Robot engineering](#robot-engineering) · [Software architecture](#software-architecture) · [HRI research methodology](#hri-research-methodology) · [Verification results](#verification-results) · [Getting started](#getting-started) · [Technical documentation](#technical-documentation) · [Limitations](#limitations) · [Citation and references](#citation-and-references)
@@ -40,6 +42,11 @@
 | **Status** | Development closed at the tag `final-2026-12-11` (`7976663`). This branch adds the engineering documentation (phases A–E) without changing `src/` or `tests/`. |
 
 ## Live simulation
+
+<p align="center">
+  <a href="https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0"><img src="docs/assets/readme/demo-video.jpg" alt="Frame of the demonstration video: the robot Compañero guides the passenger towards counter A, with the title «Guiado» of the video" width="100%"></a>
+</p>
+<p align="center"><sub><b>Demonstration video</b> (MP4, 1920 × 1080, 1 min 58 s, titles in Spanish), an asset of the release <code>academic-edition-v1.0</code> of this private repository. It is a technical demonstration of the final version (<code>7976663</code>, production build of a clean clone): the passenger is driven by a script (automated test), so no participant takes part and no participant result is shown. It covers the terminal, the robot Compañero, the counter selection, the guiding, the arrival, the researcher view, the JSON export and the replay. The image is a frame of the video, with its title. How it was recorded and edited: <a href="docs/technical/video/README.md">docs/technical/video/</a>.</sub></p>
 
 There is no hosted demo: the simulator runs locally, served by a local Vite server, with no backend and no network ([Getting started](#getting-started)). Open each view in its own browser window ([docs/USAGE.md](docs/USAGE.md)); the views talk through a local `BroadcastChannel`. All the captures below are real, taken from the final version.
 

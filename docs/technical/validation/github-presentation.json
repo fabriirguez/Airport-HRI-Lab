@@ -1,8 +1,8 @@
 {
   "note": "GitHub rendering of both READMEs (authenticated API, the HTML github.com shows) checked against the tree of the same commit on GitHub. No browser session: the visual check in light and dark themes and on a phone is left to a person.",
   "repository": "fabriirguez/Airport-HRI-Lab",
-  "ref": "docs/presentacion-ingenieria",
-  "sha": "b25b54e2feefcd58b3b57fb5bd65bc734ea083c8",
+  "ref": "docs/demo-video",
+  "sha": "2a8aaa74b0f66ad2cebb9a88a8c08eb0a22f787c",
   "settings": {
     "visibility": "private",
     "defaultBranch": "main",
@@ -14,15 +14,15 @@
   "treeTruncated": false,
   "citation": {
     "onBranch": true,
-    "onDefaultBranch": false,
-    "citeThisRepository": "appears after CITATION.cff reaches the default branch (merge)"
+    "onDefaultBranch": true,
+    "citeThisRepository": "available"
   },
   "pages": [
     {
       "doc": "README.md",
-      "htmlBytes": 49587,
+      "htmlBytes": 50975,
       "headings": 11,
-      "images": 22,
+      "images": 23,
       "imagesMissing": [],
       "imagesWithoutWidth": [
         "docs/assets/readme/badges/version.svg",
@@ -35,7 +35,7 @@
         "docs/assets/readme/badges/participants.svg",
         "docs/assets/readme/badges/license.svg"
       ],
-      "imageBytes": 2853194,
+      "imageBytes": 2947178,
       "largestImages": [
         {
           "path": "docs/technical/t4/sheets/T4-007.png",
@@ -59,15 +59,15 @@
         }
       ],
       "darkLightPairs": 1,
-      "links": 109,
+      "links": 112,
       "brokenLinks": [],
       "mermaid": 2
     },
     {
       "doc": "README.es.md",
-      "htmlBytes": 51518,
+      "htmlBytes": 52910,
       "headings": 11,
-      "images": 22,
+      "images": 23,
       "imagesMissing": [],
       "imagesWithoutWidth": [
         "docs/assets/readme/badges/es/version.svg",
@@ -80,7 +80,7 @@
         "docs/assets/readme/badges/es/participants.svg",
         "docs/assets/readme/badges/es/license.svg"
       ],
-      "imageBytes": 2853397,
+      "imageBytes": 2947381,
       "largestImages": [
         {
           "path": "docs/technical/t4/sheets/T4-007.png",
@@ -104,7 +104,7 @@
         }
       ],
       "darkLightPairs": 1,
-      "links": 110,
+      "links": 113,
       "brokenLinks": [],
       "mermaid": 2
     }
