@@ -1,0 +1,74 @@
+Airport HRI Lab
+Copyright (c) 2026 Fabricio Andree Rodriguez Laura. All rights reserved.
+
+This repository is published so that its contents can be read, studied and
+cited. It is NOT open-source software and NO open-source license is granted.
+
+1. Scope. This notice covers the original contributions of the author: the
+   source code of the simulator (src/, tests/, tools/), the documentation
+   (docs/, README files), the drawings, 3D models, renders, diagrams, the
+   demonstration video and the branding assets, including the files
+   published as assets of the releases of this repository.
+
+2. What you may do without asking.
+   - View, download, clone and fork the repository on GitHub, as the GitHub
+     Terms of Service allow for public repositories.
+   - Run the simulator locally for personal study, teaching or academic
+     evaluation, without modification of its identity or its notices.
+   - Cite the work (see CITATION.cff) and quote short excerpts with
+     attribution, within the limits of fair use or quotation rights.
+
+3. What needs written permission from the author.
+   - Any redistribution, publication or hosting of the code, the
+     documentation, the models, the drawings, the renders, the video or the
+     branding, in whole or in part, in any medium, beyond the GitHub fork
+     that the Terms of Service allow.
+   - Any modification, derivative work, translation or incorporation into
+     another product, course material, dataset or publication.
+   - Any commercial use.
+   - Any use for training machine-learning models.
+
+4. Third-party components keep their own licenses, which this notice does not
+   change: the software dependencies declared in package.json and
+   package-lock.json (React, Three.js, React Three Fiber, Drei, Zustand,
+   Vite, Vitest, Playwright, TypeScript, Mermaid and the others), used under
+   their respective licenses (MIT and compatible) and not redistributed in
+   this repository; the typefaces of the reader's system, which the pages
+   and videos rely on; and the libraries loaded by the documentation tools.
+
+5. Third-party reference material is NOT included. The drawings of Aena and
+   the press photographs of the Incheon International Airport robots that
+   the project consulted are cited by URL in SOURCE_REGISTER.md and
+   assets/MANIFEST.md and were never published in this repository. The
+   terminal of the simulator is a didactic reconstruction, own work; the
+   robot «Compañero» is an own design.
+
+6. No warranty. The software and the documents are provided "as is", for
+   academic purposes, without warranty of any kind, express or implied,
+   including fitness for a particular purpose. The author is not liable for
+   any damage arising from their use.
+
+7. Trademarks and names. «Airport HRI Lab» and «Compañero» designate this
+   project. The names of airports, airlines, operators and companies that
+   appear in the documents are used only to cite public sources; no
+   affiliation or endorsement is implied. The flights, counters and
+   passengers of the simulator are fictitious.
+
+Contact for permissions: through the repository
+https://github.com/fabriirguez/Airport-HRI-Lab (issues or the author's
+GitHub profile).
+
+---------------------------------------------------------------------------
+Resumen en español (el texto en inglés es el que rige)
+
+Airport HRI Lab · © 2026 Fabricio Andree Rodriguez Laura. Todos los derechos
+reservados. El repositorio se publica para que pueda leerse, estudiarse y
+citarse; no es software de código abierto y no se concede ninguna licencia
+de código abierto. Se permite verlo, clonarlo y bifurcarlo en GitHub según
+las condiciones de GitHub, ejecutarlo en local para estudio o evaluación
+académica y citarlo. Cualquier redistribución, obra derivada, uso comercial
+o uso para entrenar modelos de aprendizaje automático requiere permiso
+escrito del autor. Las dependencias de terceros conservan sus licencias
+(MIT y compatibles) y no se redistribuyen. El material de referencia de
+terceros (planos de Aena, fotografías de prensa de los robots de Incheon)
+nunca se ha publicado en este repositorio. Sin garantía de ningún tipo.

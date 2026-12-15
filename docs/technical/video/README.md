@@ -1,6 +1,6 @@
 # Demonstration video
 
-A technical demonstration of the Academic Edition v1.0, recorded on the real simulator. The MP4 is an asset of the release [`academic-edition-v1.0`](https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0) of this private repository; it is not stored in Git.
+A technical demonstration of the Academic Edition v1.0, recorded on the real simulator. The MP4 is an asset of the release [`academic-edition-v1.0`](https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0) of this repository; it is not stored in Git. It was recorded and published on 2026-12-15, while the repository was still private.
 
 | | |
 |---|---|
@@ -56,4 +56,4 @@ node --no-warnings tools/docs/video/compose-demo.ts --rec <folder> --out <folder
 
 - **Not repeatable byte for byte:** the recording is made in real time on one machine. A new recording gives a different video: the timing of the frames, the path of the passenger and the session identifier change. The edit can be repeated from the same frames, but the frames are not kept.
 - **Chrome labels:** the file chooser of the replay and the «Pretty print» checkbox of the JSON viewer are Chrome's own labels, in English.
-- **Access:** the release is private, like the repository. The MP4 is recorded in the [manifest](../validation/manifest.json) as a release asset (`academic-edition-v1.0`).
+- **Recorded while the repository was private.** The closing card reads «github.com/fabriirguez/Airport-HRI-Lab · repositorio privado», which was true on 2026-12-15. The video is kept as published (same file, same SHA-256) and is not re-recorded; once the repository is public, the release and the MP4 are reachable without an account. The MP4 is recorded in the [manifest](../validation/manifest.json) as a release asset (`academic-edition-v1.0`).

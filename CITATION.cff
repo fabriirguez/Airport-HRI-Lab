@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: >-
   If you refer to this work, please cite it as below. All rights reserved:
-  no open-source license is granted.
+  no open-source license is granted (see LICENSE).
 type: software
 title: "Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research"
 abstract: >-
@@ -21,6 +21,7 @@ version: final-2026-12-11
 commit: 79766630b437dded764d1add1495de146f78c172
 date-released: 2026-12-11
 repository-code: "https://github.com/fabriirguez/Airport-HRI-Lab"
+license-url: "https://github.com/fabriirguez/Airport-HRI-Lab/blob/main/LICENSE"
 keywords:
   - human-robot interaction
   - usability evaluation

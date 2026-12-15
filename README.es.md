@@ -15,7 +15,7 @@
   <img src="docs/assets/readme/badges/es/architecture.svg" alt="comprobaciones de arquitectura: 188/188">
   <img src="docs/assets/readme/badges/es/sheets.svg" alt="planos técnicos: 22 láminas A3">
   <img src="docs/assets/readme/badges/es/participants.svg" alt="estudio HRI con participantes: no realizado">
-  <img src="docs/assets/readme/badges/es/license.svg" alt="licencia: todos los derechos reservados">
+  <a href="LICENSE"><img src="docs/assets/readme/badges/es/license.svg" alt="licencia: todos los derechos reservados"></a>
 </p>
 
 <p align="center">
@@ -44,7 +44,7 @@
 <p align="center">
   <a href="https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0"><img src="docs/assets/readme/demo-video.jpg" alt="Fotograma del vídeo de demostración: el robot Compañero guía al pasajero hacia el mostrador A, con el título «Guiado» del vídeo" width="100%"></a>
 </p>
-<p align="center"><sub><b>Vídeo de demostración</b> (MP4, 1920 × 1080, 1 min 58 s, títulos en español), recurso de la release <code>academic-edition-v1.0</code> de este repositorio privado. Es una demostración técnica de la versión final (<code>7976663</code>, build de producción de un clon limpio): el pasajero lo conduce un guion (prueba automática), así que no participa ninguna persona ni se muestran resultados de participantes. Recorre la terminal, el robot Compañero, la selección del mostrador, el guiado, la llegada, el panel del investigador, la exportación JSON y el Replay. La imagen es un fotograma del vídeo, con su título. Cómo se grabó y montó: <a href="docs/technical/video/README.md">docs/technical/video/</a>.</sub></p>
+<p align="center"><sub><b>Vídeo de demostración</b> (MP4, 1920 × 1080, 1 min 58 s, títulos en español), recurso de la release <code>academic-edition-v1.0</code> de este repositorio, publicado cuando el repositorio aún era privado. Es una demostración técnica de la versión final (<code>7976663</code>, build de producción de un clon limpio): el pasajero lo conduce un guion (prueba automática), así que no participa ninguna persona ni se muestran resultados de participantes. Recorre la terminal, el robot Compañero, la selección del mostrador, el guiado, la llegada, el panel del investigador, la exportación JSON y el Replay. La imagen es un fotograma del vídeo, con su título. Cómo se grabó y montó: <a href="docs/technical/video/README.md">docs/technical/video/</a>.</sub></p>
 
 No hay una demo alojada: el simulador se ejecuta en local, servido por un servidor local de Vite, sin backend ni red ([Puesta en marcha](#puesta-en-marcha)). Cada vista se abre en su propia ventana del navegador ([docs/USAGE.md](docs/USAGE.md)), y las vistas se comunican mediante un `BroadcastChannel` local. Todas las capturas son reales, tomadas de la versión final.
 
@@ -77,7 +77,7 @@ El sector de la terminal se dibuja, se modela y se valida a partir de las fuente
 </table>
 
 - **11 láminas A3** T4-001…T4-011 (SVG, PDF y PNG): plantas, estructura y cubierta, alzados, secciones, rejillas de ocupación, navegación A*, comparación con las referencias y detalle de los mostradores 796–799. Como indican sus cajetines, ninguna lámina ha tenido aún revisión humana. Índice: [docs/technical/t4/](docs/technical/t4/README.md).
-- **Modelos:** los GLB de geometría de ambos escenarios están en Git ([models/t4](docs/technical/models/t4/)). Los GLB texturizados y el archivo `.blend` están en la release [`docs-t4-models-c1`](https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1) de este repositorio privado.
+- **Modelos:** los GLB de geometría de ambos escenarios están en Git ([models/t4](docs/technical/models/t4/)). Los GLB texturizados y el archivo `.blend` están en la release [`docs-t4-models-c1`](https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1) de este repositorio: obra propia, publicada cuando el repositorio era privado.
 - **Validación:** las 64 comprobaciones de elementos del plano (ambos escenarios) encuentran su elemento en la escena exportada, con una desviación máxima de 0 m. La escena y la importación de Blender coinciden una a una, y las rejillas de ocupación y las rutas coinciden con la auditoría ([t4/comparison.json](docs/technical/validation/t4/comparison.json)).
 - **Documentado, no corregido:** las observaciones T4-OBS-1 a T4-OBS-4 de la geometría simulada ([t4/OBSERVATIONS.md](docs/technical/t4/OBSERVATIONS.md)).
 
@@ -244,4 +244,4 @@ Para citar este trabajo, usa [CITATION.cff](CITATION.cff) (validado con cffconve
 - T-14 · Dragados, «Barajas Airport Terminal», ficha del proyecto.
 - Fuentes académicas de las técnicas de usabilidad: F01–F29 y R01–R04 en el registro del equipo de investigación (`docs/academic/Registro_de_fuentes_Airport_HRI_Lab.xlsx`, en español; [traducción al inglés de su exportación](docs/academic/Registro_de_fuentes_export.md)).
 
-**Licencia:** todos los derechos reservados. No se concede ninguna licencia de código abierto. No se redistribuye material de terceros: los planos de Aena y las fotografías de prensa son solo referencias privadas (`assets/reference-private/` no se publica), y los planos de este repositorio son obra propia.
+**Licencia:** © 2026 Fabricio Andree Rodriguez Laura. Todos los derechos reservados sobre las aportaciones originales de este repositorio; no se concede ninguna licencia de código abierto. [LICENSE](LICENSE) indica qué se puede hacer sin pedir permiso (leer, clonar y bifurcar en GitHub, ejecutar en local para estudio, citar) y qué requiere permiso escrito (redistribución, obras derivadas, uso comercial, entrenamiento de modelos de aprendizaje automático). Las dependencias de software conservan sus licencias (MIT y compatibles) y no se redistribuyen. No se incluye material de referencia de terceros: los planos de Aena y las fotografías de prensa solo se citan por URL (`assets/reference-private/` nunca se ha publicado), y los planos y modelos de este repositorio son obra propia.
