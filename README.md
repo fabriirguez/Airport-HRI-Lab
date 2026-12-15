@@ -1,10 +1,10 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/branding/branding-dark.jpg">
-    <img src="docs/assets/branding/branding-light.jpg" alt="Airport HRI Lab: conceptual branding illustration with the robot Compañero in an airport terminal (not a capture of the simulator)" width="520">
+    <img src="docs/assets/branding/branding-light.jpg" alt="Airport HRI Lab: conceptual branding illustration with the robot Compañero in an airport terminal (not a capture of the simulator)" width="400">
   </picture>
 </p>
-<p align="center"><sub>Conceptual branding illustration of the project (AI-generated, supplied by the author): the robot «Compañero» in an imagined terminal. It is <b>not</b> a capture of the simulator; the real captures start below. <a href="docs/assets/branding/README.md">Provenance</a>.</sub></p>
+<p align="center"><sub>Conceptual branding illustration, not a capture of the simulator · <a href="docs/assets/branding/README.md">Provenance</a></sub></p>
 
 <p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
 

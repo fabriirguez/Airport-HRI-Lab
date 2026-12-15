@@ -3,7 +3,7 @@
   "images": [
     {
       "src": "docs/assets/branding/branding-light.jpg",
-      "bytes": 202643
+      "bytes": 212410
     },
     {
       "src": "docs/assets/readme/badges/version.svg",
@@ -130,7 +130,7 @@
       "bytes": 751
     }
   ],
-  "imageBytes": 3153969,
+  "imageBytes": 3163736,
   "assets": [
     {
       "path": "docs/assets/readme/README.md",

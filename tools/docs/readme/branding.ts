@@ -2,7 +2,8 @@
 // branding illustration supplied by the author, docs/assets/branding/source/Airport-HRI-Lab-Branding.png (1254 × 1254,
 // PNG with alpha and a C2PA manifest: generated with ChatGPT, gpt-image). The source is checked by SHA-256 and never
 // modified. Its alpha is not opaque anywhere (97 % over most of the image, less on the orange band), so it is flattened
-// on the two backgrounds of GitHub: white for the light theme and #0d1117 for the dark one. The social preview (1280 × 640,
+// on the two backgrounds of GitHub: white for the light theme and #0d1117 for the dark one, with corners rounded to a
+// radius of 44 px (about 14 px at the 400 px the READMEs show) so that the corners carry the theme background. The social preview (1280 × 640,
 // the size GitHub recommends) shows the whole illustration at 640 × 640 in the centre, over a blurred and darkened
 // enlargement of itself: nothing is cropped and no text is added. Every output is a JPEG under 1 MiB (check S-1 of
 // check-readme.ts) and is recorded in the manifest.
@@ -17,6 +18,9 @@ const SOURCE_SHA256 = '52cec70ea2a823012811b737a9910e20a8483ea9ac5d427ed267ada82
 const OUT = 'docs/assets/branding';
 const TOOL = 'tools/docs/readme/branding.ts';
 const SIZE = 1254;
+const RADIUS = 44; // px in the 1254 px image
+// alpha of a rounded rectangle, anti-aliased over half a pixel: the distance to the nearest corner centre against the radius
+const ROUNDED = `clip(${RADIUS}+0.5-hypot(max(max(${RADIUS}-X,0),max(X-(W-1-${RADIUS}),0)),max(max(${RADIUS}-Y,0),max(Y-(H-1-${RADIUS}),0))),0,1)`;
 
 const got = sha256File(SOURCE);
 if (got !== SOURCE_SHA256) throw new Error(`${SOURCE}: sha256 ${got}, expected ${SOURCE_SHA256}: the source illustration must not change`);
@@ -25,14 +29,14 @@ const ffmpegVersion = execFileSync('ffmpeg', ['-version'], { encoding: 'utf8' })
 const probe = (f: string) => execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', abs(f)], { encoding: 'utf8' }).trim();
 mkdirSync(abs(OUT), { recursive: true });
 
-// 1. the illustration flattened on each GitHub background, full resolution, JPEG 4:4:4 at quality 2 (ffmpeg scale, ~200 KB)
+// 1. the illustration with rounded corners, flattened on each GitHub background, full resolution, JPEG 4:4:4 at quality 2 (~200 KB)
 const flat: Record<'light' | 'dark', string> = { light: 'white', dark: '0x0d1117' };
 for (const [theme, color] of Object.entries(flat)) {
   const out = `${OUT}/branding-${theme}.jpg`;
-  ffmpeg('-i', abs(SOURCE), '-filter_complex', `color=c=${color}:s=${SIZE}x${SIZE}:d=1[bg];[bg][0:v]overlay=format=auto,format=rgb24`, '-frames:v', '1', '-pix_fmt', 'yuvj444p', '-q:v', '2', abs(out));
+  ffmpeg('-i', abs(SOURCE), '-filter_complex', `color=c=${color}:s=${SIZE}x${SIZE}:d=1[bg];[0:v]format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='alpha(X,Y)*${ROUNDED}'[fg];[bg][fg]overlay=format=auto,format=rgb24`, '-frames:v', '1', '-pix_fmt', 'yuvj444p', '-q:v', '2', abs(out));
   if (probe(out) !== `${SIZE},${SIZE}`) throw new Error(`${out}: not ${SIZE} × ${SIZE}`);
   record(out, { format: 'jpeg', reproducibility: 'visual', command: `node --no-warnings ${TOOL}`, sources: [SOURCE, TOOL], tools: { ffmpeg: ffmpegVersion }, variant: theme,
-    params: { background: theme === 'light' ? '#ffffff' : '#0d1117', pixelFormat: 'yuvj444p', quality: 2 },
+    params: { background: theme === 'light' ? '#ffffff' : '#0d1117', cornerRadiusPx: RADIUS, pixelFormat: 'yuvj444p', quality: 2 },
     limitations: ['Conceptual branding illustration supplied by the author (generated with ChatGPT, gpt-image, per its C2PA manifest), not a capture of the simulator.', `The source PNG is flattened on the ${theme}-theme background of GitHub; its C2PA manifest is not carried over to the JPEG.`] });
 }
 
