@@ -1,9 +1,10 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/logo-dark.es.svg">
-    <img src="docs/assets/readme/logo-light.es.svg" alt="Airport HRI Lab: interacción pasajero–robot de servicio, simulador de investigación" width="560">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/branding/branding-dark.jpg">
+    <img src="docs/assets/branding/branding-light.jpg" alt="Airport HRI Lab: ilustración conceptual de marca con el robot Compañero en una terminal aeroportuaria (no es una captura del simulador)" width="520">
   </picture>
 </p>
+<p align="center"><sub>Ilustración conceptual de marca del proyecto (generada con IA, aportada por el autor): el robot «Compañero» en una terminal imaginada. <b>No</b> es una captura del simulador; las capturas reales empiezan más abajo. <a href="docs/assets/branding/README.md">Procedencia</a>.</sub></p>
 
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
 

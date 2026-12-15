@@ -56,13 +56,15 @@ Each badge has a `<title>`, and the README uses the same text as its alt text (`
 
 ## Light and dark themes
 
-The logo is published in a light and a dark version and chosen with `<picture>` and `prefers-color-scheme`, as GitHub recommends. In the dark version the slate parts of the robot (plinth, mast) get a thin light outline; their fills keep the real colors. The badges, the sheets (white paper) and the captures have their own background and read the same in both themes. The architecture diagram of the README is Mermaid code that GitHub draws with the reader's theme.
+The logo is published in a light and a dark version and chosen with `<picture>` and `prefers-color-scheme`, as GitHub recommends. Since 2026-12-15 the top of the READMEs shows the branding illustration of [docs/assets/branding/](../branding/README.md) with the same mechanism (one JPEG flattened per theme); the mark and the logos of this folder stay in use (video cards, this page). In the dark version the slate parts of the robot (plinth, mast) get a thin light outline; their fills keep the real colors. The badges, the sheets (white paper) and the captures have their own background and read the same in both themes. The architecture diagram of the README is Mermaid code that GitHub draws with the reader's theme.
 
 ## Images
 
 The READMEs only show real images of the project, at their original path: no copies, no retouching, no generated images. Each caption states what the image is: a capture of the application, a WebGL render, a Blender Cycles render or a sheet. The images are reused as they are, so the documented defects stay visible: the blank sign of block 796–799 (T4-OBS-3) in T4-007, for example.
 
 The one image that is not at its original path is `demo-video.jpg`, because a README cannot show a video stored in a release: it is a frame of the demonstration video, scaled and not retouched. The title it shows is part of the video ([docs/technical/video/](../../technical/video/README.md)).
+
+The one image that is not a real image of the project is the branding illustration at the top of the READMEs, which the caption identifies as a conceptual, AI-generated illustration and not a capture ([docs/assets/branding/](../branding/README.md)).
 
 ## References studied (E.1)
 
