@@ -1,6 +1,6 @@
 // C · Heavy T4 models kept OUT of Git (size budget, Work review of 6f84474): textured scene GLBs and the Blender model.
 // They are staged in tools/docs/.cache/release (gitignored), recorded in the manifest with their SHA-256 and published as
-// assets of a versioned release of the PRIVATE repository. No Git LFS.
+// assets of a versioned release of the repository (private when they were published; own work, see LICENSE). No Git LFS.
 // Usage: node --no-warnings tools/docs/t4/release.ts             → records the staged files (manifest + release.json)
 //        node --no-warnings tools/docs/t4/release.ts --publish   → also creates the private release and uploads them
 //        node --no-warnings tools/docs/t4/release.ts --download  → downloads the assets into the staging folder
@@ -36,12 +36,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   };
   const rows = files.map((p) => { const f = p.split('/').at(-1)!; return { asset: f, bytes: statSync(abs(p)).size, sha256: sha256File(p), producedBy: meta[f]!.command }; });
   for (const p of files) { const f = p.split('/').at(-1)!, m = meta[f]!; record(p, { format: f.split('.').at(-1)!, reproducibility: visual, command: m.command, variant: m.variant, units: 'm', sources: m.sources, limitations: m.limitations, release: { tag: T4_RELEASE.tag, asset: f } }); }
-  writeFileSync(abs(INDEX), JSON.stringify({ schema: 'airport-hri-lab/docs-release@1', tag: T4_RELEASE.tag, title: T4_RELEASE.title, visibility: 'release of the private repository (no Git LFS); do not distribute', sourceCommit: sourceCommit(), download: `gh release download ${T4_RELEASE.tag} --dir ${T4_RELEASE.dir}  (or: node --no-warnings tools/docs/t4/release.ts --download)`, assets: rows }, null, 2) + '\n');
+  writeFileSync(abs(INDEX), JSON.stringify({ schema: 'airport-hri-lab/docs-release@1', tag: T4_RELEASE.tag, title: T4_RELEASE.title, visibility: 'release assets (no Git LFS); own work: geometry exported from the simulator, canvas textures, .blend built by tools/docs/blender; published while the repository was private; all rights reserved (LICENSE)', sourceCommit: sourceCommit(), download: `gh release download ${T4_RELEASE.tag} --dir ${T4_RELEASE.dir}  (or: node --no-warnings tools/docs/t4/release.ts --download)`, assets: rows }, null, 2) + '\n');
   record(INDEX, { format: 'json', reproducibility: 'documentary', command: 'node --no-warnings tools/docs/t4/release.ts', sources: files.map((p) => ({ path: p, sha256: sha256File(p) })) });
   for (const r of rows) console.log(`${r.asset} · ${(r.bytes / 1048576).toFixed(2)} MB · ${r.sha256}`);
   if (process.argv.includes('--publish')) {
     const branch = git('rev-parse', '--abbrev-ref', 'HEAD');
-    const notes = `Heavy models of the engineering documentation (phase C), kept out of Git because of the size budget. Private repository: do not distribute.\n\nSimulator geometry at tag final-2026-12-11 (${sourceCommit().slice(0, 7)}); documentation branch ${branch} (${git('rev-parse', '--short', 'HEAD')}).\n\n| File | Bytes | SHA-256 |\n|---|---|---|\n${rows.map((r) => `| ${r.asset} | ${r.bytes} | \`${r.sha256}\` |`).join('\n')}\n\nIndex and hashes in docs/technical/models/t4/release.json and docs/technical/validation/manifest.json.`;
+    const notes = `Heavy models of the engineering documentation (phase C), kept out of Git because of the size budget. Own work (geometry exported from the simulator, canvas textures, .blend built by the documentation tools); all rights reserved, see LICENSE.\n\nSimulator geometry at tag final-2026-12-11 (${sourceCommit().slice(0, 7)}); documentation branch ${branch} (${git('rev-parse', '--short', 'HEAD')}).\n\n| File | Bytes | SHA-256 |\n|---|---|---|\n${rows.map((r) => `| ${r.asset} | ${r.bytes} | \`${r.sha256}\` |`).join('\n')}\n\nIndex and hashes in docs/technical/models/t4/release.json and docs/technical/validation/manifest.json.`;
     const notesPath = abs('tools/docs/.cache/release-notes.md'); writeFileSync(notesPath, notes);
     let exists = true; try { gh('release', 'view', T4_RELEASE.tag); } catch { exists = false; }
     if (exists) gh('release', 'upload', T4_RELEASE.tag, ...files.map(abs), '--clobber');

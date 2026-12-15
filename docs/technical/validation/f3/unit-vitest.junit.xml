@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <testsuites name="vitest tests" tests="252" failures="0" errors="0" time="80.428635916">
-    <testsuite name="tests/unit/arrivalNotice.test.ts" timestamp="2026-12-13T14:35:23.461Z" hostname="Fabricios-MacBook-Air-160.local" tests="7" failures="0" errors="0" skipped="0" time="2.442183625">
+    <testsuite name="tests/unit/arrivalNotice.test.ts" timestamp="2026-12-13T14:35:23.461Z" hostname="redacted-host" tests="7" failures="0" errors="0" skipped="0" time="2.442183625">
         <testcase classname="tests/unit/arrivalNotice.test.ts" name="arrival notice for an open attempt &gt; robot arrived, passenger still at START-1 → names the requested counter and the passenger distance to its zone" time="0.391950167">
         </testcase>
         <testcase classname="tests/unit/arrivalNotice.test.ts" name="arrival notice for an open attempt &gt; passenger inside the task zone with the right request → dwell progress counted from the request" time="0.350464708">
@@ -16,7 +16,7 @@
         <testcase classname="tests/unit/arrivalNotice.test.ts" name="arrival notice for an open attempt &gt; no notice before anything happens or once the attempt is closed" time="0.255612959">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/block8.review.test.ts" timestamp="2026-12-13T14:35:23.462Z" hostname="Fabricios-MacBook-Air-160.local" tests="8" failures="0" errors="0" skipped="0" time="4.551820875">
+    <testsuite name="tests/unit/block8.review.test.ts" timestamp="2026-12-13T14:35:23.462Z" hostname="redacted-host" tests="8" failures="0" errors="0" skipped="0" time="4.551820875">
         <testcase classname="tests/unit/block8.review.test.ts" name="single-key shortcuts setting (WCAG 2.1.4) &gt; is on by default and recorded at the start of the session" time="0.432767625">
         </testcase>
         <testcase classname="tests/unit/block8.review.test.ts" name="single-key shortcuts setting (WCAG 2.1.4) &gt; can start off (?shortcuts=off) and every change is an event; a non-change is not logged" time="0.339171583">
@@ -34,7 +34,7 @@
         <testcase classname="tests/unit/block8.review.test.ts" name="screen-reader announcement of the panel (4.1.3) &gt; task, selection, confirmation and success are announced with their own texts" time="1.064709167">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/boardLayout.test.ts" timestamp="2026-12-13T14:35:23.463Z" hostname="Fabricios-MacBook-Air-160.local" tests="4" failures="0" errors="0" skipped="0" time="0.005982625">
+    <testsuite name="tests/unit/boardLayout.test.ts" timestamp="2026-12-13T14:35:23.463Z" hostname="redacted-host" tests="4" failures="0" errors="0" skipped="0" time="0.005982625">
         <testcase classname="tests/unit/boardLayout.test.ts" name="departures board layout &gt; demo rows: priority columns at base size, nothing cut, columns ordered with a visible gap, no violation" time="0.002146125">
         </testcase>
         <testcase classname="tests/unit/boardLayout.test.ts" name="departures board layout &gt; long names: time, flight and range keep their base size; destination and airline shrink to the floor and are cut inside their columns" time="0.001155">
@@ -44,7 +44,7 @@
         <testcase classname="tests/unit/boardLayout.test.ts" name="departures board layout &gt; fitText keeps the longest prefix that fits with an ellipsis" time="0.00062225">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/checkin.test.ts" timestamp="2026-12-13T14:35:23.463Z" hostname="Fabricios-MacBook-Air-160.local" tests="15" failures="0" errors="0" skipped="0" time="5.750386542">
+    <testsuite name="tests/unit/checkin.test.ts" timestamp="2026-12-13T14:35:23.463Z" hostname="redacted-host" tests="15" failures="0" errors="0" skipped="0" time="5.750386542">
         <testcase classname="tests/unit/checkin.test.ts" name="check-in configuration → desks, blocks, flights &gt; derives one numbered desk per slot of every island face, with unique numbers inside the island faces" time="0.011330917">
         </testcase>
         <testcase classname="tests/unit/checkin.test.ts" name="check-in configuration → desks, blocks, flights &gt; blocks keep CK-A / CK-B as ids, own their desks and reuse the floorplan queue zones" time="0.001497917">
@@ -76,7 +76,7 @@
         <testcase classname="tests/unit/checkin.test.ts" name="queue barriers and kiosks are navigation obstacles (review of d63cb71) &gt; the queue entrances, the robot stops and the approved robot routes stay clear of the furniture" time="0.898327417">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/dataDictionary.test.ts" timestamp="2026-12-13T14:35:23.464Z" hostname="Fabricios-MacBook-Air-160.local" tests="6" failures="0" errors="0" skipped="0" time="1.301194584">
+    <testsuite name="tests/unit/dataDictionary.test.ts" timestamp="2026-12-13T14:35:23.464Z" hostname="redacted-host" tests="6" failures="0" errors="0" skipped="0" time="1.301194584">
         <testcase classname="tests/unit/dataDictionary.test.ts" name="data dictionary coverage (block 6) &gt; the rich session emits every event type that appears in the simulator source" time="0.008162375">
         </testcase>
         <testcase classname="tests/unit/dataDictionary.test.ts" name="data dictionary coverage (block 6) &gt; every JSON field of the exported session is documented" time="0.001369875">
@@ -90,7 +90,7 @@
         <testcase classname="tests/unit/dataDictionary.test.ts" name="data dictionary coverage (block 6) &gt; the check-in scenario adds no undocumented field" time="0.486769125">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/exportIdentity.test.ts" timestamp="2026-12-13T14:35:23.465Z" hostname="Fabricios-MacBook-Air-160.local" tests="12" failures="0" errors="0" skipped="0" time="2.45518975">
+    <testsuite name="tests/unit/exportIdentity.test.ts" timestamp="2026-12-13T14:35:23.465Z" hostname="redacted-host" tests="12" failures="0" errors="0" skipped="0" time="2.45518975">
         <testcase classname="tests/unit/exportIdentity.test.ts" name="reproducible hashes &gt; sha256Hex equals node:crypto for ASCII, accented text, empty and multi-block inputs" time="0.003848291">
         </testcase>
         <testcase classname="tests/unit/exportIdentity.test.ts" name="reproducible hashes &gt; canonical JSON does not depend on key order and drops undefined" time="0.000293417">
@@ -116,7 +116,7 @@
         <testcase classname="tests/unit/exportIdentity.test.ts" name="CSV tables &gt; A/B in 0.2: no check-in is written as empty, distinguishable from unknown" time="0.000057333">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/floorplan.compile.test.ts" timestamp="2026-12-13T14:35:23.466Z" hostname="Fabricios-MacBook-Air-160.local" tests="6" failures="0" errors="0" skipped="0" time="0.036765916">
+    <testsuite name="tests/unit/floorplan.compile.test.ts" timestamp="2026-12-13T14:35:23.466Z" hostname="redacted-host" tests="6" failures="0" errors="0" skipped="0" time="0.036765916">
         <testcase classname="tests/unit/floorplan.compile.test.ts" name="floorplan compiler (M-1, M-2) &gt; compiles the P2 sector into a schema-valid plan" time="0.026083542">
         </testcase>
         <testcase classname="tests/unit/floorplan.compile.test.ts" name="floorplan compiler (M-1, M-2) &gt; is deterministic: same SVG -&gt; same JSON and hash" time="0.003065916">
@@ -130,7 +130,7 @@
         <testcase classname="tests/unit/floorplan.compile.test.ts" name="floorplan compiler (M-1, M-2) &gt; rejects a counter whose island does not exist" time="0.000587584">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/following.review.test.ts" timestamp="2026-12-13T14:35:23.466Z" hostname="Fabricios-MacBook-Air-160.local" tests="9" failures="0" errors="0" skipped="0" time="15.668382708">
+    <testsuite name="tests/unit/following.review.test.ts" timestamp="2026-12-13T14:35:23.466Z" hostname="redacted-host" tests="9" failures="0" errors="0" skipped="0" time="15.668382708">
         <testcase classname="tests/unit/following.review.test.ts" name="(1) collisions while the robot turns: the real displacement is checked &gt; Work&apos;s case: passenger still 0.55 m north of the robot before guiding to CK-A — never below 0.525 m, passenger never moved" time="0.466878709">
         </testcase>
         <testcase classname="tests/unit/following.review.test.ts" name="(1) collisions while the robot turns: the real displacement is checked &gt; a passenger placed beside the start of every approved route (8 directions, 0.55–0.9 m) is never overlapped" time="13.913587375">
@@ -150,7 +150,7 @@
         <testcase classname="tests/unit/following.review.test.ts" name="integrated: check-in scenario with adaptive following AND collisions on &gt; flight ZM 2041: wait, revoked recovery, resume, a block on the way, arrival at the queue and success; conditions in the export" time="0.189558459">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/following.test.ts" timestamp="2026-12-13T14:35:23.467Z" hostname="Fabricios-MacBook-Air-160.local" tests="17" failures="0" errors="0" skipped="0" time="8.735655333">
+    <testsuite name="tests/unit/following.test.ts" timestamp="2026-12-13T14:35:23.467Z" hostname="redacted-host" tests="17" failures="0" errors="0" skipped="0" time="8.735655333">
         <testcase classname="tests/unit/following.test.ts" name="adaptive following: losing the passenger (more than 6 m for 2 s continuous) &gt; the robot stops and waits exactly when the separation has lasted 2 s; not before" time="0.614681625">
         </testcase>
         <testcase classname="tests/unit/following.test.ts" name="adaptive following: losing the passenger (more than 6 m for 2 s continuous) &gt; the separation timer is continuous: 1.9 s away, back within 6 m, then it needs a full 2 s again" time="0.387777791">
@@ -186,7 +186,7 @@
         <testcase classname="tests/unit/following.test.ts" name="collisions (declared footprints) &gt; collisions off (default): the passenger may overlap the robot, as before" time="0.389974083">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/mission.test.ts" timestamp="2026-12-13T14:35:23.468Z" hostname="Fabricios-MacBook-Air-160.local" tests="20" failures="0" errors="0" skipped="0" time="8.203081958">
+    <testsuite name="tests/unit/mission.test.ts" timestamp="2026-12-13T14:35:23.468Z" hostname="redacted-host" tests="20" failures="0" errors="0" skipped="0" time="8.203081958">
         <testcase classname="tests/unit/mission.test.ts" name="decisive test (M-12): the robot arriving alone keeps the attempt open &gt; robot reaches CK-A while the passenger stays at START-1 → no success, attempt still open" time="0.594715583">
         </testcase>
         <testcase classname="tests/unit/mission.test.ts" name="decisive test (M-12): the robot arriving alone keeps the attempt open &gt; the robot stops at the robot stop, outside the passenger wait zone" time="0.448186083">
@@ -228,7 +228,7 @@
         <testcase classname="tests/unit/mission.test.ts" name="exported session identifies the build &gt; carries the app version of this build and the unchanged session schema" time="0.346754541">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/nav.fixtures.test.ts" timestamp="2026-12-13T14:35:23.471Z" hostname="Fabricios-MacBook-Air-160.local" tests="5" failures="0" errors="0" skipped="0" time="0.060770833">
+    <testsuite name="tests/unit/nav.fixtures.test.ts" timestamp="2026-12-13T14:35:23.471Z" hostname="redacted-host" tests="5" failures="0" errors="0" skipped="0" time="0.060770833">
         <testcase classname="tests/unit/nav.fixtures.test.ts" name="robot width in straight passages (M-16) &gt; a gap narrower than the robot + clearance (0.85 m) has no route" time="0.0305785">
         </testcase>
         <testcase classname="tests/unit/nav.fixtures.test.ts" name="robot width in straight passages (M-16) &gt; a gap of 1.5 m has a route through the gap" time="0.004890333">
@@ -240,7 +240,7 @@
         <testcase classname="tests/unit/nav.fixtures.test.ts" name="unreachable point inside the perimeter (M-17) &gt; a point enclosed by nav-blocked ring returns null even though it is inside the footprint" time="0.013712208">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/nav.grid.test.ts" timestamp="2026-12-13T14:35:23.471Z" hostname="Fabricios-MacBook-Air-160.local" tests="11" failures="0" errors="0" skipped="0" time="0.612712833">
+    <testsuite name="tests/unit/nav.grid.test.ts" timestamp="2026-12-13T14:35:23.471Z" hostname="redacted-host" tests="11" failures="0" errors="0" skipped="0" time="0.612712833">
         <testcase classname="tests/unit/nav.grid.test.ts" name="sector coverage: inventory &lt;-&gt; navigation grid (M-18, F1-15) &gt; every physical obstacle of the inventory blocks the grid at its centroid" time="0.002655916">
         </testcase>
         <testcase classname="tests/unit/nav.grid.test.ts" name="sector coverage: inventory &lt;-&gt; navigation grid (M-18, F1-15) &gt; all four islands block the grid, including those that are not destinations" time="0.000186792">
@@ -264,7 +264,7 @@
         <testcase classname="tests/unit/nav.grid.test.ts" name="destinations by configuration (M-14 partial, F1-3) &gt; rejects a destination that is not a physical counter" time="0.000475167">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/nav.los.test.ts" timestamp="2026-12-13T14:35:23.472Z" hostname="Fabricios-MacBook-Air-160.local" tests="9" failures="0" errors="0" skipped="0" time="0.01144525">
+    <testsuite name="tests/unit/nav.los.test.ts" timestamp="2026-12-13T14:35:23.472Z" hostname="redacted-host" tests="9" failures="0" errors="0" skipped="0" time="0.01144525">
         <testcase classname="tests/unit/nav.los.test.ts" name="Work&apos;s 2×2 case: origin (0,0), goal (1,1), cell (0,1) blocked &gt; line of sight is rejected in both directions (corner cutting)" time="0.000960709">
         </testcase>
         <testcase classname="tests/unit/nav.los.test.ts" name="Work&apos;s 2×2 case: origin (0,0), goal (1,1), cell (0,1) blocked &gt; A* goes through (1,0) and smoothing keeps that intermediate step" time="0.000922959">
@@ -284,7 +284,7 @@
         <testcase classname="tests/unit/nav.los.test.ts" name="line of sight is symmetric and agrees with the corner rule &gt; a segment along a row that contains a blocked cell is rejected both ways" time="0.00116375">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/poseAttempt.test.ts" timestamp="2026-12-13T14:35:23.472Z" hostname="Fabricios-MacBook-Air-160.local" tests="7" failures="0" errors="0" skipped="0" time="2.755449042">
+    <testsuite name="tests/unit/poseAttempt.test.ts" timestamp="2026-12-13T14:35:23.472Z" hostname="redacted-host" tests="7" failures="0" errors="0" skipped="0" time="2.755449042">
         <testcase classname="tests/unit/poseAttempt.test.ts" name="poses keep the attempt they were captured in &gt; Work&apos;s case: reset exactly at a sampling instant, accept again without a step — the 2000 ms pose stays in attempt 1" time="0.391664458">
         </testcase>
         <testcase classname="tests/unit/poseAttempt.test.ts" name="poses keep the attempt they were captured in &gt; reset between two samples: earlier poses stay in attempt 1, the next one is attempt 2" time="0.409714458">
@@ -300,7 +300,7 @@
         <testcase classname="tests/unit/poseAttempt.test.ts" name="older files without the attempt of each pose (session@0.1): reconstruction &gt; a recorded attempt is used as is, never reconstructed" time="0.401272166">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/replay.test.ts" timestamp="2026-12-13T14:35:23.473Z" hostname="Fabricios-MacBook-Air-160.local" tests="11" failures="0" errors="0" skipped="0" time="4.71139925">
+    <testsuite name="tests/unit/replay.test.ts" timestamp="2026-12-13T14:35:23.473Z" hostname="redacted-host" tests="11" failures="0" errors="0" skipped="0" time="4.71139925">
         <testcase classname="tests/unit/replay.test.ts" name="session replay (block 10) &gt; A/B with stop, resume, a wrong destination, a reset and a success: every state and message at every pose instant; positions within 0.15 m between samples" time="0.638150417">
         </testcase>
         <testcase classname="tests/unit/replay.test.ts" name="session replay (block 10) &gt; adaptive following: wait, recovery and its withdrawal are rebuilt with the same panel texts" time="0.419916584">
@@ -324,13 +324,13 @@
         <testcase classname="tests/unit/replay.test.ts" name="review of e468fe5 (Work, 2026-12-11): configuration verified by hash, not by id &gt; a file without hashes (before block 6) loads, declares what could not be verified and does not call its texts exact" time="0.326499708">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/researcherTiming.test.ts" timestamp="2026-12-13T14:35:23.474Z" hostname="Fabricios-MacBook-Air-160.local" tests="2" failures="0" errors="0" skipped="0" time="0.005010875">
+    <testsuite name="tests/unit/researcherTiming.test.ts" timestamp="2026-12-13T14:35:23.474Z" hostname="redacted-host" tests="2" failures="0" errors="0" skipped="0" time="0.005010875">
         <testcase classname="tests/unit/researcherTiming.test.ts" name="researcher timing record &gt; records when a zone snapshot and the zone event arrive, and when the notice is shown" time="0.001908292">
         </testcase>
         <testcase classname="tests/unit/researcherTiming.test.ts" name="researcher timing record &gt; keeps the buffers bounded" time="0.002132208">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/robotConcepts.test.ts" timestamp="2026-12-13T14:35:23.474Z" hostname="Fabricios-MacBook-Air-160.local" tests="12" failures="0" errors="0" skipped="0" time="0.08952975">
+    <testsuite name="tests/unit/robotConcepts.test.ts" timestamp="2026-12-13T14:35:23.474Z" hostname="redacted-host" tests="12" failures="0" errors="0" skipped="0" time="0.08952975">
         <testcase classname="tests/unit/robotConcepts.test.ts" name="concept A &gt; every vertex of the body lies inside the circular navigation footprint and the robot stands on the floor" time="0.012298083">
         </testcase>
         <testcase classname="tests/unit/robotConcepts.test.ts" name="concept A &gt; has the parts for the three moments: ask for help (front), identify during the route (back/top), arrival" time="0.005056375">
@@ -356,7 +356,7 @@
         <testcase classname="tests/unit/robotConcepts.test.ts" name="C09 printed label (block 9, review of PR #19) &gt; robot B reads «Pide ayuda hablando» under the grip while the request is oral, «Pedir ayuda» otherwise" time="0.006380208">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/robotLook.test.ts" timestamp="2026-12-13T14:35:23.475Z" hostname="Fabricios-MacBook-Air-160.local" tests="11" failures="0" errors="0" skipped="0" time="2.95601175">
+    <testsuite name="tests/unit/robotLook.test.ts" timestamp="2026-12-13T14:35:23.475Z" hostname="redacted-host" tests="11" failures="0" errors="0" skipped="0" time="2.95601175">
         <testcase classname="tests/unit/robotLook.test.ts" name="mission → robot B look &gt; idle → help → guiding → paused → guiding, with the destination letter and the configured choices" time="0.360743417">
         </testcase>
         <testcase classname="tests/unit/robotLook.test.ts" name="mission → robot B look &gt; robot arrives alone → &quot;waiting&quot; (Te espero aquí), never the passenger success look" time="0.365549833">
@@ -380,7 +380,7 @@
         <testcase classname="tests/unit/robotLook.test.ts" name="rectifying the destination: panel and front screen coherent, route replaced only on «Guíame» (D-025) &gt; task A: asks for B, pauses the robot on the way, then changes to A" time="0.359244167">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/session.test.ts" timestamp="2026-12-13T14:35:23.475Z" hostname="Fabricios-MacBook-Air-160.local" tests="9" failures="0" errors="0" skipped="0" time="1.590539292">
+    <testsuite name="tests/unit/session.test.ts" timestamp="2026-12-13T14:35:23.475Z" hostname="redacted-host" tests="9" failures="0" errors="0" skipped="0" time="1.590539292">
         <testcase classname="tests/unit/session.test.ts" name="researcher binds to a single passenger session &gt; binds the first session and ignores a second one while the first is alive" time="0.00127375">
         </testcase>
         <testcase classname="tests/unit/session.test.ts" name="researcher binds to a single passenger session &gt; rebinds immediately after a bye (reload or close of the bound tab)" time="0.000271542">
@@ -400,7 +400,7 @@
         <testcase classname="tests/unit/session.test.ts" name="commands apply only to their session and to the visible attempt &gt; help on a closed attempt is rejected" time="0.411347209">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/stateCatalogue.test.ts" timestamp="2026-12-13T14:35:23.476Z" hostname="Fabricios-MacBook-Air-160.local" tests="36" failures="0" errors="0" skipped="0" time="5.493413958">
+    <testsuite name="tests/unit/stateCatalogue.test.ts" timestamp="2026-12-13T14:35:23.476Z" hostname="redacted-host" tests="36" failures="0" errors="0" skipped="0" time="5.493413958">
         <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ids are unique, consecutive and do not use the S-xx prefix of the source register" time="0.002197125">
         </testcase>
         <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; ST-01 reaches the state it declares with the real mission" time="0.002032792">
@@ -474,7 +474,7 @@
         <testcase classname="tests/unit/stateCatalogue.test.ts" name="state catalogue (block 8) &gt; docs/STATE_CATALOGUE.md is the generated file" time="5.482184334">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/staticBatch.test.ts" timestamp="2026-12-13T14:35:23.478Z" hostname="Fabricios-MacBook-Air-160.local" tests="5" failures="0" errors="0" skipped="0" time="0.0162765">
+    <testsuite name="tests/unit/staticBatch.test.ts" timestamp="2026-12-13T14:35:23.478Z" hostname="redacted-host" tests="5" failures="0" errors="0" skipped="0" time="0.0162765">
         <testcase classname="tests/unit/staticBatch.test.ts" name="static batching (M-7) &gt; replaces the static meshes by one batch per material setting and one sign atlas" time="0.010001292">
         </testcase>
         <testcase classname="tests/unit/staticBatch.test.ts" name="static batching (M-7) &gt; keeps geometry, positions and colours" time="0.002747417">
@@ -486,7 +486,7 @@
         <testcase classname="tests/unit/staticBatch.test.ts" name="static batching (M-7) &gt; dispose restores the original meshes" time="0.000584625">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/wizard.test.ts" timestamp="2026-12-13T14:35:23.479Z" hostname="Fabricios-MacBook-Air-160.local" tests="30" failures="0" errors="0" skipped="0" time="12.975432667">
+    <testsuite name="tests/unit/wizard.test.ts" timestamp="2026-12-13T14:35:23.479Z" hostname="redacted-host" tests="30" failures="0" errors="0" skipped="0" time="12.975432667">
         <testcase classname="tests/unit/wizard.test.ts" name="C09 script (Work, 2026-12-10) &gt; the script file is valid and holds the approved texts" time="0.001359625">
         </testcase>
         <testcase classname="tests/unit/wizard.test.ts" name="C09 script (Work, 2026-12-10) &gt; clear request for A → A is routed without clarification: the existing confirmation; «Guíame» stays the participant&apos;s" time="0.459755625">

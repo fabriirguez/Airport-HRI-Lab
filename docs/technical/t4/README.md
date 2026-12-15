@@ -43,7 +43,7 @@ Floor plan / scene / Blender validation: [../validation/t4/comparison.json](../v
 | `terminal_ab_textured.glb`, `terminal_facturacion_textured.glb` | The same scenes with canvas textures (floor, bamboo, signs, number strips, flight board) | private release `docs-t4-models-c1` | visual |
 | `terminal_t4.blend` | Blender model with both scenarios and a studio collection | private release `docs-t4-models-c1` | visual |
 
-The heavy files are not in Git because of the size budget; their version, bytes and SHA-256 are in [../models/t4/release.json](../models/t4/release.json) and in the manifest. They are downloaded with `node --no-warnings tools/docs/t4/release.ts --download` (requires access to the private repository).
+The heavy files are not in Git because of the size budget; their version, bytes and SHA-256 are in [../models/t4/release.json](../models/t4/release.json) and in the manifest. They are downloaded with `node --no-warnings tools/docs/t4/release.ts --download` (requires access to the repository while it is private).
 
 The scene's hemisphere and ambient lights do not exist in glTF and are not exported. Renders: [../renders/webgl/](../renders/webgl/) (`t4_*`), [../renders/cycles/](../renders/cycles/) (`t4_*`) and application screenshots in [../renders/app/](../renders/app/) (`app_passenger_*`).
 

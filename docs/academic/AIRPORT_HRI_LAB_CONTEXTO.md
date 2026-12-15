@@ -153,7 +153,7 @@ In addition to the simulator, the project document needs these materials:
 
 ## 11. Sources and verification status
 
-The project's source register is at https://claude.ai/artifact/VMAvvD7AD385AqLa9dLFGX. Each reference has a status: Read, Located, Index, Pending or Web without pages. Only pages with status Read may be cited in the final project.
+The project's source register is the Excel `docs/academic/Registro_de_fuentes_Airport_HRI_Lab.xlsx` of this repository (Markdown export: `Registro_de_fuentes_export.md`). Each reference has a status: Read, Located, Index, Pending or Web without pages. Only pages with status Read may be cited in the final project.
 
 Two references directly condition the simulator and remain unread:
 

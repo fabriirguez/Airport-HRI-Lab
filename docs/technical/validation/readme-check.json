@@ -430,9 +430,9 @@
       "claim": "README.md: relative links, anchors and HTML references resolve",
       "ok": true,
       "detail": {
-        "markdownLinks": 73,
+        "markdownLinks": 74,
         "problems": [],
-        "html": 30,
+        "html": 31,
         "badHtml": []
       }
     },
@@ -453,9 +453,9 @@
       "claim": "README.es.md: relative links, anchors and HTML references resolve",
       "ok": true,
       "detail": {
-        "markdownLinks": 74,
+        "markdownLinks": 75,
         "problems": [],
-        "html": 30,
+        "html": 31,
         "badHtml": []
       }
     },

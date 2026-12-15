@@ -47,6 +47,7 @@ export const EXCEPTIONS: Record<string, { inlineCode?: string[]; links?: string[
   'docs/technical/t4/README.md': { appendedFrom: '## Revision history (F.2)', reason: 'F.2: revision history of the T4 sheets, appended after the translation' },
   'docs/technical/TOOLS.md': { addedSpan: ['**Checking the manifest in a fresh clone', '## 5. Storage'], reason: 'F.2 (F-REP01): how to check the manifest without the ignored caches, added after the translation' },
   'docs/phases/DOCS_PHASE_D_REPORT.md': { addedSpan: ['### 8.5 Closure of phase D', '## Commits'], reason: 'E2 (C-7): §8.5 and the «Recorded limitation» paragraph were written in phase E, after b98294b; the archived original is the text of b98294b and their Spanish text is in DOCS_PHASE_D_REPORT.addendum-E.md' },
+  'docs/academic/AIRPORT_HRI_LAB_CONTEXTO.md': { links: ['−https://claude.ai/artifact/VMAvvD7AD385AqLa9dLFGX'], inlineCode: ['+docs/academic/Registro_de_fuentes_Airport_HRI_Lab.xlsx', '+Registro_de_fuentes_export.md'], reason: 'publication (2026-12-15): the link to an external claude.ai artifact is replaced by the Excel of the repository, which holds the same register; the Spanish original keeps the link as history' },
   'docs/technical/results/README.md': { rewritten: true, reason: 'the phase A placeholder «pending: phase E», completed in phase E as the citable summary of results' },
   'docs/assets/readme/README.md': { rewritten: true, reason: 'rewritten in phase E as the description of the README assets' },
 };

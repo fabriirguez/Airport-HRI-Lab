@@ -8,7 +8,7 @@ A short guide to demonstrate the simulator at the defense: commands, links, cont
 - **Version:** a clone at the tag, with the dependencies of the lockfile:
 
 ```bash
-git clone <private repository> Airport-HRI-Lab && cd Airport-HRI-Lab
+git clone https://github.com/fabriirguez/Airport-HRI-Lab.git && cd Airport-HRI-Lab
 git checkout final-2026-12-11        # 7976663
 npm ci                               # exact dependencies of package-lock.json
 npm run build && npm run preview     # production build, served at http://localhost:4173, no network needed
