@@ -1,8 +1,8 @@
 {
   "note": "GitHub rendering of both READMEs (authenticated API, the HTML github.com shows) checked against the tree of the same commit on GitHub. No browser session: the visual check in light and dark themes and on a phone is left to a person.",
   "repository": "fabriirguez/Airport-HRI-Lab",
-  "ref": "docs/branding-v2",
-  "sha": "6e2668edb68c53ad8635b7a82f54b1711a16c0ba",
+  "ref": "docs/publicacion",
+  "sha": "fc74e94ccedb1033385d3573fa6c40f2eb820055",
   "settings": {
     "visibility": "private",
     "defaultBranch": "main",
@@ -20,7 +20,7 @@
   "pages": [
     {
       "doc": "README.md",
-      "htmlBytes": 51135,
+      "htmlBytes": 51602,
       "headings": 11,
       "images": 23,
       "imagesMissing": [],
@@ -52,13 +52,13 @@
       ],
       "pictureSources": [],
       "darkLightPairs": 0,
-      "links": 114,
+      "links": 115,
       "brokenLinks": [],
       "mermaid": 2
     },
     {
       "doc": "README.es.md",
-      "htmlBytes": 53056,
+      "htmlBytes": 53563,
       "headings": 11,
       "images": 23,
       "imagesMissing": [],
@@ -90,7 +90,7 @@
       ],
       "pictureSources": [],
       "darkLightPairs": 0,
-      "links": 115,
+      "links": 116,
       "brokenLinks": [],
       "mermaid": 2
     }
