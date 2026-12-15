@@ -2,7 +2,7 @@
   "note": "GitHub rendering of both READMEs (authenticated API, the HTML github.com shows) checked against the tree of the same commit on GitHub. No browser session: the visual check in light and dark themes and on a phone is left to a person.",
   "repository": "fabriirguez/Airport-HRI-Lab",
   "ref": "docs/branding-v2",
-  "sha": "a87cdbb8e5875616d962a1175f252fbb2ca31cde",
+  "sha": "27fd3c157f02e1592d663cd909241dff243caf94",
   "settings": {
     "visibility": "private",
     "defaultBranch": "main",
@@ -20,7 +20,7 @@
   "pages": [
     {
       "doc": "README.md",
-      "htmlBytes": 51357,
+      "htmlBytes": 51212,
       "headings": 11,
       "images": 23,
       "imagesMissing": [],
@@ -35,7 +35,7 @@
         "docs/assets/readme/badges/participants.svg",
         "docs/assets/readme/badges/license.svg"
       ],
-      "imageBytes": 3147123,
+      "imageBytes": 3156890,
       "largestImages": [
         {
           "path": "docs/technical/t4/sheets/T4-007.png",
@@ -65,7 +65,7 @@
     },
     {
       "doc": "README.es.md",
-      "htmlBytes": 53285,
+      "htmlBytes": 53133,
       "headings": 11,
       "images": 23,
       "imagesMissing": [],
@@ -80,7 +80,7 @@
         "docs/assets/readme/badges/es/participants.svg",
         "docs/assets/readme/badges/es/license.svg"
       ],
-      "imageBytes": 3147287,
+      "imageBytes": 3157054,
       "largestImages": [
         {
           "path": "docs/technical/t4/sheets/T4-007.png",
