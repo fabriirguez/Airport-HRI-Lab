@@ -1,8 +1,8 @@
 {
   "note": "GitHub rendering of both READMEs (authenticated API, the HTML github.com shows) checked against the tree of the same commit on GitHub. No browser session: the visual check in light and dark themes and on a phone is left to a person.",
   "repository": "fabriirguez/Airport-HRI-Lab",
-  "ref": "docs/demo-video",
-  "sha": "2a8aaa74b0f66ad2cebb9a88a8c08eb0a22f787c",
+  "ref": "docs/branding-v2",
+  "sha": "a87cdbb8e5875616d962a1175f252fbb2ca31cde",
   "settings": {
     "visibility": "private",
     "defaultBranch": "main",
@@ -20,7 +20,7 @@
   "pages": [
     {
       "doc": "README.md",
-      "htmlBytes": 50975,
+      "htmlBytes": 51357,
       "headings": 11,
       "images": 23,
       "imagesMissing": [],
@@ -35,7 +35,7 @@
         "docs/assets/readme/badges/participants.svg",
         "docs/assets/readme/badges/license.svg"
       ],
-      "imageBytes": 2947178,
+      "imageBytes": 3147123,
       "largestImages": [
         {
           "path": "docs/technical/t4/sheets/T4-007.png",
@@ -52,20 +52,20 @@
       ],
       "pictureSources": [
         {
-          "srcset": "docs/assets/readme/logo-dark.svg",
+          "srcset": "docs/assets/branding/branding-dark.jpg",
           "media": "(prefers-color-scheme: dark)",
-          "path": "docs/assets/readme/logo-dark.svg",
+          "path": "docs/assets/branding/branding-dark.jpg",
           "exists": true
         }
       ],
       "darkLightPairs": 1,
-      "links": 112,
+      "links": 113,
       "brokenLinks": [],
       "mermaid": 2
     },
     {
       "doc": "README.es.md",
-      "htmlBytes": 52910,
+      "htmlBytes": 53285,
       "headings": 11,
       "images": 23,
       "imagesMissing": [],
@@ -80,7 +80,7 @@
         "docs/assets/readme/badges/es/participants.svg",
         "docs/assets/readme/badges/es/license.svg"
       ],
-      "imageBytes": 2947381,
+      "imageBytes": 3147287,
       "largestImages": [
         {
           "path": "docs/technical/t4/sheets/T4-007.png",
@@ -97,14 +97,14 @@
       ],
       "pictureSources": [
         {
-          "srcset": "docs/assets/readme/logo-dark.es.svg",
+          "srcset": "docs/assets/branding/branding-dark.jpg",
           "media": "(prefers-color-scheme: dark)",
-          "path": "docs/assets/readme/logo-dark.es.svg",
+          "path": "docs/assets/branding/branding-dark.jpg",
           "exists": true
         }
       ],
       "darkLightPairs": 1,
-      "links": 113,
+      "links": 114,
       "brokenLinks": [],
       "mermaid": 2
     }
