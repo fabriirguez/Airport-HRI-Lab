@@ -1,8 +1,8 @@
 {
   "note": "GitHub rendering of both READMEs (authenticated API, the HTML github.com shows) checked against the tree of the same commit on GitHub. No browser session: the visual check in light and dark themes and on a phone is left to a person.",
   "repository": "fabriirguez/Airport-HRI-Lab",
-  "ref": "docs/demo-video",
-  "sha": "2a8aaa74b0f66ad2cebb9a88a8c08eb0a22f787c",
+  "ref": "docs/branding-v2",
+  "sha": "6e2668edb68c53ad8635b7a82f54b1711a16c0ba",
   "settings": {
     "visibility": "private",
     "defaultBranch": "main",
@@ -20,7 +20,7 @@
   "pages": [
     {
       "doc": "README.md",
-      "htmlBytes": 50975,
+      "htmlBytes": 51135,
       "headings": 11,
       "images": 23,
       "imagesMissing": [],
@@ -35,37 +35,30 @@
         "docs/assets/readme/badges/participants.svg",
         "docs/assets/readme/badges/license.svg"
       ],
-      "imageBytes": 2947178,
+      "imageBytes": 3458649,
       "largestImages": [
         {
           "path": "docs/technical/t4/sheets/T4-007.png",
           "bytes": 839267
         },
         {
-          "path": "docs/technical/renders/app/app_passenger_facturacion_start.jpg",
-          "bytes": 323658
+          "path": "docs/assets/branding/branding.png",
+          "bytes": 514169
         },
         {
-          "path": "docs/technical/renders/app/app_passenger_ab_start.jpg",
-          "bytes": 266843
+          "path": "docs/technical/renders/app/app_passenger_facturacion_start.jpg",
+          "bytes": 323658
         }
       ],
-      "pictureSources": [
-        {
-          "srcset": "docs/assets/readme/logo-dark.svg",
-          "media": "(prefers-color-scheme: dark)",
-          "path": "docs/assets/readme/logo-dark.svg",
-          "exists": true
-        }
-      ],
-      "darkLightPairs": 1,
-      "links": 112,
+      "pictureSources": [],
+      "darkLightPairs": 0,
+      "links": 114,
       "brokenLinks": [],
       "mermaid": 2
     },
     {
       "doc": "README.es.md",
-      "htmlBytes": 52910,
+      "htmlBytes": 53056,
       "headings": 11,
       "images": 23,
       "imagesMissing": [],
@@ -80,31 +73,24 @@
         "docs/assets/readme/badges/es/participants.svg",
         "docs/assets/readme/badges/es/license.svg"
       ],
-      "imageBytes": 2947381,
+      "imageBytes": 3458813,
       "largestImages": [
         {
           "path": "docs/technical/t4/sheets/T4-007.png",
           "bytes": 839267
         },
         {
-          "path": "docs/technical/renders/app/app_passenger_facturacion_start.jpg",
-          "bytes": 323658
+          "path": "docs/assets/branding/branding.png",
+          "bytes": 514169
         },
         {
-          "path": "docs/technical/renders/app/app_passenger_ab_start.jpg",
-          "bytes": 266843
+          "path": "docs/technical/renders/app/app_passenger_facturacion_start.jpg",
+          "bytes": 323658
         }
       ],
-      "pictureSources": [
-        {
-          "srcset": "docs/assets/readme/logo-dark.es.svg",
-          "media": "(prefers-color-scheme: dark)",
-          "path": "docs/assets/readme/logo-dark.es.svg",
-          "exists": true
-        }
-      ],
-      "darkLightPairs": 1,
-      "links": 113,
+      "pictureSources": [],
+      "darkLightPairs": 0,
+      "links": 115,
       "brokenLinks": [],
       "mermaid": 2
     }
