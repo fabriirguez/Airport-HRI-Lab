@@ -1,0 +1,307 @@
+{
+  "note": "Demonstration video of the Academic Edition v1.0: a technical demonstration on the frozen version, recorded by tools/docs/video/record-demo.ts and edited by compose-demo.ts. The passenger is driven by the script (automated test): no participant takes part and the video shows no participant result. The frames of the simulator are not retouched; only titles and fades are added.",
+  "video": {
+    "file": "Airport-HRI-Lab_Academic-Edition-v1.0_demostracion-tecnica.mp4",
+    "release": "academic-edition-v1.0",
+    "bytes": 26298741,
+    "sha256": "eda1366bbfbeee1f5d3f4bf346e969cca0c68e938284e2c42d7af07b5605a4c1",
+    "duration": 117.633,
+    "codec": "h264",
+    "profile": "High",
+    "level": 41,
+    "width": 1920,
+    "height": 1080,
+    "frameRate": "30/1",
+    "pixelFormat": "yuv420p",
+    "color": {
+      "space": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "range": "tv"
+    },
+    "audio": "none",
+    "bitRate": 1788523
+  },
+  "thumbnail": {
+    "file": "docs/assets/readme/demo-video.jpg",
+    "fromVideoAtSeconds": 29.411,
+    "width": 1280,
+    "height": 720,
+    "sha256": "fb95f5ffed34605ae23e80d5c94f8c356521d660064e898663fe83b6f1534bbd"
+  },
+  "recording": {
+    "recordedAt": "2026-12-15T17:46:37.772Z",
+    "chrome": "159.0.8154.59",
+    "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+    "browserViewport": {
+      "width": 1280,
+      "height": 720,
+      "deviceScaleFactor": 1.5
+    },
+    "framePixels": {
+      "width": 1920,
+      "height": 1080
+    },
+    "build": {
+      "shown": "Compilación 79766630b437 · 2026-12-13 14:37 UTC · árbol limpio · configuración 39c75dc5cfb4…",
+      "commit": "79766630b437dded764d1add1495de146f78c172"
+    },
+    "attempt": {
+      "attempt": 1,
+      "status": "closed",
+      "taskId": "T-A",
+      "targetCounterId": "CK-A",
+      "acceptedAt": 7300,
+      "closedAt": 64150,
+      "acceptedAtReal": 7594,
+      "closedAtReal": 64412,
+      "outcome": "success_independent",
+      "selectedCounterId": "CK-A",
+      "guideRequestedFor": "CK-A",
+      "guideRequestedAt": 21400,
+      "helps": 0,
+      "errors": 0
+    },
+    "robotStates": [
+      {
+        "t": 2700,
+        "state": "idle"
+      },
+      {
+        "t": 16650,
+        "state": "interact"
+      },
+      {
+        "t": 21450,
+        "state": "guide"
+      },
+      {
+        "t": 60000,
+        "state": "arrived"
+      }
+    ],
+    "session": {
+      "file": "docs/technical/video/demo-session.json",
+      "sha256": "c3310ca0ccdd8e727097ac01c4bcce248120673c6765314d9efba9750f0b6216",
+      "schema": "airport-hri-lab/session@0.2",
+      "sessionId": "S-3edc7080",
+      "participantCode": "DEMO-VIDEO",
+      "sessionType": "demo",
+      "build": {
+        "commit": "79766630b437dded764d1add1495de146f78c172",
+        "builtAtUtc": "2026-12-13T14:37:40.598Z",
+        "treeClean": true,
+        "dirtyPaths": 0
+      },
+      "automatedTest": true,
+      "attempts": 1,
+      "events": 16,
+      "poses": 395
+    },
+    "takes": [
+      {
+        "name": "passenger",
+        "capture": "screencast",
+        "frames": 1964,
+        "seconds": 65.47,
+        "capturedFps": 30,
+        "p95FrameGapMs": 34.3,
+        "maxFrameGapMs": 50.6
+      },
+      {
+        "name": "researcher",
+        "capture": "screenshots",
+        "frames": 237,
+        "seconds": 12.28,
+        "capturedFps": 19.3,
+        "p95FrameGapMs": 58,
+        "maxFrameGapMs": 197.5
+      },
+      {
+        "name": "json",
+        "capture": "screencast",
+        "frames": 24,
+        "seconds": 1.28,
+        "capturedFps": 18.7,
+        "p95FrameGapMs": 50.1,
+        "maxFrameGapMs": 517.1
+      },
+      {
+        "name": "replay",
+        "capture": "screencast",
+        "frames": 655,
+        "seconds": 23.32,
+        "capturedFps": 28.1,
+        "p95FrameGapMs": 34.3,
+        "maxFrameGapMs": 316.9
+      }
+    ]
+  },
+  "edit": {
+    "fps": 30,
+    "fadeSeconds": 0.6,
+    "clips": [
+      {
+        "card": "opening",
+        "start": 0,
+        "seconds": 5.5
+      },
+      {
+        "take": "passenger",
+        "start": 4.9,
+        "seconds": 65.3,
+        "fromRecordingSecond": 0.21,
+        "toRecordingSecond": 65.504,
+        "speed": 1,
+        "capture": "screencast"
+      },
+      {
+        "take": "researcher",
+        "start": 69.6,
+        "seconds": 12.033,
+        "fromRecordingSecond": 0.003,
+        "toRecordingSecond": 12.083,
+        "speed": 1,
+        "capture": "screenshots"
+      },
+      {
+        "take": "json",
+        "start": 81.033,
+        "seconds": 8.067,
+        "fromRecordingSecond": 0.006,
+        "toRecordingSecond": 8.089,
+        "speed": 1,
+        "capture": "screencast",
+        "holdFirstFrame": true
+      },
+      {
+        "take": "replay",
+        "start": 88.5,
+        "seconds": 21.733,
+        "fromRecordingSecond": 1.54,
+        "toRecordingSecond": 23.264,
+        "speed": 1,
+        "capture": "screencast"
+      },
+      {
+        "card": "closing",
+        "start": 109.633,
+        "seconds": 8
+      }
+    ],
+    "titles": [
+      {
+        "start": 5.6,
+        "end": 8.521,
+        "overline": "Demostración técnica",
+        "title": "Tarea del pasajero",
+        "sub": "Llegar al mostrador A con ayuda del robot. El pasajero lo conduce un guion automatizado.",
+        "position": "passenger"
+      },
+      {
+        "start": 9.721,
+        "end": 12.127,
+        "overline": "Demostración técnica",
+        "title": "«Compañero»",
+        "sub": "El robot de servicio simulado del proyecto.",
+        "position": "passenger"
+      },
+      {
+        "start": 13.027,
+        "end": 17.663,
+        "overline": "Demostración técnica",
+        "title": "Terminal T4 · nivel 2",
+        "sub": "Sector de facturación: reconstrucción didáctica a partir de referencias públicas (escenario hipotético).",
+        "position": "passenger"
+      },
+      {
+        "start": 18.663,
+        "end": 24.011,
+        "overline": "Demostración técnica",
+        "title": "Selección del mostrador",
+        "sub": "En la pantalla del robot: Pedir ayuda → Mostrador A → Guíame.",
+        "position": "passenger"
+      },
+      {
+        "start": 25.211,
+        "end": 36.811,
+        "overline": "Demostración técnica",
+        "title": "Guiado",
+        "sub": "«Sígueme»: el robot conduce al pasajero y muestra la distancia que queda.",
+        "position": "passenger"
+      },
+      {
+        "start": 42.411,
+        "end": 59.819,
+        "overline": "Demostración técnica",
+        "title": "«Compañero» · supuestos de simulación",
+        "sub": "Diseño del proyecto: dimensiones y cinemática supuestas. Seguimiento fijo, colisiones desactivadas, tiempo real (×1).",
+        "position": "passenger"
+      },
+      {
+        "start": 61.319,
+        "end": 65.294,
+        "overline": "Demostración técnica",
+        "title": "Llegada",
+        "sub": "El robot espera en el mostrador A; el pasajero entra en su zona de espera.",
+        "position": "passenger"
+      },
+      {
+        "start": 66.194,
+        "end": 69.594,
+        "overline": "Demostración técnica",
+        "title": "Intento cerrado",
+        "sub": "Resultado success_independent · 0 errores · 0 ayudas.",
+        "position": "passenger"
+      },
+      {
+        "start": 70.4,
+        "end": 76.38,
+        "overline": "Demostración técnica",
+        "title": "Panel del investigador",
+        "sub": "Estado del intento, tiempo en tarea, condiciones y compilación 79766630b437 (árbol limpio).",
+        "position": "panel"
+      },
+      {
+        "start": 77.38,
+        "end": 81.08,
+        "overline": "Demostración técnica",
+        "title": "Exportación JSON",
+        "sub": "Un archivo por sesión: 16 eventos, 395 poses y 1 intento (esquema session@0.2).",
+        "position": "panel"
+      },
+      {
+        "start": 81.633,
+        "end": 88.516,
+        "overline": "Demostración técnica",
+        "title": "El archivo exportado",
+        "sub": "participantCode «DEMO-VIDEO» · sessionType «demo» · automatedTest: true",
+        "position": "json"
+      },
+      {
+        "start": 89.1,
+        "end": 96.691,
+        "overline": "Demostración técnica",
+        "title": "Replay (C10) · vista isométrica",
+        "sub": "Carga el JSON exportado y reconstruye la sesión sin volver a simularla; aquí, a ×4.",
+        "position": "replay"
+      },
+      {
+        "start": 97.791,
+        "end": 103.824,
+        "overline": "Demostración técnica",
+        "title": "Replay · vista del pasajero",
+        "sub": "Cada instante reconstruido: pantalla, estado del robot y posiciones.",
+        "position": "replay"
+      },
+      {
+        "start": 105.557,
+        "end": 109.624,
+        "overline": "Demostración técnica",
+        "title": "Replay · eventos",
+        "sub": "Saltos entre los eventos registrados de la sesión.",
+        "position": "replay"
+      }
+    ]
+  }
+}

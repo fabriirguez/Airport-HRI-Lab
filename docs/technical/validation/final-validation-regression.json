@@ -256,7 +256,7 @@
         "expected": "passes",
         "result": "passes",
         "detail": {
-          "exit": 0,
+          "exit": 1,
           "exception": false,
           "freshReport": true,
           "checks": [
@@ -283,7 +283,7 @@
         "expected": "passes",
         "result": "passes",
         "detail": {
-          "exit": 0,
+          "exit": 1,
           "exception": false,
           "freshReport": true,
           "checks": [
@@ -310,7 +310,7 @@
         "expected": "passes",
         "result": "passes",
         "detail": {
-          "exit": 0,
+          "exit": 1,
           "exception": false,
           "freshReport": true,
           "checks": [
@@ -365,7 +365,7 @@
         "expected": "passes",
         "result": "passes",
         "detail": {
-          "exit": 0,
+          "exit": 1,
           "exception": false,
           "freshReport": true,
           "checks": [
@@ -392,7 +392,7 @@
         "expected": "passes",
         "result": "passes",
         "detail": {
-          "exit": 0,
+          "exit": 1,
           "exception": false,
           "freshReport": true,
           "checks": [

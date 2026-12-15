@@ -25,6 +25,8 @@
 </p>
 <p align="center"><sub>Captura real de la versión final (<code>7976663</code>), escenario de facturación: la vista del pasajero con el robot «Compañero», el panel de facturación y el panel HTML de la pantalla del robot. Como indica su franja superior, es un prototipo académico en un escenario hipotético, no la interfaz del robot de Incheon.</sub></p>
 
+<p align="center"><a href="https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0"><b>▶ Vídeo de demostración</b></a> · 1 min 58 s: demostración técnica de la versión final, grabada en el simulador real (release <code>academic-edition-v1.0</code>)</p>
+
 **Airport HRI Lab** es un simulador web 3D para estudiar cómo interactúan los pasajeros con un robot de servicio aeroportuario que los guía hasta su mostrador de facturación. Es un instrumento académico, no un videojuego ni una demo visual. Da soporte a técnicas de usabilidad como la evaluación heurística, el test de rendimiento, el Mago de Oz y el test retrospectivo, y cada sesión puede exportarse como datos trazables.
 
 **Contenido:** [Visión general](#visión-general) · [Simulación en vivo](#simulación-en-vivo) · [Ingeniería arquitectónica](#ingeniería-arquitectónica) · [Ingeniería del robot](#ingeniería-del-robot) · [Arquitectura de software](#arquitectura-de-software) · [Metodología de investigación HRI](#metodología-de-investigación-hri) · [Resultados de verificación](#resultados-de-verificación) · [Puesta en marcha](#puesta-en-marcha) · [Documentación técnica](#documentación-técnica) · [Limitaciones](#limitaciones) · [Cita y referencias](#cita-y-referencias)
@@ -40,6 +42,11 @@
 | **Estado** | Desarrollo cerrado en la etiqueta `final-2026-12-11` (`7976663`). Esta rama añade la documentación de ingeniería (fases A–E) sin modificar `src/` ni `tests/`. |
 
 ## Simulación en vivo
+
+<p align="center">
+  <a href="https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0"><img src="docs/assets/readme/demo-video.jpg" alt="Fotograma del vídeo de demostración: el robot Compañero guía al pasajero hacia el mostrador A, con el título «Guiado» del vídeo" width="100%"></a>
+</p>
+<p align="center"><sub><b>Vídeo de demostración</b> (MP4, 1920 × 1080, 1 min 58 s, títulos en español), recurso de la release <code>academic-edition-v1.0</code> de este repositorio privado. Es una demostración técnica de la versión final (<code>7976663</code>, build de producción de un clon limpio): el pasajero lo conduce un guion (prueba automática), así que no participa ninguna persona ni se muestran resultados de participantes. Recorre la terminal, el robot Compañero, la selección del mostrador, el guiado, la llegada, el panel del investigador, la exportación JSON y el Replay. La imagen es un fotograma del vídeo, con su título. Cómo se grabó y montó: <a href="docs/technical/video/README.md">docs/technical/video/</a>.</sub></p>
 
 No hay una demo alojada: el simulador se ejecuta en local, servido por un servidor local de Vite, sin backend ni red ([Puesta en marcha](#puesta-en-marcha)). Cada vista se abre en su propia ventana del navegador ([docs/USAGE.md](docs/USAGE.md)), y las vistas se comunican mediante un `BroadcastChannel` local. Todas las capturas son reales, tomadas de la versión final.
 
