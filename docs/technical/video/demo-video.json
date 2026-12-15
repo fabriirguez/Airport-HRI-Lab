@@ -3,8 +3,8 @@
   "video": {
     "file": "Airport-HRI-Lab_Academic-Edition-v1.0_demostracion-tecnica.mp4",
     "release": "academic-edition-v1.0",
-    "bytes": 26298741,
-    "sha256": "eda1366bbfbeee1f5d3f4bf346e969cca0c68e938284e2c42d7af07b5605a4c1",
+    "bytes": 26936591,
+    "sha256": "95e3d13f07078bf864cd512e4506c1bf3055c5c681ce47fec23cd2c1bc9efd39",
     "duration": 117.633,
     "codec": "h264",
     "profile": "High",
@@ -20,14 +20,14 @@
       "range": "tv"
     },
     "audio": "none",
-    "bitRate": 1788523
+    "bitRate": 1831901
   },
   "thumbnail": {
     "file": "docs/assets/readme/demo-video.jpg",
     "fromVideoAtSeconds": 29.411,
     "width": 1280,
     "height": 720,
-    "sha256": "fb95f5ffed34605ae23e80d5c94f8c356521d660064e898663fe83b6f1534bbd"
+    "sha256": "f9d9a734a4357372707b3f2a9e502daf4f197fd57fe3b2f8c45b47a512c0627b"
   },
   "recording": {
     "recordedAt": "2026-12-15T17:46:37.772Z",
@@ -159,7 +159,7 @@
         "take": "researcher",
         "start": 69.6,
         "seconds": 12.033,
-        "fromRecordingSecond": 0.003,
+        "fromRecordingSecond": 0.041,
         "toRecordingSecond": 12.083,
         "speed": 1,
         "capture": "screenshots"
@@ -192,7 +192,7 @@
     "titles": [
       {
         "start": 5.6,
-        "end": 8.521,
+        "end": 9.121,
         "overline": "Demostración técnica",
         "title": "Tarea del pasajero",
         "sub": "Llegar al mostrador A con ayuda del robot. El pasajero lo conduce un guion automatizado.",
@@ -200,7 +200,7 @@
       },
       {
         "start": 9.721,
-        "end": 12.127,
+        "end": 12.727,
         "overline": "Demostración técnica",
         "title": "«Compañero»",
         "sub": "El robot de servicio simulado del proyecto.",
@@ -208,7 +208,7 @@
       },
       {
         "start": 13.027,
-        "end": 17.663,
+        "end": 18.263,
         "overline": "Demostración técnica",
         "title": "Terminal T4 · nivel 2",
         "sub": "Sector de facturación: reconstrucción didáctica a partir de referencias públicas (escenario hipotético).",
@@ -216,7 +216,7 @@
       },
       {
         "start": 18.663,
-        "end": 24.011,
+        "end": 24.611,
         "overline": "Demostración técnica",
         "title": "Selección del mostrador",
         "sub": "En la pantalla del robot: Pedir ayuda → Mostrador A → Guíame.",
@@ -224,7 +224,7 @@
       },
       {
         "start": 25.211,
-        "end": 36.811,
+        "end": 37.411,
         "overline": "Demostración técnica",
         "title": "Guiado",
         "sub": "«Sígueme»: el robot conduce al pasajero y muestra la distancia que queda.",
@@ -232,7 +232,7 @@
       },
       {
         "start": 42.411,
-        "end": 59.819,
+        "end": 60.419,
         "overline": "Demostración técnica",
         "title": "«Compañero» · supuestos de simulación",
         "sub": "Diseño del proyecto: dimensiones y cinemática supuestas. Seguimiento fijo, colisiones desactivadas, tiempo real (×1).",
@@ -240,7 +240,7 @@
       },
       {
         "start": 61.319,
-        "end": 65.294,
+        "end": 65.894,
         "overline": "Demostración técnica",
         "title": "Llegada",
         "sub": "El robot espera en el mostrador A; el pasajero entra en su zona de espera.",
@@ -248,23 +248,23 @@
       },
       {
         "start": 66.194,
-        "end": 69.594,
+        "end": 69.6,
         "overline": "Demostración técnica",
         "title": "Intento cerrado",
         "sub": "Resultado success_independent · 0 errores · 0 ayudas.",
         "position": "passenger"
       },
       {
-        "start": 70.4,
-        "end": 76.38,
+        "start": 70.362,
+        "end": 76.942,
         "overline": "Demostración técnica",
         "title": "Panel del investigador",
         "sub": "Estado del intento, tiempo en tarea, condiciones y compilación 79766630b437 (árbol limpio).",
         "position": "panel"
       },
       {
-        "start": 77.38,
-        "end": 81.08,
+        "start": 77.342,
+        "end": 81.033,
         "overline": "Demostración técnica",
         "title": "Exportación JSON",
         "sub": "Un archivo por sesión: 16 eventos, 395 poses y 1 intento (esquema session@0.2).",
@@ -272,7 +272,7 @@
       },
       {
         "start": 81.633,
-        "end": 88.516,
+        "end": 88.5,
         "overline": "Demostración técnica",
         "title": "El archivo exportado",
         "sub": "participantCode «DEMO-VIDEO» · sessionType «demo» · automatedTest: true",
@@ -280,7 +280,7 @@
       },
       {
         "start": 89.1,
-        "end": 96.691,
+        "end": 97.291,
         "overline": "Demostración técnica",
         "title": "Replay (C10) · vista isométrica",
         "sub": "Carga el JSON exportado y reconstruye la sesión sin volver a simularla; aquí, a ×4.",
@@ -288,7 +288,7 @@
       },
       {
         "start": 97.791,
-        "end": 103.824,
+        "end": 104.424,
         "overline": "Demostración técnica",
         "title": "Replay · vista del pasajero",
         "sub": "Cada instante reconstruido: pantalla, estado del robot y posiciones.",
@@ -296,7 +296,7 @@
       },
       {
         "start": 105.557,
-        "end": 109.624,
+        "end": 109.633,
         "overline": "Demostración técnica",
         "title": "Replay · eventos",
         "sub": "Saltos entre los eventos registrados de la sesión.",

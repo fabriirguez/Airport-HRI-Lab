@@ -851,17 +851,17 @@
     "docs/assets/readme/demo-video.jpg": {
       "path": "docs/assets/readme/demo-video.jpg",
       "format": "jpeg",
-      "bytes": 93783,
-      "sha256": "fb95f5ffed34605ae23e80d5c94f8c356521d660064e898663fe83b6f1534bbd",
+      "bytes": 93984,
+      "sha256": "f9d9a734a4357372707b3f2a9e502daf4f197fd57fe3b2f8c45b47a512c0627b",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/video/record-demo.ts",
-          "sha256": "2288bd91f6cde9f97617b3ea4c2597191542043375a1cd1cab34cdd14d3e91bc"
+          "sha256": "7d53a56a465ce2afe5c671c7ab45a132d2082d2151b769db279d0c5e8f4dac8c"
         },
         {
           "path": "tools/docs/video/compose-demo.ts",
-          "sha256": "2c720a8f6f0718c2099d6d973098309afa784a437fd9d62ec4c0494e3c0767d2"
+          "sha256": "330c41a9604000be924a5f037aee4448df1e5a48b7c581a3984c6c58968b61ee"
         },
         {
           "path": "docs/technical/video/demo-session.json",
@@ -870,7 +870,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/video/compose-demo.ts --rec <folder> --out <folder> --repo",
       "tools": {
@@ -881,7 +881,7 @@
         "A frame of the MP4 at 29.411 s, scaled to 1280 × 720.",
         "Recorded in real time on one machine: a new recording gives a different video (timing of the frames, path of the passenger); the edit is reproducible from the same frames, which are not kept."
       ],
-      "generatedAt": "2026-12-15T17:57:24.312Z"
+      "generatedAt": "2026-12-15T18:09:29.750Z"
     },
     "docs/assets/readme/facts.json": {
       "path": "docs/assets/readme/facts.json",
@@ -12881,7 +12881,7 @@
       "path": "docs/technical/validation/readme-check.json",
       "format": "json",
       "bytes": 12998,
-      "sha256": "cdd5853f69254aff1e26fd4a7158316ed668b42e691e04aaf8b86a0dee4048a5",
+      "sha256": "6ff01091faa467ea48cbf80b38fcbd1de925e14892393d8b93aa35be30f7c1df",
       "reproducibility": "geometric",
       "sources": [
         {
@@ -12907,14 +12907,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/check-readme.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-15T17:58:44.744Z"
+      "generatedAt": "2026-12-15T18:10:23.451Z"
     },
     "docs/technical/validation/readme-evidence-regression.json": {
       "path": "docs/technical/validation/readme-evidence-regression.json",
@@ -12993,7 +12993,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13003,7 +13003,7 @@
         "github-markdown-css": "5.8.1",
         "mermaid": "12.4.1"
       },
-      "generatedAt": "2026-12-15T17:59:08.794Z"
+      "generatedAt": "2026-12-15T18:10:38.280Z"
     },
     "docs/technical/validation/readme-preview/en-desktop-dark-top.jpg": {
       "path": "docs/technical/validation/readme-preview/en-desktop-dark-top.jpg",
@@ -13027,7 +13027,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13041,13 +13041,13 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T17:59:08.946Z"
+      "generatedAt": "2026-12-15T18:10:38.443Z"
     },
     "docs/technical/validation/readme-preview/en-desktop-light-full.jpg": {
       "path": "docs/technical/validation/readme-preview/en-desktop-light-full.jpg",
       "format": "jpeg",
-      "bytes": 520160,
-      "sha256": "4b8ea74d3215b4506527389d802eead1848f1603be6ad5bfbf175d66d1b823ef",
+      "bytes": 520208,
+      "sha256": "5a4ffa1164589dbd9534789dbcb3e053fcbfe3ccb30607515cb8c9a4a2e20773",
       "reproducibility": "visual",
       "sources": [
         {
@@ -13065,7 +13065,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13079,7 +13079,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T17:59:08.898Z"
+      "generatedAt": "2026-12-15T18:10:38.394Z"
     },
     "docs/technical/validation/readme-preview/en-desktop-light-top.jpg": {
       "path": "docs/technical/validation/readme-preview/en-desktop-light-top.jpg",
@@ -13103,7 +13103,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13117,7 +13117,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T17:59:08.850Z"
+      "generatedAt": "2026-12-15T18:10:38.341Z"
     },
     "docs/technical/validation/readme-preview/en-mobile-dark-top.jpg": {
       "path": "docs/technical/validation/readme-preview/en-mobile-dark-top.jpg",
@@ -13141,7 +13141,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13155,7 +13155,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T17:59:09.140Z"
+      "generatedAt": "2026-12-15T18:10:38.660Z"
     },
     "docs/technical/validation/readme-preview/en-mobile-light-results.jpg": {
       "path": "docs/technical/validation/readme-preview/en-mobile-light-results.jpg",
@@ -13179,7 +13179,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13193,13 +13193,13 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T17:59:09.092Z"
+      "generatedAt": "2026-12-15T18:10:38.598Z"
     },
     "docs/technical/validation/readme-preview/en-mobile-light-simulation.jpg": {
       "path": "docs/technical/validation/readme-preview/en-mobile-light-simulation.jpg",
       "format": "jpeg",
-      "bytes": 102211,
-      "sha256": "a7909656f1779cec93063546aa085c04655cc05a2ac28a201432fa834a823094",
+      "bytes": 102282,
+      "sha256": "b8ff1124199d616ff1b9425761cea678fdc661dd32cbd9d144c484448b8e9af5",
       "reproducibility": "visual",
       "sources": [
         {
@@ -13217,7 +13217,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13231,7 +13231,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T17:59:09.044Z"
+      "generatedAt": "2026-12-15T18:10:38.546Z"
     },
     "docs/technical/validation/readme-preview/en-mobile-light-top.jpg": {
       "path": "docs/technical/validation/readme-preview/en-mobile-light-top.jpg",
@@ -13255,7 +13255,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13269,7 +13269,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T17:59:08.993Z"
+      "generatedAt": "2026-12-15T18:10:38.494Z"
     },
     "docs/technical/validation/readme-preview/es-desktop-dark-top.jpg": {
       "path": "docs/technical/validation/readme-preview/es-desktop-dark-top.jpg",
@@ -13293,7 +13293,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13307,7 +13307,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T17:59:09.230Z"
+      "generatedAt": "2026-12-15T18:10:38.775Z"
     },
     "docs/technical/validation/readme-preview/es-desktop-light-top.jpg": {
       "path": "docs/technical/validation/readme-preview/es-desktop-light-top.jpg",
@@ -13331,7 +13331,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13345,7 +13345,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T17:59:09.185Z"
+      "generatedAt": "2026-12-15T18:10:38.722Z"
     },
     "docs/technical/validation/readme-preview/es-mobile-dark-results.jpg": {
       "path": "docs/technical/validation/readme-preview/es-mobile-dark-results.jpg",
@@ -13369,7 +13369,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13383,13 +13383,13 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T17:59:09.424Z"
+      "generatedAt": "2026-12-15T18:10:38.989Z"
     },
     "docs/technical/validation/readme-preview/es-mobile-dark-simulation.jpg": {
       "path": "docs/technical/validation/readme-preview/es-mobile-dark-simulation.jpg",
       "format": "jpeg",
-      "bytes": 109964,
-      "sha256": "9d28afa9fcf1be0ba12124858106460656a3b8d342de88a294cc96150334ad80",
+      "bytes": 109992,
+      "sha256": "699bc00626a6c765610de6e5614b965b5cf820fa5b4d6586ee40d8304078363c",
       "reproducibility": "visual",
       "sources": [
         {
@@ -13407,7 +13407,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13421,13 +13421,13 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T17:59:09.371Z"
+      "generatedAt": "2026-12-15T18:10:38.935Z"
     },
     "docs/technical/validation/readme-preview/es-mobile-dark-top.jpg": {
       "path": "docs/technical/validation/readme-preview/es-mobile-dark-top.jpg",
       "format": "jpeg",
-      "bytes": 94419,
-      "sha256": "61a5e6efa3826cec4ad9e3809a054cbd3a1d3d9ada39ab82fa888a556ad4d3d1",
+      "bytes": 94429,
+      "sha256": "da29ad128f7a65bb88513f8a4bbab74ca0b1d44e8410d7c2a8fb7ed97fd50a42",
       "reproducibility": "visual",
       "sources": [
         {
@@ -13445,7 +13445,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13459,7 +13459,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T17:59:09.324Z"
+      "generatedAt": "2026-12-15T18:10:38.881Z"
     },
     "docs/technical/validation/readme-preview/es-mobile-light-top.jpg": {
       "path": "docs/technical/validation/readme-preview/es-mobile-light-top.jpg",
@@ -13483,7 +13483,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/preview.ts",
       "tools": {
@@ -13497,7 +13497,7 @@
       "limitations": [
         "Local approximation of the GitHub page: the API HTML with github-markdown-css, not the full github.com layout; Mermaid drawn by mermaid.js."
       ],
-      "generatedAt": "2026-12-15T17:59:09.277Z"
+      "generatedAt": "2026-12-15T18:10:38.828Z"
     },
     "docs/technical/validation/references.json": {
       "path": "docs/technical/validation/references.json",
@@ -13517,14 +13517,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/references.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-15T17:58:26.016Z"
+      "generatedAt": "2026-12-15T18:10:39.234Z"
     },
     "docs/technical/validation/reproducibility.json": {
       "path": "docs/technical/validation/reproducibility.json",
@@ -15468,12 +15468,12 @@
       "sources": [
         {
           "path": "tools/docs/video/record-demo.ts",
-          "sha256": "2288bd91f6cde9f97617b3ea4c2597191542043375a1cd1cab34cdd14d3e91bc"
+          "sha256": "7d53a56a465ce2afe5c671c7ab45a132d2082d2151b769db279d0c5e8f4dac8c"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/video/record-demo.ts --out <folder>",
       "tools": {
@@ -15483,22 +15483,22 @@
       "limitations": [
         "The session exported from the researcher view during the recording; a new recording gives a new session."
       ],
-      "generatedAt": "2026-12-15T17:57:24.184Z"
+      "generatedAt": "2026-12-15T18:09:29.624Z"
     },
     "docs/technical/video/demo-video.json": {
       "path": "docs/technical/video/demo-video.json",
       "format": "json",
-      "bytes": 9029,
-      "sha256": "6a337d12cde72acaf1f5a591470a5c72f2142586c65effed1f87114b646f77bd",
+      "bytes": 9030,
+      "sha256": "5297f61aaf7a11de0e35970b31808670a526bac46155482c1bcf290576afb063",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/video/record-demo.ts",
-          "sha256": "2288bd91f6cde9f97617b3ea4c2597191542043375a1cd1cab34cdd14d3e91bc"
+          "sha256": "7d53a56a465ce2afe5c671c7ab45a132d2082d2151b769db279d0c5e8f4dac8c"
         },
         {
           "path": "tools/docs/video/compose-demo.ts",
-          "sha256": "2c720a8f6f0718c2099d6d973098309afa784a437fd9d62ec4c0494e3c0767d2"
+          "sha256": "330c41a9604000be924a5f037aee4448df1e5a48b7c581a3984c6c58968b61ee"
         },
         {
           "path": "docs/technical/video/demo-session.json",
@@ -15506,12 +15506,12 @@
         },
         {
           "path": "docs/assets/readme/demo-video.jpg",
-          "sha256": "fb95f5ffed34605ae23e80d5c94f8c356521d660064e898663fe83b6f1534bbd"
+          "sha256": "f9d9a734a4357372707b3f2a9e502daf4f197fd57fe3b2f8c45b47a512c0627b"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/video/compose-demo.ts --rec <folder> --out <folder> --repo",
       "tools": {
@@ -15521,22 +15521,22 @@
       "limitations": [
         "Recorded in real time on one machine: a new recording gives a different video (timing of the frames, path of the passenger); the edit is reproducible from the same frames, which are not kept."
       ],
-      "generatedAt": "2026-12-15T17:57:24.365Z"
+      "generatedAt": "2026-12-15T18:09:29.801Z"
     },
     "tools/docs/.cache/release/Airport-HRI-Lab_Academic-Edition-v1.0_demostracion-tecnica.mp4": {
       "path": "tools/docs/.cache/release/Airport-HRI-Lab_Academic-Edition-v1.0_demostracion-tecnica.mp4",
       "format": "mp4",
-      "bytes": 26298741,
-      "sha256": "eda1366bbfbeee1f5d3f4bf346e969cca0c68e938284e2c42d7af07b5605a4c1",
+      "bytes": 26936591,
+      "sha256": "95e3d13f07078bf864cd512e4506c1bf3055c5c681ce47fec23cd2c1bc9efd39",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "tools/docs/video/record-demo.ts",
-          "sha256": "2288bd91f6cde9f97617b3ea4c2597191542043375a1cd1cab34cdd14d3e91bc"
+          "sha256": "7d53a56a465ce2afe5c671c7ab45a132d2082d2151b769db279d0c5e8f4dac8c"
         },
         {
           "path": "tools/docs/video/compose-demo.ts",
-          "sha256": "2c720a8f6f0718c2099d6d973098309afa784a437fd9d62ec4c0494e3c0767d2"
+          "sha256": "330c41a9604000be924a5f037aee4448df1e5a48b7c581a3984c6c58968b61ee"
         },
         {
           "path": "docs/technical/video/demo-session.json",
@@ -15549,7 +15549,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c2e411ac20768cf51beca58b358d901d6df055f8",
+      "toolsCommit": "4c32f63781237b7309027ad238c44df581cde3cd",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/video/compose-demo.ts --rec <folder> --out <folder> --repo",
       "tools": {
@@ -15563,7 +15563,7 @@
         "tag": "academic-edition-v1.0",
         "asset": "Airport-HRI-Lab_Academic-Edition-v1.0_demostracion-tecnica.mp4"
       },
-      "generatedAt": "2026-12-15T17:57:24.263Z"
+      "generatedAt": "2026-12-15T18:09:29.699Z"
     },
     "tools/docs/.cache/release/terminal_ab_textured.glb": {
       "path": "tools/docs/.cache/release/terminal_ab_textured.glb",

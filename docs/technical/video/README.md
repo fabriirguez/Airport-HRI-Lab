@@ -6,8 +6,8 @@ A technical demonstration of the Academic Edition v1.0, recorded on the real sim
 |---|---|
 | **File** | `Airport-HRI-Lab_Academic-Edition-v1.0_demostracion-tecnica.mp4` |
 | **Format** | MP4, H.264 High (level 4.1), 1920 × 1080, 30 fps, yuv420p, BT.709; no audio; titles in Spanish |
-| **Duration and size** | 1 min 57.6 s, 26 298 741 bytes |
-| **SHA-256** | `eda1366bbfbeee1f5d3f4bf346e969cca0c68e938284e2c42d7af07b5605a4c1` |
+| **Duration and size** | 1 min 57.6 s, 26 936 591 bytes |
+| **SHA-256** | `95e3d13f07078bf864cd512e4506c1bf3055c5c681ce47fec23cd2c1bc9efd39` |
 | **Data** | [`demo-video.json`](demo-video.json): file, recording, edit and every title with its times |
 | **Exported session** | [`demo-session.json`](demo-session.json): the JSON exported in the video, as downloaded |
 
@@ -33,12 +33,14 @@ A technical demonstration of the Academic Edition v1.0, recorded on the real sim
 
 1. **Recording:** `record-demo.ts`.
    - **Browser:** Google Chrome 159, headed, with the real GPU: ANGLE Metal, Apple M2.
-   - **Zoom:** 150 %, a 1280 × 720 layout at device pixel ratio 1.5. Every frame is 1920 × 1080 and the WebGL canvas draws 1920 × 1080; the researcher and replay panels stay legible on video.
+   - **Scale:** a 1280 × 720 CSS viewport emulated at device pixel ratio 1.5 (Playwright's `deviceScaleFactor`), which renders like a 150 % zoom on a 1920 × 1080 screen. Chrome's own zoom setting is not used. Every frame is 1920 × 1080, the WebGL canvas draws 1920 × 1080, and the researcher and replay panels stay legible on video.
+   - **JSON viewer:** the script applies a CSS zoom of 110 % to the page of Chrome's JSON viewer, not to the simulator, so that the file reads on video.
+   - **Validation:** the recording is valid only for the frozen build with a clean tree, an automated test and the attempt closed as `success_independent`. The verdict is written with the takes, and the edit refuses a recording that fails it, or whose exported session is not the recorded file (SHA-256 and metadata).
    - **Takes:** four of them, kept as JPEG frames with their timestamps.
      - The passenger, the JSON file and the replay are Chrome screencasts.
      - The researcher is a sequence of page screenshots. Brought back to the front, its window is screencast only in part (1282 × 713 of its layout), while a screenshot gives the whole 1920 × 1080.
 2. **Edit:** `compose-demo.ts`.
-   - **Cuts:** each take is cut between named marks and converted to constant 30 fps from the real timestamps, with no speed change. Only the replay plays at ×4, which is the replay's own speed control, visible on screen.
+   - **Cuts:** each take is cut between named marks and converted to constant 30 fps from the real timestamps, read to the millisecond, with no speed change. Only the replay plays at ×4, which is the replay's own speed control, visible on screen.
    - **Static page:** Chrome sends no frame while a page does not change. The first frame of the JSON file, taken when it starts to scroll, is therefore held from the start of its clip.
    - **Added:** the two cards, the lower-third titles («Demostración técnica» on each) and 0.6 s fades. They use the identity of the repository: palette, system font stack and the dark Spanish logo.
    - **Not changed:** the frames of the simulator are not retouched, scaled or cropped. The edit stops if a frame is not 1920 × 1080.

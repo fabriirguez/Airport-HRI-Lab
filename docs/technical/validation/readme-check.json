@@ -47,7 +47,7 @@
     },
     {
       "src": "docs/assets/readme/demo-video.jpg",
-      "bytes": 93783
+      "bytes": 93984
     },
     {
       "src": "docs/technical/interfaces/captures/ui_kiosk_confirm.jpg",
@@ -134,7 +134,7 @@
       "bytes": 751
     }
   ],
-  "imageBytes": 2956560,
+  "imageBytes": 2956761,
   "assets": [
     {
       "path": "docs/assets/readme/README.md",
@@ -214,7 +214,7 @@
     },
     {
       "path": "docs/assets/readme/demo-video.jpg",
-      "bytes": 93783
+      "bytes": 93984
     },
     {
       "path": "docs/assets/readme/facts.json",
