@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: >-
   If you refer to this work, please cite it as below. All rights reserved:
-  no open-source license is granted (see LICENSE).
+  no open-source license is granted, except GPL-3.0-or-later for the four
+  Blender Python scripts listed in section 8 of LICENSE.
 type: software
 title: "Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research"
 abstract: >-

@@ -2,13 +2,15 @@ Airport HRI Lab
 Copyright (c) 2026 Fabricio Andree Rodriguez Laura. All rights reserved.
 
 This repository is published so that its contents can be read, studied and
-cited. It is NOT open-source software and NO open-source license is granted.
+cited. Except for the four files listed in section 8, it is NOT open-source
+software and NO open-source license is granted.
 
 1. Scope. This notice covers the original contributions of the author: the
    source code of the simulator (src/, tests/, tools/), the documentation
    (docs/, README files), the drawings, 3D models, renders, diagrams, the
    demonstration video and the branding assets, including the files
-   published as assets of the releases of this repository.
+   published as assets of the releases of this repository. The only
+   exception is the four Blender Python scripts of section 8.
 
 2. What you may do without asking.
    - View, download, clone and fork the repository on GitHub, as the GitHub
@@ -54,6 +56,37 @@ cited. It is NOT open-source software and NO open-source license is granted.
    affiliation or endorsement is implied. The flights, counters and
    passengers of the simulator are fictitious.
 
+8. Blender Python scripts (GPL-3.0-or-later). These four files use the
+   Python API of Blender (bpy):
+     tools/blender/robot_procedural.py
+     tools/docs/blender/build_robot_blend.py
+     tools/docs/blender/build_t4_blend.py
+     tools/docs/blender/inspect_blend.py
+   Copyright (c) 2026 Fabricio Andree Rodriguez Laura.
+   They are free software: you can redistribute them and/or modify them
+   under the terms of the GNU General Public License as published by the
+   Free Software Foundation, either version 3 of the License, or (at your
+   option) any later version (SPDX-License-Identifier: GPL-3.0-or-later).
+   They are distributed in the hope that they will be useful, but WITHOUT
+   ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+   FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
+   for more details. The full text is in LICENSES/GPL-3.0-or-later.txt.
+
+   Earlier versions. The same grant applies to every version of these four
+   files published in this repository, including the versions contained in
+   earlier commits, branches and tags (among them final-2026-12-11,
+   academic-edition-v1.0, defense-rehearsal-2026-12-03 and
+   docs-t4-models-c1) and in the source archives that GitHub generates for
+   them. Those snapshots are not modified and carry no notice of their own;
+   this section is the notice that applies to them.
+
+   Limits of the grant. It covers only these four files. It does not cover
+   the files they read or produce (.blend files, GLB models, renders,
+   silhouettes, measurement JSON), the programs that launch Blender as a
+   separate process (tools/docs/**/*.ts), or any other contribution of this
+   repository, which remain under sections 1 to 7. Scripts that use bpy and
+   are published later are added to this list.
+
 Contact for permissions: through the repository
 https://github.com/fabriirguez/Airport-HRI-Lab (issues or the author's
 GitHub profile).
@@ -72,3 +105,9 @@ escrito del autor. Las dependencias de terceros conservan sus licencias
 (MIT y compatibles) y no se redistribuyen. El material de referencia de
 terceros (planos de Aena, fotografías de prensa de los robots de Incheon)
 nunca se ha publicado en este repositorio. Sin garantía de ningún tipo.
+Excepción (sección 8): los cuatro scripts de Blender que usan la API bpy
+(tools/blender/robot_procedural.py y tools/docs/blender/build_robot_blend.py,
+build_t4_blend.py e inspect_blend.py) se publican bajo la licencia
+GPL-3.0-or-later, también en sus versiones anteriores del historial, de las
+ramas y de las etiquetas; no se extiende a los archivos que leen o producen
+ni a ninguna otra aportación, que siguen con todos los derechos reservados.

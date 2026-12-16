@@ -12,7 +12,7 @@
       "diagrams": 1,
       "pageWidth": 1280,
       "viewportWidth": 1280,
-      "height": 11218,
+      "height": 11242,
       "overflow": false
     },
     {
@@ -26,7 +26,7 @@
       "diagrams": 1,
       "pageWidth": 1280,
       "viewportWidth": 1280,
-      "height": 11218,
+      "height": 11242,
       "overflow": false
     },
     {
@@ -40,7 +40,7 @@
       "diagrams": 1,
       "pageWidth": 390,
       "viewportWidth": 390,
-      "height": 16341,
+      "height": 16389,
       "overflow": false
     },
     {
@@ -54,27 +54,13 @@
       "diagrams": 1,
       "pageWidth": 390,
       "viewportWidth": 390,
-      "height": 16341,
+      "height": 16389,
       "overflow": false
     },
     {
       "readme": "README.es.md",
       "viewport": "desktop",
       "scheme": "light",
-      "mermaid": true,
-      "images": 23,
-      "broken": [],
-      "logo": "branding.png",
-      "diagrams": 1,
-      "pageWidth": 1280,
-      "viewportWidth": 1280,
-      "height": 11534,
-      "overflow": false
-    },
-    {
-      "readme": "README.es.md",
-      "viewport": "desktop",
-      "scheme": "dark",
       "mermaid": true,
       "images": 23,
       "broken": [],
@@ -87,6 +73,20 @@
     },
     {
       "readme": "README.es.md",
+      "viewport": "desktop",
+      "scheme": "dark",
+      "mermaid": true,
+      "images": 23,
+      "broken": [],
+      "logo": "branding.png",
+      "diagrams": 1,
+      "pageWidth": 1280,
+      "viewportWidth": 1280,
+      "height": 11534,
+      "overflow": false
+    },
+    {
+      "readme": "README.es.md",
       "viewport": "mobile",
       "scheme": "light",
       "mermaid": true,
@@ -96,7 +96,7 @@
       "diagrams": 1,
       "pageWidth": 390,
       "viewportWidth": 390,
-      "height": 17235,
+      "height": 17283,
       "overflow": false
     },
     {
@@ -110,7 +110,7 @@
       "diagrams": 1,
       "pageWidth": 390,
       "viewportWidth": 390,
-      "height": 17235,
+      "height": 17283,
       "overflow": false
     }
   ],
