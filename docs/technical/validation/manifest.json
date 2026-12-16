@@ -111,7 +111,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -122,7 +122,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.836Z"
+      "generatedAt": "2026-12-16T14:50:06.011Z"
     },
     "docs/assets/readme/badges/doc-coverage.svg": {
       "path": "docs/assets/readme/badges/doc-coverage.svg",
@@ -158,7 +158,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -169,7 +169,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.742Z"
+      "generatedAt": "2026-12-16T14:50:05.912Z"
     },
     "docs/assets/readme/badges/e2e-tests.svg": {
       "path": "docs/assets/readme/badges/e2e-tests.svg",
@@ -205,7 +205,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -216,7 +216,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.547Z"
+      "generatedAt": "2026-12-16T14:50:05.721Z"
     },
     "docs/assets/readme/badges/es/architecture.svg": {
       "path": "docs/assets/readme/badges/es/architecture.svg",
@@ -252,7 +252,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -263,7 +263,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.885Z"
+      "generatedAt": "2026-12-16T14:50:06.061Z"
     },
     "docs/assets/readme/badges/es/doc-coverage.svg": {
       "path": "docs/assets/readme/badges/es/doc-coverage.svg",
@@ -299,7 +299,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -310,7 +310,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.789Z"
+      "generatedAt": "2026-12-16T14:50:05.960Z"
     },
     "docs/assets/readme/badges/es/e2e-tests.svg": {
       "path": "docs/assets/readme/badges/es/e2e-tests.svg",
@@ -346,7 +346,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -357,7 +357,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.594Z"
+      "generatedAt": "2026-12-16T14:50:05.768Z"
     },
     "docs/assets/readme/badges/es/license.svg": {
       "path": "docs/assets/readme/badges/es/license.svg",
@@ -393,7 +393,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -404,7 +404,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:33.167Z"
+      "generatedAt": "2026-12-16T14:50:06.383Z"
     },
     "docs/assets/readme/badges/es/participants.svg": {
       "path": "docs/assets/readme/badges/es/participants.svg",
@@ -440,7 +440,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -451,7 +451,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:33.072Z"
+      "generatedAt": "2026-12-16T14:50:06.280Z"
     },
     "docs/assets/readme/badges/es/performance.svg": {
       "path": "docs/assets/readme/badges/es/performance.svg",
@@ -487,7 +487,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -498,7 +498,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.691Z"
+      "generatedAt": "2026-12-16T14:50:05.863Z"
     },
     "docs/assets/readme/badges/es/sheets.svg": {
       "path": "docs/assets/readme/badges/es/sheets.svg",
@@ -534,7 +534,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -545,7 +545,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.978Z"
+      "generatedAt": "2026-12-16T14:50:06.173Z"
     },
     "docs/assets/readme/badges/es/unit-tests.svg": {
       "path": "docs/assets/readme/badges/es/unit-tests.svg",
@@ -581,7 +581,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -592,7 +592,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.497Z"
+      "generatedAt": "2026-12-16T14:50:05.670Z"
     },
     "docs/assets/readme/badges/es/version.svg": {
       "path": "docs/assets/readme/badges/es/version.svg",
@@ -628,7 +628,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -639,7 +639,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.403Z"
+      "generatedAt": "2026-12-16T14:50:05.574Z"
     },
     "docs/assets/readme/badges/license.svg": {
       "path": "docs/assets/readme/badges/license.svg",
@@ -675,7 +675,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -686,7 +686,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:33.119Z"
+      "generatedAt": "2026-12-16T14:50:06.330Z"
     },
     "docs/assets/readme/badges/participants.svg": {
       "path": "docs/assets/readme/badges/participants.svg",
@@ -722,7 +722,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -733,7 +733,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:33.025Z"
+      "generatedAt": "2026-12-16T14:50:06.228Z"
     },
     "docs/assets/readme/badges/performance.svg": {
       "path": "docs/assets/readme/badges/performance.svg",
@@ -769,7 +769,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -780,7 +780,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.640Z"
+      "generatedAt": "2026-12-16T14:50:05.815Z"
     },
     "docs/assets/readme/badges/sheets.svg": {
       "path": "docs/assets/readme/badges/sheets.svg",
@@ -816,7 +816,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -827,7 +827,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.931Z"
+      "generatedAt": "2026-12-16T14:50:06.108Z"
     },
     "docs/assets/readme/badges/unit-tests.svg": {
       "path": "docs/assets/readme/badges/unit-tests.svg",
@@ -863,7 +863,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -874,7 +874,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.451Z"
+      "generatedAt": "2026-12-16T14:50:05.623Z"
     },
     "docs/assets/readme/badges/version.svg": {
       "path": "docs/assets/readme/badges/version.svg",
@@ -910,7 +910,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -921,7 +921,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.356Z"
+      "generatedAt": "2026-12-16T14:50:05.518Z"
     },
     "docs/assets/readme/demo-video.jpg": {
       "path": "docs/assets/readme/demo-video.jpg",
@@ -1059,7 +1059,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1070,7 +1070,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.305Z"
+      "generatedAt": "2026-12-16T14:50:05.470Z"
     },
     "docs/assets/readme/logo-dark.svg": {
       "path": "docs/assets/readme/logo-dark.svg",
@@ -1102,7 +1102,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1113,7 +1113,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.208Z"
+      "generatedAt": "2026-12-16T14:50:05.373Z"
     },
     "docs/assets/readme/logo-light.es.svg": {
       "path": "docs/assets/readme/logo-light.es.svg",
@@ -1145,7 +1145,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1156,7 +1156,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.256Z"
+      "generatedAt": "2026-12-16T14:50:05.421Z"
     },
     "docs/assets/readme/logo-light.svg": {
       "path": "docs/assets/readme/logo-light.svg",
@@ -1188,7 +1188,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1199,7 +1199,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.160Z"
+      "generatedAt": "2026-12-16T14:50:05.324Z"
     },
     "docs/assets/readme/mark.svg": {
       "path": "docs/assets/readme/mark.svg",
@@ -1231,7 +1231,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1242,7 +1242,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:32.110Z"
+      "generatedAt": "2026-12-16T14:50:05.274Z"
     },
     "docs/assets/readme/palette.svg": {
       "path": "docs/assets/readme/palette.svg",
@@ -1274,7 +1274,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/identity.ts",
       "tools": {
@@ -1285,7 +1285,7 @@
       "limitations": [
         "System sans-serif fonts: the glyph shapes depend on the viewer; textLength keeps the text widths."
       ],
-      "generatedAt": "2026-12-16T14:15:33.213Z"
+      "generatedAt": "2026-12-16T14:50:06.440Z"
     },
     "docs/floorplans/comparison/t4-p2-comparison.png": {
       "path": "docs/floorplans/comparison/t4-p2-comparison.png",
@@ -11799,14 +11799,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/verify-architecture.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-16T14:17:48.206Z"
+      "generatedAt": "2026-12-16T14:50:16.546Z"
     },
     "docs/technical/validation/audit-verification.json": {
       "path": "docs/technical/validation/audit-verification.json",
@@ -12735,14 +12735,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/tests/final-validation.regression.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-16T14:15:59.694Z"
+      "generatedAt": "2026-12-16T14:49:08.936Z"
     },
     "docs/technical/validation/floorplan-previews.json": {
       "path": "docs/technical/validation/floorplan-previews.json",
@@ -12983,14 +12983,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/check-readme.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-16T14:15:14.573Z"
+      "generatedAt": "2026-12-16T14:50:06.901Z"
     },
     "docs/technical/validation/readme-evidence-regression.json": {
       "path": "docs/technical/validation/readme-evidence-regression.json",
@@ -13593,14 +13593,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "788441d9a3f1bc05ab7b02c0873c2563e184dc45",
+      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/references.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-16T14:15:59.892Z"
+      "generatedAt": "2026-12-16T14:50:32.092Z"
     },
     "docs/technical/validation/reproducibility.json": {
       "path": "docs/technical/validation/reproducibility.json",

@@ -24,7 +24,7 @@ Rebuild the module from its Blender source (Blender 5.3.1 required) and check th
 
 - **G.0 closed:** PR #25 merged with a merge commit (`f6c7a3d`), Master Plan v1.0 approved, eleven decisions recorded (D-036…D-047), integration branch created from `f6c7a3d` and functionally identical to `academic-edition-v1.0`.
 - **Baseline (Academic Edition, clean clone of `f6c7a3d`):** typecheck and build OK, **252/252** unit, **122/122** E2E.
-- **G.1 (clean clone of the work branch):** typecheck and build OK, **267/267** unit (252 original + 15 new), **125/125** E2E (122 original + 3 new), the Blender pipeline rebuilt **byte-identical** from a clean install.
+- **G.1 (clean clone of the work branch):** typecheck and build OK, **267/267** unit (252 original + 15 new), **125/125** E2E (122 original + 3 new; on the final commit 124/125 plus the one test interrupted by a lid-closed sleep, re-run and passed), the Blender pipeline rebuilt **byte-identical** from a clean install.
 - **Hello Module:** Blender 5.3.1 → GLB → glTF-Transform + Meshopt → glTF-Validator (0 errors, 0 warnings) → manifest → three.js in the browser, verified by SHA-256, placed from the plan, released. Captures from Blender and from Chrome below.
 - **Benchmarks on the M2:** the Academic baseline is reproduced with the original protocol (29/30 and 38/49 calls, p95 17.5–17.7 ms); with the complete-frame probe, a passenger frame at 1920 × 1080 costs **GPU p95 ≈ 2.2 ms and CPU p95 ≤ 0.9 ms** of a 16.7 ms frame (native DPR 2: GPU p95 ≈ 4.5–5.1 ms), and the peak frame has more draw calls than the last-frame reading (check-in passenger **46** vs 38; still ≤ 60). Two runs invalidated by a lid-closed sleep; all runs on battery (§6.4).
 - `src/sim`, `src/data`, the academic tags, releases and rulesets: **unchanged**.
@@ -42,7 +42,7 @@ Rebuild the module from its Blender source (Blender 5.3.1 required) and check th
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Legacy passes the original tests | **met** | G.1 clean clone (`368acd3`): 252 original unit tests and 122 original E2E inside 267/267 and 125/125; `legacy` is the default and renders the v1.0 scene |
+| Legacy passes the original tests | **met** | G.1 clean clone: 252 original unit tests inside 267/267; 122 original E2E inside 125/125 (`368acd3`) and 124/125 + the sleep-affected test re-run and passed (`97258ac`, §3); `legacy` is the default and renders the v1.0 scene |
 | Functional equivalence demonstrated | **met** | source: §1 (empty diff of the functional paths); behaviour: same results of the original suites on the Academic baseline and on G.1; `src/sim` and `src/data` untouched (`git diff enhanced/photorealistic-simulation..enhanced/g1-foundation -- src/sim src/data` empty) |
 | Pipeline from a clean installation | **met** | fresh clone from GitHub → `npm ci` (root, `tools/enhanced`, `tools/docs`) → typecheck → unit → `build-assets.ts --check` **REPRODUCED** (manifest and GLB byte-identical) → build; tree clean afterwards |
 | First Blender GLB in the interactive environment | **met** | §5, captures, E2E «G.1 Hello Module» (offline, SHA-256 verified, released and reloaded) |
@@ -51,12 +51,12 @@ Rebuild the module from its Blender source (Blender 5.3.1 required) and check th
 
 ## 3. G.1.1 · Baseline
 
-| Check | Academic Edition (`f6c7a3d`, clean clone) | G.1 (`368acd3`, clean clone; `788441d` for the Enhanced spec) |
+| Check | Academic Edition (`f6c7a3d`, clean clone) | G.1 (clean clone of the work branch) |
 |---|---|---|
 | `npm run typecheck` | OK (after `npm ci --prefix tools/docs`: the documentation tools' isolated `yaml` and `mermaid` are needed by the root typecheck; pre-existing) | OK |
-| `vite build` | OK · `index-*.js` 1,487.08 kB | OK · `index-*.js` 1,497.17 kB (+10.09 kB: profiles, probe); `HelloModuleApp-*.js` 146.22 kB and the Basis transcoder (57.52 kB + 527.33 kB) are separate files, loaded only by the Hello Module view / KTX2 |
+| `vite build` | OK · `index-*.js` 1,487.08 kB | OK · `index-*.js` 1,495.80 kB (+8.72 kB: the complete-frame probe); separate files loaded only when needed: `graphicsProfile-*.js` 1.61 kB, `HelloModuleApp-*.js` 146.32 kB, the Basis transcoder (57.52 kB + 527.33 kB, KTX2 only) |
 | Unit (Vitest) | **252/252** (22 files, 19.3 s) | **267/267** (27 files): 252 original + 15 new |
-| E2E (Playwright, system Chrome, SwiftShader) | **122/122** in 22.7 min (load 3.27 → 7.43) | **125/125** in 22.9 min (load 7.97 → 7.62): 122 original + 3 new; Enhanced spec again 3/3 on `788441d` |
+| E2E (Playwright, system Chrome, SwiftShader) | **122/122** in 22.7 min (load 3.27 → 7.43) | `368acd3`: **125/125** in 22.9 min (122 original + 3 new). Final commit `97258ac`: **124/125** in 28.8 min — the one failure (`mission.spec.ts:252`, 5.9 min) ran while the lid was closed (macOS *Clamshell Sleep* 15:31:54–15:37:21); **re-run alone on the same commit: passed in 25.4 s**. The Enhanced spec also passed on `788441d` (3/3) |
 
 **Academic evidence not altered.** The suites ran in temporary clones outside the working copy: the E2E tests rewrite tracked screenshots (`docs/screenshots/…`), 107 files in the Academic clone, discarded with the clone. Nothing of the working copy, `main` or the tags was touched.
 
@@ -79,7 +79,7 @@ Isolated in `tools/enhanced/package.json` (exact versions, `package-lock.json` c
 | Piece | File | Behaviour |
 |---|---|---|
 | Profiles | `src/scene/enhanced/profiles.ts` | `legacy` (reference, default), `performance`, `balanced`, `cinematic` (**skeletons**, declared as such); selected once per page by `?gfx=` or `VITE_HRI_GFX`; unknown values rejected, never guessed; read-only for the page's lifetime; `window.__hriGraphics` |
-| Notice | `src/main.tsx` | only when the selection is not plain `legacy`: «Perfil gráfico «Balanced»: esqueleto, todavía no implementado (G.1). Se muestra la escena Legacy.» |
+| Notice | `src/apps/shared/graphicsProfile.tsx`, loaded dynamically by `src/main.tsx` (its static imports stay the Academic ones, verified by `verify-architecture.ts`) | only when the selection is not plain `legacy`: «Perfil gráfico «Balanced»: esqueleto, todavía no implementado (G.1). Se muestra la escena Legacy.» |
 | Asset manifest | `src/scene/enhanced/manifest.ts`, `public/enhanced/manifest.json` | schema `airport-hri-lab/enhanced-assets@1`: every file with SHA-256, bytes, kind and storage (`git`/`release`); every module with category (§5.11), pivot, nominal and measured size, triangles, materials, source and provenance |
 | Loader and lifecycle | `src/scene/enhanced/assets.ts` | three's `GLTFLoader` + Meshopt decoder (bundled, offline); bytes hashed and compared with the manifest **before** parsing (a mismatch is an error); reference counting; the last release disposes every geometry, material and texture of the module |
 | Placement | `src/scene/enhanced/placement.ts` | plan element → instance transform (`column` → PY-1…PY-5); unknown types refused |
@@ -175,6 +175,7 @@ Not in the table: A/B native run 1 (valid frames, but it started at load 14.36 j
 | EN-OBS-4 | glTF-Validator 2.0.0-dev.3.10 cannot decode `EXT_meshopt_compression` | the uncompressed GLB is validated as well (0/0/0) and the kit checks read the decoded file |
 | EN-OBS-5 | Blender 5.3.1 warns that `Material.use_nodes` / `World.use_nodes` will be removed in Blender 6.0 | no effect on 5.3.1 (pinned); to revisit if the pin changes |
 | EN-OBS-6 | The root typecheck of a clean clone needs `npm ci --prefix tools/docs` (and now `tools/enhanced`) because the tools' isolated dependencies are type-checked | pre-existing pattern; documented in «Try it» |
+| EN-OBS-7 | `manifest-check.ts` reports **6 expected divergences** on this branch, all of them academic outputs whose inputs the Enhanced Edition changes by design: (a) `src/apps/passenger/PassengerApp.tsx` (2 lines for the probe) is an input of the academic captures `docs/technical/renders/app/app_passenger_{ab,facturacion}_start.jpg`, generated at `7976663`; (b) `docs/assets/readme/facts.json` (the README figures of the Academic Edition) has `DECISIONS.md`, `docs/TRACEABILITY.md`, `references.json` and `architecture-verification.json` as inputs, and its generator `tools/docs/readme/facts.ts` refuses to run where `src/`/`tests/` differ from the academic tag (it only runs on the frozen Academic Edition) | not regenerated: they document the Academic Edition. The academic documentation checks otherwise pass on the branch (references 0 broken, translation 74/74, architecture 188/188, README 25/25, CITATION regression OK); the probe mount adds no line, so the code line anchors of `docs/ARCHITECTURE.md` stay valid |
 
 Limitations: the three Enhanced profiles render the legacy scene (skeletons); the P-4 session fields, the HRI invariance tests (G.2 minimal, G.3 complete) and KTX2 textures are later phases; the Hello Module view is a development view outside every mission.
 
@@ -182,7 +183,21 @@ Limitations: the three Enhanced profiles render the legacy scene (skeletons); th
 D-036 (Master Plan v1.0) and D-037…D-047 (P-1…P-11) recorded in [DECISIONS.md](../../DECISIONS.md); the traceability row «Enhanced visual environment» (D-037) in [TRACEABILITY.md](../TRACEABILITY.md); LICENSE section 8 lists the new `bpy` script (D-047). No new source in `SOURCE_REGISTER.md`.
 
 ## 9. Files changed (integration branch → `enhanced/g1-foundation`)
-@@FILES@@
+Against `enhanced/photorealistic-simulation` (`f6c7a3d`). **A** added, **M** modified. `src/sim/**` and `src/data/**`: none.
+
+| Area | Files | Purpose |
+|---|---|---|
+| App, new (A) | `src/scene/enhanced/{profiles,manifest,assets,placement,frameStats}.ts`, `src/scene/enhanced/FrameProbe.tsx`, `src/apps/enhanced/HelloModuleApp.tsx`, `src/apps/shared/graphicsProfile.tsx` | profiles, manifest, loader and lifecycle, placement, complete-frame probe, Hello Module view, profile notice |
+| App, modified (M) | `src/main.tsx` (two dynamic imports: the dev view and the profile notice), `src/apps/passenger/PassengerApp.tsx` and `src/apps/researcher/ResearcherApp.tsx` (**2 lines each, no line shifted**: probe only with `?probe=frame`), `src/styles.css` (classes used only by the notice and the dev view) | default pages unchanged |
+| Runtime assets (A) | `public/enhanced/manifest.json`, `public/enhanced/models/ytree_base.glb` (9,408 B), `public/enhanced/decoders/{THIRD_PARTY_NOTICES.md, basis/LICENSE, basis/NOTICE}` | kit and licence notices |
+| Kit sources (A) | `assets/enhanced/kit.json`, `assets/enhanced/blender/ytree_base.blend` | own work, all rights reserved |
+| Pipeline (A) | `tools/enhanced/{build-assets.ts, capture-hello.ts, summarize-bench.ts, package.json, package-lock.json}`, `tools/enhanced/blender/build_kit_module.py` (GPL-3.0-or-later) | Blender → GLB → manifest; captures; bench tables |
+| Tests (A) | `tests/unit/enhanced/{profiles,placement,frameStats,manifest,assets}.test.ts` (15 tests), `tests/e2e/enhanced-g1.spec.ts` (3 tests) | — |
+| Bench (A/M) | `bench/results/2026-12-16-enhanced-g1-*.json` (5 files); `tools/bench/defense-rehearsal.ts` (optional switches, default protocol unchanged) | §6 |
+| Documentation (A) | `docs/enhanced/{MASTER_PLAN,CODEX_REVIEW_MASTER_PLAN_v0.2,PERCEPTUAL_CHANGES,README}.md`, `docs/enhanced/g1/*` (captures, pipeline and browser reports), this report | — |
+| Documentation (M) | `DECISIONS.md` (D-036…D-047), `docs/TRACEABILITY.md` (D-037 row), `LICENSE` §8 (new `bpy` script), `README.md`, `README.es.md`, `CITATION.cff` (licence sentence without a number of scripts), `assets/MANIFEST.md` (Enhanced section), `.gitignore` | — |
+| Documentation tools (M) | `tools/docs/i18n/check-translation.ts` (two exceptions for the Enhanced additions) and the regenerated validation outputs in `docs/technical/validation/` (`manifest.json`, `references.json`, `architecture-verification.json`, README checks and previews, GitHub presentation) | academic checks green on the branch (EN-OBS-7) |
+
 
 ## 10. Next
 G.2 (pilot section, Master Plan §13) is **not started**; it waits for the review of these results.
