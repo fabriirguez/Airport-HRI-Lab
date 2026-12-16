@@ -24,6 +24,7 @@ Rule (Context §1): **every function of the simulator must serve a specific tech
 | C08 · 13 | Co-discovery | One device; "identified controller" field in the session; pause and resume of guiding | R2, R9 | F2-6 | 2 |
 | C09 · 14 | Wizard of Oz | Separate operator view; closed responses; start/end-of-turn mark; log of input, decision and presented response; "simulated voice" label | R6, R12 | F3-1…F3-3 | 3 |
 | C10 · 15 | Retrospective test | Local replay from events and positions; pause and jump to an instant with the same message and kiosk state | R8, R7 | F3-4, F3-5 | 3 |
+| Enhanced visual environment (D-037) | Supports C01, C03, C06, C10 | Recognisable, legible environment and robot (Maestro §6 «Demo · P2 environment»): own Blender kit placed from the plan, graphics profiles with `legacy` as the academic reference, HRI signals compared one by one with `legacy`, no change to behaviour, data or navigation | R7, R8, R10, R15 | EG-1 … EG-12 of `docs/enhanced/MASTER_PLAN.md` | Enhanced G.1–G.7 |
 
 ## 2. Experimental requirements R1–R15 → roadmap
 | Req. | Summary | Roadmap criterion/criteria | Phase | Status |

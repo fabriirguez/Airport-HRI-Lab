@@ -1,0 +1,13 @@
+{
+  "name": "airport-hri-lab-enhanced-tools",
+  "private": true,
+  "type": "module",
+  "description": "Enhanced Edition asset pipeline (Master Plan v1.0 §6.5, decision P-2): glTF-Transform, the Meshopt encoder and the Khronos glTF-Validator, pinned. Isolated from the app like tools/docs: install with `npm ci --prefix tools/enhanced`; nothing here is bundled into the simulator.",
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "meshoptimizer": "1.2.0"
+  }
+}

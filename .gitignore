@@ -21,3 +21,7 @@ assets/downloads/
 
 # Private reference material (copyrighted third-party images); never committed
 assets/reference-private/
+# Enhanced Edition (G.1): pipeline scratch (raw exports, Blender configs) and release packs fetched by script (P-7)
+tools/enhanced/.cache/
+assets/enhanced/cache/
+*.blend1

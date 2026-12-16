@@ -1,0 +1,105 @@
+{
+  "note": "Enhanced G.1 pipeline report (tools/enhanced/build-assets.ts). Geometric outputs (GLB, manifest) must be byte-identical on rebuild; the .blend and the PNG captures are visual outputs.",
+  "generator": {
+    "blender": "5.3.1",
+    "gltf-transform": "4.5.1",
+    "meshoptimizer": "1.2.0",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "build-assets": "tools/enhanced/build-assets.ts"
+  },
+  "modules": [
+    {
+      "id": "ytree_base",
+      "blenderSeconds": 15.301,
+      "raw": {
+        "bytes": 22828,
+        "sha256": "cc8e3a48048f04b47ec2047d875b61e9e3d13f90e702b30744be474f178dc3b2"
+      },
+      "uncompressed": {
+        "bytes": 22768,
+        "sha256": "268e08a433f530dcb0a98f1c4c3ac0a977a0d706e076d06d57d7468ae5e3e809"
+      },
+      "final": {
+        "path": "models/ytree_base.glb",
+        "bytes": 9408,
+        "sha256": "09626bde319d59da948ea7c079198eac02c4ebf2fe29d944033a5de2ed99a7d5"
+      },
+      "validator": {
+        "raw": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "validatorVersion": "2.0.0-dev.3.10"
+        },
+        "uncompressed": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "validatorVersion": "2.0.0-dev.3.10"
+        },
+        "final": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 2,
+          "numHints": 0,
+          "messages": [
+            {
+              "code": "UNSUPPORTED_EXTENSION",
+              "severity": 2,
+              "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.",
+              "pointer": "/extensionsUsed/0"
+            },
+            {
+              "code": "UNUSED_OBJECT",
+              "severity": 2,
+              "message": "This object may be unused.",
+              "pointer": "/buffers/0"
+            }
+          ],
+          "validatorVersion": "2.0.0-dev.3.10"
+        }
+      },
+      "checks": {
+        "problems": [],
+        "measuredSize": [
+          1.2,
+          1.2,
+          1.2
+        ],
+        "bounds": {
+          "min": [
+            -0.6,
+            0.00002,
+            -0.6
+          ],
+          "max": [
+            0.6,
+            1.19999,
+            0.6
+          ]
+        },
+        "maxRadialBelowBand": 0.60005,
+        "triangles": 888,
+        "materials": [
+          "M_steel_plate",
+          "M_concrete_base"
+        ],
+        "nodes": [
+          "ytree_base__plate",
+          "ytree_base__plinth",
+          "ytree_base"
+        ],
+        "meshes": 2
+      },
+      "failures": []
+    }
+  ],
+  "manifest": {
+    "sha256": "67bc8de22d205681d073d1f985e7e284597d286ecdf3fab9074b146f561bf281",
+    "bytes": 1623
+  }
+}

@@ -8,6 +8,7 @@ import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
 import { StaticBatch } from '../../scene/StaticBatch.tsx';
 import { RenderInfoProbe } from '../../scene/RenderInfoProbe.tsx';
+import { FrameProbe, frameProbeRequested } from '../../scene/enhanced/FrameProbe.tsx';
 import { openChannel, downloadJson, downloadText, type ChannelMsg, type ModeratorCmd } from '../shared/channel.ts';
 import { sessionCsvFiles } from '../../sim/export/csv.ts';
 import { buildLabel } from '../../sim/build/buildInfo.ts';
@@ -18,6 +19,8 @@ import type { Snapshot, ExportedSession } from '../../sim/mission/mission.ts';
 import type { SimEvent } from '../../sim/events/eventLog.ts';
 import { labelOf, placeForNotice } from '../shared/kioskCopy.ts';
 import { robotLookFor } from '../shared/robotLook.ts';
+/** Enhanced G.1: complete-frame probe only on request (`?probe=frame`); the default page is unchanged. */
+const FRAME_PROBE = frameProbeRequested(location.search);
 
 /** Static batching of the terminal (M-7). `?batch=off` renders the unbatched scene: only for the parity test. */
 const BATCH = new URLSearchParams(location.search).get('batch') !== 'off';
@@ -132,6 +135,7 @@ export function ResearcherApp() {
           <OrthographicCamera makeDefault position={[center[0] + 60, 70, center[2] + 60]} zoom={Math.min(9, 800 / PLAN.width)} near={-500} far={1000} />
           <MapControls target={center} enableRotate={false} />
           <RenderInfoProbe name="researcher" />
+          {FRAME_PROBE && <FrameProbe name="researcher" />}
           {BATCH ? <StaticBatch key={checkin ? 'checkin' : 'plain'}><Terminal plan={PLAN} checkin={checkin} showRoof={false} /></StaticBatch> : <Terminal plan={PLAN} checkin={checkin} showRoof={false} />}
           {snap && <RobotActor pose={() => ({ x: snapRef.current!.robot.position.x, y: snapRef.current!.robot.position.y, heading: snapRef.current!.robot.heading })} look={robotLookFor(snap)} />}
           {snap && <PassengerAvatar pose={() => ({ x: snapRef.current!.passenger.position.x, y: snapRef.current!.passenger.position.y, heading: snapRef.current!.passenger.heading })} />}
