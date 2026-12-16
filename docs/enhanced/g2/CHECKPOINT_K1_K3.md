@@ -36,11 +36,12 @@ Blender 5.3.1 (Cycles, CPU): ![](roof_bay-blender-cycles.jpg) ![](ytree_upper-bl
 | Item | Result |
 |---|---|
 | Geometry sources | unit tests: kit roof = `roofY` of `Terminal.tsx`; bay = one period, depth = plan height, v1.0 skylight/rib/strip layout; PY-2 trunk, reach and colour; facades span their glass elements; placements from the plan |
-| Tests | typecheck OK · unit **278/278** (271 + 7) · Enhanced E2E not yet extended (after the checkpoint) |
+| Tests | typecheck OK · unit **278/278** (271 + 7) · Enhanced E2E (G.1 spec) 3/3; the pilot E2E comes after the checkpoint |
 | Reproducibility | `build-assets.ts --check`: manifest and 5 GLBs byte-identical |
 | Offline | 0 external requests (all captures) |
 | Memory | legacy → pilot → legacy, twice on one page: geometries 80 → 114 → **80**, textures 16 → 20 → **16**, kit registry empty after each release |
-| Documentation checks | references 0 broken · translation 74/74 · architecture 188/188 |
+| Documentation checks | references 0 broken · translation 74/74 · architecture 188/188 · `manifest-check.ts` the 6 expected divergences (EN-OBS-7) |
+| No local paths | the factory UI of Blender keeps a File Browser whose directory is the user's home, and `ytree_base.blend` of G.1 carried it; the script now clears it before saving and every kit `.blend` was rebuilt without it (GLBs unchanged). The academic `docs/technical/models/robot/companero.blend` has the same field; it is frozen academic evidence and is **not** changed here |
 | Cost at the stations (renderer counters, informative) | pilot vs legacy: calls 38–86 vs 40–82, triangles 55–63 k vs 24–30 k, programs 16–20 vs 7–9. The pilot view does not batch the legacy scene, so these are not the §8.2 figures: the benchmark (GN-1) runs in context after the checkpoint |
 
 ## For the review

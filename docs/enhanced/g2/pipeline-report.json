@@ -10,7 +10,7 @@
   "modules": [
     {
       "id": "ytree_base",
-      "blenderSeconds": 14.786,
+      "blenderSeconds": 15.299,
       "raw": {
         "bytes": 22828,
         "sha256": "cc8e3a48048f04b47ec2047d875b61e9e3d13f90e702b30744be474f178dc3b2"
@@ -102,7 +102,7 @@
     },
     {
       "id": "roof_bay",
-      "blenderSeconds": 23.031,
+      "blenderSeconds": 23.781,
       "raw": {
         "bytes": 792864,
         "sha256": "e8b1fc1de1fa7d6f4f0eb1e127d98e06b3a3c09c8971bcc37e56f0c15207c374"
@@ -219,7 +219,7 @@
     },
     {
       "id": "ytree_upper",
-      "blenderSeconds": 7.408,
+      "blenderSeconds": 7.264,
       "raw": {
         "bytes": 44312,
         "sha256": "562d015e7160bb86a291f2068998ba84c5b565791d8773e31a42181f534938d7"
@@ -311,7 +311,7 @@
     },
     {
       "id": "facade_s2",
-      "blenderSeconds": 11.439,
+      "blenderSeconds": 11.609,
       "raw": {
         "bytes": 16584,
         "sha256": "f6cca487eb606fc0f68b6f6acc59551c88d48be4092855895e684c547c0067a9"
@@ -406,7 +406,7 @@
     },
     {
       "id": "facade_s3",
-      "blenderSeconds": 14.679,
+      "blenderSeconds": 24.512,
       "raw": {
         "bytes": 31880,
         "sha256": "6f66663c0f6e2b35de752387f98b9d86050c3d9c45c84c16cae1c6467bef3231"

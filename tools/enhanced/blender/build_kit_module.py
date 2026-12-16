@@ -338,6 +338,13 @@ world = bpy.data.worlds.new('studio_world'); scene.world = world; world.use_node
 world.node_tree.nodes['Background'].inputs['Color'].default_value = srgb_to_linear('#dfe6ec'); world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.8
 
 # ---- save the editable .blend (compressed; no .blend1 backup; nothing external to remap)
+# no local path in the saved file: the factory UI keeps a File Browser (Shading workspace) whose directory is the user's home;
+# the field is a fixed buffer, so it is overwritten in full before it is reset
+for sc in bpy.data.screens:
+    for area in sc.areas:
+        for sp in area.spaces:
+            prm = getattr(sp, 'params', None) if sp.type == 'FILE_BROWSER' else None
+            if prm is not None: prm.directory = b'/' * 1000; prm.directory = b'//'
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=cfg['outBlend'], compress=True)
 

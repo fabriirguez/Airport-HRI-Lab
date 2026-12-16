@@ -13593,14 +13593,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "e2acacfd021fd5a488250ed693d57c93664a36c5",
+      "toolsCommit": "c931e85c5c306c68bdb5b708a111c322168d81c4",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/references.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-16T21:41:32.839Z"
+      "generatedAt": "2026-12-16T21:45:28.984Z"
     },
     "docs/technical/validation/reproducibility.json": {
       "path": "docs/technical/validation/reproducibility.json",
