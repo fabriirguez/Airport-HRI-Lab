@@ -75,11 +75,11 @@ test('G.1 Hello Module: Blender GLB verified, rendered, released and reloaded in
 
 test('G.1 graphics profiles: legacy by default without notice; the Enhanced profiles are declared skeletons', async ({ page }) => {
   await page.goto('/?participant=G1');
-  await page.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown }).__hri), undefined, { timeout: 20_000 });
+  await page.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown; __hriGraphics?: unknown }).__hri && (window as unknown as { __hriGraphics?: unknown }).__hriGraphics), undefined, { timeout: 20_000 });
   expect(await page.evaluate(() => (window as unknown as { __hriGraphics: { id: string; source: string } }).__hriGraphics)).toMatchObject({ id: 'legacy', source: 'default', status: 'reference', implemented: true });
   await expect(page.getByTestId('graphics-profile-notice')).toHaveCount(0);
   await page.goto('/?participant=G1&gfx=balanced');
-  await page.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown }).__hri), undefined, { timeout: 20_000 });
+  await page.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown; __hriGraphics?: unknown }).__hri && (window as unknown as { __hriGraphics?: unknown }).__hriGraphics), undefined, { timeout: 20_000 });
   expect(await page.evaluate(() => (window as unknown as { __hriGraphics: unknown }).__hriGraphics)).toMatchObject({ id: 'balanced', source: 'url', status: 'skeleton', implemented: false });
   await expect(page.getByTestId('graphics-profile-notice')).toContainText('esqueleto, todavía no implementado');
 });
