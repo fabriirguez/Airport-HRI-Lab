@@ -15,11 +15,13 @@ import { placementsFor } from '../../scene/enhanced/placement.ts';
 import { FrameProbe } from '../../scene/enhanced/FrameProbe.tsx';
 
 const MODULE_ID = 'ytree_base';
+// Kit-owned GPU objects created and released by this view (InstancedMesh buffers are not counted by renderer.info.memory)
+const kitCounters = { instancedCreated: 0, instancedDisposed: 0 };
 // the sector without the legacy trees, so that the kit bases do not overlap the v1.0 bases (development view only)
 const PLAN_NO_TREES = { ...PLAN, elements: PLAN.elements.filter((e) => e.type !== 'column') };
 
 interface Info { calls: number; triangles: number; geometries: number; textures: number; programs: number | null }
-interface HelloState { manifest: { ok: boolean; sha256: string | null; kitVersion: string | null; error: string | null }; module: null | { id: string; verified: boolean; expectedSha256: string; actualSha256: string; bytes: number; meshes: number; triangles: number; materials: number; textures: number }; mounted: boolean; mode: 'studio' | 'sector'; instances: number; info: Info | null; held: Record<string, number> }
+interface HelloState { manifest: { ok: boolean; sha256: string | null; kitVersion: string | null; error: string | null }; module: null | { id: string; verified: boolean; expectedSha256: string; actualSha256: string; bytes: number; meshes: number; triangles: number; materials: number; textures: number }; mounted: boolean; mode: 'studio' | 'sector'; instances: number; info: Info | null; held: Record<string, number>; kit: { instancedCreated: number; instancedDisposed: number } }
 
 /** Image-based light generated in code (three's RoomEnvironment): no file, no network (R15). Disposed on unmount. */
 function CodeEnvironment({ intensity = 0.55 }: { intensity?: number }) {
@@ -50,12 +52,12 @@ function ModuleView({ registry, loaded, mode, onInstances }: { registry: AssetRe
       const im = new THREE.InstancedMesh(mesh.geometry, mesh.material, places.length);
       im.name = `${mesh.name}:instances`;
       places.forEach((p, i) => { q.setFromAxisAngle(up, p.rotationY); m4.compose(new THREE.Vector3(...p.position), q, new THREE.Vector3(...p.scale)).multiply(mesh.matrixWorld); im.setMatrixAt(i, m4); });
-      im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere();
+      im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); kitCounters.instancedCreated++;
       group.add(im);
     });
     return { group, count: places.length };
   }, [mode, loaded]);
-  useEffect(() => { onInstances(sector ? sector.count : 1); return () => { if (sector) for (const c of sector.group.children) (c as THREE.InstancedMesh).dispose(); }; }, [sector, onInstances]);
+  useEffect(() => { onInstances(sector ? sector.count : 1); return () => { if (sector) for (const c of sector.group.children) { (c as THREE.InstancedMesh).dispose(); kitCounters.instancedDisposed++; } }; }, [sector, onInstances]);
   if (sector) return <primitive object={sector.group} dispose={null} />;
   return <primitive object={loaded.scene} dispose={null} />;
 }
@@ -123,7 +125,7 @@ export function HelloModuleApp() {
   const state: HelloState = {
     manifest: { ok: Boolean(manifest), sha256: manifest?.sha256 ?? null, kitVersion: manifest?.manifest.kitVersion ?? null, error: manifestError },
     module: loaded ? { id: loaded.module.id, verified: loaded.actualSha256 === loaded.expectedSha256, expectedSha256: loaded.expectedSha256, actualSha256: loaded.actualSha256, bytes: loaded.bytes, ...loaded.stats } : null,
-    mounted: Boolean(loaded), mode, instances: loaded ? instances : 0, info, held: registry.held(),
+    mounted: Boolean(loaded), mode, instances: loaded ? instances : 0, info, held: registry.held(), kit: { ...kitCounters },
   };
   const stateRef = useRef(state); stateRef.current = state;
   useEffect(() => { (window as unknown as { __hriEnhanced?: unknown }).__hriEnhanced = { state: () => stateRef.current }; return () => { delete (window as unknown as { __hriEnhanced?: unknown }).__hriEnhanced; }; }, []);

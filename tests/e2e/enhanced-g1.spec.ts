@@ -14,7 +14,7 @@ async function blockExternal(context: BrowserContext): Promise<string[]> {
   });
   return attempted;
 }
-type HelloState = { manifest: { ok: boolean; sha256: string | null }; module: null | { verified: boolean; triangles: number; materials: number; actualSha256: string; expectedSha256: string }; mounted: boolean; instances: number; info: null | { geometries: number; textures: number; calls: number }; held: Record<string, number> };
+type HelloState = { manifest: { ok: boolean; sha256: string | null }; module: null | { verified: boolean; triangles: number; materials: number; actualSha256: string; expectedSha256: string }; mounted: boolean; mode: 'studio' | 'sector'; instances: number; info: null | { geometries: number; textures: number; calls: number }; held: Record<string, number>; kit: { instancedCreated: number; instancedDisposed: number } };
 const hello = (p: Page) => p.evaluate(() => (window as unknown as { __hriEnhanced?: { state(): unknown } }).__hriEnhanced?.state() ?? null) as Promise<HelloState | null>;
 const settledInfo = async (p: Page) => { await p.waitForTimeout(600); return (await hello(p))!.info!; };
 
@@ -47,6 +47,21 @@ test('G.1 Hello Module: Blender GLB verified, rendered, released and reloaded in
   const released2 = await settledInfo(page);
   expect(released2.geometries).toBe(released.geometries); expect(released2.textures).toBe(released.textures);
   // placement from the plan: five instances on PY-1…PY-5
+  await page.getByTestId('hello-load').click();
+  await expect(page.getByTestId('hello-verified')).toBeVisible({ timeout: 30_000 });
+  await page.getByTestId('hello-mode').click();
+  await expect.poll(async () => (await hello(page))!.instances).toBe(5);
+  // Enhanced resources are freed even after the sector (legacy <Terminal>) was shown: back to the studio and release —
+  // the kit geometries return exactly to the baseline and every InstancedMesh created is disposed. Legacy textures that
+  // <Terminal> leaves after unmounting are a documented v1.0 behaviour (EN-OBS-1, for G.4) and are not asserted here.
+  await page.getByTestId('hello-mode').click();
+  await expect.poll(async () => (await hello(page))!.mode).toBe('studio');
+  await page.getByTestId('hello-release').click();
+  await expect(page.getByTestId('hello-released')).toBeVisible();
+  await expect.poll(async () => (await hello(page))!.held).toEqual({});
+  const afterSector = await settledInfo(page), kit = (await hello(page))!.kit;
+  expect(afterSector.geometries).toBe(released.geometries);
+  expect(kit.instancedCreated).toBeGreaterThan(0); expect(kit.instancedDisposed).toBe(kit.instancedCreated);
   await page.getByTestId('hello-load').click();
   await expect(page.getByTestId('hello-verified')).toBeVisible({ timeout: 30_000 });
   await page.getByTestId('hello-mode').click();
