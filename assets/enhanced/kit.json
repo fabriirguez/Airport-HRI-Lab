@@ -1,0 +1,27 @@
+{
+  "schema": "airport-hri-lab/enhanced-kit@1",
+  "$comment": "Authoring configuration of the Enhanced Edition kit (Master Plan v1.0 §6). tools/enhanced/build-assets.ts reads it, drives Blender, optimises and validates the GLB and writes public/enhanced/manifest.json. UI-facing strings are in Spanish (D-035). Own work, all rights reserved (LICENSE §1).",
+  "kitVersion": "g1-hello.1",
+  "blender": "5.3.1",
+  "modules": [
+    {
+      "id": "ytree_base",
+      "title": "Base de hormigón del árbol en Y",
+      "category": "A",
+      "pivot": "centro del apoyo en el suelo: x = z = 0 en el eje, y = 0 en el suelo (ejes glTF, metros)",
+      "nominalSize": [1.2, 1.2, 1.2],
+      "budget": { "triangles": 2000, "materials": 2 },
+      "placement": { "planType": "column", "anchor": "centro del círculo del pilar en el plano" },
+      "referenceEnvelope": { "kind": "circle", "radius": 0.6, "tolerance": 0.02, "source": "círculo de PY-1…PY-5 en el plano, r = 0,6 m (§5.11, categoría A)" },
+      "provenance": "SUPUESTO DE SIMULACIÓN: medidas de la base v1.0 (Terminal.tsx L101: Ø 1,20 m en el suelo, Ø 0,90 m a 1,20 m; D-029). El chaflán y la placa de acero son detalles de diseño propios (G.1)",
+      "geometry": { "height": 1.2, "radiusBottom": 0.6, "radiusTopAtNominal": 0.45, "concreteHeight": 1.17, "plateRadius": 0.4, "segments": 64, "chamfer": 0.015 },
+      "materials": [
+        { "name": "M_concrete_base", "baseColor": "#b9b4aa", "metallic": 0.0, "roughness": 0.85 },
+        { "name": "M_steel_plate", "baseColor": "#5e6872", "metallic": 0.8, "roughness": 0.35 }
+      ],
+      "extras": { "kitModule": "ytree_base", "category": "A", "license": "All rights reserved (LICENSE section 1)" },
+      "blend": "assets/enhanced/blender/ytree_base.blend",
+      "glb": "models/ytree_base.glb"
+    }
+  ]
+}

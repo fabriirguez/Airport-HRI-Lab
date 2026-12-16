@@ -31,3 +31,13 @@ They are downloaded again by URL (SOURCE_REGISTER) if lost.
 - **Extended M-10 criterion:** a test that fails if `git ls-files` contains image files under `assets/reference*/` or `public/` not declared as in-house in this manifest, plus a manual review of the history before sharing.
 
 Pending evaluation (not downloaded): Kenney Furniture Kit (CC0, A-01), Quaternius Ultimate Furniture / Background Posed Humans (declared CC0, A-02), Poly Haven props (CC0, A-03). See `docs/research/ASSETS_3D.md`.
+
+## Enhanced Edition (G.1, 2026-12-16)
+Own work (D-041: models, materials and textures exclusively own): the kit configuration `assets/enhanced/kit.json`, the Blender sources `assets/enhanced/blender/*.blend` and the runtime files `public/enhanced/models/*.glb` with `public/enhanced/manifest.json` (SHA-256 of every file), built by `tools/enhanced/build-assets.ts`. All rights reserved (LICENSE section 1); the Blender Python script that builds them is GPL-3.0-or-later (LICENSE section 8).
+
+Third-party **software** shipped in the build (not assets; licences kept, notices in `public/enhanced/decoders/THIRD_PARTY_NOTICES.md`):
+
+| File / folder | Origin | License | Attribution required | Use |
+|---|---|---|---|---|
+| Basis Universal transcoder (`basis_transcoder.{js,wasm}`, emitted by Vite into the build from `three/examples/jsm/libs/basis/`, referenced by `KTX2Loader`) | `three` 0.187.0, unmodified | Apache-2.0 (Binomial LLC) | Yes: `public/enhanced/decoders/basis/LICENSE` and `NOTICE` ship with every build | KTX2 texture transcoding, offline |
+| meshoptimizer decoder (bundled by Vite from `three/examples/jsm/libs/meshopt_decoder.module.js`) | `three` 0.187.0 | MIT (Arseny Kapoulkine) | Yes: notice in `THIRD_PARTY_NOTICES.md` | Meshopt-compressed GLB, offline |

@@ -10,7 +10,7 @@ import { WIZARD_CHANNEL } from '../../sim/wizard/script.ts';
 import { NO_INPUT } from '../../sim/passenger/passengerController.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
-import { RenderInfoProbe } from '../../scene/RenderInfoProbe.tsx';
+import { RenderInfoProbe } from '../../scene/RenderInfoProbe.tsx'; import { FrameProbe, frameProbeRequested } from '../../scene/enhanced/FrameProbe.tsx'; // Enhanced G.1: complete-frame probe only with ?probe=frame (same line: the line anchors cited by docs/ARCHITECTURE.md stay valid)
 import { StaticBatch } from '../../scene/StaticBatch.tsx';
 import { useMissionUi } from '../../state/missionStore.ts';
 import { openChannel, PASSENGER_LOCK, type ChannelMsg } from '../shared/channel.ts';
@@ -423,7 +423,7 @@ export function PassengerApp() {
         {camera === 'observeRobot' && <PassengerAvatar pose={() => ({ x: sim.passenger.position.x, y: sim.passenger.position.y, heading: sim.passenger.heading })} />}
         <SimDriver stepper={stepper} />
         <CameraRig sim={sim} />
-        <RenderInfoProbe name="passenger" />
+        <RenderInfoProbe name="passenger" />{frameProbeRequested(location.search) && <FrameProbe name="passenger" />}
       </Canvas>
       <div className="disclaimer" role="note">Prototipo académico · escenario hipotético T4-P2 · no es la interfaz real del robot de Incheon</div>
       {/* overlays in reading order (block 8, WCAG 2.4.3 / 1.3.2): task, controls (bottom left), board, robot panel (bottom

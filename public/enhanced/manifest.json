@@ -1,0 +1,54 @@
+{
+  "schema": "airport-hri-lab/enhanced-assets@1",
+  "kitVersion": "g1-hello.1",
+  "license": "Own work. All rights reserved (LICENSE section 1); third-party decoders: decoders/THIRD_PARTY_NOTICES.md",
+  "generator": {
+    "blender": "5.3.1",
+    "gltf-transform": "4.5.1",
+    "meshoptimizer": "1.2.0",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "build-assets": "tools/enhanced/build-assets.ts"
+  },
+  "files": [
+    {
+      "path": "models/ytree_base.glb",
+      "sha256": "09626bde319d59da948ea7c079198eac02c4ebf2fe29d944033a5de2ed99a7d5",
+      "bytes": 9408,
+      "kind": "glb",
+      "storage": "git"
+    }
+  ],
+  "modules": [
+    {
+      "id": "ytree_base",
+      "file": "models/ytree_base.glb",
+      "title": "Base de hormigón del árbol en Y",
+      "category": "A",
+      "pivot": "centro del apoyo en el suelo: x = z = 0 en el eje, y = 0 en el suelo (ejes glTF, metros)",
+      "nominalSize": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "measuredSize": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "triangles": 888,
+      "materials": [
+        "M_steel_plate",
+        "M_concrete_base"
+      ],
+      "source": {
+        "blend": "assets/enhanced/blender/ytree_base.blend",
+        "script": "tools/enhanced/blender/build_kit_module.py"
+      },
+      "placement": {
+        "planType": "column",
+        "anchor": "centro del círculo del pilar en el plano"
+      },
+      "provenance": "SUPUESTO DE SIMULACIÓN: medidas de la base v1.0 (Terminal.tsx L101: Ø 1,20 m en el suelo, Ø 0,90 m a 1,20 m; D-029). El chaflán y la placa de acero son detalles de diseño propios (G.1)"
+    }
+  ]
+}

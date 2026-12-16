@@ -7,7 +7,7 @@ import { PLAN, CHECKIN, SCENARIOS } from '../../data/mission.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
 import { StaticBatch } from '../../scene/StaticBatch.tsx';
-import { RenderInfoProbe } from '../../scene/RenderInfoProbe.tsx';
+import { RenderInfoProbe } from '../../scene/RenderInfoProbe.tsx'; import { FrameProbe, frameProbeRequested } from '../../scene/enhanced/FrameProbe.tsx'; // Enhanced G.1: complete-frame probe only with ?probe=frame (same line: the line anchors cited by docs/ARCHITECTURE.md stay valid)
 import { openChannel, downloadJson, downloadText, type ChannelMsg, type ModeratorCmd } from '../shared/channel.ts';
 import { sessionCsvFiles } from '../../sim/export/csv.ts';
 import { buildLabel } from '../../sim/build/buildInfo.ts';
@@ -131,7 +131,7 @@ export function ResearcherApp() {
           <color attach="background" args={['#eef1f4']} />
           <OrthographicCamera makeDefault position={[center[0] + 60, 70, center[2] + 60]} zoom={Math.min(9, 800 / PLAN.width)} near={-500} far={1000} />
           <MapControls target={center} enableRotate={false} />
-          <RenderInfoProbe name="researcher" />
+          <RenderInfoProbe name="researcher" />{frameProbeRequested(location.search) && <FrameProbe name="researcher" />}
           {BATCH ? <StaticBatch key={checkin ? 'checkin' : 'plain'}><Terminal plan={PLAN} checkin={checkin} showRoof={false} /></StaticBatch> : <Terminal plan={PLAN} checkin={checkin} showRoof={false} />}
           {snap && <RobotActor pose={() => ({ x: snapRef.current!.robot.position.x, y: snapRef.current!.robot.position.y, heading: snapRef.current!.robot.heading })} look={robotLookFor(snap)} />}
           {snap && <PassengerAvatar pose={() => ({ x: snapRef.current!.passenger.position.x, y: snapRef.current!.passenger.position.y, heading: snapRef.current!.passenger.heading })} />}

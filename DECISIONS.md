@@ -433,3 +433,42 @@ Update 2026-12-02 (Work's review of 671eed7):
 - **Alternatives discarded:**
   - Bilingual documents: they double the maintenance.
   - Translating the user interface of the simulator: it would change `src/` and the tagged version.
+
+## D-036 · 2026-12-16 · **accepted** (Fabricio, 2026-12-16, after ChatGPT Work's review of v0.3 and of the PR #25 diff) · Enhanced Edition: Master Plan v1.0
+- **Context:** after the Academic Edition v1.0, a new stage upgrades the visual quality of the *interactive* simulator (Blender, glTF, real-time rendering). Plan: `docs/enhanced/MASTER_PLAN.md` (v1.0, approved; G.0 closed on 2026-12-16).
+- **Decision:** modular architecture Blender → GLB → three.js driven by the plan (kit modules placed and instanced from the floor-plan JSON; HRI and wayfinding surfaces stay code-driven); a `legacy` mode that is the Academic Edition scene; three profiles `performance`, `balanced`, `cinematic`; separation between representation and functional logic; offline operation (R15). Work on `enhanced/photorealistic-simulation` (created from `f6c7a3d`), by branches and PRs; nothing of the Enhanced Edition reaches `main` before G.7.
+- **Unchanged:** academic tags, releases and rulesets; `src/data`; the behaviour of the simulation (only the `src/sim` changes listed in EG-1 of the plan, each with its test).
+- **The eleven decisions of the plan** are recorded as D-037 … D-047 (P-1 … P-11).
+
+## D-037 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-1: scope in the traceability matrix
+A specific row «Enhanced visual environment» in `docs/TRACEABILITY.md`, tied to Maestro §6 and to cases C01, C03, C06 and C10; its criteria are EG-1 … EG-12 of the plan.
+
+## D-038 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-2: development toolchain
+Only the strictly necessary development tools, pinned, licences recorded: Blender 5.3.1 (already installed), `@gltf-transform/core|extensions|functions` 4.5.1, `meshoptimizer` 1.2.0, `gltf-validator` 2.0.0-dev.3.10, isolated in `tools/enhanced/package.json` (not bundled). KTX-Software is installed when needed in G.2. No new runtime dependency: the decoders come from the installed `three` 0.187.0.
+
+## D-039 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-3: profile of pilot and study sessions
+Explicit and mandatory selection of the graphics profile in `pilot` and `study` sessions; `balanced` recommended once validated, `performance` as alternative; `legacy` remains available as the academic reference. Enforced when the Enhanced profiles become usable for sessions, together with D-040.
+
+## D-040 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-4: graphics profile in the exported data
+The profile, its version and a verifiable identifier of the visual resources are recorded in the session (plan §5.10), with compatibility with Academic Edition sessions and Replay preserved. The profile cannot change during a session.
+
+## D-041 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-5: own material only
+Exclusively own models, materials and textures for Enhanced v1.0, without prejudice to the software dependencies and their licences.
+
+## D-042 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-6: facade module
+9 m primary facade module (T-13, a 2002 design-phase document), distinguishing the primary structure from secondary subdivisions (the latter a SIMULATION ASSUMPTION); to be confirmed visually in G.2. `legacy` keeps the ≈ 3 m mullions of v1.0.
+
+## D-043 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-7: hybrid storage
+Light resources in Git, heavy resources in immutable releases fetched and verified by SHA-256; reproducible installation; offline execution after installation; `legacy` and `performance` work from a clone alone.
+
+## D-044 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-8: documented visual fixes
+The documented observations (T4-OBS-1…4, OBS-1…3) are corrected only in the Enhanced Edition; `legacy` keeps v1.0. Fixes affecting HRI signals (T4-OBS-3, OBS-2) are perceptual changes, documented in `docs/enhanced/PERCEPTUAL_CHANGES.md`.
+
+## D-045 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-9: robot screen resolution
+The original resolution of Compañero's screens (512 × 352; label 512 × 104; pennant 192 × 256) in every research session; higher resolution only in Cinematic captures and recordings.
+
+## D-046 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-10: the main version
+The Enhanced Edition may become the main version of the repository only when it is completely validated (G.6) and its publication is authorised (G.7); the academic tags and releases stay intact.
+
+## D-047 · 2026-12-16 · **accepted** (Fabricio; applied by PR #25, merged at `f6c7a3d`) · Enhanced P-11: licence of the published Blender Python scripts
+GPL-3.0-or-later for the published scripts that use the `bpy` API (LICENSE section 8), including every earlier version (commits, branches, tags and generated source archives); all rights reserved for every other original contribution; third-party licences respected. New `bpy` scripts are added to LICENSE section 8 in the PR that publishes them (G.1: `tools/enhanced/blender/build_kit_module.py`).
