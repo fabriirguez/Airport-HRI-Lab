@@ -1,15 +1,28 @@
 {
   "note": "GitHub rendering of both READMEs (authenticated API, the HTML github.com shows) checked against the tree of the same commit on GitHub. No browser session: the visual check in light and dark themes and on a phone is left to a person.",
   "repository": "fabriirguez/Airport-HRI-Lab",
-  "ref": "docs/publicacion",
-  "sha": "fc74e94ccedb1033385d3573fa6c40f2eb820055",
+  "ref": "docs/bpy-scripts-license",
+  "sha": "83ef5463811ac3b47f7cd4f6b236503e8d57a5a7",
   "settings": {
-    "visibility": "private",
+    "visibility": "public",
     "defaultBranch": "main",
-    "description": "Airport HRI Lab — Human-Robot Interaction & Usability Research Environment (3D web simulator, academic prototype)",
+    "description": "Airport HRI Lab · academic 3D web simulator for passenger–service robot interaction research: the guide robot «Compañero» in a didactic reconstruction of the T4-P2 check-in sector (Madrid-Barajas). React · TypeScript · Three.js. Academic Edition v1.0: engineering documentation A–F and demonstration video. All rights reserved.",
     "homepage": null,
-    "topics": [],
-    "license": null
+    "topics": [
+      "academic-project",
+      "airport",
+      "hri",
+      "human-robot-interaction",
+      "react-three-fiber",
+      "research-software",
+      "service-robot",
+      "simulator",
+      "threejs",
+      "typescript",
+      "usability",
+      "wizard-of-oz"
+    ],
+    "license": "NOASSERTION"
   },
   "treeTruncated": false,
   "citation": {
@@ -20,7 +33,7 @@
   "pages": [
     {
       "doc": "README.md",
-      "htmlBytes": 51602,
+      "htmlBytes": 51716,
       "headings": 11,
       "images": 23,
       "imagesMissing": [],
@@ -52,13 +65,13 @@
       ],
       "pictureSources": [],
       "darkLightPairs": 0,
-      "links": 115,
+      "links": 116,
       "brokenLinks": [],
       "mermaid": 2
     },
     {
       "doc": "README.es.md",
-      "htmlBytes": 53563,
+      "htmlBytes": 53690,
       "headings": 11,
       "images": 23,
       "imagesMissing": [],
@@ -90,7 +103,7 @@
       ],
       "pictureSources": [],
       "darkLightPairs": 0,
-      "links": 116,
+      "links": 117,
       "brokenLinks": [],
       "mermaid": 2
     }

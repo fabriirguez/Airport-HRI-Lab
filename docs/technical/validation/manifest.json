@@ -12805,8 +12805,8 @@
     "docs/technical/validation/github-presentation.json": {
       "path": "docs/technical/validation/github-presentation.json",
       "format": "json",
-      "bytes": 3180,
-      "sha256": "6d46227654dfe45ab15193c0d1ae13d7185da3d6c39f405923f2841eccf2a23c",
+      "bytes": 3685,
+      "sha256": "32d2c45a133aa5b02ffc8b253c1cce387160a43e2a8a4208f464dbcc811cb77a",
       "reproducibility": "documentary",
       "sources": [
         {
@@ -12815,18 +12815,18 @@
         },
         {
           "path": "README.md",
-          "sha256": "b61673b295a0fdd74cd879ba307469a6399626b98c1195cfdebac8b2afd9fe56"
+          "sha256": "165be8032ce0ead3c8d328a3d998dadb883e44c442793ed4f61f75a31c9c6883"
         },
         {
           "path": "README.es.md",
-          "sha256": "c7f449255a1cb94dc7dd1d5f1a530a84eb4ba340ca7a275381be1c78d7cc9dbb"
+          "sha256": "3c7c281274f7006a61d9cff0d42744b8c7c45ff8e65da016225522d3271b1700"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "fc74e94ccedb1033385d3573fa6c40f2eb820055",
+      "toolsCommit": "83ef5463811ac3b47f7cd4f6b236503e8d57a5a7",
       "toolsTreeClean": false,
-      "command": "node --no-warnings tools/docs/validation/github-presentation.ts --ref docs/publicacion",
+      "command": "node --no-warnings tools/docs/validation/github-presentation.ts --ref docs/bpy-scripts-license",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
@@ -12834,7 +12834,7 @@
       "limitations": [
         "Read from GitHub at the commit given in «sha»; depends on GitHub rendering at that date."
       ],
-      "generatedAt": "2026-12-15T23:01:20.026Z"
+      "generatedAt": "2026-12-16T12:14:34.262Z"
     },
     "docs/technical/validation/gltf-regression.json": {
       "path": "docs/technical/validation/gltf-regression.json",
