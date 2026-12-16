@@ -78,6 +78,39 @@ def box_strip(xs, bottom, top, z0, z1):
     F.append((3, 2, 1, 0)); e = 4 * (n - 1); F.append((e, e + 1, e + 2, e + 3))
     return V, F
 
+def sweep(xs, ring):
+    # a closed tube along x: ring(x) gives the cross-section as a list of (y, z) points, counter-clockwise seen from +x
+    V, F, n = [], [], None
+    for x in xs:
+        pts = ring(x); n = len(pts); V += [(x, y, z) for (y, z) in pts]
+    for i in range(len(xs) - 1):
+        a, c = n * i, n * (i + 1)
+        for k in range(n): F.append((a + k, c + k, c + (k + 1) % n, a + (k + 1) % n))  # outward
+    F.append(tuple(range(n))); e = n * (len(xs) - 1); F.append(tuple(e + k for k in range(n))[::-1])
+    return V, F
+
+def chamfered_rect(yc, zc, h, w, c):
+    # rectangle h (y) × w (z) centred on (yc, zc) with 45° chamfers of size c
+    y0, y1, z0, z1 = yc - h / 2, yc + h / 2, zc - w / 2, zc + w / 2
+    return [(y0 + c, z0), (y0, z0 + c), (y0, z1 - c), (y0 + c, z1), (y1 - c, z1), (y1, z1 - c), (y1, z0 + c), (y1 - c, z0)]
+
+def boxes(bxs):
+    # closed axis-aligned boxes (x0, x1, y0, y1, z0, z1), outward faces, merged into one vertex/face list
+    V, F = [], []
+    for (x0, x1, y0, y1, z0, z1) in bxs:
+        b = len(V)
+        V += [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
+        F += [tuple(b + i for i in q) for q in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (3, 7, 6, 2), (0, 4, 7, 3), (1, 2, 6, 5))]
+    return V, F
+
+def tile_noise(np, n, cells, rng):
+    # tileable value noise: a cells × cells random grid, smooth-step bilinear interpolation, wrapping at the edges
+    g = rng.random((cells, cells)); t = np.arange(n) * cells / n; i0 = np.floor(t).astype(int); f = t - i0
+    f = f * f * (3 - 2 * f); i1 = (i0 + 1) % cells
+    a = g[np.ix_(i0, i0)] * (1 - f)[None, :] + g[np.ix_(i0, i1)] * f[None, :]
+    b = g[np.ix_(i1, i0)] * (1 - f)[None, :] + g[np.ix_(i1, i1)] * f[None, :]
+    return a * (1 - f)[:, None] + b * f[:, None]
+
 def tex_material(spec, images):
     m = material(spec); nt = m.node_tree; p = nt.nodes['Principled BSDF']
     if 'baseColor' in images:
@@ -99,9 +132,20 @@ def bamboo_images(tex):
     u = (np.arange(n) + 0.5) / n; U, V = np.meshgrid(u, u)
     s = U * slats; i = np.floor(s); f = s - i
     h = np.mod(np.sin(i * 12.9898 + 4.1) * 43758.5453, 1.0)                  # per-slat value
-    base = np.array([0.80, 0.64, 0.40]) * (0.90 + 0.20 * h)[..., None]       # honey tones (sRGB), estimate
+    h2 = np.mod(np.sin(i * 78.233 + 1.7) * 24634.6345, 1.0)                  # per-slat hue shift
+    # honey tones (sRGB, estimate), less yellow than G.1 (art direction 2026-12-16): saturation reduced towards the grey
+    honey = np.array([0.80, 0.64, 0.40]); lum = honey @ np.array([0.2126, 0.7152, 0.0722])
+    honey = lum + (honey - lum) * tex.get('saturation', 1.0)
+    warm = np.array([0.035, 0.0, -0.03]) * (h2 - 0.5)[..., None]             # some slats slightly redder, some paler
+    base = (honey + warm) * (0.90 + 0.18 * h)[..., None]
     fibre = 0.028 * np.sin(2 * np.pi * V * (55 + 35 * h) + 6.2832 * h) + 0.018 * np.sin(2 * np.pi * V * (190 + 60 * h))
-    col = np.clip(base * (1 + fibre[..., None]), 0, 1)
+    # bamboo nodes: thin darker bands across each slat at irregular positions (two per slat and tile)
+    nodes = np.zeros_like(V)
+    for k in range(2):
+        pos = np.mod(h * (0.37 + 0.41 * k) + h2 * 0.53 + 0.29 * k, 1.0)
+        d = np.abs(np.mod(V - pos + 0.5, 1.0) - 0.5) * tex['tileMetres']        # distance along the slat, metres
+        nodes = np.maximum(nodes, np.clip(1 - d / 0.012, 0, 1))
+    col = np.clip(base * (1 + fibre[..., None]) * (1 - tex.get('nodeDarkening', 0.0) * nodes[..., None]), 0, 1)
     joint = np.clip((f - 0.955) / 0.03, 0, 1)
     col = col * (1 - 0.55 * joint[..., None])
     # height: slightly convex slats, a groove at every joint; normal from the derivative across the slats
@@ -200,7 +244,8 @@ def build_roof_bay(mod, g, cfg_roof):
     rv, rf = [], []
     for zc in [g['beams']['firstZ'] + g['beams']['stepZ'] * k for k in range(20)]:
         if zc > D - g['beams']['width']: break
-        v, f = box_strip(xs, lambda x: Y(x) - g['beams']['gap'] - g['beams']['depth'], lambda x: Y(x) - g['beams']['gap'], zc - g['beams']['width'] / 2, zc + g['beams']['width'] / 2)
+        bm_ = g['beams']; xb = [L * i / bm_.get('segments', 36) for i in range(bm_.get('segments', 36) + 1)]
+        v, f = sweep(xb, lambda x: chamfered_rect(Y(x) - bm_['gap'] - bm_['depth'] / 2, zc, bm_['depth'], bm_['width'], bm_.get('chamfer', 0.02)))
         b = len(rv); rv += v; rf += [tuple(b + i for i in face) for face in f]
     parts.append(mesh_from(mod['id'] + '__beams', rv, rf, m_rib, smooth_deg=40))
     sv, sf = [], []
@@ -296,6 +341,121 @@ def build_facade(mod, g, cfg_roof):
     parts.append(mesh_from(mod['id'] + '__sill', v, f, m_sill, smooth_deg=30))
     return parts
 
+def by_material(mod, groups):
+    # one mesh object per material (one instanced draw call per material at runtime); groups: [(part, spec index, boxes)]
+    out = []
+    for part, mi, bxs in groups:
+        v, f = boxes(bxs); out.append(mesh_from(f"{mod['id']}__{part}", v, f, material(mod['materials'][mi]), smooth_deg=30))
+    return out
+
+def build_checkin_desk(mod, g):
+    # one desk bay of an island face (pitch g['pitch']); local axes: +x towards the aisle (the face line is x = 0), z along
+    # the face (the bay is centred on z = 0), y up. Passenger side: counter + weigh belt; inside: agent desk, monitor, feeder.
+    P, gap, D = g['pitch'], g['gap'], g['frontDepth']
+    z0, z1 = -(P - gap) / 2, (P - gap) / 2                    # the v1.0 desk front span
+    zc = z0 + g['counterWidth']                               # counter | weigh belt split
+    H, kick = g['counterHeight'], g['kickHeight']
+    panels = [(0.02, D - 0.01, kick, H - 0.03, z0, zc - 0.01),                       # counter front
+              (0.02, D - 0.01, kick, g['scaleTop'] - 0.04, zc + 0.01, z1),          # low front under the weigh belt
+              (-0.02, 0.02, kick, H - 0.03, z0, zc - 0.01)]                         # back face of the counter front
+    tops = [(-0.28, D, H - 0.03, H + 0.02, z0 - 0.01, zc),                           # transaction ledge (dark stone)
+            (-0.80, -0.22, g['agentDeskHeight'] - 0.03, g['agentDeskHeight'], z0 + 0.02, zc - 0.03)]  # agent desk
+    steel = [(0.0, D - 0.04, 0.0, kick, z0, z1),                                     # recessed kick plate
+             (-g['feederLength'] - 0.75, D - 0.02, 0.10, g['scaleTop'] + 0.12, zc + 0.01, zc + 0.05),   # belt side guards
+             (-g['feederLength'] - 0.75, D - 0.02, 0.10, g['scaleTop'] + 0.12, z1 - 0.04, z1),
+             (-0.50, -0.47, g['agentDeskHeight'], g['agentDeskHeight'] + 0.18, -0.40, -0.36)]          # monitor stand
+    rubber = [(-0.75, D - 0.03, g['scaleTop'] - 0.04, g['scaleTop'], zc + 0.05, z1 - 0.04),          # weigh belt
+              (-g['feederLength'] - 0.75, -0.75, g['scaleTop'] - 0.04, g['scaleTop'], zc + 0.05, z1 - 0.04)]  # feeder
+    monitor = [(-0.52, -0.49, g['agentDeskHeight'] + 0.14, g['agentDeskHeight'] + 0.46, -0.64, -0.12)]
+    return by_material(mod, [('panels', 0, panels), ('tops', 1, tops), ('steel', 2, steel), ('belts', 3, rubber), ('monitor', 4, monitor)])
+
+def build_checkin_gantry(mod, g):
+    # the gantry of one island face, as v1.0 (posts every 3.6 m at 0.30 m from the face, beam at 2.0 m, number strip
+    # 2.1-2.7 m mounted on it); the strip itself stays code-driven (its texture is configuration content). Local axes as
+    # the desk; z spans the face run (centred).
+    L, x = g['length'], g['postX']
+    zs = [-L / 2 + g['postStep'] * k for k in range(int(L / g['postStep'] + 1e-6) + 1)]
+    if zs[-1] < L / 2 - 1e-6: zs.append(L / 2)
+    pw, pd = g['postSection']
+    posts = [(x - pw / 2, x + pw / 2, 0.0, g['beamBottom'], min(max(z - pd / 2, -L / 2), L / 2 - pd), min(max(z + pd / 2, -L / 2 + pd), L / 2)) for z in zs]
+    frame = [(x - 0.07, x + 0.05, g['beamBottom'], g['stripBottom'], -L / 2, L / 2),                 # beam (bottom rail)
+             (x - 0.07, x + 0.05, g['stripTop'], g['stripTop'] + 0.05, -L / 2, L / 2),            # top rail
+             (x - 0.07, x - 0.015, g['stripBottom'], g['stripTop'], -L / 2, L / 2)]               # back panel behind the strip
+    return by_material(mod, [('posts', 0, posts + frame)])
+
+def build_checkin_island(mod, g):
+    # island body without its desks: agent floor, central spine (v1.0 0.5 m × 2.8 m), collector belts both sides of the
+    # spine, end caps closing the face margins. Local axes: x across (west −w/2 … east +w/2), z along (north −h/2 … south +h/2)
+    w, h = g['width'], g['length']; hw, hh = w / 2, h / 2; c = g['endCap']
+    floor = [(-hw + 0.02, hw - 0.02, 0.0, 0.05, -hh + c, hh - c)]
+    sp = g['spine']
+    spine = [(-sp['thickness'] / 2, sp['thickness'] / 2, 0.05, sp['height'], -hh + sp['inset'], hh - sp['inset'])]
+    cornice = [(-sp['thickness'] / 2 - 0.04, sp['thickness'] / 2 + 0.04, sp['height'], sp['height'] + 0.06, -hh + sp['inset'] - 0.04, hh - sp['inset'] + 0.04)]
+    caps = [(-hw, hw, 0.0, g['capHeight'], -hh, -hh + c), (-hw, hw, 0.0, g['capHeight'], hh - c, hh)]
+    captops = [(-hw, hw, g['capHeight'], g['capHeight'] + 0.04, -hh, -hh + c), (-hw, hw, g['capHeight'], g['capHeight'] + 0.04, hh - c, hh)]
+    belts, steel = [], []
+    for sgn in (-1, 1):
+        x0, x1 = sorted((sgn * (sp['thickness'] / 2 + 0.05), sgn * (sp['thickness'] / 2 + 0.05 + g['collectorWidth'])))
+        belts.append((x0, x1, g['collectorTop'] - 0.04, g['collectorTop'], -hh + sp['inset'] + 0.3, hh - sp['inset'] - 0.3))
+        steel.append((x0 - 0.03, x1 + 0.03, 0.05, g['collectorTop'] - 0.04, -hh + sp['inset'] + 0.3, hh - sp['inset'] - 0.3))
+    return by_material(mod, [('floor', 0, floor), ('spine', 1, spine + caps), ('trim', 2, cornice + captops), ('belts', 3, belts), ('steel', 4, steel)])
+
+def stone_images(tex):
+    # own procedural polished light stone: one tile = tex['tileMetres'] m with tex['slabs'] × tex['slabs'] slabs, per-slab
+    # tint and roughness, low-frequency clouding and fine grain, narrow joints. Deterministic (fixed seed).
+    import numpy as np
+    rng = np.random.default_rng(tex.get('seed', 4))
+    n, k = tex['size'], tex['slabs']
+    u = (np.arange(n) + 0.5) / n; U, V = np.meshgrid(u, u)
+    si, sj = np.floor(U * k).astype(int), np.floor(V * k).astype(int)
+    fu, fv = U * k - si, V * k - sj
+    tint = rng.normal(0, 1, (k, k))[sj, si]; rough_s = rng.random((k, k))[sj, si]
+    cloud = tile_noise(np, n, 6, rng) * 0.6 + tile_noise(np, n, 17, rng) * 0.4
+    grain = tile_noise(np, n, 160, rng)
+    base = np.array(tex['baseColor'])
+    shade = 1 + tex['tint'] * tint + tex['cloud'] * (cloud - 0.5) + tex['grain'] * (grain - 0.5)
+    jw = tex['jointMetres'] / (tex['tileMetres'] / k)                       # joint width as a fraction of a slab
+    joint = ((fu < jw / 2) | (fu > 1 - jw / 2) | (fv < jw / 2) | (fv > 1 - jw / 2)).astype(float)
+    col = np.clip(base * shade[..., None], 0, 1); col = col * (1 - joint[..., None]) + np.array(tex['jointColor']) * joint[..., None]
+    rough = tex['roughness'][0] + (tex['roughness'][1] - tex['roughness'][0]) * rough_s
+    rough = np.where(joint > 0, 0.8, rough)
+    orm = np.stack([np.ones_like(rough), rough, np.zeros_like(rough)], -1)  # glTF metallicRoughness: G roughness, B metal
+    # normal: flat slabs, a shallow groove at the joints
+    hgt = -joint
+    dx, dy = np.gradient(hgt, axis=1) * 0.5, np.gradient(hgt, axis=0) * 0.5
+    ln = np.sqrt(dx * dx + dy * dy + 1); nrm = np.stack([-dx / ln, dy / ln, 1 / ln], -1) * 0.5 + 0.5
+    imgs = {}
+    for key, arr, cs, fmt in (('baseColor', col, 'sRGB', 'JPEG'), ('orm', orm, 'Non-Color', 'PNG'), ('normal', nrm, 'Non-Color', 'PNG')):
+        img = bpy.data.images.new(f"{tex['name']}_{key}", n, n, alpha=False)
+        img.colorspace_settings.name = cs
+        img.pixels.foreach_set(np.concatenate([arr, np.ones((n, n, 1))], -1).astype(np.float32).ravel())
+        if fmt == 'JPEG':
+            # a packed generated image is always PNG: write a JPEG in the build cache, load and pack THAT file, and keep only
+            # a relative name in the .blend (no local path)
+            import os
+            path = os.path.join(cfg['cacheDir'], f"{tex['name']}_{key}.jpg"); img.file_format = 'JPEG'
+            scene.render.image_settings.file_format = 'JPEG'; scene.render.image_settings.quality = tex.get('jpegQuality', 88)
+            img.save_render(path, scene=scene); bpy.data.images.remove(img)
+            img = bpy.data.images.load(path); img.name = f"{tex['name']}_{key}"; img.colorspace_settings.name = cs
+            img.pack(); rel = f"//{tex['name']}_{key}.jpg"; img.filepath_raw = '/' * 1000; img.filepath_raw = rel
+            for pf in img.packed_files: pf.filepath = '/' * 1000; pf.filepath = rel  # fixed buffer: overwrite in full
+        else:
+            img.file_format = fmt; img.update(); img.pack()
+        imgs[key] = img
+    return imgs
+
+def build_floor(mod, g):
+    # the pilot section's floor: one plane, UV in world metres / tile (joints aligned with the v1.0 1.5 m slab grid)
+    L, D, x0, t = g['length'], g['depth'], g['planX0'], g['texture']['tileMetres']
+    V = [(0, 0, 0), (L, 0, 0), (L, 0, D), (0, 0, D)]
+    UV = [((x0 + x) / t, z / t) for (x, _, z) in V]
+    imgs = stone_images(g['texture'])
+    m = tex_material(mod['materials'][0], {k: imgs[k] for k in ('baseColor', 'normal')})
+    nt = m.node_tree; pr = nt.nodes['Principled BSDF']
+    ti = nt.nodes.new('ShaderNodeTexImage'); ti.image = imgs['orm']; sep = nt.nodes.new('ShaderNodeSeparateColor')
+    nt.links.new(ti.outputs['Color'], sep.inputs['Color']); nt.links.new(sep.outputs['Green'], pr.inputs['Roughness']); nt.links.new(sep.outputs['Blue'], pr.inputs['Metallic'])
+    return [mesh_from(mod['id'] + '__stone', V, [(0, 3, 2, 1)], m, UV)]
+
 # ---- the module, by kind (Master Plan v1.0 §6; kit.json). Dimensions from the kit configuration.
 g = mod['geometry']; kind = mod.get('kind', 'ytree_base')
 kit = bpy.data.collections.new('kit_' + mod['id']); scene.collection.children.link(kit)
@@ -310,6 +470,10 @@ if kind == 'ytree_base':
 elif kind == 'roof_bay': parts = build_roof_bay(mod, g, cfg['roof'])
 elif kind == 'ytree_upper': parts = build_ytree_upper(mod, g, cfg['roof'])
 elif kind == 'facade': parts = build_facade(mod, g, cfg['roof'])
+elif kind == 'checkin_desk': parts = build_checkin_desk(mod, g)
+elif kind == 'checkin_gantry': parts = build_checkin_gantry(mod, g)
+elif kind == 'checkin_island': parts = build_checkin_island(mod, g)
+elif kind == 'floor': parts = build_floor(mod, g)
 else: raise SystemExit(f'unknown module kind {kind}')
 for ob in parts: kit.objects.link(ob); ob.parent = root
 
@@ -345,6 +509,7 @@ for sc in bpy.data.screens:
         for sp in area.spaces:
             prm = getattr(sp, 'params', None) if sp.type == 'FILE_BROWSER' else None
             if prm is not None: prm.directory = b'/' * 1000; prm.directory = b'//'
+scene.render.filepath = '/' * 1000; scene.render.filepath = '//'  # default output '/tmp/': no absolute path in the file
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=cfg['outBlend'], compress=True)
 
@@ -356,7 +521,7 @@ bpy.ops.export_scene.gltf(
     filepath=cfg['outGlb'], export_format='GLB', use_selection=True, export_yup=True, export_apply=True,
     export_extras=True, export_texcoords=True, export_normals=True, export_tangents=bool(mod.get('exportTangents')), export_cameras=False,
     export_lights=False, export_animations=False, export_draco_mesh_compression_enable=False,
-    export_meshopt_compression_enable=False)
+    export_meshopt_compression_enable=False, export_image_quality=90)
 
 # ---- captures from Blender (no metadata stamps: dates or paths would change the PNG bytes on every run)
 if not cfg.get('renders', True):  # iteration runs without captures (the pipeline always renders)

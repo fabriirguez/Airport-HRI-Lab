@@ -10,7 +10,7 @@
   "modules": [
     {
       "id": "ytree_base",
-      "blenderSeconds": 15.299,
+      "blenderSeconds": 15.199,
       "raw": {
         "bytes": 22828,
         "sha256": "cc8e3a48048f04b47ec2047d875b61e9e3d13f90e702b30744be474f178dc3b2"
@@ -102,19 +102,19 @@
     },
     {
       "id": "roof_bay",
-      "blenderSeconds": 23.781,
+      "blenderSeconds": 23.749,
       "raw": {
-        "bytes": 792864,
-        "sha256": "e8b1fc1de1fa7d6f4f0eb1e127d98e06b3a3c09c8971bcc37e56f0c15207c374"
+        "bytes": 796112,
+        "sha256": "f29b694d92dcc0336a6402964ce687bbcd60ec227d58efa83b6201241acb75f0"
       },
       "uncompressed": {
-        "bytes": 792484,
-        "sha256": "f63b837c337f667816a137bb254dbd199f281674464d379907d3f13ecdee22ab"
+        "bytes": 795732,
+        "sha256": "536d27ed5a1b99b9a2422e31ca7deabb994a4f588bd45b0973f1fd1271ace4c6"
       },
       "final": {
         "path": "models/roof_bay.glb",
-        "bytes": 316116,
-        "sha256": "7235c07718dc654cddce3be9a5f1ece9f51a6e51d4b6f9a396333f90b1554d14"
+        "bytes": 326096,
+        "sha256": "ad7f7918035a6cf33b0ea4698c87b7ad0c4cf3cd4b5112241899bd583ae9f355"
       },
       "validator": {
         "raw": {
@@ -152,30 +152,30 @@
       "checks": {
         "problems": [],
         "measuredSize": [
-          17.9986,
-          3.7015,
+          18.0015,
+          3.7208,
           80
         ],
         "bounds": {
           "min": [
-            0.0007,
-            11.29964,
+            -0.00075,
+            11.2804,
             0
           ],
           "max": [
-            17.9993,
+            18.00075,
             15.00117,
             80
           ]
         },
         "maxRadialBelowBand": 0,
-        "lowestPoint": 11.29964,
+        "lowestPoint": 11.2804,
         "roofSurface": {
           "maxBelow": 0.00326,
           "maxAbove": 0.12292,
           "seamGap": 0
         },
-        "triangles": 14892,
+        "triangles": 14964,
         "materials": [
           "M_roof_steel",
           "M_bamboo_ceiling",
@@ -200,10 +200,10 @@
               1024,
               1024
             ],
-            "bytes": 166877
+            "bytes": 166222
           }
         ],
-        "textureBytes": 183707,
+        "textureBytes": 183052,
         "nodes": [
           "roof_bay__beams",
           "roof_bay__ceiling",
@@ -219,19 +219,19 @@
     },
     {
       "id": "ytree_upper",
-      "blenderSeconds": 7.264,
+      "blenderSeconds": 7.574,
       "raw": {
-        "bytes": 44312,
-        "sha256": "562d015e7160bb86a291f2068998ba84c5b565791d8773e31a42181f534938d7"
+        "bytes": 44308,
+        "sha256": "f49497725312eea7425fb1ee18cca3673de01381d5ea6e15958ed80044d14e11"
       },
       "uncompressed": {
         "bytes": 44252,
-        "sha256": "54fdd5771defa917e66a979b8ef02540fcae79ee964b3018e3f771f149b7c389"
+        "sha256": "d77763fe14a82ec99c5e23db3cd6f7520a63aac719b8e2e447755208360d8061"
       },
       "final": {
         "path": "models/ytree_upper.glb",
-        "bytes": 15332,
-        "sha256": "661684b1aa879438648242f0eb17839c8e73a6bee1b3fdb53b4c7cd084fb2399"
+        "bytes": 15328,
+        "sha256": "23eeb8e859126f43c92740ffc8ba347377919c669607bdead848c689b88a1c23"
       },
       "validator": {
         "raw": {
@@ -311,19 +311,19 @@
     },
     {
       "id": "facade_s2",
-      "blenderSeconds": 11.609,
+      "blenderSeconds": 11.126,
       "raw": {
         "bytes": 16584,
-        "sha256": "f6cca487eb606fc0f68b6f6acc59551c88d48be4092855895e684c547c0067a9"
+        "sha256": "0fb020e3cc0f5115beb248d08406e9fbb82479ca06f6845869ccf3b81e9894df"
       },
       "uncompressed": {
         "bytes": 16476,
-        "sha256": "6849cf031d20f3b245d107c044fcef8793ac17285e1db2df4dedeefe78b3611b"
+        "sha256": "cc91587744fcc4fa9076e6dbd8db6724dd5dd3231677920f48a13f89b8df5ea2"
       },
       "final": {
         "path": "models/facade_s2.glb",
         "bytes": 7708,
-        "sha256": "60e8fd0f02541addd6ad563769d667cb8252c801411873ffa413a37beb843f97"
+        "sha256": "c57f41608fd9fcec14478b86f5d9a7c3fd211c6b8425e35f17c9ddc8313035f8"
       },
       "validator": {
         "raw": {
@@ -406,19 +406,19 @@
     },
     {
       "id": "facade_s3",
-      "blenderSeconds": 24.512,
+      "blenderSeconds": 14.857,
       "raw": {
-        "bytes": 31880,
-        "sha256": "6f66663c0f6e2b35de752387f98b9d86050c3d9c45c84c16cae1c6467bef3231"
+        "bytes": 31884,
+        "sha256": "5fc7d1ecf30a56f45157a9f4af04b18b56f5d949381742b74cc5840479b31ff3"
       },
       "uncompressed": {
         "bytes": 31768,
-        "sha256": "f1509579a20f43fa7f9bfd9cdf2e5346584f620c79d504ed12c5e232c4fe9074"
+        "sha256": "cbaf59091ba029cf5bc1c21ef6a1b43c58d7ffd762a157de45c14b2addd876ee"
       },
       "final": {
         "path": "models/facade_s3.glb",
-        "bytes": 10468,
-        "sha256": "577958f064a9828fb5e573cd6160290834fadde88f5839e82eeee60fb7c4b4d0"
+        "bytes": 10472,
+        "sha256": "52dfc699f02c127f516fec5ebdd7d1e62b36602bacc02176b49dc968ab828496"
       },
       "validator": {
         "raw": {
@@ -498,10 +498,411 @@
         "meshes": 3
       },
       "failures": []
+    },
+    {
+      "id": "checkin_island",
+      "blenderSeconds": 12.984,
+      "raw": {
+        "bytes": 11020,
+        "sha256": "b0f00a41fb2824c2743b60e7cc56b507fae2e9cf1112dad97d13d6f40c89e8c5"
+      },
+      "uncompressed": {
+        "bytes": 11428,
+        "sha256": "e5513380e5731a3bdc215d96196a167364127f466d860e4e2a0c8065ecedaabf"
+      },
+      "final": {
+        "path": "models/checkin_island.glb",
+        "bytes": 7580,
+        "sha256": "aa59ddea44c7ff75dca913d94901f78cc3c1affea1a72001aa1d54cee7534858"
+      },
+      "validator": {
+        "raw": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "validatorVersion": "2.0.0-dev.3.10"
+        },
+        "uncompressed": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "validatorVersion": "2.0.0-dev.3.10"
+        },
+        "final": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 2,
+          "numHints": 0,
+          "messages": [
+            {
+              "code": "UNSUPPORTED_EXTENSION",
+              "severity": 2,
+              "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.",
+              "pointer": "/extensionsUsed/0"
+            },
+            {
+              "code": "UNUSED_OBJECT",
+              "severity": 2,
+              "message": "This object may be unused.",
+              "pointer": "/buffers/0"
+            }
+          ],
+          "validatorVersion": "2.0.0-dev.3.10"
+        }
+      },
+      "checks": {
+        "problems": [],
+        "measuredSize": [
+          14.0009,
+          2.8592,
+          36.5
+        ],
+        "bounds": {
+          "min": [
+            -7.00047,
+            0.00083,
+            -18.25
+          ],
+          "max": [
+            7.00047,
+            2.86,
+            18.25
+          ]
+        },
+        "maxRadialBelowBand": 19.54659,
+        "rectExcessBelowBand": 0.00047,
+        "lowestPoint": 0.00083,
+        "triangles": 132,
+        "materials": [
+          "M_belt_rubber",
+          "M_island_floor",
+          "M_island_panel",
+          "M_island_steel",
+          "M_island_trim"
+        ],
+        "textures": [],
+        "textureBytes": 0,
+        "nodes": [
+          "checkin_island__belts",
+          "checkin_island__floor",
+          "checkin_island__spine",
+          "checkin_island__steel",
+          "checkin_island__trim",
+          "checkin_island"
+        ],
+        "meshes": 5
+      },
+      "failures": []
+    },
+    {
+      "id": "checkin_desk",
+      "blenderSeconds": 12.492,
+      "raw": {
+        "bytes": 12172,
+        "sha256": "92adeac6c5a85e0edde74fe132a86a83c1f22789011829ca8d8ffa66fa959e66"
+      },
+      "uncompressed": {
+        "bytes": 11844,
+        "sha256": "5d7a9c7ca82c08a628c26a8815ff384700e5598ea6849b8d5ce7fdf51c662b4b"
+      },
+      "final": {
+        "path": "models/checkin_desk.glb",
+        "bytes": 9148,
+        "sha256": "78c8521ca44058e6c919dfec4d8ef8d7114d1673fee5cef0abe4d9dfeb89e62b"
+      },
+      "validator": {
+        "raw": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "validatorVersion": "2.0.0-dev.3.10"
+        },
+        "uncompressed": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "validatorVersion": "2.0.0-dev.3.10"
+        },
+        "final": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 2,
+          "numHints": 0,
+          "messages": [
+            {
+              "code": "UNSUPPORTED_EXTENSION",
+              "severity": 2,
+              "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.",
+              "pointer": "/extensionsUsed/0"
+            },
+            {
+              "code": "UNUSED_OBJECT",
+              "severity": 2,
+              "message": "This object may be unused.",
+              "pointer": "/buffers/0"
+            }
+          ],
+          "validatorVersion": "2.0.0-dev.3.10"
+        }
+      },
+      "checks": {
+        "problems": [],
+        "measuredSize": [
+          5.99,
+          1.21,
+          1.61
+        ],
+        "bounds": {
+          "min": [
+            -5.85,
+            0.00004,
+            -0.81003
+          ],
+          "max": [
+            0.14,
+            1.21001,
+            0.8
+          ]
+        },
+        "maxRadialBelowBand": 5.90444,
+        "rectExcessBelowBand": 0,
+        "lowestPoint": 0.00004,
+        "triangles": 144,
+        "materials": [
+          "M_belt_rubber",
+          "M_monitor",
+          "M_desk_panel",
+          "M_desk_steel",
+          "M_desk_top"
+        ],
+        "textures": [],
+        "textureBytes": 0,
+        "nodes": [
+          "checkin_desk__belts",
+          "checkin_desk__monitor",
+          "checkin_desk__panels",
+          "checkin_desk__steel",
+          "checkin_desk__tops",
+          "checkin_desk"
+        ],
+        "meshes": 5
+      },
+      "failures": []
+    },
+    {
+      "id": "checkin_gantry",
+      "blenderSeconds": 12.325,
+      "raw": {
+        "bytes": 10280,
+        "sha256": "5def4f11e34ad3a452686d5e2fe342dda53b4f6c8e40922a6f5cd872338ce731"
+      },
+      "uncompressed": {
+        "bytes": 10084,
+        "sha256": "b40cd3f9cf2d70a18ea5278ba84e52bfe1f28f47567f7e88704aafb713c90ef9"
+      },
+      "final": {
+        "path": "models/checkin_gantry.glb",
+        "bytes": 3960,
+        "sha256": "9dde5cc1b6fcad9fc401c7e95b204a3b09c941f2c16b245684a4817af23955ba"
+      },
+      "validator": {
+        "raw": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "validatorVersion": "2.0.0-dev.3.10"
+        },
+        "uncompressed": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "validatorVersion": "2.0.0-dev.3.10"
+        },
+        "final": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 2,
+          "numHints": 0,
+          "messages": [
+            {
+              "code": "UNSUPPORTED_EXTENSION",
+              "severity": 2,
+              "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.",
+              "pointer": "/extensionsUsed/0"
+            },
+            {
+              "code": "UNUSED_OBJECT",
+              "severity": 2,
+              "message": "This object may be unused.",
+              "pointer": "/buffers/0"
+            }
+          ],
+          "validatorVersion": "2.0.0-dev.3.10"
+        }
+      },
+      "checks": {
+        "problems": [],
+        "measuredSize": [
+          0.1187,
+          2.7511,
+          36
+        ],
+        "bounds": {
+          "min": [
+            0.23067,
+            -0.00053,
+            -18
+          ],
+          "max": [
+            0.34933,
+            2.75053,
+            18
+          ]
+        },
+        "maxRadialBelowBand": 18.00339,
+        "rectExcessBelowBand": 0.00933,
+        "lowestPoint": -0.00053,
+        "triangles": 168,
+        "materials": [
+          "M_gantry_steel"
+        ],
+        "textures": [],
+        "textureBytes": 0,
+        "nodes": [
+          "checkin_gantry__posts",
+          "checkin_gantry"
+        ],
+        "meshes": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "floor_section",
+      "blenderSeconds": 13.399,
+      "raw": {
+        "bytes": 278660,
+        "sha256": "edac9ba47a20535a87768a5c205108d1e4f3b6448efd84b0346a3fbaafa53146"
+      },
+      "uncompressed": {
+        "bytes": 278600,
+        "sha256": "004b008a0074ed269c4a0ef11eb03f526aa43fbde767b8a8715be71520dde64d"
+      },
+      "final": {
+        "path": "models/floor_section.glb",
+        "bytes": 279968,
+        "sha256": "f90a9901fa78c23d091af76b1f90bcb55fcd28dc34621cf0bc9ae2331322e29c"
+      },
+      "validator": {
+        "raw": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "validatorVersion": "2.0.0-dev.3.10"
+        },
+        "uncompressed": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "validatorVersion": "2.0.0-dev.3.10"
+        },
+        "final": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 1,
+          "numHints": 0,
+          "messages": [
+            {
+              "code": "UNSUPPORTED_EXTENSION",
+              "severity": 2,
+              "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.",
+              "pointer": "/extensionsUsed/0"
+            }
+          ],
+          "validatorVersion": "2.0.0-dev.3.10"
+        }
+      },
+      "checks": {
+        "problems": [],
+        "measuredSize": [
+          35.9969,
+          0,
+          56.8
+        ],
+        "bounds": {
+          "min": [
+            0.00157,
+            0,
+            0
+          ],
+          "max": [
+            35.99843,
+            0,
+            56.8
+          ]
+        },
+        "maxRadialBelowBand": 67.24676,
+        "lowestPoint": 0,
+        "triangles": 2,
+        "materials": [
+          "M_floor_stone"
+        ],
+        "textures": [
+          {
+            "name": "T_stone_normal",
+            "mimeType": "image/png",
+            "size": [
+              2048,
+              2048
+            ],
+            "bytes": 60284
+          },
+          {
+            "name": "T_stone_baseColor",
+            "mimeType": "image/jpeg",
+            "size": [
+              2048,
+              2048
+            ],
+            "bytes": 155134
+          },
+          {
+            "name": "T_stone_orm",
+            "mimeType": "image/png",
+            "size": [
+              2048,
+              2048
+            ],
+            "bytes": 61141
+          }
+        ],
+        "textureBytes": 276559,
+        "nodes": [
+          "floor_section__stone",
+          "floor_section"
+        ],
+        "meshes": 1
+      },
+      "failures": []
     }
   ],
   "manifest": {
-    "sha256": "5dc589b834fc4eaa2a1f2c50b74650ad7ce936781f112a23e76b39f9c35efd3a",
-    "bytes": 7516
+    "sha256": "fc4b24a3dde51329a5a5a6779dd9c310cccbbdd2b8e4e822890c2ef51f347887",
+    "bytes": 12927
   }
 }

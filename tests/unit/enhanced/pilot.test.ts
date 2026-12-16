@@ -2,8 +2,10 @@
 // placed from the plan; the plan, the grid and the check-in configuration are untouched (GN-3, EG-1, EG-5).
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import * as THREE from 'three';
-import { PLAN } from '../../../src/data/mission.ts';
+import { PLAN, CHECKIN } from '../../../src/data/mission.ts';
+import { PILOT_SECTION, PILOT_MODULES, REPLACED, roofRemainder } from '../../../src/scene/enhanced/pilotSection.ts';
 import { ROOF_BASE, ROOF_AMPLITUDE } from '../../../src/scene/Terminal.tsx';
 import { placementsFor, roofY, type PlacementSpec } from '../../../src/scene/enhanced/placement.ts';
 
@@ -55,7 +57,7 @@ describe('G.2 pilot · geometry sources', () => {
 describe('G.2 pilot · placement from the plan', () => {
   it('two roof bays cover the section x 29–65; the whole hall is covered by bays of the same phase', () => {
     const spec = MANIFEST.modules.find((m: { id: string }) => m.id === 'roof_bay').placement as PlacementSpec;
-    expect(placementsFor(PLAN, spec, [29, 65]).map((p) => p.position)).toEqual([[29, 0, 0], [47, 0, 0]]);
+    expect(placementsFor(PLAN, spec, { range: [29, 65] }).map((p) => p.position)).toEqual([[29, 0, 0], [47, 0, 0]]);
     const all = placementsFor(PLAN, spec).map((p) => p.position[0]);
     expect(all[0]).toBeLessThanOrEqual(0); expect(all.at(-1)! + 18).toBeGreaterThanOrEqual(PLAN.width);
     for (const x of all) expect(((x - 29) % 18 + 18) % 18).toBe(0);
@@ -66,6 +68,91 @@ describe('G.2 pilot · placement from the plan', () => {
       const r = rect(el);
       expect(placementsFor(PLAN, spec).map((p) => [p.elementId, p.position])).toEqual([[el, [r.x, 0, r.y + r.h / 2]]]);
     }
+  });
+});
+
+describe('G.2 pilot · K4 and K5 placement from the plan and the check-in configuration', () => {
+  const spec = (id: string) => MANIFEST.modules.find((m: { id: string }) => m.id === id).placement as PlacementSpec;
+  it('the island module sits on the centre of I2; one desk module per desk of I2 (40), turned towards its aisle', () => {
+    const r = rect('I2');
+    expect(placementsFor(PLAN, spec('checkin_island')).map((p) => p.position)).toEqual([[r.x + r.w / 2, 0, r.y + r.h / 2]]);
+    const desks = placementsFor(PLAN, spec('checkin_desk'), { checkin: CHECKIN });
+    const cfg = CHECKIN.desks.filter((d) => d.islandId === 'I2');
+    expect(desks).toHaveLength(40);
+    for (const d of cfg) {
+      const p = desks.find((x) => x.elementId === `DESK-${d.number}`)!;
+      expect(p.position).toEqual([d.position.x, 0, d.position.y]);
+      expect(p.rotationY).toBe(d.normal === 1 ? 0 : Math.PI);
+    }
+    expect(() => placementsFor(PLAN, spec('checkin_desk'))).toThrow(/check-in configuration/);
+  });
+  it('one gantry per face of I2, centred on its run of desks; the gantry and desk geometry is the v1.0 one', () => {
+    const faces = placementsFor(PLAN, spec('checkin_gantry'), { checkin: CHECKIN });
+    expect(faces.map((f) => f.elementId).sort()).toEqual(['I2-east', 'I2-west']);
+    const n = CHECKIN.config.numbering;
+    expect(mod('checkin_gantry').geometry).toMatchObject({ length: n.perFace * n.pitch, postX: 0.3, postStep: 3.6, beamBottom: 2.0, stripBottom: 2.1, stripTop: 2.7 });
+    expect(mod('checkin_desk').geometry).toMatchObject({ pitch: n.pitch, gap: 0.2, frontDepth: 0.14, counterHeight: 1.05 });
+  });
+  it('the floor covers the section to the facade line, with slab joints on the v1.0 1.5 m grid', () => {
+    expect(placementsFor(PLAN, spec('floor_section')).map((p) => p.position)).toEqual([[PILOT_SECTION.x[0], 0, 0]]);
+    const g = mod('floor_section').geometry;
+    expect([g.planX0, g.length, g.depth]).toEqual([PILOT_SECTION.x[0], PILOT_SECTION.x[1] - PILOT_SECTION.x[0], PILOT_SECTION.floorDepth]);
+    expect(PILOT_SECTION.floorDepth).toBeCloseTo(rect('S-2').y + rect('S-2').h / 2, 9);
+    expect(g.texture.tileMetres / g.texture.slabs).toBe(1.5);
+  });
+  it('every pilot module is in the manifest; the v1.0 objects replaced are named as <Terminal> names them', () => {
+    for (const id of PILOT_MODULES) expect(MANIFEST.modules.some((m: { id: string }) => m.id === id), id).toBe(true);
+    expect(REPLACED.groups).toEqual(['PY-2', 'S-2', 'S-3']);
+    const src = readFileSync('src/scene/Terminal.tsx', 'utf8') + readFileSync('src/scene/Checkin.tsx', 'utf8');
+    expect(src).toContain('name={el.id}'); expect(src).toContain('name={`desks-${face.islandId}-${face.face}`}'); expect(src).toContain('name={`strip-${face.islandId}-${face.face}`}');
+  });
+  it('the v1.0 roof outside the section keeps the v1.0 layout (skylights on the crests, ribs every 9 m, strips over the bands)', () => {
+    const rr = roofRemainder(PLAN);
+    expect(rr.spans).toEqual([[0, 29], [65, PLAN.width]]);
+    expect(new Set(rr.skylights.map(([x]) => x))).toEqual(new Set([6, 24, 78, 96, 114, 132]));
+    expect(rr.skylights.every(([x]) => (x - 6) % 18 === 0)).toBe(true);
+    expect(rr.ribZ[0]).toBe(4.5); expect(rr.ribZ[1]! - rr.ribZ[0]!).toBe(9);
+    expect(rr.stripZ).toEqual(mod('roof_bay').geometry.lightStrips.z);
+  });
+});
+
+describe('G.2 pilot · geometric validation of the section (§5.11, GN-3)', () => {
+  const sha = (f: string) => createHash('sha256').update(readFileSync(f)).digest('hex');
+  it('plan and check-in configuration are byte-identical to the Academic Edition (grid, navigation and collisions unchanged)', () => {
+    expect(sha('src/data/floorplans/t4-p2-checkin.json')).toBe('ee9da38f0e7473aa20ac6f24ba556d574e3290cf82e5224a3872ae259cc3fe52');
+    expect(sha('src/data/checkin/t4-p2.checkin.json')).toBe('28b21e3fb724985f9c7e34108a15a6aaef7115db9af3b2f43943d1dad8d68085');
+  });
+  // the functional envelope of each category-A instance (the module's reference envelope, measured by the pipeline, moved by
+  // its placement) must lie inside the reference envelope of its plan element: the element grown by the v1.0 overhang
+  const corners = (env: { x: number[]; z: number[] }, p: { position: number[]; rotationY: number }) => [[env.x[0]!, env.z[0]!], [env.x[1]!, env.z[0]!], [env.x[0]!, env.z[1]!], [env.x[1]!, env.z[1]!]]
+    .map(([x, z]) => [p.position[0]! + x! * Math.cos(p.rotationY) + z! * Math.sin(p.rotationY), p.position[2]! - x! * Math.sin(p.rotationY) + z! * Math.cos(p.rotationY)]);
+  const inside = (pts: number[][], r: { x: number; y: number; w: number; h: number }, grow: number, tol = 0.02) => pts.every(([x, z]) => x! >= r.x - grow - tol - 1e-9 && x! <= r.x + r.w + grow + tol + 1e-9 && z! >= r.y - tol - 1e-9 && z! <= r.y + r.h + tol + 1e-9);
+  it('category A: island, desks (v1.0 fronts 0.14 m), gantries (v1.0 posts 0.34 m) and facades inside their plan elements', () => {
+    const spec = (id: string) => MANIFEST.modules.find((m: { id: string }) => m.id === id).placement as PlacementSpec;
+    const i2 = rect('I2');
+    for (const [id, grow] of [['checkin_island', 0], ['checkin_desk', 0.14], ['checkin_gantry', 0.34]] as const) {
+      const env = mod(id).referenceEnvelope;
+      for (const p of placementsFor(PLAN, spec(id), { checkin: CHECKIN })) expect(inside(corners(env, p), i2, grow), `${id} ${p.elementId}`).toBe(true);
+      const checks = REPORT.modules.find((m: { id: string }) => m.id === id).checks;
+      expect(checks.rectExcessBelowBand, id).toBeLessThanOrEqual(env.tolerance);
+    }
+    for (const [id, el] of [['facade_s2', 'S-2'], ['facade_s3', 'S-3']] as const) {
+      const env = mod(id).referenceEnvelope;
+      for (const p of placementsFor(PLAN, spec(id))) expect(inside(corners(env, p), rect(el), 0), id).toBe(true);
+    }
+    const tree = REPORT.modules.find((m: { id: string }) => m.id === 'ytree_upper').checks;
+    expect(tree.maxRadialBelowBand).toBeLessThanOrEqual(0.62);
+  });
+  it('category B: nothing of the roof below 2.00 m; category D: the floor is flat at y = 0', () => {
+    expect(REPORT.modules.find((m: { id: string }) => m.id === 'roof_bay').checks.lowestPoint).toBeGreaterThanOrEqual(2.0);
+    const f = REPORT.modules.find((m: { id: string }) => m.id === 'floor_section').checks;
+    expect(Math.abs(f.bounds.min[1]) + Math.abs(f.bounds.max[1])).toBeLessThanOrEqual(0.002);
+  });
+  it('M-18 both ways in the section: every replaced blocked element has kit geometry, every category-A kit instance belongs to one', () => {
+    const covered: Record<string, string> = { 'PY-2': 'ytree_base', 'S-2': 'facade_s2', 'S-3': 'facade_s3', I2: 'checkin_island' };
+    for (const [el, id] of Object.entries(covered)) expect(PLAN.elements.some((e) => e.id === el), el).toBe(true), expect(MANIFEST.modules.some((m: { id: string }) => m.id === id), id).toBe(true);
+    const catA = MANIFEST.modules.filter((m: { id: string; category: string }) => m.category === 'A' && (PILOT_MODULES as readonly string[]).includes(m.id)).map((m: { id: string }) => m.id);
+    expect(catA.sort()).toEqual(['checkin_desk', 'checkin_gantry', 'checkin_island', 'facade_s2', 'facade_s3', 'ytree_base', 'ytree_upper']);
   });
 });
 

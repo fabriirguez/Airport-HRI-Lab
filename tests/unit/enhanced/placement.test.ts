@@ -12,6 +12,6 @@ describe('placement resolver', () => {
     for (const x of p) { const c = cols.find((e) => e.id === x.elementId)!.shape as { cx: number; cy: number }; expect(x.position).toEqual([c.cx, 0, c.cy]); }
   });
   it('refuses placement types that are not implemented instead of guessing', () => {
-    expect(() => placementsFor(PLAN, 'island')).toThrow(/not implemented/);
+    expect(() => placementsFor(PLAN, 'kiosk')).toThrow(/not implemented/); // G.2 implements island, desk, desk_face, glass, roof_bay, section
   });
 });

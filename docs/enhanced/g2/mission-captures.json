@@ -1,0 +1,317 @@
+{
+  "note": "Captured by tools/enhanced/capture-mission.ts on a served production build, headed Chrome with the real GPU, 1600 × 1000 @ DPR 1, every external request blocked; check-in scenario, ZM 2041, the passenger stays at START-1 while the robot guides.",
+  "date": "2026-12-16T22:36:36.585Z",
+  "chrome": "159.0.8154.59",
+  "runs": [
+    {
+      "variant": "legacy",
+      "external": [],
+      "shots": [
+        {
+          "file": "docs/enhanced/g2/mission-1-start-legacy.jpg",
+          "t": 2000,
+          "robot": {
+            "position": {
+              "x": 44,
+              "y": 51.5
+            },
+            "heading": 1.5707963267948966,
+            "speed": 0,
+            "state": "idle",
+            "remaining": 0,
+            "path": []
+          }
+        },
+        {
+          "file": "docs/enhanced/g2/mission-2-guiding-legacy.jpg",
+          "t": 5750,
+          "robot": {
+            "position": {
+              "x": 44.079959929774965,
+              "y": 50.026077507010214
+            },
+            "heading": -1.59895789378279,
+            "speed": 1,
+            "state": "guide",
+            "remaining": 34.09130167507175,
+            "path": [
+              {
+                "x": 44,
+                "y": 51.5
+              },
+              {
+                "x": 44.125,
+                "y": 51.625
+              },
+              {
+                "x": 43.125,
+                "y": 16.125
+              },
+              {
+                "x": 43,
+                "y": 16
+              }
+            ]
+          }
+        },
+        {
+          "file": "docs/enhanced/g2/mission-3-escort-chase-legacy.jpg",
+          "t": 10850,
+          "robot": {
+            "position": {
+              "x": 43.936354921456264,
+              "y": 44.92809971168907
+            },
+            "heading": -1.598957893782797,
+            "speed": 1,
+            "state": "guide",
+            "remaining": 28.991301675071583,
+            "path": [
+              {
+                "x": 44,
+                "y": 51.5
+              },
+              {
+                "x": 44.125,
+                "y": 51.625
+              },
+              {
+                "x": 43.125,
+                "y": 16.125
+              },
+              {
+                "x": 43,
+                "y": 16
+              }
+            ]
+          }
+        },
+        {
+          "file": "docs/enhanced/g2/mission-researcher-legacy.jpg",
+          "t": -1,
+          "robot": null
+        },
+        {
+          "file": "docs/enhanced/g2/mission-4-at-block-chase-legacy.jpg",
+          "t": 43250,
+          "robot": {
+            "position": {
+              "x": 43.07028079312249,
+              "y": 16.070280793122503
+            },
+            "heading": -0.03640412726517954,
+            "speed": 0,
+            "state": "arrived",
+            "remaining": 0,
+            "path": [
+              {
+                "x": 44,
+                "y": 51.5
+              },
+              {
+                "x": 44.125,
+                "y": 51.625
+              },
+              {
+                "x": 43.125,
+                "y": 16.125
+              },
+              {
+                "x": 43,
+                "y": 16
+              }
+            ]
+          }
+        }
+      ],
+      "pilot": null
+    },
+    {
+      "variant": "pilot",
+      "external": [],
+      "shots": [
+        {
+          "file": "docs/enhanced/g2/mission-1-start-pilot.jpg",
+          "t": 2450,
+          "robot": {
+            "position": {
+              "x": 44,
+              "y": 51.5
+            },
+            "heading": 1.5707963267948966,
+            "speed": 0,
+            "state": "idle",
+            "remaining": 0,
+            "path": []
+          }
+        },
+        {
+          "file": "docs/enhanced/g2/mission-2-guiding-pilot.jpg",
+          "t": 6150,
+          "robot": {
+            "position": {
+              "x": 44.081367822013384,
+              "y": 50.07605768147415
+            },
+            "heading": -1.5989578937827897,
+            "speed": 1,
+            "state": "guide",
+            "remaining": 34.14130167507175,
+            "path": [
+              {
+                "x": 44,
+                "y": 51.5
+              },
+              {
+                "x": 44.125,
+                "y": 51.625
+              },
+              {
+                "x": 43.125,
+                "y": 16.125
+              },
+              {
+                "x": 43,
+                "y": 16
+              }
+            ]
+          }
+        },
+        {
+          "file": "docs/enhanced/g2/mission-3-escort-chase-pilot.jpg",
+          "t": 11300,
+          "robot": {
+            "position": {
+              "x": 43.936354921456264,
+              "y": 44.92809971168907
+            },
+            "heading": -1.598957893782797,
+            "speed": 1,
+            "state": "guide",
+            "remaining": 28.991301675071583,
+            "path": [
+              {
+                "x": 44,
+                "y": 51.5
+              },
+              {
+                "x": 44.125,
+                "y": 51.625
+              },
+              {
+                "x": 43.125,
+                "y": 16.125
+              },
+              {
+                "x": 43,
+                "y": 16
+              }
+            ]
+          }
+        },
+        {
+          "file": "docs/enhanced/g2/mission-researcher-pilot.jpg",
+          "t": -1,
+          "robot": null
+        },
+        {
+          "file": "docs/enhanced/g2/mission-4-at-block-chase-pilot.jpg",
+          "t": 43700,
+          "robot": {
+            "position": {
+              "x": 43.07028079312249,
+              "y": 16.070280793122503
+            },
+            "heading": -0.03640412726517954,
+            "speed": 0,
+            "state": "arrived",
+            "remaining": 0,
+            "path": [
+              {
+                "x": 44,
+                "y": 51.5
+              },
+              {
+                "x": 44.125,
+                "y": 51.625
+              },
+              {
+                "x": 43.125,
+                "y": 16.125
+              },
+              {
+                "x": 43,
+                "y": 16
+              }
+            ]
+          }
+        }
+      ],
+      "pilot": {
+        "active": true,
+        "ready": true,
+        "error": null,
+        "kitVersion": "g2-pilot.2",
+        "manifestSha256": "fc4b24a3dde51329a5a5a6779dd9c310cccbbdd2b8e4e822890c2ef51f347887",
+        "modules": [
+          {
+            "id": "roof_bay",
+            "sha256": "ad7f7918035a6cf33b0ea4698c87b7ad0c4cf3cd4b5112241899bd583ae9f355",
+            "verified": true
+          },
+          {
+            "id": "ytree_base",
+            "sha256": "09626bde319d59da948ea7c079198eac02c4ebf2fe29d944033a5de2ed99a7d5",
+            "verified": true
+          },
+          {
+            "id": "ytree_upper",
+            "sha256": "23eeb8e859126f43c92740ffc8ba347377919c669607bdead848c689b88a1c23",
+            "verified": true
+          },
+          {
+            "id": "facade_s2",
+            "sha256": "c57f41608fd9fcec14478b86f5d9a7c3fd211c6b8425e35f17c9ddc8313035f8",
+            "verified": true
+          },
+          {
+            "id": "facade_s3",
+            "sha256": "52dfc699f02c127f516fec5ebdd7d1e62b36602bacc02176b49dc968ab828496",
+            "verified": true
+          },
+          {
+            "id": "checkin_island",
+            "sha256": "aa59ddea44c7ff75dca913d94901f78cc3c1affea1a72001aa1d54cee7534858",
+            "verified": true
+          },
+          {
+            "id": "checkin_desk",
+            "sha256": "78c8521ca44058e6c919dfec4d8ef8d7114d1673fee5cef0abe4d9dfeb89e62b",
+            "verified": true
+          },
+          {
+            "id": "checkin_gantry",
+            "sha256": "9dde5cc1b6fcad9fc401c7e95b204a3b09c941f2c16b245684a4817af23955ba",
+            "verified": true
+          },
+          {
+            "id": "floor_section",
+            "sha256": "f90a9901fa78c23d091af76b1f90bcb55fcd28dc34621cf0bc9ae2331322e29c",
+            "verified": true
+          }
+        ],
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
+        }
+      }
+    }
+  ]
+}

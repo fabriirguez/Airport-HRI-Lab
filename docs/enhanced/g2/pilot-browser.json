@@ -1,6 +1,6 @@
 {
   "note": "Captured by tools/enhanced/capture-pilot.ts on a served production build, headed Chrome with the real GPU, 1600 × 1000 @ DPR 1, every external request blocked; each capture on a fresh page load.",
-  "date": "2026-12-16T19:27:32.538Z",
+  "date": "2026-12-16T22:37:52.381Z",
   "chrome": "159.0.8154.59",
   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
   "externalRequests": [],
@@ -12,26 +12,20 @@
       "state": {
         "variant": "legacy",
         "station": "CS-1",
+        "look": "guiding",
         "ready": true,
-        "manifest": {
-          "ok": true,
-          "sha256": "5dc589b834fc4eaa2a1f2c50b74650ad7ce936781f112a23e76b39f9c35efd3a",
-          "kitVersion": "g2-pilot.1",
-          "error": null
-        },
-        "modules": [],
         "info": {
-          "calls": 80,
-          "triangles": 29766,
-          "geometries": 80,
-          "textures": 16,
-          "programs": 9
+          "calls": 91,
+          "triangles": 34282,
+          "geometries": 110,
+          "textures": 22,
+          "programs": 14
         },
         "held": {},
         "kit": {
-          "instancedCreated": 0,
-          "instancedDisposed": 0,
-          "materialsCloned": 0,
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
           "materialsDisposed": 0
         }
       }
@@ -43,83 +37,210 @@
       "state": {
         "variant": "enhanced",
         "station": "CS-1",
+        "look": "guiding",
         "ready": true,
-        "manifest": {
-          "ok": true,
-          "sha256": "5dc589b834fc4eaa2a1f2c50b74650ad7ce936781f112a23e76b39f9c35efd3a",
-          "kitVersion": "g2-pilot.1",
-          "error": null
-        },
-        "modules": [
-          {
-            "id": "roof_bay",
-            "verified": true,
-            "bytes": 316116,
-            "meshes": 6,
-            "triangles": 14892,
-            "materials": 5,
-            "textures": 2,
-            "geometryBytes": 431704
-          },
-          {
-            "id": "ytree_base",
-            "verified": true,
-            "bytes": 9408,
-            "meshes": 2,
-            "triangles": 888,
-            "materials": 2,
-            "textures": 0,
-            "geometryBytes": 15568
-          },
-          {
-            "id": "ytree_upper",
-            "verified": true,
-            "bytes": 15332,
-            "meshes": 2,
-            "triangles": 1776,
-            "materials": 2,
-            "textures": 0,
-            "geometryBytes": 31680
-          },
-          {
-            "id": "facade_s2",
-            "verified": true,
-            "bytes": 7708,
-            "meshes": 3,
-            "triangles": 370,
-            "materials": 3,
-            "textures": 0,
-            "geometryBytes": 9900
-          },
-          {
-            "id": "facade_s3",
-            "verified": true,
-            "bytes": 10468,
-            "meshes": 3,
-            "triangles": 822,
-            "materials": 3,
-            "textures": 0,
-            "geometryBytes": 20996
-          }
-        ],
         "info": {
-          "calls": 86,
-          "triangles": 62842,
-          "geometries": 103,
-          "textures": 20,
-          "programs": 20
+          "calls": 83,
+          "triangles": 66656,
+          "geometries": 101,
+          "textures": 27,
+          "programs": 30
         },
         "held": {
           "roof_bay": 1,
           "ytree_base": 1,
           "ytree_upper": 1,
           "facade_s2": 1,
-          "facade_s3": 1
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
         },
         "kit": {
-          "instancedCreated": 16,
-          "instancedDisposed": 0,
-          "materialsCloned": 16,
+          "batchesCreated": 12,
+          "batchesDisposed": 0,
+          "materialsCreated": 12,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-2",
+      "variant": "legacy",
+      "file": "docs/enhanced/g2/pilot-CS-2-legacy.jpg",
+      "state": {
+        "variant": "legacy",
+        "station": "CS-2",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 40,
+          "triangles": 27224,
+          "geometries": 59,
+          "textures": 13,
+          "programs": 13
+        },
+        "held": {},
+        "kit": {
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-2",
+      "variant": "enhanced",
+      "file": "docs/enhanced/g2/pilot-CS-2-enhanced.jpg",
+      "state": {
+        "variant": "enhanced",
+        "station": "CS-2",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 39,
+          "triangles": 58434,
+          "geometries": 58,
+          "textures": 18,
+          "programs": 23
+        },
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
+        },
+        "kit": {
+          "batchesCreated": 12,
+          "batchesDisposed": 0,
+          "materialsCreated": 12,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-3",
+      "variant": "legacy",
+      "file": "docs/enhanced/g2/pilot-CS-3-legacy.jpg",
+      "state": {
+        "variant": "legacy",
+        "station": "CS-3",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 85,
+          "triangles": 29956,
+          "geometries": 104,
+          "textures": 13,
+          "programs": 11
+        },
+        "held": {},
+        "kit": {
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-3",
+      "variant": "enhanced",
+      "file": "docs/enhanced/g2/pilot-CS-3-enhanced.jpg",
+      "state": {
+        "variant": "enhanced",
+        "station": "CS-3",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 68,
+          "triangles": 62586,
+          "geometries": 86,
+          "textures": 18,
+          "programs": 27
+        },
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
+        },
+        "kit": {
+          "batchesCreated": 12,
+          "batchesDisposed": 0,
+          "materialsCreated": 12,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-4",
+      "variant": "legacy",
+      "file": "docs/enhanced/g2/pilot-CS-4-legacy.jpg",
+      "state": {
+        "variant": "legacy",
+        "station": "CS-4",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 54,
+          "triangles": 31906,
+          "geometries": 73,
+          "textures": 16,
+          "programs": 14
+        },
+        "held": {},
+        "kit": {
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-4",
+      "variant": "enhanced",
+      "file": "docs/enhanced/g2/pilot-CS-4-enhanced.jpg",
+      "state": {
+        "variant": "enhanced",
+        "station": "CS-4",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 54,
+          "triangles": 64620,
+          "geometries": 72,
+          "textures": 21,
+          "programs": 30
+        },
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
+        },
+        "kit": {
+          "batchesCreated": 12,
+          "batchesDisposed": 0,
+          "materialsCreated": 12,
           "materialsDisposed": 0
         }
       }
@@ -131,26 +252,20 @@
       "state": {
         "variant": "legacy",
         "station": "CS-5",
+        "look": "guiding",
         "ready": true,
-        "manifest": {
-          "ok": true,
-          "sha256": "5dc589b834fc4eaa2a1f2c50b74650ad7ce936781f112a23e76b39f9c35efd3a",
-          "kitVersion": "g2-pilot.1",
-          "error": null
-        },
-        "modules": [],
         "info": {
           "calls": 41,
           "triangles": 27038,
-          "geometries": 41,
-          "textures": 7,
-          "programs": 7
+          "geometries": 60,
+          "textures": 9,
+          "programs": 11
         },
         "held": {},
         "kit": {
-          "instancedCreated": 0,
-          "instancedDisposed": 0,
-          "materialsCloned": 0,
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
           "materialsDisposed": 0
         }
       }
@@ -162,83 +277,30 @@
       "state": {
         "variant": "enhanced",
         "station": "CS-5",
+        "look": "guiding",
         "ready": true,
-        "manifest": {
-          "ok": true,
-          "sha256": "5dc589b834fc4eaa2a1f2c50b74650ad7ce936781f112a23e76b39f9c35efd3a",
-          "kitVersion": "g2-pilot.1",
-          "error": null
-        },
-        "modules": [
-          {
-            "id": "roof_bay",
-            "verified": true,
-            "bytes": 316116,
-            "meshes": 6,
-            "triangles": 14892,
-            "materials": 5,
-            "textures": 2,
-            "geometryBytes": 431704
-          },
-          {
-            "id": "ytree_base",
-            "verified": true,
-            "bytes": 9408,
-            "meshes": 2,
-            "triangles": 888,
-            "materials": 2,
-            "textures": 0,
-            "geometryBytes": 15568
-          },
-          {
-            "id": "ytree_upper",
-            "verified": true,
-            "bytes": 15332,
-            "meshes": 2,
-            "triangles": 1776,
-            "materials": 2,
-            "textures": 0,
-            "geometryBytes": 31680
-          },
-          {
-            "id": "facade_s2",
-            "verified": true,
-            "bytes": 7708,
-            "meshes": 3,
-            "triangles": 370,
-            "materials": 3,
-            "textures": 0,
-            "geometryBytes": 9900
-          },
-          {
-            "id": "facade_s3",
-            "verified": true,
-            "bytes": 10468,
-            "meshes": 3,
-            "triangles": 822,
-            "materials": 3,
-            "textures": 0,
-            "geometryBytes": 20996
-          }
-        ],
         "info": {
-          "calls": 43,
-          "triangles": 57990,
-          "geometries": 62,
-          "textures": 11,
-          "programs": 16
+          "calls": 36,
+          "triangles": 59160,
+          "geometries": 55,
+          "textures": 14,
+          "programs": 21
         },
         "held": {
           "roof_bay": 1,
           "ytree_base": 1,
           "ytree_upper": 1,
           "facade_s2": 1,
-          "facade_s3": 1
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
         },
         "kit": {
-          "instancedCreated": 16,
-          "instancedDisposed": 0,
-          "materialsCloned": 16,
+          "batchesCreated": 12,
+          "batchesDisposed": 0,
+          "materialsCreated": 12,
           "materialsDisposed": 0
         }
       }
@@ -250,26 +312,20 @@
       "state": {
         "variant": "legacy",
         "station": "CS-6",
+        "look": "guiding",
         "ready": true,
-        "manifest": {
-          "ok": true,
-          "sha256": "5dc589b834fc4eaa2a1f2c50b74650ad7ce936781f112a23e76b39f9c35efd3a",
-          "kitVersion": "g2-pilot.1",
-          "error": null
-        },
-        "modules": [],
         "info": {
           "calls": 40,
           "triangles": 24172,
-          "geometries": 40,
-          "textures": 4,
-          "programs": 7
+          "geometries": 59,
+          "textures": 6,
+          "programs": 11
         },
         "held": {},
         "kit": {
-          "instancedCreated": 0,
-          "instancedDisposed": 0,
-          "materialsCloned": 0,
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
           "materialsDisposed": 0
         }
       }
@@ -281,83 +337,30 @@
       "state": {
         "variant": "enhanced",
         "station": "CS-6",
+        "look": "guiding",
         "ready": true,
-        "manifest": {
-          "ok": true,
-          "sha256": "5dc589b834fc4eaa2a1f2c50b74650ad7ce936781f112a23e76b39f9c35efd3a",
-          "kitVersion": "g2-pilot.1",
-          "error": null
-        },
-        "modules": [
-          {
-            "id": "roof_bay",
-            "verified": true,
-            "bytes": 316116,
-            "meshes": 6,
-            "triangles": 14892,
-            "materials": 5,
-            "textures": 2,
-            "geometryBytes": 431704
-          },
-          {
-            "id": "ytree_base",
-            "verified": true,
-            "bytes": 9408,
-            "meshes": 2,
-            "triangles": 888,
-            "materials": 2,
-            "textures": 0,
-            "geometryBytes": 15568
-          },
-          {
-            "id": "ytree_upper",
-            "verified": true,
-            "bytes": 15332,
-            "meshes": 2,
-            "triangles": 1776,
-            "materials": 2,
-            "textures": 0,
-            "geometryBytes": 31680
-          },
-          {
-            "id": "facade_s2",
-            "verified": true,
-            "bytes": 7708,
-            "meshes": 3,
-            "triangles": 370,
-            "materials": 3,
-            "textures": 0,
-            "geometryBytes": 9900
-          },
-          {
-            "id": "facade_s3",
-            "verified": true,
-            "bytes": 10468,
-            "meshes": 3,
-            "triangles": 822,
-            "materials": 3,
-            "textures": 0,
-            "geometryBytes": 20996
-          }
-        ],
         "info": {
-          "calls": 38,
-          "triangles": 55140,
-          "geometries": 55,
-          "textures": 8,
-          "programs": 17
+          "calls": 32,
+          "triangles": 53890,
+          "geometries": 50,
+          "textures": 11,
+          "programs": 24
         },
         "held": {
           "roof_bay": 1,
           "ytree_base": 1,
           "ytree_upper": 1,
           "facade_s2": 1,
-          "facade_s3": 1
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
         },
         "kit": {
-          "instancedCreated": 16,
-          "instancedDisposed": 0,
-          "materialsCloned": 16,
+          "batchesCreated": 12,
+          "batchesDisposed": 0,
+          "materialsCreated": 12,
           "materialsDisposed": 0
         }
       }
@@ -369,26 +372,20 @@
       "state": {
         "variant": "legacy",
         "station": "G-1",
+        "look": "guiding",
         "ready": true,
-        "manifest": {
-          "ok": true,
-          "sha256": "5dc589b834fc4eaa2a1f2c50b74650ad7ce936781f112a23e76b39f9c35efd3a",
-          "kitVersion": "g2-pilot.1",
-          "error": null
-        },
-        "modules": [],
         "info": {
-          "calls": 82,
-          "triangles": 28954,
-          "geometries": 82,
-          "textures": 15,
-          "programs": 9
+          "calls": 93,
+          "triangles": 33470,
+          "geometries": 112,
+          "textures": 21,
+          "programs": 14
         },
         "held": {},
         "kit": {
-          "instancedCreated": 0,
-          "instancedDisposed": 0,
-          "materialsCloned": 0,
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
           "materialsDisposed": 0
         }
       }
@@ -400,83 +397,90 @@
       "state": {
         "variant": "enhanced",
         "station": "G-1",
+        "look": "guiding",
         "ready": true,
-        "manifest": {
-          "ok": true,
-          "sha256": "5dc589b834fc4eaa2a1f2c50b74650ad7ce936781f112a23e76b39f9c35efd3a",
-          "kitVersion": "g2-pilot.1",
-          "error": null
-        },
-        "modules": [
-          {
-            "id": "roof_bay",
-            "verified": true,
-            "bytes": 316116,
-            "meshes": 6,
-            "triangles": 14892,
-            "materials": 5,
-            "textures": 2,
-            "geometryBytes": 431704
-          },
-          {
-            "id": "ytree_base",
-            "verified": true,
-            "bytes": 9408,
-            "meshes": 2,
-            "triangles": 888,
-            "materials": 2,
-            "textures": 0,
-            "geometryBytes": 15568
-          },
-          {
-            "id": "ytree_upper",
-            "verified": true,
-            "bytes": 15332,
-            "meshes": 2,
-            "triangles": 1776,
-            "materials": 2,
-            "textures": 0,
-            "geometryBytes": 31680
-          },
-          {
-            "id": "facade_s2",
-            "verified": true,
-            "bytes": 7708,
-            "meshes": 3,
-            "triangles": 370,
-            "materials": 3,
-            "textures": 0,
-            "geometryBytes": 9900
-          },
-          {
-            "id": "facade_s3",
-            "verified": true,
-            "bytes": 10468,
-            "meshes": 3,
-            "triangles": 822,
-            "materials": 3,
-            "textures": 0,
-            "geometryBytes": 20996
-          }
-        ],
         "info": {
-          "calls": 80,
-          "triangles": 61934,
-          "geometries": 97,
-          "textures": 19,
-          "programs": 20
+          "calls": 76,
+          "triangles": 65736,
+          "geometries": 94,
+          "textures": 26,
+          "programs": 30
         },
         "held": {
           "roof_bay": 1,
           "ytree_base": 1,
           "ytree_upper": 1,
           "facade_s2": 1,
-          "facade_s3": 1
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
         },
         "kit": {
-          "instancedCreated": 16,
-          "instancedDisposed": 0,
-          "materialsCloned": 16,
+          "batchesCreated": 12,
+          "batchesDisposed": 0,
+          "materialsCreated": 12,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "G-2",
+      "variant": "legacy",
+      "file": "docs/enhanced/g2/pilot-G-2-legacy.jpg",
+      "state": {
+        "variant": "legacy",
+        "station": "G-2",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 139,
+          "triangles": 38370,
+          "geometries": 158,
+          "textures": 31,
+          "programs": 14
+        },
+        "held": {},
+        "kit": {
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "G-2",
+      "variant": "enhanced",
+      "file": "docs/enhanced/g2/pilot-G-2-enhanced.jpg",
+      "state": {
+        "variant": "enhanced",
+        "station": "G-2",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 133,
+          "triangles": 70768,
+          "geometries": 151,
+          "textures": 36,
+          "programs": 30
+        },
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
+        },
+        "kit": {
+          "batchesCreated": 12,
+          "batchesDisposed": 0,
+          "materialsCreated": 12,
           "materialsDisposed": 0
         }
       }
@@ -487,26 +491,20 @@
       "step": "legacy",
       "variant": "legacy",
       "station": "CS-1",
+      "look": "guiding",
       "ready": true,
-      "manifest": {
-        "ok": true,
-        "sha256": "5dc589b834fc4eaa2a1f2c50b74650ad7ce936781f112a23e76b39f9c35efd3a",
-        "kitVersion": "g2-pilot.1",
-        "error": null
-      },
-      "modules": [],
       "info": {
-        "calls": 80,
-        "triangles": 29766,
-        "geometries": 80,
-        "textures": 16,
-        "programs": 9
+        "calls": 91,
+        "triangles": 34282,
+        "geometries": 110,
+        "textures": 22,
+        "programs": 14
       },
       "held": {},
       "kit": {
-        "instancedCreated": 0,
-        "instancedDisposed": 0,
-        "materialsCloned": 0,
+        "batchesCreated": 0,
+        "batchesDisposed": 0,
+        "materialsCreated": 0,
         "materialsDisposed": 0
       }
     },
@@ -514,83 +512,30 @@
       "step": "enhanced",
       "variant": "enhanced",
       "station": "CS-1",
+      "look": "guiding",
       "ready": true,
-      "manifest": {
-        "ok": true,
-        "sha256": "5dc589b834fc4eaa2a1f2c50b74650ad7ce936781f112a23e76b39f9c35efd3a",
-        "kitVersion": "g2-pilot.1",
-        "error": null
-      },
-      "modules": [
-        {
-          "id": "roof_bay",
-          "verified": true,
-          "bytes": 316116,
-          "meshes": 6,
-          "triangles": 14892,
-          "materials": 5,
-          "textures": 2,
-          "geometryBytes": 431704
-        },
-        {
-          "id": "ytree_base",
-          "verified": true,
-          "bytes": 9408,
-          "meshes": 2,
-          "triangles": 888,
-          "materials": 2,
-          "textures": 0,
-          "geometryBytes": 15568
-        },
-        {
-          "id": "ytree_upper",
-          "verified": true,
-          "bytes": 15332,
-          "meshes": 2,
-          "triangles": 1776,
-          "materials": 2,
-          "textures": 0,
-          "geometryBytes": 31680
-        },
-        {
-          "id": "facade_s2",
-          "verified": true,
-          "bytes": 7708,
-          "meshes": 3,
-          "triangles": 370,
-          "materials": 3,
-          "textures": 0,
-          "geometryBytes": 9900
-        },
-        {
-          "id": "facade_s3",
-          "verified": true,
-          "bytes": 10468,
-          "meshes": 3,
-          "triangles": 822,
-          "materials": 3,
-          "textures": 0,
-          "geometryBytes": 20996
-        }
-      ],
       "info": {
-        "calls": 86,
-        "triangles": 62842,
-        "geometries": 114,
-        "textures": 20,
-        "programs": 29
+        "calls": 83,
+        "triangles": 66656,
+        "geometries": 125,
+        "textures": 27,
+        "programs": 32
       },
       "held": {
         "roof_bay": 1,
         "ytree_base": 1,
         "ytree_upper": 1,
         "facade_s2": 1,
-        "facade_s3": 1
+        "facade_s3": 1,
+        "checkin_island": 1,
+        "checkin_desk": 1,
+        "checkin_gantry": 1,
+        "floor_section": 1
       },
       "kit": {
-        "instancedCreated": 16,
-        "instancedDisposed": 0,
-        "materialsCloned": 16,
+        "batchesCreated": 12,
+        "batchesDisposed": 0,
+        "materialsCreated": 12,
         "materialsDisposed": 0
       }
     },
@@ -598,138 +543,73 @@
       "step": "legacy",
       "variant": "legacy",
       "station": "CS-1",
+      "look": "guiding",
       "ready": true,
-      "manifest": {
-        "ok": true,
-        "sha256": "5dc589b834fc4eaa2a1f2c50b74650ad7ce936781f112a23e76b39f9c35efd3a",
-        "kitVersion": "g2-pilot.1",
-        "error": null
-      },
-      "modules": [],
       "info": {
-        "calls": 80,
-        "triangles": 29766,
-        "geometries": 80,
-        "textures": 16,
-        "programs": 13
+        "calls": 91,
+        "triangles": 34282,
+        "geometries": 110,
+        "textures": 22,
+        "programs": 16
       },
       "held": {},
       "kit": {
-        "instancedCreated": 16,
-        "instancedDisposed": 16,
-        "materialsCloned": 16,
-        "materialsDisposed": 16
+        "batchesCreated": 12,
+        "batchesDisposed": 12,
+        "materialsCreated": 12,
+        "materialsDisposed": 12
       }
     },
     {
       "step": "enhanced",
       "variant": "enhanced",
       "station": "CS-1",
+      "look": "guiding",
       "ready": true,
-      "manifest": {
-        "ok": true,
-        "sha256": "5dc589b834fc4eaa2a1f2c50b74650ad7ce936781f112a23e76b39f9c35efd3a",
-        "kitVersion": "g2-pilot.1",
-        "error": null
-      },
-      "modules": [
-        {
-          "id": "roof_bay",
-          "verified": true,
-          "bytes": 316116,
-          "meshes": 6,
-          "triangles": 14892,
-          "materials": 5,
-          "textures": 2,
-          "geometryBytes": 431704
-        },
-        {
-          "id": "ytree_base",
-          "verified": true,
-          "bytes": 9408,
-          "meshes": 2,
-          "triangles": 888,
-          "materials": 2,
-          "textures": 0,
-          "geometryBytes": 15568
-        },
-        {
-          "id": "ytree_upper",
-          "verified": true,
-          "bytes": 15332,
-          "meshes": 2,
-          "triangles": 1776,
-          "materials": 2,
-          "textures": 0,
-          "geometryBytes": 31680
-        },
-        {
-          "id": "facade_s2",
-          "verified": true,
-          "bytes": 7708,
-          "meshes": 3,
-          "triangles": 370,
-          "materials": 3,
-          "textures": 0,
-          "geometryBytes": 9900
-        },
-        {
-          "id": "facade_s3",
-          "verified": true,
-          "bytes": 10468,
-          "meshes": 3,
-          "triangles": 822,
-          "materials": 3,
-          "textures": 0,
-          "geometryBytes": 20996
-        }
-      ],
       "info": {
-        "calls": 86,
-        "triangles": 62842,
-        "geometries": 114,
-        "textures": 20,
-        "programs": 23
+        "calls": 83,
+        "triangles": 66656,
+        "geometries": 125,
+        "textures": 27,
+        "programs": 32
       },
       "held": {
         "roof_bay": 1,
         "ytree_base": 1,
         "ytree_upper": 1,
         "facade_s2": 1,
-        "facade_s3": 1
+        "facade_s3": 1,
+        "checkin_island": 1,
+        "checkin_desk": 1,
+        "checkin_gantry": 1,
+        "floor_section": 1
       },
       "kit": {
-        "instancedCreated": 32,
-        "instancedDisposed": 16,
-        "materialsCloned": 32,
-        "materialsDisposed": 16
+        "batchesCreated": 24,
+        "batchesDisposed": 12,
+        "materialsCreated": 24,
+        "materialsDisposed": 12
       }
     },
     {
       "step": "legacy",
       "variant": "legacy",
       "station": "CS-1",
+      "look": "guiding",
       "ready": true,
-      "manifest": {
-        "ok": true,
-        "sha256": "5dc589b834fc4eaa2a1f2c50b74650ad7ce936781f112a23e76b39f9c35efd3a",
-        "kitVersion": "g2-pilot.1",
-        "error": null
-      },
-      "modules": [],
       "info": {
-        "calls": 80,
-        "triangles": 29766,
-        "geometries": 80,
-        "textures": 16,
-        "programs": 13
+        "calls": 91,
+        "triangles": 34282,
+        "geometries": 110,
+        "textures": 22,
+        "programs": 16
       },
       "held": {},
       "kit": {
-        "instancedCreated": 32,
-        "instancedDisposed": 32,
-        "materialsCloned": 32,
-        "materialsDisposed": 32
+        "batchesCreated": 24,
+        "batchesDisposed": 24,
+        "materialsCreated": 24,
+        "materialsDisposed": 24
       }
     }
   ]

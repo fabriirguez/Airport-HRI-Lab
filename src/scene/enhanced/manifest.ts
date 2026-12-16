@@ -32,7 +32,7 @@ export interface KitModule {
   source: { blend: string; script: string };
   /** how the resolver places instances from the plan (e.g. planType 'column' → one instance per column element; 'glass'
    *  → the named glass element; 'roof_bay' → bays of `length` m at x0 = phaseX0 + length·k) */
-  placement: { planType: string; anchor: string; element?: string; phaseX0?: number; length?: number };
+  placement: { planType: string; anchor: string; element?: string; phaseX0?: number; length?: number; x0?: number };
   /** where the dimensions come from (sources or SIMULATION ASSUMPTION with its decision) */
   provenance: string;
 }

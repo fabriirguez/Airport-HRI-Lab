@@ -1,118 +1,60 @@
 // Enhanced Edition G.2 · architectural pilot (Master Plan v1.0 §13). Development view, not part of any mission:
-//   ?view=enhanced-pilot[&variant=legacy|enhanced][&station=CS-1|CS-5|CS-6|G-1][&ui=0 (no panel, for captures)]
-// The 36 m section x 29–65 m of the check-in sector with the kit modules of Blender replacing their v1.0 counterparts:
-// K1 two 18 m roof bays, K2 the PY-2 tree (G.1 base + trunk, node and arms), K3 the facades S-2 and S-3. Everything else is
-// the v1.0 <Terminal> (legacy), unchanged; the plan, the grid and the check-in configuration are not touched: the kit is
-// placed by the plan resolver from the plan JSON. Both variants render in the same build, from the same camera stations.
+//   ?view=enhanced-pilot[&variant=legacy|enhanced][&station=CS-1…CS-6|G-1|G-2][&look=idle|help|guiding|paused|waiting|arrived][&ui=0]
+// The 36 m section x 29–65 m of the check-in sector with the six kit modules replacing their v1.0 counterparts (K1 roof, K2
+// PY-2, K3 facades, K4 island I2 and its desks and gantries, K5 floor, K6 Compañero finish). The v1.0 <Terminal> stays mounted
+// in both variants (switching never rebuilds it, so the release of the kit is measured on its own); the pilot variant hides
+// the replaced objects and clips the v1.0 roof and floor in the section (pilotScene.tsx, the same code as in context).
+// A Compañero stands on the route START-1 → CK-A with a selectable look, for the robot stations and the HRI probes.
+// The in-context integration is ?enhanced=pilot in the passenger and researcher windows (apps/shared/enhancedPilot.tsx).
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import { PLAN, CHECKIN } from '../../data/mission.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
-import { AssetRegistry, loadAssetManifest, type LoadedManifest, type LoadedModule } from '../../scene/enhanced/assets.ts';
-import { placementsFor, type Placement, type PlacementSpec } from '../../scene/enhanced/placement.ts';
+import { headingToRotY } from '../../scene/Actors.tsx';
+import { buildConceptB, B_DIMENSIONS as D } from '../../scene/robot/concepts/conceptB.ts';
+import type { ConceptState } from '../../scene/robot/concepts/common.ts';
+import { AssetRegistry } from '../../scene/enhanced/assets.ts';
+import { usePilotKit, useHallEnvironment, PilotKit, PilotOverrides, LegacyRoofRemainder, RobotFinish, pilotCounters } from '../../scene/enhanced/pilotScene.tsx';
+import { PILOT_MODULES } from '../../scene/enhanced/pilotSection.ts';
 import { FrameProbe } from '../../scene/enhanced/FrameProbe.tsx';
 
-/** The pilot section (§13.2) and the plan elements whose v1.0 geometry the kit replaces in it (K1–K3). */
-export const PILOT_SECTION: [number, number] = [29, 65];
-export const PILOT_REPLACED = ['PY-2', 'S-2', 'S-3'] as const;
-const PILOT_MODULES = ['roof_bay', 'ytree_base', 'ytree_upper', 'facade_s2', 'facade_s3'] as const;
-// the v1.0 colour gradient of the trees along x (Terminal.tsx Column), applied per instance
-const COLUMN_FROM = new THREE.Color('#f2c14e'), COLUMN_TO = new THREE.Color('#e5683c');
-
 type Variant = 'legacy' | 'enhanced';
-type StationId = 'CS-1' | 'CS-5' | 'CS-6' | 'G-1';
-/** Camera stations of §13.5 (fov 70°, the passenger's), plus G-1, a general view for the art-direction review. */
+const LOOKS: ConceptState[] = ['idle', 'help', 'guiding', 'paused', 'waiting', 'arrived'];
+/** Fixed robot pose on the A/B route (START-1 → CK-A, the aisle west of I2), heading north. */
+export const ROBOT_POSE = { x: 43.5, y: 30, heading: -Math.PI / 2 };
+const ahead = (d: number, h = 0): [number, number, number] => [ROBOT_POSE.x + d * Math.cos(ROBOT_POSE.heading), h, ROBOT_POSE.y + d * Math.sin(ROBOT_POSE.heading)];
+type StationId = 'CS-1' | 'CS-2' | 'CS-3' | 'CS-4' | 'CS-5' | 'CS-6' | 'G-1' | 'G-2';
+/** Camera stations of §13.5 (fov 70°, the passenger's; CS-3 and CS-4 as the passenger app's robot-screen and chase cameras)
+ *  plus G-1 and G-2, general views for the architectural review. CS-7 is the researcher window itself (?view=researcher). */
 export const STATIONS: Record<StationId, { label: string; position: [number, number, number]; target: [number, number, number] }> = {
   'CS-1': { label: 'CS-1 · START-1, ojos a 1,60 m, mirando al norte', position: [44, 1.6, 54], target: [44, 1.45, 53] },
+  'CS-2': { label: 'CS-2 · pasillo, a 10 m del bloque 796–799', position: [42.2, 1.6, 26], target: [46.6, 2.3, 16] },
+  'CS-3': { label: 'CS-3 · 0,75 m delante de la pantalla del robot (1,03 m)', position: ahead(0.75, D.screenCentre), target: ahead(0, D.screenCentre) },
+  'CS-4': { label: 'CS-4 · cámara de seguimiento (4,2 m detrás, 2,8 m de altura)', position: ahead(-4.2, 2.8), target: ahead(0, 1.0) },
   'CS-5': { label: 'CS-5 · pie de PY-2, mirando al encuentro con la cubierta', position: [39.6, 1.6, 33.4], target: [36, 9.2, 29] },
   'CS-6': { label: 'CS-6 · junto a la fachada, mirando al sur', position: [38.5, 1.6, 47.5], target: [41, 5.2, 57] },
-  'G-1': { label: 'G-1 · vista general del tramo (revisión de dirección artística)', position: [61, 2.4, 52], target: [38, 8.2, 24] },
+  'G-1': { label: 'G-1 · vista general del tramo hacia el noroeste', position: [61, 2.4, 52], target: [38, 8.2, 24] },
+  'G-2': { label: 'G-2 · vista general de la isla I2 desde el pasillo oeste', position: [31, 5.2, 50], target: [52, 1.5, 26] },
+};
+/** Signal probes (robot-local points on the visible face of each signal part) used by the HRI invariance measurement. */
+const ROBOT_PROBES: Record<string, Record<string, [number, number, number]>> = {
+  'CS-3': { band: [0.12, D.band, D.depth / 2 + 0.001], helpGrip: [0, D.helpGrip, D.depth / 2 + 0.031], helpLabel: [0, D.helpGrip - 0.058, D.depth / 2 + 0.002], frontScreen: [0, D.screenCentre + 0.06, 0.233], shellFront: [0.17, 0.77, D.depth / 2 - 0.004] },
+  'CS-4': { band: [0.1, D.band, -D.depth / 2 - 0.001], rearDisplay: [0, D.rearScreenCentre + 0.05, -D.depth / 2 + 0.006], flagBack: [0.03, D.pennantTop - 0.1, -0.124], arrivalArc: [0, 0.012, -0.505], shellRear: [0.15, 0.4, -D.depth / 2 + 0.004], bgLeft: [-0.75, 0.4, -D.depth / 2], bgRight: [0.75, 0.4, -D.depth / 2] },
+};
+const board = CHECKIN.config.board, blockA = CHECKIN.blocks.find((b) => b.id === 'CK-A')!, desk797 = CHECKIN.desks.find((d) => d.number === 797)!;
+/** Wayfinding probes (world points on v1.0 signs, which the pilot keeps): board, block sign 796–799, number strip of I2 west. */
+const SIGN_PROBES: Record<string, Record<string, [number, number, number]>> = {
+  'CS-1': { board: [board.position.x + 1.2, board.height + 1.0, board.position.y + 0.001] },
+  'CS-2': { blockSign: [blockA.faceX - 2.4, 3.6 + 0.35, (blockA.yMin + blockA.yMax) / 2 + 0.001], numberStrip: [desk797.position.x - 0.312, 2.25, desk797.position.y] },
 };
 const param = (k: string) => new URLSearchParams(location.search).get(k);
-const kitCounters = { instancedCreated: 0, instancedDisposed: 0, materialsCloned: 0, materialsDisposed: 0 };
 
-/** Own image-based light of a daylit hall, generated in code from emissive panels (no file, no network: R15, §5.4). It is
- *  given to the KIT materials only (their per-view clones): the legacy materials of <Terminal> keep the v1.0 lighting. */
-function useHallEnvironment(): THREE.Texture | null {
-  const gl = useThree((s) => s.gl);
-  const [tex, setTex] = useState<THREE.Texture | null>(null);
-  useEffect(() => {
-    const scene = new THREE.Scene(), owned: Array<THREE.BufferGeometry | THREE.Material> = [];
-    const panel = (w: number, h: number, color: string, k: number, pos: [number, number, number], rot: [number, number, number]) => {
-      const g = new THREE.PlaneGeometry(w, h), m = new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), side: THREE.DoubleSide });
-      const mesh = new THREE.Mesh(g, m); mesh.position.set(...pos); mesh.rotation.set(...rot); scene.add(mesh); owned.push(g, m);
-    };
-    // eye at the origin, 1.6 m above the floor; south (+z) = the glazed facade
-    panel(80, 80, '#c9c8c4', 0.55, [0, -1.6, 0], [-Math.PI / 2, 0, 0]);   // light stone floor, lit
-    panel(80, 80, '#c8a266', 0.42, [0, 10.8, 0], [Math.PI / 2, 0, 0]);    // bamboo ceiling, warm bounce
-    panel(80, 13, '#e4edf6', 2.4, [0, 5, 30], [0, Math.PI, 0]);          // daylight through the facade
-    panel(80, 13, '#a9adb1', 0.35, [0, 5, -30], [0, 0, 0]);              // far hall, north
-    panel(60, 13, '#b4b1aa', 0.4, [-30, 5, 0], [0, Math.PI / 2, 0]);
-    panel(60, 13, '#b4b1aa', 0.4, [30, 5, 0], [0, -Math.PI / 2, 0]);
-    for (const x of [-18, 0, 18]) for (const z of [-18, -6, 6, 18]) panel(2.5, 2.5, '#f7fbff', 5, [x, 10.7, z], [Math.PI / 2, 0, 0]); // skylights
-    const pmrem = new THREE.PMREMGenerator(gl), rt = pmrem.fromScene(scene, 0.03);
-    setTex(rt.texture);
-    return () => { setTex(null); rt.dispose(); pmrem.dispose(); for (const o of owned) o.dispose(); };
-  }, [gl]);
-  return tex;
-}
-
-/** One kit module drawn at its plan placements: an InstancedMesh per mesh, with per-view CLONES of the materials (the
- *  environment map and the per-instance tint live on the clones; the registry still owns and disposes the originals). */
-function KitInstances({ loaded, placements, envMap, tint }: { loaded: LoadedModule; placements: Placement[]; envMap: THREE.Texture | null; tint?: (p: Placement) => THREE.Color }) {
-  const built = useMemo(() => {
-    const group = new THREE.Group(); group.name = `kit:${loaded.module.id}`;
-    const clones: THREE.Material[] = [];
-    loaded.scene.updateMatrixWorld(true);
-    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
-    loaded.scene.traverse((o) => {
-      const mesh = o as THREE.Mesh;
-      if (!mesh.isMesh) return;
-      const mat = (mesh.material as THREE.MeshStandardMaterial).clone(); clones.push(mat); kitCounters.materialsCloned++;
-      const tinted = Boolean(tint) && mat.name === 'M_tree_paint';
-      if (tinted) mat.color.set('#ffffff');
-      const im = new THREE.InstancedMesh(mesh.geometry, mat, placements.length);
-      im.name = `${mesh.name}:instances`;
-      placements.forEach((p, i) => {
-        q.setFromAxisAngle(up, p.rotationY);
-        m4.compose(new THREE.Vector3(...p.position), q, new THREE.Vector3(...p.scale)).multiply(mesh.matrixWorld); im.setMatrixAt(i, m4);
-        if (tinted) im.setColorAt(i, tint!(p));
-      });
-      im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
-      im.computeBoundingSphere(); kitCounters.instancedCreated++;
-      group.add(im);
-    });
-    return { group, clones };
-  }, [loaded, placements, tint]);
-  useEffect(() => {
-    for (const m of built.clones) { const s = m as THREE.MeshStandardMaterial; s.envMap = envMap; s.envMapIntensity = 0.75; s.needsUpdate = true; }
-  }, [built, envMap]);
-  useEffect(() => () => {
-    for (const c of built.group.children) { (c as THREE.InstancedMesh).dispose(); kitCounters.instancedDisposed++; }
-    for (const m of built.clones) { m.dispose(); kitCounters.materialsDisposed++; } // clones only: textures belong to the registry
-  }, [built]);
-  return <primitive object={built.group} dispose={null} />;
-}
-
-/** The v1.0 <Terminal> stays mounted in both variants (switching never rebuilds it). In the pilot variant the elements the
- *  kit replaces are hidden, and the v1.0 roof, one plane over the whole hall, is cut away inside the section (clipping on its
- *  own materials only), so the kit bays replace it there and the legacy roof continues outside. Restored on unmount. */
-function LegacyOverrides({ root }: { root: RefObject<THREE.Group | null> }) {
-  const gl = useThree((s) => s.gl);
-  useEffect(() => {
-    const hidden = PILOT_REPLACED.map((id) => root.current?.getObjectByName(id)).filter((o): o is THREE.Object3D => Boolean(o));
-    for (const o of hidden) o.visible = false;
-    const roof = root.current?.getObjectByName('roof');
-    if (!roof) return () => { for (const o of hidden) o.visible = true; };
-    const planes = [new THREE.Plane(new THREE.Vector3(-1, 0, 0), PILOT_SECTION[0]), new THREE.Plane(new THREE.Vector3(1, 0, 0), -PILOT_SECTION[1])];
-    const touched: THREE.Material[] = [];
-    roof.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m) { m.clippingPlanes = planes; m.clipIntersection = true; m.needsUpdate = true; touched.push(m); } });
-    const prev = gl.localClippingEnabled; gl.localClippingEnabled = true;
-    return () => { gl.localClippingEnabled = prev; for (const m of touched) { m.clippingPlanes = null; m.clipIntersection = false; m.needsUpdate = true; } for (const o of hidden) o.visible = true; };
-  }, [gl, root]);
-  return null;
+function Robot({ look }: { look: ConceptState }) {
+  const robot = useMemo(() => buildConceptB(), []);
+  useEffect(() => { robot.setState(look, 'A', ['Mostrador A', 'Mostrador B', 'Mostrador C']); }, [robot, look]);
+  return <primitive object={robot.group} position={[ROBOT_POSE.x, 0, ROBOT_POSE.y]} rotation={[0, headingToRotY(ROBOT_POSE.heading), 0]} />;
 }
 
 function StationCamera({ station }: { station: StationId }) {
@@ -126,84 +68,86 @@ function StationCamera({ station }: { station: StationId }) {
 }
 
 interface Info { calls: number; triangles: number; geometries: number; textures: number; programs: number | null }
-function InfoPoller({ onInfo }: { onInfo: (i: Info) => void }) {
-  const gl = useThree((s) => s.gl);
+/** Read-only helpers for the capture and invariance tools: renderer counters and pixel samples at the probes of a station. */
+function Instruments({ onInfo, station }: { onInfo: (i: Info) => void; station: StationId }) {
+  const gl = useThree((s) => s.gl), camera = useThree((s) => s.camera), scene = useThree((s) => s.scene);
   useEffect(() => {
     const id = setInterval(() => onInfo({ calls: gl.info.render.calls, triangles: gl.info.render.triangles, geometries: gl.info.memory.geometries, textures: gl.info.memory.textures, programs: gl.info.programs?.length ?? null }), 250);
     return () => clearInterval(id);
   }, [gl, onInfo]);
+  useEffect(() => {
+    const w = window as unknown as { __hriPilotProbe?: unknown };
+    w.__hriPilotProbe = {
+      /** mean sRGB (0–255) of a (2r+1)² pixel window at every probe of the current station, read from the drawn canvas */
+      sample(r = 3) {
+        const robotM = new THREE.Matrix4().compose(new THREE.Vector3(ROBOT_POSE.x, 0, ROBOT_POSE.y), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), headingToRotY(ROBOT_POSE.heading)), new THREE.Vector3(1, 1, 1));
+        const pts: Record<string, THREE.Vector3> = {};
+        for (const [k, p] of Object.entries(ROBOT_PROBES[station] ?? {})) pts[k] = new THREE.Vector3(...p).applyMatrix4(robotM);
+        for (const [k, p] of Object.entries(SIGN_PROBES[station] ?? {})) pts[k] = new THREE.Vector3(...p);
+        gl.render(scene, camera);
+        const cv = gl.domElement, c2 = document.createElement('canvas'); c2.width = cv.width; c2.height = cv.height;
+        const ctx = c2.getContext('2d')!; ctx.drawImage(cv, 0, 0);
+        const out: Record<string, { x: number; y: number; rgb: [number, number, number] }> = {};
+        for (const [k, v] of Object.entries(pts)) {
+          const ndc = v.clone().project(camera), x = Math.round(((ndc.x + 1) / 2) * cv.width), y = Math.round(((1 - ndc.y) / 2) * cv.height);
+          const d = ctx.getImageData(x - r, y - r, 2 * r + 1, 2 * r + 1).data; const s = [0, 0, 0];
+          for (let i = 0; i < d.length; i += 4) { s[0] += d[i]!; s[1] += d[i + 1]!; s[2] += d[i + 2]!; }
+          const n = d.length / 4; out[k] = { x, y, rgb: [s[0]! / n, s[1]! / n, s[2]! / n] };
+        }
+        return { station, buffer: [cv.width, cv.height], dpr: gl.getPixelRatio(), probes: out };
+      },
+    };
+    return () => { delete w.__hriPilotProbe; };
+  }, [gl, camera, scene, station]);
   return null;
 }
 
-function EnhancedSection({ loaded, registry }: { loaded: Partial<Record<string, LoadedModule>>; registry: AssetRegistry }) {
-  const gl = useThree((s) => s.gl);
-  useEffect(() => { registry.useRenderer(gl); }, [registry, gl]);
+function EnhancedLayer({ registry, enhanced, terminalRef, onReady }: { registry: AssetRegistry; enhanced: boolean; terminalRef: RefObject<THREE.Group | null>; onReady: (ready: boolean) => void }) {
+  const { loaded, error } = usePilotKit(registry, enhanced);
   const env = useHallEnvironment();
-  const place = useMemo(() => {
-    const out: Record<string, Placement[]> = {};
-    for (const [id, l] of Object.entries(loaded)) {
-      if (!l) continue;
-      const spec = l.module.placement as PlacementSpec;
-      out[id] = spec.planType === 'column' ? placementsFor(PLAN, spec).filter((p) => p.elementId === 'PY-2') : placementsFor(PLAN, spec, PILOT_SECTION);
-    }
-    return out;
-  }, [loaded]);
-  const tint = useMemo(() => (p: Placement) => COLUMN_FROM.clone().lerp(COLUMN_TO, p.position[0] / PLAN.width), []);
+  useEffect(() => { onReady(!enhanced || Boolean(loaded)); }, [enhanced, loaded, onReady]);
+  useEffect(() => { if (error) console.warn(`[Enhanced pilot] ${error}`); }, [error]);
+  if (!enhanced) return null;
   return (
-    <group name="enhanced-section">
-      {Object.entries(loaded).map(([id, l]) => l && place[id] ? <KitInstances key={id} loaded={l} placements={place[id]!} envMap={env} tint={id === 'ytree_upper' ? tint : undefined} /> : null)}
-    </group>
+    <>
+      <PilotOverrides root={terminalRef} checkin showRoof />
+      <LegacyRoofRemainder />
+      {loaded && <PilotKit loaded={loaded} checkin={CHECKIN} showRoof envMap={env} />}
+      <RobotFinish envMap={env} />
+    </>
   );
 }
 
 export function PilotApp() {
   const registry = useMemo(() => new AssetRegistry(), []);
-  const [manifest, setManifest] = useState<LoadedManifest | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  useEffect(() => () => registry.dispose(), [registry]);
   const [variant, setVariant] = useState<Variant>(param('variant') === 'legacy' ? 'legacy' : 'enhanced');
   const [station, setStation] = useState<StationId>(((Object.keys(STATIONS) as StationId[]).find((s) => s === param('station')) ?? 'CS-1'));
-  const [loaded, setLoaded] = useState<Partial<Record<string, LoadedModule>>>({});
+  const [look, setLook] = useState<ConceptState>(LOOKS.find((l) => l === param('look')) ?? 'guiding');
+  const [ready, setReady] = useState(false);
   const [info, setInfo] = useState<Info | null>(null);
   const terminalRef = useRef<THREE.Group>(null);
-
-  useEffect(() => { loadAssetManifest().then(setManifest, (e: Error) => setError(e.message)); return () => registry.dispose(); }, [registry]);
-  // the kit is held while the enhanced variant is shown and released when switching to legacy (memory check, GN-6)
-  useEffect(() => {
-    if (!manifest || variant !== 'enhanced') return;
-    let alive = true; const handles: Array<{ release(): void }> = [];
-    Promise.all(PILOT_MODULES.map((id) => registry.acquire(manifest.manifest, id))).then((hs) => {
-      handles.push(...hs);
-      if (!alive) { for (const h of hs) h.release(); return; }
-      setLoaded(Object.fromEntries(hs.map((h) => [h.loaded.module.id, h.loaded])));
-    }, (e: Error) => { if (alive) setError(e.message); });
-    return () => { alive = false; setLoaded({}); queueMicrotask(() => { for (const h of handles) h.release(); }); };
-  }, [manifest, variant, registry]);
-
-  const ready = variant === 'legacy' || PILOT_MODULES.every((id) => loaded[id]);
-  const state = { variant, station, ready, manifest: { ok: Boolean(manifest), sha256: manifest?.sha256 ?? null, kitVersion: manifest?.manifest.kitVersion ?? null, error }, modules: Object.values(loaded).filter(Boolean).map((l) => ({ id: l!.module.id, verified: l!.actualSha256 === l!.expectedSha256, bytes: l!.bytes, ...l!.stats })), info, held: registry.held(), kit: { ...kitCounters } };
-  const stateRef = useRef(state); stateRef.current = state;
-  useEffect(() => { (window as unknown as { __hriPilot?: unknown }).__hriPilot = { state: () => stateRef.current, setVariant, setStation }; return () => { delete (window as unknown as { __hriPilot?: unknown }).__hriPilot; }; }, []);
-
   const enhanced = variant === 'enhanced';
+  const state = { variant, station, look, ready, info, held: registry.held(), kit: { ...pilotCounters } };
+  const stateRef = useRef(state); stateRef.current = state;
+  useEffect(() => { (window as unknown as { __hriPilot?: unknown }).__hriPilot = { state: () => stateRef.current, setVariant, setStation, setLook }; return () => { delete (window as unknown as { __hriPilot?: unknown }).__hriPilot; }; }, []);
+
   return (
     <div className="app hello">
       <Canvas camera={{ position: STATIONS[station].position, fov: 70, near: 0.05, far: 400 }} dpr={[1, 2]} gl={{ antialias: true, preserveDrawingBuffer: true }} data-testid="pilot-canvas">
         <color attach="background" args={['#dfe6ec']} />
-        <group ref={terminalRef}>
-          <Terminal plan={PLAN} checkin={CHECKIN} />
-        </group>
-        {enhanced && <LegacyOverrides root={terminalRef} />}
-        {enhanced && <EnhancedSection loaded={loaded} registry={registry} />}
+        <group ref={terminalRef} name="pilot-legacy"><Terminal plan={PLAN} checkin={CHECKIN} /></group>
+        <Robot look={look} />
+        <EnhancedLayer registry={registry} enhanced={enhanced} terminalRef={terminalRef} onReady={setReady} />
         <OrbitControls makeDefault />
         <StationCamera station={station} />
-        <InfoPoller onInfo={setInfo} />
+        <Instruments onInfo={setInfo} station={station} />
         <FrameProbe name="enhanced-pilot" />
       </Canvas>
       {param('ui') !== '0' && <aside className="hello-panel" aria-label="Piloto arquitectónico">
         <p className="eyebrow">Enhanced Edition · G.2 · desarrollo</p>
         <h1>Piloto arquitectónico</h1>
-        <p className="hello-muted">Tramo x 29–65 m: cubierta (K1), árbol PY-2 (K2) y fachada S-2/S-3 (K3) de Blender; el resto, legacy. Obra propia; no forma parte de ninguna misión.</p>
-        {error && <p className="hello-error" role="alert">{error}</p>}
+        <p className="hello-muted">Tramo x 29–65 m: cubierta (K1), árbol PY-2 (K2), fachadas (K3), isla I2 con mostradores y pórticos (K4), pavimento (K5) y acabado del Compañero (K6). El resto, legacy. Obra propia; no forma parte de ninguna misión.</p>
         <div className="hello-row" role="group" aria-label="Variante">
           {(['legacy', 'enhanced'] as const).map((v) => <button key={v} aria-pressed={variant === v} onClick={() => setVariant(v)} data-testid={`pilot-variant-${v}`}>{v === 'legacy' ? 'Legacy (v1.0)' : 'Enhanced (piloto)'}</button>)}
         </div>
@@ -211,6 +155,9 @@ export function PilotApp() {
           {(Object.keys(STATIONS) as StationId[]).map((s) => <button key={s} aria-pressed={station === s} onClick={() => setStation(s)} data-testid={`pilot-station-${s}`}>{s}</button>)}
         </div>
         <p className="hello-muted">{STATIONS[station].label}</p>
+        <div className="hello-row" role="group" aria-label="Estado del robot">
+          {LOOKS.map((l) => <button key={l} aria-pressed={look === l} onClick={() => setLook(l)}>{l}</button>)}
+        </div>
         <p data-testid="pilot-ready" className={ready ? 'hello-ok' : 'hello-muted'}>{ready ? (enhanced ? `✓ ${PILOT_MODULES.length} módulos verificados por SHA-256` : '✓ escena v1.0') : 'Cargando módulos…'}</p>
         {info && <p className="hello-muted" data-testid="pilot-info">Renderer · llamadas {info.calls} · triángulos {info.triangles.toLocaleString('es-ES')} · geometrías {info.geometries} · texturas {info.textures} · programas {info.programs ?? '—'}</p>}
       </aside>}

@@ -20,6 +20,8 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { dedup, prune, weld, meshopt, getBounds } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
 import { createRequire } from 'node:module';
+import { homedir, userInfo } from 'node:os';
+import * as zlib from 'node:zlib';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 // gltf-validator ships no type declarations: required with an explicit type, as tools/docs/validation/glb.ts does
@@ -47,6 +49,16 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 async function validate(bytes: Uint8Array) {
   const rep = await validator.validateBytes(bytes, { maxIssues: 200 });
   return { numErrors: rep.issues.numErrors, numWarnings: rep.issues.numWarnings, numInfos: rep.issues.numInfos, numHints: rep.issues.numHints, messages: rep.issues.messages.map((m) => ({ code: m.code, severity: m.severity, message: m.message, pointer: m.pointer })), validatorVersion: rep.validatorVersion };
+}
+
+/** No personal path in an editable source: the .blend (zstd-compressed) must not contain the home directory, the user name,
+ *  the build cache or a temporary directory (Blender keeps paths in fixed buffers, e.g. a File Browser or a packed image). */
+function privacyCheck(blendPath: string): string[] {
+  const raw = readFileSync(blendPath);
+  const z = (zlib as unknown as { zstdDecompressSync?: (b: Buffer) => Buffer }).zstdDecompressSync;
+  const bytes = raw.subarray(0, 4).toString('hex') === '28b52ffd' ? (z ? z(raw) : execFileSync('zstd', ['-dc', blendPath], { maxBuffer: 1 << 28 })) : raw;
+  const text = bytes.toString('latin1');
+  return [homedir(), userInfo().username, CACHE, '/private/', '/tmp/', 'scratchpad'].filter((s) => s && text.includes(s)).map((s) => `the .blend contains «${s}»`);
 }
 
 /** Geometric checks of the kit (§6.2, §5.11) on the optimised document. */
@@ -127,7 +139,7 @@ const report: Record<string, unknown> = { note: 'Enhanced pipeline report (tools
 for (const mod of KIT.modules) {
   const raw = join(CACHE, `${mod.id}.raw.glb`);
   const cfg = {
-    module: mod, roof: KIT.roof, outGlb: raw,
+    module: mod, roof: KIT.roof, cacheDir: CACHE, outGlb: raw,
     outBlend: CHECK ? join(CACHE, `${mod.id}.blend`) : r(mod.blend),
     outRenderWorkbench: join(CACHE, `${mod.id}-blender-workbench.png`),
     outRenderCycles: join(CACHE, `${mod.id}-blender-cycles.png`),
@@ -155,7 +167,7 @@ for (const mod of KIT.modules) {
   // ---- validation and kit checks (on the file as written, read back)
   const vRaw = await validate(rawBytes), vUncompressed = await validate(uncompressed), vFinal = await validate(finalBytes);
   const checks = kitChecks(await io.readBinary(finalBytes), mod);
-  const failures = [...checks.problems];
+  const failures = [...checks.problems, ...privacyCheck(cfg.outBlend)];
   for (const [label, v] of [['raw', vRaw], ['uncompressed', vUncompressed], ['final', vFinal]] as const) if (v.numErrors || v.numWarnings) failures.push(`glTF-Validator (${label}): ${v.numErrors} errors, ${v.numWarnings} warnings`);
   const entry = { id: mod.id, blenderSeconds, raw: { bytes: rawBytes.byteLength, sha256: sha(rawBytes) }, uncompressed: { bytes: uncompressed.byteLength, sha256: sha(uncompressed) }, final: { path: mod.glb, bytes: finalBytes.byteLength, sha256: sha(finalBytes) }, validator: { raw: vRaw, uncompressed: vUncompressed, final: vFinal }, checks, failures };
   (report['modules'] as unknown[]).push(entry);

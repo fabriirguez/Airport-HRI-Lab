@@ -1,7 +1,7 @@
 {
   "schema": "airport-hri-lab/enhanced-kit@1",
-  "$comment": "Authoring configuration of the Enhanced Edition kit (Master Plan v1.0 §6). tools/enhanced/build-assets.ts reads it, drives Blender, optimises and validates the GLB and writes public/enhanced/manifest.json. UI-facing strings are in Spanish (D-035). Own work, all rights reserved (LICENSE §1).",
-  "kitVersion": "g2-pilot.1",
+  "$comment": "Authoring configuration of the Enhanced Edition kit (Master Plan v1.0 §6). tools/enhanced/build-assets.ts reads it, drives Blender, optimises and validates the GLB and writes public/enhanced/manifest.json. UI-facing strings are in Spanish (D-035). Own work, all rights reserved (LICENSE §1). G.2: the untextured materials share five (roughness, metallic) pairs so that the runtime can batch the kit into one draw call per pair (colour in the vertices).",
+  "kitVersion": "g2-pilot.2",
   "blender": "5.3.1",
   "evidenceDir": "docs/enhanced/g2",
   "roof": {
@@ -77,13 +77,13 @@
       "pivot": "esquina noroeste del módulo a nivel de suelo: x = 0 en el borde oeste del módulo, z = 0 en el muro norte, y = 0 en el suelo; la geometría está a su altura real (ejes glTF, metros)",
       "nominalSize": [
         18,
-        3.7,
+        3.72,
         80
       ],
       "expectedBounds": {
         "min": [
           0,
-          11.3,
+          11.28,
           0
         ],
         "max": [
@@ -114,7 +114,7 @@
         "above": 0.15,
         "source": "cara inferior del techo = roofY(x) ± 0,02 m (§5.11, categoría B)"
       },
-      "provenance": "Onda, lucernarios en las crestas (x = 6 + 18k, z = 4…76 cada 6 m, r = 1,25 m), costillas cada 9 m (z = 4,5 + 9k) y bandas de luz (lightStrips(plan)): parámetros de v1.0 (Terminal.tsx; D-018/D-029, SUPUESTO DE SIMULACIÓN). Lamas de bambú de 100 mm (T-21); color, relieve, espesor 0,12 m, pozo de 0,6 m y sección de costilla: diseño propio (SUPUESTO DE SIMULACIÓN)",
+      "provenance": "Onda, lucernarios en las crestas (x = 6 + 18k, z = 4…76 cada 6 m, r = 1,25 m), costillas cada 9 m (z = 4,5 + 9k) y bandas de luz (lightStrips(plan)): parámetros de v1.0 (Terminal.tsx; D-018/D-029, SUPUESTO DE SIMULACIÓN). Lamas de bambú de 100 mm (T-21); color, relieve, espesor 0,12 m, pozo de 0,6 m y sección de costilla (biselada): diseño propio (SUPUESTO DE SIMULACIÓN)",
       "exportTangents": true,
       "geometry": {
         "planX0": 29,
@@ -128,7 +128,9 @@
           "name": "T_bamboo",
           "size": 1024,
           "slats": 30,
-          "tileMetres": 3.0
+          "tileMetres": 3.0,
+          "saturation": 0.82,
+          "nodeDarkening": 0.07
         },
         "skylights": {
           "firstZ": 4,
@@ -141,9 +143,11 @@
         "beams": {
           "firstZ": 4.5,
           "stepZ": 9,
-          "width": 0.16,
-          "depth": 0.3,
-          "gap": 0.0
+          "width": 0.18,
+          "depth": 0.32,
+          "gap": 0.0,
+          "chamfer": 0.025,
+          "segments": 36
         },
         "lightStrips": {
           "z": [
@@ -163,16 +167,16 @@
         },
         {
           "name": "M_roof_steel",
-          "baseColor": "#7a828a",
-          "metallic": 0.0,
-          "roughness": 0.42,
+          "baseColor": "#9aa1a8",
+          "metallic": 0.8,
+          "roughness": 0.35,
           "singleSided": true
         },
         {
           "name": "M_skylight_well",
           "baseColor": "#e9ecee",
           "metallic": 0.0,
-          "roughness": 0.9
+          "roughness": 0.85
         },
         {
           "name": "M_skylight_diffuser",
@@ -273,7 +277,7 @@
           "name": "M_tree_paint",
           "baseColor": "#efb04a",
           "metallic": 0.0,
-          "roughness": 0.38,
+          "roughness": 0.55,
           "singleSided": true
         },
         {
@@ -382,15 +386,15 @@
         {
           "name": "M_facade_frame",
           "baseColor": "#7d868e",
-          "metallic": 0.7,
-          "roughness": 0.4,
+          "metallic": 0.8,
+          "roughness": 0.35,
           "singleSided": true
         },
         {
           "name": "M_facade_sill",
           "baseColor": "#9aa0a6",
           "metallic": 0.0,
-          "roughness": 0.7,
+          "roughness": 0.85,
           "singleSided": true
         }
       ],
@@ -492,15 +496,15 @@
         {
           "name": "M_facade_frame",
           "baseColor": "#7d868e",
-          "metallic": 0.7,
-          "roughness": 0.4,
+          "metallic": 0.8,
+          "roughness": 0.35,
           "singleSided": true
         },
         {
           "name": "M_facade_sill",
           "baseColor": "#9aa0a6",
           "metallic": 0.0,
-          "roughness": 0.7,
+          "roughness": 0.85,
           "singleSided": true
         }
       ],
@@ -525,6 +529,434 @@
       },
       "blend": "assets/enhanced/blender/facade_s3.blend",
       "glb": "models/facade_s3.glb"
+    },
+    {
+      "id": "checkin_island",
+      "kind": "checkin_island",
+      "title": "Isla de facturación I2 (cuerpo, espina, cintas colectoras, testeros)",
+      "category": "A",
+      "pivot": "centro del rectángulo de la isla en el suelo: x a lo ancho (oeste −7 … este +7), z a lo largo (norte −18,25 … sur +18,25)",
+      "nominalSize": [
+        14,
+        2.86,
+        36.5
+      ],
+      "expectedBounds": {
+        "min": [
+          -7,
+          0,
+          -18.25
+        ],
+        "max": [
+          7,
+          2.86,
+          18.25
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 600,
+        "materials": 5
+      },
+      "placement": {
+        "planType": "island",
+        "element": "I2",
+        "anchor": "centro del rectángulo de la isla del plano"
+      },
+      "referenceEnvelope": {
+        "kind": "rect",
+        "x": [
+          -7,
+          7
+        ],
+        "z": [
+          -18.25,
+          18.25
+        ],
+        "tolerance": 0.02,
+        "source": "rectángulo de I2 en el plano (14 × 36,5 m), categoría A"
+      },
+      "provenance": "Huella 14 × 36,5 m del plano; espina de 0,5 × 2,8 m de v1.0 (Terminal.tsx Island). Suelo de agentes, cintas colectoras, testeros y acabados: diseño propio (SUPUESTO DE SIMULACIÓN)",
+      "geometry": {
+        "width": 14,
+        "length": 36.5,
+        "endCap": 0.25,
+        "capHeight": 1.1,
+        "collectorWidth": 0.8,
+        "collectorTop": 0.55,
+        "spine": {
+          "thickness": 0.5,
+          "height": 2.8,
+          "inset": 0.5
+        }
+      },
+      "materials": [
+        {
+          "name": "M_island_floor",
+          "baseColor": "#4a4f55",
+          "metallic": 0.0,
+          "roughness": 0.85,
+          "singleSided": true
+        },
+        {
+          "name": "M_island_panel",
+          "baseColor": "#dfe2e5",
+          "metallic": 0.0,
+          "roughness": 0.45,
+          "singleSided": true
+        },
+        {
+          "name": "M_island_trim",
+          "baseColor": "#2e3236",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "singleSided": true
+        },
+        {
+          "name": "M_belt_rubber",
+          "baseColor": "#1c1d20",
+          "metallic": 0.0,
+          "roughness": 0.85,
+          "singleSided": true
+        },
+        {
+          "name": "M_island_steel",
+          "baseColor": "#a9aeb3",
+          "metallic": 0.8,
+          "roughness": 0.35,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          11,
+          6.5,
+          24
+        ],
+        "target": [
+          0,
+          0.6,
+          4
+        ],
+        "lens": 24,
+        "floorScale": 12
+      },
+      "extras": {
+        "kitModule": "checkin_island",
+        "category": "A",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/checkin_island.blend",
+      "glb": "models/checkin_island.glb"
+    },
+    {
+      "id": "checkin_desk",
+      "kind": "checkin_desk",
+      "title": "Puesto de facturación (mostrador, báscula y cinta, puesto del agente, monitor)",
+      "category": "A",
+      "pivot": "línea de la cara de la isla en el centro del puesto, en el suelo: +x hacia el pasillo, z a lo largo de la cara, y arriba",
+      "nominalSize": [
+        5.99,
+        1.21,
+        1.61
+      ],
+      "expectedBounds": {
+        "min": [
+          -5.85,
+          0,
+          -0.81
+        ],
+        "max": [
+          0.14,
+          1.21,
+          0.8
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 400,
+        "materials": 5
+      },
+      "placement": {
+        "planType": "desk",
+        "element": "I2",
+        "anchor": "posición de cada mostrador de la configuración de facturación (cara de la isla), girado hacia su pasillo"
+      },
+      "referenceEnvelope": {
+        "kind": "rect",
+        "x": [
+          -7,
+          0.14
+        ],
+        "z": [
+          -0.9,
+          0.9
+        ],
+        "tolerance": 0.02,
+        "source": "frente de mostrador v1.0: 0,14 m fuera de la cara (DESK.depth), dentro del paso de 1,8 m; categoría A"
+      },
+      "provenance": "Paso 1,8 m (configuración, D-028), frente 0,14 m × 1,05 m y hueco 0,2 m entre puestos de v1.0 (Checkin.tsx DESK). Báscula y cinta, puesto del agente, monitor y materiales: diseño propio (SUPUESTO DE SIMULACIÓN)",
+      "geometry": {
+        "pitch": 1.8,
+        "gap": 0.2,
+        "frontDepth": 0.14,
+        "counterWidth": 0.9,
+        "counterHeight": 1.05,
+        "kickHeight": 0.1,
+        "scaleTop": 0.32,
+        "agentDeskHeight": 0.75,
+        "feederLength": 5.1
+      },
+      "materials": [
+        {
+          "name": "M_desk_panel",
+          "baseColor": "#eceae4",
+          "metallic": 0.0,
+          "roughness": 0.45,
+          "singleSided": true
+        },
+        {
+          "name": "M_desk_top",
+          "baseColor": "#2e3236",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "singleSided": true
+        },
+        {
+          "name": "M_desk_steel",
+          "baseColor": "#b2b7bc",
+          "metallic": 0.8,
+          "roughness": 0.35,
+          "singleSided": true
+        },
+        {
+          "name": "M_belt_rubber",
+          "baseColor": "#1c1d20",
+          "metallic": 0.0,
+          "roughness": 0.85,
+          "singleSided": true
+        },
+        {
+          "name": "M_monitor",
+          "baseColor": "#17191c",
+          "metallic": 0.0,
+          "roughness": 0.45,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          2.6,
+          1.5,
+          1.9
+        ],
+        "target": [
+          -0.6,
+          0.7,
+          0
+        ],
+        "lens": 28,
+        "floorScale": 4
+      },
+      "extras": {
+        "kitModule": "checkin_desk",
+        "category": "A",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/checkin_desk.blend",
+      "glb": "models/checkin_desk.glb"
+    },
+    {
+      "id": "checkin_gantry",
+      "kind": "checkin_gantry",
+      "title": "Pórtico de la cara de una isla (postes, viga y marco de la tira de números)",
+      "category": "A",
+      "pivot": "línea de la cara en el centro del tramo de mostradores, en el suelo: +x hacia el pasillo, z a lo largo de la cara",
+      "nominalSize": [
+        0.12,
+        2.75,
+        36
+      ],
+      "expectedBounds": {
+        "min": [
+          0.23,
+          0,
+          -18
+        ],
+        "max": [
+          0.35,
+          2.75,
+          18
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 400,
+        "materials": 1
+      },
+      "placement": {
+        "planType": "desk_face",
+        "element": "I2",
+        "anchor": "centro del tramo de mostradores de cada cara de la isla, girado hacia su pasillo"
+      },
+      "referenceEnvelope": {
+        "kind": "rect",
+        "x": [
+          0,
+          0.34
+        ],
+        "z": [
+          -18,
+          18
+        ],
+        "tolerance": 0.02,
+        "source": "postes del pórtico v1.0 a 0,30 m de la cara (0,08 m), categoría A"
+      },
+      "provenance": "Postes cada 3,6 m a 0,30 m de la cara, viga a 2,0 m y tira de 2,1–2,7 m de v1.0 (Checkin.tsx DeskFace). La tira de números sigue siendo de código (contenido de configuración); marco y acabado: diseño propio",
+      "geometry": {
+        "length": 36,
+        "postX": 0.3,
+        "postStep": 3.6,
+        "postSection": [
+          0.08,
+          0.08
+        ],
+        "beamBottom": 2.0,
+        "stripBottom": 2.1,
+        "stripTop": 2.7
+      },
+      "materials": [
+        {
+          "name": "M_gantry_steel",
+          "baseColor": "#5e6872",
+          "metallic": 0.8,
+          "roughness": 0.35,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          4.5,
+          2.2,
+          -15
+        ],
+        "target": [
+          0.3,
+          1.6,
+          -8
+        ],
+        "lens": 28,
+        "floorScale": 8
+      },
+      "extras": {
+        "kitModule": "checkin_gantry",
+        "category": "A",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/checkin_gantry.blend",
+      "glb": "models/checkin_gantry.glb"
+    },
+    {
+      "id": "floor_section",
+      "kind": "floor",
+      "title": "Pavimento del tramo piloto (piedra pulida clara)",
+      "category": "D",
+      "pivot": "esquina noroeste del tramo en el suelo: x = 0 en x = 29 del plano, z = 0 en el muro norte; hasta el eje de la fachada (56,8 m)",
+      "nominalSize": [
+        36,
+        0,
+        56.8
+      ],
+      "expectedBounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          36,
+          0,
+          56.8
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 4,
+        "materials": 1
+      },
+      "placement": {
+        "planType": "section",
+        "x0": 29,
+        "anchor": "tramo piloto x 29–65 m, y 0–56,8 m"
+      },
+      "referenceEnvelope": {
+        "kind": "floor",
+        "tolerance": 0.0,
+        "source": "superficie del suelo (y = 0), no es obstáculo"
+      },
+      "provenance": "Losas de 1,5 m alineadas con la retícula de v1.0 (textures.ts floorTexture; D-029, SUPUESTO DE SIMULACIÓN). Textura de piedra, tintes, juntas y rugosidad: procedurales propias",
+      "exportTangents": true,
+      "geometry": {
+        "planX0": 29,
+        "length": 36,
+        "depth": 56.8,
+        "texture": {
+          "name": "T_stone",
+          "size": 2048,
+          "slabs": 4,
+          "tileMetres": 6,
+          "baseColor": [
+            0.8,
+            0.79,
+            0.76
+          ],
+          "tint": 0.025,
+          "cloud": 0.07,
+          "grain": 0.035,
+          "jointMetres": 0.006,
+          "jointColor": [
+            0.6,
+            0.59,
+            0.56
+          ],
+          "roughness": [
+            0.42,
+            0.55
+          ],
+          "seed": 4
+        }
+      },
+      "materials": [
+        {
+          "name": "M_floor_stone",
+          "baseColor": "#ffffff",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "normalStrength": 0.5,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          30,
+          1.7,
+          52
+        ],
+        "target": [
+          18,
+          0,
+          36
+        ],
+        "lens": 24,
+        "floorScale": 1
+      },
+      "extras": {
+        "kitModule": "floor_section",
+        "category": "D",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/floor_section.blend",
+      "glb": "models/floor_section.glb"
     }
   ]
 }

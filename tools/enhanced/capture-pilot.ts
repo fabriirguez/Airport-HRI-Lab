@@ -8,7 +8,7 @@ import { chromium } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const BASE = process.argv[2] ?? 'http://127.0.0.1:4174';
-const STATIONS = (process.argv[3] ?? 'CS-1,CS-5,CS-6,G-1').split(',');
+const STATIONS = (process.argv[3] ?? 'CS-1,CS-2,CS-3,CS-4,CS-5,CS-6,G-1,G-2').split(',');
 const OUT = 'docs/enhanced/g2';
 const W = 1600, H = 1000;
 mkdirSync(OUT, { recursive: true });

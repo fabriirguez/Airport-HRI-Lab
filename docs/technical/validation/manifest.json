@@ -11799,14 +11799,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "e2acacfd021fd5a488250ed693d57c93664a36c5",
+      "toolsCommit": "a257dba0ec9d71ce7c884da6f0e22ef2518044d8",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/verify-architecture.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-16T19:29:37.771Z"
+      "generatedAt": "2026-12-16T22:38:23.486Z"
     },
     "docs/technical/validation/audit-verification.json": {
       "path": "docs/technical/validation/audit-verification.json",
@@ -13593,14 +13593,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "c931e85c5c306c68bdb5b708a111c322168d81c4",
+      "toolsCommit": "a257dba0ec9d71ce7c884da6f0e22ef2518044d8",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/references.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-16T21:45:28.984Z"
+      "generatedAt": "2026-12-16T22:38:23.713Z"
     },
     "docs/technical/validation/reproducibility.json": {
       "path": "docs/technical/validation/reproducibility.json",

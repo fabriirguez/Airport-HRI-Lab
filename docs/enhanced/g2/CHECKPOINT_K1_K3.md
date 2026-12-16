@@ -1,5 +1,7 @@
 # Enhanced G.2 · visual checkpoint K1–K3 (roof, tree, facade)
 
+> **Superseded** by [ENHANCED_G2_PILOT_REPORT.md](../../phases/ENHANCED_G2_PILOT_REPORT.md): the art direction was approved on 2026-12-16 and the pilot completed (K4–K6, in context). The station images below were regenerated with the complete pilot; the checkpoint images as reviewed are in commit `a257dba`.
+
 Date: 2026-12-16 · Branch `enhanced/g2-architectural-pilot` (from the integration branch at `e2acacf`) · Master Plan v1.0 §13 · **Checkpoint for the art-direction review: K4–K6 are not started.**
 
 ## Try it
