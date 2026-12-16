@@ -34,6 +34,7 @@ Pending evaluation (not downloaded): Kenney Furniture Kit (CC0, A-01), Quaterniu
 
 ## Enhanced Edition (G.1, 2026-12-16)
 Own work (D-041: models, materials and textures exclusively own): the kit configuration `assets/enhanced/kit.json`, the Blender sources `assets/enhanced/blender/*.blend` and the runtime files `public/enhanced/models/*.glb` with `public/enhanced/manifest.json` (SHA-256 of every file), built by `tools/enhanced/build-assets.ts`. All rights reserved (LICENSE section 1); the Blender Python script that builds them is GPL-3.0-or-later (LICENSE section 8).
+G.2 (architectural pilot) adds the modules `roof_bay`, `ytree_upper`, `facade_s2` and `facade_s3` under the same terms; the bamboo textures of `roof_bay` are generated procedurally by that script (no photograph or third-party image).
 
 Third-party **software** shipped in the build (not assets; licences kept, notices in `public/enhanced/decoders/THIRD_PARTY_NOTICES.md`):
 

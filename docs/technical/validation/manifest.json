@@ -11716,8 +11716,8 @@
     "docs/technical/validation/architecture-verification.json": {
       "path": "docs/technical/validation/architecture-verification.json",
       "format": "json",
-      "bytes": 126065,
-      "sha256": "b18916591f97ae474a501c616ec58fd4f54c3aab9d18cabae57fb83e9800ee5a",
+      "bytes": 126837,
+      "sha256": "e0babd500de655d53d529cf2f95f03b006f5d66b807ac0d8e4a87dda9d8a0d31",
       "reproducibility": "geometric",
       "sources": [
         {
@@ -11799,14 +11799,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
+      "toolsCommit": "e2acacfd021fd5a488250ed693d57c93664a36c5",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/verify-architecture.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-16T14:50:16.546Z"
+      "generatedAt": "2026-12-16T19:29:37.771Z"
     },
     "docs/technical/validation/audit-verification.json": {
       "path": "docs/technical/validation/audit-verification.json",
@@ -13578,8 +13578,8 @@
     "docs/technical/validation/references.json": {
       "path": "docs/technical/validation/references.json",
       "format": "json",
-      "bytes": 213,
-      "sha256": "7df0c80fd4b6ed8d136c4c853a6952d54220b50d4f37a284ea9e66ec3411a5f6",
+      "bytes": 214,
+      "sha256": "c270cc8635015a3920b899f0cb7f2e0cd39a2d19c32b7f91fadd051d1fe6a04c",
       "reproducibility": "geometric",
       "sources": [
         {
@@ -13593,14 +13593,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "0fd17743b0663aab1c060acde754f082c69ef657",
+      "toolsCommit": "e2acacfd021fd5a488250ed693d57c93664a36c5",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/references.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-16T19:24:25.351Z"
+      "generatedAt": "2026-12-16T21:41:32.839Z"
     },
     "docs/technical/validation/reproducibility.json": {
       "path": "docs/technical/validation/reproducibility.json",
