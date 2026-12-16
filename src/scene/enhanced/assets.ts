@@ -65,8 +65,13 @@ function texturesOf(mat: THREE.Material): THREE.Texture[] {
   return out;
 }
 
-/** Disposes every geometry, material and texture under root (each once). */
-export function disposeScene(root: THREE.Object3D): void {
+export interface DisposeReport { geometries: number; materials: number; textures: number; bitmapsClosed: number }
+const isImageBitmap = (d: unknown): d is ImageBitmap => typeof ImageBitmap !== 'undefined' && d instanceof ImageBitmap;
+
+/** Disposes every geometry, material and texture under root, each ONCE even when shared by several meshes or materials
+ *  (compressed textures included), and closes the ImageBitmap behind each image source once, even when several textures
+ *  share that source (GLTFLoader clones textures that differ only in sampler or transform). Returns what was released. */
+export function disposeScene(root: THREE.Object3D): DisposeReport {
   const geos = new Set<THREE.BufferGeometry>(), mats = new Set<THREE.Material>(), texs = new Set<THREE.Texture>();
   root.traverse((o) => {
     const m = o as THREE.Mesh;
@@ -74,12 +79,17 @@ export function disposeScene(root: THREE.Object3D): void {
     geos.add(m.geometry);
     for (const mat of Array.isArray(m.material) ? m.material : [m.material]) { mats.add(mat); for (const t of texturesOf(mat)) texs.add(t); }
   });
-  for (const t of texs) t.dispose();
+  const sources = new Set<unknown>();
+  for (const t of texs) { sources.add((t as THREE.Texture & { source?: { data?: unknown } }).source?.data ?? t.image); t.dispose(); }
+  let bitmapsClosed = 0;
+  for (const d of sources) if (isImageBitmap(d)) { d.close(); bitmapsClosed++; }
   for (const m of mats) m.dispose();
   for (const g of geos) g.dispose();
+  return { geometries: geos.size, materials: mats.size, textures: texs.size, bitmapsClosed };
 }
 
-interface Entry { refs: number; promise: Promise<LoadedModule> }
+/** One loaded VERSION of a module: identity = module id + SHA-256 of its file (a different file is never reused silently). */
+interface Entry { key: string; moduleId: string; sha256: string; refs: number; disposed: boolean; promise: Promise<LoadedModule> }
 
 export class AssetRegistry {
   private readonly entries = new Map<string, Entry>();
@@ -97,29 +107,46 @@ export class AssetRegistry {
     this.ktx2 = new KTX2Loader().detectSupport(renderer); // default transcoder path: the Vite-bundled local copy
     this.loader.setKTX2Loader(this.ktx2);
   }
-  /** Loads (once) and returns a handle; every acquire must be matched by one release. */
+  /** Loads (once per id + SHA-256) and returns a handle; every acquire must be matched by one release. */
   async acquire(manifest: AssetManifest, moduleId: string): Promise<ModuleHandle> {
     const module = manifest.modules.find((m) => m.id === moduleId);
     if (!module) throw new Error(`kit module ${moduleId} not in the manifest`);
-    let entry = this.entries.get(moduleId);
-    if (!entry) { entry = { refs: 0, promise: this.load(manifest, module) }; this.entries.set(moduleId, entry); }
+    const file = manifest.files.find((f) => f.path === module.file);
+    if (!file) throw new Error(`kit module ${moduleId}: file ${module.file} not in the manifest`);
+    const key = `${moduleId}@${file.sha256}`;
+    let entry = this.entries.get(key);
+    if (!entry) { entry = { key, moduleId, sha256: file.sha256, refs: 0, disposed: false, promise: this.load(manifest, module) }; this.entries.set(key, entry); }
     entry.refs++;
     let loaded: LoadedModule;
-    try { loaded = await entry.promise; } catch (e) { entry.refs--; if (entry.refs <= 0) this.entries.delete(moduleId); throw e; }
+    try { loaded = await entry.promise; } catch (e) { this.releaseEntry(entry); throw e; }
+    // dispose() ran while this load was in flight: the scene has been (or will be) disposed, so the handle must not exist
+    if (entry.disposed) throw new Error(`asset registry disposed while ${moduleId} was loading`);
     let released = false;
-    return { loaded, release: () => { if (released) return; released = true; this.release(moduleId); } };
+    const owner = entry; // the handle is bound to ITS entry: after dispose() and a reload it cannot touch the new one
+    return { loaded, release: () => { if (released) return; released = true; this.releaseEntry(owner); } };
   }
-  private release(moduleId: string): void {
-    const entry = this.entries.get(moduleId);
-    if (!entry) return;
+  private releaseEntry(entry: Entry): void {
+    if (entry.disposed) return;
     entry.refs--;
     if (entry.refs > 0) return;
-    this.entries.delete(moduleId);
+    entry.disposed = true;
+    if (this.entries.get(entry.key) === entry) this.entries.delete(entry.key);
     void entry.promise.then((l) => disposeScene(l.scene), () => undefined);
   }
-  /** Modules currently held (id → reference count). */
-  held(): Record<string, number> { return Object.fromEntries([...this.entries].map(([k, v]) => [k, v.refs])); }
-  dispose(): void { for (const id of [...this.entries.keys()]) { const e = this.entries.get(id)!; e.refs = 1; this.release(id); } this.ktx2?.dispose(); this.ktx2 = null; }
+  /** Modules currently held: module id → total reference count (all versions). */
+  held(): Record<string, number> {
+    const out: Record<string, number> = {};
+    for (const e of this.entries.values()) out[e.moduleId] = (out[e.moduleId] ?? 0) + e.refs;
+    return out;
+  }
+  /** Versions currently held: `id@sha256` → reference count. */
+  heldVersions(): Record<string, number> { return Object.fromEntries([...this.entries.values()].map((e) => [e.key, e.refs])); }
+  /** Releases everything now; outstanding handles become inert and loads in flight fail. The registry stays usable. */
+  dispose(): void {
+    for (const e of this.entries.values()) { e.disposed = true; e.refs = 0; void e.promise.then((l) => disposeScene(l.scene), () => undefined); }
+    this.entries.clear();
+    this.ktx2?.dispose(); this.ktx2 = null;
+  }
 
   private async load(manifest: AssetManifest, module: KitModule): Promise<LoadedModule> {
     const file = manifest.files.find((f) => f.path === module.file)!;
