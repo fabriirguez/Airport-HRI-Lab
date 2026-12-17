@@ -10,7 +10,7 @@ import { WIZARD_CHANNEL } from '../../sim/wizard/script.ts';
 import { NO_INPUT } from '../../sim/passenger/passengerController.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
-import { RenderInfoProbe } from '../../scene/RenderInfoProbe.tsx'; import { FrameProbe, frameProbeRequested } from '../../scene/enhanced/FrameProbe.tsx'; // Enhanced G.1: complete-frame probe only with ?probe=frame (same line: the line anchors cited by docs/ARCHITECTURE.md stay valid)
+import { RenderInfoProbe } from '../../scene/RenderInfoProbe.tsx'; import { FrameProbe, frameProbeRequested } from '../../scene/enhanced/FrameProbe.tsx'; import { ENHANCED_PILOT, EnhancedPilotScene } from '../shared/enhancedPilot.tsx'; // Enhanced G.1/G.2 (pilot section only with ?enhanced=pilot): complete-frame probe only with ?probe=frame (same line: the line anchors cited by docs/ARCHITECTURE.md stay valid)
 import { StaticBatch } from '../../scene/StaticBatch.tsx';
 import { useMissionUi } from '../../state/missionStore.ts';
 import { openChannel, PASSENGER_LOCK, type ChannelMsg } from '../shared/channel.ts';
@@ -418,7 +418,7 @@ export function PassengerApp() {
     <div className="app passenger">
       <Canvas camera={{ fov: 70, near: 0.05, far: 400, position: [21, 1.6, 55] }} dpr={[1, 2]} gl={{ antialias: true, preserveDrawingBuffer: true }} data-testid="passenger-canvas">
         <color attach="background" args={['#dfe6ec']} />
-        <StaticBatch><Terminal plan={PLAN} checkin={cfg.scenario.checkinId ? CHECKIN : undefined} /></StaticBatch>
+        {ENHANCED_PILOT ? <EnhancedPilotScene checkin={cfg.scenario.checkinId ? CHECKIN : undefined} /> : <StaticBatch><Terminal plan={PLAN} checkin={cfg.scenario.checkinId ? CHECKIN : undefined} /></StaticBatch>}
         <RobotActor pose={() => ({ x: sim.robot.position.x, y: sim.robot.position.y, heading: sim.robot.heading })} look={snap ? robotLookFor(snap) : IDLE_LOOK} />
         {camera === 'observeRobot' && <PassengerAvatar pose={() => ({ x: sim.passenger.position.x, y: sim.passenger.position.y, heading: sim.passenger.heading })} />}
         <SimDriver stepper={stepper} />

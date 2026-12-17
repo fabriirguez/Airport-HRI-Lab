@@ -1,6 +1,6 @@
 {
   "schema": "airport-hri-lab/enhanced-assets@1",
-  "kitVersion": "g1-hello.1",
+  "kitVersion": "g2-pilot.2",
   "license": "Own work. All rights reserved (LICENSE section 1); third-party decoders: decoders/THIRD_PARTY_NOTICES.md",
   "generator": {
     "blender": "5.3.1",
@@ -14,6 +14,62 @@
       "path": "models/ytree_base.glb",
       "sha256": "09626bde319d59da948ea7c079198eac02c4ebf2fe29d944033a5de2ed99a7d5",
       "bytes": 9408,
+      "kind": "glb",
+      "storage": "git"
+    },
+    {
+      "path": "models/roof_bay.glb",
+      "sha256": "ad7f7918035a6cf33b0ea4698c87b7ad0c4cf3cd4b5112241899bd583ae9f355",
+      "bytes": 326096,
+      "kind": "glb",
+      "storage": "git"
+    },
+    {
+      "path": "models/ytree_upper.glb",
+      "sha256": "23eeb8e859126f43c92740ffc8ba347377919c669607bdead848c689b88a1c23",
+      "bytes": 15328,
+      "kind": "glb",
+      "storage": "git"
+    },
+    {
+      "path": "models/facade_s2.glb",
+      "sha256": "c57f41608fd9fcec14478b86f5d9a7c3fd211c6b8425e35f17c9ddc8313035f8",
+      "bytes": 7708,
+      "kind": "glb",
+      "storage": "git"
+    },
+    {
+      "path": "models/facade_s3.glb",
+      "sha256": "52dfc699f02c127f516fec5ebdd7d1e62b36602bacc02176b49dc968ab828496",
+      "bytes": 10472,
+      "kind": "glb",
+      "storage": "git"
+    },
+    {
+      "path": "models/checkin_island.glb",
+      "sha256": "aa59ddea44c7ff75dca913d94901f78cc3c1affea1a72001aa1d54cee7534858",
+      "bytes": 7580,
+      "kind": "glb",
+      "storage": "git"
+    },
+    {
+      "path": "models/checkin_desk.glb",
+      "sha256": "78c8521ca44058e6c919dfec4d8ef8d7114d1673fee5cef0abe4d9dfeb89e62b",
+      "bytes": 9148,
+      "kind": "glb",
+      "storage": "git"
+    },
+    {
+      "path": "models/checkin_gantry.glb",
+      "sha256": "9dde5cc1b6fcad9fc401c7e95b204a3b09c941f2c16b245684a4817af23955ba",
+      "bytes": 3960,
+      "kind": "glb",
+      "storage": "git"
+    },
+    {
+      "path": "models/floor_section.glb",
+      "sha256": "0097ecd72271536156e413d86ad856720af0014411cbe16966f4f0263e5ff9cc",
+      "bytes": 180608,
       "kind": "glb",
       "storage": "git"
     }
@@ -49,6 +105,271 @@
         "anchor": "centro del círculo del pilar en el plano"
       },
       "provenance": "SUPUESTO DE SIMULACIÓN: medidas de la base v1.0 (Terminal.tsx L101: Ø 1,20 m en el suelo, Ø 0,90 m a 1,20 m; D-029). El chaflán y la placa de acero son detalles de diseño propios (G.1)"
+    },
+    {
+      "id": "roof_bay",
+      "file": "models/roof_bay.glb",
+      "title": "Módulo de cubierta de 18 m (un periodo de la onda)",
+      "category": "B",
+      "pivot": "esquina noroeste del módulo a nivel de suelo: x = 0 en el borde oeste del módulo, z = 0 en el muro norte, y = 0 en el suelo; la geometría está a su altura real (ejes glTF, metros)",
+      "nominalSize": [
+        18,
+        3.72,
+        80
+      ],
+      "measuredSize": [
+        18.0015,
+        3.7208,
+        80
+      ],
+      "triangles": 14964,
+      "materials": [
+        "M_roof_steel",
+        "M_bamboo_ceiling",
+        "M_light_strip",
+        "M_skylight_diffuser",
+        "M_skylight_well"
+      ],
+      "source": {
+        "blend": "assets/enhanced/blender/roof_bay.blend",
+        "script": "tools/enhanced/blender/build_kit_module.py"
+      },
+      "placement": {
+        "planType": "roof_bay",
+        "anchor": "x0 = 29 + 18·k (misma fase de la onda que el tramo piloto), z = 0; profundidad = plan.height",
+        "phaseX0": 29,
+        "length": 18
+      },
+      "provenance": "Onda, lucernarios en las crestas (x = 6 + 18k, z = 4…76 cada 6 m, r = 1,25 m), costillas cada 9 m (z = 4,5 + 9k) y bandas de luz (lightStrips(plan)): parámetros de v1.0 (Terminal.tsx; D-018/D-029, SUPUESTO DE SIMULACIÓN). Lamas de bambú de 100 mm (T-21); color, relieve, espesor 0,12 m, pozo de 0,6 m y sección de costilla (biselada): diseño propio (SUPUESTO DE SIMULACIÓN)"
+    },
+    {
+      "id": "ytree_upper",
+      "file": "models/ytree_upper.glb",
+      "title": "Árbol en Y: fuste, nudo y cuatro brazos (sobre la base de G.1)",
+      "category": "A",
+      "pivot": "centro del apoyo en el suelo, como ytree_base: x = z = 0 en el eje, y = 0 en el suelo; la geometría empieza a 1,20 m",
+      "nominalSize": [
+        7.72,
+        12.7568,
+        7.72
+      ],
+      "measuredSize": [
+        7.72,
+        12.7568,
+        7.72
+      ],
+      "triangles": 1776,
+      "materials": [
+        "M_tree_cap",
+        "M_tree_paint"
+      ],
+      "source": {
+        "blend": "assets/enhanced/blender/ytree_upper.blend",
+        "script": "tools/enhanced/blender/build_kit_module.py"
+      },
+      "placement": {
+        "planType": "column",
+        "anchor": "centro del círculo del pilar; válido para PY-2, PY-3 y PY-4 (x = 36 + 36k: misma fase de la onda); color por instancia según x"
+      },
+      "provenance": "Fuste 0,38→0,30 m de 1,2 a 7 m, brazos a ±3,6 m y color del degradado en x = 36 (#efb04a): v1.0 (Terminal.tsx Column; D-029, SUPUESTO DE SIMULACIÓN). Los brazos llegan al techo (roofY en su extremo) con una placa de apoyo; nudo y secciones de los brazos: diseño propio (SUPUESTO DE SIMULACIÓN). Pintura dieléctrica (metalicidad 0)"
+    },
+    {
+      "id": "facade_s2",
+      "file": "models/facade_s2.glb",
+      "title": "Fachada acristalada S-2 (x 29–41.5 m)",
+      "category": "A",
+      "pivot": "inicio oeste del paño S-2 sobre su eje: x = 0 en x = 29 del plano, z = 0 en el eje del vidrio (y = 56,8 del plano), y = 0 en el suelo",
+      "nominalSize": [
+        12.5,
+        14.3987,
+        0.4
+      ],
+      "measuredSize": [
+        12.5004,
+        14.399,
+        0.4008
+      ],
+      "triangles": 370,
+      "materials": [
+        "M_facade_frame",
+        "M_glass",
+        "M_facade_sill"
+      ],
+      "source": {
+        "blend": "assets/enhanced/blender/facade_s2.blend",
+        "script": "tools/enhanced/blender/build_kit_module.py"
+      },
+      "placement": {
+        "planType": "glass",
+        "anchor": "(x, centro en y) del rectángulo del elemento de vidrio",
+        "element": "S-2"
+      },
+      "provenance": "Coronación que sigue roofY(x) (T4-OBS-2, solo Enhanced); montantes primarios en los múltiplos de 9 m del plano (T-13, P-6) y en los extremos, secundarios cada 3 m (v1.0); travesaño a 3,2 m, zócalo de 0,3 m y secciones: diseño propio (SUPUESTO DE SIMULACIÓN)"
+    },
+    {
+      "id": "facade_s3",
+      "file": "models/facade_s3.glb",
+      "title": "Fachada acristalada S-3 (x 46.5–78.0 m)",
+      "category": "A",
+      "pivot": "inicio oeste del paño S-3 sobre su eje: x = 0 en x = 46.5 del plano, z = 0 en el eje del vidrio (y = 56,8 del plano), y = 0 en el suelo",
+      "nominalSize": [
+        31.5,
+        14.42,
+        0.4
+      ],
+      "measuredSize": [
+        31.5,
+        14.421,
+        0.3999
+      ],
+      "triangles": 822,
+      "materials": [
+        "M_facade_frame",
+        "M_glass",
+        "M_facade_sill"
+      ],
+      "source": {
+        "blend": "assets/enhanced/blender/facade_s3.blend",
+        "script": "tools/enhanced/blender/build_kit_module.py"
+      },
+      "placement": {
+        "planType": "glass",
+        "anchor": "(x, centro en y) del rectángulo del elemento de vidrio",
+        "element": "S-3"
+      },
+      "provenance": "Coronación que sigue roofY(x) (T4-OBS-2, solo Enhanced); montantes primarios en los múltiplos de 9 m del plano (T-13, P-6) y en los extremos, secundarios cada 3 m (v1.0); travesaño a 3,2 m, zócalo de 0,3 m y secciones: diseño propio (SUPUESTO DE SIMULACIÓN)"
+    },
+    {
+      "id": "checkin_island",
+      "file": "models/checkin_island.glb",
+      "title": "Isla de facturación I2 (cuerpo, espina, cintas colectoras, testeros)",
+      "category": "A",
+      "pivot": "centro del rectángulo de la isla en el suelo: x a lo ancho (oeste −7 … este +7), z a lo largo (norte −18,25 … sur +18,25)",
+      "nominalSize": [
+        14,
+        2.86,
+        36.5
+      ],
+      "measuredSize": [
+        14.0009,
+        2.8592,
+        36.5
+      ],
+      "triangles": 132,
+      "materials": [
+        "M_belt_rubber",
+        "M_island_floor",
+        "M_island_panel",
+        "M_island_steel",
+        "M_island_trim"
+      ],
+      "source": {
+        "blend": "assets/enhanced/blender/checkin_island.blend",
+        "script": "tools/enhanced/blender/build_kit_module.py"
+      },
+      "placement": {
+        "planType": "island",
+        "element": "I2",
+        "anchor": "centro del rectángulo de la isla del plano"
+      },
+      "provenance": "Huella 14 × 36,5 m del plano; espina de 0,5 × 2,8 m de v1.0 (Terminal.tsx Island). Suelo de agentes, cintas colectoras, testeros y acabados: diseño propio (SUPUESTO DE SIMULACIÓN)"
+    },
+    {
+      "id": "checkin_desk",
+      "file": "models/checkin_desk.glb",
+      "title": "Puesto de facturación (mostrador, báscula y cinta, puesto del agente, monitor)",
+      "category": "A",
+      "pivot": "línea de la cara de la isla en el centro del puesto, en el suelo: +x hacia el pasillo, z a lo largo de la cara, y arriba",
+      "nominalSize": [
+        5.99,
+        1.21,
+        1.61
+      ],
+      "measuredSize": [
+        5.99,
+        1.21,
+        1.61
+      ],
+      "triangles": 144,
+      "materials": [
+        "M_belt_rubber",
+        "M_monitor",
+        "M_desk_panel",
+        "M_desk_steel",
+        "M_desk_top"
+      ],
+      "source": {
+        "blend": "assets/enhanced/blender/checkin_desk.blend",
+        "script": "tools/enhanced/blender/build_kit_module.py"
+      },
+      "placement": {
+        "planType": "desk",
+        "element": "I2",
+        "anchor": "posición de cada mostrador de la configuración de facturación (cara de la isla), girado hacia su pasillo"
+      },
+      "provenance": "Paso 1,8 m (configuración, D-028), frente 0,14 m × 1,05 m y hueco 0,2 m entre puestos de v1.0 (Checkin.tsx DESK). Báscula y cinta, puesto del agente, monitor y materiales: diseño propio (SUPUESTO DE SIMULACIÓN)"
+    },
+    {
+      "id": "checkin_gantry",
+      "file": "models/checkin_gantry.glb",
+      "title": "Pórtico de la cara de una isla (postes, viga y marco de la tira de números)",
+      "category": "A",
+      "pivot": "línea de la cara en el centro del tramo de mostradores, en el suelo: +x hacia el pasillo, z a lo largo de la cara",
+      "nominalSize": [
+        0.12,
+        2.75,
+        36
+      ],
+      "measuredSize": [
+        0.1187,
+        2.7511,
+        36
+      ],
+      "triangles": 168,
+      "materials": [
+        "M_gantry_steel"
+      ],
+      "source": {
+        "blend": "assets/enhanced/blender/checkin_gantry.blend",
+        "script": "tools/enhanced/blender/build_kit_module.py"
+      },
+      "placement": {
+        "planType": "desk_face",
+        "element": "I2",
+        "anchor": "centro del tramo de mostradores de cada cara de la isla, girado hacia su pasillo"
+      },
+      "provenance": "Postes cada 3,6 m a 0,30 m de la cara, viga a 2,0 m y tira de 2,1–2,7 m de v1.0 (Checkin.tsx DeskFace). La tira de números sigue siendo de código (contenido de configuración); marco y acabado: diseño propio"
+    },
+    {
+      "id": "floor_section",
+      "file": "models/floor_section.glb",
+      "title": "Pavimento del tramo piloto (piedra pulida clara)",
+      "category": "D",
+      "pivot": "esquina noroeste del tramo en el suelo: x = 0 en x = 29 del plano, z = 0 en el muro norte; hasta el eje de la fachada (56,8 m)",
+      "nominalSize": [
+        36,
+        0,
+        56.8
+      ],
+      "measuredSize": [
+        35.9969,
+        0,
+        56.8
+      ],
+      "triangles": 2,
+      "materials": [
+        "M_floor_stone"
+      ],
+      "source": {
+        "blend": "assets/enhanced/blender/floor_section.blend",
+        "script": "tools/enhanced/blender/build_kit_module.py"
+      },
+      "placement": {
+        "planType": "section",
+        "x0": 29,
+        "anchor": "tramo piloto x 29–65 m, y 0–56,8 m"
+      },
+      "provenance": "Losas de 1,5 m alineadas con la retícula de v1.0 (textures.ts floorTexture; D-029, SUPUESTO DE SIMULACIÓN). Textura de piedra, tintes, juntas y rugosidad: procedurales propias"
     }
   ]
 }
