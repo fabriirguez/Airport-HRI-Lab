@@ -7,7 +7,7 @@ import { PLAN, CHECKIN, SCENARIOS } from '../../data/mission.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
 import { StaticBatch } from '../../scene/StaticBatch.tsx';
-import { RenderInfoProbe } from '../../scene/RenderInfoProbe.tsx'; import { FrameProbe, frameProbeRequested } from '../../scene/enhanced/FrameProbe.tsx'; import { ENHANCED_PILOT, EnhancedPilotScene } from '../shared/enhancedPilot.tsx'; // Enhanced G.1/G.2 (pilot section only with ?enhanced=pilot): complete-frame probe only with ?probe=frame (same line: the line anchors cited by docs/ARCHITECTURE.md stay valid)
+import { RenderInfoProbe } from '../../scene/RenderInfoProbe.tsx'; import { FrameProbe, frameProbeRequested } from '../../scene/enhanced/FrameProbe.tsx'; import { ENHANCED_PILOT, ENHANCED_DPR, EnhancedPilotScene } from '../shared/enhancedPilot.tsx'; // Enhanced G.1/G.2 (pilot section only with ?enhanced=pilot): complete-frame probe only with ?probe=frame (same line: the line anchors cited by docs/ARCHITECTURE.md stay valid)
 import { openChannel, downloadJson, downloadText, type ChannelMsg, type ModeratorCmd } from '../shared/channel.ts';
 import { sessionCsvFiles } from '../../sim/export/csv.ts';
 import { buildLabel } from '../../sim/build/buildInfo.ts';
@@ -127,7 +127,7 @@ export function ResearcherApp() {
   return (
     <div className="app researcher">
       <div className="researcher-3d">
-        <Canvas dpr={[1, 2]} gl={{ antialias: true, preserveDrawingBuffer: true }}>
+        <Canvas dpr={ENHANCED_DPR} gl={{ antialias: true, preserveDrawingBuffer: true }}>
           <color attach="background" args={['#eef1f4']} />
           <OrthographicCamera makeDefault position={[center[0] + 60, 70, center[2] + 60]} zoom={Math.min(9, 800 / PLAN.width)} near={-500} far={1000} />
           <MapControls target={center} enableRotate={false} />

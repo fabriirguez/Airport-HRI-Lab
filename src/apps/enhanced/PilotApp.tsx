@@ -1,5 +1,5 @@
 // Enhanced Edition G.2 · architectural pilot (Master Plan v1.0 §13). Development view, not part of any mission:
-//   ?view=enhanced-pilot[&variant=legacy|enhanced][&station=CS-1…CS-6|G-1|G-2][&look=idle|help|guiding|paused|waiting|arrived][&ui=0]
+//   ?view=enhanced-pilot[&variant=legacy|enhanced][&tier=g2|performance|balanced|cinematic][&station=CS-1…CS-6|G-1|G-2][&look=…][&ui=0]
 // The 36 m section x 29–65 m of the check-in sector with the six kit modules replacing their v1.0 counterparts (K1 roof, K2
 // PY-2, K3 facades, K4 island I2 and its desks and gantries, K5 floor, K6 Compañero finish). The v1.0 <Terminal> stays mounted
 // in both variants (switching never rebuilds it, so the release of the kit is measured on its own); the pilot variant hides
@@ -16,7 +16,9 @@ import { headingToRotY } from '../../scene/Actors.tsx';
 import { buildConceptB, B_DIMENSIONS as D } from '../../scene/robot/concepts/conceptB.ts';
 import type { ConceptState } from '../../scene/robot/concepts/common.ts';
 import { AssetRegistry } from '../../scene/enhanced/assets.ts';
-import { usePilotKit, useHallEnvironment, PilotKit, PilotOverrides, LegacyRoofRemainder, RobotFinish, pilotCounters } from '../../scene/enhanced/pilotScene.tsx';
+import { usePilotKit, useHallEnvironment, PilotKit, PilotOverrides, LegacyRoofRemainder, RobotFinish, pilotCounters, type LightingTier, type KitLook } from '../../scene/enhanced/pilotScene.tsx';
+import { EnhancedShadows, floorOcclusionTexture, ContactShadows, BlockSignFaces } from '../../scene/enhanced/lighting.tsx';
+import { GRAPHICS_PROFILES } from '../../scene/enhanced/profiles.ts';
 import { PILOT_MODULES } from '../../scene/enhanced/pilotSection.ts';
 import { FrameProbe } from '../../scene/enhanced/FrameProbe.tsx';
 
@@ -102,9 +104,15 @@ function Instruments({ onInfo, station }: { onInfo: (i: Info) => void; station: 
   return null;
 }
 
+const TIER: LightingTier = (['performance', 'balanced', 'cinematic'] as const).find((t) => t === param('tier')) ?? 'g2';
 function EnhancedLayer({ registry, enhanced, terminalRef, onReady }: { registry: AssetRegistry; enhanced: boolean; terminalRef: RefObject<THREE.Group | null>; onReady: (ready: boolean) => void }) {
   const { loaded, error } = usePilotKit(registry, enhanced);
-  const env = useHallEnvironment();
+  // the G.3 tier of the profiles, the same features as in context (pilotScene.tsx PilotScene)
+  const lighting = TIER === 'g2' ? null : GRAPHICS_PROFILES[TIER].lighting, g3 = TIER !== 'g2';
+  const env = useHallEnvironment(Boolean(lighting?.hallEnvironment));
+  const shadows = g3 && (lighting?.shadowMap ?? 0) > 0;
+  const floorAo = useMemo(() => (g3 ? floorOcclusionTexture(PLAN, CHECKIN) : null), [g3]);
+  const look = useMemo<KitLook>(() => ({ tier: TIER, shadows, floorAo }), [shadows, floorAo]);
   useEffect(() => { onReady(!enhanced || Boolean(loaded)); }, [enhanced, loaded, onReady]);
   useEffect(() => { if (error) console.warn(`[Enhanced pilot] ${error}`); }, [error]);
   if (!enhanced) return null;
@@ -112,8 +120,11 @@ function EnhancedLayer({ registry, enhanced, terminalRef, onReady }: { registry:
     <>
       <PilotOverrides root={terminalRef} checkin showRoof />
       <LegacyRoofRemainder />
-      {loaded && <PilotKit loaded={loaded} checkin={CHECKIN} showRoof envMap={env} />}
-      <RobotFinish envMap={env} />
+      {g3 && <BlockSignFaces root={terminalRef} />}
+      {loaded && <PilotKit loaded={loaded} checkin={CHECKIN} showRoof envMap={env} look={look} />}
+      <RobotFinish envMap={env} castShadow={shadows} />
+      {g3 && <ContactShadows />}
+      {shadows && <EnhancedShadows root={terminalRef} mapSize={lighting!.shadowMap} centre={[47, 0, 30]} half={48} />}
     </>
   );
 }
@@ -134,7 +145,7 @@ export function PilotApp() {
 
   return (
     <div className="app hello">
-      <Canvas camera={{ position: STATIONS[station].position, fov: 70, near: 0.05, far: 400 }} dpr={[1, 2]} gl={{ antialias: true, preserveDrawingBuffer: true }} data-testid="pilot-canvas">
+      <Canvas camera={{ position: STATIONS[station].position, fov: 70, near: 0.05, far: 400 }} dpr={[1, 2]} shadows={TIER === 'cinematic' ? 'percentage' : false} gl={{ antialias: true, preserveDrawingBuffer: true }} data-testid="pilot-canvas">
         <color attach="background" args={['#dfe6ec']} />
         <group ref={terminalRef} name="pilot-legacy"><Terminal plan={PLAN} checkin={CHECKIN} /></group>
         <Robot look={look} />

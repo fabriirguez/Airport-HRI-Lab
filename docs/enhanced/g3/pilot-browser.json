@@ -1,0 +1,256 @@
+{
+  "note": "Captured by tools/enhanced/capture-pilot.ts on a served production build, headed Chrome with the real GPU, 1600 × 1000 @ DPR 1, every external request blocked; each capture on a fresh page load.",
+  "date": "2026-12-17T19:37:48.432Z",
+  "chrome": "159.0.8154.60",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+  "externalRequests": [],
+  "captures": [
+    {
+      "station": "CS-4",
+      "variant": "legacy",
+      "file": "docs/enhanced/g3/pilot-CS-4-legacy.jpg",
+      "state": {
+        "variant": "legacy",
+        "station": "CS-4",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 54,
+          "triangles": 31906,
+          "geometries": 54,
+          "textures": 15,
+          "programs": 10
+        },
+        "held": {},
+        "kit": {
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-4",
+      "variant": "enhanced",
+      "file": "docs/enhanced/g3/pilot-CS-4-cinematic.jpg",
+      "state": {
+        "variant": "enhanced",
+        "station": "CS-4",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 62,
+          "triangles": 69420,
+          "geometries": 188,
+          "textures": 43,
+          "programs": 39
+        },
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
+        },
+        "kit": {
+          "batchesCreated": 7,
+          "batchesDisposed": 0,
+          "materialsCreated": 7,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "G-2",
+      "variant": "legacy",
+      "file": "docs/enhanced/g3/pilot-G-2-legacy.jpg",
+      "state": {
+        "variant": "legacy",
+        "station": "G-2",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 139,
+          "triangles": 38370,
+          "geometries": 139,
+          "textures": 30,
+          "programs": 10
+        },
+        "held": {},
+        "kit": {
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "G-2",
+      "variant": "enhanced",
+      "file": "docs/enhanced/g3/pilot-G-2-cinematic.jpg",
+      "state": {
+        "variant": "enhanced",
+        "station": "G-2",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 140,
+          "triangles": 75316,
+          "geometries": 188,
+          "textures": 43,
+          "programs": 39
+        },
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
+        },
+        "kit": {
+          "batchesCreated": 7,
+          "batchesDisposed": 0,
+          "materialsCreated": 7,
+          "materialsDisposed": 0
+        }
+      }
+    }
+  ],
+  "releaseCycle": [
+    {
+      "step": "legacy",
+      "variant": "legacy",
+      "station": "CS-1",
+      "look": "guiding",
+      "ready": true,
+      "info": {
+        "calls": 91,
+        "triangles": 34282,
+        "geometries": 91,
+        "textures": 21,
+        "programs": 10
+      },
+      "held": {},
+      "kit": {
+        "batchesCreated": 0,
+        "batchesDisposed": 0,
+        "materialsCreated": 0,
+        "materialsDisposed": 0
+      }
+    },
+    {
+      "step": "enhanced",
+      "variant": "enhanced",
+      "station": "CS-1",
+      "look": "guiding",
+      "ready": true,
+      "info": {
+        "calls": 78,
+        "triangles": 66656,
+        "geometries": 101,
+        "textures": 27,
+        "programs": 22
+      },
+      "held": {
+        "roof_bay": 1,
+        "ytree_base": 1,
+        "ytree_upper": 1,
+        "facade_s2": 1,
+        "facade_s3": 1,
+        "checkin_island": 1,
+        "checkin_desk": 1,
+        "checkin_gantry": 1,
+        "floor_section": 1
+      },
+      "kit": {
+        "batchesCreated": 7,
+        "batchesDisposed": 0,
+        "materialsCreated": 7,
+        "materialsDisposed": 0
+      }
+    },
+    {
+      "step": "legacy",
+      "variant": "legacy",
+      "station": "CS-1",
+      "look": "guiding",
+      "ready": true,
+      "info": {
+        "calls": 91,
+        "triangles": 34282,
+        "geometries": 91,
+        "textures": 21,
+        "programs": 11
+      },
+      "held": {},
+      "kit": {
+        "batchesCreated": 7,
+        "batchesDisposed": 7,
+        "materialsCreated": 7,
+        "materialsDisposed": 7
+      }
+    },
+    {
+      "step": "enhanced",
+      "variant": "enhanced",
+      "station": "CS-1",
+      "look": "guiding",
+      "ready": true,
+      "info": {
+        "calls": 78,
+        "triangles": 66656,
+        "geometries": 101,
+        "textures": 27,
+        "programs": 22
+      },
+      "held": {
+        "roof_bay": 1,
+        "ytree_base": 1,
+        "ytree_upper": 1,
+        "facade_s2": 1,
+        "facade_s3": 1,
+        "checkin_island": 1,
+        "checkin_desk": 1,
+        "checkin_gantry": 1,
+        "floor_section": 1
+      },
+      "kit": {
+        "batchesCreated": 14,
+        "batchesDisposed": 7,
+        "materialsCreated": 14,
+        "materialsDisposed": 7
+      }
+    },
+    {
+      "step": "legacy",
+      "variant": "legacy",
+      "station": "CS-1",
+      "look": "guiding",
+      "ready": true,
+      "info": {
+        "calls": 91,
+        "triangles": 34282,
+        "geometries": 91,
+        "textures": 21,
+        "programs": 11
+      },
+      "held": {},
+      "kit": {
+        "batchesCreated": 14,
+        "batchesDisposed": 14,
+        "materialsCreated": 14,
+        "materialsDisposed": 14
+      }
+    }
+  ]
+}
