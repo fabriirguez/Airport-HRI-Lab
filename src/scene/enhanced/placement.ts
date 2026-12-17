@@ -14,7 +14,7 @@ export interface RoofWave { base: number; amplitude: number; period: number; cre
 export const roofY = (w: RoofWave, x: number) => w.base + w.amplitude * Math.cos((2 * Math.PI * (x - w.crestAt)) / w.period);
 
 /** Placements for a module.
- *  'column': one instance per column centre (PY-1…PY-5).
+ *  'column': one instance per column centre (PY-1…PY-5), or only the named one.
  *  'glass': the named glass element, pivot at its west end on its centre line.
  *  'roof_bay': bays of `length` m at x0 = phaseX0 + length·k (same phase of the wave), covering `range` (default: plan width).
  *  'island': the named island, pivot at the centre of its rectangle.
@@ -34,7 +34,7 @@ export function placementsFor(plan: FloorPlan, spec: PlacementSpec | string, opt
   switch (s.planType) {
     case 'column':
       return plan.elements
-        .filter((e) => e.type === 'column' && e.shape.kind === 'circle')
+        .filter((e) => e.type === 'column' && e.shape.kind === 'circle' && (!s.element || e.id === s.element))
         .map((e) => { const c = e.shape as { cx: number; cy: number }; return at(e.id, c.cx, c.cy); });
     case 'glass': { const r = rectOf(s.element, 'glass'); return [at(s.element!, r.x, r.y + r.h / 2)]; }
     case 'island': { const r = rectOf(s.element, 'island'); return [at(s.element!, r.x + r.w / 2, r.y + r.h / 2)]; }

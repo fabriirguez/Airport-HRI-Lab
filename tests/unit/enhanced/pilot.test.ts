@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import * as THREE from 'three';
 import { PLAN, CHECKIN } from '../../../src/data/mission.ts';
-import { PILOT_SECTION, PILOT_MODULES, REPLACED, SECTOR, replacedFor, roofRemainder } from '../../../src/scene/enhanced/pilotSection.ts';
+import { PILOT_SECTION, PILOT_MODULES, REPLACED, SECTOR, TERMINAL, modulesFor, replacedFor, roofRemainder } from '../../../src/scene/enhanced/pilotSection.ts';
 import { ROOF_BASE, ROOF_AMPLITUDE } from '../../../src/scene/Terminal.tsx';
 import { placementsFor, roofY, type PlacementSpec } from '../../../src/scene/enhanced/placement.ts';
 
@@ -173,6 +173,29 @@ describe('G.2 sector cost proxy (GN-1 extrapolation, development only)', () => {
     expect(SECTOR.floorTiles.at(-1)! + 36).toBe(PLAN.width);
     const desks = SECTOR.islands.flatMap((i) => placementsFor(PLAN, { planType: 'desk', element: i }, { checkin: CHECKIN }));
     expect(desks).toHaveLength(160);
+  });
+});
+
+describe('G.4 · the whole terminal with the proper modules', () => {
+  const spec = (id: string) => MANIFEST.modules.find((m: { id: string }) => m.id === id).placement as PlacementSpec;
+  it('every terminal module is in the manifest and the profiles load them (the G.2 section keeps its nine)', () => {
+    for (const id of TERMINAL.modules) expect(MANIFEST.modules.some((m: { id: string }) => m.id === id), id).toBe(true);
+    expect(modulesFor('terminal')).toEqual(TERMINAL.modules); expect(modulesFor('section')).toEqual(PILOT_MODULES);
+  });
+  it('end trees: PY-1 and PY-5 have their own phase of the wave and lose the arm that would leave the sector (T4-OBS-1)', () => {
+    const cx = (id: string) => (PLAN.elements.find((e) => e.id === id)!.shape as { cx: number }).cx;
+    expect(mod('ytree_upper_py1').geometry).toMatchObject({ planX: cx('PY-1'), omitArms: ['west'] });
+    expect(mod('ytree_upper_py5').geometry).toMatchObject({ planX: cx('PY-5'), omitArms: ['east'] });
+    expect(placementsFor(PLAN, spec('ytree_upper_py1')).map((p) => p.elementId)).toEqual(['PY-1']);
+    expect([...TERMINAL.columnsByModule['ytree_upper']!, ...TERMINAL.columnsByModule['ytree_upper_py1']!, ...TERMINAL.columnsByModule['ytree_upper_py5']!].sort()).toEqual(['PY-1', 'PY-2', 'PY-3', 'PY-4', 'PY-5']);
+  });
+  it('each facade has its own module spanning its glass element; the floor covers the sector to the facade line', () => {
+    for (const el of ['S-1', 'S-2', 'S-3', 'S-4', 'S-5']) {
+      const id = `facade_${el.toLowerCase().replace('-', '')}`, r = rect(el);
+      expect([mod(id).geometry.planX0, mod(id).geometry.length], id).toEqual([r.x, r.w]);
+      expect(placementsFor(PLAN, spec(id)).map((p) => p.position), id).toEqual([[r.x, 0, r.y + r.h / 2]]);
+    }
+    expect([mod('floor_terminal').geometry.planX0, mod('floor_terminal').geometry.length, mod('floor_terminal').geometry.depth]).toEqual([0, PLAN.width, PILOT_SECTION.floorDepth]);
   });
 });
 

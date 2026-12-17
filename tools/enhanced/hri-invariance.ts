@@ -43,7 +43,7 @@ function deltaE2000(c1: RGB, c2: RGB): number {
 
 // ---- capture
 mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-position=0,0', '--window-size=1600,1000'] });
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--window-position=0,0', '--window-size=1600,1000'] });
 const context = await browser.newContext({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 });
 const external: string[] = [];
 await context.route('**/*', (route) => { const u = new URL(route.request().url()); if (u.hostname === '127.0.0.1' || u.hostname === 'localhost' || u.protocol === 'data:' || u.protocol === 'blob:') return route.continue(); external.push(u.href); return route.abort(); });

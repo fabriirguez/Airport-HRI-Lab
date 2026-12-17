@@ -11799,14 +11799,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "6fe1b196ee9e1d9050415b152a96002dce63a4c8",
+      "toolsCommit": "646e8dcb7953b3faddeb067e7f893a663e48fe74",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/verify-architecture.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-17T22:48:21.560Z"
+      "generatedAt": "2026-12-17T22:59:43.871Z"
     },
     "docs/technical/validation/audit-verification.json": {
       "path": "docs/technical/validation/audit-verification.json",
@@ -13579,7 +13579,7 @@
       "path": "docs/technical/validation/references.json",
       "format": "json",
       "bytes": 214,
-      "sha256": "ceec0efa086aa715ebe65a184f2d2b4f7c813799e262c043e0574e90f81d0a7e",
+      "sha256": "c0dfc54de8f7465df3c16831789c6a9ab2f6f5a7086d47acd2c5d57aa10c3b89",
       "reproducibility": "geometric",
       "sources": [
         {
@@ -13593,14 +13593,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "6fe1b196ee9e1d9050415b152a96002dce63a4c8",
+      "toolsCommit": "646e8dcb7953b3faddeb067e7f893a663e48fe74",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/references.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-17T22:48:12.031Z"
+      "generatedAt": "2026-12-17T22:59:34.611Z"
     },
     "docs/technical/validation/reproducibility.json": {
       "path": "docs/technical/validation/reproducibility.json",

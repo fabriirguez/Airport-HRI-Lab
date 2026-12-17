@@ -6,7 +6,7 @@ import { chromium } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
 
 const BASE = process.argv[2] ?? 'http://127.0.0.1:4174', OUT = process.argv[3] ?? 'docs/enhanced/g2/scene-ready.json';
-const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-size=1600,1000'] });
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--window-size=1600,1000'] });
 const runs: unknown[] = [];
 for (const mode of ['pilot', 'sector']) for (let i = 0; i < 3; i++) {
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 });

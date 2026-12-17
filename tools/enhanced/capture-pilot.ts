@@ -11,9 +11,10 @@ const BASE = process.argv[2] ?? 'http://127.0.0.1:4174';
 const STATIONS = (process.argv[3] ?? 'CS-1,CS-2,CS-3,CS-4,CS-5,CS-6,G-1,G-2').split(',');
 const TIER = process.argv[4] ?? 'g2';
 const OUT = process.argv[5] ?? 'docs/enhanced/g2';
+const SCOPE = process.argv[6] ?? 'section'; // G.4: 'terminal' for the whole terminal
 const W = 1600, H = 1000;
 mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-position=0,0', `--window-size=${W},${H}`] });
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--window-position=0,0', `--window-size=${W},${H}`] });
 const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
 const external: string[] = [];
 await context.route('**/*', (route) => { const u = new URL(route.request().url()); if (u.hostname === '127.0.0.1' || u.hostname === 'localhost' || u.protocol === 'data:' || u.protocol === 'blob:') return route.continue(); external.push(u.href); return route.abort(); });
@@ -24,7 +25,7 @@ const waitReady = () => page.waitForFunction(() => (window as unknown as { __hri
 
 const captures: unknown[] = [];
 for (const station of STATIONS) for (const variant of ['legacy', 'enhanced']) {
-  await page.goto(`${BASE}/?view=enhanced-pilot&variant=${variant}&station=${station}&tier=${TIER}&ui=0`);
+  await page.goto(`${BASE}/?view=enhanced-pilot&variant=${variant}&station=${station}&tier=${TIER}&scope=${SCOPE}&ui=0`);
   await waitReady(); await page.waitForTimeout(2500);
   const file = `${OUT}/pilot-${station}-${variant === 'enhanced' && TIER !== 'g2' ? TIER : variant}.jpg`;
   await page.screenshot({ path: file, type: 'jpeg', quality: 90 });

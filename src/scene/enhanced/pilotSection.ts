@@ -43,7 +43,7 @@ export function roofRemainder(plan: FloorPlan, section: [number, number] = PILOT
  *  the four islands with their 160 desks and 8 gantries, the five facades and the whole floor. Proxies, not designs: PY-1 and
  *  PY-5 use the PY-2 tree (another phase of the wave), S-1, S-4 and S-5 use a facade module stretched to their length (same
  *  triangles), the floor is four 36 m tiles. Development only; never offered to participants. */
-export type PilotScope = 'section' | 'sector';
+export type PilotScope = 'section' | 'sector' | 'terminal';
 export const SECTOR = {
   columns: ['PY-1', 'PY-2', 'PY-3', 'PY-4', 'PY-5'],
   islands: ['I1', 'I2', 'I3', 'I4'],
@@ -54,6 +54,17 @@ export const SECTOR = {
 /** v1.0 objects replaced, per scope (names as <Terminal> and <CheckinFurniture> give them). In 'sector' the whole v1.0 roof is
  *  replaced (no remainder) and the v1.0 floor is kept only beyond the facade line. */
 export function replacedFor(scope: PilotScope): { groups: string[]; islands: string[]; deskFaces: string[] } {
+  if (scope === 'terminal') return replacedFor('sector'); // the same v1.0 objects; the terminal uses the proper modules
   if (scope === 'section') return { groups: [...REPLACED.groups], islands: [REPLACED.island], deskFaces: [...REPLACED.deskFaces] };
   return { groups: [...SECTOR.columns, ...Object.keys(SECTOR.facades)], islands: [...SECTOR.islands], deskFaces: SECTOR.islands.flatMap((i) => [`desks-${i}-west`, `desks-${i}-east`]) };
 }
+
+/** G.4 · the whole terminal sector with the proper modules (no proxies): every roof bay, the five trees (PY-1 and PY-5 with
+ *  their own phase of the wave and the arm that would leave the sector removed, T4-OBS-1), the four islands with their 160
+ *  desks and 8 gantries, the five facades and the whole floor. This is the scene of the Enhanced profiles since G.4. */
+export const TERMINAL = {
+  modules: ['roof_bay', 'ytree_base', 'ytree_upper', 'ytree_upper_py1', 'ytree_upper_py5', 'facade_s1', 'facade_s2', 'facade_s3', 'facade_s4', 'facade_s5', 'checkin_island', 'checkin_desk', 'checkin_gantry', 'floor_terminal'] as const,
+  columnsByModule: { ytree_upper: ['PY-2', 'PY-3', 'PY-4'], ytree_upper_py1: ['PY-1'], ytree_upper_py5: ['PY-5'] } as Record<string, string[]>,
+  islands: ['I1', 'I2', 'I3', 'I4'],
+};
+export const modulesFor = (scope: PilotScope): readonly string[] => (scope === 'terminal' ? TERMINAL.modules : PILOT_MODULES);

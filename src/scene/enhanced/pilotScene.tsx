@@ -15,8 +15,8 @@ import { StaticBatch } from '../StaticBatch.tsx';
 import { B_PALETTE } from '../robot/concepts/conceptB.ts';
 import { AssetRegistry, loadAssetManifest, type LoadedManifest, type LoadedModule } from './assets.ts';
 import { placementsFor, type Placement, type PlacementSpec } from './placement.ts';
-import { PILOT_SECTION, PILOT_MODULES, CHECKIN_MODULES, ROOF_MODULES, SECTOR, replacedFor, roofRemainder, type PilotScope } from './pilotSection.ts';
-import { EnhancedShadows, floorOcclusionTexture, ContactShadows, BlockSignFaces } from './lighting.tsx';
+import { PILOT_SECTION, PILOT_MODULES, CHECKIN_MODULES, ROOF_MODULES, SECTOR, TERMINAL, modulesFor, replacedFor, roofRemainder, type PilotScope } from './pilotSection.ts';
+import { EnhancedShadows, floorOcclusionTexture, ContactShadows, BlockSignFaces, Exterior, AvatarOnFloor } from './lighting.tsx';
 
 /** G.3 lighting tier: 'g2' keeps the G.2 look (development parameter); the profiles add shadows, occlusion, the captured
  *  environment, physical glass and the block-sign faces. */
@@ -65,7 +65,7 @@ export function useHallEnvironment(rich = false): THREE.Texture | null {
 }
 
 /** Loads (and verifies by SHA-256) every module of the pilot while mounted; releases them on unmount. */
-export function usePilotKit(registry: AssetRegistry, enabled = true): { manifest: LoadedManifest | null; loaded: Record<string, LoadedModule> | null; error: string | null } {
+export function usePilotKit(registry: AssetRegistry, enabled = true, modules: readonly string[] = PILOT_MODULES): { manifest: LoadedManifest | null; loaded: Record<string, LoadedModule> | null; error: string | null } {
   const gl = useThree((s) => s.gl);
   const [manifest, setManifest] = useState<LoadedManifest | null>(null);
   const [loaded, setLoaded] = useState<Record<string, LoadedModule> | null>(null);
@@ -75,14 +75,14 @@ export function usePilotKit(registry: AssetRegistry, enabled = true): { manifest
   useEffect(() => {
     if (!manifest || !enabled) return;
     let alive = true; const handles: Array<{ release(): void }> = [];
-    Promise.all(PILOT_MODULES.map((id) => registry.acquire(manifest.manifest, id))).then((hs) => {
+    Promise.all(modules.map((id) => registry.acquire(manifest.manifest, id))).then((hs) => {
       handles.push(...hs);
       if (!alive) { for (const h of hs) h.release(); return; }
       setLoaded(Object.fromEntries(hs.map((h) => [h.loaded.module.id, h.loaded])));
     }, (e: Error) => { if (alive) setError(e.message); });
     // the kit leaves the scene in this commit; its GPU resources are released right after
     return () => { alive = false; setLoaded(null); queueMicrotask(() => { for (const h of handles) h.release(); }); };
-  }, [manifest, enabled, registry]);
+  }, [manifest, enabled, registry, modules]);
   return { manifest, loaded, error };
 }
 
@@ -183,7 +183,7 @@ export function PilotKit({ loaded, checkin, showRoof, envMap, scope = 'section',
       if (!showRoof && ROOF_MODULES.includes(id)) continue;
       if (!checkin && CHECKIN_MODULES.includes(id)) continue;
       const spec = l.module.placement as PlacementSpec;
-      out.push({ loaded: l, placements: scope === 'section' ? sectionPlacements(spec, checkin) : sectorPlacements(id, l, spec, checkin), tint: id === 'ytree_upper' ? tint : undefined });
+      out.push({ loaded: l, placements: scope === 'section' ? sectionPlacements(spec, checkin) : scope === 'terminal' ? terminalPlacements(id, spec, checkin) : sectorPlacements(id, l, spec, checkin), tint: id.startsWith('ytree_upper') ? tint : undefined });
     }
     return out;
   }, [loaded, checkin, showRoof, tint, scope]);
@@ -195,6 +195,17 @@ const G2_LOOK: KitLook = { tier: 'g2', shadows: false, floorAo: null };
 function sectionPlacements(spec: PlacementSpec, checkin?: ResolvedCheckin): Placement[] {
   const all = placementsFor(PLAN, spec, { range: PILOT_SECTION.x, checkin });
   return spec.planType === 'column' ? all.filter((p) => p.elementId === 'PY-2') : all;
+}
+/** G.4 · the whole terminal with the proper modules (pilotSection.ts TERMINAL). */
+function terminalPlacements(id: string, spec: PlacementSpec, checkin?: ResolvedCheckin): Placement[] {
+  if (TERMINAL.columnsByModule[id]) return TERMINAL.columnsByModule[id]!.flatMap((e) => placementsFor(PLAN, { ...spec, element: e }));
+  switch (spec.planType) {
+    case 'roof_bay': return placementsFor(PLAN, spec, { range: [0, PLAN.width] });
+    case 'column': return placementsFor(PLAN, { ...spec, element: undefined });
+    case 'island': return TERMINAL.islands.flatMap((e) => placementsFor(PLAN, { ...spec, element: e }));
+    case 'desk': case 'desk_face': return TERMINAL.islands.flatMap((e) => placementsFor(PLAN, { ...spec, element: e }, { checkin }));
+    default: return placementsFor(PLAN, spec); // facades (their own element), the terminal floor (x0 = 0)
+  }
 }
 /** The sector cost proxy (pilotSection.ts SECTOR): every element of each module's type. */
 function sectorPlacements(id: string, l: LoadedModule, spec: PlacementSpec, checkin?: ResolvedCheckin): Placement[] {
@@ -310,10 +321,12 @@ interface PilotState { active: true; scope: PilotScope; ready: boolean; readyAtM
 export function PilotScene({ checkin, showRoof = true, scope = 'section', tier = 'g2', lighting = null }: { checkin?: ResolvedCheckin; showRoof?: boolean; scope?: PilotScope; tier?: LightingTier; lighting?: { shadowMap: number; hallEnvironment: boolean } | null }) {
   const registry = useMemo(() => new AssetRegistry(), []);
   useEffect(() => () => registry.dispose(), [registry]);
-  const { manifest, loaded, error } = usePilotKit(registry);
+  const modules = useMemo(() => modulesFor(scope), [scope]);
+  const { manifest, loaded, error } = usePilotKit(registry, true, modules);
   const env = useHallEnvironment(Boolean(lighting?.hallEnvironment));
   const g3 = tier !== 'g2';
   const centre: [number, number, number] = scope === 'section' ? [47, 0, 30] : [72, 0, 30];
+  const sectorWide = scope !== 'section';
   const shadows = g3 && showRoof && (lighting?.shadowMap ?? 0) > 0;
   const floorAo = useMemo(() => (g3 ? floorOcclusionTexture(PLAN, checkin) : null), [g3, checkin]);
   useEffect(() => () => floorAo?.dispose(), [floorAo]);
@@ -338,7 +351,9 @@ export function PilotScene({ checkin, showRoof = true, scope = 'section', tier =
       <PilotKit loaded={loaded} checkin={checkin} showRoof={showRoof} envMap={env} scope={scope} look={look} />
       <RobotFinish envMap={env} castShadow={shadows} />
       {g3 && <ContactShadows />}
-      {shadows && <EnhancedShadows root={ref} mapSize={lighting!.shadowMap} centre={centre} half={scope === 'section' ? 48 : 85} />}
+      {g3 && <AvatarOnFloor />}
+      {g3 && showRoof && <Exterior />}
+      {shadows && <EnhancedShadows root={ref} mapSize={lighting!.shadowMap} centre={centre} half={sectorWide ? 85 : 48} />}
     </>
   );
 }

@@ -100,3 +100,40 @@ export function BlockSignFaces({ root }: { root: RefObject<THREE.Group | null> }
   }, [root]);
   return null;
 }
+
+/** Exterior beyond the facade (category F, §4.4): an abstract sky with a soft vertical gradient and a neutral ground beyond the
+ *  void bands; no buildings, no aircraft, no branding. Outside the sector polygon; not walkable. */
+export function Exterior() {
+  const parts = useMemo(() => {
+    const sky = new THREE.SphereGeometry(650, 32, 16), col = new Float32Array(sky.attributes['position']!.count * 3);
+    const top = new THREE.Color('#9fc0dc'), horizon = new THREE.Color('#e8eef2');
+    for (let i = 0; i < sky.attributes['position']!.count; i++) { const y = sky.attributes['position']!.getY(i) / 650; const c = horizon.clone().lerp(top, Math.max(0, Math.min(1, y * 2.2))); c.toArray(col, i * 3); }
+    sky.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const ground = new THREE.PlaneGeometry(1400, 600); ground.rotateX(-Math.PI / 2); ground.translate(72, -0.03, 80 + 300);
+    return { sky, ground, skyMat: new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, depthWrite: false, fog: false }), groundMat: new THREE.MeshStandardMaterial({ color: '#b9b7b0', roughness: 0.95 }) };
+  }, []);
+  useEffect(() => () => { parts.sky.dispose(); parts.ground.dispose(); parts.skyMat.dispose(); parts.groundMat.dispose(); }, [parts]);
+  return (
+    <group name="exterior">
+      <mesh geometry={parts.sky} material={parts.skyMat} position={[72, 0, 40]} renderOrder={-10} />
+      <mesh geometry={parts.ground} material={parts.groundMat} />
+    </group>
+  );
+}
+
+/** T4-OBS-4 (Enhanced only): the v1.0 passenger avatar floats 0.08 m above the floor (capsule centred at 0.85 m); its parts are
+ *  lowered 0.08 m so it stands on the floor. Not seen by the participant (first-person view); restored on unmount. */
+export function AvatarOnFloor() {
+  const scene = useThree((s) => s.scene);
+  useEffect(() => {
+    let raf = 0, tries = 0, moved: THREE.Object3D[] = [];
+    const apply = () => {
+      const avatar = scene.getObjectByName('passenger');
+      if (!avatar) { if (tries++ < 600) raf = requestAnimationFrame(apply); return; }
+      moved = avatar.children.filter((c) => (c as THREE.Mesh).isMesh); for (const c of moved) c.position.y -= 0.08;
+    };
+    apply();
+    return () => { cancelAnimationFrame(raf); for (const c of moved) c.position.y += 0.08; };
+  }, [scene]);
+  return null;
+}
