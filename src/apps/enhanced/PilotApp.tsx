@@ -27,7 +27,7 @@ const LOOKS: ConceptState[] = ['idle', 'help', 'guiding', 'paused', 'waiting', '
 /** Fixed robot pose on the A/B route (START-1 → CK-A, the aisle west of I2), heading north. */
 export const ROBOT_POSE = { x: 43.5, y: 30, heading: -Math.PI / 2 };
 const ahead = (d: number, h = 0): [number, number, number] => [ROBOT_POSE.x + d * Math.cos(ROBOT_POSE.heading), h, ROBOT_POSE.y + d * Math.sin(ROBOT_POSE.heading)];
-type StationId = 'CS-1' | 'CS-2' | 'CS-3' | 'CS-4' | 'CS-5' | 'CS-6' | 'G-1' | 'G-2' | 'G-3' | 'G-4';
+type StationId = 'CS-1' | 'CS-2' | 'CS-3' | 'CS-4' | 'CS-5' | 'CS-6' | 'G-1' | 'G-2' | 'G-3' | 'G-4' | 'R-1' | 'R-2';
 /** Camera stations of §13.5 (fov 70°, the passenger's; CS-3 and CS-4 as the passenger app's robot-screen and chase cameras)
  *  plus G-1 and G-2, general views for the architectural review. CS-7 is the researcher window itself (?view=researcher). */
 export const STATIONS: Record<StationId, { label: string; position: [number, number, number]; target: [number, number, number] }> = {
@@ -40,12 +40,14 @@ export const STATIONS: Record<StationId, { label: string; position: [number, num
   'G-1': { label: 'G-1 · vista general del tramo hacia el noroeste', position: [61, 2.4, 52], target: [38, 8.2, 24] },
   'G-2': { label: 'G-2 · vista general de la isla I2 desde el pasillo oeste', position: [31, 5.2, 50], target: [52, 1.5, 26] },
   'G-3': { label: 'G-3 · la terminal a lo largo, desde el oeste (G.4)', position: [6, 5.5, 52], target: [95, 3, 20] },
+  'R-1': { label: 'R-1 · Compañero en tres cuartos, delante (G.5)', position: ahead(1.7, 1.35).map((v, i) => v + (i === 0 ? 1.1 : 0)) as [number, number, number], target: ahead(0, 0.9) },
+  'R-2': { label: 'R-2 · Compañero en tres cuartos, detrás (G.5)', position: ahead(-1.6, 1.45).map((v, i) => v + (i === 0 ? -1.0 : 0)) as [number, number, number], target: ahead(0, 0.95) },
   'G-4': { label: 'G-4 · la terminal hacia la fachada, desde el norte (G.4)', position: [70, 7, 3], target: [76, 3, 56] },
 };
 /** Signal probes (robot-local points on the visible face of each signal part) used by the HRI invariance measurement. */
 const ROBOT_PROBES: Record<string, Record<string, [number, number, number]>> = {
   'CS-3': { band: [0.12, D.band, D.depth / 2 + 0.001], helpGrip: [0, D.helpGrip, D.depth / 2 + 0.031], helpLabel: [0, D.helpGrip - 0.058, D.depth / 2 + 0.002], frontScreen: [0, D.screenCentre + 0.06, 0.233], shellFront: [0.17, 0.77, D.depth / 2 - 0.004] },
-  'CS-4': { band: [0.1, D.band, -D.depth / 2 - 0.001], rearDisplay: [0, D.rearScreenCentre + 0.05, -D.depth / 2 + 0.006], flagBack: [0.03, D.pennantTop - 0.1, -0.124], arrivalArc: [0, 0.012, -0.505], shellRear: [0.15, 0.4, -D.depth / 2 + 0.004], bgLeft: [-0.75, 0.4, -D.depth / 2], bgRight: [0.75, 0.4, -D.depth / 2] },
+  'CS-4': { band: [0.1, D.band, -D.depth / 2 - 0.001], rearDisplay: [0, D.rearScreenCentre + 0.05, -D.depth / 2 + 0.006], flagBack: [0.03, D.pennantTop - 0.1, -0.124], arrivalArc: [0.409, 0.012, -0.297], shellRear: [0.15, 0.4, -D.depth / 2 + 0.004], bgLeft: [-0.75, 0.4, -D.depth / 2], bgRight: [0.75, 0.4, -D.depth / 2] },
 };
 const board = CHECKIN.config.board, blockA = CHECKIN.blocks.find((b) => b.id === 'CK-A')!, desk797 = CHECKIN.desks.find((d) => d.number === 797)!;
 /** Wayfinding probes (world points on v1.0 signs, which the pilot keeps): board, block sign 796–799, number strip of I2 west. */
@@ -73,7 +75,7 @@ function StationCamera({ station }: { station: StationId }) {
 
 interface Info { calls: number; triangles: number; geometries: number; textures: number; programs: number | null }
 /** Read-only helpers for the capture and invariance tools: renderer counters and pixel samples at the probes of a station. */
-function Instruments({ onInfo, station }: { onInfo: (i: Info) => void; station: StationId }) {
+function Instruments({ onInfo, station, arcFront }: { onInfo: (i: Info) => void; station: StationId; arcFront: boolean }) {
   const gl = useThree((s) => s.gl), camera = useThree((s) => s.camera), scene = useThree((s) => s.scene);
   useEffect(() => {
     const id = setInterval(() => onInfo({ calls: gl.info.render.calls, triangles: gl.info.render.triangles, geometries: gl.info.memory.geometries, textures: gl.info.memory.textures, programs: gl.info.programs?.length ?? null }), 250);
@@ -86,7 +88,8 @@ function Instruments({ onInfo, station }: { onInfo: (i: Info) => void; station: 
       sample(r = 3) {
         const robotM = new THREE.Matrix4().compose(new THREE.Vector3(ROBOT_POSE.x, 0, ROBOT_POSE.y), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), headingToRotY(ROBOT_POSE.heading)), new THREE.Vector3(1, 1, 1));
         const pts: Record<string, THREE.Vector3> = {};
-        for (const [k, p] of Object.entries(ROBOT_PROBES[station] ?? {})) pts[k] = new THREE.Vector3(...p).applyMatrix4(robotM);
+        // G.5 (OBS-2): the arc is in front of the robot; its probe is the visible end of the arc, mirrored to the front
+        for (const [k, p] of Object.entries(ROBOT_PROBES[station] ?? {})) pts[k] = new THREE.Vector3(...(k === 'arrivalArc' && arcFront ? [-p[0], p[1], -p[2]] as [number, number, number] : p)).applyMatrix4(robotM);
         for (const [k, p] of Object.entries(SIGN_PROBES[station] ?? {})) pts[k] = new THREE.Vector3(...p);
         gl.render(scene, camera);
         const cv = gl.domElement, c2 = document.createElement('canvas'); c2.width = cv.width; c2.height = cv.height;
@@ -102,7 +105,7 @@ function Instruments({ onInfo, station }: { onInfo: (i: Info) => void; station: 
       },
     };
     return () => { delete w.__hriPilotProbe; };
-  }, [gl, camera, scene, station]);
+  }, [gl, camera, scene, station, arcFront]);
   return null;
 }
 
@@ -127,7 +130,7 @@ function EnhancedLayer({ registry, enhanced, terminalRef, onReady }: { registry:
       {SCOPE === 'section' && <LegacyRoofRemainder />}
       {g3 && <BlockSignFaces root={terminalRef} />}
       {loaded && <PilotKit loaded={loaded} checkin={CHECKIN} showRoof envMap={env} look={look} scope={SCOPE} />}
-      <RobotFinish envMap={env} castShadow={shadows} />
+      <RobotFinish envMap={env} castShadow={shadows} detail={g3} />
       {g3 && <ContactShadows />}
       {g3 && <AvatarOnFloor />}
       {g3 && <Exterior />}
@@ -159,7 +162,7 @@ export function PilotApp() {
         <EnhancedLayer registry={registry} enhanced={enhanced} terminalRef={terminalRef} onReady={setReady} />
         <OrbitControls makeDefault />
         <StationCamera station={station} />
-        <Instruments onInfo={setInfo} station={station} />
+        <Instruments onInfo={setInfo} station={station} arcFront={enhanced && TIER !== 'g2'} />
         <FrameProbe name="enhanced-pilot" />
       </Canvas>
       {param('ui') !== '0' && <aside className="hello-panel" aria-label="Piloto arquitectónico">
