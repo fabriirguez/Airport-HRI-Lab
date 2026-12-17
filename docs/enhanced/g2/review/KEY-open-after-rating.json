@@ -1,0 +1,71 @@
+{
+  "seed": 20261216,
+  "note": "Which image of each pair is legacy (v1.0) and which is the pilot. Open only after rating.",
+  "pairs": {
+    "10": {
+      "A": "pilot",
+      "B": "legacy",
+      "view": "M-2-guiding"
+    },
+    "11": {
+      "A": "legacy",
+      "B": "pilot",
+      "view": "M-3-escort-chase"
+    },
+    "12": {
+      "A": "pilot",
+      "B": "legacy",
+      "view": "M-4-at-block-chase"
+    },
+    "13": {
+      "A": "pilot",
+      "B": "legacy",
+      "view": "M-researcher"
+    },
+    "01": {
+      "A": "legacy",
+      "B": "pilot",
+      "view": "CS-1"
+    },
+    "02": {
+      "A": "pilot",
+      "B": "legacy",
+      "view": "CS-2"
+    },
+    "03": {
+      "A": "legacy",
+      "B": "pilot",
+      "view": "CS-3"
+    },
+    "04": {
+      "A": "legacy",
+      "B": "pilot",
+      "view": "CS-4"
+    },
+    "05": {
+      "A": "legacy",
+      "B": "pilot",
+      "view": "CS-5"
+    },
+    "06": {
+      "A": "pilot",
+      "B": "legacy",
+      "view": "CS-6"
+    },
+    "07": {
+      "A": "pilot",
+      "B": "legacy",
+      "view": "G-1"
+    },
+    "08": {
+      "A": "pilot",
+      "B": "legacy",
+      "view": "G-2"
+    },
+    "09": {
+      "A": "pilot",
+      "B": "legacy",
+      "view": "M-1-start"
+    }
+  }
+}
