@@ -13579,7 +13579,7 @@
       "path": "docs/technical/validation/references.json",
       "format": "json",
       "bytes": 214,
-      "sha256": "4327cd6ad0b77cfe4c0f8202535c0e0e7f56ea01147262ad8eb28dcc22433cba",
+      "sha256": "be8cc3756ba200a4d93d5a2a308aad249f31eac089145ebe9664daf17a973f74",
       "reproducibility": "geometric",
       "sources": [
         {
@@ -13593,14 +13593,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "5e1d4a39431311e40bd23ab7c4de8f7fd6a7d4c8",
+      "toolsCommit": "539f49e6a0f791e93b2756b2ded5c445b82492a0",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/references.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-17T09:38:00.177Z"
+      "generatedAt": "2026-12-17T10:22:40.152Z"
     },
     "docs/technical/validation/reproducibility.json": {
       "path": "docs/technical/validation/reproducibility.json",

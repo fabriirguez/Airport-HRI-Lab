@@ -1,6 +1,6 @@
 # Enhanced Edition · Phase G.2 report — Architectural pilot
 
-Date: 2026-12-16 · Status: **delivered for the final review of the pilot; G.3 not started; PR #27 not merged** · Branch `enhanced/g2-architectural-pilot` → PR #27 into the integration branch `enhanced/photorealistic-simulation` (`e2acacf`) · Plan: [MASTER_PLAN.md](../enhanced/MASTER_PLAN.md) v1.0 §13 · Art direction of K1–K3 approved on 2026-12-16 ([checkpoint](../enhanced/g2/CHECKPOINT_K1_K3.md))
+Date: 2026-12-16 · Status: **final review done (2026-12-17); GN-1 closure in this report; G.3 not started; PR #27 not merged** · Branch `enhanced/g2-architectural-pilot` → PR #27 into the integration branch `enhanced/photorealistic-simulation` (`e2acacf`) · Plan: [MASTER_PLAN.md](../enhanced/MASTER_PLAN.md) v1.0 §13 · Art direction of K1–K3 approved on 2026-12-16 ([checkpoint](../enhanced/g2/CHECKPOINT_K1_K3.md)); art direction of the pilot and PC-G2-1/PC-G2-2 approved for the development variant on 2026-12-17, subject to new checks in G.3
 
 ## Try it
 
@@ -22,12 +22,12 @@ Captures and measurements: `node --no-warnings tools/enhanced/{capture-pilot,cap
 
 ## 0. Summary
 
-- **Six modules in the 36 m section (x 29–65 m)**, made in Blender 5.3.1 from the v1.0 geometry sources and placed by the plan resolver from the plan JSON and the check-in configuration: K1 two 18 m roof bays, K2 the PY-2 tree (G.1 base + trunk, node and arms meeting the ceiling), K3 facades S-2/S-3 trimmed to the roof (9 m primary and 3 m secondary mullions), K4 island I2 with 40 desk bays and two gantries, K5 an own polished light-stone floor, K6 a first material pass on Compañero. Nine GLBs, **670 KB** in total; glTF-Validator 0 errors / 0 warnings; rebuild byte-identical; no personal path in any `.blend`.
+- **Six modules in the 36 m section (x 29–65 m)**, made in Blender 5.3.1 from the v1.0 geometry sources and placed by the plan resolver from the plan JSON and the check-in configuration: K1 two 18 m roof bays, K2 the PY-2 tree (G.1 base + trunk, node and arms meeting the ceiling), K3 facades S-2/S-3 trimmed to the roof (9 m primary and 3 m secondary mullions), K4 island I2 with 40 desk bays and two gantries, K5 an own polished light-stone floor, K6 a first material pass on Compañero. Nine GLBs, **570 KB** in total; glTF-Validator 0 errors / 0 warnings; rebuild byte-identical; no personal path in any `.blend`.
 - **Art direction adjustments** applied (bamboo, ribs, tree finish); lighting and glass deliberately left for later, as asked.
 - **In context** (`?enhanced=pilot`, development only): the passenger and researcher windows run the v1.0 mission with the pilot section; every sign, number strip, board, barrier, kiosk, wait-zone mark and the HTML are the v1.0 ones. Plan and check-in configuration **byte-identical** to the Academic Edition; navigation, collisions and exports unchanged.
-- **Checks:** typecheck · unit **287/287** · Enhanced E2E (G.1 3/3, G.2 3/3: release, escort mission in context, researcher ≤ 60 calls) · full E2E suite on a clean clone of `70b839d` **126/128 + the 2 tests interrupted by a lid-closed sleep, re-run alone: passed** · geometric validation of the section by category · **HRI invariance (minimal, §14.3): 45 signal measurements, ΔE2000 ≤ 0.57, every contrast criterion met, noise floor 0** · memory back to the v1.0 baseline after every release · 0 external requests.
-- **Benchmark (GN-1): not completed yet.** The run on mains power (both windows, `legacy` vs pilot on the same clean build `70b839d`, 3 runs per configuration) started at 00:05 UTC and was invalidated at 00:10 UTC (charger unplugged, lid closed); the runner waits for mains power and restarts on its own (§4). Interim evidence: researcher window in context 56 calls (≤ 60).
-- **GN-1…GN-7:** GN-2, GN-3, GN-4, GN-6 and GN-7 **met**; GN-1 **pending** (benchmark); GN-5 **pending your expert review** (blind set ready); the two perceptual changes are proposed, pending approval (§5).
+- **Checks:** typecheck · unit **289/289** · Enhanced E2E **7/7** (G.1 3/3; G.2 4/4: release, escort mission in context, researcher in context and with the sector proxy ≤ 60 calls) · full E2E suite on a clean clone of `70b839d` **126/128 + the 2 tests interrupted by a lid-closed sleep, re-run alone: passed** · geometric validation of the section by category · **HRI invariance (minimal, §14.3): 45 signal measurements, ΔE2000 ≤ 0.57, every contrast criterion met, noise floor 0** · memory back to the v1.0 baseline after every release · 0 external requests.
+- **Benchmark (GN-1): partial.** On mains power with the optimised build: A/B complete and within every Balanced budget; check-in only 1 of 6 pilot runs (the browser closed during run 2, cause not identified) and the sector cost proxy not benchmarked. Where measured, the researcher stays at ≤ 54 calls (≤ 60). **GN-1 is not confirmed** (§4).
+- **GN-1…GN-7:** GN-2, GN-3, GN-4, GN-5 (AI-assisted review), GN-6 and GN-7 **met**; **GN-1 not confirmed** (partial benchmark, open browser-closure issue); PC-G2-1 and PC-G2-2 approved for the development variant (§5).
 
 ## 1. What was built
 
@@ -40,7 +40,7 @@ Captures and measurements: `node --no-warnings tools/enhanced/{capture-pilot,cap
 | K4 `checkin_island` (I2) | agent floor, central spine 0.5 × 2.8 m (v1.0), collector belts both sides, end caps | 132 | 8 KB | A · inside I2 (≤ 0.0005 m) |
 | K4 `checkin_desk` × 40 | per desk bay (pitch 1.8 m, v1.0 front 0.14 × 1.05 m): counter with transaction ledge, weigh belt and feeder, agent desk, monitor | 144 | 9 KB | A · within the v1.0 desk-front overhang (0.14 m) |
 | K4 `checkin_gantry` × 2 | posts every 3.6 m at 0.30 m from the face, beam at 2.0 m and the frame of the number strip (2.1–2.7 m), as v1.0; the strip itself stays code-driven | 168 | 4 KB | A · within the v1.0 post overhang (0.34 m, excess 0.009 ≤ 0.02) |
-| K5 `floor_section` | own polished light stone, 1.5 m slabs on the v1.0 grid, per-slab tint and roughness (0.42–0.55), narrow joints (2048² JPEG colour, ORM and normal) | 2 | 280 KB | floor (y = 0) |
+| K5 `floor_section` | own polished light stone, 1.5 m slabs on the v1.0 grid, per-slab tint and roughness (0.42–0.55), narrow joints (colour 2048² JPEG, normal 1024², ORM 512²) | 2 | 181 KB | floor (y = 0) |
 | K6 Compañero finish (code) | shell, plinth, bezel and pole materials of the v1.0 robot; calibrated by the invariance run (§5.3) | — | — | robot geometry unchanged (E) |
 
 Sources: `assets/enhanced/kit.json` (parameters, provenance of every dimension: v1.0 sources or SIMULATION ASSUMPTION), `assets/enhanced/blender/*.blend` (editable), `tools/enhanced/blender/build_kit_module.py` (GPL-3.0-or-later), evidence `docs/enhanced/g2/pipeline-report.json` and the Blender captures `docs/enhanced/g2/*-blender-{cycles,workbench}.jpg`.
@@ -57,7 +57,7 @@ Sources: `assets/enhanced/kit.json` (parameters, provenance of every dimension: 
 
 ### 1.3 How the pilot is drawn
 - **Development view** `?view=enhanced-pilot` (`src/apps/enhanced/PilotApp.tsx`): the v1.0 `<Terminal>` stays mounted; the pilot variant hides the replaced objects and clips the v1.0 roof and floor inside the section; a Compañero stands on the route START-1 → CK-A with a selectable look. Used for the stations, the captures, the release cycle and the HRI probes.
-- **In context** `?enhanced=pilot` (`src/apps/shared/enhancedPilot.tsx`, `src/scene/enhanced/pilotScene.tsx`; the passenger and researcher apps change on **one line each**, no line shifted): the v1.0 scene is batched as in v1.0 (`<StaticBatch>`), the replaced objects are hidden **before** the batch is built, and the kit is drawn as **static batches, one draw call per material key** (colours in the vertices), which keeps the researcher within M-7. The scene appears only when the nine modules are verified; if they cannot be loaded, the v1.0 scene is shown and the failure reported.
+- **In context** `?enhanced=pilot` (`src/apps/shared/enhancedPilot.tsx`, `src/scene/enhanced/pilotScene.tsx`; the passenger and researcher apps change on **one line each**, no line shifted): the v1.0 scene is batched as in v1.0 (`<StaticBatch>`), the replaced objects are hidden **before** the batch is built, and the kit is drawn as **static batches**: every opaque untextured material in **one** batch (colour in the vertices, roughness and metallic from a small palette texture), plus one per textured, emissive or transparent material; the kit floor lies on the v1.0 floor with a polygon offset (no clipping). This keeps the researcher within M-7 with margin (§4). The scene appears only when the nine modules are verified; if they cannot be loaded, the v1.0 scene is shown and the failure reported.
 - **Replaced** (named as `<Terminal>` and `<CheckinFurniture>` name them, `src/scene/enhanced/pilotSection.ts`): PY-2, S-2, S-3; with a check-in configuration, the meshes of I2 and of its two desk faces except the number strips; the skylights, ribs and strips of the v1.0 roof (rebuilt outside the section exactly as v1.0, since once batched they could not be cut). **Not replaced:** island and block signs, number strips, board, queue barriers, kiosks, wait-zone marks, the robot's geometry and signals, all HTML.
 - **A/B scenario:** v1.0 has no check-in furniture there (islands are plain blocks and CK-A is a counter marker), so K4 is placed only with a check-in configuration; K1–K3, K5 and K6 apply in both scenarios.
 
@@ -94,9 +94,9 @@ Sources: `assets/enhanced/kit.json` (parameters, provenance of every dimension: 
 | Check | Result |
 |---|---|
 | `npm run typecheck` | OK |
-| Unit (Vitest) | **287/287** (271 of G.1 + 16 of G.2: geometry sources, placements, geometric validation of the section, pipeline evidence) |
-| E2E Enhanced | G.1 3/3 · **G.2 3/3**: release twice to the v1.0 baseline, offline · the A/B escort mission reaches CK-A in context (robot `arrived`, session with `robot.arrived`) · check-in in context: researcher **56 calls** (≤ 60; v1.0 49) |
-| E2E full suite | clean clone of `70b839d` (system Chrome, SwiftShader; suite run in a temporary clone so that the tracked academic screenshots are not rewritten): **126/128** in 45.9 min. The 2 failures (`inspect.spec.ts` ST-10, page timeout; ST-11, browser launch timeout) ran while the Mac was in *Clamshell Sleep* on battery (22:49–23:10 UTC, `pmset -g log`); the view they test (`InspectApp`) is not changed by G.2. **Re-run alone on the same clone: 2/2 passed** (13.7 s) |
+| Unit (Vitest) | **289/289** (271 of G.1 + 18 of G.2: geometry sources, placements, geometric validation of the section, pipeline evidence, sector proxy) |
+| E2E Enhanced | G.1 3/3 · **G.2 4/4** (on `a67a4cf`): release twice to the v1.0 baseline, offline · the A/B escort mission reaches CK-A in context (robot `arrived`, session with `robot.arrived`) · check-in in context: researcher **50 calls** at rest (≤ 60; 56 before the GN-1 optimisations) · sector cost proxy in context: nine modules over the sector, researcher **41** calls at rest |
+| E2E full suite | clean clone of `70b839d` (system Chrome, SwiftShader; suite run in a temporary clone so that the tracked academic screenshots are not rewritten): **126/128** in 45.9 min. The 2 failures (`inspect.spec.ts` ST-10, page timeout; ST-11, browser launch timeout) ran while the Mac was in *Clamshell Sleep* on battery (22:49–23:10 UTC, `pmset -g log`); the view they test (`InspectApp`) is not changed by G.2. **Re-run alone on the same clone: 2/2 passed** (13.7 s). Changes after `70b839d` are confined to the pilot code loaded only with `?enhanced=…` (`pilotScene.tsx`, `pilotSection.ts`, the mode parsing of `enhancedPilot.tsx`, default off), the kit and the tools; re-checked with unit 289/289 and Enhanced E2E 7/7; the full suite was not repeated |
 | Documentation checks | references 0 broken · translation 74/74 · architecture 188/188 · `manifest-check.ts` the 6 expected divergences (EN-OBS-7) |
 
 ### 3.2 Geometric validation of the section (GN-3, §5.11)
@@ -113,40 +113,59 @@ Matched conditions (§14.4): same camera pose, fov 70°, 1600 × 1000 @ DPR 1, b
 | Band vs adjacent shell (front and rear, every look) | ≥ `legacy` − 5 % in all 12 |
 | Robot shell vs background at CS-4 | **1.45** vs `legacy` 1.29 (≥ `legacy`) |
 | Separation between states (band, pairwise ΔE2000) | 28 pairs, none lower than `legacy` by more than 10 % |
+| Re-measured | after the GN-1 optimisations (`a67a4cf`: one opaque batch, fewer shader variants, plinth/pole/bezel programs shared): same results, ΔE2000 ≤ 0.57, every criterion met |
 | Calibration | the first K6 shell (glossier, with the environment) made the rear shell brighter and lowered the band/shell contrast in `idle` (1.01 vs 1.17) and `paused`; per rule 4 the shell was calibrated (v1.0 base, clear coat from the direct lights only) and the floor's environment reduced; re-measured: pass |
-| Perceptual changes | PC-G2-1 (H-6, robot finish) and PC-G2-2 (H-9, environment) entered as **proposed** in `PERCEPTUAL_CHANGES.md`, pending your approval |
+| Perceptual changes | PC-G2-1 (H-6, robot finish) and PC-G2-2 (H-9, environment) **approved for the development variant** (Fabricio, 2026-12-17), subject to new checks in G.3 |
 
 ### 3.4 Resources, offline and reproducibility
 | Item | Result |
 |---|---|
-| Release (GN-6) | development view, legacy → pilot → legacy twice: geometries 110 → 125 → **110**, textures 22 → 27 → **22**, registry empty, every batch and material disposed (E2E) |
+| Release (GN-6) | development view, legacy → pilot → legacy twice: geometries 91 → 100 → **91**, textures 21 → 27 → **21**, registry empty, every batch and material disposed (E2E) |
 | Offline (GN-7) | 0 external requests in every capture, measurement and E2E run |
 | Reproducibility (GN-4) | `build-assets.ts --check`: manifest and nine GLBs byte-identical; `ytree_base` identical to G.1 |
 | Privacy of the sources | every `.blend` checked by the pipeline: no home directory, user name, cache or temporary path (Blender keeps a File Browser directory and packed-image paths in fixed buffers; both cleared). The academic `docs/technical/models/robot/companero.blend` keeps its own such field and is **not** changed (approved) |
 
+### 3.5 Visual review (GN-5)
+**AI-assisted visual review**, recorded as such: ChatGPT (Work) reviewed PR #27, this report, `PERCEPTUAL_CHANGES.md`, the 26 images of the blind set ([docs/enhanced/g2/review](../enhanced/g2/review/README.md), as of commit `5e1d4a3`) and afterwards its key. Result: architecture and finish better than `legacy` in **13 of 13 pairs**; Compañero's identity preserved in the views where it can be judged; **no appreciable loss of legibility** in the views where it can be judged. Approved by Fabricio on 2026-12-17. This is **not** a study with participants nor an independent human evaluation. The station images in §2 were regenerated after the GN-1 optimisations (robot plinth, pole and bezel finish; floor maps); the blind set is kept as reviewed.
+
 ## 4. Benchmarks (GN-1)
-**Status: pending.** Protocol (Master Plan §8.3): the same clean build (`70b839d`), passenger + researcher windows, complete-frame probe in both, `legacy` and the pilot in context (`?enhanced=pilot`) interleaved per scenario (A/B, check-in), 1920 × 1080 @ DPR 1 and native @ DPR 2 (stricter than the Balanced cap of 1.5), 3 runs each, mains power, lid open, power log checked (`tools/bench/defense-rehearsal.ts`; runner waits for mains power and a quiet machine).
+Protocol (Master Plan §8.3): same clean build (`539f49e`, after the GN-1 optimisations of `a67a4cf`), passenger + researcher windows, complete-frame probe in both, `legacy` and the pilot in context interleaved, 1920 × 1080 @ DPR 1 and native @ DPR 2 (stricter than the Balanced cap of 1.5), 3 runs each, **mains power, lid open, no sleep** (power log checked, 09:39–10:21 UTC). Files `bench/results/2026-12-17-enhanced-g2-*.json`.
 
-| Attempt | Record |
+### 4.1 Valid results (ranges over the runs; per complete frame; max of calls over all frames)
+| Scenario · config · view | Variant | Calls max | Triangles max | GPU p95 (ms) | CPU p95 (ms) | Presentation p95 (ms) | Programs | Textures (est.) | Heap |
+|---|---|---|---|---|---|---|---|---|---|
+| A/B · 1080 · passenger | legacy / **pilot** | 30 / **37** | 33 k / 61 k | 2.14–2.78 / **3.06–3.38** | 0.9–1.0 / **1.3** | 17.6 / 17.6–18.6 | 12 / **25** | 46 / **87 MB** | ≤ 38 / ≤ 47 MB |
+| A/B · 1080 · researcher | legacy / **pilot** | 31 / **35** | 10 k / 13 k | 2.92–3.13 / **3.68–3.74** | 5.1–5.3 / **5.3** | 17.6 / 17.6–18.6 | 11 / **20–21** | 45 / **74 MB** | |
+| A/B · native · passenger | legacy / **pilot** | 30 / **37** | 33 k / 61 k | 4.67–4.75 / **6.21–6.23** | 0.8 / **1.2** | 17.6–18.3 / 18.6 | | | |
+| A/B · native · researcher | legacy / **pilot** | 31 / **35** | 10 k / 13 k | 7.39–7.57 / **8.90–8.93** | 5.1–5.2 / **5.3** | 17.6–18.3 / 18.5–18.6 | | | |
+| Check-in · 1080 · passenger | legacy / **pilot (1 run)** | 45 / **52** | 40 k / 72 k | 2.19–2.41 / **3.12** | 1.0–1.1 / **1.3** | 18.5–18.6 / 18.6 | 12 / **25** | 83 / **123 MB** | ≤ 45 / 51 MB |
+| Check-in · 1080 · researcher | legacy / **pilot (1 run)** | 50 / **54** | 17 k / 25 k | 2.93–2.96 / **3.73** | 5.3–5.5 / **5.4** | 18.5–18.6 / 18.6 | 11 / **20** | 81 / **111 MB** | |
+| Check-in · native | legacy / pilot | 44–45 · 50 / **not measured** | | | | | | | |
+
+Mean FPS 59.8–60 and frames > 50 ms ≤ 0.04 % in every valid run of both variants; 0 disjoint GPU samples; every exported session verified (build = HEAD, tree clean, `success_independent`; A/B and check-in `legacy`: 12 + 12 + 12 sessions).
+
+### 4.2 Against the Balanced budgets (§8.2) and the 20 % margin
+- **Measured in context, within Balanced** wherever measured: calls (passenger ≤ 150: max 52; researcher ≤ 60: max **54**), triangles (≤ 600 k: 72 k), GPU p95 at 1080 (≤ 14 ms: 3.7), CPU p95 (≤ 8 ms: 5.4), presentation p95 (≤ 25 ms: 18.6), programs (≤ 30: 25), textures (≤ 192 MB: 123), JS heap (≤ 130 MB: 51), transfer (≤ 40 MB: 0.57 MB).
+- **Margin in the section itself:** researcher check-in 54 of 60 calls (10 %), programs 25 of 30 (17 %): within the budget, below a 20 % margin. The plan asks the 20 % margin of the **extrapolated full sector**, which replaces more v1.0 objects (whose batches then disappear).
+- **Full-sector extrapolation:** the sector cost proxy (`?enhanced=sector`) could **not** be benchmarked (see 4.3). Only a non-protocol reading exists (8 s, 1600 × 1000, check-in, guiding): researcher 44 calls (margin 27 %), passenger 38, programs 22 (margin 27 %), textures 123 MB (36 %), triangles 183 k (69 %), GPU p95 6.4 ms; and the E2E (researcher at rest 41). These point to a pass but **are not the protocol measurement**.
+
+### 4.3 Not completed — kept as evidence
+| Run | Record |
 |---|---|
-| 1 (2026-12-17, 00:05 UTC) | **invalid, kept as evidence:** mains power until 00:10:20 UTC, then battery and sleep (lid closed, 00:10:46 UTC); the `legacy` A/B block ran almost entirely in sleep or on battery and the runner aborted before the pilot block. Excluded from every statistic |
-| 2 | waiting for mains power and an open lid |
-
-Until it runs, what is known (not the benchmark):
-- **Draw calls:** researcher window in context **56** (E2E, check-in; ≤ 60 for Balanced and M-7; v1.0 49). The kit is drawn as one batch per material key, so its calls do **not** grow with the number of instances: extending it to the whole sector adds no material key.
-- **Triangles, full-sector extrapolation (estimate, to be checked in G.4):** 8 roof bays × 14,964 + 5 trees × 2,664 + facades ≈ 3,300 + 4 islands × 132 + 160 desks × 144 + 8 gantries × 168 + floor 2 ≈ **161 k** kit triangles, plus the v1.0 objects kept (signs, strips, board, robot, avatar) — about **0.2 M**, within Balanced (≤ 600 k) with a wide margin; above Performance (≤ 150 k), whose geometry is decided in G.2/G.3 per §5.2.
-- **Texture memory (estimate, uncompressed RGBA with mipmaps):** bamboo 2 × 1024² ≈ 11 MB + stone 3 × 2048² ≈ 67 MB ≈ **78 MB** for the kit: within Balanced (≤ 192 MB); above Performance (≤ 48 MB) without KTX2 or smaller stone maps.
-- **Transfer:** 670 KB of GLB (Balanced ≤ 40 MB).
+| 2026-12-17 00:05 UTC (`70b839d`) | invalid: charger unplugged and lid closed after 5 min (`2026-12-17-enhanced-g2-legacy-ab-attempt1-invalid.json`) |
+| 2026-12-17 09:22 UTC (`70b839d`) | stopped on purpose after 1 min to measure the optimised build instead |
+| 2026-12-17 10:17 UTC (`539f49e`), pilot check-in | run 1 complete (`…-pilot-checkin-incomplete.json`, used above as one run); **run 2 aborted: the browser closed** («Target page, context or browser has been closed»), at 1080 @ DPR 1; cause not identified. The sector-proxy block and the scene-ready measurement that followed failed immediately after. **Open issue**: whether this is a fault of the pilot (e.g. memory with both windows) or of the harness is not known |
+| Scene ready (§8.2) | not measured by the protocol; development readings 0.5–1.2 s (warm limit 6 s) |
 
 ## 5. Go / no-go (Master Plan §13.7)
 | Criterion | Status | Evidence |
 |---|---|---|
-| GN-1 Balanced meets §8.2 in context; full-sector extrapolation within it with ≥ 20 % margin | **pending** | benchmark not completed (§4); interim: researcher 56 calls ≤ 60; triangles ≈ 0.2 M and kit textures ≈ 78 MB estimated against 600 k and 192 MB |
-| GN-2 minimal per-signal HRI comparison passes at matched resolution; every intended difference has its perceptual-change entry | **met**, entries pending approval | §3.3; PC-G2-1, PC-G2-2 |
+| GN-1 Balanced meets §8.2 in context; full-sector extrapolation within it with ≥ 20 % margin | **not confirmed** | A/B complete and within budget; check-in 1 of 6 pilot runs within budget; sector proxy not benchmarked (non-protocol reading with ≥ 27 % margin); browser closed during a pilot run, cause open (§4) |
+| GN-2 minimal per-signal HRI comparison passes at matched resolution; every intended difference has its perceptual-change entry | **met**; entries approved for the development variant (2026-12-17) | §3.3; PC-G2-1, PC-G2-2 |
 | GN-3 geometric validation by category; grid, plan and configuration unchanged | **met** | §3.2 |
 | GN-4 pipeline reproducible | **met** | `build-assets.ts --check` byte-identical; privacy check of every `.blend` |
-| GN-5 the review rates the pilot better in finish and recognisability, no item worse in legibility | **pending your review** | blind set [docs/enhanced/g2/review](../enhanced/g2/review/README.md) |
-| GN-6 memory and disposal within budget | **met** (release measured; memory estimated) | §3.4; texture estimate in §4 |
+| GN-5 the review rates the pilot better in finish and recognisability, no item worse in legibility | **met** (AI-assisted visual review, not a participant study) | §3.5 |
+| GN-6 memory and disposal within budget | **met** where measured (release; textures 123 MB, heap 51 MB) | §3.4, §4 — the browser closure of §4.3 is not explained |
 | GN-7 offline load | **met** | 0 external requests everywhere |
 
 ## 6. Observations and limitations
@@ -160,7 +179,7 @@ Until it runs, what is known (not the benchmark):
 | — | Lighting is the v1.0 lights plus the own environment on the kit and the robot finish only; no baked light or AO; glass unchanged | as asked: definitive lighting (G.3) and glass later |
 
 ## 7. Decisions
-D-048 (collision band 0–2.00 m, from Master Plan §5.11) recorded in [DECISIONS.md](../../DECISIONS.md). Implementation choices of this phase, without effect on data or method: development parameter `?enhanced=pilot`; hide-before-batch integration and static batches of the kit; shared (roughness, metallic) palette of the kit; K4 only with a check-in configuration; K6 as a material set in code on the v1.0 robot geometry. Perceptual changes PC-G2-1 and PC-G2-2: **proposed**, pending approval.
+D-048 (collision band 0–2.00 m, from Master Plan §5.11) recorded in [DECISIONS.md](../../DECISIONS.md). Implementation choices of this phase, without effect on data or method: development parameter `?enhanced=pilot`; hide-before-batch integration and static batches of the kit; shared (roughness, metallic) palette of the kit; K4 only with a check-in configuration; K6 as a material set in code on the v1.0 robot geometry. Perceptual changes PC-G2-1 and PC-G2-2: **approved for the development variant** (Fabricio, 2026-12-17), subject to new checks in G.3.
 
 ## 8. Files (integration branch → `enhanced/g2-architectural-pilot`)
 | Area | Files |
@@ -174,4 +193,4 @@ D-048 (collision band 0–2.00 m, from Master Plan §5.11) recorded in [DECISION
 | Documentation | this report, `DECISIONS.md` (D-048), `docs/enhanced/PERCEPTUAL_CHANGES.md` (PC-G2-1, PC-G2-2), `assets/MANIFEST.md` |
 
 ## 9. Next
-For your final review of the pilot: the expert design review of GN-5 with the blind, randomised set in [docs/enhanced/g2/review](../enhanced/g2/review/README.md) (key in a separate file, to open after rating), the approval or not of PC-G2-1/PC-G2-2, and the go/no-go. PR #27 is not merged and G.3 is not started.
+GN-1 is not confirmed: to close it, the check-in runs of the pilot and the sector cost proxy must be completed under the protocol and the browser closure explained. Per the review of 2026-12-17, PR #27 is not merged and G.3 is not started until then.
