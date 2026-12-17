@@ -1,11 +1,11 @@
 // Enhanced Edition graphics profiles (Master Plan v1.0 §5.2, D-036). Pure and unit-tested.
 // The profile is chosen ONCE, before the page builds its scene (URL `?gfx=`, else the build configuration `VITE_HRI_GFX`,
 // else `legacy`) and never changes while the page lives: there is no UI or command to switch it (§5.10 (b)).
-// `legacy` is the Academic Edition scene, untouched. In G.1 the three Enhanced profiles are SKELETONS: they are declared,
-// selectable and reported, but they still render the legacy scene; the page says so (§G.1.3 of the brief).
+// `legacy` is the Academic Edition scene, untouched. Since G.3 the three Enhanced profiles render the Enhanced scene as
+// DEVELOPMENT profiles: not for study sessions until the profile is recorded in the exported data (P-4, §5.10; G.6).
 
 export type GraphicsProfileId = 'legacy' | 'performance' | 'balanced' | 'cinematic';
-export type ProfileStatus = 'reference' | 'skeleton' | 'available';
+export type ProfileStatus = 'reference' | 'skeleton' | 'development' | 'available';
 
 export interface GraphicsProfile {
   id: GraphicsProfileId;
@@ -16,13 +16,16 @@ export interface GraphicsProfile {
   dprCap: number | null;
   /** short Spanish label for the UI (the simulator UI stays in Spanish, D-035) */
   label: string;
+  /** lighting tier of the Enhanced scene (G.3, §4.3/§5.2): actor shadow-map size (0 = none: soft occlusion and contact shadows
+   *  only; architecture never casts, no hard sun shafts), environment captured from the hall or generated in code */
+  lighting: { shadowMap: number; hallEnvironment: boolean } | null;
 }
 
 export const GRAPHICS_PROFILES: Readonly<Record<GraphicsProfileId, GraphicsProfile>> = {
-  legacy: { id: 'legacy', version: 'legacy@1', status: 'reference', dprCap: null, label: 'Legacy (Academic Edition)' },
-  performance: { id: 'performance', version: 'performance@0', status: 'skeleton', dprCap: 1, label: 'Performance' },
-  balanced: { id: 'balanced', version: 'balanced@0', status: 'skeleton', dprCap: 1.5, label: 'Balanced' },
-  cinematic: { id: 'cinematic', version: 'cinematic@0', status: 'skeleton', dprCap: 2, label: 'Cinematic' },
+  legacy: { id: 'legacy', version: 'legacy@1', status: 'reference', dprCap: null, label: 'Legacy (Academic Edition)', lighting: null },
+  performance: { id: 'performance', version: 'performance@1', status: 'development', dprCap: 1, label: 'Performance', lighting: { shadowMap: 0, hallEnvironment: false } },
+  balanced: { id: 'balanced', version: 'balanced@1', status: 'development', dprCap: 1.5, label: 'Balanced', lighting: { shadowMap: 0, hallEnvironment: true } },
+  cinematic: { id: 'cinematic', version: 'cinematic@1', status: 'development', dprCap: 2, label: 'Cinematic', lighting: { shadowMap: 4096, hallEnvironment: true } },
 };
 
 export const DEFAULT_PROFILE: GraphicsProfileId = 'legacy';
@@ -63,5 +66,6 @@ export function selectProfile(search: string, configured?: string | null): Profi
 export function profileNotice(sel: ProfileSelection): string | null {
   if (sel.rejected !== null) return `Perfil gráfico «${sel.rejected}» desconocido: se usa Legacy (Academic Edition).`;
   if (!sel.implemented) return `Perfil gráfico «${sel.profile.label}»: esqueleto, todavía no implementado (G.1). Se muestra la escena Legacy.`;
+  if (sel.profile.status === 'development') return `Perfil gráfico «${sel.profile.label}» · Enhanced Edition en desarrollo: no usar en sesiones de estudio (el perfil aún no se registra en los datos exportados).`;
   return null;
 }

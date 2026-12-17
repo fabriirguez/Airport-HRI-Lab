@@ -16,6 +16,12 @@ import { B_PALETTE } from '../robot/concepts/conceptB.ts';
 import { AssetRegistry, loadAssetManifest, type LoadedManifest, type LoadedModule } from './assets.ts';
 import { placementsFor, type Placement, type PlacementSpec } from './placement.ts';
 import { PILOT_SECTION, PILOT_MODULES, CHECKIN_MODULES, ROOF_MODULES, SECTOR, replacedFor, roofRemainder, type PilotScope } from './pilotSection.ts';
+import { EnhancedShadows, floorOcclusionTexture, ContactShadows, BlockSignFaces } from './lighting.tsx';
+
+/** G.3 lighting tier: 'g2' keeps the G.2 look (development parameter); the profiles add shadows, occlusion, the captured
+ *  environment, physical glass and the block-sign faces. */
+export type LightingTier = 'g2' | 'performance' | 'balanced' | 'cinematic';
+export interface KitLook { tier: LightingTier; shadows: boolean; floorAo: THREE.Texture | null }
 
 const roofY = (x: number) => ROOF_BASE + ROOF_AMPLITUDE * Math.cos((2 * Math.PI * (x - 6)) / 18); // Terminal.tsx roofY
 // the v1.0 colour gradient of the trees along x (Terminal.tsx Column), applied per instance
@@ -24,7 +30,7 @@ export const pilotCounters = { batchesCreated: 0, batchesDisposed: 0, materialsC
 
 /** Own image-based light of a daylit hall, generated in code from emissive panels (no file, no network: R15, §5.4). It is
  *  given to the KIT materials and the K6 robot finish only: the v1.0 materials of <Terminal> keep the v1.0 lighting. */
-export function useHallEnvironment(): THREE.Texture | null {
+export function useHallEnvironment(rich = false): THREE.Texture | null {
   const gl = useThree((s) => s.gl);
   const [tex, setTex] = useState<THREE.Texture | null>(null);
   useEffect(() => {
@@ -41,6 +47,15 @@ export function useHallEnvironment(): THREE.Texture | null {
     panel(60, 13, '#b4b1aa', 0.4, [-30, 5, 0], [0, Math.PI / 2, 0]);
     panel(60, 13, '#b4b1aa', 0.4, [30, 5, 0], [0, -Math.PI / 2, 0]);
     for (const x of [-18, 0, 18]) for (const z of [-18, -6, 6, 18]) panel(2.5, 2.5, '#f7fbff', 5, [x, 10.7, z], [Math.PI / 2, 0, 0]); // skylights
+    if (rich) {
+      // G.3 (Balanced, Cinematic): a richer hall in code — darker wave troughs across the ceiling, more skylights along the
+      // crests, the facade's mullions against the daylight, the islands as low masses. Generated, never captured from the
+      // scene (a capture compiles a second shader variant of every material and keeps it: GN-1 programs budget)
+      for (let x = -36; x <= 36; x += 9) panel(3, 80, '#8a6a45', 0.35, [x, 10.75, 0], [Math.PI / 2, 0, 0]);
+      for (const x of [-27, -9, 9, 27]) for (let z = -30; z <= 30; z += 6) panel(1.8, 1.8, '#f7fbff', 6, [x, 10.65, z], [Math.PI / 2, 0, 0]);
+      for (let x = -36; x <= 36; x += 3) panel(x % 9 === 0 ? 0.25 : 0.12, 13, '#5d666f', 0.4, [x, 5, 29.9], [0, Math.PI, 0]);
+      for (const x of [-24, 0, 24]) panel(14, 1.2, '#d9d6cf', 0.5, [x, -0.4, -8], [0, 0, 0]);
+    }
     const pmrem = new THREE.PMREMGenerator(gl), rt = pmrem.fromScene(scene, 0.03);
     pmrem.dispose(); for (const o of owned) o.dispose(); // the panels and the generator are not needed once the map exists
     setTex(rt.texture);
@@ -79,7 +94,7 @@ export function usePilotKit(registry: AssetRegistry, enabled = true): { manifest
 /** Environment strength per kit material; the floor gets less (calibrated: the robot must not lose contrast against it). */
 const ENV_INTENSITY: Record<string, number> = { M_floor_stone: 0.35 };
 interface KitBatch { key: string; material: THREE.Material; geos: THREE.BufferGeometry[]; vertexColors: boolean }
-function bakeGeometry(src: THREE.BufferGeometry, m: THREE.Matrix4, keepUv: boolean, color: THREE.Color | null, lutU?: number): THREE.BufferGeometry {
+function bakeGeometry(src: THREE.BufferGeometry, m: THREE.Matrix4, keepUv: boolean, color: THREE.Color | null, lutU?: number, worldUv1 = false): THREE.BufferGeometry {
   // float attributes (the GLB is quantised), in world space; uv/tangent only where the material needs them
   const g = new THREE.BufferGeometry(), pos = src.getAttribute('position'), n = pos.count;
   const copy = (a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute, size: number) => { const out = new Float32Array(n * size); for (let i = 0; i < n; i++) for (let c = 0; c < size; c++) out[i * size + c] = a.getComponent(i, c); return new THREE.BufferAttribute(out, size); };
@@ -90,9 +105,10 @@ function bakeGeometry(src: THREE.BufferGeometry, m: THREE.Matrix4, keepUv: boole
   if (lutU !== undefined) { const uv = new Float32Array(n * 2); for (let i = 0; i < n; i++) { uv[i * 2] = lutU; uv[i * 2 + 1] = 0.5; } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
   if (src.index) g.setIndex(Array.from({ length: src.index.count }, (_, i) => src.index!.getX(i)));
   g.applyMatrix4(m);
+  if (worldUv1) { const p = g.getAttribute('position'), uv1 = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv1[i * 2] = p.getX(i) / PLAN.width; uv1[i * 2 + 1] = 1 - p.getZ(i) / PLAN.height; } g.setAttribute('uv1', new THREE.BufferAttribute(uv1, 2)); }
   return g;
 }
-function KitBatches({ parts, envMap }: { parts: Array<{ loaded: LoadedModule; placements: Placement[]; tint?: (p: Placement) => THREE.Color }>; envMap: THREE.Texture | null }) {
+function KitBatches({ parts, envMap, look }: { parts: Array<{ loaded: LoadedModule; placements: Placement[]; tint?: (p: Placement) => THREE.Color }>; envMap: THREE.Texture | null; look: KitLook }) {
   const built = useMemo(() => {
     const batches = new Map<string, KitBatch>();
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
@@ -107,25 +123,32 @@ function KitBatches({ parts, envMap }: { parts: Array<{ loaded: LoadedModule; pl
     const lutU = (r: number, mt: number) => (palette.findIndex(([a, b]) => a === r && b === mt) + 0.5) / palette.length;
     for (const { loaded, placements, tint } of parts) {
       loaded.scene.updateMatrixWorld(true);
+      const overhead = ROOF_MODULES.includes(loaded.module.id); // the roof never casts shadows (it would shade the whole hall)
       loaded.scene.traverse((o) => {
         const mesh = o as THREE.Mesh; if (!mesh.isMesh) return;
         const mat = mesh.material as THREE.MeshStandardMaterial;
         const special = Boolean(mat.map) || mat.transparent || mat.emissive.getHex() !== 0;
-        const key = special ? `mat:${mat.name}` : 'kit-opaque';
+        const key = special ? `mat:${mat.name}` : overhead ? 'kit-opaque-overhead' : 'kit-opaque';
         let b = batches.get(key);
         if (!b) {
           // opaque solids of the kit are closed or face their viewer: front faces only
           const material = special ? mat.clone() : new THREE.MeshStandardMaterial({ roughness: 1, metalness: 1, roughnessMap: lut, metalnessMap: lut, side: THREE.FrontSide, vertexColors: true });
           if (special) material.side = mat.transparent ? THREE.DoubleSide : THREE.FrontSide; // fewer shader variants
           if (mat.name === 'M_floor_stone') { material.polygonOffset = true; material.polygonOffsetFactor = -2; material.polygonOffsetUnits = -2; }
-          material.name = special ? mat.name : 'kit-opaque'; pilotCounters.materialsCreated++;
-          b = { key, material, geos: [], vertexColors: !special }; batches.set(key, b);
+          material.name = special ? mat.name : key; pilotCounters.materialsCreated++;
+          if (special && mat.transparent && (look.tier === 'balanced' || look.tier === 'cinematic')) {
+            // G.3 glass: physical, reflecting the hall (environment) with a slight blue-green tint; still one draw call
+            const glass = new THREE.MeshPhysicalMaterial({ name: mat.name, color: '#d4e6ec', transparent: true, opacity: 0.2, roughness: 0.03, metalness: 0, ior: 1.5, specularIntensity: 1, side: THREE.DoubleSide, depthWrite: false });
+            material.dispose(); b = { key, material: glass, geos: [], vertexColors: false }; batches.set(key, b);
+          }
+          if (mat.name === 'M_floor_stone' && look.floorAo) { const f = b?.material ?? material; (f as THREE.MeshStandardMaterial).aoMap = look.floorAo; (f as THREE.MeshStandardMaterial).aoMapIntensity = 0.75; }
+          if (!batches.has(key)) { b = { key, material, geos: [], vertexColors: !special }; batches.set(key, b); }
         }
         for (const p of placements) {
           q.setFromAxisAngle(up, p.rotationY);
           m4.compose(new THREE.Vector3(...p.position), q, new THREE.Vector3(...p.scale)).multiply(mesh.matrixWorld);
           const col = special ? null : (tint && mat.name === 'M_tree_paint' ? tint(p) : mat.color);
-          b.geos.push(bakeGeometry(mesh.geometry, m4, special, col, special ? undefined : lutU(mat.roughness, mat.metalness)));
+          b!.geos.push(bakeGeometry(mesh.geometry, m4, special, col, special ? undefined : lutU(mat.roughness, mat.metalness), mat.name === 'M_floor_stone' && Boolean(look.floorAo)));
         }
       });
     }
@@ -136,9 +159,11 @@ function KitBatches({ parts, envMap }: { parts: Array<{ loaded: LoadedModule; pl
       if (!geo) throw new Error(`could not merge kit batch ${b.key}`);
       geo.computeBoundingSphere();
       const mesh = new THREE.Mesh(geo, b.material); mesh.name = b.key; group.add(mesh); meshes.push(mesh); pilotCounters.batchesCreated++;
+      // only the actors cast (Cinematic, §5.2): the kit receives their shadows, never casts (no long architectural shadows, §4.3)
+      if (look.shadows) mesh.receiveShadow = b.key === 'kit-opaque' || b.material.name === 'M_floor_stone';
     }
     return { group, meshes, lut };
-  }, [parts]);
+  }, [parts, look]);
   useEffect(() => {
     for (const m of built.meshes) { const s = m.material as THREE.MeshStandardMaterial; s.envMap = envMap; s.envMapIntensity = ENV_INTENSITY[s.name] ?? 0.75; s.needsUpdate = true; }
   }, [built, envMap]);
@@ -150,7 +175,7 @@ function KitBatches({ parts, envMap }: { parts: Array<{ loaded: LoadedModule; pl
 }
 
 /** Every kit module of the section at its plan placements (check-in furniture only with a check-in configuration). */
-export function PilotKit({ loaded, checkin, showRoof, envMap, scope = 'section' }: { loaded: Record<string, LoadedModule>; checkin?: ResolvedCheckin; showRoof: boolean; envMap: THREE.Texture | null; scope?: PilotScope }) {
+export function PilotKit({ loaded, checkin, showRoof, envMap, scope = 'section', look = G2_LOOK }: { loaded: Record<string, LoadedModule>; checkin?: ResolvedCheckin; showRoof: boolean; envMap: THREE.Texture | null; scope?: PilotScope; look?: KitLook }) {
   const tint = useMemo(() => (p: Placement) => COLUMN_FROM.clone().lerp(COLUMN_TO, p.position[0] / PLAN.width), []);
   const parts = useMemo(() => {
     const out: Array<{ loaded: LoadedModule; placements: Placement[]; tint?: (p: Placement) => THREE.Color }> = [];
@@ -162,8 +187,10 @@ export function PilotKit({ loaded, checkin, showRoof, envMap, scope = 'section' 
     }
     return out;
   }, [loaded, checkin, showRoof, tint, scope]);
-  return <group name="enhanced-section"><KitBatches parts={parts} envMap={envMap} /></group>;
+  return <group name="enhanced-section"><KitBatches parts={parts} envMap={envMap} look={look} /></group>;
 }
+
+const G2_LOOK: KitLook = { tier: 'g2', shadows: false, floorAo: null };
 
 function sectionPlacements(spec: PlacementSpec, checkin?: ResolvedCheckin): Placement[] {
   const all = placementsFor(PLAN, spec, { range: PILOT_SECTION.x, checkin });
@@ -246,7 +273,7 @@ export function LegacyRoofRemainder() {
  *  own environment. Geometry, dimensions and EVERY signal material (band, grip, screens, label, pennant, arc) are untouched.
  *  The robot is found by its v1.0 name; the v1.0 materials are restored on unmount. */
 export const ROBOT_FINISH_PARTS = ['body', 'plinth', 'bezel', 'pole'] as const;
-export function RobotFinish({ envMap }: { envMap: THREE.Texture | null }) {
+export function RobotFinish({ envMap, castShadow = false }: { envMap: THREE.Texture | null; castShadow?: boolean }) {
   const scene = useThree((s) => s.scene);
   useEffect(() => {
     let raf = 0, done: (() => void) | null = null, tries = 0;
@@ -266,11 +293,13 @@ export function RobotFinish({ envMap }: { envMap: THREE.Texture | null }) {
       };
       robot.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && (ROBOT_FINISH_PARTS as readonly string[]).includes(m.name)) { const next = make(m.name); swaps.push({ mesh: m, prev: m.material as THREE.Material, next }); m.material = next; } });
       robot.userData['enhancedFinish'] = 'K6 g2-pilot';
-      done = () => { for (const s of swaps) { s.mesh.material = s.prev; s.next.dispose(); } delete robot.userData['enhancedFinish']; };
+      // shadows: the robot casts (grounding) but never receives, so its signals keep the v1.0 lighting
+      const casters: THREE.Mesh[] = []; if (castShadow) robot.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.name !== 'arrivalArc' && m.name !== 'contact-shadow') { m.castShadow = true; casters.push(m); } });
+      done = () => { for (const s of swaps) { s.mesh.material = s.prev; s.next.dispose(); } for (const m of casters) m.castShadow = false; delete robot.userData['enhancedFinish']; };
     };
     apply();
     return () => { cancelAnimationFrame(raf); done?.(); };
-  }, [scene, envMap]);
+  }, [scene, envMap, castShadow]);
   return null;
 }
 
@@ -278,11 +307,17 @@ interface PilotState { active: true; scope: PilotScope; ready: boolean; readyAtM
 /** In-context pilot (passenger or researcher window): the v1.0 scene batched as in v1.0, minus the replaced objects, plus the
  *  kit and the K6 finish. Renders nothing until the kit is verified and loaded (the hall appears complete or not at all); if
  *  the kit cannot be loaded, falls back to the v1.0 scene and reports it (window.__hriEnhancedPilot, console). */
-export function PilotScene({ checkin, showRoof = true, scope = 'section' }: { checkin?: ResolvedCheckin; showRoof?: boolean; scope?: PilotScope }) {
+export function PilotScene({ checkin, showRoof = true, scope = 'section', tier = 'g2', lighting = null }: { checkin?: ResolvedCheckin; showRoof?: boolean; scope?: PilotScope; tier?: LightingTier; lighting?: { shadowMap: number; hallEnvironment: boolean } | null }) {
   const registry = useMemo(() => new AssetRegistry(), []);
   useEffect(() => () => registry.dispose(), [registry]);
   const { manifest, loaded, error } = usePilotKit(registry);
-  const env = useHallEnvironment();
+  const env = useHallEnvironment(Boolean(lighting?.hallEnvironment));
+  const g3 = tier !== 'g2';
+  const centre: [number, number, number] = scope === 'section' ? [47, 0, 30] : [72, 0, 30];
+  const shadows = g3 && showRoof && (lighting?.shadowMap ?? 0) > 0;
+  const floorAo = useMemo(() => (g3 ? floorOcclusionTexture(PLAN, checkin) : null), [g3, checkin]);
+  useEffect(() => () => floorAo?.dispose(), [floorAo]);
+  const look = useMemo<KitLook>(() => ({ tier, shadows, floorAo }), [tier, shadows, floorAo]);
   const ref = useRef<THREE.Group>(null);
   // scene ready (§8.2): time from navigation start to the first commit with the verified kit
   const readyAt = useRef<number | null>(null); if (loaded && readyAt.current === null) readyAt.current = Math.round(performance.now());
@@ -298,9 +333,12 @@ export function PilotScene({ checkin, showRoof = true, scope = 'section' }: { ch
         <group ref={ref} name="pilot-legacy"><Terminal plan={PLAN} checkin={checkin} showRoof={showRoof} /></group>
         <PilotOverrides root={ref} checkin={Boolean(checkin)} showRoof={showRoof} scope={scope} />
         {showRoof && scope === 'section' && <LegacyRoofRemainder />}
+        {g3 && <BlockSignFaces root={ref} />}
       </StaticBatch>
-      <PilotKit loaded={loaded} checkin={checkin} showRoof={showRoof} envMap={env} scope={scope} />
-      <RobotFinish envMap={env} />
+      <PilotKit loaded={loaded} checkin={checkin} showRoof={showRoof} envMap={env} scope={scope} look={look} />
+      <RobotFinish envMap={env} castShadow={shadows} />
+      {g3 && <ContactShadows />}
+      {shadows && <EnhancedShadows root={ref} mapSize={lighting!.shadowMap} centre={centre} half={scope === 'section' ? 48 : 85} />}
     </>
   );
 }

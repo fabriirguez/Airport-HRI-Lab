@@ -1,0 +1,102 @@
+{
+  "note": "G.3 short check (accelerated strategy): 10 s of the check-in escort, both windows, 1920 × 1080 CSS viewport (the profile DPR caps apply on a DPR 1 context), complete-frame probe; NOT the §8.3 protocol (single run; machine on battery, load recorded per row).",
+  "date": "2026-12-17T22:47:46.754Z",
+  "rows": [
+    {
+      "mode": "legacy",
+      "load": "4.0",
+      "passenger": {
+        "calls": 44,
+        "tris": 39820,
+        "programs": 11,
+        "gpuP95": 8.337,
+        "cpuP95": 1.3,
+        "presentP95": 17.6,
+        "texMB": 82.6,
+        "dpr": 1
+      },
+      "researcher": {
+        "calls": 49,
+        "tris": 16742,
+        "programs": 10,
+        "gpuP95": 8.687,
+        "cpuP95": 5.4,
+        "presentP95": 17.6,
+        "texMB": 81.2,
+        "dpr": 1
+      }
+    },
+    {
+      "mode": "performance",
+      "load": "3.7",
+      "passenger": {
+        "calls": 53,
+        "tris": 72046,
+        "programs": 26,
+        "gpuP95": 11.246,
+        "cpuP95": 1.5,
+        "presentP95": 17.6,
+        "texMB": 126.3,
+        "dpr": 1
+      },
+      "researcher": {
+        "calls": 55,
+        "tris": 24876,
+        "programs": 22,
+        "gpuP95": 10.628,
+        "cpuP95": 5.8,
+        "presentP95": 17.6,
+        "texMB": 113.7,
+        "dpr": 1
+      }
+    },
+    {
+      "mode": "balanced",
+      "load": "4.3",
+      "passenger": {
+        "calls": 53,
+        "tris": 72046,
+        "programs": 26,
+        "gpuP95": 12.248,
+        "cpuP95": 1.3,
+        "presentP95": 17.6,
+        "texMB": 126.3,
+        "dpr": 1
+      },
+      "researcher": {
+        "calls": 55,
+        "tris": 24876,
+        "programs": 22,
+        "gpuP95": 10.521,
+        "cpuP95": 5.6,
+        "presentP95": 17.6,
+        "texMB": 113.7,
+        "dpr": 1
+      }
+    },
+    {
+      "mode": "cinematic",
+      "load": "3.8",
+      "passenger": {
+        "calls": 64,
+        "tris": 76562,
+        "programs": 33,
+        "gpuP95": 7.672,
+        "cpuP95": 1.4,
+        "presentP95": 17.7,
+        "texMB": 126.3,
+        "dpr": 1
+      },
+      "researcher": {
+        "calls": 55,
+        "tris": 24876,
+        "programs": 22,
+        "gpuP95": 5.801,
+        "cpuP95": 5.1,
+        "presentP95": 17.7,
+        "texMB": 113.7,
+        "dpr": 1
+      }
+    }
+  ]
+}

@@ -9,7 +9,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 
 const BASE = process.argv[2] ?? 'http://127.0.0.1:4174';
 const STATIONS = (process.argv[3] ?? 'CS-1,CS-2,CS-3,CS-4,CS-5,CS-6,G-1,G-2').split(',');
-const OUT = 'docs/enhanced/g2';
+const TIER = process.argv[4] ?? 'g2';
+const OUT = process.argv[5] ?? 'docs/enhanced/g2';
 const W = 1600, H = 1000;
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-position=0,0', `--window-size=${W},${H}`] });
@@ -23,9 +24,9 @@ const waitReady = () => page.waitForFunction(() => (window as unknown as { __hri
 
 const captures: unknown[] = [];
 for (const station of STATIONS) for (const variant of ['legacy', 'enhanced']) {
-  await page.goto(`${BASE}/?view=enhanced-pilot&variant=${variant}&station=${station}&ui=0`);
+  await page.goto(`${BASE}/?view=enhanced-pilot&variant=${variant}&station=${station}&tier=${TIER}&ui=0`);
   await waitReady(); await page.waitForTimeout(2500);
-  const file = `${OUT}/pilot-${station}-${variant}.jpg`;
+  const file = `${OUT}/pilot-${station}-${variant === 'enhanced' && TIER !== 'g2' ? TIER : variant}.jpg`;
   await page.screenshot({ path: file, type: 'jpeg', quality: 90 });
   captures.push({ station, variant, file, state: await state() });
   console.log(station, variant, JSON.stringify((await state()).info));
