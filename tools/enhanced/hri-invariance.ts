@@ -66,7 +66,7 @@ await browser.close();
 
 // ---- analysis
 // intended differences of the Enhanced profiles, each with its perceptual-change entry (P-8): reported, not failures
-const INTENDED: Record<string, string> = TIER === 'g2' ? {} : { blockSign: 'PC-G3-1 (T4-OBS-3, H-8): the block sign faces are visible' };
+const INTENDED: Record<string, string> = TIER === 'g2' ? {} : { blockSign: 'PC-G3-1 (T4-OBS-3, H-8): the block sign faces are visible', shellRear: 'PC-G5-2 (H-6): rear grille of the industrial finish', arrivalArc: 'PC-G5-1 (OBS-2, H-7): the arc is in front of the robot; same material (unit test), measured at another point and over another floor' };
 const intended: Array<Record<string, unknown>> = [];
 const SIGNALS: Record<string, { tolDE: number; lum: boolean }> = { band: { tolDE: 3, lum: true }, helpGrip: { tolDE: 3, lum: true }, helpLabel: { tolDE: 2, lum: true }, frontScreen: { tolDE: 2, lum: true }, rearDisplay: { tolDE: 2, lum: true }, flagBack: { tolDE: 3, lum: true }, arrivalArc: { tolDE: 3, lum: true }, board: { tolDE: 2, lum: true }, blockSign: { tolDE: 2, lum: true }, numberStrip: { tolDE: 2, lum: true } };
 const mean = (xs: RGB[]): RGB => [0, 1, 2].map((i) => xs.reduce((s, x) => s + x[i]!, 0) / xs.length) as RGB;

@@ -13,6 +13,7 @@ import type { ResolvedCheckin } from '../../sim/world/checkin.ts';
 import { Terminal, ROOF_BASE, ROOF_AMPLITUDE } from '../Terminal.tsx';
 import { StaticBatch } from '../StaticBatch.tsx';
 import { B_PALETTE } from '../robot/concepts/conceptB.ts';
+import { applyCompanionDetail } from './companion.ts';
 import { AssetRegistry, loadAssetManifest, type LoadedManifest, type LoadedModule } from './assets.ts';
 import { placementsFor, type Placement, type PlacementSpec } from './placement.ts';
 import { PILOT_SECTION, PILOT_MODULES, CHECKIN_MODULES, ROOF_MODULES, SECTOR, TERMINAL, modulesFor, replacedFor, roofRemainder, type PilotScope } from './pilotSection.ts';
@@ -284,7 +285,7 @@ export function LegacyRoofRemainder() {
  *  own environment. Geometry, dimensions and EVERY signal material (band, grip, screens, label, pennant, arc) are untouched.
  *  The robot is found by its v1.0 name; the v1.0 materials are restored on unmount. */
 export const ROBOT_FINISH_PARTS = ['body', 'plinth', 'bezel', 'pole'] as const;
-export function RobotFinish({ envMap, castShadow = false }: { envMap: THREE.Texture | null; castShadow?: boolean }) {
+export function RobotFinish({ envMap, castShadow = false, detail = false }: { envMap: THREE.Texture | null; castShadow?: boolean; detail?: boolean }) {
   const scene = useThree((s) => s.scene);
   useEffect(() => {
     let raf = 0, done: (() => void) | null = null, tries = 0;
@@ -303,14 +304,18 @@ export function RobotFinish({ envMap, castShadow = false }: { envMap: THREE.Text
         return new THREE.MeshStandardMaterial({ color: B_PALETTE.base, roughness: 0.5, metalness: 0.25 });
       };
       robot.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && (ROBOT_FINISH_PARTS as readonly string[]).includes(m.name)) { const next = make(m.name); swaps.push({ mesh: m, prev: m.material as THREE.Material, next }); m.material = next; } });
-      robot.userData['enhancedFinish'] = 'K6 g2-pilot';
+      robot.userData['enhancedFinish'] = detail ? 'G.5 industrial finish' : 'K6 g2-pilot';
+      // G.5: panel seams, mast collar (OBS-1), plinth bumper, rear grille in one dark satin mesh; arrival arc to the front (OBS-2)
+      const detailMat = detail ? new THREE.MeshStandardMaterial({ color: '#2b2f35', roughness: 0.55, metalness: 0.2 }) : null;
+      const det = detailMat ? applyCompanionDetail(robot, detailMat) : null;
+      if (det && castShadow) det.mesh.castShadow = true;
       // shadows: the robot casts (grounding) but never receives, so its signals keep the v1.0 lighting
       const casters: THREE.Mesh[] = []; if (castShadow) robot.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.name !== 'arrivalArc' && m.name !== 'contact-shadow') { m.castShadow = true; casters.push(m); } });
-      done = () => { for (const s of swaps) { s.mesh.material = s.prev; s.next.dispose(); } for (const m of casters) m.castShadow = false; delete robot.userData['enhancedFinish']; };
+      done = () => { for (const s of swaps) { s.mesh.material = s.prev; s.next.dispose(); } for (const m of casters) m.castShadow = false; det?.restore(); detailMat?.dispose(); delete robot.userData['enhancedFinish']; };
     };
     apply();
     return () => { cancelAnimationFrame(raf); done?.(); };
-  }, [scene, envMap, castShadow]);
+  }, [scene, envMap, castShadow, detail]);
   return null;
 }
 
@@ -349,7 +354,7 @@ export function PilotScene({ checkin, showRoof = true, scope = 'section', tier =
         {g3 && <BlockSignFaces root={ref} />}
       </StaticBatch>
       <PilotKit loaded={loaded} checkin={checkin} showRoof={showRoof} envMap={env} scope={scope} look={look} />
-      <RobotFinish envMap={env} castShadow={shadows} />
+      <RobotFinish envMap={env} castShadow={shadows} detail={g3} />
       {g3 && <ContactShadows />}
       {g3 && <AvatarOnFloor />}
       {g3 && showRoof && <Exterior />}
