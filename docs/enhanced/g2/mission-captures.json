@@ -1,7 +1,7 @@
 {
   "note": "Captured by tools/enhanced/capture-mission.ts on a served production build, headed Chrome with the real GPU, 1600 × 1000 @ DPR 1, every external request blocked; check-in scenario, ZM 2041, the passenger stays at START-1 while the robot guides.",
-  "date": "2026-12-16T22:36:36.585Z",
-  "chrome": "159.0.8154.59",
+  "date": "2026-12-17T09:37:42.218Z",
+  "chrome": "159.0.8154.60",
   "runs": [
     {
       "variant": "legacy",
@@ -9,7 +9,7 @@
       "shots": [
         {
           "file": "docs/enhanced/g2/mission-1-start-legacy.jpg",
-          "t": 2000,
+          "t": 1900,
           "robot": {
             "position": {
               "x": 44,
@@ -24,16 +24,16 @@
         },
         {
           "file": "docs/enhanced/g2/mission-2-guiding-legacy.jpg",
-          "t": 5750,
+          "t": 5550,
           "robot": {
             "position": {
-              "x": 44.079959929774965,
-              "y": 50.026077507010214
+              "x": 44.081367822013384,
+              "y": 50.07605768147415
             },
-            "heading": -1.59895789378279,
+            "heading": -1.5989578937827897,
             "speed": 1,
             "state": "guide",
-            "remaining": 34.09130167507175,
+            "remaining": 34.14130167507175,
             "path": [
               {
                 "x": 44,
@@ -56,7 +56,7 @@
         },
         {
           "file": "docs/enhanced/g2/mission-3-escort-chase-legacy.jpg",
-          "t": 10850,
+          "t": 10700,
           "robot": {
             "position": {
               "x": 43.936354921456264,
@@ -93,7 +93,7 @@
         },
         {
           "file": "docs/enhanced/g2/mission-4-at-block-chase-legacy.jpg",
-          "t": 43250,
+          "t": 43150,
           "robot": {
             "position": {
               "x": 43.07028079312249,
@@ -132,7 +132,7 @@
       "shots": [
         {
           "file": "docs/enhanced/g2/mission-1-start-pilot.jpg",
-          "t": 2450,
+          "t": 2250,
           "robot": {
             "position": {
               "x": 44,
@@ -147,7 +147,7 @@
         },
         {
           "file": "docs/enhanced/g2/mission-2-guiding-pilot.jpg",
-          "t": 6150,
+          "t": 5900,
           "robot": {
             "position": {
               "x": 44.081367822013384,
@@ -179,16 +179,16 @@
         },
         {
           "file": "docs/enhanced/g2/mission-3-escort-chase-pilot.jpg",
-          "t": 11300,
+          "t": 11000,
           "robot": {
             "position": {
-              "x": 43.936354921456264,
-              "y": 44.92809971168907
+              "x": 43.93776281369468,
+              "y": 44.978079886153004
             },
             "heading": -1.598957893782797,
             "speed": 1,
             "state": "guide",
-            "remaining": 28.991301675071583,
+            "remaining": 29.041301675071583,
             "path": [
               {
                 "x": 44,
@@ -216,7 +216,7 @@
         },
         {
           "file": "docs/enhanced/g2/mission-4-at-block-chase-pilot.jpg",
-          "t": 43700,
+          "t": 43450,
           "robot": {
             "position": {
               "x": 43.07028079312249,
@@ -249,10 +249,12 @@
       ],
       "pilot": {
         "active": true,
+        "scope": "section",
         "ready": true,
+        "readyAtMs": 614,
         "error": null,
         "kitVersion": "g2-pilot.2",
-        "manifestSha256": "fc4b24a3dde51329a5a5a6779dd9c310cccbbdd2b8e4e822890c2ef51f347887",
+        "manifestSha256": "29d9a784d565e154c0c6e3ce982fa65cd10a9d5eb695586c4d3a1a526e260315",
         "modules": [
           {
             "id": "roof_bay",
@@ -296,7 +298,7 @@
           },
           {
             "id": "floor_section",
-            "sha256": "f90a9901fa78c23d091af76b1f90bcb55fcd28dc34621cf0bc9ae2331322e29c",
+            "sha256": "0097ecd72271536156e413d86ad856720af0014411cbe16966f4f0263e5ff9cc",
             "verified": true
           }
         ],

@@ -440,6 +440,8 @@ def stone_images(tex):
             img.pack(); rel = f"//{tex['name']}_{key}.jpg"; img.filepath_raw = '/' * 1000; img.filepath_raw = rel
             for pf in img.packed_files: pf.filepath = '/' * 1000; pf.filepath = rel  # fixed buffer: overwrite in full
         else:
+            size = tex.get(key + 'Size', n)  # secondary maps may be smaller (GN-1 texture memory); resampled by Blender
+            if size != n: img.scale(size, size)
             img.file_format = fmt; img.update(); img.pack()
         imgs[key] = img
     return imgs

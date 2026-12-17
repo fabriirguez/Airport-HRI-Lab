@@ -923,7 +923,9 @@
             0.42,
             0.55
           ],
-          "seed": 4
+          "seed": 4,
+          "ormSize": 512,
+          "normalSize": 1024
         }
       },
       "materials": [

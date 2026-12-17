@@ -37,3 +37,23 @@ export function roofRemainder(plan: FloorPlan, section: [number, number] = PILOT
   const spans: Array<[number, number]> = [[0, section[0]], [section[1], plan.width]];
   return { skylights, ribZ, spans: spans.filter(([a, b]) => b > a), stripZ };
 }
+
+/** Scope of the Enhanced scene. 'section': the pilot (x 29–65). 'sector': a COST PROXY of the whole sector for the GN-1
+ *  extrapolation (Master Plan §13.6) — the same modules placed on every element of their type: all roof bays, the five trees,
+ *  the four islands with their 160 desks and 8 gantries, the five facades and the whole floor. Proxies, not designs: PY-1 and
+ *  PY-5 use the PY-2 tree (another phase of the wave), S-1, S-4 and S-5 use a facade module stretched to their length (same
+ *  triangles), the floor is four 36 m tiles. Development only; never offered to participants. */
+export type PilotScope = 'section' | 'sector';
+export const SECTOR = {
+  columns: ['PY-1', 'PY-2', 'PY-3', 'PY-4', 'PY-5'],
+  islands: ['I1', 'I2', 'I3', 'I4'],
+  /** facade element → module used for it (the stretch makes its length match) */
+  facades: { 'S-1': 'facade_s3', 'S-2': 'facade_s2', 'S-3': 'facade_s3', 'S-4': 'facade_s3', 'S-5': 'facade_s2' } as Record<string, string>,
+  floorTiles: [0, 36, 72, 108],
+};
+/** v1.0 objects replaced, per scope (names as <Terminal> and <CheckinFurniture> give them). In 'sector' the whole v1.0 roof is
+ *  replaced (no remainder) and the v1.0 floor is kept only beyond the facade line. */
+export function replacedFor(scope: PilotScope): { groups: string[]; islands: string[]; deskFaces: string[] } {
+  if (scope === 'section') return { groups: [...REPLACED.groups], islands: [REPLACED.island], deskFaces: [...REPLACED.deskFaces] };
+  return { groups: [...SECTOR.columns, ...Object.keys(SECTOR.facades)], islands: [...SECTOR.islands], deskFaces: SECTOR.islands.flatMap((i) => [`desks-${i}-west`, `desks-${i}-east`]) };
+}

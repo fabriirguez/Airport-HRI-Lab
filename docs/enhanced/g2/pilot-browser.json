@@ -1,7 +1,7 @@
 {
   "note": "Captured by tools/enhanced/capture-pilot.ts on a served production build, headed Chrome with the real GPU, 1600 × 1000 @ DPR 1, every external request blocked; each capture on a fresh page load.",
-  "date": "2026-12-16T22:37:52.381Z",
-  "chrome": "159.0.8154.59",
+  "date": "2026-12-17T09:36:11.532Z",
+  "chrome": "159.0.8154.60",
   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
   "externalRequests": [],
   "captures": [
@@ -17,9 +17,9 @@
         "info": {
           "calls": 91,
           "triangles": 34282,
-          "geometries": 110,
-          "textures": 22,
-          "programs": 14
+          "geometries": 91,
+          "textures": 21,
+          "programs": 10
         },
         "held": {},
         "kit": {
@@ -40,11 +40,11 @@
         "look": "guiding",
         "ready": true,
         "info": {
-          "calls": 83,
+          "calls": 77,
           "triangles": 66656,
-          "geometries": 101,
+          "geometries": 76,
           "textures": 27,
-          "programs": 30
+          "programs": 21
         },
         "held": {
           "roof_bay": 1,
@@ -58,9 +58,9 @@
           "floor_section": 1
         },
         "kit": {
-          "batchesCreated": 12,
+          "batchesCreated": 6,
           "batchesDisposed": 0,
-          "materialsCreated": 12,
+          "materialsCreated": 6,
           "materialsDisposed": 0
         }
       }
@@ -77,9 +77,9 @@
         "info": {
           "calls": 40,
           "triangles": 27224,
-          "geometries": 59,
-          "textures": 13,
-          "programs": 13
+          "geometries": 40,
+          "textures": 12,
+          "programs": 9
         },
         "held": {},
         "kit": {
@@ -100,11 +100,11 @@
         "look": "guiding",
         "ready": true,
         "info": {
-          "calls": 39,
-          "triangles": 58434,
-          "geometries": 58,
+          "calls": 35,
+          "triangles": 59966,
+          "geometries": 35,
           "textures": 18,
-          "programs": 23
+          "programs": 16
         },
         "held": {
           "roof_bay": 1,
@@ -118,9 +118,9 @@
           "floor_section": 1
         },
         "kit": {
-          "batchesCreated": 12,
+          "batchesCreated": 6,
           "batchesDisposed": 0,
-          "materialsCreated": 12,
+          "materialsCreated": 6,
           "materialsDisposed": 0
         }
       }
@@ -137,9 +137,9 @@
         "info": {
           "calls": 85,
           "triangles": 29956,
-          "geometries": 104,
-          "textures": 13,
-          "programs": 11
+          "geometries": 85,
+          "textures": 12,
+          "programs": 7
         },
         "held": {},
         "kit": {
@@ -160,11 +160,11 @@
         "look": "guiding",
         "ready": true,
         "info": {
-          "calls": 68,
-          "triangles": 62586,
-          "geometries": 86,
+          "calls": 63,
+          "triangles": 62838,
+          "geometries": 62,
           "textures": 18,
-          "programs": 27
+          "programs": 18
         },
         "held": {
           "roof_bay": 1,
@@ -178,9 +178,9 @@
           "floor_section": 1
         },
         "kit": {
-          "batchesCreated": 12,
+          "batchesCreated": 6,
           "batchesDisposed": 0,
-          "materialsCreated": 12,
+          "materialsCreated": 6,
           "materialsDisposed": 0
         }
       }
@@ -197,9 +197,9 @@
         "info": {
           "calls": 54,
           "triangles": 31906,
-          "geometries": 73,
-          "textures": 16,
-          "programs": 14
+          "geometries": 54,
+          "textures": 15,
+          "programs": 10
         },
         "held": {},
         "kit": {
@@ -220,11 +220,11 @@
         "look": "guiding",
         "ready": true,
         "info": {
-          "calls": 54,
-          "triangles": 64620,
-          "geometries": 72,
+          "calls": 49,
+          "triangles": 64872,
+          "geometries": 48,
           "textures": 21,
-          "programs": 30
+          "programs": 21
         },
         "held": {
           "roof_bay": 1,
@@ -238,9 +238,9 @@
           "floor_section": 1
         },
         "kit": {
-          "batchesCreated": 12,
+          "batchesCreated": 6,
           "batchesDisposed": 0,
-          "materialsCreated": 12,
+          "materialsCreated": 6,
           "materialsDisposed": 0
         }
       }
@@ -257,9 +257,9 @@
         "info": {
           "calls": 41,
           "triangles": 27038,
-          "geometries": 60,
-          "textures": 9,
-          "programs": 11
+          "geometries": 41,
+          "textures": 8,
+          "programs": 7
         },
         "held": {},
         "kit": {
@@ -280,11 +280,11 @@
         "look": "guiding",
         "ready": true,
         "info": {
-          "calls": 36,
-          "triangles": 59160,
-          "geometries": 55,
+          "calls": 31,
+          "triangles": 59412,
+          "geometries": 31,
           "textures": 14,
-          "programs": 21
+          "programs": 14
         },
         "held": {
           "roof_bay": 1,
@@ -298,9 +298,9 @@
           "floor_section": 1
         },
         "kit": {
-          "batchesCreated": 12,
+          "batchesCreated": 6,
           "batchesDisposed": 0,
-          "materialsCreated": 12,
+          "materialsCreated": 6,
           "materialsDisposed": 0
         }
       }
@@ -317,9 +317,9 @@
         "info": {
           "calls": 40,
           "triangles": 24172,
-          "geometries": 59,
-          "textures": 6,
-          "programs": 11
+          "geometries": 40,
+          "textures": 5,
+          "programs": 7
         },
         "held": {},
         "kit": {
@@ -340,11 +340,11 @@
         "look": "guiding",
         "ready": true,
         "info": {
-          "calls": 32,
-          "triangles": 53890,
-          "geometries": 50,
+          "calls": 30,
+          "triangles": 58374,
+          "geometries": 29,
           "textures": 11,
-          "programs": 24
+          "programs": 17
         },
         "held": {
           "roof_bay": 1,
@@ -358,9 +358,9 @@
           "floor_section": 1
         },
         "kit": {
-          "batchesCreated": 12,
+          "batchesCreated": 6,
           "batchesDisposed": 0,
-          "materialsCreated": 12,
+          "materialsCreated": 6,
           "materialsDisposed": 0
         }
       }
@@ -377,9 +377,9 @@
         "info": {
           "calls": 93,
           "triangles": 33470,
-          "geometries": 112,
-          "textures": 21,
-          "programs": 14
+          "geometries": 93,
+          "textures": 20,
+          "programs": 10
         },
         "held": {},
         "kit": {
@@ -400,11 +400,11 @@
         "look": "guiding",
         "ready": true,
         "info": {
-          "calls": 76,
+          "calls": 70,
           "triangles": 65736,
-          "geometries": 94,
+          "geometries": 69,
           "textures": 26,
-          "programs": 30
+          "programs": 17
         },
         "held": {
           "roof_bay": 1,
@@ -418,9 +418,9 @@
           "floor_section": 1
         },
         "kit": {
-          "batchesCreated": 12,
+          "batchesCreated": 6,
           "batchesDisposed": 0,
-          "materialsCreated": 12,
+          "materialsCreated": 6,
           "materialsDisposed": 0
         }
       }
@@ -437,9 +437,9 @@
         "info": {
           "calls": 139,
           "triangles": 38370,
-          "geometries": 158,
-          "textures": 31,
-          "programs": 14
+          "geometries": 139,
+          "textures": 30,
+          "programs": 10
         },
         "held": {},
         "kit": {
@@ -460,11 +460,11 @@
         "look": "guiding",
         "ready": true,
         "info": {
-          "calls": 133,
+          "calls": 127,
           "triangles": 70768,
-          "geometries": 151,
+          "geometries": 126,
           "textures": 36,
-          "programs": 30
+          "programs": 21
         },
         "held": {
           "roof_bay": 1,
@@ -478,9 +478,9 @@
           "floor_section": 1
         },
         "kit": {
-          "batchesCreated": 12,
+          "batchesCreated": 6,
           "batchesDisposed": 0,
-          "materialsCreated": 12,
+          "materialsCreated": 6,
           "materialsDisposed": 0
         }
       }
@@ -496,9 +496,9 @@
       "info": {
         "calls": 91,
         "triangles": 34282,
-        "geometries": 110,
-        "textures": 22,
-        "programs": 14
+        "geometries": 91,
+        "textures": 21,
+        "programs": 10
       },
       "held": {},
       "kit": {
@@ -515,11 +515,11 @@
       "look": "guiding",
       "ready": true,
       "info": {
-        "calls": 83,
+        "calls": 77,
         "triangles": 66656,
-        "geometries": 125,
+        "geometries": 100,
         "textures": 27,
-        "programs": 32
+        "programs": 22
       },
       "held": {
         "roof_bay": 1,
@@ -533,9 +533,9 @@
         "floor_section": 1
       },
       "kit": {
-        "batchesCreated": 12,
+        "batchesCreated": 6,
         "batchesDisposed": 0,
-        "materialsCreated": 12,
+        "materialsCreated": 6,
         "materialsDisposed": 0
       }
     },
@@ -548,16 +548,16 @@
       "info": {
         "calls": 91,
         "triangles": 34282,
-        "geometries": 110,
-        "textures": 22,
-        "programs": 16
+        "geometries": 91,
+        "textures": 21,
+        "programs": 11
       },
       "held": {},
       "kit": {
-        "batchesCreated": 12,
-        "batchesDisposed": 12,
-        "materialsCreated": 12,
-        "materialsDisposed": 12
+        "batchesCreated": 6,
+        "batchesDisposed": 6,
+        "materialsCreated": 6,
+        "materialsDisposed": 6
       }
     },
     {
@@ -567,11 +567,11 @@
       "look": "guiding",
       "ready": true,
       "info": {
-        "calls": 83,
+        "calls": 77,
         "triangles": 66656,
-        "geometries": 125,
+        "geometries": 100,
         "textures": 27,
-        "programs": 32
+        "programs": 22
       },
       "held": {
         "roof_bay": 1,
@@ -585,10 +585,10 @@
         "floor_section": 1
       },
       "kit": {
-        "batchesCreated": 24,
-        "batchesDisposed": 12,
-        "materialsCreated": 24,
-        "materialsDisposed": 12
+        "batchesCreated": 12,
+        "batchesDisposed": 6,
+        "materialsCreated": 12,
+        "materialsDisposed": 6
       }
     },
     {
@@ -600,16 +600,16 @@
       "info": {
         "calls": 91,
         "triangles": 34282,
-        "geometries": 110,
-        "textures": 22,
-        "programs": 16
+        "geometries": 91,
+        "textures": 21,
+        "programs": 11
       },
       "held": {},
       "kit": {
-        "batchesCreated": 24,
-        "batchesDisposed": 24,
-        "materialsCreated": 24,
-        "materialsDisposed": 24
+        "batchesCreated": 12,
+        "batchesDisposed": 12,
+        "materialsCreated": 12,
+        "materialsDisposed": 12
       }
     }
   ]

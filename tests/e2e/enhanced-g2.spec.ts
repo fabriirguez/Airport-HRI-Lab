@@ -85,3 +85,18 @@ test('G.2 in context, check-in: passenger and researcher draw the pilot; the res
   expect(r!.calls).toBeLessThanOrEqual(60);
   expect(attempted).toEqual([]);
 });
+
+test('G.2 sector cost proxy in context (development): the nine modules over the whole sector, researcher within M-7', async ({ context }) => {
+  test.setTimeout(120_000);
+  const attempted = await blockExternal(context);
+  const researcher = await context.newPage(); await researcher.goto('/?view=researcher&enhanced=sector');
+  const page = await context.newPage(); await page.goto('/?scenario=facturacion&enhanced=sector'); await page.bringToFront();
+  await expect.poll(async () => (await inContext(page))?.ready, { timeout: 30_000 }).toBe(true);
+  await expect.poll(async () => (await inContext(researcher))?.ready, { timeout: 30_000 }).toBe(true);
+  expect(await page.evaluate(() => (window as unknown as { __hriEnhancedPilot: { state(): { scope: string } } }).__hriEnhancedPilot.state().scope)).toBe('sector');
+  await researcher.waitForTimeout(1500);
+  const r = await researcher.evaluate(() => (window as unknown as { __hriRenderInfo?: Record<string, () => { calls: number }> }).__hriRenderInfo?.researcher?.() ?? null);
+  console.log('researcher, sector proxy ·', JSON.stringify(r));
+  expect(r!.calls).toBeLessThanOrEqual(60);
+  expect(attempted).toEqual([]);
+});

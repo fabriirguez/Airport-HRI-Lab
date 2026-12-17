@@ -10,7 +10,7 @@
   "modules": [
     {
       "id": "ytree_base",
-      "blenderSeconds": 15.199,
+      "blenderSeconds": 15.574,
       "raw": {
         "bytes": 22828,
         "sha256": "cc8e3a48048f04b47ec2047d875b61e9e3d13f90e702b30744be474f178dc3b2"
@@ -102,7 +102,7 @@
     },
     {
       "id": "roof_bay",
-      "blenderSeconds": 23.749,
+      "blenderSeconds": 27.363,
       "raw": {
         "bytes": 796112,
         "sha256": "f29b694d92dcc0336a6402964ce687bbcd60ec227d58efa83b6201241acb75f0"
@@ -219,7 +219,7 @@
     },
     {
       "id": "ytree_upper",
-      "blenderSeconds": 7.574,
+      "blenderSeconds": 14,
       "raw": {
         "bytes": 44308,
         "sha256": "f49497725312eea7425fb1ee18cca3673de01381d5ea6e15958ed80044d14e11"
@@ -311,7 +311,7 @@
     },
     {
       "id": "facade_s2",
-      "blenderSeconds": 11.126,
+      "blenderSeconds": 10.748,
       "raw": {
         "bytes": 16584,
         "sha256": "0fb020e3cc0f5115beb248d08406e9fbb82479ca06f6845869ccf3b81e9894df"
@@ -406,7 +406,7 @@
     },
     {
       "id": "facade_s3",
-      "blenderSeconds": 14.857,
+      "blenderSeconds": 13.535,
       "raw": {
         "bytes": 31884,
         "sha256": "5fc7d1ecf30a56f45157a9f4af04b18b56f5d949381742b74cc5840479b31ff3"
@@ -501,7 +501,7 @@
     },
     {
       "id": "checkin_island",
-      "blenderSeconds": 12.984,
+      "blenderSeconds": 11.886,
       "raw": {
         "bytes": 11020,
         "sha256": "b0f00a41fb2824c2743b60e7cc56b507fae2e9cf1112dad97d13d6f40c89e8c5"
@@ -600,7 +600,7 @@
     },
     {
       "id": "checkin_desk",
-      "blenderSeconds": 12.492,
+      "blenderSeconds": 12.333,
       "raw": {
         "bytes": 12172,
         "sha256": "92adeac6c5a85e0edde74fe132a86a83c1f22789011829ca8d8ffa66fa959e66"
@@ -699,7 +699,7 @@
     },
     {
       "id": "checkin_gantry",
-      "blenderSeconds": 12.325,
+      "blenderSeconds": 12.497,
       "raw": {
         "bytes": 10280,
         "sha256": "5def4f11e34ad3a452686d5e2fe342dda53b4f6c8e40922a6f5cd872338ce731"
@@ -790,19 +790,19 @@
     },
     {
       "id": "floor_section",
-      "blenderSeconds": 13.399,
+      "blenderSeconds": 12.556,
       "raw": {
-        "bytes": 278660,
-        "sha256": "edac9ba47a20535a87768a5c205108d1e4f3b6448efd84b0346a3fbaafa53146"
+        "bytes": 179296,
+        "sha256": "b2ebc6d9a223e26498c7072d148e0c8b1669ba183770eb943a3435089b8da977"
       },
       "uncompressed": {
-        "bytes": 278600,
-        "sha256": "004b008a0074ed269c4a0ef11eb03f526aa43fbde767b8a8715be71520dde64d"
+        "bytes": 179236,
+        "sha256": "bcd8fcefdd7c650aa96c6ea30bc5245a7108266cfe2a585828bb44f4987f9b08"
       },
       "final": {
         "path": "models/floor_section.glb",
-        "bytes": 279968,
-        "sha256": "f90a9901fa78c23d091af76b1f90bcb55fcd28dc34621cf0bc9ae2331322e29c"
+        "bytes": 180608,
+        "sha256": "0097ecd72271536156e413d86ad856720af0014411cbe16966f4f0263e5ff9cc"
       },
       "validator": {
         "raw": {
@@ -867,10 +867,10 @@
             "name": "T_stone_normal",
             "mimeType": "image/png",
             "size": [
-              2048,
-              2048
+              1024,
+              1024
             ],
-            "bytes": 60284
+            "bytes": 16762
           },
           {
             "name": "T_stone_baseColor",
@@ -885,13 +885,13 @@
             "name": "T_stone_orm",
             "mimeType": "image/png",
             "size": [
-              2048,
-              2048
+              512,
+              512
             ],
-            "bytes": 61141
+            "bytes": 5297
           }
         ],
-        "textureBytes": 276559,
+        "textureBytes": 177193,
         "nodes": [
           "floor_section__stone",
           "floor_section"
@@ -902,7 +902,7 @@
     }
   ],
   "manifest": {
-    "sha256": "fc4b24a3dde51329a5a5a6779dd9c310cccbbdd2b8e4e822890c2ef51f347887",
+    "sha256": "29d9a784d565e154c0c6e3ce982fa65cd10a9d5eb695586c4d3a1a526e260315",
     "bytes": 12927
   }
 }

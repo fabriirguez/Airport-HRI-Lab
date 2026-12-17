@@ -68,8 +68,8 @@
     },
     {
       "path": "models/floor_section.glb",
-      "sha256": "f90a9901fa78c23d091af76b1f90bcb55fcd28dc34621cf0bc9ae2331322e29c",
-      "bytes": 279968,
+      "sha256": "0097ecd72271536156e413d86ad856720af0014411cbe16966f4f0263e5ff9cc",
+      "bytes": 180608,
       "kind": "glb",
       "storage": "git"
     }

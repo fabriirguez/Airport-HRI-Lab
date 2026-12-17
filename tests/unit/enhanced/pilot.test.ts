@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import * as THREE from 'three';
 import { PLAN, CHECKIN } from '../../../src/data/mission.ts';
-import { PILOT_SECTION, PILOT_MODULES, REPLACED, roofRemainder } from '../../../src/scene/enhanced/pilotSection.ts';
+import { PILOT_SECTION, PILOT_MODULES, REPLACED, SECTOR, replacedFor, roofRemainder } from '../../../src/scene/enhanced/pilotSection.ts';
 import { ROOF_BASE, ROOF_AMPLITUDE } from '../../../src/scene/Terminal.tsx';
 import { placementsFor, roofY, type PlacementSpec } from '../../../src/scene/enhanced/placement.ts';
 
@@ -153,6 +153,26 @@ describe('G.2 pilot · geometric validation of the section (§5.11, GN-3)', () =
     for (const [el, id] of Object.entries(covered)) expect(PLAN.elements.some((e) => e.id === el), el).toBe(true), expect(MANIFEST.modules.some((m: { id: string }) => m.id === id), id).toBe(true);
     const catA = MANIFEST.modules.filter((m: { id: string; category: string }) => m.category === 'A' && (PILOT_MODULES as readonly string[]).includes(m.id)).map((m: { id: string }) => m.id);
     expect(catA.sort()).toEqual(['checkin_desk', 'checkin_gantry', 'checkin_island', 'facade_s2', 'facade_s3', 'ytree_base', 'ytree_upper']);
+  });
+});
+
+describe('G.2 sector cost proxy (GN-1 extrapolation, development only)', () => {
+  it('replaces every element of the kit types in the sector: five trees, five facades, four islands and their desk faces', () => {
+    const ids = (t: string) => PLAN.elements.filter((e) => e.type === t).map((e) => e.id).sort();
+    const r = replacedFor('sector');
+    expect([...SECTOR.columns].sort()).toEqual(ids('column'));
+    expect([...SECTOR.islands].sort()).toEqual(ids('island'));
+    expect(Object.keys(SECTOR.facades).sort()).toEqual(ids('glass').filter((g) => /^S-\d$/.test(g)));
+    expect(r.groups).toEqual(expect.arrayContaining([...SECTOR.columns, ...Object.keys(SECTOR.facades)]));
+    expect(r.deskFaces).toHaveLength(8);
+    expect(replacedFor('section')).toEqual({ groups: [...REPLACED.groups], islands: ['I2'], deskFaces: [...REPLACED.deskFaces] });
+  });
+  it('the proxy covers the whole sector: roof bays over the plan width, floor tiles 0–144 m, 160 desks', () => {
+    const roof = placementsFor(PLAN, { planType: 'roof_bay', phaseX0: 29, length: 18 }).map((p) => p.position[0]);
+    expect(roof[0]).toBeLessThanOrEqual(0); expect(roof.at(-1)! + 18).toBeGreaterThanOrEqual(PLAN.width);
+    expect(SECTOR.floorTiles.at(-1)! + 36).toBe(PLAN.width);
+    const desks = SECTOR.islands.flatMap((i) => placementsFor(PLAN, { planType: 'desk', element: i }, { checkin: CHECKIN }));
+    expect(desks).toHaveLength(160);
   });
 });
 

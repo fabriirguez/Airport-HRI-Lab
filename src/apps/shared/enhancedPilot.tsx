@@ -3,8 +3,10 @@
 // the rest of the hall, the mission, navigation, signals and exports are the v1.0 ones. The scene code is loaded only then.
 import { lazy, Suspense, type ComponentProps } from 'react';
 
-export const ENHANCED_PILOT = typeof location !== 'undefined' && new URLSearchParams(location.search).get('enhanced') === 'pilot';
+// ?enhanced=sector draws the sector COST PROXY used for the GN-1 extrapolation (pilotSection.ts), never a design.
+const MODE = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('enhanced') : null;
+export const ENHANCED_PILOT = MODE === 'pilot' || MODE === 'sector';
 const PilotScene = lazy(() => import('../../scene/enhanced/pilotScene.tsx').then((m) => ({ default: m.PilotScene })));
-export function EnhancedPilotScene(props: ComponentProps<typeof PilotScene>) {
-  return <Suspense fallback={null}><PilotScene {...props} /></Suspense>;
+export function EnhancedPilotScene(props: Omit<ComponentProps<typeof PilotScene>, 'scope'>) {
+  return <Suspense fallback={null}><PilotScene {...props} scope={MODE === 'sector' ? 'sector' : 'section'} /></Suspense>;
 }

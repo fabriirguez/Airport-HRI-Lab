@@ -15,7 +15,7 @@ import { StaticBatch } from '../StaticBatch.tsx';
 import { B_PALETTE } from '../robot/concepts/conceptB.ts';
 import { AssetRegistry, loadAssetManifest, type LoadedManifest, type LoadedModule } from './assets.ts';
 import { placementsFor, type Placement, type PlacementSpec } from './placement.ts';
-import { PILOT_SECTION, PILOT_MODULES, CHECKIN_MODULES, ROOF_MODULES, REPLACED, roofRemainder } from './pilotSection.ts';
+import { PILOT_SECTION, PILOT_MODULES, CHECKIN_MODULES, ROOF_MODULES, SECTOR, replacedFor, roofRemainder, type PilotScope } from './pilotSection.ts';
 
 const roofY = (x: number) => ROOF_BASE + ROOF_AMPLITUDE * Math.cos((2 * Math.PI * (x - 6)) / 18); // Terminal.tsx roofY
 // the v1.0 colour gradient of the trees along x (Terminal.tsx Column), applied per instance
@@ -42,8 +42,9 @@ export function useHallEnvironment(): THREE.Texture | null {
     panel(60, 13, '#b4b1aa', 0.4, [30, 5, 0], [0, -Math.PI / 2, 0]);
     for (const x of [-18, 0, 18]) for (const z of [-18, -6, 6, 18]) panel(2.5, 2.5, '#f7fbff', 5, [x, 10.7, z], [Math.PI / 2, 0, 0]); // skylights
     const pmrem = new THREE.PMREMGenerator(gl), rt = pmrem.fromScene(scene, 0.03);
+    pmrem.dispose(); for (const o of owned) o.dispose(); // the panels and the generator are not needed once the map exists
     setTex(rt.texture);
-    return () => { setTex(null); rt.dispose(); pmrem.dispose(); for (const o of owned) o.dispose(); };
+    return () => { setTex(null); rt.dispose(); };
   }, [gl]);
   return tex;
 }
@@ -78,7 +79,7 @@ export function usePilotKit(registry: AssetRegistry, enabled = true): { manifest
 /** Environment strength per kit material; the floor gets less (calibrated: the robot must not lose contrast against it). */
 const ENV_INTENSITY: Record<string, number> = { M_floor_stone: 0.35 };
 interface KitBatch { key: string; material: THREE.Material; geos: THREE.BufferGeometry[]; vertexColors: boolean }
-function bakeGeometry(src: THREE.BufferGeometry, m: THREE.Matrix4, keepUv: boolean, color: THREE.Color | null): THREE.BufferGeometry {
+function bakeGeometry(src: THREE.BufferGeometry, m: THREE.Matrix4, keepUv: boolean, color: THREE.Color | null, lutU?: number): THREE.BufferGeometry {
   // float attributes (the GLB is quantised), in world space; uv/tangent only where the material needs them
   const g = new THREE.BufferGeometry(), pos = src.getAttribute('position'), n = pos.count;
   const copy = (a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute, size: number) => { const out = new Float32Array(n * size); for (let i = 0; i < n; i++) for (let c = 0; c < size; c++) out[i * size + c] = a.getComponent(i, c); return new THREE.BufferAttribute(out, size); };
@@ -86,6 +87,7 @@ function bakeGeometry(src: THREE.BufferGeometry, m: THREE.Matrix4, keepUv: boole
   const nor = src.getAttribute('normal'); if (nor) g.setAttribute('normal', copy(nor, 3)); else g.computeVertexNormals();
   if (keepUv) { const uv = src.getAttribute('uv'); if (uv) g.setAttribute('uv', copy(uv, 2)); const tg = src.getAttribute('tangent'); if (tg) g.setAttribute('tangent', copy(tg, 4)); }
   if (color) { const c = new Float32Array(n * 3); for (let i = 0; i < n; i++) { c[i * 3] = color.r; c[i * 3 + 1] = color.g; c[i * 3 + 2] = color.b; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); }
+  if (lutU !== undefined) { const uv = new Float32Array(n * 2); for (let i = 0; i < n; i++) { uv[i * 2] = lutU; uv[i * 2 + 1] = 0.5; } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
   if (src.index) g.setIndex(Array.from({ length: src.index.count }, (_, i) => src.index!.getX(i)));
   g.applyMatrix4(m);
   return g;
@@ -94,24 +96,36 @@ function KitBatches({ parts, envMap }: { parts: Array<{ loaded: LoadedModule; pl
   const built = useMemo(() => {
     const batches = new Map<string, KitBatch>();
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+    // every opaque untextured material goes to ONE batch: colour in the vertices, roughness and metallic read per vertex from
+    // a small palette texture (G = roughness, B = metallic, as three reads roughnessMap and metalnessMap) addressed by a uv
+    const palette: Array<[number, number]> = [];
+    for (const { loaded } of parts) loaded.scene.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if ((o as THREE.Mesh).isMesh && m && !m.map && !m.transparent && m.emissive.getHex() === 0 && !palette.some(([r, mt]) => r === m.roughness && mt === m.metalness)) palette.push([m.roughness, m.metalness]); });
+    const lutData = new Uint8Array(Math.max(1, palette.length) * 4);
+    palette.forEach(([r, mt], i) => { lutData.set([255, Math.round(r * 255), Math.round(mt * 255), 255], i * 4); });
+    const lut = new THREE.DataTexture(lutData, Math.max(1, palette.length), 1, THREE.RGBAFormat);
+    lut.magFilter = lut.minFilter = THREE.NearestFilter; lut.generateMipmaps = false; lut.colorSpace = THREE.NoColorSpace; lut.needsUpdate = true;
+    const lutU = (r: number, mt: number) => (palette.findIndex(([a, b]) => a === r && b === mt) + 0.5) / palette.length;
     for (const { loaded, placements, tint } of parts) {
       loaded.scene.updateMatrixWorld(true);
       loaded.scene.traverse((o) => {
         const mesh = o as THREE.Mesh; if (!mesh.isMesh) return;
         const mat = mesh.material as THREE.MeshStandardMaterial;
         const special = Boolean(mat.map) || mat.transparent || mat.emissive.getHex() !== 0;
-        const key = special ? `mat:${mat.name}` : `std:${mat.roughness}|${mat.metalness}|${mat.side}`;
+        const key = special ? `mat:${mat.name}` : 'kit-opaque';
         let b = batches.get(key);
         if (!b) {
-          const material = special ? mat.clone() : new THREE.MeshStandardMaterial({ roughness: mat.roughness, metalness: mat.metalness, side: mat.side, vertexColors: true });
-          material.name = special ? mat.name : `kit-batch:${key}`; pilotCounters.materialsCreated++;
+          // opaque solids of the kit are closed or face their viewer: front faces only
+          const material = special ? mat.clone() : new THREE.MeshStandardMaterial({ roughness: 1, metalness: 1, roughnessMap: lut, metalnessMap: lut, side: THREE.FrontSide, vertexColors: true });
+          if (special) material.side = mat.transparent ? THREE.DoubleSide : THREE.FrontSide; // fewer shader variants
+          if (mat.name === 'M_floor_stone') { material.polygonOffset = true; material.polygonOffsetFactor = -2; material.polygonOffsetUnits = -2; }
+          material.name = special ? mat.name : 'kit-opaque'; pilotCounters.materialsCreated++;
           b = { key, material, geos: [], vertexColors: !special }; batches.set(key, b);
         }
         for (const p of placements) {
           q.setFromAxisAngle(up, p.rotationY);
           m4.compose(new THREE.Vector3(...p.position), q, new THREE.Vector3(...p.scale)).multiply(mesh.matrixWorld);
           const col = special ? null : (tint && mat.name === 'M_tree_paint' ? tint(p) : mat.color);
-          b.geos.push(bakeGeometry(mesh.geometry, m4, special, col));
+          b.geos.push(bakeGeometry(mesh.geometry, m4, special, col, special ? undefined : lutU(mat.roughness, mat.metalness)));
         }
       });
     }
@@ -123,19 +137,20 @@ function KitBatches({ parts, envMap }: { parts: Array<{ loaded: LoadedModule; pl
       geo.computeBoundingSphere();
       const mesh = new THREE.Mesh(geo, b.material); mesh.name = b.key; group.add(mesh); meshes.push(mesh); pilotCounters.batchesCreated++;
     }
-    return { group, meshes };
+    return { group, meshes, lut };
   }, [parts]);
   useEffect(() => {
     for (const m of built.meshes) { const s = m.material as THREE.MeshStandardMaterial; s.envMap = envMap; s.envMapIntensity = ENV_INTENSITY[s.name] ?? 0.75; s.needsUpdate = true; }
   }, [built, envMap]);
   useEffect(() => () => {
     for (const m of built.meshes) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); pilotCounters.batchesDisposed++; pilotCounters.materialsDisposed++; }
+    built.lut.dispose();
   }, [built]);
   return <primitive object={built.group} dispose={null} />;
 }
 
 /** Every kit module of the section at its plan placements (check-in furniture only with a check-in configuration). */
-export function PilotKit({ loaded, checkin, showRoof, envMap }: { loaded: Record<string, LoadedModule>; checkin?: ResolvedCheckin; showRoof: boolean; envMap: THREE.Texture | null }) {
+export function PilotKit({ loaded, checkin, showRoof, envMap, scope = 'section' }: { loaded: Record<string, LoadedModule>; checkin?: ResolvedCheckin; showRoof: boolean; envMap: THREE.Texture | null; scope?: PilotScope }) {
   const tint = useMemo(() => (p: Placement) => COLUMN_FROM.clone().lerp(COLUMN_TO, p.position[0] / PLAN.width), []);
   const parts = useMemo(() => {
     const out: Array<{ loaded: LoadedModule; placements: Placement[]; tint?: (p: Placement) => THREE.Color }> = [];
@@ -143,26 +158,50 @@ export function PilotKit({ loaded, checkin, showRoof, envMap }: { loaded: Record
       if (!showRoof && ROOF_MODULES.includes(id)) continue;
       if (!checkin && CHECKIN_MODULES.includes(id)) continue;
       const spec = l.module.placement as PlacementSpec;
-      const all = placementsFor(PLAN, spec, { range: PILOT_SECTION.x, checkin });
-      out.push({ loaded: l, placements: spec.planType === 'column' ? all.filter((p) => p.elementId === 'PY-2') : all, tint: id === 'ytree_upper' ? tint : undefined });
+      out.push({ loaded: l, placements: scope === 'section' ? sectionPlacements(spec, checkin) : sectorPlacements(id, l, spec, checkin), tint: id === 'ytree_upper' ? tint : undefined });
     }
     return out;
-  }, [loaded, checkin, showRoof, tint]);
+  }, [loaded, checkin, showRoof, tint, scope]);
   return <group name="enhanced-section"><KitBatches parts={parts} envMap={envMap} /></group>;
+}
+
+function sectionPlacements(spec: PlacementSpec, checkin?: ResolvedCheckin): Placement[] {
+  const all = placementsFor(PLAN, spec, { range: PILOT_SECTION.x, checkin });
+  return spec.planType === 'column' ? all.filter((p) => p.elementId === 'PY-2') : all;
+}
+/** The sector cost proxy (pilotSection.ts SECTOR): every element of each module's type. */
+function sectorPlacements(id: string, l: LoadedModule, spec: PlacementSpec, checkin?: ResolvedCheckin): Placement[] {
+  const per = (ids: string[], f: (e: string) => Placement[]) => ids.flatMap(f);
+  switch (spec.planType) {
+    case 'roof_bay': return placementsFor(PLAN, spec, { range: [0, PLAN.width] });
+    case 'column': return placementsFor(PLAN, spec);
+    case 'island': return per(SECTOR.islands, (e) => placementsFor(PLAN, { ...spec, element: e }));
+    case 'desk': case 'desk_face': return per(SECTOR.islands, (e) => placementsFor(PLAN, { ...spec, element: e }, { checkin }));
+    case 'glass': {
+      const len = l.module.nominalSize[0];
+      return per(Object.keys(SECTOR.facades).filter((e) => SECTOR.facades[e] === id), (e) => placementsFor(PLAN, { ...spec, element: e }).map((p) => {
+        const w = (PLAN.elements.find((x) => x.id === e)!.shape as { w: number }).w;
+        return { ...p, scale: [w / len, 1, 1] as [number, number, number] };
+      }));
+    }
+    case 'section': return SECTOR.floorTiles.map((x0) => ({ elementId: `FLOOR@${x0}`, position: [x0, 0, 0] as [number, number, number], rotationY: 0, scale: [1, 1, 1] as [number, number, number] }));
+    default: return [];
+  }
 }
 
 /** Hides the v1.0 objects the kit replaces and clips the v1.0 roof plane and floor inside the section. A LAYOUT effect: inside
  *  <StaticBatch> it runs before the batch is built, so the hidden meshes are not merged. Restored on unmount. */
-export function PilotOverrides({ root, checkin, showRoof }: { root: RefObject<THREE.Group | null>; checkin: boolean; showRoof: boolean }) {
+export function PilotOverrides({ root, checkin, showRoof, scope = 'section' }: { root: RefObject<THREE.Group | null>; checkin: boolean; showRoof: boolean; scope?: PilotScope }) {
   const gl = useThree((s) => s.gl);
   useLayoutEffect(() => {
     const r = root.current; if (!r) return;
     const hidden: THREE.Object3D[] = [], clipped: THREE.Material[] = [];
     const hide = (o: THREE.Object3D | undefined) => { if (o && o.visible) { o.visible = false; hidden.push(o); } };
-    for (const id of REPLACED.groups) hide(r.getObjectByName(id));
+    const rep = replacedFor(scope);
+    for (const id of rep.groups) hide(r.getObjectByName(id));
     if (checkin) {
-      r.getObjectByName(REPLACED.island)?.children.forEach((c) => { if ((c as THREE.Mesh).isMesh) hide(c); });
-      for (const f of REPLACED.deskFaces) r.getObjectByName(f)?.children.forEach((c) => { if ((c as THREE.Mesh).isMesh && !c.name.startsWith(REPLACED.keepPrefix)) hide(c); });
+      for (const i of rep.islands) r.getObjectByName(i)?.children.forEach((c) => { if ((c as THREE.Mesh).isMesh) hide(c); });
+      for (const f of rep.deskFaces) r.getObjectByName(f)?.children.forEach((c) => { if ((c as THREE.Mesh).isMesh && !c.name.startsWith('strip-')) hide(c); });
     }
     const [x0, x1] = PILOT_SECTION.x;
     const clip = (o: THREE.Object3D | undefined, planes: THREE.Plane[]) => {
@@ -170,12 +209,12 @@ export function PilotOverrides({ root, checkin, showRoof }: { root: RefObject<TH
       m.clippingPlanes = planes; m.clipIntersection = true; m.needsUpdate = true; clipped.push(m);
     };
     const inX = [new THREE.Plane(new THREE.Vector3(-1, 0, 0), x0), new THREE.Plane(new THREE.Vector3(1, 0, 0), -x1)];
-    clip(r.getObjectByName('floor'), [...inX, new THREE.Plane(new THREE.Vector3(0, 0, 1), -PILOT_SECTION.floorDepth)]);
+    // the v1.0 floor is not clipped: the kit floor lies on it and wins the depth test (polygon offset in KitBatches)
     const roof = r.getObjectByName('roof');
-    if (showRoof && roof) for (const c of roof.children) { const m = (c as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m?.map) clip(c, inX); else hide(c); }
+    if (showRoof && roof) for (const c of roof.children) { const m = (c as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m?.map && scope === 'section') clip(c, inX); else hide(c); }
     const prev = gl.localClippingEnabled; gl.localClippingEnabled = true;
     return () => { gl.localClippingEnabled = prev; for (const m of clipped) { m.clippingPlanes = null; m.clipIntersection = false; m.needsUpdate = true; } for (const o of hidden) o.visible = true; };
-  }, [gl, root, checkin, showRoof]);
+  }, [gl, root, checkin, showRoof, scope]);
   return null;
 }
 
@@ -219,9 +258,11 @@ export function RobotFinish({ envMap }: { envMap: THREE.Texture | null }) {
         // calibrated (§14.3 rule 4, G.2 invariance run): the shell keeps the v1.0 base (roughness 0.28, metalness 0.04) and its
         // luminance, so the band/shell contrast of every look stays; the clear coat adds highlights of the direct lights only
         if (part === 'body') return new THREE.MeshPhysicalMaterial({ color: B_PALETTE.body, roughness: 0.28, metalness: 0.04, clearcoat: 0.35, clearcoatRoughness: 0.2 });
-        if (part === 'bezel') return new THREE.MeshPhysicalMaterial({ color: B_PALETTE.base, roughness: 0.32, metalness: 0.1, clearcoat: 0.7, clearcoatRoughness: 0.12, envMap, envMapIntensity: 0.5 });
-        if (part === 'pole') return new THREE.MeshStandardMaterial({ color: B_PALETTE.base, roughness: 0.3, metalness: 0.85, envMap, envMapIntensity: 0.6 });
-        return new THREE.MeshStandardMaterial({ color: B_PALETTE.base, roughness: 0.5, metalness: 0.25, envMap, envMapIntensity: 0.45 });
+        // the bezel shares the shell's program (clear coat, no environment); plinth and pole keep the v1.0 material type with a
+        // satin / anodised finish (one shader program in all, GN-1 programs budget)
+        if (part === 'bezel') return new THREE.MeshPhysicalMaterial({ color: B_PALETTE.base, roughness: 0.32, metalness: 0.1, clearcoat: 0.7, clearcoatRoughness: 0.12 });
+        if (part === 'pole') return new THREE.MeshStandardMaterial({ color: B_PALETTE.base, roughness: 0.32, metalness: 0.6 });
+        return new THREE.MeshStandardMaterial({ color: B_PALETTE.base, roughness: 0.5, metalness: 0.25 });
       };
       robot.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && (ROBOT_FINISH_PARTS as readonly string[]).includes(m.name)) { const next = make(m.name); swaps.push({ mesh: m, prev: m.material as THREE.Material, next }); m.material = next; } });
       robot.userData['enhancedFinish'] = 'K6 g2-pilot';
@@ -233,17 +274,19 @@ export function RobotFinish({ envMap }: { envMap: THREE.Texture | null }) {
   return null;
 }
 
-interface PilotState { active: true; ready: boolean; error: string | null; kitVersion: string | null; manifestSha256: string | null; modules: Array<{ id: string; sha256: string; verified: boolean }>; held: Record<string, number> }
+interface PilotState { active: true; scope: PilotScope; ready: boolean; readyAtMs: number | null; error: string | null; kitVersion: string | null; manifestSha256: string | null; modules: Array<{ id: string; sha256: string; verified: boolean }>; held: Record<string, number> }
 /** In-context pilot (passenger or researcher window): the v1.0 scene batched as in v1.0, minus the replaced objects, plus the
  *  kit and the K6 finish. Renders nothing until the kit is verified and loaded (the hall appears complete or not at all); if
  *  the kit cannot be loaded, falls back to the v1.0 scene and reports it (window.__hriEnhancedPilot, console). */
-export function PilotScene({ checkin, showRoof = true }: { checkin?: ResolvedCheckin; showRoof?: boolean }) {
+export function PilotScene({ checkin, showRoof = true, scope = 'section' }: { checkin?: ResolvedCheckin; showRoof?: boolean; scope?: PilotScope }) {
   const registry = useMemo(() => new AssetRegistry(), []);
   useEffect(() => () => registry.dispose(), [registry]);
   const { manifest, loaded, error } = usePilotKit(registry);
   const env = useHallEnvironment();
   const ref = useRef<THREE.Group>(null);
-  const state: PilotState = { active: true, ready: Boolean(loaded), error, kitVersion: manifest?.manifest.kitVersion ?? null, manifestSha256: manifest?.sha256 ?? null, modules: Object.values(loaded ?? {}).map((l) => ({ id: l.module.id, sha256: l.actualSha256, verified: l.actualSha256 === l.expectedSha256 })), held: registry.held() };
+  // scene ready (§8.2): time from navigation start to the first commit with the verified kit
+  const readyAt = useRef<number | null>(null); if (loaded && readyAt.current === null) readyAt.current = Math.round(performance.now());
+  const state: PilotState = { active: true, scope, ready: Boolean(loaded), readyAtMs: readyAt.current, error, kitVersion: manifest?.manifest.kitVersion ?? null, manifestSha256: manifest?.sha256 ?? null, modules: Object.values(loaded ?? {}).map((l) => ({ id: l.module.id, sha256: l.actualSha256, verified: l.actualSha256 === l.expectedSha256 })), held: registry.held() };
   const stateRef = useRef(state); stateRef.current = state;
   useEffect(() => { const w = window as unknown as { __hriEnhancedPilot?: unknown }; w.__hriEnhancedPilot = { state: () => stateRef.current }; return () => { delete w.__hriEnhancedPilot; }; }, []);
   useEffect(() => { if (error) console.warn(`[Enhanced pilot] kit not loaded, showing the v1.0 scene: ${error}`); }, [error]);
@@ -253,10 +296,10 @@ export function PilotScene({ checkin, showRoof = true }: { checkin?: ResolvedChe
     <>
       <StaticBatch key={checkin ? 'checkin' : 'plain'}>
         <group ref={ref} name="pilot-legacy"><Terminal plan={PLAN} checkin={checkin} showRoof={showRoof} /></group>
-        <PilotOverrides root={ref} checkin={Boolean(checkin)} showRoof={showRoof} />
-        {showRoof && <LegacyRoofRemainder />}
+        <PilotOverrides root={ref} checkin={Boolean(checkin)} showRoof={showRoof} scope={scope} />
+        {showRoof && scope === 'section' && <LegacyRoofRemainder />}
       </StaticBatch>
-      <PilotKit loaded={loaded} checkin={checkin} showRoof={showRoof} envMap={env} />
+      <PilotKit loaded={loaded} checkin={checkin} showRoof={showRoof} envMap={env} scope={scope} />
       <RobotFinish envMap={env} />
     </>
   );
