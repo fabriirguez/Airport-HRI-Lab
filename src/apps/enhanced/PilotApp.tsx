@@ -17,9 +17,9 @@ import { buildConceptB, B_DIMENSIONS as D } from '../../scene/robot/concepts/con
 import type { ConceptState } from '../../scene/robot/concepts/common.ts';
 import { AssetRegistry } from '../../scene/enhanced/assets.ts';
 import { usePilotKit, useHallEnvironment, PilotKit, PilotOverrides, LegacyRoofRemainder, RobotFinish, pilotCounters, type LightingTier, type KitLook } from '../../scene/enhanced/pilotScene.tsx';
-import { EnhancedShadows, floorOcclusionTexture, ContactShadows, BlockSignFaces } from '../../scene/enhanced/lighting.tsx';
+import { EnhancedShadows, floorOcclusionTexture, ContactShadows, BlockSignFaces, Exterior, AvatarOnFloor } from '../../scene/enhanced/lighting.tsx';
 import { GRAPHICS_PROFILES } from '../../scene/enhanced/profiles.ts';
-import { PILOT_MODULES } from '../../scene/enhanced/pilotSection.ts';
+import { PILOT_MODULES, modulesFor, type PilotScope } from '../../scene/enhanced/pilotSection.ts';
 import { FrameProbe } from '../../scene/enhanced/FrameProbe.tsx';
 
 type Variant = 'legacy' | 'enhanced';
@@ -27,7 +27,7 @@ const LOOKS: ConceptState[] = ['idle', 'help', 'guiding', 'paused', 'waiting', '
 /** Fixed robot pose on the A/B route (START-1 → CK-A, the aisle west of I2), heading north. */
 export const ROBOT_POSE = { x: 43.5, y: 30, heading: -Math.PI / 2 };
 const ahead = (d: number, h = 0): [number, number, number] => [ROBOT_POSE.x + d * Math.cos(ROBOT_POSE.heading), h, ROBOT_POSE.y + d * Math.sin(ROBOT_POSE.heading)];
-type StationId = 'CS-1' | 'CS-2' | 'CS-3' | 'CS-4' | 'CS-5' | 'CS-6' | 'G-1' | 'G-2';
+type StationId = 'CS-1' | 'CS-2' | 'CS-3' | 'CS-4' | 'CS-5' | 'CS-6' | 'G-1' | 'G-2' | 'G-3' | 'G-4';
 /** Camera stations of §13.5 (fov 70°, the passenger's; CS-3 and CS-4 as the passenger app's robot-screen and chase cameras)
  *  plus G-1 and G-2, general views for the architectural review. CS-7 is the researcher window itself (?view=researcher). */
 export const STATIONS: Record<StationId, { label: string; position: [number, number, number]; target: [number, number, number] }> = {
@@ -39,6 +39,8 @@ export const STATIONS: Record<StationId, { label: string; position: [number, num
   'CS-6': { label: 'CS-6 · junto a la fachada, mirando al sur', position: [38.5, 1.6, 47.5], target: [41, 5.2, 57] },
   'G-1': { label: 'G-1 · vista general del tramo hacia el noroeste', position: [61, 2.4, 52], target: [38, 8.2, 24] },
   'G-2': { label: 'G-2 · vista general de la isla I2 desde el pasillo oeste', position: [31, 5.2, 50], target: [52, 1.5, 26] },
+  'G-3': { label: 'G-3 · la terminal a lo largo, desde el oeste (G.4)', position: [6, 5.5, 52], target: [95, 3, 20] },
+  'G-4': { label: 'G-4 · la terminal hacia la fachada, desde el norte (G.4)', position: [70, 7, 3], target: [76, 3, 56] },
 };
 /** Signal probes (robot-local points on the visible face of each signal part) used by the HRI invariance measurement. */
 const ROBOT_PROBES: Record<string, Record<string, [number, number, number]>> = {
@@ -105,8 +107,11 @@ function Instruments({ onInfo, station }: { onInfo: (i: Info) => void; station: 
 }
 
 const TIER: LightingTier = (['performance', 'balanced', 'cinematic'] as const).find((t) => t === param('tier')) ?? 'g2';
+// G.4: &scope=terminal shows the whole terminal (the scene of the Enhanced profiles); default the G.2 section
+const SCOPE: PilotScope = param('scope') === 'terminal' ? 'terminal' : 'section';
+const MODULES = modulesFor(SCOPE);
 function EnhancedLayer({ registry, enhanced, terminalRef, onReady }: { registry: AssetRegistry; enhanced: boolean; terminalRef: RefObject<THREE.Group | null>; onReady: (ready: boolean) => void }) {
-  const { loaded, error } = usePilotKit(registry, enhanced);
+  const { loaded, error } = usePilotKit(registry, enhanced, MODULES);
   // the G.3 tier of the profiles, the same features as in context (pilotScene.tsx PilotScene)
   const lighting = TIER === 'g2' ? null : GRAPHICS_PROFILES[TIER].lighting, g3 = TIER !== 'g2';
   const env = useHallEnvironment(Boolean(lighting?.hallEnvironment));
@@ -118,13 +123,15 @@ function EnhancedLayer({ registry, enhanced, terminalRef, onReady }: { registry:
   if (!enhanced) return null;
   return (
     <>
-      <PilotOverrides root={terminalRef} checkin showRoof />
-      <LegacyRoofRemainder />
+      <PilotOverrides root={terminalRef} checkin showRoof scope={SCOPE} />
+      {SCOPE === 'section' && <LegacyRoofRemainder />}
       {g3 && <BlockSignFaces root={terminalRef} />}
-      {loaded && <PilotKit loaded={loaded} checkin={CHECKIN} showRoof envMap={env} look={look} />}
+      {loaded && <PilotKit loaded={loaded} checkin={CHECKIN} showRoof envMap={env} look={look} scope={SCOPE} />}
       <RobotFinish envMap={env} castShadow={shadows} />
       {g3 && <ContactShadows />}
-      {shadows && <EnhancedShadows root={terminalRef} mapSize={lighting!.shadowMap} centre={[47, 0, 30]} half={48} />}
+      {g3 && <AvatarOnFloor />}
+      {g3 && <Exterior />}
+      {shadows && <EnhancedShadows root={terminalRef} mapSize={lighting!.shadowMap} centre={SCOPE === 'section' ? [47, 0, 30] : [72, 0, 30]} half={SCOPE === 'section' ? 48 : 85} />}
     </>
   );
 }

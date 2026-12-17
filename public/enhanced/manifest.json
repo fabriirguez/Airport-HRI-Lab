@@ -1,6 +1,6 @@
 {
   "schema": "airport-hri-lab/enhanced-assets@1",
-  "kitVersion": "g2-pilot.2",
+  "kitVersion": "g4-terminal.1",
   "license": "Own work. All rights reserved (LICENSE section 1); third-party decoders: decoders/THIRD_PARTY_NOTICES.md",
   "generator": {
     "blender": "5.3.1",
@@ -70,6 +70,48 @@
       "path": "models/floor_section.glb",
       "sha256": "0097ecd72271536156e413d86ad856720af0014411cbe16966f4f0263e5ff9cc",
       "bytes": 180608,
+      "kind": "glb",
+      "storage": "git"
+    },
+    {
+      "path": "models/ytree_upper_py1.glb",
+      "sha256": "e939b5665f01f66b386bea3b48f097467dabd6dea5a51df2018028793ea6c5ab",
+      "bytes": 13672,
+      "kind": "glb",
+      "storage": "git"
+    },
+    {
+      "path": "models/ytree_upper_py5.glb",
+      "sha256": "74517645a003a92124aaa8cb2f4b8a2657d106add9c0aee2661fe9ededab22b6",
+      "bytes": 13832,
+      "kind": "glb",
+      "storage": "git"
+    },
+    {
+      "path": "models/facade_s1.glb",
+      "sha256": "8d248f07b724d291738d44b8d27961266cfe70e53b815df8cc86455aa0467ff5",
+      "bytes": 9784,
+      "kind": "glb",
+      "storage": "git"
+    },
+    {
+      "path": "models/facade_s4.glb",
+      "sha256": "71273c807f1fa88db07b64adef0d219634cc4b952f323ee8b69cb9a33cd679f0",
+      "bytes": 13132,
+      "kind": "glb",
+      "storage": "git"
+    },
+    {
+      "path": "models/facade_s5.glb",
+      "sha256": "6988b1d257768bd27b8d09c1dbcc6de17191c9e01807e6e26c099ac03c53204c",
+      "bytes": 6908,
+      "kind": "glb",
+      "storage": "git"
+    },
+    {
+      "path": "models/floor_terminal.glb",
+      "sha256": "b9d2cd57643029ec154eddcc8efe9b2cf60aa52d29f2f11b4152f7968ca6f2a1",
+      "bytes": 180556,
       "kind": "glb",
       "storage": "git"
     }
@@ -169,6 +211,7 @@
       },
       "placement": {
         "planType": "column",
+        "element": "PY-2",
         "anchor": "centro del círculo del pilar; válido para PY-2, PY-3 y PY-4 (x = 36 + 36k: misma fase de la onda); color por instancia según x"
       },
       "provenance": "Fuste 0,38→0,30 m de 1,2 a 7 m, brazos a ±3,6 m y color del degradado en x = 36 (#efb04a): v1.0 (Terminal.tsx Column; D-029, SUPUESTO DE SIMULACIÓN). Los brazos llegan al techo (roofY en su extremo) con una placa de apoyo; nudo y secciones de los brazos: diseño propio (SUPUESTO DE SIMULACIÓN). Pintura dieléctrica (metalicidad 0)"
@@ -368,6 +411,200 @@
         "planType": "section",
         "x0": 29,
         "anchor": "tramo piloto x 29–65 m, y 0–56,8 m"
+      },
+      "provenance": "Losas de 1,5 m alineadas con la retícula de v1.0 (textures.ts floorTexture; D-029, SUPUESTO DE SIMULACIÓN). Textura de piedra, tintes, juntas y rugosidad: procedurales propias"
+    },
+    {
+      "id": "ytree_upper_py1",
+      "file": "models/ytree_upper_py1.glb",
+      "title": "Árbol en Y de PY-1 (extremo oeste: sin el brazo que sale del sector)",
+      "category": "A",
+      "pivot": "centro del apoyo en el suelo, como ytree_base: x = z = 0 en el eje, y = 0 en el suelo; la geometría empieza a 1,20 m",
+      "nominalSize": [
+        4.28,
+        12.953,
+        7.72
+      ],
+      "measuredSize": [
+        4.2799,
+        12.9526,
+        7.72
+      ],
+      "triangles": 1588,
+      "materials": [
+        "M_tree_cap",
+        "M_tree_paint"
+      ],
+      "source": {
+        "blend": "assets/enhanced/blender/ytree_upper_py1.blend",
+        "script": "tools/enhanced/blender/build_kit_module.py"
+      },
+      "placement": {
+        "planType": "column",
+        "element": "PY-1",
+        "anchor": "centro del círculo de PY-1"
+      },
+      "provenance": "Fuste 0,38→0,30 m de 1,2 a 7 m, brazos a ±3,6 m y color del degradado en x = 36 (#efb04a): v1.0 (Terminal.tsx Column; D-029, SUPUESTO DE SIMULACIÓN). Los brazos llegan al techo (roofY en su extremo) con una placa de apoyo; nudo y secciones de los brazos: diseño propio (SUPUESTO DE SIMULACIÓN). Pintura dieléctrica (metalicidad 0). PY-1: fase de la onda en x = 0,6 y sin el brazo oeste, que saldría del sector (T4-OBS-1, solo Enhanced)"
+    },
+    {
+      "id": "ytree_upper_py5",
+      "file": "models/ytree_upper_py5.glb",
+      "title": "Árbol en Y de PY-5 (extremo este: sin el brazo que sale del sector)",
+      "category": "A",
+      "pivot": "centro del apoyo en el suelo, como ytree_base: x = z = 0 en el eje, y = 0 en el suelo; la geometría empieza a 1,20 m",
+      "nominalSize": [
+        4.28,
+        10.883,
+        7.72
+      ],
+      "measuredSize": [
+        4.2796,
+        10.8831,
+        7.72
+      ],
+      "triangles": 1588,
+      "materials": [
+        "M_tree_cap",
+        "M_tree_paint"
+      ],
+      "source": {
+        "blend": "assets/enhanced/blender/ytree_upper_py5.blend",
+        "script": "tools/enhanced/blender/build_kit_module.py"
+      },
+      "placement": {
+        "planType": "column",
+        "element": "PY-5",
+        "anchor": "centro del círculo de PY-5"
+      },
+      "provenance": "Fuste 0,38→0,30 m de 1,2 a 7 m, brazos a ±3,6 m y color del degradado en x = 36 (#efb04a): v1.0 (Terminal.tsx Column; D-029, SUPUESTO DE SIMULACIÓN). Los brazos llegan al techo (roofY en su extremo) con una placa de apoyo; nudo y secciones de los brazos: diseño propio (SUPUESTO DE SIMULACIÓN). Pintura dieléctrica (metalicidad 0). PY-5: fase de la onda en x = 143,4 y sin el brazo este (T4-OBS-1, solo Enhanced)"
+    },
+    {
+      "id": "facade_s1",
+      "file": "models/facade_s1.glb",
+      "title": "Fachada acristalada S-1 (x 0.3–24.0 m)",
+      "category": "A",
+      "pivot": "inicio oeste del paño S-1 sobre su eje: x = 0 en x = 0.3 del plano, z = 0 en el eje del vidrio (y = 56,8 del plano), y = 0 en el suelo",
+      "nominalSize": [
+        23.7,
+        14.42,
+        0.4
+      ],
+      "measuredSize": [
+        23.7,
+        14.4209,
+        0.3993
+      ],
+      "triangles": 706,
+      "materials": [
+        "M_facade_frame",
+        "M_glass",
+        "M_facade_sill"
+      ],
+      "source": {
+        "blend": "assets/enhanced/blender/facade_s1.blend",
+        "script": "tools/enhanced/blender/build_kit_module.py"
+      },
+      "placement": {
+        "planType": "glass",
+        "element": "S-1",
+        "anchor": "(x, centro en y) del rectángulo del elemento de vidrio"
+      },
+      "provenance": "Coronación que sigue roofY(x) (T4-OBS-2, solo Enhanced); montantes primarios en los múltiplos de 9 m del plano (T-13, P-6) y en los extremos, secundarios cada 3 m (v1.0); travesaño a 3,2 m, zócalo de 0,3 m y secciones: diseño propio (SUPUESTO DE SIMULACIÓN)"
+    },
+    {
+      "id": "facade_s4",
+      "file": "models/facade_s4.glb",
+      "title": "Fachada acristalada S-4 (x 83–131.5 m)",
+      "category": "A",
+      "pivot": "inicio oeste del paño S-4 sobre su eje: x = 0 en x = 83 del plano, z = 0 en el eje del vidrio (y = 56,8 del plano), y = 0 en el suelo",
+      "nominalSize": [
+        48.5,
+        14.42,
+        0.4
+      ],
+      "measuredSize": [
+        48.5,
+        14.42,
+        0.4026
+      ],
+      "triangles": 1234,
+      "materials": [
+        "M_facade_frame",
+        "M_glass",
+        "M_facade_sill"
+      ],
+      "source": {
+        "blend": "assets/enhanced/blender/facade_s4.blend",
+        "script": "tools/enhanced/blender/build_kit_module.py"
+      },
+      "placement": {
+        "planType": "glass",
+        "element": "S-4",
+        "anchor": "(x, centro en y) del rectángulo del elemento de vidrio"
+      },
+      "provenance": "Coronación que sigue roofY(x) (T4-OBS-2, solo Enhanced); montantes primarios en los múltiplos de 9 m del plano (T-13, P-6) y en los extremos, secundarios cada 3 m (v1.0); travesaño a 3,2 m, zócalo de 0,3 m y secciones: diseño propio (SUPUESTO DE SIMULACIÓN)"
+    },
+    {
+      "id": "facade_s5",
+      "file": "models/facade_s5.glb",
+      "title": "Fachada acristalada S-5 (x 136.5–143.7 m)",
+      "category": "A",
+      "pivot": "inicio oeste del paño S-5 sobre su eje: x = 0 en x = 136.5 del plano, z = 0 en el eje del vidrio (y = 56,8 del plano), y = 0 en el suelo",
+      "nominalSize": [
+        7.2,
+        13.02,
+        0.4
+      ],
+      "measuredSize": [
+        7.2008,
+        13.02,
+        0.4005
+      ],
+      "triangles": 246,
+      "materials": [
+        "M_facade_frame",
+        "M_glass",
+        "M_facade_sill"
+      ],
+      "source": {
+        "blend": "assets/enhanced/blender/facade_s5.blend",
+        "script": "tools/enhanced/blender/build_kit_module.py"
+      },
+      "placement": {
+        "planType": "glass",
+        "element": "S-5",
+        "anchor": "(x, centro en y) del rectángulo del elemento de vidrio"
+      },
+      "provenance": "Coronación que sigue roofY(x) (T4-OBS-2, solo Enhanced); montantes primarios en los múltiplos de 9 m del plano (T-13, P-6) y en los extremos, secundarios cada 3 m (v1.0); travesaño a 3,2 m, zócalo de 0,3 m y secciones: diseño propio (SUPUESTO DE SIMULACIÓN)"
+    },
+    {
+      "id": "floor_terminal",
+      "file": "models/floor_terminal.glb",
+      "title": "Pavimento de la terminal (piedra pulida clara)",
+      "category": "D",
+      "pivot": "esquina noroeste del sector en el suelo: x = 0, z = 0 en el muro norte; hasta el eje de la fachada (56,8 m)",
+      "nominalSize": [
+        144,
+        0,
+        56.8
+      ],
+      "measuredSize": [
+        144,
+        0,
+        56.801
+      ],
+      "triangles": 2,
+      "materials": [
+        "M_floor_stone"
+      ],
+      "source": {
+        "blend": "assets/enhanced/blender/floor_terminal.blend",
+        "script": "tools/enhanced/blender/build_kit_module.py"
+      },
+      "placement": {
+        "planType": "section",
+        "x0": 0,
+        "anchor": "sector completo x 0–144 m, y 0–56,8 m"
       },
       "provenance": "Losas de 1,5 m alineadas con la retícula de v1.0 (textures.ts floorTexture; D-029, SUPUESTO DE SIMULACIÓN). Textura de piedra, tintes, juntas y rugosidad: procedurales propias"
     }

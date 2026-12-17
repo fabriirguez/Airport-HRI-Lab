@@ -296,7 +296,9 @@ def build_ytree_upper(mod, g, cfg_roof):
     nf += [(last, base0 + j, base0 + (j + 1) % seg) for j in range(seg)]
     add(nv, nf)
     caps_v, caps_f = [], []
-    for dx, dz in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+    omit = set(g.get('omitArms', []))  # T4-OBS-1: the end trees lose the arm that would leave the sector
+    for name, dx, dz in (('west', -1, 0), ('east', 1, 0), ('north', 0, -1), ('south', 0, 1)):
+        if name in omit: continue
         ex, ez = dx * g['armReach'], dz * g['armReach']
         top = roof_y(cfg_roof, cx + ex) - g['capGap'] - g['capThickness']   # the cap's top touches the ceiling (gap below it)
         av, af = tube((0, g['trunkTop'], 0), (ex, top, ez), g['armRadiusNode'], g['armRadiusEnd'], seg, end_plane_y=top + 0.01); add(av, af)

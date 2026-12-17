@@ -16,7 +16,8 @@ export const ENHANCED_TIER: 'g2' | 'performance' | 'balanced' | 'cinematic' = PR
 export const ENHANCED_DPR: [number, number] = PROFILE?.dprCap ? [1, PROFILE.dprCap] : [1, 2];
 /** Cinematic: the canvas creates its shadow map from the start (no material compiles twice) */
 export const ENHANCED_SHADOWS: false | 'percentage' = PROFILE && (PROFILE.lighting?.shadowMap ?? 0) > 0 ? 'percentage' : false;
-const SCOPE = DEV === 'sector' ? 'sector' : 'section';
+// G.4: the Enhanced profiles draw the whole terminal; ?enhanced=pilot keeps the G.2 section, ?enhanced=sector the cost proxy
+const SCOPE = DEV === 'sector' ? 'sector' : DEV === 'pilot' ? 'section' : 'terminal';
 const PilotScene = lazy(() => import('../../scene/enhanced/pilotScene.tsx').then((m) => ({ default: m.PilotScene })));
 export function EnhancedPilotScene(props: Omit<ComponentProps<typeof PilotScene>, 'scope' | 'tier'>) {
   return <Suspense fallback={null}><PilotScene {...props} scope={SCOPE} tier={ENHANCED_TIER} lighting={PROFILE ? GRAPHICS_PROFILES[PROFILE.id].lighting : null} /></Suspense>;

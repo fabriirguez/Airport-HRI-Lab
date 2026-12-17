@@ -13,7 +13,7 @@ const VARIANTS = (process.argv[3] ?? 'legacy,pilot').split(',');
 const OUT = process.argv[4] ?? 'docs/enhanced/g2';
 const QUERY: Record<string, string> = { legacy: '', pilot: '&enhanced=pilot', performance: '&gfx=performance', balanced: '&gfx=balanced', cinematic: '&gfx=cinematic' };
 mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-position=0,0', '--window-size=1600,1000'] });
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--window-position=0,0', '--window-size=1600,1000'] });
 const record: unknown[] = [];
 const snap = (p: Page) => p.evaluate(() => (window as unknown as { __hri: { snapshot(): { t: number; robot: { state: string; position: { x: number; y: number } } } } }).__hri.snapshot());
 for (const variant of VARIANTS) {

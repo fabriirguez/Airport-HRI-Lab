@@ -9,7 +9,7 @@ import { OrthographicCamera, MapControls } from '@react-three/drei';
 import { PLAN, CHECKIN, SCENARIOS, C09_SCRIPT } from '../../data/mission.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
-import { StaticBatch } from '../../scene/StaticBatch.tsx';
+import { StaticBatch } from '../../scene/StaticBatch.tsx'; import { ENHANCED_PILOT, ENHANCED_DPR, ENHANCED_SHADOWS, EnhancedPilotScene } from '../shared/enhancedPilot.tsx'; // Enhanced G.4: the Enhanced scene with an Enhanced profile (?gfx=)
 import { useMissionUi } from '../../state/missionStore.ts';
 import { robotLookFor, IDLE_LOOK } from '../shared/robotLook.ts';
 import { Kiosk, TaskCard, CameraRig, type PoseSource } from '../passenger/PassengerApp.tsx';
@@ -94,10 +94,10 @@ export function ReplayApp() {
         </div>
         <div className="replay-main">
           <div className="app passenger replay-stage" data-testid="replay-stage" data-kiosk={snap.kiosk} data-robot={snap.robot.state} data-attempt={snap.attempt.attempt} data-status={snap.attempt.status}>
-            <Canvas dpr={[1, 2]} gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: 70, near: 0.05, far: 400, position: [21, 1.6, 55] }}>
+            <Canvas dpr={ENHANCED_DPR} shadows={ENHANCED_SHADOWS} gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: 70, near: 0.05, far: 400, position: [21, 1.6, 55] }}>
               <color attach="background" args={['#eef1f4']} />
               {camera !== 'firstPerson' && <><OrthographicCamera makeDefault position={[PLAN.width / 2 + 60, 70, PLAN.height / 2 + 60]} zoom={Math.min(9, 800 / PLAN.width)} near={-500} far={1000} /><MapControls target={[PLAN.width / 2, 0, PLAN.height / 2]} enableRotate={false} /></>}
-              <StaticBatch key={checkin ? 'checkin' : 'plain'}><Terminal plan={PLAN} checkin={checkin} showRoof={camera === 'firstPerson'} /></StaticBatch>
+              {ENHANCED_PILOT ? <EnhancedPilotScene key={checkin ? 'checkin' : 'plain'} checkin={checkin} showRoof={camera === 'firstPerson'} /> : <StaticBatch key={checkin ? 'checkin' : 'plain'}><Terminal plan={PLAN} checkin={checkin} showRoof={camera === 'firstPerson'} /></StaticBatch>}
               <RobotActor pose={() => ({ x: poses.current.robot.position.x, y: poses.current.robot.position.y, heading: poses.current.robot.heading })} look={snap ? robotLookFor(snap) : IDLE_LOOK} />
               {camera !== 'firstPerson' && <PassengerAvatar pose={() => ({ x: poses.current.passenger.position.x, y: poses.current.passenger.position.y, heading: poses.current.passenger.heading })} />}
               {camera === 'firstPerson' && <CameraRig sim={poses.current} />}
