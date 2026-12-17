@@ -1,6 +1,6 @@
 # Enhanced Edition · Phase G.2 report — Architectural pilot
 
-Date: 2026-12-16 · Status: **final review done (2026-12-17); GN-1 closure in this report; G.3 not started; PR #27 not merged** · Branch `enhanced/g2-architectural-pilot` → PR #27 into the integration branch `enhanced/photorealistic-simulation` (`e2acacf`) · Plan: [MASTER_PLAN.md](../enhanced/MASTER_PLAN.md) v1.0 §13 · Art direction of K1–K3 approved on 2026-12-16 ([checkpoint](../enhanced/g2/CHECKPOINT_K1_K3.md)); art direction of the pilot and PC-G2-1/PC-G2-2 approved for the development variant on 2026-12-17, subject to new checks in G.3
+Date: 2026-12-16 · Status: **closed (2026-12-17) with GN-1 partially validated**; exhaustive measurements moved to G.6 (accelerated strategy approved by Fabricio on 2026-12-17) · Branch `enhanced/g2-architectural-pilot` → PR #27 into the integration branch `enhanced/photorealistic-simulation` (`e2acacf`) · Plan: [MASTER_PLAN.md](../enhanced/MASTER_PLAN.md) v1.0 §13 · Art direction of K1–K3 approved on 2026-12-16 ([checkpoint](../enhanced/g2/CHECKPOINT_K1_K3.md)); art direction of the pilot and PC-G2-1/PC-G2-2 approved for the development variant on 2026-12-17, subject to new checks in G.3
 
 ## Try it
 
@@ -26,8 +26,8 @@ Captures and measurements: `node --no-warnings tools/enhanced/{capture-pilot,cap
 - **Art direction adjustments** applied (bamboo, ribs, tree finish); lighting and glass deliberately left for later, as asked.
 - **In context** (`?enhanced=pilot`, development only): the passenger and researcher windows run the v1.0 mission with the pilot section; every sign, number strip, board, barrier, kiosk, wait-zone mark and the HTML are the v1.0 ones. Plan and check-in configuration **byte-identical** to the Academic Edition; navigation, collisions and exports unchanged.
 - **Checks:** typecheck · unit **289/289** · Enhanced E2E **7/7** (G.1 3/3; G.2 4/4: release, escort mission in context, researcher in context and with the sector proxy ≤ 60 calls) · full E2E suite on a clean clone of `70b839d` **126/128 + the 2 tests interrupted by a lid-closed sleep, re-run alone: passed** · geometric validation of the section by category · **HRI invariance (minimal, §14.3): 45 signal measurements, ΔE2000 ≤ 0.57, every contrast criterion met, noise floor 0** · memory back to the v1.0 baseline after every release · 0 external requests.
-- **Benchmark (GN-1): partial.** On mains power with the optimised build: A/B complete and within every Balanced budget; check-in only 1 of 6 pilot runs (the browser closed during run 2, cause not identified) and the sector cost proxy not benchmarked. Where measured, the researcher stays at ≤ 54 calls (≤ 60). **GN-1 is not confirmed** (§4).
-- **GN-1…GN-7:** GN-2, GN-3, GN-4, GN-5 (AI-assisted review), GN-6 and GN-7 **met**; **GN-1 not confirmed** (partial benchmark, open browser-closure issue); PC-G2-1 and PC-G2-2 approved for the development variant (§5).
+- **Benchmark (GN-1): partially validated** (see §4.4). On mains power with the optimised build: A/B complete and within every Balanced budget; check-in only 1 of 6 pilot runs (the browser closed during run 2, cause not identified) and the sector cost proxy not benchmarked. Where measured, the researcher stays at ≤ 54 calls (≤ 60). **GN-1 is not confirmed** (§4).
+- **GN-1…GN-7:** GN-2, GN-3, GN-4, GN-5 (AI-assisted review), GN-6 and GN-7 **met**; **GN-1 partially validated** (§4.4; exhaustive protocol in G.6); PC-G2-1 and PC-G2-2 approved for the development variant (§5).
 
 ## 1. What was built
 
@@ -149,6 +149,12 @@ Mean FPS 59.8–60 and frames > 50 ms ≤ 0.04 % in every valid run of both vari
 - **Margin in the section itself:** researcher check-in 54 of 60 calls (10 %), programs 25 of 30 (17 %): within the budget, below a 20 % margin. The plan asks the 20 % margin of the **extrapolated full sector**, which replaces more v1.0 objects (whose batches then disappear).
 - **Full-sector extrapolation:** the sector cost proxy (`?enhanced=sector`) could **not** be benchmarked (see 4.3). Only a non-protocol reading exists (8 s, 1600 × 1000, check-in, guiding): researcher 44 calls (margin 27 %), passenger 38, programs 22 (margin 27 %), textures 123 MB (36 %), triangles 183 k (69 %), GPU p95 6.4 ms; and the E2E (researcher at rest 41). These point to a pass but **are not the protocol measurement**.
 
+### 4.4 Short check and closure (accelerated strategy, 2026-12-17)
+- **Sector cost proxy, check-in, both windows** (`2026-12-17-enhanced-g2-sector-checkin-short.json`; build `7536656`, 1 run per configuration, **on battery, load 7–9**: not the protocol conditions): passenger max **39** calls, researcher max **45** (budget 60, **margin 25 %**), triangles max 184 k (margin 69 %), programs 22 (margin 27 %), textures 123 MB (36 %), geometry 12 MB, JS heap 50–71 MB, GPU p95 at 1080 3.5 / 4.4 ms, CPU p95 0.9 / 5.0 ms, presentation p95 17.6 ms, 60 FPS; 4 sessions verified. **Every Balanced budget with ≥ 20 % margin** in this short check.
+- **Pilot check-in, short:** the first page load timed out waiting for «Empezar» (load 8.6, battery); a direct functional check right after: «Empezar» in 0.39 s, pilot and researcher ready, robot guiding.
+- **Browser closures of 10:20 UTC:** no crash report and no memory-pressure event; each new Chrome window opened by three different tools closed within seconds, one tool completed a measurement before (scene ready: cold 0.63 s, warm 0.46 s, 577 KB) — most likely closed from outside; not a fault of the pilot as far as can be told.
+- **GN-1: partially validated.** Not claimed as passed under the original protocol (3 runs per configuration on mains power for every variant). The exhaustive measurements move to **G.6**.
+
 ### 4.3 Not completed — kept as evidence
 | Run | Record |
 |---|---|
@@ -160,7 +166,7 @@ Mean FPS 59.8–60 and frames > 50 ms ≤ 0.04 % in every valid run of both vari
 ## 5. Go / no-go (Master Plan §13.7)
 | Criterion | Status | Evidence |
 |---|---|---|
-| GN-1 Balanced meets §8.2 in context; full-sector extrapolation within it with ≥ 20 % margin | **not confirmed** | A/B complete and within budget; check-in 1 of 6 pilot runs within budget; sector proxy not benchmarked (non-protocol reading with ≥ 27 % margin); browser closed during a pilot run, cause open (§4) |
+| GN-1 Balanced meets §8.2 in context; full-sector extrapolation within it with ≥ 20 % margin | **partially validated** | A/B complete and within budget (protocol); check-in pilot 1 protocol run within budget; sector proxy short check within every budget with ≥ 20 % margin (researcher 45/60); exhaustive protocol moved to G.6 (§4.4) |
 | GN-2 minimal per-signal HRI comparison passes at matched resolution; every intended difference has its perceptual-change entry | **met**; entries approved for the development variant (2026-12-17) | §3.3; PC-G2-1, PC-G2-2 |
 | GN-3 geometric validation by category; grid, plan and configuration unchanged | **met** | §3.2 |
 | GN-4 pipeline reproducible | **met** | `build-assets.ts --check` byte-identical; privacy check of every `.blend` |
@@ -193,4 +199,4 @@ D-048 (collision band 0–2.00 m, from Master Plan §5.11) recorded in [DECISION
 | Documentation | this report, `DECISIONS.md` (D-048), `docs/enhanced/PERCEPTUAL_CHANGES.md` (PC-G2-1, PC-G2-2), `assets/MANIFEST.md` |
 
 ## 9. Next
-GN-1 is not confirmed: to close it, the check-in runs of the pilot and the sector cost proxy must be completed under the protocol and the browser closure explained. Per the review of 2026-12-17, PR #27 is not merged and G.3 is not started until then.
+G.2 closed with GN-1 partially validated; pending for G.6: the full protocol (3 runs per configuration on mains power) for the pilot and the sector in check-in, scene ready cold/warm, the full E2E suite. Next: G.3 (lighting and materials), G.4 (full terminal), G.5 (Compañero), with short validations (accelerated strategy).
