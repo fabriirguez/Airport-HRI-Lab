@@ -27,7 +27,7 @@
 
 **Airport HRI Lab** is a 3D web simulator for studying how passengers interact with an airport service robot that guides them to their check-in counter. It is an academic instrument, not a game or a visual demo. It supports usability techniques such as heuristic evaluation, performance tests, Wizard of Oz and retrospective tests, and every session can be exported as traceable data.
 
-**Contents:** [Overview](#project-overview) · [Live simulation](#live-simulation) · [Architectural engineering](#architectural-engineering) · [Robot engineering](#robot-engineering) · [Software architecture](#software-architecture) · [HRI research methodology](#hri-research-methodology) · [Verification results](#verification-results) · [Getting started](#getting-started) · [Technical documentation](#technical-documentation) · [Limitations](#limitations) · [Citation and references](#citation-and-references)
+**Contents:** [Overview](#project-overview) · [Live simulation](#live-simulation) · [Architectural engineering](#architectural-engineering) · [Robot engineering](#robot-engineering) · [Software architecture](#software-architecture) · [HRI research methodology](#hri-research-methodology) · [Verification results](#verification-results) · [Editions](#editions) · [Getting started](#getting-started) · [Technical documentation](#technical-documentation) · [Limitations](#limitations) · [Citation and references](#citation-and-references)
 
 ## Project overview
 
@@ -37,7 +37,7 @@
 | **Simulated robot** | «Compañero», an industrial design of this project (D-024, D-025). Its dimensions and kinematics are **simulation assumptions**, not specifications of a real robot. |
 | **Scenario** | The check-in sector of level 2 of Terminal 4 at Adolfo Suárez Madrid-Barajas: 144 × 80 m with islands R2–R5. It is a didactic reconstruction from public references, not an official Aena drawing (D-021, D-028). Two scenarios: the A/B mission (counters A and B) and a check-in configuration with fictitious airlines and flights and a didactic counter numbering (D-028). |
 | **Academic context** | Course «Robótica de Servicio», UCJC · Ingeniería en Robótica e IA. Cases C01–C10 come from the approved master document, Maestro v1 (approved Spanish [original](docs/history/es/docs/academic/Airport_HRI_Lab_Maestro_v1.md); [English translation](docs/academic/Airport_HRI_Lab_Maestro_v1.md)), and requirements R1–R15 from the [context document](docs/academic/AIRPORT_HRI_LAB_CONTEXTO.md). |
-| **Status** | Development closed at the tag `final-2026-12-11` (`7976663`). This branch adds the engineering documentation (phases A–E) without changing `src/` or `tests/`. |
+| **Status** | Academic Edition: development closed at the tag `final-2026-12-11` (`7976663`); its engineering documentation (phases A–E) did not modify `src/` or `tests/`. Enhanced Edition v1.0: a visual upgrade of the same simulator, release candidate ([Editions](#editions)). |
 
 ## Live simulation
 
@@ -181,6 +181,39 @@ The ten cases of the course apply usability techniques to the guided walk to a c
 
 Sources of every figure: [docs/assets/readme/facts.json](docs/assets/readme/facts.json), computed by `tools/docs/readme/facts.ts`; the [validation reports](docs/technical/validation/README.md) for the documentation figures; [PHASE_3_BLOCK10_REPORT.md](docs/phases/PHASE_3_BLOCK10_REPORT.md) §8 for the end-to-end tests; and [bench/results/](bench/results/) for the performance rehearsal.
 
+## Editions
+
+The same simulator ships in two editions. The **Academic Edition** is the instrument of the course and the reference for every result reported above; the **Enhanced Edition** is a visual upgrade of the same build for new studies and demonstrations. Both draw a didactic reconstruction inspired by T4, not an official replica.
+
+| | Academic Edition v1.0 | Enhanced Edition v1.0 (release candidate) |
+|---|---|---|
+| Where | tags `academic-edition-v1.0` and `final-2026-12-11` | branch `enhanced/photorealistic-simulation`; `main` only after approval (D-046) |
+| Scene | procedural v1.0 scene | own kit of 15 Blender modules placed from the same floor plan and check-in configuration (D-041) |
+| Graphics profile (`?gfx=`) | — | `legacy` (default: the Academic scene, unchanged) · `balanced` (studies) · `cinematic` (demonstrations); `performance` disabled (D-050) |
+| Robot «Compañero» | v1.0 | same geometry, dimensions and signals; industrial finish and recorded perceptual changes (D-051) |
+| Mission, navigation, HRI signals | v1.0 | unchanged; signals compared one by one with `legacy` |
+| Exported sessions | `session@0.2` | `session@0.3`: the graphics identity of each session (D-049); older files stay readable |
+| Network | none | none: the kit (0.8 MB) is in the repository and verified by SHA-256 before drawing |
+
+<p align="center">
+  <img src="docs/enhanced/release/terminal-cinematic.jpg" alt="Enhanced Edition, Cinematic profile: real capture of the check-in hall of the simulator with the Y-shaped trees, the undulating roof, the facades and the check-in islands" width="100%">
+</p>
+<p align="center">
+  <img src="docs/enhanced/release/companero-cinematic.jpg" alt="Enhanced Edition, Cinematic profile: real capture of the robot Compañero guiding in the check-in hall, with its screen, light band and pennant" width="100%">
+</p>
+<p align="center"><sub>Real captures of the Enhanced Edition release candidate (Cinematic profile, development view of the simulator, headless Chrome). Didactic reconstruction inspired by T4, not an official replica; fictitious airlines and flights.</sub></p>
+
+Run it (the researcher window must use the same profile as the passenger window; it warns otherwise):
+
+```
+npm install --legacy-peer-deps
+npm run build && npm run preview  # http://localhost:4173
+# passenger: /?gfx=balanced           researcher: /?view=researcher&gfx=balanced
+# demonstrations: &gfx=cinematic      Academic scene: no gfx parameter
+```
+
+Changes and validation: [CHANGELOG.md](CHANGELOG.md) · [release notes](docs/enhanced/RELEASE_NOTES_v1.0.md) · [Enhanced Edition documents](docs/enhanced/README.md) · [perceptual changes](docs/enhanced/PERCEPTUAL_CHANGES.md).
+
 ## Getting started
 
 Requirements: Node ≥ 23.6 and Google Chrome.
@@ -189,9 +222,9 @@ Requirements: Node ≥ 23.6 and Google Chrome.
 npm install --legacy-peer-deps
 npm run dev                       # http://localhost:5173 → passenger view
                                   # http://localhost:5173/?view=researcher → researcher view, in another window
-npm run typecheck && npm test     # tsc strict + 252 unit tests
+npm run typecheck && npm test     # tsc strict + unit tests
 npm run build && npm run preview  # static build, no network, as in the classroom
-npm run e2e                       # 122 Playwright tests on the production build
+npm run e2e                       # Playwright tests on the production build
 ```
 
 The passenger presses «Empezar» ("Start"), walks to the robot (W/A/S/D or the arrows), uses its screen («Pedir ayuda» → «Mostrador A» → «Guíame») and follows it. Scenarios, conditions, Wizard of Oz, replay and inspection: [docs/USAGE.md](docs/USAGE.md). The documentation tools (sheets, models, renders, validations) have their own guide: [tools/docs/README.md](tools/docs/README.md).

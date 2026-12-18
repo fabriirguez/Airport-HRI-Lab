@@ -1,0 +1,212 @@
+{
+  "note": "EG-8 lifecycle (tools/enhanced/lifecycle.ts): 10 load/release cycles of the Enhanced kit (whole terminal, tier balanced) on one page after one warm-up cycle; renderer memory after each release vs the Legacy baseline; JS heap after forced GC; headless Chrome, external requests blocked.",
+  "date": "2026-12-18T12:54:01.366Z",
+  "chrome": "159.0.8154.108",
+  "baseline": {
+    "calls": 93,
+    "triangles": 33470,
+    "geometries": 93,
+    "textures": 21,
+    "programs": 10
+  },
+  "heapStartMB": 15.8,
+  "rows": [
+    {
+      "cycle": 1,
+      "enhanced": {
+        "calls": 54,
+        "triangles": 185586,
+        "geometries": 104,
+        "textures": 29,
+        "programs": 24
+      },
+      "legacy": {
+        "calls": 93,
+        "triangles": 33470,
+        "geometries": 93,
+        "textures": 21,
+        "programs": 10
+      },
+      "held": {},
+      "heapMB": 16.24
+    },
+    {
+      "cycle": 2,
+      "enhanced": {
+        "calls": 54,
+        "triangles": 185586,
+        "geometries": 104,
+        "textures": 29,
+        "programs": 24
+      },
+      "legacy": {
+        "calls": 93,
+        "triangles": 33470,
+        "geometries": 93,
+        "textures": 21,
+        "programs": 10
+      },
+      "held": {},
+      "heapMB": 16.38
+    },
+    {
+      "cycle": 3,
+      "enhanced": {
+        "calls": 54,
+        "triangles": 185586,
+        "geometries": 104,
+        "textures": 29,
+        "programs": 24
+      },
+      "legacy": {
+        "calls": 93,
+        "triangles": 33470,
+        "geometries": 93,
+        "textures": 21,
+        "programs": 10
+      },
+      "held": {},
+      "heapMB": 16.76
+    },
+    {
+      "cycle": 4,
+      "enhanced": {
+        "calls": 54,
+        "triangles": 185586,
+        "geometries": 104,
+        "textures": 29,
+        "programs": 24
+      },
+      "legacy": {
+        "calls": 93,
+        "triangles": 33470,
+        "geometries": 93,
+        "textures": 21,
+        "programs": 10
+      },
+      "held": {},
+      "heapMB": 16.82
+    },
+    {
+      "cycle": 5,
+      "enhanced": {
+        "calls": 54,
+        "triangles": 185586,
+        "geometries": 104,
+        "textures": 29,
+        "programs": 24
+      },
+      "legacy": {
+        "calls": 93,
+        "triangles": 33470,
+        "geometries": 93,
+        "textures": 21,
+        "programs": 10
+      },
+      "held": {},
+      "heapMB": 16.62
+    },
+    {
+      "cycle": 6,
+      "enhanced": {
+        "calls": 54,
+        "triangles": 185586,
+        "geometries": 104,
+        "textures": 29,
+        "programs": 24
+      },
+      "legacy": {
+        "calls": 93,
+        "triangles": 33470,
+        "geometries": 93,
+        "textures": 21,
+        "programs": 10
+      },
+      "held": {},
+      "heapMB": 16.7
+    },
+    {
+      "cycle": 7,
+      "enhanced": {
+        "calls": 54,
+        "triangles": 185586,
+        "geometries": 104,
+        "textures": 29,
+        "programs": 24
+      },
+      "legacy": {
+        "calls": 93,
+        "triangles": 33470,
+        "geometries": 93,
+        "textures": 21,
+        "programs": 10
+      },
+      "held": {},
+      "heapMB": 17.05
+    },
+    {
+      "cycle": 8,
+      "enhanced": {
+        "calls": 54,
+        "triangles": 185586,
+        "geometries": 104,
+        "textures": 29,
+        "programs": 24
+      },
+      "legacy": {
+        "calls": 93,
+        "triangles": 33470,
+        "geometries": 93,
+        "textures": 21,
+        "programs": 10
+      },
+      "held": {},
+      "heapMB": 16.86
+    },
+    {
+      "cycle": 9,
+      "enhanced": {
+        "calls": 54,
+        "triangles": 185586,
+        "geometries": 104,
+        "textures": 29,
+        "programs": 24
+      },
+      "legacy": {
+        "calls": 93,
+        "triangles": 33470,
+        "geometries": 93,
+        "textures": 21,
+        "programs": 10
+      },
+      "held": {},
+      "heapMB": 16.92
+    },
+    {
+      "cycle": 10,
+      "enhanced": {
+        "calls": 54,
+        "triangles": 185586,
+        "geometries": 104,
+        "textures": 29,
+        "programs": 24
+      },
+      "legacy": {
+        "calls": 93,
+        "triangles": 33470,
+        "geometries": 93,
+        "textures": 21,
+        "programs": 10
+      },
+      "held": {},
+      "heapMB": 16.99
+    }
+  ],
+  "checks": {
+    "memoryBackToBaseline": true,
+    "registryEmpty": true,
+    "heapGrowthMB": 1.14,
+    "heapGrowthWithin5MB": true,
+    "external": 0
+  }
+}

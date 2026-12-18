@@ -4,13 +4,14 @@
 // Noise floor first: `legacy` is captured three times (fresh page loads) and the tolerances are read against that floor.
 // Pixels: mean sRGB of a 7 × 7 window at a probe point on the visible face of each part (PilotApp.tsx ROBOT_PROBES, SIGN_PROBES).
 // Usage: npx vite build && npx vite preview --port 4174 --host 127.0.0.1 &
-//        node --no-warnings tools/enhanced/hri-invariance.ts http://127.0.0.1:4174
+//        node --no-warnings tools/enhanced/hri-invariance.ts http://127.0.0.1:4174 [tier] [out dir] [section|terminal]
 import { chromium } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const BASE = process.argv[2] ?? 'http://127.0.0.1:4174';
 const TIER = process.argv[3] ?? 'g2'; // G.3: the lighting tier of the profile measured (g2 = the G.2 pilot look)
 const OUT = process.argv[4] ?? 'docs/enhanced/g2';
+const SCOPE = process.argv[5] ?? 'section'; // G.6: 'terminal' = the scene of the Enhanced profiles in sessions
 const LOOKS = ['idle', 'help', 'guiding', 'paused', 'waiting', 'arrived'];
 const LEGACY_REPEATS = 3;
 type RGB = [number, number, number];
@@ -49,7 +50,7 @@ const external: string[] = [];
 await context.route('**/*', (route) => { const u = new URL(route.request().url()); if (u.hostname === '127.0.0.1' || u.hostname === 'localhost' || u.protocol === 'data:' || u.protocol === 'blob:') return route.continue(); external.push(u.href); return route.abort(); });
 const page = await context.newPage();
 async function sample(variant: string, station: string, look: string): Promise<Sample> {
-  await page.goto(`${BASE}/?view=enhanced-pilot&variant=${variant}&tier=${TIER}&station=${station}&look=${look}&ui=0`);
+  await page.goto(`${BASE}/?view=enhanced-pilot&variant=${variant}&tier=${TIER}&station=${station}&look=${look}&scope=${SCOPE}&ui=0`);
   await page.waitForFunction(() => (window as unknown as { __hriPilot?: { state(): { ready: boolean } } }).__hriPilot?.state().ready === true, undefined, { timeout: 60_000 });
   await page.waitForTimeout(1500);
   return page.evaluate(() => (window as unknown as { __hriPilotProbe: { sample(r: number): Sample } }).__hriPilotProbe.sample(3));

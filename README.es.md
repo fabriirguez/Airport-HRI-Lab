@@ -27,7 +27,7 @@
 
 **Airport HRI Lab** es un simulador web 3D para estudiar cómo interactúan los pasajeros con un robot de servicio aeroportuario que los guía hasta su mostrador de facturación. Es un instrumento académico, no un videojuego ni una demo visual. Da soporte a técnicas de usabilidad como la evaluación heurística, el test de rendimiento, el Mago de Oz y el test retrospectivo, y cada sesión puede exportarse como datos trazables.
 
-**Contenido:** [Visión general](#visión-general) · [Simulación en vivo](#simulación-en-vivo) · [Ingeniería arquitectónica](#ingeniería-arquitectónica) · [Ingeniería del robot](#ingeniería-del-robot) · [Arquitectura de software](#arquitectura-de-software) · [Metodología de investigación HRI](#metodología-de-investigación-hri) · [Resultados de verificación](#resultados-de-verificación) · [Puesta en marcha](#puesta-en-marcha) · [Documentación técnica](#documentación-técnica) · [Limitaciones](#limitaciones) · [Cita y referencias](#cita-y-referencias)
+**Contenido:** [Visión general](#visión-general) · [Simulación en vivo](#simulación-en-vivo) · [Ingeniería arquitectónica](#ingeniería-arquitectónica) · [Ingeniería del robot](#ingeniería-del-robot) · [Arquitectura de software](#arquitectura-de-software) · [Metodología de investigación HRI](#metodología-de-investigación-hri) · [Resultados de verificación](#resultados-de-verificación) · [Ediciones](#ediciones) · [Puesta en marcha](#puesta-en-marcha) · [Documentación técnica](#documentación-técnica) · [Limitaciones](#limitaciones) · [Cita y referencias](#cita-y-referencias)
 
 ## Visión general
 
@@ -37,7 +37,7 @@
 | **Robot simulado** | «Compañero», un diseño industrial propio del proyecto (D-024, D-025). Sus dimensiones y su cinemática son **supuestos de simulación**, no especificaciones de un robot real. |
 | **Escenario** | El sector de facturación de la planta 2 de la Terminal 4 de Adolfo Suárez Madrid-Barajas: 144 × 80 m con las islas R2–R5. Es una reconstrucción didáctica a partir de referencias públicas, no un plano oficial de Aena (D-021, D-028). Dos escenarios: la misión A/B (mostradores A y B) y una configuración de facturación con compañías y vuelos ficticios y una numeración didáctica de los mostradores (D-028). |
 | **Contexto académico** | Asignatura «Robótica de Servicio», UCJC · Ingeniería en Robótica e IA. Los casos C01–C10 proceden del documento maestro aprobado, el Maestro v1 ([original](docs/history/es/docs/academic/Airport_HRI_Lab_Maestro_v1.md) aprobado, en español; [traducción al inglés](docs/academic/Airport_HRI_Lab_Maestro_v1.md)), y los requisitos R1–R15, del [documento de contexto](docs/academic/AIRPORT_HRI_LAB_CONTEXTO.md). |
-| **Estado** | Desarrollo cerrado en la etiqueta `final-2026-12-11` (`7976663`). Esta rama añade la documentación de ingeniería (fases A–E) sin modificar `src/` ni `tests/`. |
+| **Estado** | Academic Edition: desarrollo cerrado en la etiqueta `final-2026-12-11` (`7976663`); su documentación de ingeniería (fases A–E) no modificó `src/` ni `tests/`. Enhanced Edition v1.0: mejora visual del mismo simulador, candidata a versión ([Ediciones](#ediciones)). |
 
 ## Simulación en vivo
 
@@ -181,6 +181,39 @@ Los diez casos de la asignatura aplican técnicas de usabilidad al recorrido gui
 
 Origen de cada cifra: [docs/assets/readme/facts.json](docs/assets/readme/facts.json), calculado por `tools/docs/readme/facts.ts`; los [informes de validación](docs/technical/validation/README.md) para las cifras de la documentación; [PHASE_3_BLOCK10_REPORT.md](docs/phases/PHASE_3_BLOCK10_REPORT.md) §8 para las pruebas de extremo a extremo; y [bench/results/](bench/results/) para el ensayo de rendimiento.
 
+## Ediciones
+
+El mismo simulador se distribuye en dos ediciones. La **Academic Edition** es el instrumento de la asignatura y la referencia de todos los resultados de arriba; la **Enhanced Edition** es una mejora visual de la misma compilación para nuevos estudios y demostraciones. Ambas dibujan una reconstrucción didáctica inspirada en la T4, no una réplica oficial.
+
+| | Academic Edition v1.0 | Enhanced Edition v1.0 (candidata) |
+|---|---|---|
+| Dónde | etiquetas `academic-edition-v1.0` y `final-2026-12-11` | rama `enhanced/photorealistic-simulation`; en `main` solo tras su aprobación (D-046) |
+| Escena | escena procedimental v1.0 | kit propio de 15 módulos de Blender colocados desde el mismo plano y la misma configuración de facturación (D-041) |
+| Perfil gráfico (`?gfx=`) | — | `legacy` (por defecto: la escena Academic, sin cambios) · `balanced` (estudios) · `cinematic` (demostraciones); `performance` deshabilitado (D-050) |
+| Robot «Compañero» | v1.0 | misma geometría, dimensiones y señales; acabado industrial y cambios perceptivos registrados (D-051) |
+| Misión, navegación, señales HRI | v1.0 | sin cambios; señales comparadas una a una con `legacy` |
+| Sesiones exportadas | `session@0.2` | `session@0.3`: la identidad gráfica de cada sesión (D-049); los archivos anteriores se siguen leyendo |
+| Red | ninguna | ninguna: el kit (0,8 MB) está en el repositorio y se verifica por SHA-256 antes de dibujarlo |
+
+<p align="center">
+  <img src="docs/enhanced/release/terminal-cinematic.jpg" alt="Enhanced Edition, perfil Cinematic: captura real del vestíbulo de facturación del simulador con los árboles en Y, la cubierta ondulada, las fachadas y las islas de facturación" width="100%">
+</p>
+<p align="center">
+  <img src="docs/enhanced/release/companero-cinematic.jpg" alt="Enhanced Edition, perfil Cinematic: captura real del robot Compañero guiando en el vestíbulo de facturación, con su pantalla, su banda de luz y su banderín" width="100%">
+</p>
+<p align="center"><sub>Capturas reales de la candidata de la Enhanced Edition (perfil Cinematic, vista de desarrollo del simulador, Chrome sin interfaz). Reconstrucción didáctica inspirada en la T4, no una réplica oficial; aerolíneas y vuelos ficticios.</sub></p>
+
+Para ejecutarla (la ventana del investigador debe usar el mismo perfil que la del pasajero; si no, lo avisa):
+
+```
+npm install --legacy-peer-deps
+npm run build && npm run preview  # http://localhost:4173
+# pasajero: /?gfx=balanced            investigador: /?view=researcher&gfx=balanced
+# demostraciones: &gfx=cinematic      escena Academic: sin parámetro gfx
+```
+
+Cambios y validación: [CHANGELOG.md](CHANGELOG.md) · [notas de la versión](docs/enhanced/RELEASE_NOTES_v1.0.md) (en inglés) · [documentos de la Enhanced Edition](docs/enhanced/README.md) · [cambios perceptivos](docs/enhanced/PERCEPTUAL_CHANGES.md).
+
 ## Puesta en marcha
 
 Requisitos: Node ≥ 23.6 y Google Chrome.
@@ -189,9 +222,9 @@ Requisitos: Node ≥ 23.6 y Google Chrome.
 npm install --legacy-peer-deps
 npm run dev                       # http://localhost:5173 → vista del pasajero
                                   # http://localhost:5173/?view=researcher → vista del investigador, en otra ventana
-npm run typecheck && npm test     # tsc estricto + 252 pruebas unitarias
+npm run typecheck && npm test     # tsc estricto + pruebas unitarias
 npm run build && npm run preview  # versión estática, sin red, como en el aula
-npm run e2e                       # 122 pruebas de Playwright sobre la compilación de producción
+npm run e2e                       # pruebas de Playwright sobre la compilación de producción
 ```
 
 El pasajero pulsa «Empezar», camina hasta el robot (W/A/S/D o las flechas), usa su pantalla («Pedir ayuda» → «Mostrador A» → «Guíame») y lo sigue. Escenarios, condiciones, Mago de Oz, reproducción e inspección: [docs/USAGE.md](docs/USAGE.md) (en inglés). Las herramientas de la documentación (láminas, modelos, renders, validaciones) tienen su propia guía: [tools/docs/README.md](tools/docs/README.md).

@@ -1,0 +1,3917 @@
+{
+  "protocol": "M-9 / F1-14: 2-minute defense rehearsal at x1, passenger + researcher windows, rAF frame intervals",
+  "machine": {
+    "scenario": "ab",
+    "choice": "Mostrador A",
+    "query": "&probe=frame&gfx=balanced",
+    "researcherQuery": "&probe=frame&gfx=balanced",
+    "chromeArgs": [],
+    "headless": true,
+    "loadAvgAtStart": [
+      10.94,
+      14.19,
+      10.28
+    ],
+    "model": "MacBook Air · Apple M2 · 8 GB",
+    "display": "2880 x 1864 Retina",
+    "macos": "26.5",
+    "chrome": "Google Chrome 159.0.8154.108",
+    "power": "Now drawing from 'AC Power' -InternalBattery-0 (id=22741091) 30%; charging; 11:52 remaining present: true",
+    "commit": "9adac1d",
+    "treeClean": true,
+    "date": "2026-12-18T13:01:15.597Z"
+  },
+  "results": [
+    {
+      "config": "1920x1080 @ DPR 1",
+      "run": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "dpr": 1,
+      "passengerRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "researcherRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "passengerVisible": "visible",
+      "researcherVisible": "visible",
+      "passengerRender": {
+        "calls": 34,
+        "triangles": 160626,
+        "lines": 0,
+        "geometries": 34,
+        "textures": 23,
+        "bufferWidth": 1920,
+        "bufferHeight": 1080,
+        "pixelRatio": 1,
+        "robot": {
+          "model": "ConceptB-Companero",
+          "look": "guiding",
+          "front": {
+            "title": "Vamos al Mostrador A",
+            "big": null,
+            "sub": "Pulsa «Detener» en la pantalla",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "rear": {
+            "title": "Sígueme",
+            "big": "A",
+            "sub": "Mostrador A",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "flag": "A"
+        },
+        "hasCheckin": false
+      },
+      "researcherRender": {
+        "calls": 34,
+        "triangles": 25746,
+        "lines": 0,
+        "geometries": 33,
+        "textures": 21,
+        "bufferWidth": 560,
+        "bufferHeight": 760,
+        "pixelRatio": 1,
+        "robot": {
+          "model": "ConceptB-Companero",
+          "look": "guiding",
+          "front": {
+            "title": "Vamos al Mostrador A",
+            "big": null,
+            "sub": "Pulsa «Detener» en la pantalla",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "rear": {
+            "title": "Sígueme",
+            "big": "A",
+            "sub": "Mostrador A",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "flag": "A"
+        },
+        "hasCheckin": false
+      },
+      "jsHeapMB": 42.3,
+      "passenger": {
+        "frames": 5755,
+        "seconds": 110.7,
+        "avgFps": 52,
+        "p50Ms": 16.7,
+        "p95Ms": 16.8,
+        "p99Ms": 49.9,
+        "maxMs": 2049.8,
+        "over33msPct": 1.08,
+        "over50msPct": 0.85
+      },
+      "researcher": {
+        "frames": 5745,
+        "seconds": 111.5,
+        "avgFps": 51.5,
+        "p50Ms": 16.7,
+        "p95Ms": 16.8,
+        "p99Ms": 50,
+        "maxMs": 2316.6,
+        "over33msPct": 1.2,
+        "over50msPct": 0.92
+      },
+      "script": [
+        "attempt 1: closed at 43.8 s",
+        "export click at 43.8 s",
+        "download done at 44.0 s",
+        "attempt 1: researcher showed the 3 s dwell 69 ms after zone entry; bench saw it yes (25 samples); exported appVersion 0.4.0-b9, build 9adac1d9bd16 (tree clean: true), conditions {\"following\":\"fixed\",\"collisions\":\"off\",\"control\":\"scripted\",\"channel\":\"screen\",\"graphics\":\"balanced\"}; closed success_independent (errors 0, helps 0)",
+        "reset click at 44.2 s",
+        "attempt 2: closed at 98.0 s",
+        "export click at 98.0 s",
+        "download done at 98.7 s",
+        "attempt 2: researcher showed the 3 s dwell 20 ms after zone entry; bench saw it yes (13 samples); exported appVersion 0.4.0-b9, build 9adac1d9bd16 (tree clean: true), conditions {\"following\":\"fixed\",\"collisions\":\"off\",\"control\":\"scripted\",\"channel\":\"screen\",\"graphics\":\"balanced\"}; closed success_independent (errors 0, helps 0)",
+        "reset click at 100.0 s",
+        "attempt 3: timeout at 1034.8 s"
+      ],
+      "slowFramesOver50ms": {
+        "passenger": [
+          {
+            "atS": 74.41,
+            "ms": 99.9
+          },
+          {
+            "atS": 75.62,
+            "ms": 100
+          },
+          {
+            "atS": 76.11,
+            "ms": 100
+          },
+          {
+            "atS": 76.24,
+            "ms": 133.2
+          },
+          {
+            "atS": 76.29,
+            "ms": 50.1
+          },
+          {
+            "atS": 76.67,
+            "ms": 83.4
+          },
+          {
+            "atS": 77.27,
+            "ms": 66.7
+          },
+          {
+            "atS": 79.96,
+            "ms": 83.3
+          },
+          {
+            "atS": 80.39,
+            "ms": 400
+          },
+          {
+            "atS": 80.69,
+            "ms": 233.3
+          },
+          {
+            "atS": 80.76,
+            "ms": 66.7
+          },
+          {
+            "atS": 80.92,
+            "ms": 66.7
+          },
+          {
+            "atS": 81.29,
+            "ms": 66.6
+          },
+          {
+            "atS": 81.41,
+            "ms": 116.8
+          },
+          {
+            "atS": 81.91,
+            "ms": 250.1
+          },
+          {
+            "atS": 83.06,
+            "ms": 133.3
+          },
+          {
+            "atS": 83.16,
+            "ms": 100.1
+          },
+          {
+            "atS": 83.49,
+            "ms": 333.3
+          },
+          {
+            "atS": 84.59,
+            "ms": 66.6
+          },
+          {
+            "atS": 84.79,
+            "ms": 200
+          },
+          {
+            "atS": 85.91,
+            "ms": 1116.6
+          },
+          {
+            "atS": 87.87,
+            "ms": 1966.6
+          },
+          {
+            "atS": 88.87,
+            "ms": 1000
+          },
+          {
+            "atS": 88.96,
+            "ms": 83.4
+          },
+          {
+            "atS": 90.51,
+            "ms": 1549.9
+          },
+          {
+            "atS": 90.61,
+            "ms": 100
+          },
+          {
+            "atS": 91.76,
+            "ms": 116.6
+          },
+          {
+            "atS": 92.11,
+            "ms": 100
+          },
+          {
+            "atS": 94.79,
+            "ms": 66.7
+          },
+          {
+            "atS": 97.99,
+            "ms": 66.6
+          },
+          {
+            "atS": 98.19,
+            "ms": 116.7
+          },
+          {
+            "atS": 98.57,
+            "ms": 66.7
+          },
+          {
+            "atS": 99.12,
+            "ms": 83.3
+          },
+          {
+            "atS": 99.36,
+            "ms": 200.1
+          },
+          {
+            "atS": 99.46,
+            "ms": 99.9
+          },
+          {
+            "atS": 99.82,
+            "ms": 366.7
+          },
+          {
+            "atS": 100.42,
+            "ms": 116.7
+          },
+          {
+            "atS": 101.66,
+            "ms": 1199.9
+          },
+          {
+            "atS": 101.87,
+            "ms": 166.7
+          },
+          {
+            "atS": 102.82,
+            "ms": 383.3
+          },
+          {
+            "atS": 102.92,
+            "ms": 100
+          },
+          {
+            "atS": 103.07,
+            "ms": 133.3
+          },
+          {
+            "atS": 103.31,
+            "ms": 100.1
+          },
+          {
+            "atS": 107.34,
+            "ms": 100
+          },
+          {
+            "atS": 107.8,
+            "ms": 233.3
+          },
+          {
+            "atS": 108.24,
+            "ms": 83.3
+          },
+          {
+            "atS": 108.45,
+            "ms": 216.7
+          },
+          {
+            "atS": 110.5,
+            "ms": 2049.8
+          },
+          {
+            "atS": 110.6,
+            "ms": 66.7
+          }
+        ],
+        "researcher": [
+          {
+            "atS": 74.38,
+            "ms": 99.9
+          },
+          {
+            "atS": 75.58,
+            "ms": 100
+          },
+          {
+            "atS": 76.03,
+            "ms": 66.5
+          },
+          {
+            "atS": 76.1,
+            "ms": 66.8
+          },
+          {
+            "atS": 76.22,
+            "ms": 116.6
+          },
+          {
+            "atS": 76.28,
+            "ms": 66.7
+          },
+          {
+            "atS": 76.65,
+            "ms": 100
+          },
+          {
+            "atS": 77.23,
+            "ms": 66.6
+          },
+          {
+            "atS": 79.9,
+            "ms": 66.6
+          },
+          {
+            "atS": 80.23,
+            "ms": 300.1
+          },
+          {
+            "atS": 80.37,
+            "ms": 133.3
+          },
+          {
+            "atS": 80.6,
+            "ms": 183.3
+          },
+          {
+            "atS": 80.72,
+            "ms": 116.7
+          },
+          {
+            "atS": 80.78,
+            "ms": 66.6
+          },
+          {
+            "atS": 81.27,
+            "ms": 83.3
+          },
+          {
+            "atS": 81.36,
+            "ms": 100
+          },
+          {
+            "atS": 81.9,
+            "ms": 266.6
+          },
+          {
+            "atS": 83.03,
+            "ms": 133.3
+          },
+          {
+            "atS": 83.15,
+            "ms": 116.6
+          },
+          {
+            "atS": 83.46,
+            "ms": 316.7
+          },
+          {
+            "atS": 84.71,
+            "ms": 216.7
+          },
+          {
+            "atS": 85.08,
+            "ms": 366.6
+          },
+          {
+            "atS": 87.4,
+            "ms": 2316.6
+          },
+          {
+            "atS": 88.81,
+            "ms": 1416.6
+          },
+          {
+            "atS": 88.9,
+            "ms": 83.3
+          },
+          {
+            "atS": 90.46,
+            "ms": 1566.6
+          },
+          {
+            "atS": 90.73,
+            "ms": 266.7
+          },
+          {
+            "atS": 91.73,
+            "ms": 116.7
+          },
+          {
+            "atS": 92.08,
+            "ms": 100
+          },
+          {
+            "atS": 94.66,
+            "ms": 166.6
+          },
+          {
+            "atS": 94.76,
+            "ms": 66.7
+          },
+          {
+            "atS": 97.95,
+            "ms": 66.7
+          },
+          {
+            "atS": 98.16,
+            "ms": 133.3
+          },
+          {
+            "atS": 98.55,
+            "ms": 66.6
+          },
+          {
+            "atS": 99.1,
+            "ms": 83.4
+          },
+          {
+            "atS": 99.36,
+            "ms": 233.3
+          },
+          {
+            "atS": 99.78,
+            "ms": 416.6
+          },
+          {
+            "atS": 100.4,
+            "ms": 116.7
+          },
+          {
+            "atS": 101.65,
+            "ms": 1216.7
+          },
+          {
+            "atS": 101.85,
+            "ms": 166.7
+          },
+          {
+            "atS": 102.8,
+            "ms": 383.3
+          },
+          {
+            "atS": 102.9,
+            "ms": 100
+          },
+          {
+            "atS": 103.05,
+            "ms": 133.4
+          },
+          {
+            "atS": 103.28,
+            "ms": 100
+          },
+          {
+            "atS": 107.21,
+            "ms": 66.6
+          },
+          {
+            "atS": 107.31,
+            "ms": 100.1
+          },
+          {
+            "atS": 107.78,
+            "ms": 233.3
+          },
+          {
+            "atS": 108.08,
+            "ms": 66.7
+          },
+          {
+            "atS": 108.2,
+            "ms": 83.2
+          },
+          {
+            "atS": 108.41,
+            "ms": 216.7
+          },
+          {
+            "atS": 110.45,
+            "ms": 2033.3
+          },
+          {
+            "atS": 110.56,
+            "ms": 66.7
+          },
+          {
+            "atS": 110.88,
+            "ms": 200.1
+          }
+        ]
+      },
+      "dwellChecks": [
+        {
+          "attempt": 1,
+          "sessionId": "S-3d706f38",
+          "appVersion": "0.4.0-b9",
+          "schema": "airport-hri-lab/session@0.3",
+          "buildCommit": "9adac1d9bd161d2d0d3b3017d1f72d3fe38bd650",
+          "buildTreeClean": true,
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off",
+            "control": "scripted",
+            "channel": "screen",
+            "graphics": "balanced"
+          },
+          "closed": {
+            "outcome": "success_independent",
+            "errors": 0,
+            "helps": 0,
+            "timeOnTaskMs": 43700,
+            "lastGuideRequestedFor": "CK-A",
+            "t_elapsed": 47300
+          },
+          "passengerEnteredZoneWall": 1797598922196,
+          "zoneSnapshotSentAt": 1797598922261,
+          "zoneSnapshotReceivedAt": 1797598922264,
+          "zoneEventReceivedAt": 1797598922297,
+          "dwellingShownAt": 1797598922265,
+          "benchFirstInZoneAt": 1797598922293,
+          "benchFirstDwellingSeenAt": 1797598922303,
+          "zoneSamples": 25,
+          "deltaMs": {
+            "enteredToSnapshotReceived": 68,
+            "enteredToEventReceived": 101,
+            "enteredToDwellingShown": 69,
+            "snapshotReceivedToShown": 1,
+            "enteredToBenchSawDwelling": 107
+          }
+        },
+        {
+          "attempt": 2,
+          "sessionId": "S-3d706f38",
+          "appVersion": "0.4.0-b9",
+          "schema": "airport-hri-lab/session@0.3",
+          "buildCommit": "9adac1d9bd161d2d0d3b3017d1f72d3fe38bd650",
+          "buildTreeClean": true,
+          "conditions": {
+            "following": "fixed",
+            "collisions": "off",
+            "control": "scripted",
+            "channel": "screen",
+            "graphics": "balanced"
+          },
+          "closed": {
+            "outcome": "success_independent",
+            "errors": 0,
+            "helps": 0,
+            "timeOnTaskMs": 53650,
+            "lastGuideRequestedFor": "CK-A",
+            "t_elapsed": 101450
+          },
+          "passengerEnteredZoneWall": 1797598976347,
+          "zoneSnapshotSentAt": 1797598976361,
+          "zoneSnapshotReceivedAt": 1797598976362,
+          "zoneEventReceivedAt": 1797598976484,
+          "dwellingShownAt": 1797598976367,
+          "benchFirstInZoneAt": 1797598976422,
+          "benchFirstDwellingSeenAt": 1797598976435,
+          "zoneSamples": 13,
+          "deltaMs": {
+            "enteredToSnapshotReceived": 15,
+            "enteredToEventReceived": 137,
+            "enteredToDwellingShown": 20,
+            "snapshotReceivedToShown": 5,
+            "enteredToBenchSawDwelling": 88
+          }
+        }
+      ],
+      "frameStats": {
+        "passenger": {
+          "frames": 5844,
+          "durationMs": 112262,
+          "presentMs": {
+            "n": 5843,
+            "max": 2049.8,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 49.9,
+            "mean": 19.213
+          },
+          "cpuMs": {
+            "n": 5844,
+            "max": 235.6,
+            "p50": 0.5,
+            "p95": 1.5,
+            "p99": 4.1,
+            "mean": 0.764
+          },
+          "gpuMs": {
+            "n": 5844,
+            "max": 14.68,
+            "p50": 2.88,
+            "p95": 4.308,
+            "p99": 6.333,
+            "mean": 2.893
+          },
+          "calls": {
+            "n": 5844,
+            "max": 35,
+            "p50": 34,
+            "p95": 34,
+            "p99": 35,
+            "mean": 32.684
+          },
+          "triangles": {
+            "n": 5844,
+            "max": 160722,
+            "p50": 160626,
+            "p95": 160626,
+            "p99": 160722,
+            "mean": 159953.342
+          },
+          "presentOver33": 62,
+          "presentOver50": 49,
+          "gpuSamples": 5844,
+          "gpuDisjointDiscarded": 0,
+          "perSecond": [
+            {
+              "s": 0,
+              "frames": 59,
+              "maxPresentMs": 33.3,
+              "maxCpuMs": 9.6,
+              "maxGpuMs": 11.31,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 1,
+              "frames": 61,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.7,
+              "maxGpuMs": 7.66,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 2,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.2,
+              "maxGpuMs": 3.74,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 3,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.7,
+              "maxGpuMs": 3.95,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 4,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.7,
+              "maxGpuMs": 8.38,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 5,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.6,
+              "maxGpuMs": 5.02,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 6,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.7,
+              "maxGpuMs": 3.67,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 7,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.9,
+              "maxGpuMs": 3.29,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 8,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.2,
+              "maxGpuMs": 3.31,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 9,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1,
+              "maxGpuMs": 4.6,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 10,
+              "frames": 60,
+              "maxPresentMs": 16.7,
+              "maxCpuMs": 1.4,
+              "maxGpuMs": 6.28,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 11,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.9,
+              "maxGpuMs": 3.28,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 12,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.7,
+              "maxGpuMs": 4.48,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 13,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.4,
+              "maxGpuMs": 3.42,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 14,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.9,
+              "maxGpuMs": 3.13,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 15,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.6,
+              "maxGpuMs": 3.09,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 16,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.6,
+              "maxGpuMs": 2.96,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 17,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.6,
+              "maxGpuMs": 3,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 18,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.4,
+              "maxGpuMs": 3.16,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 19,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.4,
+              "maxGpuMs": 2.92,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 20,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.2,
+              "maxGpuMs": 4.46,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 21,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.2,
+              "maxGpuMs": 3.97,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 22,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1,
+              "maxGpuMs": 2.92,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 23,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.9,
+              "maxGpuMs": 4.22,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 24,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.7,
+              "maxGpuMs": 3.73,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 25,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.7,
+              "maxGpuMs": 2.66,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 26,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1,
+              "maxGpuMs": 2.53,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 27,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.3,
+              "maxGpuMs": 2.46,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 28,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.5,
+              "maxGpuMs": 2.45,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 29,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.9,
+              "maxGpuMs": 2.49,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 30,
+              "frames": 60,
+              "maxPresentMs": 16.7,
+              "maxCpuMs": 3.3,
+              "maxGpuMs": 2.49,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 31,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.2,
+              "maxGpuMs": 2.7,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 32,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.6,
+              "maxGpuMs": 4.99,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 33,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.7,
+              "maxGpuMs": 2.32,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 34,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.7,
+              "maxGpuMs": 3.78,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 35,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2,
+              "maxGpuMs": 5.3,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 36,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 3.3,
+              "maxGpuMs": 6.81,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 37,
+              "frames": 60,
+              "maxPresentMs": 16.7,
+              "maxCpuMs": 1.9,
+              "maxGpuMs": 6.12,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 38,
+              "frames": 58,
+              "maxPresentMs": 49.9,
+              "maxCpuMs": 26.3,
+              "maxGpuMs": 5.02,
+              "maxCalls": 35,
+              "maxTriangles": 160722
+            },
+            {
+              "s": 39,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.6,
+              "maxGpuMs": 4.87,
+              "maxCalls": 35,
+              "maxTriangles": 160722
+            },
+            {
+              "s": 40,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 3.4,
+              "maxGpuMs": 6.56,
+              "maxCalls": 31,
+              "maxTriangles": 159334
+            },
+            {
+              "s": 41,
+              "frames": 60,
+              "maxPresentMs": 16.7,
+              "maxCpuMs": 1.4,
+              "maxGpuMs": 9.23,
+              "maxCalls": 21,
+              "maxTriangles": 153474
+            },
+            {
+              "s": 42,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.6,
+              "maxGpuMs": 6.77,
+              "maxCalls": 21,
+              "maxTriangles": 153474
+            },
+            {
+              "s": 43,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.4,
+              "maxGpuMs": 14.12,
+              "maxCalls": 21,
+              "maxTriangles": 153474
+            },
+            {
+              "s": 44,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.6,
+              "maxGpuMs": 8.36,
+              "maxCalls": 35,
+              "maxTriangles": 160722
+            },
+            {
+              "s": 45,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.7,
+              "maxGpuMs": 6.51,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 46,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.9,
+              "maxGpuMs": 7.64,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 47,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.3,
+              "maxGpuMs": 8.4,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 48,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.6,
+              "maxGpuMs": 6.67,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 49,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.5,
+              "maxGpuMs": 6.96,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 50,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.1,
+              "maxGpuMs": 3.36,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 51,
+              "frames": 60,
+              "maxPresentMs": 16.7,
+              "maxCpuMs": 1.5,
+              "maxGpuMs": 3.81,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 52,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.7,
+              "maxGpuMs": 7,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 53,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.3,
+              "maxGpuMs": 10.52,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 54,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.5,
+              "maxGpuMs": 9.22,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 55,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.8,
+              "maxGpuMs": 3.74,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 56,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.1,
+              "maxGpuMs": 3.37,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 57,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1,
+              "maxGpuMs": 6.27,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 58,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.6,
+              "maxGpuMs": 4.83,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 59,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.4,
+              "maxGpuMs": 7.1,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 60,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.5,
+              "maxGpuMs": 6.8,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 61,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.9,
+              "maxGpuMs": 3.65,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 62,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.9,
+              "maxGpuMs": 7.14,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 63,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.9,
+              "maxGpuMs": 3.72,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 64,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 3.6,
+              "maxGpuMs": 7.15,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 65,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.5,
+              "maxGpuMs": 3.18,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 66,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.7,
+              "maxGpuMs": 3.44,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 67,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.6,
+              "maxGpuMs": 3.73,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 68,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.2,
+              "maxGpuMs": 3.97,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 69,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1,
+              "maxGpuMs": 2.57,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 70,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.6,
+              "maxGpuMs": 2.87,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 71,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.2,
+              "maxGpuMs": 6.86,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 72,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.2,
+              "maxGpuMs": 3.49,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 73,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.7,
+              "maxGpuMs": 3.4,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 74,
+              "frames": 55,
+              "maxPresentMs": 99.9,
+              "maxCpuMs": 11.4,
+              "maxGpuMs": 4.35,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 75,
+              "frames": 50,
+              "maxPresentMs": 100,
+              "maxCpuMs": 43.3,
+              "maxGpuMs": 4.95,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 76,
+              "frames": 39,
+              "maxPresentMs": 133.2,
+              "maxCpuMs": 13.6,
+              "maxGpuMs": 6.02,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 77,
+              "frames": 56,
+              "maxPresentMs": 66.7,
+              "maxCpuMs": 17.3,
+              "maxGpuMs": 6.45,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 78,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 9.3,
+              "maxGpuMs": 8.52,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 79,
+              "frames": 54,
+              "maxPresentMs": 83.3,
+              "maxCpuMs": 37.5,
+              "maxGpuMs": 8.06,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 80,
+              "frames": 15,
+              "maxPresentMs": 400,
+              "maxCpuMs": 5,
+              "maxGpuMs": 4.61,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 81,
+              "frames": 34,
+              "maxPresentMs": 250.1,
+              "maxCpuMs": 11.7,
+              "maxGpuMs": 7.92,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 82,
+              "frames": 55,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 26.6,
+              "maxGpuMs": 4.56,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 83,
+              "frames": 31,
+              "maxPresentMs": 333.3,
+              "maxCpuMs": 21.5,
+              "maxGpuMs": 14.68,
+              "maxCalls": 35,
+              "maxTriangles": 160722
+            },
+            {
+              "s": 84,
+              "frames": 32,
+              "maxPresentMs": 200,
+              "maxCpuMs": 6.6,
+              "maxGpuMs": 3.8,
+              "maxCalls": 35,
+              "maxTriangles": 160722
+            },
+            {
+              "s": 85,
+              "frames": 1,
+              "maxPresentMs": 1116.6,
+              "maxCpuMs": 5,
+              "maxGpuMs": 2.16,
+              "maxCalls": 32,
+              "maxTriangles": 159622
+            },
+            {
+              "s": 87,
+              "frames": 1,
+              "maxPresentMs": 1966.6,
+              "maxCpuMs": 3.7,
+              "maxGpuMs": 2.17,
+              "maxCalls": 32,
+              "maxTriangles": 159622
+            },
+            {
+              "s": 88,
+              "frames": 2,
+              "maxPresentMs": 1000,
+              "maxCpuMs": 16.5,
+              "maxGpuMs": 2.18,
+              "maxCalls": 32,
+              "maxTriangles": 159622
+            },
+            {
+              "s": 90,
+              "frames": 26,
+              "maxPresentMs": 1549.9,
+              "maxCpuMs": 5.8,
+              "maxGpuMs": 2.63,
+              "maxCalls": 32,
+              "maxTriangles": 159622
+            },
+            {
+              "s": 91,
+              "frames": 51,
+              "maxPresentMs": 116.6,
+              "maxCpuMs": 5.4,
+              "maxGpuMs": 4.61,
+              "maxCalls": 32,
+              "maxTriangles": 159622
+            },
+            {
+              "s": 92,
+              "frames": 54,
+              "maxPresentMs": 100,
+              "maxCpuMs": 8.8,
+              "maxGpuMs": 3.3,
+              "maxCalls": 30,
+              "maxTriangles": 159362
+            },
+            {
+              "s": 93,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 11.2,
+              "maxGpuMs": 4.67,
+              "maxCalls": 32,
+              "maxTriangles": 159622
+            },
+            {
+              "s": 94,
+              "frames": 55,
+              "maxPresentMs": 66.7,
+              "maxCpuMs": 13.3,
+              "maxGpuMs": 5.61,
+              "maxCalls": 31,
+              "maxTriangles": 159620
+            },
+            {
+              "s": 95,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.6,
+              "maxGpuMs": 3.99,
+              "maxCalls": 21,
+              "maxTriangles": 153474
+            },
+            {
+              "s": 96,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.5,
+              "maxGpuMs": 3.11,
+              "maxCalls": 21,
+              "maxTriangles": 153474
+            },
+            {
+              "s": 97,
+              "frames": 57,
+              "maxPresentMs": 66.6,
+              "maxCpuMs": 3.5,
+              "maxGpuMs": 4.98,
+              "maxCalls": 21,
+              "maxTriangles": 153474
+            },
+            {
+              "s": 98,
+              "frames": 48,
+              "maxPresentMs": 116.7,
+              "maxCpuMs": 5.2,
+              "maxGpuMs": 6.84,
+              "maxCalls": 21,
+              "maxTriangles": 153474
+            },
+            {
+              "s": 99,
+              "frames": 18,
+              "maxPresentMs": 366.7,
+              "maxCpuMs": 15.1,
+              "maxGpuMs": 7.38,
+              "maxCalls": 35,
+              "maxTriangles": 160722
+            },
+            {
+              "s": 100,
+              "frames": 21,
+              "maxPresentMs": 116.7,
+              "maxCpuMs": 6.5,
+              "maxGpuMs": 5.49,
+              "maxCalls": 32,
+              "maxTriangles": 160620
+            },
+            {
+              "s": 101,
+              "frames": 10,
+              "maxPresentMs": 1199.9,
+              "maxCpuMs": 4.7,
+              "maxGpuMs": 5.54,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 102,
+              "frames": 23,
+              "maxPresentMs": 383.3,
+              "maxCpuMs": 3.1,
+              "maxGpuMs": 6.07,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 103,
+              "frames": 49,
+              "maxPresentMs": 133.3,
+              "maxCpuMs": 0.8,
+              "maxGpuMs": 4.54,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 104,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.9,
+              "maxGpuMs": 3.5,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 105,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 6.8,
+              "maxGpuMs": 6.34,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 106,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.5,
+              "maxGpuMs": 3.42,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 107,
+              "frames": 39,
+              "maxPresentMs": 233.3,
+              "maxCpuMs": 235.6,
+              "maxGpuMs": 6.61,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 108,
+              "frames": 9,
+              "maxPresentMs": 216.7,
+              "maxCpuMs": 14.2,
+              "maxGpuMs": 7.09,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 110,
+              "frames": 26,
+              "maxPresentMs": 2049.8,
+              "maxCpuMs": 2.4,
+              "maxGpuMs": 5.34,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 111,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 20.3,
+              "maxGpuMs": 7.12,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 112,
+              "frames": 15,
+              "maxPresentMs": 33.3,
+              "maxCpuMs": 20.4,
+              "maxGpuMs": 6.82,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            }
+          ],
+          "gpuTimer": {
+            "available": true,
+            "extension": "EXT_disjoint_timer_query_webgl2"
+          },
+          "programs": 25,
+          "memory": {
+            "renderer": {
+              "geometries": 34,
+              "textures": 23
+            },
+            "geometries": 33,
+            "textures": 16,
+            "geometryBytes": 8701548,
+            "textureBytes": 61483701,
+            "largestTextures": [
+              {
+                "name": "T_stone_baseColor",
+                "w": 2048,
+                "h": 2048,
+                "bytes": 22369621
+              },
+              {
+                "name": "5a3db6a8",
+                "w": 1024,
+                "h": 2141,
+                "bytes": 11692715
+              },
+              {
+                "name": "T_bamboo_baseColor",
+                "w": 1024,
+                "h": 1024,
+                "bytes": 5592405
+              },
+              {
+                "name": "T_bamboo_normal",
+                "w": 1024,
+                "h": 1024,
+                "bytes": 5592405
+              },
+              {
+                "name": "T_stone_normal",
+                "w": 1024,
+                "h": 1024,
+                "bytes": 5592405
+              },
+              {
+                "name": "f7531f10",
+                "w": 1024,
+                "h": 569,
+                "bytes": 3107499
+              }
+            ],
+            "allMeshes": {
+              "geometries": 202,
+              "textures": 34,
+              "geometryBytes": 9564628,
+              "textureBytes": 89740637
+            },
+            "note": "estimate from the visible scene graph: uncompressed RGBA8 textures with mipmaps; compressed formats are counted when they exist (G.2); allMeshes = whole graph including hidden objects (G.2–G.5 figure)"
+          },
+          "pixelRatio": 1,
+          "buffer": [
+            1920,
+            1080
+          ]
+        },
+        "researcher": {
+          "frames": 5790,
+          "durationMs": 112279,
+          "presentMs": {
+            "n": 5789,
+            "max": 2316.6,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 50,
+            "mean": 19.395
+          },
+          "cpuMs": {
+            "n": 5790,
+            "max": 2009.9,
+            "p50": 0.6,
+            "p95": 5,
+            "p99": 13.7,
+            "mean": 2.169
+          },
+          "gpuMs": {
+            "n": 5790,
+            "max": 39.178,
+            "p50": 1.616,
+            "p95": 4.574,
+            "p99": 8.515,
+            "mean": 2.022
+          },
+          "calls": {
+            "n": 5790,
+            "max": 35,
+            "p50": 34,
+            "p95": 35,
+            "p99": 35,
+            "mean": 34.109
+          },
+          "triangles": {
+            "n": 5790,
+            "max": 25842,
+            "p50": 25746,
+            "p95": 25842,
+            "p99": 25842,
+            "mean": 25758.854
+          },
+          "presentOver33": 69,
+          "presentOver50": 53,
+          "gpuSamples": 5790,
+          "gpuDisjointDiscarded": 0,
+          "perSecond": [
+            {
+              "s": 0,
+              "frames": 60,
+              "maxPresentMs": 33.3,
+              "maxCpuMs": 12.8,
+              "maxGpuMs": 39.18,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 1,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.9,
+              "maxGpuMs": 13.39,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 2,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4,
+              "maxGpuMs": 4.75,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 3,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 3.4,
+              "maxGpuMs": 6.19,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 4,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4,
+              "maxGpuMs": 10.2,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 5,
+              "frames": 60,
+              "maxPresentMs": 16.7,
+              "maxCpuMs": 3.8,
+              "maxGpuMs": 4.88,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 6,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 3.4,
+              "maxGpuMs": 4.9,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 7,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.4,
+              "maxGpuMs": 4.74,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 8,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.3,
+              "maxGpuMs": 4.75,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 9,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.7,
+              "maxGpuMs": 4.78,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 10,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 8,
+              "maxGpuMs": 6.14,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 11,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.1,
+              "maxGpuMs": 4.4,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 12,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.6,
+              "maxGpuMs": 6.86,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 13,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.1,
+              "maxGpuMs": 4.72,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 14,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.4,
+              "maxGpuMs": 4.3,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 15,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.8,
+              "maxGpuMs": 4.31,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 16,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.6,
+              "maxGpuMs": 4.37,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 17,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.8,
+              "maxGpuMs": 4.09,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 18,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.4,
+              "maxGpuMs": 4.03,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 19,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.5,
+              "maxGpuMs": 3.71,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 20,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.8,
+              "maxGpuMs": 3.58,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 21,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 6.8,
+              "maxGpuMs": 6.41,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 22,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.2,
+              "maxGpuMs": 3.47,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 23,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.3,
+              "maxGpuMs": 3.35,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 24,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.2,
+              "maxGpuMs": 3.09,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 25,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.8,
+              "maxGpuMs": 4.17,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 26,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.4,
+              "maxGpuMs": 3.79,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 27,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.7,
+              "maxGpuMs": 3.25,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 28,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 6.6,
+              "maxGpuMs": 3.1,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 29,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.2,
+              "maxGpuMs": 2.85,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 30,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5,
+              "maxGpuMs": 2.44,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 31,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.7,
+              "maxGpuMs": 3.11,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 32,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 6.9,
+              "maxGpuMs": 11.46,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 33,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 6.1,
+              "maxGpuMs": 2.22,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 34,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5,
+              "maxGpuMs": 2.77,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 35,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 6.4,
+              "maxGpuMs": 8.91,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 36,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.2,
+              "maxGpuMs": 9.68,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 37,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 12,
+              "maxGpuMs": 8.52,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 38,
+              "frames": 58,
+              "maxPresentMs": 33.3,
+              "maxCpuMs": 15,
+              "maxGpuMs": 4.07,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 39,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.4,
+              "maxGpuMs": 7.7,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 40,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 8.2,
+              "maxGpuMs": 9.22,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 41,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 9.4,
+              "maxGpuMs": 14.1,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 42,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.1,
+              "maxGpuMs": 7.72,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 43,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 20.8,
+              "maxGpuMs": 20.78,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 44,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 6.3,
+              "maxGpuMs": 25.13,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 45,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 10.2,
+              "maxGpuMs": 7.67,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 46,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 8.5,
+              "maxGpuMs": 10.74,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 47,
+              "frames": 60,
+              "maxPresentMs": 16.7,
+              "maxCpuMs": 7.9,
+              "maxGpuMs": 14.69,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 48,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.5,
+              "maxGpuMs": 15.26,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 49,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.7,
+              "maxGpuMs": 10.21,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 50,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.3,
+              "maxGpuMs": 4.19,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 51,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.4,
+              "maxGpuMs": 4.48,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 52,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 8.5,
+              "maxGpuMs": 6.31,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 53,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.9,
+              "maxGpuMs": 12.53,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 54,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 3.4,
+              "maxGpuMs": 12.75,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 55,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.4,
+              "maxGpuMs": 5.42,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 56,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.5,
+              "maxGpuMs": 7.43,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 57,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.3,
+              "maxGpuMs": 16.32,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 58,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.9,
+              "maxGpuMs": 16.86,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 59,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 6.9,
+              "maxGpuMs": 12.77,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 60,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.8,
+              "maxGpuMs": 10.39,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 61,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.3,
+              "maxGpuMs": 4.27,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 62,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.2,
+              "maxGpuMs": 7.49,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 63,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.7,
+              "maxGpuMs": 3.93,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 64,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.2,
+              "maxGpuMs": 11.96,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 65,
+              "frames": 60,
+              "maxPresentMs": 16.7,
+              "maxCpuMs": 4.6,
+              "maxGpuMs": 3.8,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 66,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 8.3,
+              "maxGpuMs": 3.27,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 67,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.7,
+              "maxGpuMs": 14.13,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 68,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 8.9,
+              "maxGpuMs": 5.28,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 69,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 6,
+              "maxGpuMs": 3.33,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 70,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.1,
+              "maxGpuMs": 3.04,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 71,
+              "frames": 60,
+              "maxPresentMs": 16.7,
+              "maxCpuMs": 7.9,
+              "maxGpuMs": 6.28,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 72,
+              "frames": 59,
+              "maxPresentMs": 33.3,
+              "maxCpuMs": 29.7,
+              "maxGpuMs": 3.48,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 73,
+              "frames": 59,
+              "maxPresentMs": 33.4,
+              "maxCpuMs": 14.5,
+              "maxGpuMs": 4.49,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 74,
+              "frames": 54,
+              "maxPresentMs": 99.9,
+              "maxCpuMs": 14.4,
+              "maxGpuMs": 3.97,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 75,
+              "frames": 47,
+              "maxPresentMs": 100,
+              "maxCpuMs": 28.8,
+              "maxGpuMs": 6.03,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 76,
+              "frames": 37,
+              "maxPresentMs": 116.6,
+              "maxCpuMs": 109.6,
+              "maxGpuMs": 5.41,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 77,
+              "frames": 54,
+              "maxPresentMs": 66.6,
+              "maxCpuMs": 56.8,
+              "maxGpuMs": 4.91,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 78,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 22.5,
+              "maxGpuMs": 14,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 79,
+              "frames": 53,
+              "maxPresentMs": 66.6,
+              "maxCpuMs": 67.8,
+              "maxGpuMs": 15.2,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 80,
+              "frames": 16,
+              "maxPresentMs": 300.1,
+              "maxCpuMs": 41,
+              "maxGpuMs": 2.79,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 81,
+              "frames": 34,
+              "maxPresentMs": 266.6,
+              "maxCpuMs": 106.9,
+              "maxGpuMs": 6.87,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 82,
+              "frames": 55,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 30.2,
+              "maxGpuMs": 4.65,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 83,
+              "frames": 30,
+              "maxPresentMs": 316.7,
+              "maxCpuMs": 12.3,
+              "maxGpuMs": 4,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 84,
+              "frames": 31,
+              "maxPresentMs": 216.7,
+              "maxCpuMs": 42.1,
+              "maxGpuMs": 5.36,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 85,
+              "frames": 1,
+              "maxPresentMs": 366.6,
+              "maxCpuMs": 9.7,
+              "maxGpuMs": 0.34,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 87,
+              "frames": 1,
+              "maxPresentMs": 2316.6,
+              "maxCpuMs": 847.5,
+              "maxGpuMs": 17.61,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 88,
+              "frames": 2,
+              "maxPresentMs": 1416.6,
+              "maxCpuMs": 4.1,
+              "maxGpuMs": 0.63,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 90,
+              "frames": 16,
+              "maxPresentMs": 1566.6,
+              "maxCpuMs": 29.5,
+              "maxGpuMs": 2.91,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 91,
+              "frames": 51,
+              "maxPresentMs": 116.7,
+              "maxCpuMs": 39.3,
+              "maxGpuMs": 3.01,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 92,
+              "frames": 53,
+              "maxPresentMs": 100,
+              "maxCpuMs": 45.6,
+              "maxGpuMs": 3.79,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 93,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 15.4,
+              "maxGpuMs": 3.57,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 94,
+              "frames": 43,
+              "maxPresentMs": 166.6,
+              "maxCpuMs": 9.1,
+              "maxGpuMs": 3.7,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 95,
+              "frames": 60,
+              "maxPresentMs": 16.7,
+              "maxCpuMs": 10.5,
+              "maxGpuMs": 4,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 96,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 8.3,
+              "maxGpuMs": 3.81,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 97,
+              "frames": 55,
+              "maxPresentMs": 66.7,
+              "maxCpuMs": 15,
+              "maxGpuMs": 3.79,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 98,
+              "frames": 48,
+              "maxPresentMs": 133.3,
+              "maxCpuMs": 43.4,
+              "maxGpuMs": 3.45,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 99,
+              "frames": 18,
+              "maxPresentMs": 416.6,
+              "maxCpuMs": 366.3,
+              "maxGpuMs": 17.18,
+              "maxCalls": 35,
+              "maxTriangles": 25842
+            },
+            {
+              "s": 100,
+              "frames": 21,
+              "maxPresentMs": 116.7,
+              "maxCpuMs": 8.4,
+              "maxGpuMs": 19.5,
+              "maxCalls": 31,
+              "maxTriangles": 25722
+            },
+            {
+              "s": 101,
+              "frames": 10,
+              "maxPresentMs": 1216.7,
+              "maxCpuMs": 3.9,
+              "maxGpuMs": 19.95,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 102,
+              "frames": 23,
+              "maxPresentMs": 383.3,
+              "maxCpuMs": 16.4,
+              "maxGpuMs": 6.33,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 103,
+              "frames": 48,
+              "maxPresentMs": 133.4,
+              "maxCpuMs": 6.2,
+              "maxGpuMs": 4.06,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 104,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 17.2,
+              "maxGpuMs": 4.27,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 105,
+              "frames": 59,
+              "maxPresentMs": 33.4,
+              "maxCpuMs": 22.8,
+              "maxGpuMs": 5.11,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 106,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 7.9,
+              "maxGpuMs": 4.92,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 107,
+              "frames": 37,
+              "maxPresentMs": 233.3,
+              "maxCpuMs": 3.3,
+              "maxGpuMs": 4.17,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 108,
+              "frames": 7,
+              "maxPresentMs": 216.7,
+              "maxCpuMs": 2009.9,
+              "maxGpuMs": 4.11,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 110,
+              "frames": 15,
+              "maxPresentMs": 2033.3,
+              "maxCpuMs": 77.1,
+              "maxGpuMs": 2.17,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 111,
+              "frames": 59,
+              "maxPresentMs": 33.3,
+              "maxCpuMs": 8.4,
+              "maxGpuMs": 4.11,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 112,
+              "frames": 16,
+              "maxPresentMs": 33.3,
+              "maxCpuMs": 20.5,
+              "maxGpuMs": 4.71,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            }
+          ],
+          "gpuTimer": {
+            "available": true,
+            "extension": "EXT_disjoint_timer_query_webgl2"
+          },
+          "programs": 23,
+          "memory": {
+            "renderer": {
+              "geometries": 33,
+              "textures": 21
+            },
+            "geometries": 32,
+            "textures": 14,
+            "geometryBytes": 1428216,
+            "textureBytes": 50298891,
+            "largestTextures": [
+              {
+                "name": "T_stone_baseColor",
+                "w": 2048,
+                "h": 2048,
+                "bytes": 22369621
+              },
+              {
+                "name": "b6fd0d6c",
+                "w": 1024,
+                "h": 2141,
+                "bytes": 11692715
+              },
+              {
+                "name": "T_stone_normal",
+                "w": 1024,
+                "h": 1024,
+                "bytes": 5592405
+              },
+              {
+                "name": "f00af53d",
+                "w": 1024,
+                "h": 569,
+                "bytes": 3107499
+              },
+              {
+                "name": "287ae26a",
+                "w": 1024,
+                "h": 400,
+                "bytes": 2184533
+              },
+              {
+                "name": "8f373389",
+                "w": 512,
+                "h": 512,
+                "bytes": 1398101
+              }
+            ],
+            "allMeshes": {
+              "geometries": 196,
+              "textures": 31,
+              "geometryBytes": 1671880,
+              "textureBytes": 77157726
+            },
+            "note": "estimate from the visible scene graph: uncompressed RGBA8 textures with mipmaps; compressed formats are counted when they exist (G.2); allMeshes = whole graph including hidden objects (G.2–G.5 figure)"
+          },
+          "pixelRatio": 1,
+          "buffer": [
+            560,
+            760
+          ]
+        }
+      },
+      "loadAvg": {
+        "start": [
+          10.94,
+          14.19,
+          10.28
+        ],
+        "end": [
+          55.95,
+          23.09,
+          13.9
+        ]
+      }
+    },
+    {
+      "config": "1920x1080 @ DPR 1",
+      "run": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "dpr": 1,
+      "passengerRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "researcherRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "passengerVisible": "visible",
+      "researcherVisible": "visible",
+      "passengerRender": {
+        "calls": 34,
+        "triangles": 160626,
+        "lines": 0,
+        "geometries": 33,
+        "textures": 17,
+        "bufferWidth": 1920,
+        "bufferHeight": 1080,
+        "pixelRatio": 1,
+        "robot": {
+          "model": "ConceptB-Companero",
+          "look": "guiding",
+          "front": {
+            "title": "Vamos al Mostrador A",
+            "big": null,
+            "sub": "Pulsa «Detener» en la pantalla",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "rear": {
+            "title": "Sígueme",
+            "big": "A",
+            "sub": "Mostrador A",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "flag": "A"
+        },
+        "hasCheckin": false
+      },
+      "researcherRender": {
+        "calls": 34,
+        "triangles": 25746,
+        "lines": 0,
+        "geometries": 33,
+        "textures": 15,
+        "bufferWidth": 560,
+        "bufferHeight": 760,
+        "pixelRatio": 1,
+        "robot": {
+          "model": "ConceptB-Companero",
+          "look": "guiding",
+          "front": {
+            "title": "Vamos al Mostrador A",
+            "big": null,
+            "sub": "Pulsa «Detener» en la pantalla",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "rear": {
+            "title": "Sígueme",
+            "big": "A",
+            "sub": "Mostrador A",
+            "buttons": [],
+            "colours": {
+              "bg": "#1d1f24",
+              "fg": "#ffffff",
+              "accent": "#ff6a4d",
+              "button": "#c23f25"
+            }
+          },
+          "flag": "A"
+        },
+        "hasCheckin": false
+      },
+      "jsHeapMB": 56.7,
+      "passenger": {
+        "frames": 2007,
+        "seconds": 34.6,
+        "avgFps": 58,
+        "p50Ms": 16.7,
+        "p95Ms": 16.8,
+        "p99Ms": 16.8,
+        "maxMs": 650,
+        "over33msPct": 0.4,
+        "over50msPct": 0.15
+      },
+      "researcher": {
+        "frames": 2031,
+        "seconds": 34.9,
+        "avgFps": 58.2,
+        "p50Ms": 16.7,
+        "p95Ms": 16.8,
+        "p99Ms": 16.8,
+        "maxMs": 650,
+        "over33msPct": 0.2,
+        "over50msPct": 0.2
+      },
+      "script": [
+        "attempt 1: timeout at 960.0 s"
+      ],
+      "slowFramesOver50ms": {
+        "passenger": [
+          {
+            "atS": 0.56,
+            "ms": 300
+          },
+          {
+            "atS": 34.44,
+            "ms": 650
+          },
+          {
+            "atS": 34.52,
+            "ms": 83.4
+          }
+        ],
+        "researcher": [
+          {
+            "atS": 0.27,
+            "ms": 66.6
+          },
+          {
+            "atS": 0.5,
+            "ms": 233.3
+          },
+          {
+            "atS": 34.38,
+            "ms": 650
+          },
+          {
+            "atS": 34.46,
+            "ms": 83.3
+          }
+        ]
+      },
+      "dwellChecks": [],
+      "frameStats": {
+        "passenger": {
+          "frames": 2063,
+          "durationMs": 35565,
+          "presentMs": {
+            "n": 2062,
+            "max": 650,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "mean": 17.248
+          },
+          "cpuMs": {
+            "n": 2063,
+            "max": 30.1,
+            "p50": 1.4,
+            "p95": 2.3,
+            "p99": 3.9,
+            "mean": 1.458
+          },
+          "gpuMs": {
+            "n": 2063,
+            "max": 11.023,
+            "p50": 3.099,
+            "p95": 4.243,
+            "p99": 5.933,
+            "mean": 3.061
+          },
+          "calls": {
+            "n": 2063,
+            "max": 34,
+            "p50": 34,
+            "p95": 34,
+            "p99": 34,
+            "mean": 33.969
+          },
+          "triangles": {
+            "n": 2063,
+            "max": 160626,
+            "p50": 160626,
+            "p95": 160626,
+            "p99": 160626,
+            "mean": 160625.907
+          },
+          "presentOver33": 10,
+          "presentOver50": 3,
+          "gpuSamples": 2063,
+          "gpuDisjointDiscarded": 0,
+          "perSecond": [
+            {
+              "s": 0,
+              "frames": 38,
+              "maxPresentMs": 300,
+              "maxCpuMs": 30.1,
+              "maxGpuMs": 11.02,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 1,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.9,
+              "maxGpuMs": 6.53,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 2,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.1,
+              "maxGpuMs": 6.58,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 3,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.3,
+              "maxGpuMs": 5.96,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 4,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.8,
+              "maxGpuMs": 6.9,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 5,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 1.4,
+              "maxGpuMs": 5.07,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 6,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 7.2,
+              "maxGpuMs": 6.48,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 7,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.9,
+              "maxGpuMs": 6.38,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 8,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.8,
+              "maxGpuMs": 6.29,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 9,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.3,
+              "maxGpuMs": 6.15,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 10,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 5.2,
+              "maxGpuMs": 5.28,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 11,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 3.9,
+              "maxGpuMs": 6.09,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 12,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.6,
+              "maxGpuMs": 4.94,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 13,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2,
+              "maxGpuMs": 5.03,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 14,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 3.3,
+              "maxGpuMs": 5.87,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 15,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 9.1,
+              "maxGpuMs": 5.78,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 16,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.6,
+              "maxGpuMs": 5.15,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 17,
+              "frames": 58,
+              "maxPresentMs": 50,
+              "maxCpuMs": 3.6,
+              "maxGpuMs": 4.84,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 18,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 3.8,
+              "maxGpuMs": 4.59,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 19,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.8,
+              "maxGpuMs": 4.92,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 20,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 3,
+              "maxGpuMs": 5.47,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 21,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.9,
+              "maxGpuMs": 5.36,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 22,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.1,
+              "maxGpuMs": 5.37,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 23,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 7.2,
+              "maxGpuMs": 4.96,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 24,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 3.1,
+              "maxGpuMs": 4.87,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 25,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.8,
+              "maxGpuMs": 4.59,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 26,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 3.8,
+              "maxGpuMs": 4.91,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 27,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 4.4,
+              "maxGpuMs": 3.7,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 28,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 11.2,
+              "maxGpuMs": 4.7,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 29,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.3,
+              "maxGpuMs": 4.53,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 30,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 3.5,
+              "maxGpuMs": 4.55,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 31,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.3,
+              "maxGpuMs": 4.5,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 32,
+              "frames": 58,
+              "maxPresentMs": 33.4,
+              "maxCpuMs": 4.9,
+              "maxGpuMs": 4.96,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 33,
+              "frames": 47,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 0.7,
+              "maxGpuMs": 4.74,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 34,
+              "frames": 31,
+              "maxPresentMs": 650,
+              "maxCpuMs": 2.1,
+              "maxGpuMs": 4.22,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            },
+            {
+              "s": 35,
+              "frames": 31,
+              "maxPresentMs": 50,
+              "maxCpuMs": 1.5,
+              "maxGpuMs": 3.12,
+              "maxCalls": 34,
+              "maxTriangles": 160626
+            }
+          ],
+          "gpuTimer": {
+            "available": true,
+            "extension": "EXT_disjoint_timer_query_webgl2"
+          },
+          "programs": 24,
+          "memory": {
+            "renderer": {
+              "geometries": 33,
+              "textures": 17
+            },
+            "geometries": 33,
+            "textures": 16,
+            "geometryBytes": 8701548,
+            "textureBytes": 61483701,
+            "largestTextures": [
+              {
+                "name": "T_stone_baseColor",
+                "w": 2048,
+                "h": 2048,
+                "bytes": 22369621
+              },
+              {
+                "name": "518bcd19",
+                "w": 1024,
+                "h": 2141,
+                "bytes": 11692715
+              },
+              {
+                "name": "T_bamboo_baseColor",
+                "w": 1024,
+                "h": 1024,
+                "bytes": 5592405
+              },
+              {
+                "name": "T_bamboo_normal",
+                "w": 1024,
+                "h": 1024,
+                "bytes": 5592405
+              },
+              {
+                "name": "T_stone_normal",
+                "w": 1024,
+                "h": 1024,
+                "bytes": 5592405
+              },
+              {
+                "name": "0bfaccfe",
+                "w": 1024,
+                "h": 569,
+                "bytes": 3107499
+              }
+            ],
+            "allMeshes": {
+              "geometries": 202,
+              "textures": 34,
+              "geometryBytes": 9564628,
+              "textureBytes": 89740637
+            },
+            "note": "estimate from the visible scene graph: uncompressed RGBA8 textures with mipmaps; compressed formats are counted when they exist (G.2); allMeshes = whole graph including hidden objects (G.2–G.5 figure)"
+          },
+          "pixelRatio": 1,
+          "buffer": [
+            1920,
+            1080
+          ]
+        },
+        "researcher": {
+          "frames": 2070,
+          "durationMs": 35599,
+          "presentMs": {
+            "n": 2069,
+            "max": 650,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "mean": 17.206
+          },
+          "cpuMs": {
+            "n": 2070,
+            "max": 46.5,
+            "p50": 1.5,
+            "p95": 7.4,
+            "p99": 12.2,
+            "mean": 2.481
+          },
+          "gpuMs": {
+            "n": 2069,
+            "max": 7.879,
+            "p50": 0.573,
+            "p95": 1.662,
+            "p99": 3.336,
+            "mean": 0.711
+          },
+          "calls": {
+            "n": 2070,
+            "max": 34,
+            "p50": 34,
+            "p95": 34,
+            "p99": 34,
+            "mean": 33.944
+          },
+          "triangles": {
+            "n": 2070,
+            "max": 25746,
+            "p50": 25746,
+            "p95": 25746,
+            "p99": 25746,
+            "mean": 25745.565
+          },
+          "presentOver33": 6,
+          "presentOver50": 4,
+          "gpuSamples": 2069,
+          "gpuDisjointDiscarded": 0,
+          "perSecond": [
+            {
+              "s": 0,
+              "frames": 41,
+              "maxPresentMs": 233.3,
+              "maxCpuMs": 20.3,
+              "maxGpuMs": 7.34,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 1,
+              "frames": 61,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 9.1,
+              "maxGpuMs": 4.93,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 2,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 8.1,
+              "maxGpuMs": 3.75,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 3,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 6.2,
+              "maxGpuMs": 3.01,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 4,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 6.5,
+              "maxGpuMs": 3.87,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 5,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 10,
+              "maxGpuMs": 2.24,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 6,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 23.3,
+              "maxGpuMs": 7.88,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 7,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 12.2,
+              "maxGpuMs": 2.9,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 8,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 18.8,
+              "maxGpuMs": 3.03,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 9,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 10.2,
+              "maxGpuMs": 3.41,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 10,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 14.7,
+              "maxGpuMs": 2.9,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 11,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 9,
+              "maxGpuMs": 4.74,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 12,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 16,
+              "maxGpuMs": 4.08,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 13,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 9.8,
+              "maxGpuMs": 2.67,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 14,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 8.9,
+              "maxGpuMs": 3.17,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 15,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 18.9,
+              "maxGpuMs": 3.06,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 16,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 16.2,
+              "maxGpuMs": 3.1,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 17,
+              "frames": 59,
+              "maxPresentMs": 33.3,
+              "maxCpuMs": 46.5,
+              "maxGpuMs": 3.03,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 18,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 8.7,
+              "maxGpuMs": 2.66,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 19,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 18.9,
+              "maxGpuMs": 3.28,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 20,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 19.3,
+              "maxGpuMs": 3.34,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 21,
+              "frames": 60,
+              "maxPresentMs": 16.7,
+              "maxCpuMs": 21.3,
+              "maxGpuMs": 3.02,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 22,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 7.6,
+              "maxGpuMs": 4.32,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 23,
+              "frames": 60,
+              "maxPresentMs": 16.7,
+              "maxCpuMs": 9.1,
+              "maxGpuMs": 6.49,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 24,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 7.1,
+              "maxGpuMs": 3.01,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 25,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 10.3,
+              "maxGpuMs": 3.06,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 26,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 15.8,
+              "maxGpuMs": 3.06,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 27,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 7.8,
+              "maxGpuMs": 1.48,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 28,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 10.1,
+              "maxGpuMs": 2.9,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 29,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 7.5,
+              "maxGpuMs": 2.78,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 30,
+              "frames": 60,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 18.8,
+              "maxGpuMs": 2.86,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 31,
+              "frames": 59,
+              "maxPresentMs": 33.2,
+              "maxCpuMs": 11.7,
+              "maxGpuMs": 1.93,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 32,
+              "frames": 59,
+              "maxPresentMs": 33.2,
+              "maxCpuMs": 26.5,
+              "maxGpuMs": 3.01,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 33,
+              "frames": 47,
+              "maxPresentMs": 16.8,
+              "maxCpuMs": 2.9,
+              "maxGpuMs": 2.96,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 34,
+              "frames": 31,
+              "maxPresentMs": 650,
+              "maxCpuMs": 8.6,
+              "maxGpuMs": 1.36,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            },
+            {
+              "s": 35,
+              "frames": 33,
+              "maxPresentMs": 49.9,
+              "maxCpuMs": 6.2,
+              "maxGpuMs": 1.73,
+              "maxCalls": 34,
+              "maxTriangles": 25746
+            }
+          ],
+          "gpuTimer": {
+            "available": true,
+            "extension": "EXT_disjoint_timer_query_webgl2"
+          },
+          "programs": 22,
+          "memory": {
+            "renderer": {
+              "geometries": 32,
+              "textures": 15
+            },
+            "geometries": 32,
+            "textures": 14,
+            "geometryBytes": 1428216,
+            "textureBytes": 50298891,
+            "largestTextures": [
+              {
+                "name": "T_stone_baseColor",
+                "w": 2048,
+                "h": 2048,
+                "bytes": 22369621
+              },
+              {
+                "name": "14afbde6",
+                "w": 1024,
+                "h": 2141,
+                "bytes": 11692715
+              },
+              {
+                "name": "T_stone_normal",
+                "w": 1024,
+                "h": 1024,
+                "bytes": 5592405
+              },
+              {
+                "name": "1a48fa0d",
+                "w": 1024,
+                "h": 569,
+                "bytes": 3107499
+              },
+              {
+                "name": "fd4f30f7",
+                "w": 1024,
+                "h": 400,
+                "bytes": 2184533
+              },
+              {
+                "name": "8eb0def7",
+                "w": 512,
+                "h": 512,
+                "bytes": 1398101
+              }
+            ],
+            "allMeshes": {
+              "geometries": 196,
+              "textures": 31,
+              "geometryBytes": 1671880,
+              "textureBytes": 77157726
+            },
+            "note": "estimate from the visible scene graph: uncompressed RGBA8 textures with mipmaps; compressed formats are counted when they exist (G.2); allMeshes = whole graph including hidden objects (G.2–G.5 figure)"
+          },
+          "pixelRatio": 1,
+          "buffer": [
+            560,
+            760
+          ]
+        }
+      },
+      "loadAvg": {
+        "start": [
+          51.87,
+          22.79,
+          13.85
+        ],
+        "end": [
+          57.81,
+          27.87,
+          16.11
+        ]
+      }
+    }
+  ]
+}

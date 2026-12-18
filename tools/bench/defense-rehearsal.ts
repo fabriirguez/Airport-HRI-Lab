@@ -21,6 +21,10 @@ const EXTRA_QUERY = process.env.BENCH_QUERY ?? '';             // extra passenge
 // (e.g. to lift the frame-rate limit for a headroom run). With ?probe=frame the complete-frame statistics are collected.
 const RESEARCHER_QUERY = process.env.BENCH_RESEARCHER_QUERY ?? '';
 const CHROME_ARGS = (process.env.BENCH_CHROME_ARGS ?? '').split(' ').filter(Boolean);
+// Enhanced G.6 (opt-in, off by default so the Academic protocol is unchanged): BENCH_HEADLESS=1 runs without visible windows.
+// Draw calls, triangles, programs, memory and the CPU/GPU time of complete frames stay valid; the presentation interval is
+// paced by headless Chrome, not by the display, and is NOT comparable with headed runs (recorded in `machine.headless`).
+const HEADLESS = process.env.BENCH_HEADLESS === '1';
 const CONFIGS = [
   { name: '1920x1080 @ DPR 1', viewport: { width: 1920, height: 1080 }, dpr: 1 },
   { name: 'nativa 1440x932 @ DPR 2 (2880x1864 px)', viewport: { width: 1440, height: 932 }, dpr: 2 },
@@ -100,7 +104,7 @@ async function guidedAttempt(page: Page, researcher: Page, deadline: number) {
 }
 
 async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
-  const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-position=0,0', '--window-size=1440,900', ...CHROME_ARGS] });
+  const browser = await chromium.launch({ channel: 'chrome', headless: HEADLESS, args: ['--window-position=0,0', '--window-size=1440,900', ...CHROME_ARGS] });
   const loadAvgStart = loadavg().map((x) => +x.toFixed(2));
   const context: BrowserContext = await browser.newContext({ viewport: cfg.viewport, deviceScaleFactor: cfg.dpr, acceptDownloads: true });
   const page = await context.newPage();
@@ -182,7 +186,7 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
 }
 
 const machine = {
-  scenario: SCENARIO, choice: CHOICE, query: EXTRA_QUERY, researcherQuery: RESEARCHER_QUERY, chromeArgs: CHROME_ARGS, loadAvgAtStart: loadavg().map((x) => +x.toFixed(2)),
+  scenario: SCENARIO, choice: CHOICE, query: EXTRA_QUERY, researcherQuery: RESEARCHER_QUERY, chromeArgs: CHROME_ARGS, headless: HEADLESS, loadAvgAtStart: loadavg().map((x) => +x.toFixed(2)),
   model: execSync("system_profiler SPHardwareDataType | awk -F': ' '/Model Name|Chip|Memory/{print $2}'").toString().trim().split('\n').join(' · '),
   display: execSync("system_profiler SPDisplaysDataType | awk -F': ' '/Resolution/{print $2}' | head -1").toString().trim(),
   macos: execSync('sw_vers -productVersion').toString().trim(),

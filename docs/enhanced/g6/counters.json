@@ -1,0 +1,407 @@
+{
+  "note": "Renderer counters (tools/enhanced/counters.ts): 8 s of the check-in escort, both windows, headless Chrome, external requests blocked; memory = estimate of what is drawn (visible meshes; allMeshes = whole graph, the G.2–G.5 figure). Not the §8.3 timing protocol.",
+  "date": "2026-12-18T12:53:16.698Z",
+  "chrome": "159.0.8154.108",
+  "rows": [
+    {
+      "mode": "legacy",
+      "enhanced": false,
+      "passenger": {
+        "calls": 44,
+        "tris": 39820,
+        "programs": 11,
+        "texMB": 59.6,
+        "geoMB": 4,
+        "allMeshesTexMB": 78.7,
+        "allMeshesGeoMB": 5.2,
+        "largestTextures": [
+          {
+            "name": "56a20921",
+            "w": 2048,
+            "h": 770,
+            "bytes": 8410453
+          },
+          {
+            "name": "afa84266",
+            "w": 1024,
+            "h": 1500,
+            "bytes": 8192000
+          },
+          {
+            "name": "33b05889",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "94955511",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "f7ccc771",
+            "w": 3840,
+            "h": 144,
+            "bytes": 2949120
+          },
+          {
+            "name": "b5a6d55d",
+            "w": 3840,
+            "h": 144,
+            "bytes": 2949120
+          }
+        ]
+      },
+      "researcher": {
+        "calls": 49,
+        "tris": 16742,
+        "programs": 10,
+        "texMB": 58.3,
+        "geoMB": 1.6,
+        "allMeshesTexMB": 77.4,
+        "allMeshesGeoMB": 2.3,
+        "largestTextures": [
+          {
+            "name": "0e288830",
+            "w": 2048,
+            "h": 770,
+            "bytes": 8410453
+          },
+          {
+            "name": "e5a40691",
+            "w": 1024,
+            "h": 1500,
+            "bytes": 8192000
+          },
+          {
+            "name": "1e5c01c2",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "f4a510e5",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "a0e3dc16",
+            "w": 3840,
+            "h": 144,
+            "bytes": 2949120
+          },
+          {
+            "name": "7cc4d1c5",
+            "w": 3840,
+            "h": 144,
+            "bytes": 2949120
+          }
+        ]
+      },
+      "heapMB": 21.9,
+      "external": 0
+    },
+    {
+      "mode": "performance",
+      "enhanced": false,
+      "passenger": {
+        "calls": 44,
+        "tris": 39820,
+        "programs": 11,
+        "texMB": 59.6,
+        "geoMB": 4,
+        "allMeshesTexMB": 78.7,
+        "allMeshesGeoMB": 5.2,
+        "largestTextures": [
+          {
+            "name": "42c6c3cd",
+            "w": 2048,
+            "h": 770,
+            "bytes": 8410453
+          },
+          {
+            "name": "e7f2e7f1",
+            "w": 1024,
+            "h": 1500,
+            "bytes": 8192000
+          },
+          {
+            "name": "5add574d",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "36ecb4fd",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "d5f948a9",
+            "w": 3840,
+            "h": 144,
+            "bytes": 2949120
+          },
+          {
+            "name": "7d2ba2cb",
+            "w": 3840,
+            "h": 144,
+            "bytes": 2949120
+          }
+        ]
+      },
+      "researcher": {
+        "calls": 49,
+        "tris": 16742,
+        "programs": 10,
+        "texMB": 58.3,
+        "geoMB": 1.6,
+        "allMeshesTexMB": 77.4,
+        "allMeshesGeoMB": 2.3,
+        "largestTextures": [
+          {
+            "name": "1b105736",
+            "w": 2048,
+            "h": 770,
+            "bytes": 8410453
+          },
+          {
+            "name": "c67732a0",
+            "w": 1024,
+            "h": 1500,
+            "bytes": 8192000
+          },
+          {
+            "name": "7c1dd0b2",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "230580fd",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "686b4366",
+            "w": 3840,
+            "h": 144,
+            "bytes": 2949120
+          },
+          {
+            "name": "7f04804a",
+            "w": 3840,
+            "h": 144,
+            "bytes": 2949120
+          }
+        ]
+      },
+      "heapMB": 36.9,
+      "external": 0
+    },
+    {
+      "mode": "balanced",
+      "enhanced": true,
+      "passenger": {
+        "calls": 43,
+        "tris": 186860,
+        "programs": 24,
+        "texMB": 100,
+        "geoMB": 10.6,
+        "allMeshesTexMB": 120.4,
+        "allMeshesGeoMB": 11.8,
+        "largestTextures": [
+          {
+            "name": "T_stone_baseColor",
+            "w": 2048,
+            "h": 2048,
+            "bytes": 22369621
+          },
+          {
+            "name": "0162f44a",
+            "w": 2048,
+            "h": 770,
+            "bytes": 8410453
+          },
+          {
+            "name": "4bc82ae7",
+            "w": 1024,
+            "h": 1500,
+            "bytes": 8192000
+          },
+          {
+            "name": "blocksign-enhanced-CK-A",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "blocksign-enhanced-CK-B",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "T_bamboo_baseColor",
+            "w": 1024,
+            "h": 1024,
+            "bytes": 5592405
+          }
+        ]
+      },
+      "researcher": {
+        "calls": 47,
+        "tris": 51988,
+        "programs": 22,
+        "texMB": 89.3,
+        "geoMB": 3.6,
+        "allMeshesTexMB": 108.4,
+        "allMeshesGeoMB": 4.3,
+        "largestTextures": [
+          {
+            "name": "T_stone_baseColor",
+            "w": 2048,
+            "h": 2048,
+            "bytes": 22369621
+          },
+          {
+            "name": "6e0c02a4",
+            "w": 2048,
+            "h": 770,
+            "bytes": 8410453
+          },
+          {
+            "name": "b11a311e",
+            "w": 1024,
+            "h": 1500,
+            "bytes": 8192000
+          },
+          {
+            "name": "blocksign-enhanced-CK-A",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "blocksign-enhanced-CK-B",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "T_stone_normal",
+            "w": 1024,
+            "h": 1024,
+            "bytes": 5592405
+          }
+        ]
+      },
+      "heapMB": 32.2,
+      "external": 0
+    },
+    {
+      "mode": "cinematic",
+      "enhanced": true,
+      "passenger": {
+        "calls": 55,
+        "tris": 193980,
+        "programs": 30,
+        "texMB": 100,
+        "geoMB": 10.6,
+        "allMeshesTexMB": 120.4,
+        "allMeshesGeoMB": 11.8,
+        "largestTextures": [
+          {
+            "name": "T_stone_baseColor",
+            "w": 2048,
+            "h": 2048,
+            "bytes": 22369621
+          },
+          {
+            "name": "4134f2d6",
+            "w": 2048,
+            "h": 770,
+            "bytes": 8410453
+          },
+          {
+            "name": "22d956e6",
+            "w": 1024,
+            "h": 1500,
+            "bytes": 8192000
+          },
+          {
+            "name": "blocksign-enhanced-CK-A",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "blocksign-enhanced-CK-B",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "T_bamboo_baseColor",
+            "w": 1024,
+            "h": 1024,
+            "bytes": 5592405
+          }
+        ]
+      },
+      "researcher": {
+        "calls": 47,
+        "tris": 51988,
+        "programs": 22,
+        "texMB": 89.3,
+        "geoMB": 3.6,
+        "allMeshesTexMB": 108.4,
+        "allMeshesGeoMB": 4.3,
+        "largestTextures": [
+          {
+            "name": "T_stone_baseColor",
+            "w": 2048,
+            "h": 2048,
+            "bytes": 22369621
+          },
+          {
+            "name": "f0f00876",
+            "w": 2048,
+            "h": 770,
+            "bytes": 8410453
+          },
+          {
+            "name": "53468d49",
+            "w": 1024,
+            "h": 1500,
+            "bytes": 8192000
+          },
+          {
+            "name": "blocksign-enhanced-CK-A",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "blocksign-enhanced-CK-B",
+            "w": 2048,
+            "h": 680,
+            "bytes": 7427413
+          },
+          {
+            "name": "T_stone_normal",
+            "w": 1024,
+            "h": 1024,
+            "bytes": 5592405
+          }
+        ]
+      },
+      "heapMB": 41.8,
+      "external": 0
+    }
+  ]
+}
