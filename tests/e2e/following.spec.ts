@@ -93,7 +93,7 @@ test('collisions on: walking into the robot with the normal controls stops at it
   await page.goto('/?collisions=on'); await ready(page);
   await page.getByRole('button', { name: 'Empezar' }).click();
   const s0 = await snapshot(page);
-  expect(s0.meta.conditions).toEqual({ following: 'fixed', collisions: 'on', control: 'scripted', channel: 'screen' });
+  expect(s0.meta.conditions).toEqual({ following: 'fixed', collisions: 'on', control: 'scripted', channel: 'screen', graphics: 'legacy' });
   await face(page, s0.robot.position);
   await page.keyboard.down('KeyW'); await page.waitForTimeout(3500); await page.keyboard.up('KeyW'); // 2.5 m to the robot: would walk through it
   const s1 = await snapshot(page);
@@ -107,7 +107,7 @@ test('collisions on: walking into the robot with the normal controls stops at it
 test('fixed guiding is the default: no following condition, no wait when the passenger stays behind', async ({ page }) => {
   await page.goto('/?speed=8'); await ready(page);
   const s0 = await snapshot(page);
-  expect(s0.meta.conditions).toEqual({ following: 'fixed', collisions: 'off', control: 'scripted', channel: 'screen' });
+  expect(s0.meta.conditions).toEqual({ following: 'fixed', collisions: 'off', control: 'scripted', channel: 'screen', graphics: 'legacy' });
   await page.getByRole('button', { name: 'Empezar' }).click();
   await page.getByRole('button', { name: 'Pedir ayuda' }).click();
   await page.getByRole('button', { name: 'Mostrador A' }).click();
@@ -161,7 +161,7 @@ test('check-in + adaptive following + collisions: wait, revoked recovery, resume
   expect(end.attempt).toMatchObject({ status: 'closed', errors: 0 });
   const [download] = await Promise.all([researcher.waitForEvent('download'), researcher.getByRole('button', { name: 'Exportar JSON' }).click()]);
   const session = JSON.parse(readFileSync((await download.path())!, 'utf8')) as { meta: { conditions: unknown; config: { checkinId: string | null } }; events: Ev[]; exportedAt: { t_elapsed: number } };
-  expect(session.meta.conditions).toEqual({ following: 'adaptive', collisions: 'on', control: 'scripted', channel: 'screen' });
+  expect(session.meta.conditions).toEqual({ following: 'adaptive', collisions: 'on', control: 'scripted', channel: 'screen', graphics: 'legacy' });
   expect(session.meta.config.checkinId).toBe('t4-p2-checkin-config');
   expect(session.exportedAt.t_elapsed).toBeGreaterThan(0);
   const types = session.events.map((e) => e.type);
