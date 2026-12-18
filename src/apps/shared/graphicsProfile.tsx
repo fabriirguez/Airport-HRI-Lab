@@ -4,7 +4,7 @@
 import { selectProfile, profileNotice } from '../../scene/enhanced/profiles.ts';
 
 export const GRAPHICS = selectProfile(location.search, (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.['VITE_HRI_GFX']);
-(window as unknown as { __hriGraphics?: unknown }).__hriGraphics = Object.freeze({ id: GRAPHICS.profile.id, version: GRAPHICS.profile.version, status: GRAPHICS.profile.status, source: GRAPHICS.source, implemented: GRAPHICS.implemented, rejected: GRAPHICS.rejected });
+(window as unknown as { __hriGraphics?: unknown }).__hriGraphics = Object.freeze({ id: GRAPHICS.profile.id, version: GRAPHICS.profile.version, status: GRAPHICS.profile.status, source: GRAPHICS.source, implemented: GRAPHICS.implemented, rejected: GRAPHICS.rejected, disabled: GRAPHICS.disabled ?? null });
 const NOTICE = profileNotice(GRAPHICS);
 
 export function GraphicsProfileNotice() {

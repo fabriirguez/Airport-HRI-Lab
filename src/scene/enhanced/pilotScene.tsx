@@ -14,6 +14,7 @@ import { Terminal, ROOF_BASE, ROOF_AMPLITUDE } from '../Terminal.tsx';
 import { StaticBatch } from '../StaticBatch.tsx';
 import { B_PALETTE } from '../robot/concepts/conceptB.ts';
 import { applyCompanionDetail } from './companion.ts';
+import { publishSceneGraphics } from './graphicsSession.ts';
 import { AssetRegistry, loadAssetManifest, type LoadedManifest, type LoadedModule } from './assets.ts';
 import { placementsFor, type Placement, type PlacementSpec } from './placement.ts';
 import { PILOT_SECTION, PILOT_MODULES, CHECKIN_MODULES, ROOF_MODULES, SECTOR, TERMINAL, modulesFor, replacedFor, roofRemainder, type PilotScope } from './pilotSection.ts';
@@ -343,6 +344,16 @@ export function PilotScene({ checkin, showRoof = true, scope = 'section', tier =
   const stateRef = useRef(state); stateRef.current = state;
   useEffect(() => { const w = window as unknown as { __hriEnhancedPilot?: unknown }; w.__hriEnhancedPilot = { state: () => stateRef.current }; return () => { delete w.__hriEnhancedPilot; }; }, []);
   useEffect(() => { if (error) console.warn(`[Enhanced pilot] kit not loaded, showing the v1.0 scene: ${error}`); }, [error]);
+  // P-4 (§5.10): report the verified resources actually drawn, or the fallback to the v1.0 scene and why
+  useEffect(() => {
+    if (error) publishSceneGraphics({ state: 'fallback', assets: null, reason: `assets: ${error}` });
+    else if (loaded && manifest) publishSceneGraphics({ state: 'ready', reason: null, assets: { kitVersion: manifest.manifest.kitVersion, manifestSha256: manifest.sha256, files: Object.values(loaded).map((l) => ({ path: l.module.file, sha256: l.actualSha256 })).sort((a, b) => a.path.localeCompare(b.path)) } });
+  }, [loaded, manifest, error]);
+  const glForLoss = useThree((s) => s.gl);
+  useEffect(() => {
+    const c = glForLoss.domElement, lost = (e: Event) => { e.preventDefault(); publishSceneGraphics({ state: 'fallback', assets: null, reason: 'webgl_context_lost' }); };
+    c.addEventListener('webglcontextlost', lost); return () => c.removeEventListener('webglcontextlost', lost);
+  }, [glForLoss]);
   if (error) return <StaticBatch key={checkin ? 'checkin' : 'plain'}><Terminal plan={PLAN} checkin={checkin} showRoof={showRoof} /></StaticBatch>;
   if (!loaded) return null;
   return (
@@ -351,7 +362,7 @@ export function PilotScene({ checkin, showRoof = true, scope = 'section', tier =
         <group ref={ref} name="pilot-legacy"><Terminal plan={PLAN} checkin={checkin} showRoof={showRoof} /></group>
         <PilotOverrides root={ref} checkin={Boolean(checkin)} showRoof={showRoof} scope={scope} />
         {showRoof && scope === 'section' && <LegacyRoofRemainder />}
-        {g3 && <BlockSignFaces root={ref} />}
+        {g3 && <BlockSignFaces root={ref} checkin={checkin} />}
       </StaticBatch>
       <PilotKit loaded={loaded} checkin={checkin} showRoof={showRoof} envMap={env} scope={scope} look={look} />
       <RobotFinish envMap={env} castShadow={shadows} detail={g3} />

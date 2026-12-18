@@ -73,15 +73,21 @@ test('G.1 Hello Module: Blender GLB verified, rendered, released and reloaded in
   expect(attempted, `requests to external hosts: ${attempted.join(', ')}`).toEqual([]);
 });
 
-test('graphics profiles: legacy by default without notice; the Enhanced profiles are development profiles since G.3', async ({ page }) => {
+test('graphics profiles: legacy by default without notice; Balanced without notice, Cinematic for demonstrations, Performance disabled (G.6)', async ({ page }) => {
   await page.goto('/?participant=G1');
   await page.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown; __hriGraphics?: unknown }).__hri && (window as unknown as { __hriGraphics?: unknown }).__hriGraphics), undefined, { timeout: 20_000 });
   expect(await page.evaluate(() => (window as unknown as { __hriGraphics: { id: string; source: string } }).__hriGraphics)).toMatchObject({ id: 'legacy', source: 'default', status: 'reference', implemented: true });
   await expect(page.getByTestId('graphics-profile-notice')).toHaveCount(0);
   await page.goto('/?participant=G1&gfx=balanced');
   await page.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown; __hriGraphics?: unknown }).__hri && (window as unknown as { __hriGraphics?: unknown }).__hriGraphics), undefined, { timeout: 20_000 });
-  expect(await page.evaluate(() => (window as unknown as { __hriGraphics: unknown }).__hriGraphics)).toMatchObject({ id: 'balanced', source: 'url', status: 'development', implemented: true });
-  await expect(page.getByTestId('graphics-profile-notice')).toContainText('no usar en sesiones de estudio');
+  expect(await page.evaluate(() => (window as unknown as { __hriGraphics: unknown }).__hriGraphics)).toMatchObject({ id: 'balanced', source: 'url', status: 'available', implemented: true });
+  await expect(page.getByTestId('graphics-profile-notice')).toHaveCount(0);
+  for (const [gfx, expected, notice] of [['cinematic', { id: 'cinematic', status: 'demo' }, 'para demostraciones'], ['performance', { id: 'legacy', status: 'reference', disabled: 'performance' }, 'deshabilitado']] as const) {
+    await page.goto(`/?participant=G1&gfx=${gfx}`);
+    await page.waitForFunction(() => Boolean((window as unknown as { __hri?: unknown; __hriGraphics?: unknown }).__hri && (window as unknown as { __hriGraphics?: unknown }).__hriGraphics), undefined, { timeout: 20_000 });
+    expect(await page.evaluate(() => (window as unknown as { __hriGraphics: unknown }).__hriGraphics)).toMatchObject(expected);
+    await expect(page.getByTestId('graphics-profile-notice')).toContainText(notice);
+  }
 });
 
 test('G.1 complete-frame probe: only on request, and its counts match the v1.0 render probe for single-pass frames', async ({ page }) => {

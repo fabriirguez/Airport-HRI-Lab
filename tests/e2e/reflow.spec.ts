@@ -72,7 +72,7 @@ for (const how of ['opened at 320 px', 'narrowed from 1280 px to 320 px']) {
     await tabTo(page, 'Exportar JSON', 30);
     const [download] = await Promise.all([page.waitForEvent('download'), page.keyboard.press('Enter')]);
     const s = JSON.parse(readFileSync((await download.path())!, 'utf8')) as { schema: string; events: unknown[] };
-    expect(s.schema).toBe('airport-hri-lab/session@0.2');
+    expect(s.schema).toBe('airport-hri-lab/session@0.3');
     expect(s.events.length).toBeGreaterThan(3);
   });
 }

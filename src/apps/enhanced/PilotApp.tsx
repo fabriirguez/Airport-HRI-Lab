@@ -128,7 +128,7 @@ function EnhancedLayer({ registry, enhanced, terminalRef, onReady }: { registry:
     <>
       <PilotOverrides root={terminalRef} checkin showRoof scope={SCOPE} />
       {SCOPE === 'section' && <LegacyRoofRemainder />}
-      {g3 && <BlockSignFaces root={terminalRef} />}
+      {g3 && <BlockSignFaces root={terminalRef} checkin={CHECKIN} />}
       {loaded && <PilotKit loaded={loaded} checkin={CHECKIN} showRoof envMap={env} look={look} scope={SCOPE} />}
       <RobotFinish envMap={env} castShadow={shadows} detail={g3} />
       {g3 && <ContactShadows />}

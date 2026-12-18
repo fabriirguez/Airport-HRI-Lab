@@ -1,7 +1,7 @@
 // CSV export of a session (block 6, R5): three flat tables — events, poses and a summary per attempt — with the session
 // identifiers in every row, units in the column names and the ORIGIN of each datum (participant / robot / moderator /
 // system for events, sim for poses, derived for the summary), so simulation metrics and participant data never mix
-// without a source column. Works on session@0.2 and on older session@0.1 files: fields an old file does not carry are
+// without a source column. Works on session@0.3 and on older session@0.1/0.2 files: fields an old file does not carry are
 // written as `unknown` (never guessed). Column meanings: docs/DATA_DICTIONARY.md.
 import type { ExportedSession, Pose, AttemptState } from '../mission/mission.ts';
 import type { SimEvent } from '../events/eventLog.ts';
@@ -11,7 +11,7 @@ export const UNKNOWN = 'unknown';
 type Cell = string | number | boolean | null | undefined;
 
 /** Session-level identifiers repeated in every row of every table (joinable across tables and files). */
-export const ID_COLUMNS = ['schema', 'session_id', 'participant_code', 'session_type', 'automated_test', 'condition', 'control', 'channel', 'wizard_script_id', 'wizard_script_hash', 'following', 'collisions', 'single_key_shortcuts', 'exported_at_t_elapsed_ms', 'app_version', 'build_commit', 'build_built_at_utc', 'build_tree_clean', 'config_effective_hash', 'scenario_id', 'scenario_hash', 'floorplan_hash', 'checkin_id', 'checkin_hash', 'params_hash'] as const;
+export const ID_COLUMNS = ['schema', 'session_id', 'participant_code', 'session_type', 'automated_test', 'condition', 'control', 'channel', 'wizard_script_id', 'wizard_script_hash', 'following', 'collisions', 'graphics_profile', 'graphics_effective', 'graphics_profile_version', 'graphics_manifest_sha256', 'single_key_shortcuts', 'exported_at_t_elapsed_ms', 'app_version', 'build_commit', 'build_built_at_utc', 'build_tree_clean', 'config_effective_hash', 'scenario_id', 'scenario_hash', 'floorplan_hash', 'checkin_id', 'checkin_hash', 'params_hash'] as const;
 export const EVENT_COLUMNS = [...ID_COLUMNS, 'attempt', 'seq', 't_elapsed_ms', 't_real_ms', 't_wall_iso', 'origin', 'type', 'destination_id', 'data_json'] as const;
 export const POSE_COLUMNS = [...ID_COLUMNS, 'attempt', 'attempt_basis', 't_elapsed_ms', 'origin', 'robot_x_m', 'robot_y_m', 'robot_heading_rad', 'passenger_x_m', 'passenger_y_m', 'passenger_heading_rad'] as const;
 export const ATTEMPT_COLUMNS = [...ID_COLUMNS, 'attempt', 'origin', 'task_id', 'target_id', 'status', 'outcome', 'time_on_task_ms', 'time_on_task_real_ms', 'errors', 'helps', 'last_guide_requested_for', 'robot_arrived_before_close', 'reached_target_unguided', 'follow_waits', 'follow_wait_ms', 'blocks', 'blocked_ms', 'wizard_turns', 'wizard_clarifications', 'wizard_screen_choice_offers', 'wizard_out_of_catalogue_infos', 'wizard_off_task_redirects', 'turns_after_clarification', 'operator_errors', 'request_discrepancies', 'errors_after_operator_deviation', 'responses_applied', 'responses_presented', 'decision_latency_median_real_ms', 'presentation_latency_median_real_ms'] as const;
@@ -30,7 +30,7 @@ function toCsv(columns: readonly string[], rows: Array<Record<string, Cell>>): s
   return [columns.join(','), ...rows.map((r) => columns.map((c) => csvCell(r[c])).join(','))].join('\r\n') + '\r\n';
 }
 
-/** Any session file (0.1 or 0.2) → the identifiers of ID_COLUMNS, `unknown` where the file has no such field. */
+/** Any session file (0.1, 0.2 or 0.3) → the identifiers of ID_COLUMNS, `unknown` where the file has no such field. */
 export function sessionIds(s: ExportedSession | Record<string, unknown>): Record<(typeof ID_COLUMNS)[number], Cell> {
   const x = s as { schema?: string; meta?: Record<string, unknown> };
   const m = (x.meta ?? {}) as Record<string, unknown>;
@@ -53,7 +53,15 @@ export function sessionIds(s: ExportedSession | Record<string, unknown>): Record
     // a 0.1 file does not say whether a check-in configuration was used: unknown, not «none»
     checkin_id: cfg['checkinId'] === undefined ? UNKNOWN : (cfg['checkinId'] as Cell) ?? '', checkin_hash: cfg['checkinHash'] === undefined ? UNKNOWN : (cfg['checkinHash'] as Cell) ?? '',
     params_hash: or(cfg['paramsHash']),
+    // Enhanced P-4 (session@0.3): graphics profile selected, effective at export (after any fallback), its version and the
+    // SHA-256 of the resource manifest (empty for legacy: no Enhanced resources); files before 0.3: unknown (Academic Edition)
+    ...graphicsIds(m['graphics'] as Record<string, unknown> | undefined),
   };
+}
+function graphicsIds(g: Record<string, unknown> | undefined): Record<'graphics_profile' | 'graphics_effective' | 'graphics_profile_version' | 'graphics_manifest_sha256', Cell> {
+  if (!g) return { graphics_profile: UNKNOWN, graphics_effective: UNKNOWN, graphics_profile_version: UNKNOWN, graphics_manifest_sha256: UNKNOWN };
+  const assets = g['assets'] as Record<string, unknown> | null | undefined;
+  return { graphics_profile: g['selected'] as Cell, graphics_effective: g['effective'] as Cell, graphics_profile_version: g['profileVersion'] as Cell, graphics_manifest_sha256: (assets?.['manifestSha256'] as Cell) ?? '' };
 }
 
 export function eventsCsv(s: ExportedSession): string {

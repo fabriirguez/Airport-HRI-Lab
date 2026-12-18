@@ -5,13 +5,14 @@
 //  - floor occlusion generated from the plan (islands, trees, kiosks, info desk): soft contact darkening of the indirect light;
 //  - contact shadows under the robot and the avatar (every Enhanced profile);
 //  - a richer generated environment of the hall (Balanced, Cinematic) for the reflections of glass, metal and stone;
-//  - T4-OBS-3 corrected: the raised block signs show their faces (documented perceptual change PC-G3-1, P-8).
+//  - T4-OBS-3 corrected: the raised block signs show their faces (PC-G3-1, P-8) with corrected typography (PC-G6-1).
 // Nothing here changes the plan, navigation, the signals' materials, the mission or the exported data.
 import { useEffect, useLayoutEffect, useMemo, useState, type RefObject } from 'react';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { FloorPlan } from '../../sim/world/floorplan.ts';
 import type { ResolvedCheckin } from '../../sim/world/checkin.ts';
+import { blockSignTextureEnhanced } from './signage.ts';
 
 /** Shadows of the v1.0 key light (the warm directional light of <Terminal>, same direction), over the given area. */
 export function EnhancedShadows({ root, mapSize, centre, half }: { root: RefObject<THREE.Group | null>; mapSize: number; centre: [number, number, number]; half: number }) {
@@ -85,19 +86,23 @@ export function ContactShadows() {
 }
 
 /** T4-OBS-3 (P-8, PC-G3-1): the textured faces of the raised block signs sit inside their frame box in v1.0 and are not seen;
- *  here they are moved 25 mm out of the box on each side. Content, size and position of the sign are those of v1.0. */
-export function BlockSignFaces({ root }: { root: RefObject<THREE.Group | null> }) {
+ *  here they are moved 25 mm out of the box on each side. Content, size and position of the sign are those of v1.0.
+ *  G.6 (PC-G6-1): the faces show the same content with corrected typography (signage.ts: no clipped range, no overlap). */
+export function BlockSignFaces({ root, checkin }: { root: RefObject<THREE.Group | null>; checkin?: ResolvedCheckin }) {
   useLayoutEffect(() => {
-    const moved: Array<{ o: THREE.Object3D; z: number }> = [];
+    const moved: Array<{ o: THREE.Mesh; z: number; map: THREE.Texture | null }> = [], made: THREE.Texture[] = [];
     root.current?.traverse((o) => {
       if (!o.name.startsWith('blocksign-')) return;
+      const block = checkin?.blocks.find((b) => o.name === `blocksign-${b.id}`);
+      const tex = block ? blockSignTextureEnhanced(block) : null; if (tex) made.push(tex);
       for (const c of o.parent?.children ?? []) {
-        const m = c as THREE.Mesh; if (!m.isMesh || !(m.material as THREE.MeshBasicMaterial).map) continue;
-        moved.push({ o: m, z: m.position.z }); m.position.z = Math.abs(m.rotation.y) > 1 ? -0.025 : 0.025;
+        const m = c as THREE.Mesh, mat = m.material as THREE.MeshBasicMaterial; if (!m.isMesh || !mat.map) continue;
+        moved.push({ o: m, z: m.position.z, map: mat.map }); m.position.z = Math.abs(m.rotation.y) > 1 ? -0.025 : 0.025;
+        if (tex) { mat.map = tex; mat.needsUpdate = true; }
       }
     });
-    return () => { for (const { o, z } of moved) o.position.z = z; };
-  }, [root]);
+    return () => { for (const { o, z, map } of moved) { o.position.z = z; const mat = o.material as THREE.MeshBasicMaterial; mat.map = map; mat.needsUpdate = true; } for (const t of made) t.dispose(); };
+  }, [root, checkin]);
   return null;
 }
 

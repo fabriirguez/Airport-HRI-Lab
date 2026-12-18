@@ -10,12 +10,13 @@ import { MissionSim, DEFAULT_MISSION_PARAMS, type ExportedSession } from '../../
 import { EVENT_COLUMNS, POSE_COLUMNS, ATTEMPT_COLUMNS, TURN_COLUMNS, eventsCsv, posesCsv, attemptsCsv, turnsCsv } from '../../src/sim/export/csv.ts';
 import { wizardScriptSchema } from '../../src/sim/wizard/script.ts';
 import { WIZARD_CHANNEL } from '../../src/sim/wizard/script.ts';
+import type { GraphicsIdentity } from '../../src/sim/mission/graphics.ts';
 
 const DICT = readFileSync('docs/DATA_DICTIONARY.md', 'utf8');
 /** identifiers in backticks in the FIRST cell of table rows */
 const documented = new Set([...DICT.matchAll(/^\|\s*`([^`]+)`/gm)].map((m) => m[1]!));
 /** event type → data fields listed in the second cell of its row in §1.9 */
-const eventData = new Map([...DICT.matchAll(/^\|\s*`((?:participant|robot|moderator|operator|system)\.[a-z_]+)`\s*\|([^|]*)\|/gm)].map((m) => [m[1]!, new Set([...m[2]!.matchAll(/`([A-Za-z_]+)`/g)].map((x) => x[1]!))]));
+const eventData = new Map([...DICT.matchAll(/^\|\s*`((?:participant|robot|moderator|operator|system)\.[a-z_]+)`\s*\|([^|]*)\|/gm)].map((m) => [m[1]!, new Set([...m[2]!.matchAll(/`([A-Za-z_][A-Za-z0-9_]*)`/g)].map((x) => x[1]!))]));
 
 const plan = floorPlanSchema.parse(JSON.parse(readFileSync('src/data/floorplans/t4-p2-checkin.json', 'utf8')));
 const ab = scenarioSchema.parse(JSON.parse(readFileSync('src/data/scenarios/t4-p2-checkin.scenario.json', 'utf8')));
@@ -50,6 +51,9 @@ function richSession(): ExportedSession {
   sim.acceptTask('T-A'); sim.logCamera('observeRobot'); sim.logCamera('firstPerson'); sim.noteBoard(true); sim.noteBoard(false);
   sim.setSingleKeyShortcuts(false); sim.setSingleKeyShortcuts(true); // block 8
   sim.noteVisibility(true); sim.noteVisibility(false); sim.noteTimeGap(2000, 2000, false);
+  // Enhanced P-4: graphics identity, a refused change of profile, a fallback
+  const gfx: GraphicsIdentity = { selected: 'balanced', effective: 'balanced', profileVersion: 'v', source: 'url', status: 'development', devMode: 'pilot', render: { dpr: 1.5, bufferWidth: 3, bufferHeight: 2, viewportCss: [2, 1], fov: 70 }, assets: { kitVersion: 'k', manifestSha256: 'm', files: [{ path: 'models/a.glb', sha256: 'a' }] }, fallbacks: [] };
+  sim.noteGraphics({ ...gfx, fallbacks: [] }); sim.noteGraphics({ ...gfx, selected: 'cinematic', fallbacks: [] }); sim.noteGraphics({ ...gfx, effective: 'legacy', assets: null, fallbacks: [] }, 'webgl_context_lost');
   sim.openDestinations(); sim.selectDestination('CK-B'); sim.requestGuide();       // error: wrong destination requested
   run(sim, 2); sim.stopRobot(); sim.resumeRobot(); sim.markHelp('test');
   sim.openDestinations(); sim.stopRobot(); sim.resumeRobot();
