@@ -1,4 +1,4 @@
-// Converts exported session files (session@0.2 or the older session@0.1) into the three CSV tables of block 6.
+// Converts exported session files (session@0.3 or the older session@0.2 and 0.1) into the three CSV tables of block 6.
 // Fields an old file does not carry are written as `unknown`. Usage:
 //   node --no-warnings tools/export/session-to-csv.ts <session.json> [<session.json> …] [--out <dir>]
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';

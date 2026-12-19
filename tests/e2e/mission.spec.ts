@@ -104,7 +104,7 @@ test('full route with normal controls at ×1: Empezar → guide to A → follow 
   const shownVersion = (await researcher.getByTestId('app-version').textContent())?.trim();
   expect(shownVersion).toBe('0.4.0-b9');
   expect(session.meta.appVersion).toBe(shownVersion);
-  expect(session.schema).toBe('airport-hri-lab/session@0.2'); // block 6: build and configuration identity added
+  expect(session.schema).toBe('airport-hri-lab/session@0.3'); // block 6: build and configuration identity added; 0.3: graphics identity
   // block 6: the build shown in the panel is the one exported, and it is the commit checked out; same configuration hash
   const ident = researcher.getByTestId('build-identity');
   const head = execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim();
@@ -125,7 +125,7 @@ test('full route with normal controls at ×1: Empezar → guide to A → follow 
     const [header, first] = readFileSync((await csvDl.path())!, 'utf8').split('\r\n');
     expect(header).toBe(columns.join(','));
     const row = Object.fromEntries(header!.split(',').map((c, i) => [c, first!.split(',')[i]]));
-    expect(row).toMatchObject({ session_id: sessionId, build_commit: head, config_effective_hash: session.meta.config.effectiveHash, schema: 'airport-hri-lab/session@0.2' });
+    expect(row).toMatchObject({ session_id: sessionId, build_commit: head, config_effective_hash: session.meta.config.effectiveHash, schema: 'airport-hri-lab/session@0.3' });
   }
   expect(session.attempts.at(-1)).toMatchObject({ attempt: 1, outcome: 'success_independent', guideRequestedFor: 'CK-A' });
   const types = session.events.map((e) => e.type);
@@ -194,7 +194,7 @@ test('closing the passenger window: the researcher can download that last sessio
   expect(download.suggestedFilename()).toContain(sessionId);
   expect(download.suggestedFilename()).not.toContain('PARCIAL');
   const session = JSON.parse(readFileSync((await download.path())!, 'utf8')) as ExportedSession;
-  expect(session.schema).toBe('airport-hri-lab/session@0.2');
+  expect(session.schema).toBe('airport-hri-lab/session@0.3');
   expect(session.meta.sessionId).toBe(sessionId);
   expect(session.attempts.at(-1)).toMatchObject({ attempt: 1, status: 'open', guideRequestedFor: 'CK-A' });
   expect(session.events.map((e) => e.type)).toEqual(expect.arrayContaining(['participant.task_accepted', 'robot.guide_started', 'robot.arrived']));

@@ -521,11 +521,11 @@ flowchart LR
     RO["robot · 14 types"]
     MO["moderator · 4 types"]
     OP["operator · 9 types"]
-    SY["system · 5 types"]
+    SY["system · 8 types"]
   end
   PA & RO & MO & OP & SY --> LOG["EventLog.push()<br/>rejects a type that does not start with its actor<br/>seq · attempt · t_elapsed · t_real · t_wall · actor · type · data"]
   POSE["samplePose() every 200 ms (5 Hz)<br/>attempt · robot x, y, h · passenger x, y, h"]
-  LOG --> EX["exportSession()<br/>airport-hri-lab/session@0.2<br/>schema · meta · params · robotHome · attempts · events · poses · exportedAt"]
+  LOG --> EX["exportSession()<br/>airport-hri-lab/session@0.3<br/>schema · meta · params · robotHome · attempts · events · poses · exportedAt"]
   POSE --> EX
   EX --> JS["Session JSON<br/>downloadJson()"]
   EX --> SUM["summarize()<br/>per-attempt metrics recomputed from the events:<br/>time on task with both clocks, errors, help marks,<br/>waits, blockings and C09 metrics"]
@@ -543,7 +543,7 @@ flowchart LR
 
 **Export.** [`exportSession()`](../src/sim/mission/mission.ts#L629) produces the session JSON. From it come:
 - [`summarize()`](../src/sim/mission/summary.ts#L33), which recalculates the metrics solely from the events (R4);
-- [`sessionCsvFiles()`](../src/sim/export/csv.ts#L140), which generates the CSV files.
+- [`sessionCsvFiles()`](../src/sim/export/csv.ts#L148), which generates the CSV files.
 
 **Separation between simulation data and participant data.** In the CSV files, the `origin` column separates:
 - the poses, internal to the simulation (`sim`);

@@ -94,6 +94,14 @@
       "bytes": 108980
     },
     {
+      "src": "docs/enhanced/release/terminal-cinematic.jpg",
+      "bytes": 551061
+    },
+    {
+      "src": "docs/enhanced/release/companero-cinematic.jpg",
+      "bytes": 313504
+    },
+    {
       "src": "docs/assets/readme/badges/es/version.svg",
       "bytes": 763
     },
@@ -130,7 +138,7 @@
       "bytes": 751
     }
   ],
-  "imageBytes": 3465495,
+  "imageBytes": 4330060,
   "assets": [
     {
       "path": "docs/assets/readme/README.md",
@@ -248,10 +256,10 @@
       "ok": true,
       "detail": {
         "en": {
-          "h2": 11,
+          "h2": 12,
           "h3": 0,
-          "tableRows": 35,
-          "codeBlocks": 2,
+          "tableRows": 44,
+          "codeBlocks": 3,
           "mermaid": [
             "ARQ-01"
           ],
@@ -259,10 +267,10 @@
           "listItems": 35
         },
         "es": {
-          "h2": 11,
+          "h2": 12,
           "h3": 0,
-          "tableRows": 35,
-          "codeBlocks": 2,
+          "tableRows": 44,
+          "codeBlocks": 3,
           "mermaid": [
             "ARQ-01"
           ],
@@ -285,8 +293,8 @@
       "claim": "the two READMEs show the same images in the same order (Spanish logo and badges allowed)",
       "ok": true,
       "detail": {
-        "en": 23,
-        "es": 23
+        "en": 25,
+        "es": 25
       }
     },
     {
@@ -430,9 +438,9 @@
       "claim": "README.md: relative links, anchors and HTML references resolve",
       "ok": true,
       "detail": {
-        "markdownLinks": 75,
+        "markdownLinks": 81,
         "problems": [],
-        "html": 31,
+        "html": 33,
         "badHtml": []
       }
     },
@@ -453,9 +461,9 @@
       "claim": "README.es.md: relative links, anchors and HTML references resolve",
       "ok": true,
       "detail": {
-        "markdownLinks": 76,
+        "markdownLinks": 82,
         "problems": [],
-        "html": 31,
+        "html": 33,
         "badHtml": []
       }
     },

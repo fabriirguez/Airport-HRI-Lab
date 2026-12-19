@@ -1,0 +1,209 @@
+{
+  "note": "Captured by tools/enhanced/capture-hello.ts on a served production build, headed Chrome with the real GPU, 1600 × 1000 @ DPR 1, every external request blocked.",
+  "date": "2026-12-16T12:51:27.177Z",
+  "chrome": "159.0.8154.59",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+  "externalRequests": [],
+  "studio": {
+    "manifest": {
+      "ok": true,
+      "sha256": "67bc8de22d205681d073d1f985e7e284597d286ecdf3fab9074b146f561bf281",
+      "kitVersion": "g1-hello.1",
+      "error": null
+    },
+    "module": {
+      "id": "ytree_base",
+      "verified": true,
+      "expectedSha256": "09626bde319d59da948ea7c079198eac02c4ebf2fe29d944033a5de2ed99a7d5",
+      "actualSha256": "09626bde319d59da948ea7c079198eac02c4ebf2fe29d944033a5de2ed99a7d5",
+      "bytes": 9408,
+      "meshes": 2,
+      "triangles": 888,
+      "materials": 2,
+      "textures": 0,
+      "geometryBytes": 15568
+    },
+    "mounted": true,
+    "mode": "studio",
+    "instances": 1,
+    "info": {
+      "calls": 5,
+      "triangles": 952,
+      "geometries": 7,
+      "textures": 3,
+      "programs": 9
+    },
+    "held": {
+      "ytree_base": 1
+    }
+  },
+  "studioFrames": {
+    "frames": 300,
+    "durationMs": 4983,
+    "presentMs": {
+      "n": 299,
+      "max": 17.7,
+      "p50": 16.7,
+      "p95": 17.5,
+      "p99": 17.6,
+      "mean": 16.667
+    },
+    "cpuMs": {
+      "n": 300,
+      "max": 1.9,
+      "p50": 0.4,
+      "p95": 0.7,
+      "p99": 0.8,
+      "mean": 0.359
+    },
+    "gpuMs": {
+      "n": 300,
+      "max": 4.949,
+      "p50": 1.244,
+      "p95": 1.795,
+      "p99": 3.18,
+      "mean": 1.314
+    },
+    "calls": {
+      "n": 300,
+      "max": 5,
+      "p50": 5,
+      "p95": 5,
+      "p99": 5,
+      "mean": 5
+    },
+    "triangles": {
+      "n": 300,
+      "max": 952,
+      "p50": 952,
+      "p95": 952,
+      "p99": 952,
+      "mean": 952
+    },
+    "presentOver33": 0,
+    "presentOver50": 0,
+    "gpuSamples": 300,
+    "gpuDisjointDiscarded": 0,
+    "perSecond": [
+      {
+        "s": 0,
+        "frames": 60,
+        "maxPresentMs": 17.5,
+        "maxCpuMs": 1.2,
+        "maxGpuMs": 3.11,
+        "maxCalls": 5,
+        "maxTriangles": 952
+      },
+      {
+        "s": 1,
+        "frames": 60,
+        "maxPresentMs": 17.6,
+        "maxCpuMs": 0.8,
+        "maxGpuMs": 2.02,
+        "maxCalls": 5,
+        "maxTriangles": 952
+      },
+      {
+        "s": 2,
+        "frames": 61,
+        "maxPresentMs": 17.6,
+        "maxCpuMs": 1.9,
+        "maxGpuMs": 2.36,
+        "maxCalls": 5,
+        "maxTriangles": 952
+      },
+      {
+        "s": 3,
+        "frames": 59,
+        "maxPresentMs": 17.6,
+        "maxCpuMs": 0.7,
+        "maxGpuMs": 4.95,
+        "maxCalls": 5,
+        "maxTriangles": 952
+      },
+      {
+        "s": 4,
+        "frames": 60,
+        "maxPresentMs": 17.7,
+        "maxCpuMs": 0.7,
+        "maxGpuMs": 1.57,
+        "maxCalls": 5,
+        "maxTriangles": 952
+      }
+    ],
+    "gpuTimer": {
+      "available": true,
+      "extension": "EXT_disjoint_timer_query_webgl2"
+    },
+    "programs": 9,
+    "memory": {
+      "renderer": {
+        "geometries": 7,
+        "textures": 3
+      },
+      "geometries": 3,
+      "textures": 0,
+      "geometryBytes": 18064,
+      "textureBytes": 0,
+      "note": "estimate from the scene graph: uncompressed RGBA8 textures with mipmaps; compressed formats are counted when they exist (G.2)"
+    },
+    "pixelRatio": 1,
+    "buffer": [
+      1600,
+      1000
+    ]
+  },
+  "sector": {
+    "manifest": {
+      "ok": true,
+      "sha256": "67bc8de22d205681d073d1f985e7e284597d286ecdf3fab9074b146f561bf281",
+      "kitVersion": "g1-hello.1",
+      "error": null
+    },
+    "module": {
+      "id": "ytree_base",
+      "verified": true,
+      "expectedSha256": "09626bde319d59da948ea7c079198eac02c4ebf2fe29d944033a5de2ed99a7d5",
+      "actualSha256": "09626bde319d59da948ea7c079198eac02c4ebf2fe29d944033a5de2ed99a7d5",
+      "bytes": 9408,
+      "meshes": 2,
+      "triangles": 888,
+      "materials": 2,
+      "textures": 0,
+      "geometryBytes": 15568
+    },
+    "mounted": true,
+    "mode": "sector",
+    "instances": 5,
+    "info": {
+      "calls": 13,
+      "triangles": 4542,
+      "geometries": 15,
+      "textures": 5,
+      "programs": 12
+    },
+    "held": {
+      "ytree_base": 1
+    }
+  },
+  "released": {
+    "manifest": {
+      "ok": true,
+      "sha256": "67bc8de22d205681d073d1f985e7e284597d286ecdf3fab9074b146f561bf281",
+      "kitVersion": "g1-hello.1",
+      "error": null
+    },
+    "module": null,
+    "mounted": false,
+    "mode": "studio",
+    "instances": 0,
+    "info": {
+      "calls": 3,
+      "triangles": 64,
+      "geometries": 5,
+      "textures": 5,
+      "programs": 8
+    },
+    "held": {}
+  }
+}

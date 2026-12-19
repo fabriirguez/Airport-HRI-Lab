@@ -1,0 +1,1593 @@
+{
+  "schema": "airport-hri-lab/enhanced-kit@1",
+  "$comment": "Authoring configuration of the Enhanced Edition kit (Master Plan v1.0 §6). tools/enhanced/build-assets.ts reads it, drives Blender, optimises and validates the GLB and writes public/enhanced/manifest.json. UI-facing strings are in Spanish (D-035). Own work, all rights reserved (LICENSE §1). G.2: the untextured materials share five (roughness, metallic) pairs so that the runtime can batch the kit into one draw call per pair (colour in the vertices).",
+  "kitVersion": "g4-terminal.1",
+  "blender": "5.3.1",
+  "evidenceDir": "docs/enhanced/g2",
+  "roof": {
+    "base": 13,
+    "amplitude": 1.4,
+    "period": 18,
+    "crestAt": 6,
+    "source": "misma función que src/scene/Terminal.tsx (roofY: ROOF_BASE + ROOF_AMPLITUDE · cos(2π (x − 6) / 18)); SUPUESTO DE SIMULACIÓN, D-018/D-029"
+  },
+  "modules": [
+    {
+      "id": "ytree_base",
+      "title": "Base de hormigón del árbol en Y",
+      "category": "A",
+      "pivot": "centro del apoyo en el suelo: x = z = 0 en el eje, y = 0 en el suelo (ejes glTF, metros)",
+      "nominalSize": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "budget": {
+        "triangles": 2000,
+        "materials": 2
+      },
+      "placement": {
+        "planType": "column",
+        "anchor": "centro del círculo del pilar en el plano"
+      },
+      "referenceEnvelope": {
+        "kind": "circle",
+        "radius": 0.6,
+        "tolerance": 0.02,
+        "source": "círculo de PY-1…PY-5 en el plano, r = 0,6 m (§5.11, categoría A)"
+      },
+      "provenance": "SUPUESTO DE SIMULACIÓN: medidas de la base v1.0 (Terminal.tsx L101: Ø 1,20 m en el suelo, Ø 0,90 m a 1,20 m; D-029). El chaflán y la placa de acero son detalles de diseño propios (G.1)",
+      "geometry": {
+        "height": 1.2,
+        "radiusBottom": 0.6,
+        "radiusTopAtNominal": 0.45,
+        "concreteHeight": 1.17,
+        "plateRadius": 0.4,
+        "segments": 64,
+        "chamfer": 0.015
+      },
+      "materials": [
+        {
+          "name": "M_concrete_base",
+          "baseColor": "#b9b4aa",
+          "metallic": 0.0,
+          "roughness": 0.85
+        },
+        {
+          "name": "M_steel_plate",
+          "baseColor": "#5e6872",
+          "metallic": 0.8,
+          "roughness": 0.35
+        }
+      ],
+      "extras": {
+        "kitModule": "ytree_base",
+        "category": "A",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/ytree_base.blend",
+      "glb": "models/ytree_base.glb",
+      "captureDir": "docs/enhanced/g1"
+    },
+    {
+      "id": "roof_bay",
+      "kind": "roof_bay",
+      "title": "Módulo de cubierta de 18 m (un periodo de la onda)",
+      "category": "B",
+      "pivot": "esquina noroeste del módulo a nivel de suelo: x = 0 en el borde oeste del módulo, z = 0 en el muro norte, y = 0 en el suelo; la geometría está a su altura real (ejes glTF, metros)",
+      "nominalSize": [
+        18,
+        3.72,
+        80
+      ],
+      "expectedBounds": {
+        "min": [
+          0,
+          11.28,
+          0
+        ],
+        "max": [
+          18,
+          15.0,
+          80
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 20000,
+        "materials": 5
+      },
+      "placement": {
+        "planType": "roof_bay",
+        "anchor": "x0 = 29 + 18·k (misma fase de la onda que el tramo piloto), z = 0; profundidad = plan.height",
+        "phaseX0": 29,
+        "length": 18
+      },
+      "referenceEnvelope": {
+        "kind": "overhead",
+        "minY": 2.0,
+        "source": "categoría B (§5.11): ninguna parte por debajo de 2,00 m"
+      },
+      "surfaceCheck": {
+        "node": "roof_bay__ceiling",
+        "below": 0.02,
+        "above": 0.15,
+        "source": "cara inferior del techo = roofY(x) ± 0,02 m (§5.11, categoría B)"
+      },
+      "provenance": "Onda, lucernarios en las crestas (x = 6 + 18k, z = 4…76 cada 6 m, r = 1,25 m), costillas cada 9 m (z = 4,5 + 9k) y bandas de luz (lightStrips(plan)): parámetros de v1.0 (Terminal.tsx; D-018/D-029, SUPUESTO DE SIMULACIÓN). Lamas de bambú de 100 mm (T-21); color, relieve, espesor 0,12 m, pozo de 0,6 m y sección de costilla (biselada): diseño propio (SUPUESTO DE SIMULACIÓN)",
+      "exportTangents": true,
+      "geometry": {
+        "planX0": 29,
+        "length": 18,
+        "depth": 80,
+        "segmentsX": 72,
+        "segmentsZ": 16,
+        "thickness": 0.12,
+        "tileMetres": 3.0,
+        "texture": {
+          "name": "T_bamboo",
+          "size": 1024,
+          "slats": 30,
+          "tileMetres": 3.0,
+          "saturation": 0.82,
+          "nodeDarkening": 0.07
+        },
+        "skylights": {
+          "firstZ": 4,
+          "stepZ": 6,
+          "radius": 1.25,
+          "segments": 32,
+          "wellHeight": 0.6,
+          "frame": 0.08
+        },
+        "beams": {
+          "firstZ": 4.5,
+          "stepZ": 9,
+          "width": 0.18,
+          "depth": 0.32,
+          "gap": 0.0,
+          "chamfer": 0.025,
+          "segments": 36
+        },
+        "lightStrips": {
+          "z": [
+            1.5,
+            67.45
+          ],
+          "width": 2.2
+        }
+      },
+      "materials": [
+        {
+          "name": "M_bamboo_ceiling",
+          "baseColor": "#ffffff",
+          "metallic": 0.0,
+          "roughness": 0.62,
+          "normalStrength": 0.6
+        },
+        {
+          "name": "M_roof_steel",
+          "baseColor": "#9aa1a8",
+          "metallic": 0.8,
+          "roughness": 0.35,
+          "singleSided": true
+        },
+        {
+          "name": "M_skylight_well",
+          "baseColor": "#e9ecee",
+          "metallic": 0.0,
+          "roughness": 0.85
+        },
+        {
+          "name": "M_skylight_diffuser",
+          "baseColor": "#f4f8fc",
+          "metallic": 0.0,
+          "roughness": 0.5,
+          "emission": "#f7fbff",
+          "emissionStrength": 3.0
+        },
+        {
+          "name": "M_light_strip",
+          "baseColor": "#fbf6e6",
+          "metallic": 0.0,
+          "roughness": 0.5,
+          "emission": "#fbf6e6",
+          "emissionStrength": 2.0
+        }
+      ],
+      "studio": {
+        "camera": [
+          -5,
+          3.2,
+          66
+        ],
+        "target": [
+          10,
+          12.6,
+          42
+        ],
+        "lens": 20,
+        "floorScale": 30
+      },
+      "extras": {
+        "kitModule": "roof_bay",
+        "category": "B",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/roof_bay.blend",
+      "glb": "models/roof_bay.glb"
+    },
+    {
+      "id": "ytree_upper",
+      "kind": "ytree_upper",
+      "title": "Árbol en Y: fuste, nudo y cuatro brazos (sobre la base de G.1)",
+      "category": "A",
+      "pivot": "centro del apoyo en el suelo, como ytree_base: x = z = 0 en el eje, y = 0 en el suelo; la geometría empieza a 1,20 m",
+      "nominalSize": [
+        7.72,
+        12.7568,
+        7.72
+      ],
+      "expectedBounds": {
+        "min": [
+          -3.86,
+          1.2,
+          -3.86
+        ],
+        "max": [
+          3.86,
+          13.9568,
+          3.86
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 6000,
+        "materials": 2
+      },
+      "placement": {
+        "planType": "column",
+        "element": "PY-2",
+        "anchor": "centro del círculo del pilar; válido para PY-2, PY-3 y PY-4 (x = 36 + 36k: misma fase de la onda); color por instancia según x"
+      },
+      "referenceEnvelope": {
+        "kind": "circle",
+        "radius": 0.6,
+        "tolerance": 0.02,
+        "source": "categoría A para el fuste dentro de la banda 0–2,00 m; nudo y brazos, categoría B (por encima de 7 m)"
+      },
+      "provenance": "Fuste 0,38→0,30 m de 1,2 a 7 m, brazos a ±3,6 m y color del degradado en x = 36 (#efb04a): v1.0 (Terminal.tsx Column; D-029, SUPUESTO DE SIMULACIÓN). Los brazos llegan al techo (roofY en su extremo) con una placa de apoyo; nudo y secciones de los brazos: diseño propio (SUPUESTO DE SIMULACIÓN). Pintura dieléctrica (metalicidad 0)",
+      "geometry": {
+        "planX": 36,
+        "trunkBottom": 1.2,
+        "trunkTop": 7.0,
+        "trunkRadiusBottom": 0.38,
+        "trunkRadiusTop": 0.3,
+        "nodeRadius": 0.42,
+        "nodeSquash": 0.85,
+        "armReach": 3.6,
+        "armRadiusNode": 0.22,
+        "armRadiusEnd": 0.15,
+        "capRadius": 0.26,
+        "capThickness": 0.05,
+        "capGap": -0.02,
+        "segments": 32
+      },
+      "materials": [
+        {
+          "name": "M_tree_paint",
+          "baseColor": "#efb04a",
+          "metallic": 0.0,
+          "roughness": 0.55,
+          "singleSided": true
+        },
+        {
+          "name": "M_tree_cap",
+          "baseColor": "#5e6872",
+          "metallic": 0.8,
+          "roughness": 0.35,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          8.5,
+          2.2,
+          10.5
+        ],
+        "target": [
+          0,
+          7.2,
+          0
+        ],
+        "lens": 22,
+        "floorScale": 6
+      },
+      "extras": {
+        "kitModule": "ytree_upper",
+        "category": "A",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/ytree_upper.blend",
+      "glb": "models/ytree_upper.glb"
+    },
+    {
+      "id": "facade_s2",
+      "kind": "facade",
+      "title": "Fachada acristalada S-2 (x 29–41.5 m)",
+      "category": "A",
+      "pivot": "inicio oeste del paño S-2 sobre su eje: x = 0 en x = 29 del plano, z = 0 en el eje del vidrio (y = 56,8 del plano), y = 0 en el suelo",
+      "nominalSize": [
+        12.5,
+        14.3987,
+        0.4
+      ],
+      "expectedBounds": {
+        "min": [
+          0,
+          0,
+          -0.2
+        ],
+        "max": [
+          12.5,
+          14.3987,
+          0.2
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 4000,
+        "materials": 3
+      },
+      "placement": {
+        "planType": "glass",
+        "anchor": "(x, centro en y) del rectángulo del elemento de vidrio",
+        "element": "S-2"
+      },
+      "referenceEnvelope": {
+        "kind": "rect",
+        "x": [
+          0,
+          12.5
+        ],
+        "z": [
+          -0.2,
+          0.2
+        ],
+        "tolerance": 0.02,
+        "source": "rectángulo de S-2 en el plano (12.5 × 0,4 m), categoría A"
+      },
+      "provenance": "Coronación que sigue roofY(x) (T4-OBS-2, solo Enhanced); montantes primarios en los múltiplos de 9 m del plano (T-13, P-6) y en los extremos, secundarios cada 3 m (v1.0); travesaño a 3,2 m, zócalo de 0,3 m y secciones: diseño propio (SUPUESTO DE SIMULACIÓN)",
+      "geometry": {
+        "planX0": 29,
+        "length": 12.5,
+        "sillHeight": 0.3,
+        "reveal": -0.02,
+        "headHeight": 0.25,
+        "primary": {
+          "width": 0.12,
+          "depth": 0.4
+        },
+        "secondary": {
+          "width": 0.06,
+          "depth": 0.2
+        },
+        "transom": {
+          "height": 3.2
+        }
+      },
+      "materials": [
+        {
+          "name": "M_glass",
+          "baseColor": "#cfe4ee",
+          "metallic": 0.0,
+          "roughness": 0.05,
+          "alpha": 0.2
+        },
+        {
+          "name": "M_facade_frame",
+          "baseColor": "#7d868e",
+          "metallic": 0.8,
+          "roughness": 0.35,
+          "singleSided": true
+        },
+        {
+          "name": "M_facade_sill",
+          "baseColor": "#9aa0a6",
+          "metallic": 0.0,
+          "roughness": 0.85,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          6.25,
+          1.7,
+          -16
+        ],
+        "target": [
+          6.25,
+          6.5,
+          0
+        ],
+        "lens": 22,
+        "floorScale": 12
+      },
+      "extras": {
+        "kitModule": "facade_s2",
+        "category": "A",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/facade_s2.blend",
+      "glb": "models/facade_s2.glb"
+    },
+    {
+      "id": "facade_s3",
+      "kind": "facade",
+      "title": "Fachada acristalada S-3 (x 46.5–78.0 m)",
+      "category": "A",
+      "pivot": "inicio oeste del paño S-3 sobre su eje: x = 0 en x = 46.5 del plano, z = 0 en el eje del vidrio (y = 56,8 del plano), y = 0 en el suelo",
+      "nominalSize": [
+        31.5,
+        14.42,
+        0.4
+      ],
+      "expectedBounds": {
+        "min": [
+          0,
+          0,
+          -0.2
+        ],
+        "max": [
+          31.5,
+          14.42,
+          0.2
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 4000,
+        "materials": 3
+      },
+      "placement": {
+        "planType": "glass",
+        "anchor": "(x, centro en y) del rectángulo del elemento de vidrio",
+        "element": "S-3"
+      },
+      "referenceEnvelope": {
+        "kind": "rect",
+        "x": [
+          0,
+          31.5
+        ],
+        "z": [
+          -0.2,
+          0.2
+        ],
+        "tolerance": 0.02,
+        "source": "rectángulo de S-3 en el plano (31.5 × 0,4 m), categoría A"
+      },
+      "provenance": "Coronación que sigue roofY(x) (T4-OBS-2, solo Enhanced); montantes primarios en los múltiplos de 9 m del plano (T-13, P-6) y en los extremos, secundarios cada 3 m (v1.0); travesaño a 3,2 m, zócalo de 0,3 m y secciones: diseño propio (SUPUESTO DE SIMULACIÓN)",
+      "geometry": {
+        "planX0": 46.5,
+        "length": 31.5,
+        "sillHeight": 0.3,
+        "reveal": -0.02,
+        "headHeight": 0.25,
+        "primary": {
+          "width": 0.12,
+          "depth": 0.4
+        },
+        "secondary": {
+          "width": 0.06,
+          "depth": 0.2
+        },
+        "transom": {
+          "height": 3.2
+        }
+      },
+      "materials": [
+        {
+          "name": "M_glass",
+          "baseColor": "#cfe4ee",
+          "metallic": 0.0,
+          "roughness": 0.05,
+          "alpha": 0.2
+        },
+        {
+          "name": "M_facade_frame",
+          "baseColor": "#7d868e",
+          "metallic": 0.8,
+          "roughness": 0.35,
+          "singleSided": true
+        },
+        {
+          "name": "M_facade_sill",
+          "baseColor": "#9aa0a6",
+          "metallic": 0.0,
+          "roughness": 0.85,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          15.75,
+          1.7,
+          -16
+        ],
+        "target": [
+          15.75,
+          6.5,
+          0
+        ],
+        "lens": 22,
+        "floorScale": 12
+      },
+      "extras": {
+        "kitModule": "facade_s3",
+        "category": "A",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/facade_s3.blend",
+      "glb": "models/facade_s3.glb"
+    },
+    {
+      "id": "checkin_island",
+      "kind": "checkin_island",
+      "title": "Isla de facturación I2 (cuerpo, espina, cintas colectoras, testeros)",
+      "category": "A",
+      "pivot": "centro del rectángulo de la isla en el suelo: x a lo ancho (oeste −7 … este +7), z a lo largo (norte −18,25 … sur +18,25)",
+      "nominalSize": [
+        14,
+        2.86,
+        36.5
+      ],
+      "expectedBounds": {
+        "min": [
+          -7,
+          0,
+          -18.25
+        ],
+        "max": [
+          7,
+          2.86,
+          18.25
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 600,
+        "materials": 5
+      },
+      "placement": {
+        "planType": "island",
+        "element": "I2",
+        "anchor": "centro del rectángulo de la isla del plano"
+      },
+      "referenceEnvelope": {
+        "kind": "rect",
+        "x": [
+          -7,
+          7
+        ],
+        "z": [
+          -18.25,
+          18.25
+        ],
+        "tolerance": 0.02,
+        "source": "rectángulo de I2 en el plano (14 × 36,5 m), categoría A"
+      },
+      "provenance": "Huella 14 × 36,5 m del plano; espina de 0,5 × 2,8 m de v1.0 (Terminal.tsx Island). Suelo de agentes, cintas colectoras, testeros y acabados: diseño propio (SUPUESTO DE SIMULACIÓN)",
+      "geometry": {
+        "width": 14,
+        "length": 36.5,
+        "endCap": 0.25,
+        "capHeight": 1.1,
+        "collectorWidth": 0.8,
+        "collectorTop": 0.55,
+        "spine": {
+          "thickness": 0.5,
+          "height": 2.8,
+          "inset": 0.5
+        }
+      },
+      "materials": [
+        {
+          "name": "M_island_floor",
+          "baseColor": "#4a4f55",
+          "metallic": 0.0,
+          "roughness": 0.85,
+          "singleSided": true
+        },
+        {
+          "name": "M_island_panel",
+          "baseColor": "#dfe2e5",
+          "metallic": 0.0,
+          "roughness": 0.45,
+          "singleSided": true
+        },
+        {
+          "name": "M_island_trim",
+          "baseColor": "#2e3236",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "singleSided": true
+        },
+        {
+          "name": "M_belt_rubber",
+          "baseColor": "#1c1d20",
+          "metallic": 0.0,
+          "roughness": 0.85,
+          "singleSided": true
+        },
+        {
+          "name": "M_island_steel",
+          "baseColor": "#a9aeb3",
+          "metallic": 0.8,
+          "roughness": 0.35,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          11,
+          6.5,
+          24
+        ],
+        "target": [
+          0,
+          0.6,
+          4
+        ],
+        "lens": 24,
+        "floorScale": 12
+      },
+      "extras": {
+        "kitModule": "checkin_island",
+        "category": "A",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/checkin_island.blend",
+      "glb": "models/checkin_island.glb"
+    },
+    {
+      "id": "checkin_desk",
+      "kind": "checkin_desk",
+      "title": "Puesto de facturación (mostrador, báscula y cinta, puesto del agente, monitor)",
+      "category": "A",
+      "pivot": "línea de la cara de la isla en el centro del puesto, en el suelo: +x hacia el pasillo, z a lo largo de la cara, y arriba",
+      "nominalSize": [
+        5.99,
+        1.21,
+        1.61
+      ],
+      "expectedBounds": {
+        "min": [
+          -5.85,
+          0,
+          -0.81
+        ],
+        "max": [
+          0.14,
+          1.21,
+          0.8
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 400,
+        "materials": 5
+      },
+      "placement": {
+        "planType": "desk",
+        "element": "I2",
+        "anchor": "posición de cada mostrador de la configuración de facturación (cara de la isla), girado hacia su pasillo"
+      },
+      "referenceEnvelope": {
+        "kind": "rect",
+        "x": [
+          -7,
+          0.14
+        ],
+        "z": [
+          -0.9,
+          0.9
+        ],
+        "tolerance": 0.02,
+        "source": "frente de mostrador v1.0: 0,14 m fuera de la cara (DESK.depth), dentro del paso de 1,8 m; categoría A"
+      },
+      "provenance": "Paso 1,8 m (configuración, D-028), frente 0,14 m × 1,05 m y hueco 0,2 m entre puestos de v1.0 (Checkin.tsx DESK). Báscula y cinta, puesto del agente, monitor y materiales: diseño propio (SUPUESTO DE SIMULACIÓN)",
+      "geometry": {
+        "pitch": 1.8,
+        "gap": 0.2,
+        "frontDepth": 0.14,
+        "counterWidth": 0.9,
+        "counterHeight": 1.05,
+        "kickHeight": 0.1,
+        "scaleTop": 0.32,
+        "agentDeskHeight": 0.75,
+        "feederLength": 5.1
+      },
+      "materials": [
+        {
+          "name": "M_desk_panel",
+          "baseColor": "#eceae4",
+          "metallic": 0.0,
+          "roughness": 0.45,
+          "singleSided": true
+        },
+        {
+          "name": "M_desk_top",
+          "baseColor": "#2e3236",
+          "metallic": 0.0,
+          "roughness": 0.28,
+          "singleSided": true
+        },
+        {
+          "name": "M_desk_steel",
+          "baseColor": "#b2b7bc",
+          "metallic": 0.8,
+          "roughness": 0.35,
+          "singleSided": true
+        },
+        {
+          "name": "M_belt_rubber",
+          "baseColor": "#1c1d20",
+          "metallic": 0.0,
+          "roughness": 0.85,
+          "singleSided": true
+        },
+        {
+          "name": "M_monitor",
+          "baseColor": "#17191c",
+          "metallic": 0.0,
+          "roughness": 0.45,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          2.6,
+          1.5,
+          1.9
+        ],
+        "target": [
+          -0.6,
+          0.7,
+          0
+        ],
+        "lens": 28,
+        "floorScale": 4
+      },
+      "extras": {
+        "kitModule": "checkin_desk",
+        "category": "A",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/checkin_desk.blend",
+      "glb": "models/checkin_desk.glb"
+    },
+    {
+      "id": "checkin_gantry",
+      "kind": "checkin_gantry",
+      "title": "Pórtico de la cara de una isla (postes, viga y marco de la tira de números)",
+      "category": "A",
+      "pivot": "línea de la cara en el centro del tramo de mostradores, en el suelo: +x hacia el pasillo, z a lo largo de la cara",
+      "nominalSize": [
+        0.12,
+        2.75,
+        36
+      ],
+      "expectedBounds": {
+        "min": [
+          0.23,
+          0,
+          -18
+        ],
+        "max": [
+          0.35,
+          2.75,
+          18
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 400,
+        "materials": 1
+      },
+      "placement": {
+        "planType": "desk_face",
+        "element": "I2",
+        "anchor": "centro del tramo de mostradores de cada cara de la isla, girado hacia su pasillo"
+      },
+      "referenceEnvelope": {
+        "kind": "rect",
+        "x": [
+          0,
+          0.34
+        ],
+        "z": [
+          -18,
+          18
+        ],
+        "tolerance": 0.02,
+        "source": "postes del pórtico v1.0 a 0,30 m de la cara (0,08 m), categoría A"
+      },
+      "provenance": "Postes cada 3,6 m a 0,30 m de la cara, viga a 2,0 m y tira de 2,1–2,7 m de v1.0 (Checkin.tsx DeskFace). La tira de números sigue siendo de código (contenido de configuración); marco y acabado: diseño propio",
+      "geometry": {
+        "length": 36,
+        "postX": 0.3,
+        "postStep": 3.6,
+        "postSection": [
+          0.08,
+          0.08
+        ],
+        "beamBottom": 2.0,
+        "stripBottom": 2.1,
+        "stripTop": 2.7
+      },
+      "materials": [
+        {
+          "name": "M_gantry_steel",
+          "baseColor": "#5e6872",
+          "metallic": 0.8,
+          "roughness": 0.35,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          4.5,
+          2.2,
+          -15
+        ],
+        "target": [
+          0.3,
+          1.6,
+          -8
+        ],
+        "lens": 28,
+        "floorScale": 8
+      },
+      "extras": {
+        "kitModule": "checkin_gantry",
+        "category": "A",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/checkin_gantry.blend",
+      "glb": "models/checkin_gantry.glb"
+    },
+    {
+      "id": "floor_section",
+      "kind": "floor",
+      "title": "Pavimento del tramo piloto (piedra pulida clara)",
+      "category": "D",
+      "pivot": "esquina noroeste del tramo en el suelo: x = 0 en x = 29 del plano, z = 0 en el muro norte; hasta el eje de la fachada (56,8 m)",
+      "nominalSize": [
+        36,
+        0,
+        56.8
+      ],
+      "expectedBounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          36,
+          0,
+          56.8
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 4,
+        "materials": 1
+      },
+      "placement": {
+        "planType": "section",
+        "x0": 29,
+        "anchor": "tramo piloto x 29–65 m, y 0–56,8 m"
+      },
+      "referenceEnvelope": {
+        "kind": "floor",
+        "tolerance": 0.0,
+        "source": "superficie del suelo (y = 0), no es obstáculo"
+      },
+      "provenance": "Losas de 1,5 m alineadas con la retícula de v1.0 (textures.ts floorTexture; D-029, SUPUESTO DE SIMULACIÓN). Textura de piedra, tintes, juntas y rugosidad: procedurales propias",
+      "exportTangents": true,
+      "geometry": {
+        "planX0": 29,
+        "length": 36,
+        "depth": 56.8,
+        "texture": {
+          "name": "T_stone",
+          "size": 2048,
+          "slabs": 4,
+          "tileMetres": 6,
+          "baseColor": [
+            0.8,
+            0.79,
+            0.76
+          ],
+          "tint": 0.025,
+          "cloud": 0.07,
+          "grain": 0.035,
+          "jointMetres": 0.006,
+          "jointColor": [
+            0.6,
+            0.59,
+            0.56
+          ],
+          "roughness": [
+            0.42,
+            0.55
+          ],
+          "seed": 4,
+          "ormSize": 512,
+          "normalSize": 1024
+        }
+      },
+      "materials": [
+        {
+          "name": "M_floor_stone",
+          "baseColor": "#ffffff",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "normalStrength": 0.5,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          30,
+          1.7,
+          52
+        ],
+        "target": [
+          18,
+          0,
+          36
+        ],
+        "lens": 24,
+        "floorScale": 1
+      },
+      "extras": {
+        "kitModule": "floor_section",
+        "category": "D",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/floor_section.blend",
+      "glb": "models/floor_section.glb"
+    },
+    {
+      "id": "ytree_upper_py1",
+      "kind": "ytree_upper",
+      "title": "Árbol en Y de PY-1 (extremo oeste: sin el brazo que sale del sector)",
+      "category": "A",
+      "pivot": "centro del apoyo en el suelo, como ytree_base: x = z = 0 en el eje, y = 0 en el suelo; la geometría empieza a 1,20 m",
+      "nominalSize": [
+        4.28,
+        12.953,
+        7.72
+      ],
+      "expectedBounds": {
+        "min": [
+          -0.42,
+          1.2,
+          -3.86
+        ],
+        "max": [
+          3.86,
+          14.153,
+          3.86
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 6000,
+        "materials": 2
+      },
+      "placement": {
+        "planType": "column",
+        "element": "PY-1",
+        "anchor": "centro del círculo de PY-1"
+      },
+      "referenceEnvelope": {
+        "kind": "circle",
+        "radius": 0.6,
+        "tolerance": 0.02,
+        "source": "categoría A para el fuste dentro de la banda 0–2,00 m; nudo y brazos, categoría B (por encima de 7 m)"
+      },
+      "provenance": "Fuste 0,38→0,30 m de 1,2 a 7 m, brazos a ±3,6 m y color del degradado en x = 36 (#efb04a): v1.0 (Terminal.tsx Column; D-029, SUPUESTO DE SIMULACIÓN). Los brazos llegan al techo (roofY en su extremo) con una placa de apoyo; nudo y secciones de los brazos: diseño propio (SUPUESTO DE SIMULACIÓN). Pintura dieléctrica (metalicidad 0). PY-1: fase de la onda en x = 0,6 y sin el brazo oeste, que saldría del sector (T4-OBS-1, solo Enhanced)",
+      "geometry": {
+        "planX": 0.6,
+        "trunkBottom": 1.2,
+        "trunkTop": 7.0,
+        "trunkRadiusBottom": 0.38,
+        "trunkRadiusTop": 0.3,
+        "nodeRadius": 0.42,
+        "nodeSquash": 0.85,
+        "armReach": 3.6,
+        "armRadiusNode": 0.22,
+        "armRadiusEnd": 0.15,
+        "capRadius": 0.26,
+        "capThickness": 0.05,
+        "capGap": -0.02,
+        "segments": 32,
+        "omitArms": [
+          "west"
+        ]
+      },
+      "materials": [
+        {
+          "name": "M_tree_paint",
+          "baseColor": "#efb04a",
+          "metallic": 0.0,
+          "roughness": 0.55,
+          "singleSided": true
+        },
+        {
+          "name": "M_tree_cap",
+          "baseColor": "#5e6872",
+          "metallic": 0.8,
+          "roughness": 0.35,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          8.5,
+          2.2,
+          10.5
+        ],
+        "target": [
+          0,
+          7.2,
+          0
+        ],
+        "lens": 22,
+        "floorScale": 6
+      },
+      "extras": {
+        "kitModule": "ytree_upper_py1",
+        "category": "A",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/ytree_upper_py1.blend",
+      "glb": "models/ytree_upper_py1.glb"
+    },
+    {
+      "id": "ytree_upper_py5",
+      "kind": "ytree_upper",
+      "title": "Árbol en Y de PY-5 (extremo este: sin el brazo que sale del sector)",
+      "category": "A",
+      "pivot": "centro del apoyo en el suelo, como ytree_base: x = z = 0 en el eje, y = 0 en el suelo; la geometría empieza a 1,20 m",
+      "nominalSize": [
+        4.28,
+        10.883,
+        7.72
+      ],
+      "expectedBounds": {
+        "min": [
+          -3.86,
+          1.2,
+          -3.86
+        ],
+        "max": [
+          0.42,
+          12.083,
+          3.86
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 6000,
+        "materials": 2
+      },
+      "placement": {
+        "planType": "column",
+        "element": "PY-5",
+        "anchor": "centro del círculo de PY-5"
+      },
+      "referenceEnvelope": {
+        "kind": "circle",
+        "radius": 0.6,
+        "tolerance": 0.02,
+        "source": "categoría A para el fuste dentro de la banda 0–2,00 m; nudo y brazos, categoría B (por encima de 7 m)"
+      },
+      "provenance": "Fuste 0,38→0,30 m de 1,2 a 7 m, brazos a ±3,6 m y color del degradado en x = 36 (#efb04a): v1.0 (Terminal.tsx Column; D-029, SUPUESTO DE SIMULACIÓN). Los brazos llegan al techo (roofY en su extremo) con una placa de apoyo; nudo y secciones de los brazos: diseño propio (SUPUESTO DE SIMULACIÓN). Pintura dieléctrica (metalicidad 0). PY-5: fase de la onda en x = 143,4 y sin el brazo este (T4-OBS-1, solo Enhanced)",
+      "geometry": {
+        "planX": 143.4,
+        "trunkBottom": 1.2,
+        "trunkTop": 7.0,
+        "trunkRadiusBottom": 0.38,
+        "trunkRadiusTop": 0.3,
+        "nodeRadius": 0.42,
+        "nodeSquash": 0.85,
+        "armReach": 3.6,
+        "armRadiusNode": 0.22,
+        "armRadiusEnd": 0.15,
+        "capRadius": 0.26,
+        "capThickness": 0.05,
+        "capGap": -0.02,
+        "segments": 32,
+        "omitArms": [
+          "east"
+        ]
+      },
+      "materials": [
+        {
+          "name": "M_tree_paint",
+          "baseColor": "#efb04a",
+          "metallic": 0.0,
+          "roughness": 0.55,
+          "singleSided": true
+        },
+        {
+          "name": "M_tree_cap",
+          "baseColor": "#5e6872",
+          "metallic": 0.8,
+          "roughness": 0.35,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          8.5,
+          2.2,
+          10.5
+        ],
+        "target": [
+          0,
+          7.2,
+          0
+        ],
+        "lens": 22,
+        "floorScale": 6
+      },
+      "extras": {
+        "kitModule": "ytree_upper_py5",
+        "category": "A",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/ytree_upper_py5.blend",
+      "glb": "models/ytree_upper_py5.glb"
+    },
+    {
+      "id": "facade_s1",
+      "kind": "facade",
+      "title": "Fachada acristalada S-1 (x 0.3–24.0 m)",
+      "category": "A",
+      "pivot": "inicio oeste del paño S-1 sobre su eje: x = 0 en x = 0.3 del plano, z = 0 en el eje del vidrio (y = 56,8 del plano), y = 0 en el suelo",
+      "nominalSize": [
+        23.7,
+        14.42,
+        0.4
+      ],
+      "expectedBounds": {
+        "min": [
+          0,
+          0,
+          -0.2
+        ],
+        "max": [
+          23.7,
+          14.42,
+          0.2
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 4000,
+        "materials": 3
+      },
+      "placement": {
+        "planType": "glass",
+        "element": "S-1",
+        "anchor": "(x, centro en y) del rectángulo del elemento de vidrio"
+      },
+      "referenceEnvelope": {
+        "kind": "rect",
+        "x": [
+          0,
+          23.7
+        ],
+        "z": [
+          -0.2,
+          0.2
+        ],
+        "tolerance": 0.02,
+        "source": "rectángulo de S-1 en el plano (23.7 × 0,4 m), categoría A"
+      },
+      "provenance": "Coronación que sigue roofY(x) (T4-OBS-2, solo Enhanced); montantes primarios en los múltiplos de 9 m del plano (T-13, P-6) y en los extremos, secundarios cada 3 m (v1.0); travesaño a 3,2 m, zócalo de 0,3 m y secciones: diseño propio (SUPUESTO DE SIMULACIÓN)",
+      "geometry": {
+        "planX0": 0.3,
+        "length": 23.7,
+        "sillHeight": 0.3,
+        "reveal": -0.02,
+        "headHeight": 0.25,
+        "primary": {
+          "width": 0.12,
+          "depth": 0.4
+        },
+        "secondary": {
+          "width": 0.06,
+          "depth": 0.2
+        },
+        "transom": {
+          "height": 3.2
+        }
+      },
+      "materials": [
+        {
+          "name": "M_glass",
+          "baseColor": "#cfe4ee",
+          "metallic": 0.0,
+          "roughness": 0.05,
+          "alpha": 0.2
+        },
+        {
+          "name": "M_facade_frame",
+          "baseColor": "#7d868e",
+          "metallic": 0.8,
+          "roughness": 0.35,
+          "singleSided": true
+        },
+        {
+          "name": "M_facade_sill",
+          "baseColor": "#9aa0a6",
+          "metallic": 0.0,
+          "roughness": 0.85,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          11.85,
+          1.7,
+          -16
+        ],
+        "target": [
+          11.85,
+          6.5,
+          0
+        ],
+        "lens": 22,
+        "floorScale": 12
+      },
+      "extras": {
+        "kitModule": "facade_s1",
+        "category": "A",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/facade_s1.blend",
+      "glb": "models/facade_s1.glb"
+    },
+    {
+      "id": "facade_s4",
+      "kind": "facade",
+      "title": "Fachada acristalada S-4 (x 83–131.5 m)",
+      "category": "A",
+      "pivot": "inicio oeste del paño S-4 sobre su eje: x = 0 en x = 83 del plano, z = 0 en el eje del vidrio (y = 56,8 del plano), y = 0 en el suelo",
+      "nominalSize": [
+        48.5,
+        14.42,
+        0.4
+      ],
+      "expectedBounds": {
+        "min": [
+          0,
+          0,
+          -0.2
+        ],
+        "max": [
+          48.5,
+          14.42,
+          0.2
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 4000,
+        "materials": 3
+      },
+      "placement": {
+        "planType": "glass",
+        "element": "S-4",
+        "anchor": "(x, centro en y) del rectángulo del elemento de vidrio"
+      },
+      "referenceEnvelope": {
+        "kind": "rect",
+        "x": [
+          0,
+          48.5
+        ],
+        "z": [
+          -0.2,
+          0.2
+        ],
+        "tolerance": 0.02,
+        "source": "rectángulo de S-4 en el plano (48.5 × 0,4 m), categoría A"
+      },
+      "provenance": "Coronación que sigue roofY(x) (T4-OBS-2, solo Enhanced); montantes primarios en los múltiplos de 9 m del plano (T-13, P-6) y en los extremos, secundarios cada 3 m (v1.0); travesaño a 3,2 m, zócalo de 0,3 m y secciones: diseño propio (SUPUESTO DE SIMULACIÓN)",
+      "geometry": {
+        "planX0": 83,
+        "length": 48.5,
+        "sillHeight": 0.3,
+        "reveal": -0.02,
+        "headHeight": 0.25,
+        "primary": {
+          "width": 0.12,
+          "depth": 0.4
+        },
+        "secondary": {
+          "width": 0.06,
+          "depth": 0.2
+        },
+        "transom": {
+          "height": 3.2
+        }
+      },
+      "materials": [
+        {
+          "name": "M_glass",
+          "baseColor": "#cfe4ee",
+          "metallic": 0.0,
+          "roughness": 0.05,
+          "alpha": 0.2
+        },
+        {
+          "name": "M_facade_frame",
+          "baseColor": "#7d868e",
+          "metallic": 0.8,
+          "roughness": 0.35,
+          "singleSided": true
+        },
+        {
+          "name": "M_facade_sill",
+          "baseColor": "#9aa0a6",
+          "metallic": 0.0,
+          "roughness": 0.85,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          24.25,
+          1.7,
+          -16
+        ],
+        "target": [
+          24.25,
+          6.5,
+          0
+        ],
+        "lens": 22,
+        "floorScale": 12
+      },
+      "extras": {
+        "kitModule": "facade_s4",
+        "category": "A",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/facade_s4.blend",
+      "glb": "models/facade_s4.glb"
+    },
+    {
+      "id": "facade_s5",
+      "kind": "facade",
+      "title": "Fachada acristalada S-5 (x 136.5–143.7 m)",
+      "category": "A",
+      "pivot": "inicio oeste del paño S-5 sobre su eje: x = 0 en x = 136.5 del plano, z = 0 en el eje del vidrio (y = 56,8 del plano), y = 0 en el suelo",
+      "nominalSize": [
+        7.2,
+        13.02,
+        0.4
+      ],
+      "expectedBounds": {
+        "min": [
+          0,
+          0,
+          -0.2
+        ],
+        "max": [
+          7.2,
+          13.02,
+          0.2
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 4000,
+        "materials": 3
+      },
+      "placement": {
+        "planType": "glass",
+        "element": "S-5",
+        "anchor": "(x, centro en y) del rectángulo del elemento de vidrio"
+      },
+      "referenceEnvelope": {
+        "kind": "rect",
+        "x": [
+          0,
+          7.2
+        ],
+        "z": [
+          -0.2,
+          0.2
+        ],
+        "tolerance": 0.02,
+        "source": "rectángulo de S-5 en el plano (7.2 × 0,4 m), categoría A"
+      },
+      "provenance": "Coronación que sigue roofY(x) (T4-OBS-2, solo Enhanced); montantes primarios en los múltiplos de 9 m del plano (T-13, P-6) y en los extremos, secundarios cada 3 m (v1.0); travesaño a 3,2 m, zócalo de 0,3 m y secciones: diseño propio (SUPUESTO DE SIMULACIÓN)",
+      "geometry": {
+        "planX0": 136.5,
+        "length": 7.2,
+        "sillHeight": 0.3,
+        "reveal": -0.02,
+        "headHeight": 0.25,
+        "primary": {
+          "width": 0.12,
+          "depth": 0.4
+        },
+        "secondary": {
+          "width": 0.06,
+          "depth": 0.2
+        },
+        "transom": {
+          "height": 3.2
+        }
+      },
+      "materials": [
+        {
+          "name": "M_glass",
+          "baseColor": "#cfe4ee",
+          "metallic": 0.0,
+          "roughness": 0.05,
+          "alpha": 0.2
+        },
+        {
+          "name": "M_facade_frame",
+          "baseColor": "#7d868e",
+          "metallic": 0.8,
+          "roughness": 0.35,
+          "singleSided": true
+        },
+        {
+          "name": "M_facade_sill",
+          "baseColor": "#9aa0a6",
+          "metallic": 0.0,
+          "roughness": 0.85,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          3.6,
+          1.7,
+          -16
+        ],
+        "target": [
+          3.6,
+          6.5,
+          0
+        ],
+        "lens": 22,
+        "floorScale": 12
+      },
+      "extras": {
+        "kitModule": "facade_s5",
+        "category": "A",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/facade_s5.blend",
+      "glb": "models/facade_s5.glb"
+    },
+    {
+      "id": "floor_terminal",
+      "kind": "floor",
+      "title": "Pavimento de la terminal (piedra pulida clara)",
+      "category": "D",
+      "pivot": "esquina noroeste del sector en el suelo: x = 0, z = 0 en el muro norte; hasta el eje de la fachada (56,8 m)",
+      "nominalSize": [
+        144,
+        0,
+        56.8
+      ],
+      "expectedBounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          144,
+          0,
+          56.8
+        ],
+        "tolerance": 0.005
+      },
+      "budget": {
+        "triangles": 4,
+        "materials": 1
+      },
+      "placement": {
+        "planType": "section",
+        "x0": 0,
+        "anchor": "sector completo x 0–144 m, y 0–56,8 m"
+      },
+      "referenceEnvelope": {
+        "kind": "floor",
+        "tolerance": 0.0,
+        "source": "superficie del suelo (y = 0), no es obstáculo"
+      },
+      "provenance": "Losas de 1,5 m alineadas con la retícula de v1.0 (textures.ts floorTexture; D-029, SUPUESTO DE SIMULACIÓN). Textura de piedra, tintes, juntas y rugosidad: procedurales propias",
+      "exportTangents": true,
+      "geometry": {
+        "planX0": 0,
+        "length": 144,
+        "depth": 56.8,
+        "texture": {
+          "name": "T_stone",
+          "size": 2048,
+          "slabs": 4,
+          "tileMetres": 6,
+          "baseColor": [
+            0.8,
+            0.79,
+            0.76
+          ],
+          "tint": 0.025,
+          "cloud": 0.07,
+          "grain": 0.035,
+          "jointMetres": 0.006,
+          "jointColor": [
+            0.6,
+            0.59,
+            0.56
+          ],
+          "roughness": [
+            0.42,
+            0.55
+          ],
+          "seed": 4,
+          "ormSize": 512,
+          "normalSize": 1024
+        }
+      },
+      "materials": [
+        {
+          "name": "M_floor_stone",
+          "baseColor": "#ffffff",
+          "metallic": 1.0,
+          "roughness": 1.0,
+          "normalStrength": 0.5,
+          "singleSided": true
+        }
+      ],
+      "studio": {
+        "camera": [
+          80,
+          1.7,
+          52
+        ],
+        "target": [
+          60,
+          0,
+          30
+        ],
+        "lens": 24,
+        "floorScale": 1
+      },
+      "extras": {
+        "kitModule": "floor_terminal",
+        "category": "D",
+        "license": "All rights reserved (LICENSE section 1)"
+      },
+      "blend": "assets/enhanced/blender/floor_terminal.blend",
+      "glb": "models/floor_terminal.glb"
+    }
+  ]
+}

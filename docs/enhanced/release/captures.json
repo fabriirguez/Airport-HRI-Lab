@@ -1,0 +1,12 @@
+{
+  "note": "Captured by tools/enhanced/capture-pilot.ts on a served production build, headless Chrome with the real GPU (ANGLE Metal, Apple M2), 1600 × 1000 @ DPR 1.5, every external request blocked; each capture on a fresh page load.",
+  "date": "2026-12-18T12:55:35.331Z",
+  "chrome": "159.0.8154.108",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+  "files": {
+    "terminal-cinematic.jpg": "station G-3, Cinematic, whole terminal (development view ?view=enhanced-pilot&tier=cinematic&scope=terminal), 1600 × 1000 CSS px @ DPR 1.5",
+    "companero-cinematic.jpg": "station R-1, Cinematic, whole terminal, 1600 × 1000 CSS px @ DPR 1.5"
+  },
+  "candidate": "9adac1d",
+  "externalRequests": []
+}

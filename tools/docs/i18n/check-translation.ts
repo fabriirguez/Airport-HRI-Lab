@@ -30,7 +30,7 @@ const residue = (t: string) => (strip(t).replace(/`[^`\n]*`/g, '').replace(/«[^
  *  marked `rewritten` is a new document of phase E (its Spanish original is kept in docs/history/es/), not a translation.
  *  E2: `links` lists allowed link differences (as `inlineCode`), and `addedSpan` [start, end) is a span of the English text
  *  that is not in the original (written after it) and is left out of the comparison. */
-export const EXCEPTIONS: Record<string, { inlineCode?: string[]; links?: string[]; residue?: number; rewritten?: true; appendedFrom?: string; addedSpan?: [string, string]; reason: string }> = {
+export const EXCEPTIONS: Record<string, { inlineCode?: string[]; links?: string[]; residue?: number; rewritten?: true; appendedFrom?: string; addedSpan?: [string, string]; addedSpans?: Array<[string, string]>; reason: string }> = {
   'docs/technical/validation/README.md': { appendedFrom: '## Phase E (README)', reason: 'the outputs of phase E are listed in a section appended after the translation' },
   'DECISIONS.md': { appendedFrom: '## D-035', reason: 'D-035 (repository language) is a new decision of phase E, appended after the translation' },
   'CLAUDE.md': { inlineCode: ['+README.es.md', '+docs/STATE_CATALOGUE.md', '+docs/history/es/'], reason: 'the convention line now records the language change (D-035): new content, not translation' },
@@ -47,6 +47,10 @@ export const EXCEPTIONS: Record<string, { inlineCode?: string[]; links?: string[
   'docs/technical/t4/README.md': { appendedFrom: '## Revision history (F.2)', reason: 'F.2: revision history of the T4 sheets, appended after the translation' },
   'docs/technical/TOOLS.md': { addedSpan: ['**Checking the manifest in a fresh clone', '## 5. Storage'], reason: 'F.2 (F-REP01): how to check the manifest without the ignored caches, added after the translation' },
   'docs/phases/DOCS_PHASE_D_REPORT.md': { addedSpan: ['### 8.5 Closure of phase D', '## Commits'], reason: 'E2 (C-7): §8.5 and the «Recorded limitation» paragraph were written in phase E, after b98294b; the archived original is the text of b98294b and their Spanish text is in DOCS_PHASE_D_REPORT.addendum-E.md' },
+  // Enhanced Edition G.1 (2026-12-16): additions after the translation, outside the comparison with the Spanish original
+  'assets/MANIFEST.md': { appendedFrom: '## Enhanced Edition (G.1, 2026-12-16)', reason: 'Enhanced Edition G.1 section appended (own kit files and the third-party decoders shipped in the build, D-041)' },
+  'docs/TRACEABILITY.md': { addedSpan: ['| Enhanced visual environment (D-037)', '## 2. Experimental requirements'], reason: 'Enhanced Edition row added to the table of §1 (D-037, decision P-1)' },
+  'docs/DATA_DICTIONARY.md': { addedSpans: [['| `meta.graphics` | object |', '| `meta.conditions.following` |'], ['| `system.graphics_identity` |', '| `robot.presentation_unconfirmed` |'], ['### 1.10 Graphics identity', '## 2. CSV'], ['| `graphics_profile` |', '| `single_key_shortcuts` |'], ['| `meta.graphics`, `meta.conditions.graphics` (0.3) |', '| Other fields |'], ['- A `session@0.3` reader (this version)', '- A `session@0.2` reader']], inlineCode: ['−airport-hri-lab/session@0.2', '+airport-hri-lab/session@0.3', '+session@0.3'], reason: 'Enhanced G.6 (P-4, D-049): session@0.3 adds the graphics identity (meta.graphics, three system events, §1.10, four CSV columns, the compatibility row and note); the schema version in the header and in §1.1/§2.1 moves from 0.2 to 0.3; written after the Spanish original, which documents 0.2' },
   'docs/academic/AIRPORT_HRI_LAB_CONTEXTO.md': { links: ['−https://claude.ai/artifact/VMAvvD7AD385AqLa9dLFGX'], inlineCode: ['+docs/academic/Registro_de_fuentes_Airport_HRI_Lab.xlsx', '+Registro_de_fuentes_export.md'], reason: 'publication (2026-12-15): the link to an external claude.ai artifact is replaced by the Excel of the repository, which holds the same register; the Spanish original keeps the link as history' },
   'docs/technical/results/README.md': { rewritten: true, reason: 'the phase A placeholder «pending: phase E», completed in phase E as the citable summary of results' },
   'docs/assets/readme/README.md': { rewritten: true, reason: 'rewritten in phase E as the description of the README assets' },
@@ -58,8 +62,8 @@ export function checkFile(f: string): Fidelity {
   const cut = EXCEPTIONS[f]?.appendedFrom, full = readFileSync(abs(f), 'utf8');
   const es = readFileSync(abs(`${HISTORY}/${f}`), 'utf8'), hard: string[] = [];
   let en = cut && full.includes(`\n${cut}`) ? full.slice(0, full.indexOf(`\n${cut}`) + 1) : full;
-  const span = EXCEPTIONS[f]?.addedSpan;
-  if (span) { const i = en.indexOf(`\n${span[0]}`), j = en.indexOf(`\n${span[1]}`, i + 1); if (i < 0 || j < 0) hard.push(`added span «${span[0]}» … «${span[1]}» not found`); else en = en.slice(0, i + 1) + en.slice(j + 1); }
+  // G.6: `addedSpans` lists several spans written after the original (each [start, end) by the text of its first lines)
+  for (const span of [...(EXCEPTIONS[f]?.addedSpan ? [EXCEPTIONS[f]!.addedSpan!] : []), ...(EXCEPTIONS[f]?.addedSpans ?? [])]) { const i = en.indexOf(`\n${span[0]}`), j = en.indexOf(`\n${span[1]}`, i + 1); if (i < 0 || j < 0) hard.push(`added span «${span[0]}» … «${span[1]}» not found`); else en = en.slice(0, i + 1) + en.slice(j + 1); }
   const he = headings(es), hn = headings(en); if (he.join() !== hn.join()) hard.push(`headings per level ${he.join('/')} → ${hn.join('/')}`);
   for (const [name, re] of [['table rows', /^\|.*\|\s*$/gm], ['list items', /^\s*(?:[-*]|\d+\.)\s/gm]] as const) { const a = count(es, re), b = count(en, re); if (a !== b) hard.push(`${name} ${a} → ${b}`); }
   const ce = (es.match(/^```/gm) ?? []).length, cn = (en.match(/^```/gm) ?? []).length; if (ce !== cn) hard.push(`code blocks ${ce / 2} → ${cn / 2}`);

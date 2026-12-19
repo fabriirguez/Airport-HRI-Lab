@@ -5,7 +5,7 @@
 // The robot arriving on its own never closes the attempt. Reaching the task's counter while the last guidance request
 // pointed elsewhere (or without any request) is recorded but is NOT a guided success; the passenger can rectify by
 // asking the robot for the right counter.
-import type { FloorPlan } from '../world/floorplan.ts';
+import type { FloorPlan } from '../world/floorplan.ts'; import type { GraphicsIdentity } from './graphics.ts'; // Enhanced P-4 (§5.10)
 import { pointInShape } from '../world/geometry.ts';
 import type { Vec2, Shape } from '../world/geometry.ts';
 import { type Scenario, type Destination, resolveDestinations } from '../world/scenario.ts';
@@ -20,7 +20,7 @@ import { PassengerController, DEFAULT_PASSENGER, type PassengerInput, type Passe
 import { WIZARD_CHANNEL, expectedResponse, responseById, type WizardScript, type RequestCategory } from '../wizard/script.ts';
 
 export const APP_VERSION = '0.4.0-b9'; // human label only (approved by Work for block 9); the code is identified by meta.build (block 6)
-export const SESSION_SCHEMA = 'airport-hri-lab/session@0.2' as const;
+export const SESSION_SCHEMA = 'airport-hri-lab/session@0.3' as const; // 0.3: graphics identity (Enhanced P-4); 0.1/0.2 files stay readable
 export type SessionType = 'demo' | 'pilot' | 'study';
 export type AttemptStatus = 'not_started' | 'open' | 'closed';
 export type Outcome = 'success_independent' | 'success_assisted' | 'abandoned';
@@ -78,12 +78,12 @@ export interface SessionMeta {
   /** effective configuration: SHA-256 of the canonical JSON of each part, and of the four together (block 6) */
   config: ConfigIdentity;
   /** block 7: the two independent conditions of this session (also inside `params`, hence in `config.paramsHash`) */
-  conditions: { following: FollowingParams['mode']; collisions: CollisionParams['mode']; control: 'scripted' | 'wizard'; channel: 'screen' | typeof WIZARD_CHANNEL };
+  conditions: { following: FollowingParams['mode']; collisions: CollisionParams['mode']; control: 'scripted' | 'wizard'; channel: 'screen' | typeof WIZARD_CHANNEL; /** P-4: the graphics profile selected for the session (0.3; absent before) */ graphics?: string };
   /** block 8: single-key shortcuts of the passenger view (W/A/S/D, Q/E, F, V) at the START of the session; later changes
    *  are `participant.shortcuts_changed` events. An interface setting, not a simulation parameter: outside the hashes. */
   input: { singleKeyShortcuts: 'on' | 'off' };
   /** block 9: true for sessions produced by automated tests (`?test=automated`); never participant data */
-  automatedTest: boolean;
+  automatedTest: boolean; /** P-4 (§5.10): graphics identity of the session (0.3; absent in 0.1/0.2 files = the Academic Edition scene) */ graphics?: GraphicsIdentity;
 }
 export interface ConfigIdentity {
   scenarioId: string; scenarioHash: string;
@@ -594,7 +594,7 @@ export class MissionSim {
   /** Passenger tab visibility (browsers throttle hidden tabs). Recorded so that durations can be interpreted. */
   noteVisibility(hidden: boolean): void { this.log.push(this.tMs, 'system', 'system.visibility_changed', { hidden }); }
   /** A single update had to catch up a real-time gap (hidden tab, slow frame). `capped` = part of the gap was not simulated. */
-  noteTimeGap(realGapMs: number, simulatedMs: number, capped: boolean): void { this.log.push(this.tMs, 'system', 'system.time_gap', { realGapMs: Math.round(realGapMs), simulatedMs: Math.round(simulatedMs), capped }); }
+  noteTimeGap(realGapMs: number, simulatedMs: number, capped: boolean): void { this.log.push(this.tMs, 'system', 'system.time_gap', { realGapMs: Math.round(realGapMs), simulatedMs: Math.round(simulatedMs), capped }); } /** P-4 (§5.10): records the graphics identity of the session once. A later identity with another profile is rejected and logged (no change during a session); with `fallbackReason` the effective profile changes and the fallback is recorded with its moment */ noteGraphics(g: GraphicsIdentity, fallbackReason?: string): boolean { const prev = this.meta.graphics; if (prev && !fallbackReason && (prev.selected !== g.selected || prev.profileVersion !== g.profileVersion)) { this.log.push(this.tMs, 'system', 'system.graphics_change_rejected', { from: prev.selected, to: g.selected }); return false; } const fb = fallbackReason ? { t_elapsed: Math.round(this.tMs), from: prev?.effective ?? g.selected, to: g.effective, reason: fallbackReason } : null; this.meta.graphics = { ...g, fallbacks: [...(prev?.fallbacks ?? []), ...(fb ? [fb] : [])] }; this.meta.conditions.graphics = g.selected; if (!fb || !prev) this.log.push(this.tMs, 'system', 'system.graphics_identity', { selected: g.selected, effective: g.effective, profileVersion: g.profileVersion, manifestSha256: g.assets?.manifestSha256 ?? null }); if (fb) this.log.push(this.tMs, 'system', 'system.graphics_fallback', { from: fb.from, to: fb.to, reason: fb.reason }); return true; }
 
   // ---------------------------------------------------------------- views
   attempt(): AttemptState { return { ...this.attemptState }; }

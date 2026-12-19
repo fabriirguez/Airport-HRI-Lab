@@ -1,8 +1,8 @@
 {
   "note": "GitHub rendering of both READMEs (authenticated API, the HTML github.com shows) checked against the tree of the same commit on GitHub. No browser session: the visual check in light and dark themes and on a phone is left to a person.",
   "repository": "fabriirguez/Airport-HRI-Lab",
-  "ref": "docs/bpy-scripts-license",
-  "sha": "83ef5463811ac3b47f7cd4f6b236503e8d57a5a7",
+  "ref": "enhanced/g1-foundation",
+  "sha": "d3df423cc30de32aa49f0f3ec8ff4e174d412eaa",
   "settings": {
     "visibility": "public",
     "defaultBranch": "main",
@@ -33,7 +33,7 @@
   "pages": [
     {
       "doc": "README.md",
-      "htmlBytes": 51716,
+      "htmlBytes": 51711,
       "headings": 11,
       "images": 23,
       "imagesMissing": [],
@@ -71,7 +71,7 @@
     },
     {
       "doc": "README.es.md",
-      "htmlBytes": 53690,
+      "htmlBytes": 53683,
       "headings": 11,
       "images": 23,
       "imagesMissing": [],

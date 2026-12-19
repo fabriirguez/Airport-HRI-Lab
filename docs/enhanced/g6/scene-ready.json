@@ -1,0 +1,79 @@
+{
+  "note": "Scene ready = navigation start → first commit with the kit modules verified (window.__hriEnhancedPilot.readyAtMs); cold = fresh context, warm = reload; production build served locally; tools/enhanced/scene-ready.ts.",
+  "date": "2026-12-19T13:54:42.518Z",
+  "chrome": "159.0.8154.108",
+  "runs": [
+    {
+      "mode": "balanced",
+      "run": 1,
+      "cold": {
+        "readyAtMs": 643,
+        "enhancedBytes": 636436
+      },
+      "warm": {
+        "readyAtMs": 414,
+        "enhancedBytes": 4500
+      }
+    },
+    {
+      "mode": "balanced",
+      "run": 2,
+      "cold": {
+        "readyAtMs": 542,
+        "enhancedBytes": 636436
+      },
+      "warm": {
+        "readyAtMs": 388,
+        "enhancedBytes": 4500
+      }
+    },
+    {
+      "mode": "balanced",
+      "run": 3,
+      "cold": {
+        "readyAtMs": 560,
+        "enhancedBytes": 636436
+      },
+      "warm": {
+        "readyAtMs": 499,
+        "enhancedBytes": 4500
+      }
+    },
+    {
+      "mode": "cinematic",
+      "run": 1,
+      "cold": {
+        "readyAtMs": 545,
+        "enhancedBytes": 636436
+      },
+      "warm": {
+        "readyAtMs": 444,
+        "enhancedBytes": 4500
+      }
+    },
+    {
+      "mode": "cinematic",
+      "run": 2,
+      "cold": {
+        "readyAtMs": 560,
+        "enhancedBytes": 636436
+      },
+      "warm": {
+        "readyAtMs": 542,
+        "enhancedBytes": 4500
+      }
+    },
+    {
+      "mode": "cinematic",
+      "run": 3,
+      "cold": {
+        "readyAtMs": 549,
+        "enhancedBytes": 636436
+      },
+      "warm": {
+        "readyAtMs": 453,
+        "enhancedBytes": 4500
+      }
+    }
+  ]
+}
