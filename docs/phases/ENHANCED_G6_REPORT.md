@@ -13,7 +13,7 @@ Date: 2026-12-18 · Branch `enhanced/g6-validation` (from the integration branch
 | Experimental-use notice | removed from `balanced` in the frozen candidate, conditional on this validation (P-4 verified by unit and E2E tests, §2.1); `cinematic` keeps a demonstration notice |
 
 ## 2. Consolidated validation (single round on `9adac1d`)
-Machine: MacBook Air M2 (8 GB), macOS, Google Chrome 159.0.8154.108; mains power, lid open, `caffeinate` (power log checked). Every browser run is **headless** (Fabricio's request) except the check-in benchmark, which ran headed before that request (§2.2). Evidence: `docs/enhanced/g6/`, `bench/results/2026-12-18-enhanced-g6-*.json`.
+Machine: MacBook Air M2 (8 GB), macOS, Google Chrome 159.0.8154.108; mains power, lid open, `caffeinate` (power log checked). Every browser run is **headless** (Fabricio's request) except the check-in benchmark, which ran headed before that request (§2.2). Runs on 2026-12-18 13:21–14:01 and 2026-12-19 14:29–14:55; the machine slept in between (lid closed), never during a run (power log checked). Evidence: `docs/enhanced/g6/`, `bench/results/2026-12-18-enhanced-g6-*.json`.
 
 ### 2.1 Checks
 | Check | Result |
@@ -29,7 +29,7 @@ Machine: MacBook Air M2 (8 GB), macOS, Google Chrome 159.0.8154.108; mains power
 | Offline (EG-7) | `offline.spec.ts` (both scenarios), the P-4 and G.4 specs and every headless tool ran with external requests blocked: **0** attempted |
 | README (both languages) | `tools/docs/readme/check-readme.ts`: **25/25** (same structure in English and Spanish, links, images ≤ 1 MiB, figures); its academic record files were not rewritten |
 | Academic invariants (EG-1) | `git diff academic-edition-v1.0 -- src/data` empty; in `src/sim` only `csv.ts`, `mission.ts` (same-line edits) and the new `graphics.ts` (P-4 allow-list); v1.0 scene files (`src/scene` outside `enhanced/`) identical to the tag; tags and `main` (`f6c7a3d`) unchanged on the remote |
-| Cross-version Replay (EG-1b) | **pending**: the machine was put to sleep (lid closed, on battery) at 14:02; it runs once it is awake on mains power |
+| Cross-version Replay (EG-1b) | **met.** Built `academic-edition-v1.0` and the candidate side by side: an Enhanced `session@0.3` (Balanced, recorded by the app) loads in the **frozen Academic replayer**, and the Academic samples `c09` and `c10` (`session@0.2`) load in the Enhanced replayer; for the three files the two replayers give **identical frames** (21 instants: robot and passenger poses, robot state and screen, attempt) — `cross-replay.json` |
 
 ### 2.2 Benchmark (§8.3, GN-1, EG-3)
 Route R-A (`tools/bench/defense-rehearsal.ts`, 120 s scripted mission, passenger + researcher windows, complete-frame probe in both), clean build of `9adac1d`, 1920 × 1080 @ DPR 1 and native 1440 × 932 @ DPR 2 (the profile caps it: Balanced 1.5, Cinematic 2), **3 runs each**; `legacy` reference = the valid G.2 files of 2026-12-17 (same machine, mains power; the `legacy` scene has not changed since the tag).
@@ -47,24 +47,24 @@ Route R-A (`tools/bench/defense-rehearsal.ts`, 120 s scripted mission, passenger
 | Textures · geometry (estimate of what is drawn) | 100 · 10.6 MB (≤ 192 · ≤ 64) | 100 · 10.6 MB (≤ 384 · ≤ 128) |
 | JS heap (passenger) | ≤ 74.9 MB (≤ 130) | ≤ 71.9 MB (≤ 200) |
 | Native resolution at the DPR cap | presentation p95 ≤ 17.6 ms, GPU p95 ≤ 7.2 ms (≤ 33 ms) | informative: GPU p95 passenger ≤ 9.2 ms, researcher ≤ 16.4 ms |
-| Scene ready (warm · cold) · transfer | **pending**: the machine was put to sleep (lid closed, on battery) at 14:02; it runs once it is awake on mains power | **pending**: the machine was put to sleep (lid closed, on battery) at 14:02; it runs once it is awake on mains power |
+| Scene ready (warm · cold) · transfer (headless) | 0.39–0.50 s · 0.54–0.64 s (≤ 6 · ≤ 10 s) · 0.64 MB of `/enhanced/` (≤ 40 MB) | 0.44–0.54 s · 0.55–0.56 s (≤ 12 · ≤ 20 s) · 0.64 MB (≤ 120 MB) |
 
-A/B scenario (headless, §2.3): **pending**: the machine was put to sleep (lid closed, on battery) at 14:02; it runs once it is awake on mains power
+A/B scenario (headless, 2026-12-19 14:29–14:55, mains power, lid open, no sleep; §2.3): **Balanced** — draw calls (frame maximum) 35 / 35 passenger / researcher (≤ 150 / ≤ 60), 160.7 k triangles, 25 programs, 58.6 MB textures, GPU p95 ≤ 4.6 / ≤ 4.6 ms at 1080 (≤ 14), CPU p95 ≤ 1.2 / ≤ 5.0 ms (≤ 8), frames > 50 ms ≤ 0.06 %, heap ≤ 55 MB; **Cinematic** — 47 / 35 calls, 167.8 k triangles, 31 programs, GPU p95 ≤ 9.4 / ≤ 7.9 ms at 1080 (≤ 28), CPU p95 ≤ 1.7 / ≤ 5.0 ms (≤ 10), frames > 50 ms ≤ 0.36 % (one run with a 1.2 s stall while the machine swapped: 11–12 GB of swap in use by other applications), heap ≤ 57 MB. Every mission ended in success (12 of 12 per profile). Files `bench/results/2026-12-19-enhanced-g6-*-ab-headless.json`.
 
-**GN-1:** Balanced meets every §8.2 budget in context, on the **whole terminal measured directly** (the extrapolation from the section that GN-1's 20 % margin was meant to cover is no longer needed). Measured margins are ≥ 20 % on every metric except shader programs (25 of 30, 17 %); the researcher's draw calls sit exactly at the 20 % margin (48 of 60).
+**Coverage:** both scenarios (check-in headed, A/B headless) × both enabled profiles × both configurations × 3 runs; `legacy` from G.2; `performance` disabled. **GN-1 (closed here; partially validated in G.2):** Balanced meets every §8.2 budget in context, on the **whole terminal measured directly** (the extrapolation from the section that GN-1's 20 % margin was meant to cover is no longer needed). Measured margins are ≥ 20 % on every metric except shader programs (25 of 30, 17 %); the researcher's draw calls sit exactly at the 20 % margin (48 of 60).
 
 ### 2.3 Reductions of the §8.3 protocol (documented)
 - **Headless where requested.** After the check-in configurations had run headed, Fabricio asked for no visible Chrome windows; the A/B configurations and the scene-ready measurement ran headless with the same build, route, configurations and repetitions (`BENCH_HEADLESS=1`, recorded in each file). Headless Chrome uses the real GPU (ANGLE Metal, Apple M2), so calls, triangles, programs, memory and the CPU/GPU time of complete frames remain valid; **its presentation interval is paced by Chrome, not by the display, and is not used against the budgets**. The check-in scenario — the reference of §8.2, the heavier one — has the full headed measurement.
 - **Route R-A only**, as in G.1/G.2: the R-B camera path and R-C station holds of §8.3 were not built as benchmark routes; the fixed stations are covered by the counters, HRI and capture tools.
 - **`legacy` not re-measured:** the valid G.2 files (2026-12-17, Chrome 159.0.8154.60) are the reference; the scene is unchanged since the tag. The optional headroom run (frame-rate limit lifted) was not made.
 - `performance` is not benchmarked: disabled (D-050).
-- Load average at the start of the runs: 5.6 (check-in); A/B pending; recorded per run in the files.
+- Load average at the start of the runs: 5.6 (check-in, headed); 5.8 (A/B, headless; 11–12 GB of swap in use by other applications throughout). Recorded per run in the files.
 
 ## 3. Acceptance criteria (Master Plan §11)
 | ID | Status | Evidence |
 |---|---|---|
 | EG-1 academic invariants | **met** | §2.1 |
-| EG-1b export and Replay compatibility | **pending** (cross-version run); the Enhanced side passes (P-4 E2E: a `session@0.2` file replays with the v1.0 scene; data dictionary test with `session@0.3`) | §2.1, P-4 E2E, data dictionary test (`session@0.3`) |
+| EG-1b export and Replay compatibility | **met** (cross-version run with identical frames; P-4 E2E; data dictionary test with `session@0.3`) | §2.1, P-4 E2E, data dictionary test (`session@0.3`) |
 | EG-2 `legacy` reproduces v1.0 | **met by construction, pixel diff not re-run**: unit and E2E suites (which contain every academic test) pass; the v1.0 scene code is identical to the tag; the passenger app only adds a component that draws nothing (P-4 bridge) | §2.1 |
 | EG-3 budgets of §8.2 | **met for Balanced and Cinematic** (check-in headed; A/B headless, presentation not used); `performance` disabled | §2.2, §2.3 |
 | EG-4 HRI signals vs `legacy` | **met** (Balanced, Cinematic) | §2.1 |
@@ -100,3 +100,4 @@ README (both languages: editions section, comparison table, install and run, rea
 - **GN-1 margin:** programs at 17 % of margin (25 of 30) — within budget, below the 20 % that GN-1 asked of an extrapolation.
 - **No study with participants** has been run with either edition.
 - The full E2E took two runs because the machine slept during the first (§2.1); a single clean run of the whole suite was not repeated.
+- The memory pressure of the machine (11–12 GB of swap used by other applications) may add stalls to the timings; it did not change any verdict.

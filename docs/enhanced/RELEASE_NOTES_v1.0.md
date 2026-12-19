@@ -58,7 +58,11 @@ npm run build && npm run preview     # http://localhost:4173
 ```
 
 ## Validation
-Summary in [ENHANCED_G6_REPORT.md](../phases/ENHANCED_G6_REPORT.md) (final validation of the frozen candidate).
+Final validation of the frozen candidate `9adac1d` ([ENHANCED_G6_REPORT.md](../phases/ENHANCED_G6_REPORT.md)): unit 308/308 ·
+E2E 132/132 · HRI signals of Balanced and Cinematic within ΔE2000 0.05 of `legacy`, every contrast and state separation met ·
+Compañero silhouette within 3 mm of ROB-001 · §8.2 budgets met by Balanced and Cinematic in both scenarios (check-in headed;
+A/B headless, presentation interval not used) · GPU memory released over 10 cycles, heap +1.1 MB · kit rebuilt byte for byte ·
+no network request · Academic sessions replay identically in both editions. Protocol reductions are listed in the report (§2.3).
 
 ## Known limitations
 - `performance` is disabled (D-050). Reopening it needs a recalibrated texture budget or a validated signage change.
