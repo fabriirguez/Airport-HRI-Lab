@@ -12805,8 +12805,8 @@
     "docs/technical/validation/github-presentation.json": {
       "path": "docs/technical/validation/github-presentation.json",
       "format": "json",
-      "bytes": 3683,
-      "sha256": "754d65196d036845ba75fd521f231ac5b317d299a71cb7575c27971a0930897b",
+      "bytes": 3647,
+      "sha256": "0de3552f1475999cf7bd58be5766c99cfdeaf93e552dcab8d7375a581fd396e9",
       "reproducibility": "documentary",
       "sources": [
         {
@@ -12815,18 +12815,18 @@
         },
         {
           "path": "README.md",
-          "sha256": "3424190641d18fbe7e9c1aaf67475ac71516daefea9d0ac9cc3e10f11383dd78"
+          "sha256": "e30df335e3de1b06d65ad2d77bd17bf005b52ba80db91c8ffe419306da4c6606"
         },
         {
           "path": "README.es.md",
-          "sha256": "a9cfe134411770dc41b14a2c37aeae0774cd631f5b1b033edf25780df4f6e900"
+          "sha256": "3dcb7a55f7a8257a78f72162d9cc220810d6aaaac14963f8609a2dc8f6c866c3"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "d3df423cc30de32aa49f0f3ec8ff4e174d412eaa",
+      "toolsCommit": "b0fc343e61eca90cf535e277200f56461cbaf45a",
       "toolsTreeClean": false,
-      "command": "node --no-warnings tools/docs/validation/github-presentation.ts --ref enhanced/g1-foundation",
+      "command": "node --no-warnings tools/docs/validation/github-presentation.ts --ref enhanced/g6-validation",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
@@ -12834,7 +12834,7 @@
       "limitations": [
         "Read from GitHub at the commit given in «sha»; depends on GitHub rendering at that date."
       ],
-      "generatedAt": "2026-12-16T14:50:44.555Z"
+      "generatedAt": "2026-12-19T20:25:11.946Z"
     },
     "docs/technical/validation/gltf-regression.json": {
       "path": "docs/technical/validation/gltf-regression.json",
