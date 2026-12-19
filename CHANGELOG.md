@@ -5,7 +5,7 @@ visual upgrade of the same simulator, in the same build (D-036, D-046).
 
 ## Enhanced Edition v1.0 — release candidate (not published)
 
-Integration branch `enhanced/photorealistic-simulation`; phase reports G.0–G.6 in [docs/phases/](docs/phases/); plan in
+Integration branch `enhanced/photorealistic-simulation`; phase reports G.0–G.7 in [docs/phases/](docs/phases/); plan in
 [docs/enhanced/MASTER_PLAN.md](docs/enhanced/MASTER_PLAN.md). Release notes: [docs/enhanced/RELEASE_NOTES_v1.0.md](docs/enhanced/RELEASE_NOTES_v1.0.md).
 
 ### Added

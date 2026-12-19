@@ -1675,12 +1675,12 @@
       "path": "docs/technical/diagrams/architecture/ARQ-10-events-export.svg",
       "format": "svg",
       "bytes": 42507,
-      "sha256": "5c1478402ccbdd5a8382a44cdeebc397f29d8d3c96fc7b5fa2a2915332d8d97d",
+      "sha256": "69602c7aa41ed7643911c5fa97ddc368f1d953ac310a97a87ef4f5755e74e5b2",
       "reproducibility": "visual",
       "sources": [
         {
           "path": "docs/technical/diagrams/architecture/ARQ-10-events-export.mmd",
-          "sha256": "31f912e8b71f20751b82e0a5fd1a6fcdd85726d773467779900226627730423d"
+          "sha256": "9258c085ddde6ffab49f68a1488a1aefe1f698fbb37887ec27bf65f81a0536e6"
         },
         {
           "path": "tools/docs/web/main.ts",
@@ -1689,7 +1689,7 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "b98294b4cdf9a4e4c8d864b903a1baaa8e8a9973",
+      "toolsCommit": "4fa7cd0c40ce39475208af8cff2578f6c80d81f9",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/render-mermaid.ts docs/technical/diagrams/architecture/ARQ-10-events-export.mmd",
       "tools": {
@@ -1700,7 +1700,7 @@
       "limitations": [
         "The text metrics depend on the fonts of the browser."
       ],
-      "generatedAt": "2026-12-12T19:45:05.169Z"
+      "generatedAt": "2026-12-19T14:04:24.028Z"
     },
     "docs/technical/diagrams/architecture/ARQ-11-c09-sequence.svg": {
       "path": "docs/technical/diagrams/architecture/ARQ-11-c09-sequence.svg",
@@ -11717,12 +11717,12 @@
       "path": "docs/technical/validation/architecture-verification.json",
       "format": "json",
       "bytes": 126837,
-      "sha256": "e0babd500de655d53d529cf2f95f03b006f5d66b807ac0d8e4a87dda9d8a0d31",
+      "sha256": "384e3f2b381b70151ff0aedce121fa5cdaa0a3105f43248e6fb7c90dbaf1c6ba",
       "reproducibility": "geometric",
       "sources": [
         {
           "path": "docs/ARCHITECTURE.md",
-          "sha256": "f1aa92b5db8527fe1e999f1324ffdbcd7005f909ebc1e26bf33c53c47382b1d8"
+          "sha256": "453ea1f78e9245baeb13957cfde6e74000a387825f9f78d8109e8545aef057dd"
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-01-general.mmd",
@@ -11762,7 +11762,7 @@
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-10-events-export.mmd",
-          "sha256": "31f912e8b71f20751b82e0a5fd1a6fcdd85726d773467779900226627730423d"
+          "sha256": "9258c085ddde6ffab49f68a1488a1aefe1f698fbb37887ec27bf65f81a0536e6"
         },
         {
           "path": "docs/technical/diagrams/architecture/ARQ-11-c09-sequence.mmd",
@@ -11790,23 +11790,23 @@
         },
         {
           "path": "README.md",
-          "sha256": "3424190641d18fbe7e9c1aaf67475ac71516daefea9d0ac9cc3e10f11383dd78"
+          "sha256": "b00eb6f3c45c2b632d293e9aa481f91ffd3878440685bec2efb55ff37185ac0a"
         },
         {
           "path": "README.es.md",
-          "sha256": "a9cfe134411770dc41b14a2c37aeae0774cd631f5b1b033edf25780df4f6e900"
+          "sha256": "dd4d468d1991c9422e5c59594398961b077d1b4dbbe74352b1a021a88c2be66a"
         }
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8844befb64f6200c4f36a5aa8714f900258e3e6e",
+      "toolsCommit": "4fa7cd0c40ce39475208af8cff2578f6c80d81f9",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/diagrams/verify-architecture.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-17T23:09:06.870Z"
+      "generatedAt": "2026-12-19T14:04:34.006Z"
     },
     "docs/technical/validation/audit-verification.json": {
       "path": "docs/technical/validation/audit-verification.json",
@@ -12956,8 +12956,8 @@
     "docs/technical/validation/readme-check.json": {
       "path": "docs/technical/validation/readme-check.json",
       "format": "json",
-      "bytes": 12914,
-      "sha256": "4eb23216d75bdf10c0484d9996f213965525ba1ff220052c6f4ec2bb189c053b",
+      "bytes": 13107,
+      "sha256": "16b93c14745491aff9203a3837e43ccbbd17097bb41eed1a64fb9cbc544ae125",
       "reproducibility": "geometric",
       "sources": [
         {
@@ -12966,11 +12966,11 @@
         },
         {
           "path": "README.md",
-          "sha256": "3424190641d18fbe7e9c1aaf67475ac71516daefea9d0ac9cc3e10f11383dd78"
+          "sha256": "b00eb6f3c45c2b632d293e9aa481f91ffd3878440685bec2efb55ff37185ac0a"
         },
         {
           "path": "README.es.md",
-          "sha256": "a9cfe134411770dc41b14a2c37aeae0774cd631f5b1b033edf25780df4f6e900"
+          "sha256": "dd4d468d1991c9422e5c59594398961b077d1b4dbbe74352b1a021a88c2be66a"
         },
         {
           "path": "docs/assets/readme/facts.json",
@@ -12983,14 +12983,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "97258acad63dbb58c2b0b7890bd76d8815ae3e42",
+      "toolsCommit": "4fa7cd0c40ce39475208af8cff2578f6c80d81f9",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/readme/check-readme.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-16T14:50:06.901Z"
+      "generatedAt": "2026-12-19T14:03:27.645Z"
     },
     "docs/technical/validation/readme-evidence-regression.json": {
       "path": "docs/technical/validation/readme-evidence-regression.json",
@@ -13579,7 +13579,7 @@
       "path": "docs/technical/validation/references.json",
       "format": "json",
       "bytes": 214,
-      "sha256": "dd8ff2d2e7c03cd5682730dd57fef9a89cc46090d3217125a887a0ed2f9cfcb0",
+      "sha256": "c26c939f9392a92a691744e27d3f3aeace07f4a5d4e95664c63bba32c65dff1f",
       "reproducibility": "geometric",
       "sources": [
         {
@@ -13593,14 +13593,14 @@
       ],
       "sourceTag": "final-2026-12-11",
       "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-      "toolsCommit": "8844befb64f6200c4f36a5aa8714f900258e3e6e",
+      "toolsCommit": "4fa7cd0c40ce39475208af8cff2578f6c80d81f9",
       "toolsTreeClean": false,
       "command": "node --no-warnings tools/docs/validation/references.ts",
       "tools": {
         "node": "v23.7.0",
         "three": "0.187.0"
       },
-      "generatedAt": "2026-12-17T23:08:57.415Z"
+      "generatedAt": "2026-12-19T14:05:15.503Z"
     },
     "docs/technical/validation/reproducibility.json": {
       "path": "docs/technical/validation/reproducibility.json",

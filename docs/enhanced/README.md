@@ -11,7 +11,7 @@ and not merged into `main` before G.7 (D-036, D-046). The Academic Edition stays
 | [RELEASE_NOTES_v1.0.md](RELEASE_NOTES_v1.0.md) | Release notes of the Enhanced Edition v1.0 (candidate) |
 | [g1/](g1/) … [g5/](g5/), [g6/](g6/) | Evidence of each phase: pipeline reports, captures, HRI invariance, counters, validation |
 | [release/](release/) | Real captures of the release candidate |
-| Phase reports | [G.1](../phases/ENHANCED_G1_REPORT.md) · [G.2](../phases/ENHANCED_G2_PILOT_REPORT.md) · [G.3](../phases/ENHANCED_G3_REPORT.md) · [G.4](../phases/ENHANCED_G4_REPORT.md) · [G.5](../phases/ENHANCED_G5_REPORT.md) · [G.6 final validation](../phases/ENHANCED_G6_REPORT.md) |
+| Phase reports | [G.1](../phases/ENHANCED_G1_REPORT.md) · [G.2](../phases/ENHANCED_G2_PILOT_REPORT.md) · [G.3](../phases/ENHANCED_G3_REPORT.md) · [G.4](../phases/ENHANCED_G4_REPORT.md) · [G.5](../phases/ENHANCED_G5_REPORT.md) · [G.6 final validation](../phases/ENHANCED_G6_REPORT.md) · [G.7](../phases/ENHANCED_G7_REPORT.md) |
 
 Try it: `npm ci && npm run build && npx vite preview --port 4173`, then open `http://127.0.0.1:4173/?gfx=balanced` (passenger) and
 `http://127.0.0.1:4173/?view=researcher&gfx=balanced` (researcher, same profile). Profiles: `balanced` (studies), `cinematic`

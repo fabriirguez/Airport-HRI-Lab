@@ -2,7 +2,7 @@
   "note": "Verification of the architecture diagrams (ARQ-01…ARQ-13) and of docs/ARCHITECTURE.md against the code of the tagged version. The state machines are compared with the transitions observed running the real mission (explore-mission.ts, fixed seed): mode ui = only the buttons the panel shows; mode api = the public methods called in any state.",
   "sourceTag": "final-2026-12-11",
   "sourceCommit": "79766630b437dded764d1add1495de146f78c172",
-  "eventTypes": 45,
+  "eventTypes": 48,
   "channelKinds": [
     "snapshot",
     "events",
@@ -3957,10 +3957,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-10",
-      "claim": "«airport-hri-lab/session@0.2» appears and matches the code",
+      "claim": "«airport-hri-lab/session@0.3» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "airport-hri-lab/session@0.2",
+        "text": "airport-hri-lab/session@0.3",
         "codeCondition": true,
         "inDiagram": true
       }
@@ -4034,10 +4034,10 @@
     {
       "id": "F-1",
       "diagram": "ARQ-10",
-      "claim": "«system · 5 types» appears and matches the code",
+      "claim": "«system · 8 types» appears and matches the code",
       "ok": true,
       "detail": {
-        "text": "system · 5 types",
+        "text": "system · 8 types",
         "codeCondition": true,
         "inDiagram": true
       }
