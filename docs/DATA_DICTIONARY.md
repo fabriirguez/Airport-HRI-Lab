@@ -1,6 +1,6 @@
 # Data dictionary · Airport HRI Lab
 
-Schema version: **`airport-hri-lab/session@0.2`** (block 6, 2026-12-08; extended in block 7 with the following and collision conditions). It covers the JSON export of a session and the three CSV tables (events, poses and attempts). A test (`tests/unit/dataDictionary.test.ts`) fails if the simulator exports a field, a column or an event type that is not in this document.
+Schema version: **`airport-hri-lab/session@0.3`** (block 6, 2026-12-08, as 0.2; extended in block 7 with the following and collision conditions; 0.3, 2026-12-18: the graphics identity of the Enhanced Edition, §1.10). It covers the JSON export of a session and the three CSV tables (events, poses and attempts). A test (`tests/unit/dataDictionary.test.ts`) fails if the simulator exports a field, a column or an event type that is not in this document.
 
 Conventions:
 - **Units:** meters (`m`), radians (`rad`, 0 = east, π/2 = south of the floor plan), milliseconds (`ms`). In the CSV, the unit goes in the column name (`_m`, `_rad`, `_ms`, `_iso`, `_utc`).
@@ -23,7 +23,7 @@ Conventions:
 ### 1.1 Root
 | Field | Type | Description |
 |---|---|---|
-| `schema` | text | Schema identifier and version: `airport-hri-lab/session@0.2` |
+| `schema` | text | Schema identifier and version: `airport-hri-lab/session@0.3` (0.1 and 0.2 files stay readable, §3) |
 | `meta` | object | Session metadata (§1.2) |
 | `params` | object | Effective mission parameters (§1.4) |
 | `robotHome` | object | Waiting position and heading of the robot (§1.5) |
@@ -52,6 +52,7 @@ Conventions:
 | `meta.timeModel` | text | Definition of the three clocks |
 | `meta.build` | object | Build that produced the session (§1.3) |
 | `meta.config` | object | Effective configuration of the session (§1.3) |
+| `meta.graphics` | object | Graphics identity of the session (new in 0.3, §1.10). Absent in 0.1/0.2 files (Academic Edition: always the v1.0 scene) |
 | `meta.conditions.following` | text | Following condition (block 7): `fixed` (fixed guiding, the historical and default behavior) or `adaptive` (the robot waits if the passenger falls behind). Copy of `params.following.mode` |
 | `meta.input.singleKeyShortcuts` | text | Single-key shortcuts of the passenger view (W/A/S/D, Q/E, F, V) **at the start of the session** (block 8): `on` (default) or `off` (`?shortcuts=off` or the «Atajos de una tecla» ("Single-key shortcuts") checkbox). Later changes are `participant.shortcuts_changed` events. It is an interface setting, not a simulation parameter: it is not included in the `meta.config` hashes |
 | `meta.conditions.collisions` | text | Collision condition (block 7): `off` (default; footprints may overlap) or `on` (no overlap; the robot stops in front of the passenger). Copy of `params.collisions.mode` |
@@ -200,7 +201,38 @@ Conventions:
 | `operator.debrief_shown` | `scriptId`, `textStatus` | C09: the operator shows the final explanation to the participant, with the attempt closed |
 | `robot.response_presented` | `turn`, `responseId`, `screen`, `confirmedBy`, `presentationLatencyFromDecisionMs` (ms, simulation), `presentationLatencyFromDecisionRealMs` (ms, real), `presentationLatencyFromTurnEndMs` (ms, simulation), `presentationLatencyFromTurnEndRealMs` (ms, real) | C09: **confirmation that the response is rendered** on the **passenger panel** (the robot's HTML screen, `confirmedBy: passenger_panel`; `test` in unit tests). The passenger view sends it after the frame that renders the panel with the expected screen and text. **It does not prove that the participant has read it**, and it does not measure the robot's 3D screen. One per response |
 | `robot.presentation_confirmation_rejected` | `attempt`, `turn`, `responseId`, `reason`, `confirmedBy` | C09: render confirmation rejected: `other_attempt` (a late confirmation from a previous attempt, even if turn and response match), `duplicate`, `nothing_pending`, `other_response` or `screen_changed`. It changes nothing |
+| `system.graphics_identity` | `selected`, `effective`, `profileVersion`, `manifestSha256` | Enhanced P-4 (§1.10): the graphics identity is recorded, once the scene is drawn with its verified resources (legacy: at once); if the Enhanced resources fail before the first drawing, it is recorded with `effective: legacy`, followed by `system.graphics_fallback` |
+| `system.graphics_fallback` | `from`, `to`, `reason` | Enhanced P-4: the selected graphics condition is lost during the session (`reason`: `assets: …` the resources failed verification or loading and the v1.0 scene is drawn; `webgl_context_lost`). The moment is the event's `t_elapsed` and `meta.graphics.fallbacks[]` |
+| `system.graphics_change_rejected` | `from`, `to` | Enhanced P-4: an attempt to change the graphics profile of an active session was refused (the profile is fixed for the session) |
 | `robot.presentation_unconfirmed` | `turn`, `responseId`, `reason` | C09: an applied response was left without render confirmation because another one replaced it (`replaced`), the screen changed first (`screen_changed`, e.g. the participant pressed a button) or the attempt was reset (`attempt_reset`) |
+
+### 1.10 Graphics identity (new in 0.3; Enhanced Edition, P-4, Master Plan §5.10)
+The graphics profile is fixed for the lifetime of the passenger page (`?gfx=`, `VITE_HRI_GFX`, default `legacy`); it cannot be changed during a session. The researcher view shows the session's graphics condition and warns when it renders with another profile or when the condition was broken by a fallback. Replay renders with the recorded profile and says whether it can reproduce it exactly (§5.10).
+
+| Field | Type | Description |
+|---|---|---|
+| `meta.conditions.graphics` | text | Graphics profile selected for the session: `legacy` (Academic Edition scene), `performance`, `balanced` or `cinematic` |
+| `meta.graphics.selected` | text | Profile selected (same as `meta.conditions.graphics`) |
+| `meta.graphics.effective` | text | Profile in effect at export: the selected one, or `legacy` after a fallback |
+| `meta.graphics.profileVersion` | text | Version of the profile definition (`src/scene/enhanced/profiles.ts`) |
+| `meta.graphics.source` | text | Where the selection came from: `url` (`?gfx=`), `config` (`VITE_HRI_GFX`) or `default` |
+| `meta.graphics.status` | text | Status of the selected profile in this build (`ProfileStatus` in `src/scene/enhanced/profiles.ts`): `reference` (`legacy`, the Academic scene), `available` (`balanced`: approved on 2026-12-19 for new controlled studies as an explicit, recorded graphics condition, D-052; no participant validation and no demonstrated equivalence with `legacy` is implied), `demo` (`cinematic`: demonstrations and recordings, not studies), `disabled` (`performance`, D-050: the session is drawn with `legacy` and `effective` says so), `development` (development variants, never offered to participants) or `skeleton` (a profile not implemented in this build) |
+| `meta.graphics.devMode` | text | Only in development pages (`?enhanced=pilot` or `sector`): never offered to participants |
+| `meta.graphics.assets` | object | Resources actually drawn; `null` for legacy (no Enhanced resources) or when they did not load |
+| `meta.graphics.assets.kitVersion` | text | Version of the Enhanced kit (`assets/enhanced/kit.json`) |
+| `meta.graphics.assets.manifestSha256` | text | SHA-256 of the resource manifest as served |
+| `meta.graphics.assets.files[].path` | text | Each resource file loaded, relative to `public/enhanced/` |
+| `meta.graphics.assets.files[].sha256` | text | SHA-256 of the bytes actually loaded (verified against the manifest before drawing) |
+| `meta.graphics.render` | object | Render conditions of the passenger canvas when the identity was recorded |
+| `meta.graphics.render.dpr` | number | Device-pixel ratio in effect (profile cap applied) |
+| `meta.graphics.render.bufferWidth` | px | Width of the drawing buffer |
+| `meta.graphics.render.bufferHeight` | px | Height of the drawing buffer |
+| `meta.graphics.render.viewportCss[]` | px | Canvas size in CSS pixels (width, height) |
+| `meta.graphics.render.fov` | degrees | Vertical field of view of the camera |
+| `meta.graphics.fallbacks[].t_elapsed` | ms | Moment of the fallback (simulation clock) |
+| `meta.graphics.fallbacks[].from` | text | Profile before the fallback |
+| `meta.graphics.fallbacks[].to` | text | Profile after it (`legacy`) |
+| `meta.graphics.fallbacks[].reason` | text | Cause (`assets: …`, `webgl_context_lost`) |
 
 ## 2. CSV
 Three files per session (four in C09 sessions: §2.5), comma-separated, UTF-8 encoding, CRLF line endings (RFC 4180). From the researcher view: the «CSV: eventos · poses · intentos» ("CSV: events · poses · attempts") buttons. For JSON files already exported, including `session@0.1` ones:
@@ -212,13 +244,17 @@ node --no-warnings tools/export/session-to-csv.ts <sesión.json> [--out <carpeta
 ### 2.1 Common columns (in all three tables)
 | Column | Description |
 |---|---|
-| `schema` | Schema of the source JSON (`session@0.1` or `session@0.2`) |
+| `schema` | Schema of the source JSON (`session@0.1`, `session@0.2` or `session@0.3`) |
 | `session_id` | `meta.sessionId` |
 | `participant_code` | `meta.participantCode` |
 | `session_type` | `meta.sessionType` |
 | `condition` | `meta.condition` |
 | `following` | `meta.conditions.following` (`fixed` or `adaptive`); `unknown` in files prior to block 7 |
 | `collisions` | `meta.conditions.collisions` (`off` or `on`); `unknown` in files prior to block 7 |
+| `graphics_profile` | `meta.graphics.selected` (`legacy`, `performance`, `balanced`, `cinematic`); `unknown` in files before 0.3 (Academic Edition: v1.0 scene) |
+| `graphics_effective` | `meta.graphics.effective` at export (`legacy` after a fallback, whose moment is in the events); `unknown` before 0.3 |
+| `graphics_profile_version` | `meta.graphics.profileVersion`; `unknown` before 0.3 |
+| `graphics_manifest_sha256` | `meta.graphics.assets.manifestSha256`; empty for legacy or when the resources did not load; `unknown` before 0.3 |
 | `single_key_shortcuts` | `meta.input.singleKeyShortcuts` at the start of the session (`on` or `off`); the changes are in the events. `unknown` in files prior to block 8 |
 | `automated_test` | `meta.automatedTest` (`true` in automated tests); `unknown` in files prior to block 9 |
 | `control` | `meta.conditions.control` (`scripted` or `wizard`); `unknown` in files prior to block 9, which were scripted |
@@ -336,8 +372,10 @@ Only in C09 sessions. Reconstructed from the `operator.*` and `robot.response_pr
 | `meta.input` | Does not exist: shortcuts **unknown** (`unknown`). It does not exist in 0.2 files prior to block 8 either; the field is additive and does not change the schema | Single-key shortcuts at the start (block 8) |
 | `meta.appVersion` | Manual label; it does **not** distinguish builds (e.g. `8a91a40` and `9a9b1ec` both export `0.2.2-b2`) | The same, but the identity is in `meta.build` |
 | `poses[].attempt` | Does not exist: it is reconstructed (§3.1) or remains `unknown` | Current attempt when each sample was captured |
+| `meta.graphics`, `meta.conditions.graphics` (0.3) | Do not exist in 0.1 or 0.2: the session was drawn with the v1.0 scene (the Academic Edition has no other); the CSV writes `unknown`; Replay uses the v1.0 scene | Graphics identity (§1.10) |
 | Other fields | Same | Same |
 
+- A `session@0.3` reader (this version) reads 0.1 and 0.2 files: they carry no graphics identity, so the CSV writes `unknown` in the four `graphics_*` columns and Replay draws the v1.0 scene, as the Academic Edition did.
 - A `session@0.2` reader can read 0.1 files by treating `meta.build` and `meta.config` as absent. `tools/export/session-to-csv.ts` and `sessionIds()` (`src/sim/export/csv.ts`) do so and write `unknown`.
 - `checkin_id` and `checkin_hash` are `unknown` in 0.1 files, because those files do not say whether a check-in configuration was used. They are not interpreted as "not used".
 

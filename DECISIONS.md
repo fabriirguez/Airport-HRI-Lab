@@ -433,3 +433,61 @@ Update 2026-12-02 (Work's review of 671eed7):
 - **Alternatives discarded:**
   - Bilingual documents: they double the maintenance.
   - Translating the user interface of the simulator: it would change `src/` and the tagged version.
+
+## D-036 · 2026-12-16 · **accepted** (Fabricio, 2026-12-16, after ChatGPT Work's review of v0.3 and of the PR #25 diff) · Enhanced Edition: Master Plan v1.0
+- **Context:** after the Academic Edition v1.0, a new stage upgrades the visual quality of the *interactive* simulator (Blender, glTF, real-time rendering). Plan: `docs/enhanced/MASTER_PLAN.md` (v1.0, approved; G.0 closed on 2026-12-16).
+- **Decision:** modular architecture Blender → GLB → three.js driven by the plan (kit modules placed and instanced from the floor-plan JSON; HRI and wayfinding surfaces stay code-driven); a `legacy` mode that is the Academic Edition scene; three profiles `performance`, `balanced`, `cinematic`; separation between representation and functional logic; offline operation (R15). Work on `enhanced/photorealistic-simulation` (created from `f6c7a3d`), by branches and PRs; nothing of the Enhanced Edition reaches `main` before G.7.
+- **Unchanged:** academic tags, releases and rulesets; `src/data`; the behaviour of the simulation (only the `src/sim` changes listed in EG-1 of the plan, each with its test).
+- **The eleven decisions of the plan** are recorded as D-037 … D-047 (P-1 … P-11).
+
+## D-037 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-1: scope in the traceability matrix
+A specific row «Enhanced visual environment» in `docs/TRACEABILITY.md`, tied to Maestro §6 and to cases C01, C03, C06 and C10; its criteria are EG-1 … EG-12 of the plan.
+
+## D-038 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-2: development toolchain
+Only the strictly necessary development tools, pinned, licences recorded: Blender 5.3.1 (already installed), `@gltf-transform/core|extensions|functions` 4.5.1, `meshoptimizer` 1.2.0, `gltf-validator` 2.0.0-dev.3.10, isolated in `tools/enhanced/package.json` (not bundled). KTX-Software is installed when needed in G.2. No new runtime dependency: the decoders come from the installed `three` 0.187.0.
+
+## D-039 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-3: profile of pilot and study sessions
+Explicit and mandatory selection of the graphics profile in `pilot` and `study` sessions; `balanced` recommended once validated, `performance` as alternative; `legacy` remains available as the academic reference. Enforced when the Enhanced profiles become usable for sessions, together with D-040.
+
+## D-040 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-4: graphics profile in the exported data
+The profile, its version and a verifiable identifier of the visual resources are recorded in the session (plan §5.10), with compatibility with Academic Edition sessions and Replay preserved. The profile cannot change during a session.
+
+## D-041 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-5: own material only
+Exclusively own models, materials and textures for Enhanced v1.0, without prejudice to the software dependencies and their licences.
+
+## D-042 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-6: facade module
+9 m primary facade module (T-13, a 2002 design-phase document), distinguishing the primary structure from secondary subdivisions (the latter a SIMULATION ASSUMPTION); to be confirmed visually in G.2. `legacy` keeps the ≈ 3 m mullions of v1.0.
+
+## D-043 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-7: hybrid storage
+Light resources in Git, heavy resources in immutable releases fetched and verified by SHA-256; reproducible installation; offline execution after installation; `legacy` and `performance` work from a clone alone.
+
+## D-044 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-8: documented visual fixes
+The documented observations (T4-OBS-1…4, OBS-1…3) are corrected only in the Enhanced Edition; `legacy` keeps v1.0. Fixes affecting HRI signals (T4-OBS-3, OBS-2) are perceptual changes, documented in `docs/enhanced/PERCEPTUAL_CHANGES.md`.
+
+## D-045 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-9: robot screen resolution
+The original resolution of Compañero's screens (512 × 352; label 512 × 104; pennant 192 × 256) in every research session; higher resolution only in Cinematic captures and recordings.
+
+## D-046 · 2026-12-16 · **accepted** (Fabricio) · Enhanced P-10: the main version
+The Enhanced Edition may become the main version of the repository only when it is completely validated (G.6) and its publication is authorised (G.7); the academic tags and releases stay intact.
+
+## D-047 · 2026-12-16 · **accepted** (Fabricio; applied by PR #25, merged at `f6c7a3d`) · Enhanced P-11: licence of the published Blender Python scripts
+GPL-3.0-or-later for the published scripts that use the `bpy` API (LICENSE section 8), including every earlier version (commits, branches, tags and generated source archives); all rights reserved for every other original contribution; third-party licences respected. New `bpy` scripts are added to LICENSE section 8 in the PR that publishes them (G.1: `tools/enhanced/blender/build_kit_module.py`).
+
+## D-048 · 2026-12-16 · **accepted** (Master Plan v1.0 §5.11, approved by Fabricio on 2026-12-16; applied in G.2) · Enhanced: collision band for the geometric validation
+SIMULATION ASSUMPTION: the collision band is 0–2.00 m above the floor (tallest actor: Compañero's pennant top at 1.95 m, B_DIMENSIONS; passenger avatar up to 1.75 m; 0.05 m margin). Only kit geometry inside the band is a functional envelope (category A); geometry above it (roof, tree node and arms, signs) is overhead (category B or C) and may cover walkable cells. Navigation, collisions and the grid stay those of the plan and the check-in configuration; the band is used only by the checks of the Enhanced kit (`tools/enhanced/build-assets.ts`, `tests/unit/enhanced/pilot.test.ts`).
+
+## D-049 · 2026-12-18 · **applied** (Master Plan v1.0 §5.10, P-4 approved by Fabricio; G.6) · Enhanced: graphics identity of every session
+Exported sessions move to `airport-hri-lab/session@0.3`: `meta.graphics` records the profile selected and effective, the profile version, the selection source, the SHA-256 of the resource manifest and of every Enhanced file actually loaded (verified before drawing), the render conditions of the passenger canvas and every fallback with its moment (`t_elapsed`) and cause; `meta.conditions.graphics` and four CSV columns (`graphics_*`) carry it to the tables; events `system.graphics_identity`, `system.graphics_fallback`, `system.graphics_change_rejected`. The profile is fixed for the page's lifetime and the session refuses a change. The researcher view shows the session's graphics condition and warns when it renders with another profile or when a fallback broke the condition. Replay renders with the recorded profile, reproduces recorded fallbacks from their moment and declares its fidelity (`exacto`, `aproximado` with the differences in versions or resources, or `legacy`). Files 0.1/0.2 (Academic Edition) stay readable: graphics `unknown` in the CSV, the v1.0 scene in Replay. Data dictionary §1.10. Consequence: the experimental-use notice of the Enhanced profiles is removed only once P-4 is verified (G.6 validation).
+
+## D-050 · 2026-12-18 · **applied** (Fabricio's G.6 instructions, 2026-12-18) · Enhanced: profiles of the first Enhanced release; Performance disabled
+`balanced` is the Enhanced profile for studies; `cinematic` is for demonstrations and recordings (the page says so); `legacy` stays the academic reference and the default. `performance` is **disabled** in the first Enhanced release: a request for it (`?gfx=performance` or `VITE_HRI_GFX`) draws the v1.0 scene and says so; it is not presented as validated and its §8.2 budgets are not relaxed. Reason: in G.3–G.5 it drew the Enhanced kit and exceeded programs (24 > 20), triangles (184 k > 150 k) and texture memory (> 48 MB). Investigation of the 48 MB budget against the 83 MB measured for `legacy`: (1) the estimator counted every mesh of the scene graph, including the hidden originals kept by `StaticBatch` and the v1.0 objects hidden by the kit, which are never drawn or uploaded; it now counts visible meshes only (`FrameProbe.memoryEstimate`, the whole-graph figure kept as `allMeshes`): `legacy` 59.6 MB (passenger, check-in scenario); (2) those 59.6 MB are the v1.0 canvas signage (island and block signs 2048 × 680, departures board 2048 × 770, number strips 3840 × 144…), estimated as RGBA8 with mipmaps. So no profile that keeps the v1.0 signage at its resolution can meet 48 MB; the only remaining lever (lower-resolution signage or a sign atlas) changes text legibility (H-8, P-9) and is not a low-cost optimisation. Reopening requires a recalibrated budget or a validated signage change, by decision.
+
+## D-051 · 2026-12-18 · **accepted** (Fabricio, G.6 instructions) · Enhanced: Compañero keeps its v1.0 geometry (scope reduction)
+The Blender-modelled shell of Compañero foreseen by the Master Plan (§7.3) is not built for the first Enhanced release. Compañero keeps the v1.0 geometry (`buildConceptB`) with the industrial refinement made in code (`src/scene/enhanced/companion.ts`: seams, collar, bumper, grille, K6 materials) — perceptual changes PC-G5-1, PC-G5-2 and PC-G6-2, each with its records and checks. G.6 fixes: the upper seam moved from the rounded top of the shell (where it drew a broken line) to its straight part; seams and bumper follow the v1.0 surfaces at every height (the bumper no longer floats over the rounded plinth), 1.5–3 mm proud, no coplanar faces, flat-shaded; the collar sinks into the shell all round.
+
+## D-052 · 2026-12-19 · **accepted** (Fabricio, authorisation of the publication of the Enhanced Edition v1.0) · Enhanced: publication conditions
+**Context.** G.6 closed the validation of the frozen candidate `9adac1d` and G.7 prepared the release; four decisions stayed with Fabricio (ENHANCED_G6_REPORT.md §6, ENHANCED_G7_REPORT.md §4).
+**Decision.** (1) `balanced` is approved for new controlled studies, as an explicit graphics condition recorded in every session (P-4, D-049); the approval does not imply validation with participants nor a demonstrated experimental equivalence with `legacy`. (2) The GN-1 margin of shader programs (25 of 30, 17 %) is accepted; the original budgets of Master Plan §8.2 are kept. (3) `cinematic` stays reserved for demonstrations and recordings; `performance` stays disabled (D-050). (4) The documented reductions of the §8.3 benchmark protocol (G.6 §2.3) are accepted and are not to be presented as an integral execution of the original protocol. The publication: PR #31 merged into `main` with a merge commit, tag `enhanced-edition-v1.0` on that commit, release with the notes of `docs/enhanced/RELEASE_NOTES_v1.0.md`, tag protected; the academic tags and releases untouched.
+**Alternatives.** Keep `balanced` as «available» without study use until a participant study (rejected: there is no participant study planned yet, and the condition is recorded in the data); re-run the §8.3 protocol in full and headed (rejected by Fabricio: no more long runs).
+**Consequences.** `docs/DATA_DICTIONARY.md` §1.10 documents the meaning of `meta.graphics.status`; the READMEs, the release notes and the changelog drop the «release candidate» wording; `CITATION.cff` carries the Enhanced version and release date and keeps the Academic citation (Master Plan §15.4).
+

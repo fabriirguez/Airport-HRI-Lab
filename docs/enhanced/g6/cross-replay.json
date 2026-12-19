@@ -1,0 +1,31 @@
+{
+  "note": "EG-1b cross-version Replay (tools/enhanced/cross-replay.ts): each file loaded in the Academic replayer (build of academic-edition-v1.0) and in the Enhanced replayer (candidate); 21 frames sampled over the duration and compared (robot and passenger positions, robot state, robot screen, attempt). Headless Chrome, external requests blocked.",
+  "date": "2026-12-19T13:55:08.545Z",
+  "results": [
+    {
+      "file": "enhanced-balanced-session@0.3.json",
+      "schema": "airport-hri-lab/session@0.3",
+      "academicError": null,
+      "enhancedError": null,
+      "frames": 21,
+      "sameFrames": true
+    },
+    {
+      "file": "c09/sesion-prueba-automatica.json",
+      "schema": "airport-hri-lab/session@0.2",
+      "academicError": null,
+      "enhancedError": null,
+      "frames": 21,
+      "sameFrames": true
+    },
+    {
+      "file": "c10/sesion-ab-prueba-automatica.json",
+      "schema": "airport-hri-lab/session@0.2",
+      "academicError": null,
+      "enhancedError": null,
+      "frames": 21,
+      "sameFrames": true
+    }
+  ],
+  "external": 0
+}

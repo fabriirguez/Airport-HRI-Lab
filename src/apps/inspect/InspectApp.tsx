@@ -8,7 +8,7 @@ import { Canvas } from '@react-three/fiber';
 import { PLAN, CHECKIN, SCENARIOS } from '../../data/mission.ts';
 import { Terminal } from '../../scene/Terminal.tsx';
 import { RobotActor, PassengerAvatar } from '../../scene/Actors.tsx';
-import { StaticBatch } from '../../scene/StaticBatch.tsx';
+import { StaticBatch } from '../../scene/StaticBatch.tsx'; import { ENHANCED_PILOT, ENHANCED_DPR, ENHANCED_SHADOWS, EnhancedPilotScene } from '../shared/enhancedPilot.tsx'; // Enhanced G.4: the Enhanced scene with an Enhanced profile (?gfx=)
 import { useMissionUi } from '../../state/missionStore.ts';
 import { robotLookFor, IDLE_LOOK } from '../shared/robotLook.ts';
 import { Kiosk, TaskCard, FidsPanel, CameraRig, BusyNotice } from '../passenger/PassengerApp.tsx';
@@ -65,9 +65,9 @@ function StateView({ entry }: { entry: CatalogueEntry }) {
         {entry.ui?.gate ? (
           <div className="app blocked" data-testid="passenger-blocked" data-state="busy"><div className="card"><BusyNotice onRetry={() => {}} /></div></div>
         ) : sim && <>
-          <Canvas camera={{ fov: 70, near: 0.05, far: 400, position: [21, 1.6, 55] }} dpr={[1, 2]} gl={{ antialias: true, preserveDrawingBuffer: true }} data-testid="passenger-canvas">
+          <Canvas camera={{ fov: 70, near: 0.05, far: 400, position: [21, 1.6, 55] }} dpr={ENHANCED_DPR} shadows={ENHANCED_SHADOWS} gl={{ antialias: true, preserveDrawingBuffer: true }} data-testid="passenger-canvas">
             <color attach="background" args={['#dfe6ec']} />
-            <StaticBatch><Terminal plan={PLAN} checkin={scenario.checkinId ? CHECKIN : undefined} /></StaticBatch>
+            {ENHANCED_PILOT ? <EnhancedPilotScene checkin={scenario.checkinId ? CHECKIN : undefined} /> : <StaticBatch><Terminal plan={PLAN} checkin={scenario.checkinId ? CHECKIN : undefined} /></StaticBatch>}
             <RobotActor pose={() => ({ x: sim.robot.position.x, y: sim.robot.position.y, heading: sim.robot.heading })} look={snap ? robotLookFor(snap) : IDLE_LOOK} />
             {camera === 'observeRobot' && <PassengerAvatar pose={() => ({ x: sim.passenger.position.x, y: sim.passenger.position.y, heading: sim.passenger.heading })} />}
             <CameraRig sim={sim} />

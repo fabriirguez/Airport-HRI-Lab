@@ -4,6 +4,7 @@
 // Requires the production build served (npm run build && npx vite preview --port 4173).
 import { chromium, type Page, type BrowserContext } from '@playwright/test';
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { loadavg } from 'node:os';
 import { execSync } from 'node:child_process';
 
 const BASE = process.argv[2] ?? 'http://127.0.0.1:4173';
@@ -15,6 +16,15 @@ const SCENARIO = process.env.BENCH_SCENARIO ?? 'ab';          // scenario key (?
 const CHOICE = process.env.BENCH_CHOICE ?? 'Mostrador A';      // button the passenger presses on the robot's screen
 const ZONE_ID = process.env.BENCH_ZONE_ID ?? 'CK-A';          // destination id whose wait zone is the goal (CK-A or ZM2041)
 const EXTRA_QUERY = process.env.BENCH_QUERY ?? '';             // extra passenger URL parameters, e.g. '&following=adaptive&collisions=on' (block 7)
+// Enhanced G.1 (Master Plan v1.0 §8.3), optional and off by default, so the Academic protocol is unchanged:
+// BENCH_RESEARCHER_QUERY: extra researcher URL parameters (e.g. '&probe=frame'); BENCH_CHROME_ARGS: extra Chrome switches
+// (e.g. to lift the frame-rate limit for a headroom run). With ?probe=frame the complete-frame statistics are collected.
+const RESEARCHER_QUERY = process.env.BENCH_RESEARCHER_QUERY ?? '';
+const CHROME_ARGS = (process.env.BENCH_CHROME_ARGS ?? '').split(' ').filter(Boolean);
+// Enhanced G.6 (opt-in, off by default so the Academic protocol is unchanged): BENCH_HEADLESS=1 runs without visible windows.
+// Draw calls, triangles, programs, memory and the CPU/GPU time of complete frames stay valid; the presentation interval is
+// paced by headless Chrome, not by the display, and is NOT comparable with headed runs (recorded in `machine.headless`).
+const HEADLESS = process.env.BENCH_HEADLESS === '1';
 const CONFIGS = [
   { name: '1920x1080 @ DPR 1', viewport: { width: 1920, height: 1080 }, dpr: 1 },
   { name: 'nativa 1440x932 @ DPR 2 (2880x1864 px)', viewport: { width: 1440, height: 932 }, dpr: 2 },
@@ -52,6 +62,9 @@ function stats(frames: number[]) {
 async function glRenderer(p: Page) {
   return p.evaluate(() => { const c = document.createElement('canvas').getContext('webgl2'); const e = c?.getExtension('WEBGL_debug_renderer_info'); return e && c ? String(c.getParameter(e.UNMASKED_RENDERER_WEBGL)) : 'unknown'; });
 }
+// Enhanced G.1: complete-frame statistics of src/scene/enhanced/FrameProbe.tsx (null when the page has no ?probe=frame)
+const frameStats = (p: Page, name: string) => p.evaluate((n) => ((window as unknown as { __hriFrameStats?: Record<string, { snapshot(): unknown }> }).__hriFrameStats?.[n]?.snapshot() ?? null), name);
+const resetFrameStats = (p: Page, name: string) => p.evaluate((n) => { (window as unknown as { __hriFrameStats?: Record<string, { reset(): void }> }).__hriFrameStats?.[n]?.reset(); }, name);
 const renderInfo = (p: Page, name: string) => p.evaluate((n) => (window as unknown as { __hriRenderInfo?: Record<string, () => unknown> }).__hriRenderInfo?.[n]?.() ?? null, name);
 
 /** One guided attempt with the NORMAL keyboard controls (same driver as the E2E full-route test). */
@@ -91,7 +104,8 @@ async function guidedAttempt(page: Page, researcher: Page, deadline: number) {
 }
 
 async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
-  const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-position=0,0', '--window-size=1440,900'] });
+  const browser = await chromium.launch({ channel: 'chrome', headless: HEADLESS, args: ['--window-position=0,0', '--window-size=1440,900', ...CHROME_ARGS] });
+  const loadAvgStart = loadavg().map((x) => +x.toFixed(2));
   const context: BrowserContext = await browser.newContext({ viewport: cfg.viewport, deviceScaleFactor: cfg.dpr, acceptDownloads: true });
   const page = await context.newPage();
   await page.goto(`${BASE}/?participant=BENCH&scenario=${SCENARIO}${EXTRA_QUERY}`);
@@ -99,7 +113,7 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
   // researcher in its OWN window (popup), as in a session: both views visible and rendering
   const [researcher] = await Promise.all([
     context.waitForEvent('page'),
-    page.evaluate(() => { window.open('/?view=researcher', 'researcher', 'popup,width=1000,height=760,left=440,top=80'); }),
+    page.evaluate((q) => { window.open(`/?view=researcher${q}`, 'researcher', 'popup,width=1000,height=760,left=440,top=80'); }, RESEARCHER_QUERY),
   ]);
   await researcher.setViewportSize({ width: 1000, height: 760 });
   // the popup opens on top; at native size it can fully cover the passenger window, which then stops publishing
@@ -108,6 +122,7 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
   await page.waitForTimeout(3000); // warm-up: shaders, textures
   const env = { passengerRenderer: await glRenderer(page), researcherRenderer: await glRenderer(researcher), passengerVisible: await page.evaluate(() => document.visibilityState), researcherVisible: await researcher.evaluate(() => document.visibilityState) };
   await startRecorder(page); await startRecorder(researcher);
+  await resetFrameStats(page, 'passenger'); await resetFrameStats(researcher, 'researcher'); // complete-frame probe (if on): measure from here
   const t0 = Date.now(), deadline = t0 + DURATION_MS;
   const t0PerfP = await page.evaluate(() => performance.now()), t0PerfR = await researcher.evaluate(() => performance.now());
   const log: string[] = [];
@@ -163,13 +178,15 @@ async function runOnce(cfg: (typeof CONFIGS)[number], run: number) {
     passenger: stats(pf), researcher: stats(rf), script: log,
     slowFramesOver50ms: { passenger: slowFrames(pf, t0PerfP), researcher: slowFrames(rf, t0PerfR) },
     dwellChecks,
+    frameStats: { passenger: await frameStats(page, 'passenger'), researcher: await frameStats(researcher, 'researcher') },
+    loadAvg: { start: loadAvgStart, end: loadavg().map((x) => +x.toFixed(2)) },
   };
   await browser.close();
   return result;
 }
 
 const machine = {
-  scenario: SCENARIO, choice: CHOICE, query: EXTRA_QUERY,
+  scenario: SCENARIO, choice: CHOICE, query: EXTRA_QUERY, researcherQuery: RESEARCHER_QUERY, chromeArgs: CHROME_ARGS, headless: HEADLESS, loadAvgAtStart: loadavg().map((x) => +x.toFixed(2)),
   model: execSync("system_profiler SPHardwareDataType | awk -F': ' '/Model Name|Chip|Memory/{print $2}'").toString().trim().split('\n').join(' · '),
   display: execSync("system_profiler SPDisplaysDataType | awk -F': ' '/Resolution/{print $2}' | head -1").toString().trim(),
   macos: execSync('sw_vers -productVersion').toString().trim(),

@@ -94,6 +94,14 @@
       "bytes": 108980
     },
     {
+      "src": "docs/enhanced/release/terminal-cinematic.jpg",
+      "bytes": 551061
+    },
+    {
+      "src": "docs/enhanced/release/companero-cinematic.jpg",
+      "bytes": 313504
+    },
+    {
       "src": "docs/assets/readme/badges/es/version.svg",
       "bytes": 763
     },
@@ -130,7 +138,7 @@
       "bytes": 751
     }
   ],
-  "imageBytes": 3465495,
+  "imageBytes": 4330060,
   "assets": [
     {
       "path": "docs/assets/readme/README.md",
@@ -248,10 +256,10 @@
       "ok": true,
       "detail": {
         "en": {
-          "h2": 11,
+          "h2": 12,
           "h3": 0,
-          "tableRows": 35,
-          "codeBlocks": 2,
+          "tableRows": 44,
+          "codeBlocks": 3,
           "mermaid": [
             "ARQ-01"
           ],
@@ -259,10 +267,10 @@
           "listItems": 35
         },
         "es": {
-          "h2": 11,
+          "h2": 12,
           "h3": 0,
-          "tableRows": 35,
-          "codeBlocks": 2,
+          "tableRows": 44,
+          "codeBlocks": 3,
           "mermaid": [
             "ARQ-01"
           ],
@@ -285,8 +293,8 @@
       "claim": "the two READMEs show the same images in the same order (Spanish logo and badges allowed)",
       "ok": true,
       "detail": {
-        "en": 23,
-        "es": 23
+        "en": 25,
+        "es": 25
       }
     },
     {
@@ -362,7 +370,7 @@
       "claim": "README.md: the APA citation and the author line are built from every author of CITATION.cff, with year, title, version and repository",
       "ok": true,
       "detail": {
-        "expected": "Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab",
+        "expected": "Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab",
         "authors": 1,
         "problems": []
       }
@@ -381,7 +389,7 @@
       "claim": "README.es.md: the APA citation and the author line are built from every author of CITATION.cff, with year, title, version and repository",
       "ok": true,
       "detail": {
-        "expected": "Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab",
+        "expected": "Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab",
         "authors": 1,
         "problems": []
       }
@@ -430,9 +438,9 @@
       "claim": "README.md: relative links, anchors and HTML references resolve",
       "ok": true,
       "detail": {
-        "markdownLinks": 75,
+        "markdownLinks": 81,
         "problems": [],
-        "html": 31,
+        "html": 33,
         "badHtml": []
       }
     },
@@ -444,7 +452,9 @@
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1",
+        "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/enhanced-edition-v1.0",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1",
+        "https://github.com/fabriirguez/Airport-HRI-Lab",
         "https://github.com/fabriirguez/Airport-HRI-Lab"
       ]
     },
@@ -453,9 +463,9 @@
       "claim": "README.es.md: relative links, anchors and HTML references resolve",
       "ok": true,
       "detail": {
-        "markdownLinks": 76,
+        "markdownLinks": 82,
         "problems": [],
-        "html": 31,
+        "html": 33,
         "badHtml": []
       }
     },
@@ -467,7 +477,9 @@
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1",
+        "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/enhanced-edition-v1.0",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1",
+        "https://github.com/fabriirguez/Airport-HRI-Lab",
         "https://github.com/fabriirguez/Airport-HRI-Lab"
       ]
     },

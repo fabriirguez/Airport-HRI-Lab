@@ -1,0 +1,226 @@
+{
+  "note": "Captured by tools/enhanced/capture-mission.ts on a served production build, headed Chrome with the real GPU, 1600 × 1000 @ DPR 1, every external request blocked; check-in scenario, ZM 2041, the passenger stays at START-1 while the robot guides.",
+  "date": "2026-12-17T22:57:51.797Z",
+  "chrome": "159.0.8154.60",
+  "runs": [
+    {
+      "variant": "balanced",
+      "external": [],
+      "shots": [
+        {
+          "file": "docs/enhanced/g4/mission-1-start-balanced.jpg",
+          "t": 3100,
+          "robot": {
+            "position": {
+              "x": 44,
+              "y": 51.5
+            },
+            "heading": 1.5707963267948966,
+            "speed": 0,
+            "state": "idle",
+            "remaining": 0,
+            "path": []
+          }
+        },
+        {
+          "file": "docs/enhanced/g4/mission-2-guiding-balanced.jpg",
+          "t": 6900,
+          "robot": {
+            "position": {
+              "x": 44.07855203753655,
+              "y": 49.97609733254628
+            },
+            "heading": -1.59895789378279,
+            "speed": 1,
+            "state": "guide",
+            "remaining": 34.04130167507174,
+            "path": [
+              {
+                "x": 44,
+                "y": 51.5
+              },
+              {
+                "x": 44.125,
+                "y": 51.625
+              },
+              {
+                "x": 43.125,
+                "y": 16.125
+              },
+              {
+                "x": 43,
+                "y": 16
+              }
+            ]
+          }
+        },
+        {
+          "file": "docs/enhanced/g4/mission-3-escort-chase-balanced.jpg",
+          "t": 12150,
+          "robot": {
+            "position": {
+              "x": 43.93072335250259,
+              "y": 44.72817901383334
+            },
+            "heading": -1.5989578937827973,
+            "speed": 1,
+            "state": "guide",
+            "remaining": 28.791301675071576,
+            "path": [
+              {
+                "x": 44,
+                "y": 51.5
+              },
+              {
+                "x": 44.125,
+                "y": 51.625
+              },
+              {
+                "x": 43.125,
+                "y": 16.125
+              },
+              {
+                "x": 43,
+                "y": 16
+              }
+            ]
+          }
+        },
+        {
+          "file": "docs/enhanced/g4/mission-researcher-balanced.jpg",
+          "t": -1,
+          "robot": null
+        },
+        {
+          "file": "docs/enhanced/g4/mission-4-at-block-chase-balanced.jpg",
+          "t": 44400,
+          "robot": {
+            "position": {
+              "x": 43.07028079312249,
+              "y": 16.070280793122503
+            },
+            "heading": -0.03640412726517954,
+            "speed": 0,
+            "state": "arrived",
+            "remaining": 0,
+            "path": [
+              {
+                "x": 44,
+                "y": 51.5
+              },
+              {
+                "x": 44.125,
+                "y": 51.625
+              },
+              {
+                "x": 43.125,
+                "y": 16.125
+              },
+              {
+                "x": 43,
+                "y": 16
+              }
+            ]
+          }
+        }
+      ],
+      "pilot": {
+        "active": true,
+        "scope": "terminal",
+        "ready": true,
+        "readyAtMs": 784,
+        "error": null,
+        "kitVersion": "g4-terminal.1",
+        "manifestSha256": "14e0d2744c7eb5e0bce9bf0364e13ded42e0c62c94a6af20ff8dee0aa72737d1",
+        "modules": [
+          {
+            "id": "roof_bay",
+            "sha256": "ad7f7918035a6cf33b0ea4698c87b7ad0c4cf3cd4b5112241899bd583ae9f355",
+            "verified": true
+          },
+          {
+            "id": "ytree_base",
+            "sha256": "09626bde319d59da948ea7c079198eac02c4ebf2fe29d944033a5de2ed99a7d5",
+            "verified": true
+          },
+          {
+            "id": "ytree_upper",
+            "sha256": "23eeb8e859126f43c92740ffc8ba347377919c669607bdead848c689b88a1c23",
+            "verified": true
+          },
+          {
+            "id": "ytree_upper_py1",
+            "sha256": "e939b5665f01f66b386bea3b48f097467dabd6dea5a51df2018028793ea6c5ab",
+            "verified": true
+          },
+          {
+            "id": "ytree_upper_py5",
+            "sha256": "74517645a003a92124aaa8cb2f4b8a2657d106add9c0aee2661fe9ededab22b6",
+            "verified": true
+          },
+          {
+            "id": "facade_s1",
+            "sha256": "8d248f07b724d291738d44b8d27961266cfe70e53b815df8cc86455aa0467ff5",
+            "verified": true
+          },
+          {
+            "id": "facade_s2",
+            "sha256": "c57f41608fd9fcec14478b86f5d9a7c3fd211c6b8425e35f17c9ddc8313035f8",
+            "verified": true
+          },
+          {
+            "id": "facade_s3",
+            "sha256": "52dfc699f02c127f516fec5ebdd7d1e62b36602bacc02176b49dc968ab828496",
+            "verified": true
+          },
+          {
+            "id": "facade_s4",
+            "sha256": "71273c807f1fa88db07b64adef0d219634cc4b952f323ee8b69cb9a33cd679f0",
+            "verified": true
+          },
+          {
+            "id": "facade_s5",
+            "sha256": "6988b1d257768bd27b8d09c1dbcc6de17191c9e01807e6e26c099ac03c53204c",
+            "verified": true
+          },
+          {
+            "id": "checkin_island",
+            "sha256": "aa59ddea44c7ff75dca913d94901f78cc3c1affea1a72001aa1d54cee7534858",
+            "verified": true
+          },
+          {
+            "id": "checkin_desk",
+            "sha256": "78c8521ca44058e6c919dfec4d8ef8d7114d1673fee5cef0abe4d9dfeb89e62b",
+            "verified": true
+          },
+          {
+            "id": "checkin_gantry",
+            "sha256": "9dde5cc1b6fcad9fc401c7e95b204a3b09c941f2c16b245684a4817af23955ba",
+            "verified": true
+          },
+          {
+            "id": "floor_terminal",
+            "sha256": "b9d2cd57643029ec154eddcc8efe9b2cf60aa52d29f2f11b4152f7968ca6f2a1",
+            "verified": true
+          }
+        ],
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "ytree_upper_py1": 1,
+          "ytree_upper_py5": 1,
+          "facade_s1": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "facade_s4": 1,
+          "facade_s5": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_terminal": 1
+        }
+      }
+    }
+  ]
+}

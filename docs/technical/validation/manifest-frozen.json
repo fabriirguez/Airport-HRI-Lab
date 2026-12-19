@@ -1,0 +1,22 @@
+{
+  "note": "Entries of docs/technical/validation/manifest.json that are frozen evidence of the Academic Edition: generated at the functional tag final-2026-12-11 (7976663) or from inputs that only the Academic Edition has. On branches and versions where the Enhanced Edition changed their inputs (src/sim/mission/mission.ts, src/apps/passenger/PassengerApp.tsx, the READMEs' figures), manifest-check.ts reports their divergences under «frozen» instead of «live»: they are expected, kept and not regenerated. Nothing is hidden: every divergence is still printed. Live entries describe the current documentation and must match.",
+  "since": "2026-12-19 (publication of the Enhanced Edition v1.0, D-052)",
+  "entries": {
+    "docs/assets/readme/facts.json": "figures of the Academic Edition READMEs; tools/docs/readme/facts.ts only runs on the frozen academic tag (EN-OBS-7)",
+    "docs/technical/renders/app/app_passenger_ab_start.jpg": "capture of the Academic Edition at 7976663; PassengerApp.tsx later gained the Enhanced probe mount",
+    "docs/technical/renders/app/app_passenger_facturacion_start.jpg": "capture of the Academic Edition at 7976663; PassengerApp.tsx later gained the Enhanced probe mount",
+    "docs/technical/t4/data/navigation.json": "navigation data of the Academic Edition computed with mission.ts at 7976663 (P-4 later edited mission.ts on the same lines)",
+    "docs/technical/t4/sheets/T4-008.svg": "sheet of the Academic Edition drawn from navigation.json at 7976663",
+    "docs/technical/t4/sheets/T4-008.png": "sheet of the Academic Edition drawn from navigation.json at 7976663",
+    "docs/technical/t4/sheets/T4-008.pdf": "sheet of the Academic Edition drawn from navigation.json at 7976663",
+    "docs/technical/t4/sheets/T4-009.svg": "sheet of the Academic Edition drawn from navigation.json at 7976663",
+    "docs/technical/t4/sheets/T4-009.png": "sheet of the Academic Edition drawn from navigation.json at 7976663",
+    "docs/technical/t4/sheets/T4-009.pdf": "sheet of the Academic Edition drawn from navigation.json at 7976663",
+    "docs/technical/validation/t4/grid_passenger_ab.png": "grid comparison of the Academic Edition at 7976663 (mission.ts input)",
+    "docs/technical/validation/t4/grid_passenger_facturacion.png": "grid comparison of the Academic Edition at 7976663 (mission.ts input)",
+    "docs/technical/validation/t4/grid_robot_ab.png": "grid comparison of the Academic Edition at 7976663 (mission.ts input)",
+    "docs/technical/validation/t4/grid_robot_facturacion.png": "grid comparison of the Academic Edition at 7976663 (mission.ts input)",
+    "docs/technical/validation/audit-verification.json": "phase A audit re-verification of the Academic Edition at 7976663 (mission.ts input)",
+    "docs/technical/validation/architecture-regression.json": "negative regression of the Academic architecture diagrams at 7976663 (mission.ts input)"
+  }
+}

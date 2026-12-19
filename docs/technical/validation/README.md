@@ -48,3 +48,8 @@
 | File | Content |
 |---|---|
 | [github-presentation.json](github-presentation.json) | GitHub's rendering of both READMEs (authenticated API) checked against the tree of the same commit: images, light/dark sources, links, anchors, Mermaid, repository settings and «Cite this repository» |
+
+## Frozen Academic evidence and live records (publication of the Enhanced Edition, 2026-12-19)
+
+Since the Enhanced Edition shares the repository with the Academic Edition, the manifest holds two kinds of entries. **Frozen evidence** was generated at the functional tag `final-2026-12-11` (`7976663`) or from inputs that only the Academic Edition has (the figures of its READMEs, `facts.json`); where the Enhanced Edition changed those inputs by design (`src/sim/mission/mission.ts`, `src/apps/passenger/PassengerApp.tsx`), the recorded input hashes no longer match the working tree. Those entries are listed, each with its reason, in [`manifest-frozen.json`](manifest-frozen.json); `manifest-check.ts` prints their divergences under «frozen», keeps them and does not regenerate them. **Live records** describe the current documentation (README checks and previews, references, architecture verification, GitHub presentation, the final regression) and must match: their divergences are «live» and fail the check. Nothing is deleted or hidden; the frozen files can be regenerated exactly from the tag (`docs/DEFENSE_GUIDE.md`, `docs/technical/TOOLS.md`).
+

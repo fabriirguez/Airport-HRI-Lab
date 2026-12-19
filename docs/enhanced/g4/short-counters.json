@@ -1,0 +1,78 @@
+{
+  "note": "G.4 short check (accelerated strategy): renderer counters only (calls, triangles, programs, memory estimates), 8 s of the check-in escort, both windows, the whole terminal in the Enhanced profiles; headless Chrome (no visible windows, at the request of Fabricio): GPU/CPU timings are not taken. NOT the §8.3 protocol.",
+  "date": "2026-12-17T22:59:07.310Z",
+  "rows": [
+    {
+      "mode": "legacy",
+      "passenger": {
+        "calls": 44,
+        "tris": 39820,
+        "programs": 11,
+        "texMB": 82.6,
+        "geoMB": 5.5
+      },
+      "researcher": {
+        "calls": 49,
+        "tris": 16742,
+        "programs": 10,
+        "texMB": 81.2,
+        "geoMB": 2.4
+      },
+      "heapMB": 35.1
+    },
+    {
+      "mode": "performance",
+      "passenger": {
+        "calls": 42,
+        "tris": 184256,
+        "programs": 24,
+        "texMB": 126.3,
+        "geoMB": 12.2
+      },
+      "researcher": {
+        "calls": 46,
+        "tris": 49384,
+        "programs": 22,
+        "texMB": 113.7,
+        "geoMB": 4.3
+      },
+      "heapMB": 59.4
+    },
+    {
+      "mode": "balanced",
+      "passenger": {
+        "calls": 42,
+        "tris": 184256,
+        "programs": 24,
+        "texMB": 126.3,
+        "geoMB": 12.2
+      },
+      "researcher": {
+        "calls": 46,
+        "tris": 49384,
+        "programs": 22,
+        "texMB": 113.7,
+        "geoMB": 4.3
+      },
+      "heapMB": 56.7
+    },
+    {
+      "mode": "cinematic",
+      "passenger": {
+        "calls": 53,
+        "tris": 188772,
+        "programs": 30,
+        "texMB": 126.3,
+        "geoMB": 12.2
+      },
+      "researcher": {
+        "calls": 46,
+        "tris": 49384,
+        "programs": 22,
+        "texMB": 113.7,
+        "geoMB": 4.3
+      },
+      "heapMB": 36.5
+    }
+  ]
+}

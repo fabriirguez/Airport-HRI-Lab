@@ -1,8 +1,8 @@
 {
   "note": "GitHub rendering of both READMEs (authenticated API, the HTML github.com shows) checked against the tree of the same commit on GitHub. No browser session: the visual check in light and dark themes and on a phone is left to a person.",
   "repository": "fabriirguez/Airport-HRI-Lab",
-  "ref": "docs/bpy-scripts-license",
-  "sha": "83ef5463811ac3b47f7cd4f6b236503e8d57a5a7",
+  "ref": "enhanced/g6-validation",
+  "sha": "b0fc343e61eca90cf535e277200f56461cbaf45a",
   "settings": {
     "visibility": "public",
     "defaultBranch": "main",
@@ -33,9 +33,9 @@
   "pages": [
     {
       "doc": "README.md",
-      "htmlBytes": 51716,
-      "headings": 11,
-      "images": 23,
+      "htmlBytes": 57627,
+      "headings": 12,
+      "images": 25,
       "imagesMissing": [],
       "imagesWithoutWidth": [
         "docs/assets/readme/badges/version.svg",
@@ -48,32 +48,32 @@
         "docs/assets/readme/badges/participants.svg",
         "docs/assets/readme/badges/license.svg"
       ],
-      "imageBytes": 3458649,
+      "imageBytes": 4323214,
       "largestImages": [
         {
           "path": "docs/technical/t4/sheets/T4-007.png",
           "bytes": 839267
         },
         {
-          "path": "docs/assets/branding/branding.png",
-          "bytes": 514169
+          "path": "docs/enhanced/release/terminal-cinematic.jpg",
+          "bytes": 551061
         },
         {
-          "path": "docs/technical/renders/app/app_passenger_facturacion_start.jpg",
-          "bytes": 323658
+          "path": "docs/assets/branding/branding.png",
+          "bytes": 514169
         }
       ],
       "pictureSources": [],
       "darkLightPairs": 0,
-      "links": 116,
+      "links": 127,
       "brokenLinks": [],
       "mermaid": 2
     },
     {
       "doc": "README.es.md",
-      "htmlBytes": 53690,
-      "headings": 11,
-      "images": 23,
+      "htmlBytes": 60224,
+      "headings": 12,
+      "images": 25,
       "imagesMissing": [],
       "imagesWithoutWidth": [
         "docs/assets/readme/badges/es/version.svg",
@@ -86,24 +86,24 @@
         "docs/assets/readme/badges/es/participants.svg",
         "docs/assets/readme/badges/es/license.svg"
       ],
-      "imageBytes": 3458813,
+      "imageBytes": 4323378,
       "largestImages": [
         {
           "path": "docs/technical/t4/sheets/T4-007.png",
           "bytes": 839267
         },
         {
-          "path": "docs/assets/branding/branding.png",
-          "bytes": 514169
+          "path": "docs/enhanced/release/terminal-cinematic.jpg",
+          "bytes": 551061
         },
         {
-          "path": "docs/technical/renders/app/app_passenger_facturacion_start.jpg",
-          "bytes": 323658
+          "path": "docs/assets/branding/branding.png",
+          "bytes": 514169
         }
       ],
       "pictureSources": [],
       "darkLightPairs": 0,
-      "links": 117,
+      "links": 128,
       "brokenLinks": [],
       "mermaid": 2
     }

@@ -1,0 +1,616 @@
+{
+  "note": "Captured by tools/enhanced/capture-pilot.ts on a served production build, headed Chrome with the real GPU, 1600 × 1000 @ DPR 1, every external request blocked; each capture on a fresh page load.",
+  "date": "2026-12-17T09:36:11.532Z",
+  "chrome": "159.0.8154.60",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+  "externalRequests": [],
+  "captures": [
+    {
+      "station": "CS-1",
+      "variant": "legacy",
+      "file": "docs/enhanced/g2/pilot-CS-1-legacy.jpg",
+      "state": {
+        "variant": "legacy",
+        "station": "CS-1",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 91,
+          "triangles": 34282,
+          "geometries": 91,
+          "textures": 21,
+          "programs": 10
+        },
+        "held": {},
+        "kit": {
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-1",
+      "variant": "enhanced",
+      "file": "docs/enhanced/g2/pilot-CS-1-enhanced.jpg",
+      "state": {
+        "variant": "enhanced",
+        "station": "CS-1",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 77,
+          "triangles": 66656,
+          "geometries": 76,
+          "textures": 27,
+          "programs": 21
+        },
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
+        },
+        "kit": {
+          "batchesCreated": 6,
+          "batchesDisposed": 0,
+          "materialsCreated": 6,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-2",
+      "variant": "legacy",
+      "file": "docs/enhanced/g2/pilot-CS-2-legacy.jpg",
+      "state": {
+        "variant": "legacy",
+        "station": "CS-2",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 40,
+          "triangles": 27224,
+          "geometries": 40,
+          "textures": 12,
+          "programs": 9
+        },
+        "held": {},
+        "kit": {
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-2",
+      "variant": "enhanced",
+      "file": "docs/enhanced/g2/pilot-CS-2-enhanced.jpg",
+      "state": {
+        "variant": "enhanced",
+        "station": "CS-2",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 35,
+          "triangles": 59966,
+          "geometries": 35,
+          "textures": 18,
+          "programs": 16
+        },
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
+        },
+        "kit": {
+          "batchesCreated": 6,
+          "batchesDisposed": 0,
+          "materialsCreated": 6,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-3",
+      "variant": "legacy",
+      "file": "docs/enhanced/g2/pilot-CS-3-legacy.jpg",
+      "state": {
+        "variant": "legacy",
+        "station": "CS-3",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 85,
+          "triangles": 29956,
+          "geometries": 85,
+          "textures": 12,
+          "programs": 7
+        },
+        "held": {},
+        "kit": {
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-3",
+      "variant": "enhanced",
+      "file": "docs/enhanced/g2/pilot-CS-3-enhanced.jpg",
+      "state": {
+        "variant": "enhanced",
+        "station": "CS-3",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 63,
+          "triangles": 62838,
+          "geometries": 62,
+          "textures": 18,
+          "programs": 18
+        },
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
+        },
+        "kit": {
+          "batchesCreated": 6,
+          "batchesDisposed": 0,
+          "materialsCreated": 6,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-4",
+      "variant": "legacy",
+      "file": "docs/enhanced/g2/pilot-CS-4-legacy.jpg",
+      "state": {
+        "variant": "legacy",
+        "station": "CS-4",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 54,
+          "triangles": 31906,
+          "geometries": 54,
+          "textures": 15,
+          "programs": 10
+        },
+        "held": {},
+        "kit": {
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-4",
+      "variant": "enhanced",
+      "file": "docs/enhanced/g2/pilot-CS-4-enhanced.jpg",
+      "state": {
+        "variant": "enhanced",
+        "station": "CS-4",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 49,
+          "triangles": 64872,
+          "geometries": 48,
+          "textures": 21,
+          "programs": 21
+        },
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
+        },
+        "kit": {
+          "batchesCreated": 6,
+          "batchesDisposed": 0,
+          "materialsCreated": 6,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-5",
+      "variant": "legacy",
+      "file": "docs/enhanced/g2/pilot-CS-5-legacy.jpg",
+      "state": {
+        "variant": "legacy",
+        "station": "CS-5",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 41,
+          "triangles": 27038,
+          "geometries": 41,
+          "textures": 8,
+          "programs": 7
+        },
+        "held": {},
+        "kit": {
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-5",
+      "variant": "enhanced",
+      "file": "docs/enhanced/g2/pilot-CS-5-enhanced.jpg",
+      "state": {
+        "variant": "enhanced",
+        "station": "CS-5",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 31,
+          "triangles": 59412,
+          "geometries": 31,
+          "textures": 14,
+          "programs": 14
+        },
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
+        },
+        "kit": {
+          "batchesCreated": 6,
+          "batchesDisposed": 0,
+          "materialsCreated": 6,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-6",
+      "variant": "legacy",
+      "file": "docs/enhanced/g2/pilot-CS-6-legacy.jpg",
+      "state": {
+        "variant": "legacy",
+        "station": "CS-6",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 40,
+          "triangles": 24172,
+          "geometries": 40,
+          "textures": 5,
+          "programs": 7
+        },
+        "held": {},
+        "kit": {
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "CS-6",
+      "variant": "enhanced",
+      "file": "docs/enhanced/g2/pilot-CS-6-enhanced.jpg",
+      "state": {
+        "variant": "enhanced",
+        "station": "CS-6",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 30,
+          "triangles": 58374,
+          "geometries": 29,
+          "textures": 11,
+          "programs": 17
+        },
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
+        },
+        "kit": {
+          "batchesCreated": 6,
+          "batchesDisposed": 0,
+          "materialsCreated": 6,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "G-1",
+      "variant": "legacy",
+      "file": "docs/enhanced/g2/pilot-G-1-legacy.jpg",
+      "state": {
+        "variant": "legacy",
+        "station": "G-1",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 93,
+          "triangles": 33470,
+          "geometries": 93,
+          "textures": 20,
+          "programs": 10
+        },
+        "held": {},
+        "kit": {
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "G-1",
+      "variant": "enhanced",
+      "file": "docs/enhanced/g2/pilot-G-1-enhanced.jpg",
+      "state": {
+        "variant": "enhanced",
+        "station": "G-1",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 70,
+          "triangles": 65736,
+          "geometries": 69,
+          "textures": 26,
+          "programs": 17
+        },
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
+        },
+        "kit": {
+          "batchesCreated": 6,
+          "batchesDisposed": 0,
+          "materialsCreated": 6,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "G-2",
+      "variant": "legacy",
+      "file": "docs/enhanced/g2/pilot-G-2-legacy.jpg",
+      "state": {
+        "variant": "legacy",
+        "station": "G-2",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 139,
+          "triangles": 38370,
+          "geometries": 139,
+          "textures": 30,
+          "programs": 10
+        },
+        "held": {},
+        "kit": {
+          "batchesCreated": 0,
+          "batchesDisposed": 0,
+          "materialsCreated": 0,
+          "materialsDisposed": 0
+        }
+      }
+    },
+    {
+      "station": "G-2",
+      "variant": "enhanced",
+      "file": "docs/enhanced/g2/pilot-G-2-enhanced.jpg",
+      "state": {
+        "variant": "enhanced",
+        "station": "G-2",
+        "look": "guiding",
+        "ready": true,
+        "info": {
+          "calls": 127,
+          "triangles": 70768,
+          "geometries": 126,
+          "textures": 36,
+          "programs": 21
+        },
+        "held": {
+          "roof_bay": 1,
+          "ytree_base": 1,
+          "ytree_upper": 1,
+          "facade_s2": 1,
+          "facade_s3": 1,
+          "checkin_island": 1,
+          "checkin_desk": 1,
+          "checkin_gantry": 1,
+          "floor_section": 1
+        },
+        "kit": {
+          "batchesCreated": 6,
+          "batchesDisposed": 0,
+          "materialsCreated": 6,
+          "materialsDisposed": 0
+        }
+      }
+    }
+  ],
+  "releaseCycle": [
+    {
+      "step": "legacy",
+      "variant": "legacy",
+      "station": "CS-1",
+      "look": "guiding",
+      "ready": true,
+      "info": {
+        "calls": 91,
+        "triangles": 34282,
+        "geometries": 91,
+        "textures": 21,
+        "programs": 10
+      },
+      "held": {},
+      "kit": {
+        "batchesCreated": 0,
+        "batchesDisposed": 0,
+        "materialsCreated": 0,
+        "materialsDisposed": 0
+      }
+    },
+    {
+      "step": "enhanced",
+      "variant": "enhanced",
+      "station": "CS-1",
+      "look": "guiding",
+      "ready": true,
+      "info": {
+        "calls": 77,
+        "triangles": 66656,
+        "geometries": 100,
+        "textures": 27,
+        "programs": 22
+      },
+      "held": {
+        "roof_bay": 1,
+        "ytree_base": 1,
+        "ytree_upper": 1,
+        "facade_s2": 1,
+        "facade_s3": 1,
+        "checkin_island": 1,
+        "checkin_desk": 1,
+        "checkin_gantry": 1,
+        "floor_section": 1
+      },
+      "kit": {
+        "batchesCreated": 6,
+        "batchesDisposed": 0,
+        "materialsCreated": 6,
+        "materialsDisposed": 0
+      }
+    },
+    {
+      "step": "legacy",
+      "variant": "legacy",
+      "station": "CS-1",
+      "look": "guiding",
+      "ready": true,
+      "info": {
+        "calls": 91,
+        "triangles": 34282,
+        "geometries": 91,
+        "textures": 21,
+        "programs": 11
+      },
+      "held": {},
+      "kit": {
+        "batchesCreated": 6,
+        "batchesDisposed": 6,
+        "materialsCreated": 6,
+        "materialsDisposed": 6
+      }
+    },
+    {
+      "step": "enhanced",
+      "variant": "enhanced",
+      "station": "CS-1",
+      "look": "guiding",
+      "ready": true,
+      "info": {
+        "calls": 77,
+        "triangles": 66656,
+        "geometries": 100,
+        "textures": 27,
+        "programs": 22
+      },
+      "held": {
+        "roof_bay": 1,
+        "ytree_base": 1,
+        "ytree_upper": 1,
+        "facade_s2": 1,
+        "facade_s3": 1,
+        "checkin_island": 1,
+        "checkin_desk": 1,
+        "checkin_gantry": 1,
+        "floor_section": 1
+      },
+      "kit": {
+        "batchesCreated": 12,
+        "batchesDisposed": 6,
+        "materialsCreated": 12,
+        "materialsDisposed": 6
+      }
+    },
+    {
+      "step": "legacy",
+      "variant": "legacy",
+      "station": "CS-1",
+      "look": "guiding",
+      "ready": true,
+      "info": {
+        "calls": 91,
+        "triangles": 34282,
+        "geometries": 91,
+        "textures": 21,
+        "programs": 11
+      },
+      "held": {},
+      "kit": {
+        "batchesCreated": 12,
+        "batchesDisposed": 12,
+        "materialsCreated": 12,
+        "materialsDisposed": 12
+      }
+    }
+  ]
+}

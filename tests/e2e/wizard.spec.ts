@@ -91,7 +91,7 @@ test('complete C09 session: out of catalogue, two clarifications, clear A, the p
   expect(json.meta.automatedTest).toBe(true);
   expect(json.meta.sessionType).toBe('demo');
   expect(json.meta.participantCode).toBe('PRUEBA-AUTOMATICA');
-  expect(json.meta.conditions).toEqual({ following: 'fixed', collisions: 'off', control: 'wizard', channel: 'oral_request_written_response' });
+  expect(json.meta.conditions).toEqual({ following: 'fixed', collisions: 'off', control: 'wizard', channel: 'oral_request_written_response', graphics: 'legacy' });
   expect(json.meta.config.wizardScriptId).toBe('c09-v2');
   expect(json.meta.appVersion).toBe('0.4.0-b9');
   expect(json.params.control).toEqual({ mode: 'wizard', channel: 'oral_request_written_response', scriptId: 'c09-v2' });
@@ -223,7 +223,7 @@ test('the default mission is untouched: no wizard condition, «Pedir ayuda» on 
   const p = await context.newPage(); await p.goto('/'); await ready(p);
   await p.getByRole('button', { name: 'Empezar' }).click();
   await expect(p.getByRole('button', { name: 'Pedir ayuda' })).toBeVisible();
-  expect(((await snapshot(p)) as unknown as { meta: { conditions: unknown } }).meta.conditions).toEqual({ following: 'fixed', collisions: 'off', control: 'scripted', channel: 'screen' });
+  expect(((await snapshot(p)) as unknown as { meta: { conditions: unknown } }).meta.conditions).toEqual({ following: 'fixed', collisions: 'off', control: 'scripted', channel: 'screen', graphics: 'legacy' });
   await expect(op.getByTestId('operator-not-wizard')).toBeVisible({ timeout: 15_000 });
 });
 

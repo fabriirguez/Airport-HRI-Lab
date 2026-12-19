@@ -71,7 +71,7 @@ test('A/B, fixed guiding (default): the whole task by keyboard — choose, chang
   expect(end.attempt).toMatchObject({ status: 'closed', outcome: 'success_independent', errors: 0 });
   await expectNoAxeViolations(page, 'ab-success');
   const s = await page.evaluate(() => (window as unknown as { __hri: { exportSession: () => { meta: { conditions: unknown; build: { commit: string } } } } }).__hri.exportSession());
-  expect(s.meta.conditions).toEqual({ following: 'fixed', collisions: 'off', control: 'scripted', channel: 'screen' });
+  expect(s.meta.conditions).toEqual({ following: 'fixed', collisions: 'off', control: 'scripted', channel: 'screen', graphics: 'legacy' });
   expect(s.meta.build.commit).toBe(HEAD);
   console.log(`[keyboard A/B] build ${s.meta.build.commit} conditions ${JSON.stringify(s.meta.conditions)}`);
 });
@@ -151,7 +151,7 @@ test('check-in, adaptive following + collisions: board (F, Esc, button), flight 
   await expectNoAxeViolations(researcher, 'researcher-connected');
   const [download] = await Promise.all([researcher.waitForEvent('download'), researcher.keyboard.press('Enter')]);
   const session = JSON.parse(readFileSync((await download.path())!, 'utf8')) as { meta: { conditions: unknown; build: { commit: string; treeClean: boolean | null }; config: { checkinId: string | null } }; events: Array<{ type: string; data: Record<string, unknown> }> };
-  expect(session.meta.conditions).toEqual({ following: 'adaptive', collisions: 'on', control: 'scripted', channel: 'screen' });
+  expect(session.meta.conditions).toEqual({ following: 'adaptive', collisions: 'on', control: 'scripted', channel: 'screen', graphics: 'legacy' });
   expect(session.meta.config.checkinId).toBe('t4-p2-checkin-config');
   expect(session.meta.build.commit).toBe(HEAD);
   expect(session.events.find((e) => e.type === 'system.attempt_closed')!.data).toMatchObject({ outcome: 'success_independent', errors: 0 });
