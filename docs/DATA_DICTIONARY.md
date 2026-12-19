@@ -216,7 +216,7 @@ The graphics profile is fixed for the lifetime of the passenger page (`?gfx=`, `
 | `meta.graphics.effective` | text | Profile in effect at export: the selected one, or `legacy` after a fallback |
 | `meta.graphics.profileVersion` | text | Version of the profile definition (`src/scene/enhanced/profiles.ts`) |
 | `meta.graphics.source` | text | Where the selection came from: `url` (`?gfx=`), `config` (`VITE_HRI_GFX`) or `default` |
-| `meta.graphics.status` | text | Status of the profile in this build: `reference` (legacy) or `development` |
+| `meta.graphics.status` | text | Status of the selected profile in this build (`ProfileStatus` in `src/scene/enhanced/profiles.ts`): `reference` (`legacy`, the Academic scene), `available` (`balanced`: approved on 2026-12-19 for new controlled studies as an explicit, recorded graphics condition, D-052; no participant validation and no demonstrated equivalence with `legacy` is implied), `demo` (`cinematic`: demonstrations and recordings, not studies), `disabled` (`performance`, D-050: the session is drawn with `legacy` and `effective` says so), `development` (development variants, never offered to participants) or `skeleton` (a profile not implemented in this build) |
 | `meta.graphics.devMode` | text | Only in development pages (`?enhanced=pilot` or `sector`): never offered to participants |
 | `meta.graphics.assets` | object | Resources actually drawn; `null` for legacy (no Enhanced resources) or when they did not load |
 | `meta.graphics.assets.kitVersion` | text | Version of the Enhanced kit (`assets/enhanced/kit.json`) |

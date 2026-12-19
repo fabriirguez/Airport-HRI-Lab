@@ -178,11 +178,11 @@
       "expected": "detected",
       "result": "detected",
       "detail": [
-        "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+        "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
         "no «**Authors:**» line in the citation section",
         "author «Fabricio Andree Rodriguez Laura» is not on the **Authors:** line",
         "author «Second Author» is not on the **Authors:** line",
-        "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+        "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
         "no «**Autores:**» line in the citation section",
         "author «Fabricio Andree Rodriguez Laura» is not on the **Autores:** line",
         "author «Second Author» is not on the **Autores:** line"
@@ -210,8 +210,8 @@
       "expected": "detected",
       "result": "detected",
       "detail": [
-        "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
-        "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»"
+        "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+        "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»"
       ],
       "ok": true
     },
@@ -551,11 +551,11 @@
       "result": "detected",
       "detail": {
         "problems": [
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "no «**Authors:**» line in the citation section",
           "author «Fabricio Andree Rodriguez Laura» is not on the **Authors:** line",
           "author «Second Author» is not on the **Authors:** line",
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "no «**Autores:**» line in the citation section",
           "author «Fabricio Andree Rodriguez Laura» is not on the **Autores:** line",
           "author «Second Author» is not on the **Autores:** line"
@@ -577,11 +577,11 @@
       "result": "detected",
       "detail": {
         "problems": [
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "no «**Authors:**» line in the citation section",
           "author «Fabricio Andree Rodriguez Laura» is not on the **Authors:** line",
           "author «Second Author» is not on the **Authors:** line",
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "no «**Autores:**» line in the citation section",
           "author «Fabricio Andree Rodriguez Laura» is not on the **Autores:** line",
           "author «Second Author» is not on the **Autores:** line"
@@ -603,11 +603,11 @@
       "result": "detected",
       "detail": {
         "problems": [
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Test Organization. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Test Organization. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "no «**Authors:**» line in the citation section",
           "author «Fabricio Andree Rodriguez Laura» is not on the **Authors:** line",
           "author «Test Organization» is not on the **Authors:** line",
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Test Organization. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & Test Organization. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "no «**Autores:**» line in the citation section",
           "author «Fabricio Andree Rodriguez Laura» is not on the **Autores:** line",
           "author «Test Organization» is not on the **Autores:** line"
@@ -619,12 +619,12 @@
         "result": "detected",
         "detail": [
           "CITATION.cff: authors missing or incomplete",
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & ,  (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & ,  (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "no «**Authors:**» line in the citation section",
           "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Authors:** line",
           "author « » () is not on the **Authors:** line",
           "CITATION.cff: authors missing or incomplete",
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & ,  (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & ,  (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "no «**Autores:**» line in the citation section",
           "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Autores:** line",
           "author « » () is not on the **Autores:** line"
@@ -646,9 +646,9 @@
         "expected": "detected",
         "result": "detected",
         "detail": [
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «'Rodriguez Laura', '. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «'Rodriguez Laura', '. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "author «'Fabricio Andree' 'Rodriguez Laura'» (UCJC · Ingeniería en Robótica e IA) is not on the **Author:** line",
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «'Rodriguez Laura', '. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «'Rodriguez Laura', '. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "author «'Fabricio Andree' 'Rodriguez Laura'» (UCJC · Ingeniería en Robótica e IA) is not on the **Autor:** line"
         ]
       },
@@ -685,10 +685,10 @@
         "expected": "detected",
         "result": "detected",
         "detail": [
-          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "no «**Author:**» line in the citation section",
           "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Author:** line",
-          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "no «**Autor:**» line in the citation section",
           "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Autor:** line"
         ]
@@ -710,9 +710,9 @@
         "result": "detected",
         "detail": [
           "CITATION.cff: authors missing or incomplete",
-          "citation «Rodriguez Laura, F. A., & Test Organization. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & ,  (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A., & Test Organization. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & ,  (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "CITATION.cff: authors missing or incomplete",
-          "citation «Rodriguez Laura, F. A., & Test Organization. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & ,  (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»"
+          "citation «Rodriguez Laura, F. A., & Test Organization. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & ,  (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»"
         ]
       },
       "ok": true
@@ -725,9 +725,9 @@
       "result": "detected",
       "detail": {
         "problems": [
-          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Author, S., & Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Author, S., & Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "author «Fabricio Andree Rodriguez Laura» is not on the **Authors:** line in the order of CITATION.cff",
-          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Author, S., & Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Author, S., & Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "author «Fabricio Andree Rodriguez Laura» is not on the **Autores:** line in the order of CITATION.cff"
         ]
       },
@@ -736,8 +736,8 @@
         "expected": "detected",
         "result": "detected",
         "detail": [
-          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Author, S., & Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
-          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Author, S., & Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»"
+          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Author, S., & Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A., & Author, S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Author, S., & Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»"
         ]
       },
       "ok": true
@@ -750,8 +750,8 @@
       "result": "detected",
       "detail": {
         "problems": [
-          "CITATION.cff, YAML: BAD_INDENT: Flow map in block collection must be sufficiently indented and end with a } at line 22, column 1:",
-          "CITATION.cff, YAML: BAD_INDENT: Flow map in block collection must be sufficiently indented and end with a } at line 22, column 1:"
+          "CITATION.cff, YAML: BAD_INDENT: Flow map in block collection must be sufficiently indented and end with a } at line 24, column 1:",
+          "CITATION.cff, YAML: BAD_INDENT: Flow map in block collection must be sufficiently indented and end with a } at line 24, column 1:"
         ],
         "stage": "YAML",
         "stageOk": true
@@ -772,8 +772,8 @@
       "result": "detected",
       "detail": {
         "problems": [
-          "CITATION.cff, YAML: DUPLICATE_KEY: Map keys must be unique at line 8, column 1:",
-          "CITATION.cff, YAML: DUPLICATE_KEY: Map keys must be unique at line 8, column 1:"
+          "CITATION.cff, YAML: DUPLICATE_KEY: Map keys must be unique at line 10, column 1:",
+          "CITATION.cff, YAML: DUPLICATE_KEY: Map keys must be unique at line 10, column 1:"
         ],
         "stage": "YAML",
         "stageOk": true
@@ -783,8 +783,8 @@
         "expected": "detected",
         "result": "detected",
         "detail": [
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A. (2026). *Another title* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A. (2026). *Another title* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»"
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A. (2026). *Another title* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A. (2026). *Another title* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»"
         ]
       },
       "ok": true
@@ -853,12 +853,12 @@
         "result": "detected",
         "detail": [
           "CITATION.cff: authors missing or incomplete",
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & , S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & , S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "no «**Authors:**» line in the citation section",
           "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Authors:** line",
           "author «Second » () is not on the **Authors:** line",
           "CITATION.cff: authors missing or incomplete",
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & , S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «Rodriguez Laura, F. A., & , S. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "no «**Autores:**» line in the citation section",
           "author «Fabricio Andree Rodriguez Laura» (UCJC · Ingeniería en Robótica e IA) is not on the **Autores:** line",
           "author «Second » () is not on the **Autores:** line"
@@ -885,9 +885,9 @@
         "expected": "detected",
         "result": "detected",
         "detail": [
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «[Rodriguez, Laura], F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «[Rodriguez, Laura], F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "author «Fabricio Andree [Rodriguez, Laura]» (UCJC · Ingeniería en Robótica e IA) is not on the **Author:** line",
-          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «[Rodriguez, Laura], F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
+          "citation «Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab» is not «[Rodriguez, Laura], F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab»",
           "author «Fabricio Andree [Rodriguez, Laura]» (UCJC · Ingeniería en Robótica e IA) is not on the **Autor:** line"
         ]
       },

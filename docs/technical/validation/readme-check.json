@@ -370,7 +370,7 @@
       "claim": "README.md: the APA citation and the author line are built from every author of CITATION.cff, with year, title, version and repository",
       "ok": true,
       "detail": {
-        "expected": "Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab",
+        "expected": "Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab",
         "authors": 1,
         "problems": []
       }
@@ -389,7 +389,7 @@
       "claim": "README.es.md: the APA citation and the author line are built from every author of CITATION.cff, with year, title, version and repository",
       "ok": true,
       "detail": {
-        "expected": "Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab",
+        "expected": "Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab",
         "authors": 1,
         "problems": []
       }
@@ -452,7 +452,9 @@
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1",
+        "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/enhanced-edition-v1.0",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1",
+        "https://github.com/fabriirguez/Airport-HRI-Lab",
         "https://github.com/fabriirguez/Airport-HRI-Lab"
       ]
     },
@@ -475,7 +477,9 @@
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1",
+        "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/enhanced-edition-v1.0",
         "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/docs-t4-models-c1",
+        "https://github.com/fabriirguez/Airport-HRI-Lab",
         "https://github.com/fabriirguez/Airport-HRI-Lab"
       ]
     },

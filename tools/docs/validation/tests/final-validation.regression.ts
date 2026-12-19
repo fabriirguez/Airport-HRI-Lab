@@ -154,7 +154,12 @@ for (const lang of ['en', 'es'] as const) {
 }
 {
   const p = (['en', 'es'] as const).flatMap((l) => citationProblems(readme[l], cff2, l));
-  const before = withOldFile('CITATION.cff', cff2, () => oldReadmeChecks(['C-1']));
+  // Publication of the Enhanced Edition (2026-12-19): the old tool runs in its own tree, whose README cites the version of
+  // ITS CITATION.cff; the synthetic second author is therefore added to that file, not to the current one (whose version,
+  // enhanced-edition-v1.0, the old README cannot match for a reason unrelated to the authors)
+  const cffOld = readFileSync(join(OLD, 'CITATION.cff'), 'utf8'), cff2Old = cffOld.replace(/(\n {4}affiliation: "UCJC · Ingeniería en Robótica e IA"\n)/, `$1${SECOND}`);
+  if (cff2Old === cffOld) throw new Error(`CITATION.cff at ${PREV}: the first author block was not found`);
+  const before = withOldFile('CITATION.cff', cff2Old, () => oldReadmeChecks(['C-1']));
   add({ finding: 'E3-3', id: 'citation-second-author', what: 'CITATION.cff with a second author; the READMEs still cite one', expected: 'detected', result: p.length ? 'detected' : 'passes', detail: p, before: { tool: `check-readme.ts at ${PREV} (C-1)`, expected: 'passes', ...before } });
 }
 {

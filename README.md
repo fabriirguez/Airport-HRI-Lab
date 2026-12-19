@@ -37,7 +37,7 @@
 | **Simulated robot** | «Compañero», an industrial design of this project (D-024, D-025). Its dimensions and kinematics are **simulation assumptions**, not specifications of a real robot. |
 | **Scenario** | The check-in sector of level 2 of Terminal 4 at Adolfo Suárez Madrid-Barajas: 144 × 80 m with islands R2–R5. It is a didactic reconstruction from public references, not an official Aena drawing (D-021, D-028). Two scenarios: the A/B mission (counters A and B) and a check-in configuration with fictitious airlines and flights and a didactic counter numbering (D-028). |
 | **Academic context** | Course «Robótica de Servicio», UCJC · Ingeniería en Robótica e IA. Cases C01–C10 come from the approved master document, Maestro v1 (approved Spanish [original](docs/history/es/docs/academic/Airport_HRI_Lab_Maestro_v1.md); [English translation](docs/academic/Airport_HRI_Lab_Maestro_v1.md)), and requirements R1–R15 from the [context document](docs/academic/AIRPORT_HRI_LAB_CONTEXTO.md). |
-| **Status** | Academic Edition: development closed at the tag `final-2026-12-11` (`7976663`); its engineering documentation (phases A–E) did not modify `src/` or `tests/`. Enhanced Edition v1.0: a visual upgrade of the same simulator, release candidate ([Editions](#editions)). |
+| **Status** | Academic Edition: development closed at the tag `final-2026-12-11` (`7976663`); its engineering documentation (phases A–E) did not modify `src/` or `tests/`. Enhanced Edition v1.0: a visual upgrade of the same simulator, released on 2026-12-19 at the tag `enhanced-edition-v1.0` ([Editions](#editions)). |
 
 ## Live simulation
 
@@ -185,11 +185,11 @@ Sources of every figure: [docs/assets/readme/facts.json](docs/assets/readme/fact
 
 The same simulator ships in two editions. The **Academic Edition** is the instrument of the course and the reference for every result reported above; the **Enhanced Edition** is a visual upgrade of the same build for new studies and demonstrations. Both draw a didactic reconstruction inspired by T4, not an official replica.
 
-| | Academic Edition v1.0 | Enhanced Edition v1.0 (release candidate) |
+| | Academic Edition v1.0 | Enhanced Edition v1.0 |
 |---|---|---|
-| Where | tags `academic-edition-v1.0` and `final-2026-12-11` | branch `enhanced/photorealistic-simulation`; `main` only after approval (D-046) |
+| Where | tags `academic-edition-v1.0` and `final-2026-12-11` | tag `enhanced-edition-v1.0` (merge of PR #31 into `main`, 2026-12-19; [release](https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/enhanced-edition-v1.0)) |
 | Scene | procedural v1.0 scene | own kit of 15 Blender modules placed from the same floor plan and check-in configuration (D-041) |
-| Graphics profile (`?gfx=`) | — | `legacy` (default: the Academic scene, unchanged) · `balanced` (studies) · `cinematic` (demonstrations); `performance` disabled (D-050) |
+| Graphics profile (`?gfx=`) | — | `legacy` (default: the Academic scene, unchanged) · `balanced` (approved for new controlled studies as an explicit, recorded graphics condition, D-052: no participant validation and no demonstrated experimental equivalence with `legacy`) · `cinematic` (demonstrations and recordings only); `performance` disabled (D-050) |
 | Robot «Compañero» | v1.0 | same geometry, dimensions and signals; industrial finish and recorded perceptual changes (D-051) |
 | Mission, navigation, HRI signals | v1.0 | unchanged; signals compared one by one with `legacy` |
 | Exported sessions | `session@0.2` | `session@0.3`: the graphics identity of each session (D-049); older files stay readable |
@@ -201,7 +201,7 @@ The same simulator ships in two editions. The **Academic Edition** is the instru
 <p align="center">
   <img src="docs/enhanced/release/companero-cinematic.jpg" alt="Enhanced Edition, Cinematic profile: real capture of the robot Compañero guiding in the check-in hall, with its screen, light band and pennant" width="100%">
 </p>
-<p align="center"><sub>Real captures of the Enhanced Edition release candidate (Cinematic profile, development view of the simulator, headless Chrome). Didactic reconstruction inspired by T4, not an official replica; fictitious airlines and flights.</sub></p>
+<p align="center"><sub>Real captures of the Enhanced Edition v1.0 (Cinematic profile, development view of the simulator, headless Chrome). Didactic reconstruction inspired by T4, not an official replica; fictitious airlines and flights.</sub></p>
 
 Run it (the researcher window must use the same profile as the passenger window; it warns otherwise):
 
@@ -263,6 +263,10 @@ Complete list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 ## Citation and references
 
 If you refer to this work, cite it with [CITATION.cff](CITATION.cff) (validated with cffconvert 2.0.0 against the CFF 1.2.0 schema; whether GitHub offers it under «Cite this repository» is checked in phase F). In APA style, from its metadata:
+
+> Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version enhanced-edition-v1.0) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab
+
+To cite the **Academic Edition**, the course instrument and the source of every academic result above, use its own version (tag `academic-edition-v1.0`, functional version `final-2026-12-11`, `7976663`):
 
 > Rodriguez Laura, F. A. (2026). *Airport HRI Lab: a 3D web simulator for passenger–service robot interaction research* (Version final-2026-12-11) [Computer software]. https://github.com/fabriirguez/Airport-HRI-Lab
 

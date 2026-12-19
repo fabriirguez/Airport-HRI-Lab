@@ -1,7 +1,6 @@
-# Airport HRI Lab · Enhanced Edition v1.0 — release notes (candidate)
+# Airport HRI Lab · Enhanced Edition v1.0 — release notes
 
-Status: **release candidate, not published.** Publication and the merge into `main` need the final approval of Fabricio
-(D-046). The Academic Edition stays intact and reproducible from its tags (`academic-edition-v1.0`, `final-2026-12-11`).
+Status: **published on 2026-12-19** with Fabricio's authorisation (D-046, D-052): PR #31 merged into `main` with a merge commit, tag `enhanced-edition-v1.0` on that commit, [release](https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/enhanced-edition-v1.0). The code is the frozen candidate `9adac1d` plus documentation. The Academic Edition stays intact and reproducible from its tags (`academic-edition-v1.0`, `final-2026-12-11`).
 
 The Enhanced Edition is a visual upgrade of the same simulator, in the same build: same floor plan, check-in configuration,
 mission, navigation, robot behaviour and HRI signals. The terminal is a **didactic reconstruction inspired by T4, not an
@@ -12,9 +11,9 @@ official replica**; airlines and flights are fictitious; the robot «Compañero�
 | Profile (`?gfx=`) | Use | Scene | Status in v1.0 |
 |---|---|---|---|
 | `legacy` (default) | academic reference, every Academic result | v1.0 procedural scene, unchanged | reference |
-| `balanced` | studies | Enhanced kit, generated hall environment, floor occlusion, contact shadows, DPR ≤ 1.5 | available |
-| `cinematic` | demonstrations and recordings (the page says so) | as Balanced, plus real-time shadows of the actors, DPR ≤ 2 | available |
-| `performance` | — | — | **disabled** (D-050): it did not meet its §8.2 budgets; a request for it draws `legacy` and says so |
+| `balanced` | new controlled studies, as an explicit and recorded graphics condition (D-052) | Enhanced kit, generated hall environment, floor occlusion, contact shadows, DPR ≤ 1.5 | `available`. Approval means that the profile may be used as a study condition: it does **not** mean validation with participants nor a demonstrated experimental equivalence with `legacy` |
+| `cinematic` | demonstrations and recordings only (the page says so) | as Balanced, plus real-time shadows of the actors, DPR ≤ 2 | `demo` |
+| `performance` | — | — | `disabled` (D-050): it did not meet its §8.2 budgets; a request for it draws `legacy` and says so |
 
 The profile is chosen once per page and cannot change during a session. Open the researcher window with the same profile as
 the passenger window (`/?view=researcher&gfx=balanced`); it warns if they differ.
@@ -59,10 +58,10 @@ npm run build && npm run preview     # http://localhost:4173
 
 ## Validation
 Final validation of the frozen candidate `9adac1d` ([ENHANCED_G6_REPORT.md](../phases/ENHANCED_G6_REPORT.md)): unit 308/308 ·
-E2E 132/132 · HRI signals of Balanced and Cinematic within ΔE2000 0.05 of `legacy`, every contrast and state separation met ·
+E2E 132/132 accumulated over the initial full run (94 passed before the machine slept) and selective repetitions of the remaining 38 after five expectations were updated for `conditions.graphics` (one spec passed on an individual repetition; no single uninterrupted run of the whole suite) · HRI signals of Balanced and Cinematic within ΔE2000 0.05 of `legacy`, every contrast and state separation met ·
 Compañero silhouette within 3 mm of ROB-001 · §8.2 budgets met by Balanced and Cinematic in both scenarios (check-in headed;
 A/B headless, presentation interval not used) · GPU memory released over 10 cycles, heap +1.1 MB · kit rebuilt byte for byte ·
-no network request · Academic sessions replay identically in both editions. Protocol reductions are listed in the report (§2.3).
+no network request · Academic sessions replay identically in both editions. The §8.3 benchmark protocol was run with the documented reductions (§2.3: A/B scenario and scene ready headless, route R-A only, `legacy` reference from G.2), accepted as such (D-052): it is not an integral execution of the original protocol. GN-1: shader programs at 25 of 30 (17 % margin), accepted with the original budgets kept (D-052).
 
 ## Known limitations
 - `performance` is disabled (D-050). Reopening it needs a recalibrated texture budget or a validated signage change.

@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: >-
-  If you refer to this work, please cite it as below. All rights reserved:
+  If you refer to this work, please cite it as below (Enhanced Edition v1.0). For the Academic
+  Edition, the course instrument and every academic result, cite version final-2026-12-11
+  (tag academic-edition-v1.0; see identifiers). All rights reserved:
   no open-source license is granted, except GPL-3.0-or-later for the
   Blender Python scripts listed in section 8 of LICENSE.
 type: software
@@ -18,9 +20,15 @@ authors:
   - given-names: Fabricio Andree
     family-names: Rodriguez Laura
     affiliation: "UCJC · Ingeniería en Robótica e IA"
-version: final-2026-12-11
-commit: 79766630b437dded764d1add1495de146f78c172
-date-released: 2026-12-11
+version: enhanced-edition-v1.0
+date-released: 2026-12-19
+identifiers:
+  - type: url
+    value: "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/enhanced-edition-v1.0"
+    description: "Enhanced Edition v1.0 (2026-12-19): tag enhanced-edition-v1.0 on the merge commit of PR #31 into main"
+  - type: url
+    value: "https://github.com/fabriirguez/Airport-HRI-Lab/releases/tag/academic-edition-v1.0"
+    description: "Academic Edition v1.0 (2026-12-11): tag academic-edition-v1.0 (commit ef7134bf815e3310c27082b19b64cb8fcdde9842) on the functional version final-2026-12-11 (commit 79766630b437dded764d1add1495de146f78c172). Cite this edition, with version final-2026-12-11, for the course instrument and every academic result"
 repository-code: "https://github.com/fabriirguez/Airport-HRI-Lab"
 license-url: "https://github.com/fabriirguez/Airport-HRI-Lab/blob/main/LICENSE"
 keywords:
